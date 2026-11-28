@@ -27944,5 +27944,40 @@
     "category": "Finance",
     "keywords": "tier 1 capital ratio calculator calculate a bank s tier 1 capital ratio from tier 1 capital and risk weighted assets and the surplus over a required minimum",
     "description": "Calculate a bank’s Tier 1 capital ratio from Tier 1 capital and risk-weighted assets, and the surplus over a required minimum."
+  },
+  {
+    "name": "Dearness Allowance Arrears Calculator",
+    "url": "/calculators/da-arrears-calculator.html",
+    "category": "Finance",
+    "keywords": "dearness allowance arrears calculator calculate the arrears payable when a dearness allowance increase is paid late from basic pay the old and new da rates and the number of months",
+    "description": "Calculate the arrears payable when a dearness allowance increase is paid late, from basic pay, the old and new DA rates and the number of months."
+  },
+  {
+    "name": "Pension Commutation Lump Sum Calculator",
+    "url": "/calculators/pension-commutation-lump-sum-calculator.html",
+    "category": "Finance",
+    "keywords": "pension commutation lump sum calculator estimate the lump sum received by commuting part of a pension and the reduced monthly pension afterwards from the commuted percentage and commutation factor",
+    "description": "Estimate the lump sum received by commuting part of a pension, and the reduced monthly pension afterwards, from the commuted percentage and commutation factor."
+  },
+  {
+    "name": "Dearness Relief Calculator for Pensioners",
+    "url": "/calculators/dearness-relief-calculator.html",
+    "category": "Finance",
+    "keywords": "dearness relief calculator for pensioners calculate monthly dearness relief and the total pension payable from basic pension and the dearness relief rate",
+    "description": "Calculate monthly dearness relief and the total pension payable from basic pension and the dearness relief rate."
+  },
+  {
+    "name": "Central Government Retirement Gratuity Calculator",
+    "url": "/calculators/central-government-retirement-gratuity-calculator.html",
+    "category": "Finance",
+    "keywords": "central government retirement gratuity calculator estimate retirement gratuity for a government employee from last emoluments and completed six month periods of service with the statutory limits you enter",
+    "description": "Estimate retirement gratuity for a government employee from last emoluments and completed six-month periods of service, with the statutory limits you enter."
+  },
+  {
+    "name": "EPF and EPS Contribution Split Calculator",
+    "url": "/calculators/epf-epf-eps-contribution-split-calculator.html",
+    "category": "Finance",
+    "keywords": "epf and eps contribution split calculator split the employer s provident fund contribution between the epf account and the pension eps account using the salary ceiling and the standard rates",
+    "description": "Split the employer’s provident fund contribution between the EPF account and the pension (EPS) account using the salary ceiling and the standard rates."
   }
 ]
