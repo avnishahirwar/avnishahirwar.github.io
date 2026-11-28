@@ -10,7 +10,7 @@ test('affiliate disclosure is public, indexable and canonical', () => {
   assert.match(html, /<meta name="robots" content="index,follow">/i);
   assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/affiliate-disclosure\.html">/i);
   assert.match(html, /Current status:/);
-  assert.match(html, /Affiliate recommendations are not activated/i);
+  assert.match(html, /Affiliate use is limited to a single labelled book recommendation/i);
 });
 
 test('shared footer links to the affiliate disclosure', () => {
