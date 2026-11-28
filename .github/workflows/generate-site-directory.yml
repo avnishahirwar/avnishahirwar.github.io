@@ -52,6 +52,9 @@ jobs:
       - run: node --check scripts/build-site-directory.cjs
       - run: node scripts/build-site-directory.cjs --check
       - run: node scripts/sync-calculator-counts.cjs --check
+      - name: Validate hreflang normalization
+        run: node --check scripts/normalize-hreflang.cjs && node --test tests/normalize-hreflang.test.cjs
+      - run: node scripts/normalize-hreflang.cjs --check
 
   generate:
     runs-on: ubuntu-latest
@@ -70,6 +73,8 @@ jobs:
         run: node scripts/generate-physics-calculator-directory.cjs
       - name: Synchronize homepage and catalogue counters
         run: node scripts/sync-calculator-counts.cjs
+      - name: Normalize and validate reciprocal hreflang metadata
+        run: node scripts/normalize-hreflang.cjs --write && node scripts/normalize-hreflang.cjs --check
       - name: Commit the regenerated directory when changed
         run: |
           git config user.name "github-actions[bot]"
