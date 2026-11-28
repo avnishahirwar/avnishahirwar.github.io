@@ -28,7 +28,7 @@ function expectedScienceUrls() {
 
 test('Science directory includes the verified subject directories and separately tagged Ecology/Astronomy routes', () => {
   const expected = expectedScienceUrls();
-  assert.equal(entries.length, 606, `expected 606 current science-tagged tools, got ${entries.length}`);
+  assert.equal(entries.length, 621, `expected 621 current science-tagged tools, got ${entries.length}`);
   assert.equal(urls.size, entries.length, 'Science directory URLs should be unique');
   assert.deepEqual(urls, expected, 'Science directory should exactly cover the verified current catalog set');
   for (const entry of entries) {
@@ -39,7 +39,7 @@ test('Science directory includes the verified subject directories and separately
 
 test('Science directory covers each major domain and excludes unrelated finance, general health and astrology tools', () => {
   const subjectCounts = Object.fromEntries([...new Set(entries.map(entry => entry.subject))].map(subject => [subject, entries.filter(entry => entry.subject === subject).length]));
-  assert.deepEqual(subjectCounts, {physics:349, biology:116, chemistry:105, ecology:33, astronomy:3});
+  assert.deepEqual(subjectCounts, {physics:364, biology:116, chemistry:105, ecology:33, astronomy:3});
   for (const url of [
     '/calculators/compound-interest-calculator.html',
     '/calculators/bmi-calculator.html',
