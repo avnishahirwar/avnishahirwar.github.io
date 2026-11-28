@@ -27867,5 +27867,82 @@
     "category": "Finance",
     "keywords": "provision coverage ratio calculator calculate how much of a bank s gross non performing assets is covered by provisions",
     "description": "Calculate how much of a bank’s gross non-performing assets is covered by provisions."
+  },
+  {
+    "name": "Intraday Trade Net Profit Calculator",
+    "url": "/calculators/intraday-trade-net-profit-calculator.html",
+    "category": "Finance",
+    "keywords": "intraday trade net profit calculator work out the net profit or loss of a same day trade after brokerage and other charges you enter and the price move needed to break even",
+    "description": "Work out the net profit or loss of a same-day trade after brokerage and other charges you enter, and the price move needed to break even."
+  },
+  {
+    "name": "Theoretical Ex-Rights Price Calculator",
+    "url": "/calculators/theoretical-ex-rights-price-calculator.html",
+    "category": "Finance",
+    "keywords": "theoretical ex rights price calculator estimate a share s price after a rights issue from the cum rights price the subscription price and the rights ratio",
+    "description": "Estimate a share’s price after a rights issue from the cum-rights price, the subscription price and the rights ratio."
+  },
+  {
+    "name": "Bonus Share Adjusted Price Calculator",
+    "url": "/calculators/bonus-share-adjusted-price-calculator.html",
+    "category": "Finance",
+    "keywords": "bonus share adjusted price calculator find the share price and number of shares after a bonus issue and see that total holding value is unchanged before market moves",
+    "description": "Find the share price and number of shares after a bonus issue and see that total holding value is unchanged before market moves."
+  },
+  {
+    "name": "Margin Funding Interest Cost Calculator",
+    "url": "/calculators/margin-funding-interest-cost-calculator.html",
+    "category": "Finance",
+    "keywords": "margin funding interest cost calculator calculate the interest cost of buying shares with borrowed money and the return needed just to cover that cost",
+    "description": "Calculate the interest cost of buying shares with borrowed money and the return needed just to cover that cost."
+  },
+  {
+    "name": "Short Sale Profit and Loss Calculator",
+    "url": "/calculators/short-sale-profit-loss-calculator.html",
+    "category": "Finance",
+    "keywords": "short sale profit and loss calculator calculate the profit or loss on a short sale from the sell price buy back price quantity and borrowing cost",
+    "description": "Calculate the profit or loss on a short sale from the sell price, buy-back price, quantity and borrowing cost."
+  },
+  {
+    "name": "Holding Period Annualised Return Calculator",
+    "url": "/calculators/holding-period-annualised-return-calculator.html",
+    "category": "Finance",
+    "keywords": "holding period annualised return calculator convert a total return over any holding period into an annualised return including dividends received",
+    "description": "Convert a total return over any holding period into an annualised return, including dividends received."
+  },
+  {
+    "name": "Share Buyback Impact Calculator",
+    "url": "/calculators/share-buyback-impact-calculator.html",
+    "category": "Finance",
+    "keywords": "share buyback impact calculator estimate how a share buyback changes the number of shares earnings per share and the cash spent holding net income constant",
+    "description": "Estimate how a share buyback changes the number of shares, earnings per share and the cash spent, holding net income constant."
+  },
+  {
+    "name": "Flat to Reducing Balance Interest Rate Calculator",
+    "url": "/calculators/flat-to-reducing-interest-rate-calculator.html",
+    "category": "Finance",
+    "keywords": "flat to reducing balance interest rate calculator convert a quoted flat interest rate into the effective annual reducing balance rate you really pay on an instalment loan",
+    "description": "Convert a quoted flat interest rate into the effective annual reducing-balance rate you really pay on an instalment loan."
+  },
+  {
+    "name": "FD Premature Withdrawal Penalty Calculator",
+    "url": "/calculators/fd-premature-withdrawal-penalty-calculator.html",
+    "category": "Finance",
+    "keywords": "fd premature withdrawal penalty calculator estimate what you receive if you break a fixed deposit early after a penalty reduces the interest rate",
+    "description": "Estimate what you receive if you break a fixed deposit early after a penalty reduces the interest rate."
+  },
+  {
+    "name": "Loan Foreclosure Charge Calculator",
+    "url": "/calculators/loan-foreclosure-charge-calculator.html",
+    "category": "Finance",
+    "keywords": "loan foreclosure charge calculator calculate the charge for closing a loan early and the net interest you save compared with paying all remaining emis",
+    "description": "Calculate the charge for closing a loan early and the net interest you save compared with paying all remaining EMIs."
+  },
+  {
+    "name": "Tier 1 Capital Ratio Calculator",
+    "url": "/calculators/tier-1-capital-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "tier 1 capital ratio calculator calculate a bank s tier 1 capital ratio from tier 1 capital and risk weighted assets and the surplus over a required minimum",
+    "description": "Calculate a bank’s Tier 1 capital ratio from Tier 1 capital and risk-weighted assets, and the surplus over a required minimum."
   }
 ]

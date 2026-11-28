@@ -4,7 +4,7 @@ Measured on the repository main branch, 2026-11-29. Only items marked "verified"
 
 ## A. Website audit
 - HTML files scanned for metadata: 12,246 (8,797 are noindex or lack public metadata by design).
-- Calculator pages in `/calculators/`: 3,982; indexable: 1,672 (the rest are `noindex,follow` thin-content holds).
+- Calculator pages in `/calculators/`: 3,994; indexable: 1,683 (the rest are `noindex,follow` thin-content holds).
 - Fixed in this programme: 828 truncated titles, ~2,886 canonical-duplicate Hindi pages (now noindex), 1,872 one-way hreflang links, 154 hreflang tags on noindex pages, calculator JS errors, GST/factorial edge cases.
 - Tests: 841 of 841 local tests pass; all GitHub Actions workflows green on main (formula tests, site health, SEO metadata, locale coverage, sitemap, Lighthouse, Pages deployment).
 
@@ -12,8 +12,8 @@ Measured on the repository main branch, 2026-11-29. Only items marked "verified"
 | Master-prompt target | Verified today | Gap |
 |---|---|---|
 | Investment calculators ≥ 188 | Savings, Investment & Retirement directory section: 271 tools (includes new position-size, risk-reward, stop-loss, target-price, option-payoff, futures P&L, volatility, Kelly) | Meets the count; quality tiering still applies |
-| Banking calculators ≥ 1,000 | Loans, EMI & Credit: 45 tools after this batch (+4 bank ratios) | ~950 short |
-| Stock-market calculators ≥ 1,000 | Roughly 25 stock-specific tools | ~975 short |
+| Banking calculators ≥ 1,000 | Loans, EMI & Credit: about 52 tools after batches 02–03 | ~950 short |
+| Stock-market calculators ≥ 1,000 | Roughly 30 stock-specific tools | ~975 short |
 | Government calculators | "Government Schemes & Eligibility": 7 tools plus tax/payroll tools | Large gap; needs per-country official sources |
 
 Reaching 1,000 distinct banking and 1,000 distinct stock calculators without duplicates or filler is not realistic from templates. The master prompt itself forbids duplicates and AI filler, so growth has to continue in verified batches (scripts/add-quality-batch-0N.cjs).
