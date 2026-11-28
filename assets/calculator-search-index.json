@@ -27783,5 +27783,89 @@
     "category": "Agriculture & Rural Finance",
     "keywords": "livestock stocking rate calculator calculate animals per hectare and the grazing area available to each animal",
     "description": "Calculate animals per hectare and the grazing area available to each animal."
+  },
+  {
+    "name": "Position Size Calculator",
+    "url": "/calculators/position-size-calculator.html",
+    "category": "Finance",
+    "keywords": "position size calculator work out how many shares or units to buy so that a stop loss exit risks only a fixed percentage of your trading capital",
+    "description": "Work out how many shares or units to buy so that a stop-loss exit risks only a fixed percentage of your trading capital."
+  },
+  {
+    "name": "Risk Reward Ratio Calculator",
+    "url": "/calculators/risk-reward-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "risk reward ratio calculator compare the potential loss and potential gain of a trade and see the win rate needed just to break even",
+    "description": "Compare the potential loss and potential gain of a trade and see the win rate needed just to break even."
+  },
+  {
+    "name": "Stop Loss Price Calculator",
+    "url": "/calculators/stop-loss-price-calculator.html",
+    "category": "Finance",
+    "keywords": "stop loss price calculator find the stop loss price and the money at risk for a long position from the entry price quantity and the percentage loss you will accept",
+    "description": "Find the stop-loss price and the money at risk for a long position from the entry price, quantity and the percentage loss you will accept."
+  },
+  {
+    "name": "Target Price Calculator",
+    "url": "/calculators/target-price-calculator.html",
+    "category": "Finance",
+    "keywords": "target price calculator calculate the price you need to reach a target percentage return along with the profit on your position",
+    "description": "Calculate the price you need to reach a target percentage return, along with the profit on your position."
+  },
+  {
+    "name": "Option Payoff at Expiry Calculator",
+    "url": "/calculators/option-payoff-at-expiry-calculator.html",
+    "category": "Finance",
+    "keywords": "option payoff at expiry calculator compute the profit or loss break even price and maximum loss of a bought call or put option at expiry for a given underlying price",
+    "description": "Compute the profit or loss, break-even price and maximum loss of a bought call or put option at expiry for a given underlying price."
+  },
+  {
+    "name": "Futures Profit and Loss Calculator",
+    "url": "/calculators/futures-profit-loss-calculator.html",
+    "category": "Finance",
+    "keywords": "futures profit and loss calculator calculate the gross profit or loss on a futures trade from the entry price exit price lot size and number of lots for both long and short positions",
+    "description": "Calculate the gross profit or loss on a futures trade from the entry price, exit price, lot size and number of lots, for both long and short positions."
+  },
+  {
+    "name": "Volatility Scaling Calculator",
+    "url": "/calculators/volatility-scaling-calculator.html",
+    "category": "Finance",
+    "keywords": "volatility scaling calculator convert daily volatility to annualised volatility and estimate a one standard deviation price range over your holding period",
+    "description": "Convert daily volatility to annualised volatility and estimate a one-standard-deviation price range over your holding period."
+  },
+  {
+    "name": "Kelly Criterion Calculator",
+    "url": "/calculators/kelly-criterion-calculator.html",
+    "category": "Finance",
+    "keywords": "kelly criterion calculator estimate the fraction of capital the kelly formula suggests risking on a repeated bet from the win probability and the win to loss payoff ratio",
+    "description": "Estimate the fraction of capital the Kelly formula suggests risking on a repeated bet from the win probability and the win-to-loss payoff ratio."
+  },
+  {
+    "name": "Credit Deposit Ratio Calculator",
+    "url": "/calculators/credit-deposit-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "credit deposit ratio calculator calculate a bank s credit deposit ratio and how much headroom remains against a target ratio",
+    "description": "Calculate a bank’s credit-deposit ratio and how much headroom remains against a target ratio."
+  },
+  {
+    "name": "Cost to Income Ratio Calculator",
+    "url": "/calculators/cost-to-income-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "cost to income ratio calculator measure how much of a bank s or business s operating income is consumed by operating costs",
+    "description": "Measure how much of a bank’s or business’s operating income is consumed by operating costs."
+  },
+  {
+    "name": "CASA Ratio Calculator",
+    "url": "/calculators/casa-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "casa ratio calculator calculate a bank s casa ratio the share of deposits held in current and savings accounts",
+    "description": "Calculate a bank’s CASA ratio, the share of deposits held in current and savings accounts."
+  },
+  {
+    "name": "Provision Coverage Ratio Calculator",
+    "url": "/calculators/provision-coverage-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "provision coverage ratio calculator calculate how much of a bank s gross non performing assets is covered by provisions",
+    "description": "Calculate how much of a bank’s gross non-performing assets is covered by provisions."
   }
 ]
