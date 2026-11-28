@@ -41,10 +41,10 @@ test('worked example, date and official sources are visible on the page', () => 
   assert.match(page, /Estimated standard SDLT: £12,500/);
   assert.match(page, /£7,500/);
   assert.match(page, /Rates checked 29 November 2026/);
-  assert.match(page, /https:\\/\\/www\\.gov\\.uk\\/stamp-duty-land-tax\\/residential-property-rates/);
-  assert.match(page, /https:\\/\\/www\\.gov\\.uk\\/guidance\\/stamp-duty-land-tax-relief-for-land-or-property-transactions/);
-  assert.match(page, /https:\\/\\/www\\.gov\\.uk\\/guidance\\/rates-of-stamp-duty-land-tax-for-non-uk-residents/);
-  assert.match(page, /https:\\/\\/www\\.gov\\.uk\\/government\\/publications\\/budget-2026-overview-of-tax-legislation-and-rates-ootlar\\/annex-a-rates-and-allowances/);
+  assert.ok(page.includes('href="https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"'));
+  assert.ok(page.includes('href="https://www.gov.uk/guidance/stamp-duty-land-tax-relief-for-land-or-property-transactions"'));
+  assert.ok(page.includes('href="https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents"'));
+  assert.ok(page.includes('href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances"'));
 });
 
 test('visible FAQs and FAQPage structured data stay aligned', () => {
@@ -58,7 +58,7 @@ test('visible FAQs and FAQPage structured data stay aligned', () => {
 });
 
 test('canonical and indexability signals are preserved', () => {
-  assert.match(page, /<link rel="canonical" href="https:\\/\\/friendlycalculator\\.in\\/calculators\\/uk-stamp-duty-calculator\\.html">/);
-  assert.match(page, /<meta name="robots" content="index,follow">/);
+  assert.ok(page.includes('<link rel="canonical" href="https://friendlycalculator.in/calculators/uk-stamp-duty-calculator.html">'));
+  assert.ok(page.includes('<meta name="robots" content="index,follow">'));
   assert.equal((page.match(/<h1\\b/g) || []).length, 1);
 });
