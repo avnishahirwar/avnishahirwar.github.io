@@ -108,8 +108,11 @@ test('existing localized landing routes have self-canonicals and reciprocal href
     'calculators/percentage-calculator.html'
   ];
   for (const route of routes) {
+    // Percentage hreflang clusters are limited to the curated locale set; other staged locale pages are indexable but stand alone.
+    const clusterLocales = new Set(['hi','de','es','fr','pt','ar','id','bn','ta','ja','ru']);
     const pages = publishedRouteFiles(route).map(file => ({ file, html: read(file) }))
-      .filter(page => !noindex(page.html));
+      .filter(page => !noindex(page.html))
+      .filter(page => route !== 'calculators/percentage-calculator.html' || page.file === route || clusterLocales.has(page.file.split('/')[0]));
     const canonicalByLang = new Map();
     for (const page of pages) {
       const code = lang(page.html);
