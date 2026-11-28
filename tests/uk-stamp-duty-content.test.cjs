@@ -14,8 +14,11 @@ vm.runInNewContext(engineSource, sandbox, { filename: 'assets/country-calculator
 const calculateSDLT = sandbox.module.exports.calculateSDLT;
 
 function getFaqSchema() {
-  const scripts = [...page.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)];
-  const schemas = scripts.map((match) => JSON.parse(match[1]));
+  const scripts = page
+    .split('<script type="application/ld+json">')
+    .slice(1)
+    .map((chunk) => chunk.split('</script>')[0]);
+  const schemas = scripts.map((script) => JSON.parse(script));
   return schemas.find((schema) => schema['@type'] === 'FAQPage');
 }
 
@@ -37,10 +40,10 @@ test('first-time buyer relief is not applied above £500,000', () => {
 });
 
 test('worked example, date and official sources are visible on the page', () => {
-  assert.match(page, /Worked example: £450,000 purchase/);
-  assert.match(page, /Estimated standard SDLT: £12,500/);
-  assert.match(page, /£7,500/);
-  assert.match(page, /Rates checked 29 November 2026/);
+  assert.ok(page.includes('Worked example: £450,000 purchase'));
+  assert.ok(page.includes('Estimated standard SDLT: £12,500'));
+  assert.ok(page.includes('£7,500'));
+  assert.ok(page.includes('Rates checked 29 November 2026'));
   assert.ok(page.includes('href="https://www.gov.uk/stamp-duty-land-tax/residential-property-rates"'));
   assert.ok(page.includes('href="https://www.gov.uk/guidance/stamp-duty-land-tax-relief-for-land-or-property-transactions"'));
   assert.ok(page.includes('href="https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents"'));
@@ -60,5 +63,5 @@ test('visible FAQs and FAQPage structured data stay aligned', () => {
 test('canonical and indexability signals are preserved', () => {
   assert.ok(page.includes('<link rel="canonical" href="https://friendlycalculator.in/calculators/uk-stamp-duty-calculator.html">'));
   assert.ok(page.includes('<meta name="robots" content="index,follow">'));
-  assert.equal((page.match(/<h1\\b/g) || []).length, 1);
+  assert.equal(page.split('<h1').length - 1, 1);
 });
