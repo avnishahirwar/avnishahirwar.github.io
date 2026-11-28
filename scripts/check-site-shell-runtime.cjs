@@ -107,7 +107,7 @@ const inspectPage = async (name, path) => {
       const value = await evaluate(expression);
       if (value && value.readyState === 'complete' && value.headerCount === 1 && value.footerCount === 1 &&
           value.settingsInFooter && value.settingsLastInFooter && value.installInQuickActions &&
-          value.assistantOnPage && value.assistantPosition === 'fixed' && value.shellCssLoaded) return value;
+          value.assistantOnPage && ['fixed', 'static'].includes(value.assistantPosition) && value.shellCssLoaded) return value;
       return null;
     }, 'shared shell on ' + path, 20000);
   } catch (error) {
@@ -127,7 +127,8 @@ const inspectPage = async (name, path) => {
   assert.equal(result.installInQuickActions, true, name + ': Install action is inside Settings');
   assert.equal(result.assistantInQuickActions, false, name + ': Assistant remains outside Settings');
   assert.equal(result.assistantOnPage, true, name + ': Open Assistant remains on the page');
-  assert.equal(result.assistantPosition, 'fixed', name + ': Open Assistant remains a persistent floating action');
+  // The Prime theme deliberately places the assistant launcher in normal flow so it no longer floats over calculator inputs.
+  assert.ok(['fixed', 'static'].includes(result.assistantPosition), name + ': Open Assistant launcher stays available on the page');
   assert.equal(result.hasH1, true, name + ': page H1 remains visible');
   assert.equal(result.allCalculatorsIsPlainLink, true, name + ': All Calculators is a plain link');
   process.stdout.write('PASS ' + name + ' ' + JSON.stringify(result) + '\n');
