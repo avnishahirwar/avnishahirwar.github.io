@@ -773,19 +773,30 @@ test('Hindi Income Tax uses its reviewed localized model while other translated 
 
 test('the ten priority Hindi calculators expose canonical URLs, indexable language alternates, schemas, formula notes and visual results', () => {
   const slugs = ['loan-emi-calculator','home-loan-emi-calculator','car-loan-calculator','personal-loan-eligibility-calculator','sip-calculator','fd-calculator','rd-calculator','ppf-calculator','gst-calculator','income-tax-calculator'];
-  const candidates = ['en','hi','es','fr','pt','ar','id','bn','ta','mr','te'];
+  const supportedLocales = [...new Set(['en', ...require('../config/supported-locale-prefixes.json')])];
   const isNoindex = html => /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(html.slice(0, html.toLowerCase().indexOf('</head>')));
   const sortPairs = pairs => pairs.slice().sort(([a],[b]) => a.localeCompare(b));
   for (const slug of slugs) {
     const html = fs.readFileSync(new URL('../hi/calculators/' + slug + '.html', 'file://' + __filename), 'utf8');
     assert.match(html, /<html[^>]+lang="hi"/, slug + ' is marked Hindi');
     assert.match(html, /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/friendlycalculator\.in\/hi\/calculators\/)[^>]*>/i, slug + ' has a Hindi canonical');
-    const indexable = candidates.filter(locale => {
+    const indexable = supportedLocales.filter(locale => {
       const page = locale === 'en' ? '../calculators/' + slug + '.html' : '../' + locale + '/calculators/' + slug + '.html';
-      const localeHtml = fs.readFileSync(new URL(page, 'file://' + __filename), 'utf8');
-      return !isNoindex(localeHtml);
+      const fileUrl = new URL(page, 'file://' + __filename);
+      if (!fs.existsSync(fileUrl)) return false;
+      const localeHtml = fs.readFileSync(fileUrl, 'utf8');
+      const head = localeHtml.slice(0, localeHtml.toLowerCase().indexOf('</head>'));
+      if (isNoindex(localeHtml)) return false;
+      const declaredLang = (head.match(/<html[^>]+lang=["']([^"']+)["']/i) || [])[1] || locale;
+      if (declaredLang.toLowerCase() !== locale.toLowerCase()) return false;
+      const canonical = (head.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i) || [])[1];
+      const expectedUrl = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html';
+      if (canonical !== expectedUrl) return false;
+      const descriptionTag = (head.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [''])[0];
+      const description = (descriptionTag.match(/\bcontent=["']([^"']*)["']/i) || [])[1] || '';
+      return locale === 'en' || !/^\s*\[[^\]]{2,40}\]\s*/.test(description);
     });
-    const expectedAlternates = [
+    const expectedAlternates = indexable.length < 2 ? [] : [
       ...indexable.map(locale => [locale, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html']),
       ['x-default', 'https://friendlycalculator.in/calculators/' + slug + '.html']
     ];
