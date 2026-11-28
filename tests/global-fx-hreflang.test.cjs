@@ -19,12 +19,12 @@ const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
  if(noindexOf(html))return false;
  const declared=(head.match(/<html[^>]+lang=["']([^"']+)["']/i)||[])[1]||locale;
  if(declared.toLowerCase()!==locale.toLowerCase())return false;
- const canonical=(head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i)||[])[1];
+ const canonical=(head.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)||[])[1];
  const expected=origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route;
  if(canonical!==expected)return false;
- const descriptionTag=(head.match(/<meta\\b[^>]*\\bname=["']description["'][^>]*>/i)||[''])[0];
- const description=(descriptionTag.match(/\\bcontent=["']([^"']*)["']/i)||[])[1]||'';
- return locale==='en'||!/^\\s*\\[[^\\]]{2,40}\\]\\s*/.test(description);
+ const descriptionTag=(head.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i)||[''])[0];
+ const description=(descriptionTag.match(/\bcontent=["']([^"']*)["']/i)||[])[1]||'';
+ return locale==='en'||!/^\s*\[[^\]]{2,40}\]\s*/.test(description);
 });
 const expectedPairs=(locales,route)=>locales.length<2?[]:[
  ...locales.map(locale=>[locale,origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route]),
