@@ -21,7 +21,7 @@ const IGNORE = new Set([
   '.git', '.github', 'node_modules', 'tests', 'vendor', '_site',
   'admin', 'avnish-ai', 'artifacts'
 ]);
-const FALLBACK_LOCALES = new Set(require(path.join(ROOT, 'config/supported-locale-prefixes.json')));
+const FALLBACK_LOCALES = new Set(require(path.join(ROOT, 'config/language-catalogue.json')).locales.map(locale => locale.code));
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
