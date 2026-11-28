@@ -109,12 +109,14 @@ test('normalizer rebuilds reciprocal language groups and preserves noindex/canon
   assert.doesNotMatch(es, /hreflang=/);
   assert.match(es, /rel="canonical"/);
   assert.match(ukHome, /lang="en-GB"/);
-  assert.doesNotMatch(ukHome, /hreflang=/);
+  assert.match(ukHome, /hreflang="en-GB"/, 'the regional UK hub has a self-referencing regional alternate');
+  assert.doesNotMatch(ukHome, /hreflang="x-default"/, 'a singleton regional page is not the default-language target');
   assert.match(ukTool, /lang="uk"/);
   assert.doesNotMatch(ukTool, /hreflang=/);
   assert.match(faPlaceholder, /\[فارسی\]/);
   assert.doesNotMatch(faPlaceholder, /hreflang=/);
-  assert.doesNotMatch(usMortgage, /hreflang=/);
+  assert.match(usMortgage, /hreflang="en-US"/, 'the US mortgage page keeps its canonical BCP 47 regional tag');
+  assert.doesNotMatch(usMortgage, /hreflang="x-default"/);
   assert.match(enFallback, /hreflang="uk"/);
   assert.match(ukFallbackPage, /hreflang="en"/);
   assert.match(ukFallbackPage, /hreflang="x-default"/);
