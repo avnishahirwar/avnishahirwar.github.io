@@ -229,6 +229,25 @@ test('owner-designated permanent website features are protected from accidental 
 });
 
  
+test('shared Header More menu includes all requested subject category destinations', () => {
+  const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
+  const categories=[
+    ["Economics","economic-calculators.html"],
+    ["Insurance","insurance-calculators.html"],
+    ["Agriculture","agriculture-calculators.html"],
+    ["International","/international/"],
+    ["Mathematics","math-calculators.html"],
+    ["Physics","physics-calculators.html"],
+    ["Chemistry","chemistry-calculators.html"],
+    ["Biology","biology-calculators.html"],
+    ["Science","science-calculators.html"]
+  ];
+  for(const [label,destination] of categories){
+    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
+  }
+  assert.match(shell,/\.fc-more-navigation/);
+});
+
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3]]"));
