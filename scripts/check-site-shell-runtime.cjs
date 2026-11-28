@@ -128,6 +128,7 @@ const inspectPage = async (name, path) => {
   assert.equal(result.installInQuickActions, true, name + ': Install action is inside Settings');
   assert.equal(result.assistantInQuickActions, false, name + ': Assistant remains outside Settings');
   assert.equal(result.assistantOnPage, true, name + ': Open Assistant remains on the page');
+  // The Prime theme deliberately places the assistant launcher in normal flow so it no longer floats over calculator inputs.
   assert.equal(result.assistantOutsideSettings, true, name + ': Open Assistant stays outside the Settings panel');
   assert.equal(result.assistantPosition, 'static', name + ': Open Assistant stays in page flow and does not cover calculator inputs');
   assert.equal(result.hasH1, true, name + ': page H1 remains visible');
