@@ -601,7 +601,7 @@ function runExtraCalculator(slug, values) {
 }
 
 function extraResultNumber(html, label) {
-  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escaped = label.replace(/[.*+?^${}()|[\]\]/g, '\\$&');
   const match = html.match(new RegExp('<span>' + escaped + '</span><strong>₹([0-9,]+(?:\.[0-9]+)?)</strong>'));
   assert.ok(match, 'Missing currency result row: ' + label);
   return Number(match[1].replace(/,/g, ''));
@@ -789,12 +789,12 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
       if (isNoindex(localeHtml)) return false;
       const declaredLang = (head.match(/<html[^>]+lang=["']([^"']+)["']/i) || [])[1] || locale;
       if (declaredLang.toLowerCase() !== locale.toLowerCase()) return false;
-      const canonical = (head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i) || [])[1];
+      const canonical = (head.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i) || [])[1];
       const expectedUrl = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html';
       if (canonical !== expectedUrl) return false;
-      const description = (head.match(/<meta\\b[^>]*\\bname=["']description["'][^>]*>/i) || [''])[0];
-      const descriptionText = (description.match(/\\bcontent=["']([^"']*)["']/i) || [])[1] || '';
-      return locale === 'en' || !/^\\s*\\[[^\\]]{2,40}\\]\\s*/.test(descriptionText);
+      const description = (head.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [''])[0];
+      const descriptionText = (description.match(/\bcontent=["']([^"']*)["']/i) || [])[1] || '';
+      return locale === 'en' || !/^\s*\[[^\]]{2,40}\]\s*/.test(descriptionText);
     });
     const expectedAlternates = indexable.length < 2 ? [] : [
       ...indexable.map(locale => [locale, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html']),
