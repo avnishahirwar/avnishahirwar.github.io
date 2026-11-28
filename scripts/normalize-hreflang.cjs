@@ -62,11 +62,21 @@ function canonicalOf(html) {
     return null;
   }
 }
+function normalizeLanguageTag(value) {
+  const tag = String(value || '').trim();
+  if (!tag) return 'en';
+  try {
+    // Canonical BCP 47 casing: language lower-case, script title-case, region upper-case.
+    return Intl.getCanonicalLocales(tag)[0] || tag.toLowerCase();
+  } catch {
+    return tag.toLowerCase();
+  }
+}
 function langOf(html, relative) {
   const match = html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i);
-  if (match) return match[1].trim().toLowerCase();
+  if (match) return normalizeLanguageTag(match[1]);
   const first = relative.split('/')[0].toLowerCase();
-  return FALLBACK_LOCALES.has(first) ? first : 'en';
+  return FALLBACK_LOCALES.has(first) ? normalizeLanguageTag(first) : 'en';
 }
 function hasUntranslatedLocalePlaceholder(html) {
   const head = headOf(html);
@@ -112,7 +122,9 @@ function renderTags(entries) {
   );
   const english = ordered.find(entry => entry.lang === 'en') ||
     ordered.find(entry => entry.lang.startsWith('en-'));
-  if (english) tags.push('<link rel="alternate" hreflang="x-default" href="' + english.canonical + '">');
+  if (english && ordered.length > 1) {
+    tags.push('<link rel="alternate" hreflang="x-default" href="' + english.canonical + '">');
+  }
   return tags;
 }
 
@@ -167,6 +179,11 @@ function build() {
   for (const [key, entries] of groups) {
     if (entries.length < 2) {
       stats.singleLanguagePages += entries.length;
+      // Region-scoped pages (for example en-US and en-GB) still need a
+      // self-referencing hreflang when no second regional page exists.
+      if (entries.length === 1 && entries[0].lang.includes('-')) {
+        validGroups.set(key, entries);
+      }
       continue;
     }
     const langs = entries.map(entry => entry.lang);
