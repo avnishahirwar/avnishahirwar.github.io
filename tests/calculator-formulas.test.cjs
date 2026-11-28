@@ -780,16 +780,23 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
     const html = fs.readFileSync(new URL('../hi/calculators/' + slug + '.html', 'file://' + __filename), 'utf8');
     assert.match(html, /<html[^>]+lang="hi"/, slug + ' is marked Hindi');
     assert.match(html, /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/friendlycalculator\.in\/hi\/calculators\/)[^>]*>/i, slug + ' has a Hindi canonical');
-    const candidates = supportedLocales.filter(locale => {
+    const indexable = supportedLocales.filter(locale => {
       const page = locale === 'en' ? '../calculators/' + slug + '.html' : '../' + locale + '/calculators/' + slug + '.html';
-      return fs.existsSync(new URL(page, 'file://' + __filename));
+      const fileUrl = new URL(page, 'file://' + __filename);
+      if (!fs.existsSync(fileUrl)) return false;
+      const localeHtml = fs.readFileSync(fileUrl, 'utf8');
+      const head = localeHtml.slice(0, localeHtml.toLowerCase().indexOf('</head>'));
+      if (isNoindex(localeHtml)) return false;
+      const declaredLang = (head.match(/<html[^>]+lang=["']([^"']+)["']/i) || [])[1] || locale;
+      if (declaredLang.toLowerCase() !== locale.toLowerCase()) return false;
+      const canonical = (head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i) || [])[1];
+      const expectedUrl = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html';
+      if (canonical !== expectedUrl) return false;
+      const description = (head.match(/<meta\\b[^>]*\\bname=["']description["'][^>]*>/i) || [''])[0];
+      const descriptionText = (description.match(/\\bcontent=["']([^"']*)["']/i) || [])[1] || '';
+      return locale === 'en' || !/^\\s*\\[[^\\]]{2,40}\\]\\s*/.test(descriptionText);
     });
-    const indexable = candidates.filter(locale => {
-      const page = locale === 'en' ? '../calculators/' + slug + '.html' : '../' + locale + '/calculators/' + slug + '.html';
-      const localeHtml = fs.readFileSync(new URL(page, 'file://' + __filename), 'utf8');
-      return !isNoindex(localeHtml);
-    });
-    const expectedAlternates = [
+    const expectedAlternates = indexable.length < 2 ? [] : [
       ...indexable.map(locale => [locale, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html']),
       ['x-default', 'https://friendlycalculator.in/calculators/' + slug + '.html']
     ];
