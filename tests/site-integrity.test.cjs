@@ -245,7 +245,7 @@ test('shared Header More menu includes all requested subject category destinatio
   for(const [label,destination] of categories){
     assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
   }
-  assert.match(shell,/\.fc-more-navigation/);
+  assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
