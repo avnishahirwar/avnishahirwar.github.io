@@ -27,7 +27,7 @@ test('normalizer rebuilds reciprocal language groups and preserves noindex/canon
   fs.copyFileSync(sourceScript, script);
   const configDir = path.join(fixture, 'config');
   fs.mkdirSync(configDir, {recursive: true});
-  fs.copyFileSync(path.join(repoRoot, 'config/language-catalogue.json'), path.join(configDir, 'supported-locale-prefixes.json'));
+  fs.copyFileSync(path.join(repoRoot, 'config/language-catalogue.json'), path.join(configDir, 'language-catalogue.json'));
 
   const english = '<!doctype html><html lang="en"><head>' +
     '<link rel="canonical" href="https://friendlycalculator.in/calculators/demo.html">' +
@@ -135,7 +135,7 @@ test('normalizer dry run reports required changes but does not mutate files', t 
   fs.copyFileSync(sourceScript, script);
   const configDir = path.join(fixture, 'config');
   fs.mkdirSync(configDir, {recursive: true});
-  fs.copyFileSync(path.join(repoRoot, 'config/language-catalogue.json'), path.join(configDir, 'supported-locale-prefixes.json'));
+  fs.copyFileSync(path.join(repoRoot, 'config/language-catalogue.json'), path.join(configDir, 'language-catalogue.json'));
   const html = '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/"><link rel="alternate" hreflang="fr" href="https://friendlycalculator.in/fr/index.html"></head><body></body></html>';
   const file = write(fixture, 'index.html', html);
   const dry = spawnSync(process.execPath, [script], { cwd: fixture, encoding: 'utf8' });
