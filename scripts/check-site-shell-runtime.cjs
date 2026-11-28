@@ -91,6 +91,7 @@ const expression = [
   '  installInQuickActions: !!quick && !!install && quick.contains(install),',
   '  assistantInQuickActions: !!quick && !!assistant && quick.contains(assistant),',
   '  assistantOnPage: !!assistant && document.body.contains(assistant) && !(quick && quick.contains(assistant)),',
+  '  assistantOutsideSettings: !!assistant && !assistant.closest("#fc-display-panel"),',
   '  assistantPosition: assistantStyle && assistantStyle.position,',
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
@@ -107,7 +108,7 @@ const inspectPage = async (name, path) => {
       const value = await evaluate(expression);
       if (value && value.readyState === 'complete' && value.headerCount === 1 && value.footerCount === 1 &&
           value.settingsInFooter && value.settingsLastInFooter && value.installInQuickActions &&
-          value.assistantOnPage && ['fixed', 'static'].includes(value.assistantPosition) && value.shellCssLoaded) return value;
+          value.assistantOnPage && value.assistantOutsideSettings && value.assistantPosition === 'static' && value.shellCssLoaded) return value;
       return null;
     }, 'shared shell on ' + path, 20000);
   } catch (error) {
@@ -128,7 +129,8 @@ const inspectPage = async (name, path) => {
   assert.equal(result.assistantInQuickActions, false, name + ': Assistant remains outside Settings');
   assert.equal(result.assistantOnPage, true, name + ': Open Assistant remains on the page');
   // The Prime theme deliberately places the assistant launcher in normal flow so it no longer floats over calculator inputs.
-  assert.ok(['fixed', 'static'].includes(result.assistantPosition), name + ': Open Assistant launcher stays available on the page');
+  assert.equal(result.assistantOutsideSettings, true, name + ': Open Assistant stays outside the Settings panel');
+  assert.equal(result.assistantPosition, 'static', name + ': Open Assistant stays in page flow and does not cover calculator inputs');
   assert.equal(result.hasH1, true, name + ': page H1 remains visible');
   assert.equal(result.allCalculatorsIsPlainLink, true, name + ': All Calculators is a plain link');
   process.stdout.write('PASS ' + name + ' ' + JSON.stringify(result) + '\n');
