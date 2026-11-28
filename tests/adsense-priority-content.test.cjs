@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
 
 function faqData(html, label) {
-  const scripts = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)];
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   const parsed = scripts.map(match => JSON.parse(match[1]));
   const faq = parsed.find(item => item['@type'] === 'FAQPage');
   assert.ok(faq, label + ' must publish FAQPage data for its visible FAQ section');
@@ -15,7 +15,7 @@ function faqData(html, label) {
 }
 
 function visibleFaqs(html) {
-  return [...html.matchAll(/<summary[^>]*>([\\s\\S]*?)<\\/summary>/gi)]
+  return [...html.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/gi)]
     .map(match => match[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim());
 }
 
