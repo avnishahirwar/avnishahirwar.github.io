@@ -58,6 +58,8 @@ jobs:
         run: node --test tests/insurance-premium-calculator.test.cjs
       - name: Validate graphing calculator
         run: node --test tests/graphing-calculator.test.cjs
+      - name: Validate 29 November editorial batch and frequency calculator
+        run: node --test tests/daily-editorial-2026-11-29.test.cjs
       - name: Validate property calculators and embeds
         run: node --test tests/property-tools.test.cjs
       - name: Validate SEO consolidation and sitemap exclusions
