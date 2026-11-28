@@ -48,7 +48,11 @@ test('primary navigation follows category order and exposes the international hu
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3]]"));
   assert.ok(shell.includes("const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']]"));
-  assert.ok(shell.includes('const moreLinks=[links[1],...productLinks,[nav.global,globalCalculatorsUrl],links[4],links[5]'));
+  assert.ok(shell.includes("const moreCategoryLinks=["));
+  for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
+    assert.ok(shell.includes("['"+category+"'"),category+" must be included in More navigation");
+  }
+  assert.ok(shell.includes('...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
