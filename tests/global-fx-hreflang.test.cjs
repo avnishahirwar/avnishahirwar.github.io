@@ -6,6 +6,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
 const origin='https://friendlycalculator.in';
 const locales=['hi','es','fr','pt','ar','id','bn','ta'];
+const supportedLocales=[...new Set(['en',...require('../config/supported-locale-prefixes.json')])];
 const headOf=html=>html.slice(0,html.toLowerCase().indexOf('</head>'));
 const noindexOf=html=>/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(headOf(html));
 const alternatesOf=html=>[...headOf(html).matchAll(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']([^"']+)["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)].map(m=>[m[1],m[2]]);
@@ -29,15 +30,17 @@ test('all existing localized currency converters load the shared reference-rate 
  }
 });
 
-test('English currency converter and German page carry no hreflang cross-links',()=>{
+test('English and German currency converter pages share a complete reciprocal hreflang cluster',()=>{
  const route='currency-converter-calculator.html';
- const english=fs.readFileSync(pageFor('en',route),'utf8');
- const german=fs.readFileSync(pageFor('de',route),'utf8');
- assert.ok(!noindexOf(german),'German currency page is indexable');
- assert.deepEqual(alternatesOf(german),[],'German page does not carry hreflang yet');
- assert.doesNotMatch(english,/hreflang="de"/,'English page does not target German until reciprocal hreflang exists');
- assert.match(english,/hreflang="x-default"/);
- for(const html of [english,german]) assert.match(html,/\/assets\/currency-converter-live\.js/);
+ const candidates=supportedLocales.filter(locale=>fs.existsSync(pageFor(locale,route)));
+ const expected=expectedPairs(indexableLocales(candidates,route),route);
+ for(const locale of candidates){
+  const html=fs.readFileSync(pageFor(locale,route),'utf8');
+  const actual=alternatesOf(html);
+  if(noindexOf(html)) assert.deepEqual(actual,[],locale+' noindex page must not carry hreflang');
+  else assert.deepEqual(sorted(actual),sorted(expected),locale+' currency converter hreflang cluster');
+  assert.match(html,/\/assets\/currency-converter-live\.js/);
+ }
 });
 
 test('shared FX client uses free reference rates and preserves a manual fallback',()=>{
@@ -55,7 +58,7 @@ test('generated sitemap check includes hreflang clusters',()=>{
 
 test('percentage calculator hreflang cluster contains only indexable published language pages',()=>{
  const route='percentage-calculator.html';
- const candidates=['en','hi','de','es','fr','pt','ar','id','bn','ta','ja','ru'];
+ const candidates=supportedLocales.filter(locale=>fs.existsSync(pageFor(locale,route)));
  const expected=expectedPairs(indexableLocales(candidates,route),route);
  for(const locale of candidates){
   const file=pageFor(locale,route);
@@ -69,7 +72,7 @@ test('percentage calculator hreflang cluster contains only indexable published l
 
 test('simple-interest English and Bengali hreflang alternates match indexable published translations',()=>{
  const route='simple-interest-calculator.html';
- const candidates=['en','bn','ar','es','fr','hi','id','pt','ta'];
+ const candidates=supportedLocales.filter(locale=>fs.existsSync(pageFor(locale,route)));
  const expected=expectedPairs(indexableLocales(candidates,route),route);
  for(const locale of ['en','bn']){
   const file=pageFor(locale,route);
@@ -87,10 +90,8 @@ test('priority calculator hreflang clusters are complete and reciprocal across i
   'discount-calculator.html',
   'ppf-calculator.html'
  ];
- const baseLocales=['en','hi','es','fr','pt','ar','id','bn','ta'];
- const expandedLocales=[...baseLocales,'de','ja','ru','vi','te','gu','kn'];
  for(const route of routes){
-  const candidates=route==='basic-calculator.html'?expandedLocales:baseLocales;
+  const candidates=supportedLocales.filter(locale=>fs.existsSync(pageFor(locale,route)));
   const expected=expectedPairs(indexableLocales(candidates,route),route);
   for(const locale of candidates){
    const file=pageFor(locale,route);
