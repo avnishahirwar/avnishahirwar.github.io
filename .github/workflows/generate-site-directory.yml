@@ -50,8 +50,15 @@ jobs:
         with:
           node-version: 20
       - run: node --check scripts/build-site-directory.cjs
-      - run: node scripts/build-site-directory.cjs --check
-      - run: node scripts/sync-calculator-counts.cjs --check
+      - name: Rebuild all generated directory and count outputs for validation
+        run: |
+          node scripts/build-site-directory.cjs
+          node scripts/generate-physics-calculator-directory.cjs
+          node scripts/sync-calculator-counts.cjs
+          node scripts/normalize-hreflang.cjs --write
+          node scripts/normalize-hreflang.cjs --check
+      - name: Confirm generated outputs match the checked-in branch
+        run: git diff --exit-code
 
   generate:
     runs-on: ubuntu-latest
@@ -70,6 +77,10 @@ jobs:
         run: node scripts/generate-physics-calculator-directory.cjs
       - name: Synchronize homepage and catalogue counters
         run: node scripts/sync-calculator-counts.cjs
+      - name: Reconcile hreflang after generated directory changes
+        run: |
+          node scripts/normalize-hreflang.cjs --write
+          node scripts/normalize-hreflang.cjs --check
       - name: Commit the regenerated directory when changed
         run: |
           git config user.name "github-actions[bot]"
