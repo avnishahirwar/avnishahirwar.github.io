@@ -48,6 +48,8 @@ jobs:
         run: node --test tests/sector-calculators.test.cjs
       - name: Validate calculator formulas
         run: node --test tests/calculator-formulas.test.cjs
+      - name: Validate UK Stamp Duty Land Tax worked example and rate content
+        run: node --test tests/uk-stamp-duty-content.test.cjs
       - name: Validate international calculator formulas
         run: node --test tests/international-calculators.test.cjs
       - name: Validate worldwide mortgage calculator coverage and formulas
