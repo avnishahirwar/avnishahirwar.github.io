@@ -240,20 +240,21 @@ test('Prime theme improves responsive calculator composition without hiding the 
 test('homepage reserves space for deferred Top 20 widgets and their responsive panels', () => {
   const styles=fs.readFileSync(path.join(root,'assets/home-top20.css'),'utf8');
   const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  assert.match(styles,/\.home-top20 \\[data-top20\\][\\s\\S]*min-height:280px/);
-  assert.match(styles,/\.home-top20 \\[data-world20\\][\\s\\S]*min-height:280px/);
-  assert.match(styles,/@media\\(max-width:700px\\)[\\s\\S]*\.home-top20 \\[data-top20\\][\\s\\S]*min-height:600px/);
-  assert.match(home,/<div data-top20><\\/div>/);
-  assert.match(home,/<div data-world20><\\/div>/);
+  assert.match(styles, /\.home-top20 \[data-top20\][\s\S]*min-height:280px/);
+  assert.match(styles, /\.home-top20 \[data-world20\][\s\S]*min-height:280px/);
+  assert.match(styles, /@media\(max-width:700px\)[\s\S]*\.home-top20 \[data-top20\][\s\S]*min-height:600px/);
+  assert.match(home, /<div data-top20><\/div>/);
+  assert.match(home, /<div data-world20><\/div>/);
 });
 
 test('homepage and generated directory reserve the brand illustration intrinsic ratio', () => {
   const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const generator=fs.readFileSync(path.join(root,'scripts/build-site-directory.cjs'),'utf8');
-  assert.match(home,/\.fc-brand-visual img\\{[^}]*aspect-ratio:1200 \\/ 630/);
-  assert.match(generator,/\.fc-brand-visual img\\{[^}]*aspect-ratio:1200 \\/ 630/);
-  assert.match(generator,/width=\\"1200\\" height=\\"630\\"/);
+  assert.match(home, /\.fc-brand-visual img\{[^}]*aspect-ratio:1200 \/ 630/);
+  assert.match(generator, /\.fc-brand-visual img\{[^}]*aspect-ratio:1200 \/ 630/);
+  assert.match(generator, /width="1200" height="630"/);
 });
+
 
 test('shared Header More menu includes all requested subject category destinations', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
