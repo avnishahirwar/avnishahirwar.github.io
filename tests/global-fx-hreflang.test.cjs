@@ -13,9 +13,20 @@ const alternatesOf=html=>[...headOf(html).matchAll(/<link\b(?=[^>]*\brel=["']alt
 const pageFor=(locale,route)=>path.join(root,locale==='en'?'':locale,'calculators',route);
 const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
  const file=pageFor(locale,route);
- return fs.existsSync(file)&&!noindexOf(fs.readFileSync(file,'utf8'));
+ if(!fs.existsSync(file))return false;
+ const html=fs.readFileSync(file,'utf8');
+ const head=headOf(html);
+ if(noindexOf(html))return false;
+ const declared=(head.match(/<html[^>]+lang=["']([^"']+)["']/i)||[])[1]||locale;
+ if(declared.toLowerCase()!==locale.toLowerCase())return false;
+ const canonical=(head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i)||[])[1];
+ const expected=origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route;
+ if(canonical!==expected)return false;
+ const descriptionTag=(head.match(/<meta\\b[^>]*\\bname=["']description["'][^>]*>/i)||[''])[0];
+ const description=(descriptionTag.match(/\\bcontent=["']([^"']*)["']/i)||[])[1]||'';
+ return locale==='en'||!/^\\s*\\[[^\\]]{2,40}\\]\\s*/.test(description);
 });
-const expectedPairs=(locales,route)=>[
+const expectedPairs=(locales,route)=>locales.length<2?[]:[
  ...locales.map(locale=>[locale,origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route]),
  ['x-default',origin+'/calculators/'+route]
 ];
