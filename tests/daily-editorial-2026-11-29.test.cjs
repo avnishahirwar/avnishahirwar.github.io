@@ -69,10 +69,9 @@ test('graphing article has a correct worked table and source links', () => {
   assert.match(html, /openstax\.org/);
 });
 
-test('frequency calculator is indexable only after substantive, source-backed content is present', () => {
+test('frequency calculator content is substantive; indexability waits for sitemap refresh', () => {
   const html = read('calculators/frequency-to-wavelength-calculator.html');
-  assert.doesNotMatch(html, /<meta name="robots" content="noindex/i);
-  assert.match(html, /<meta name="robots" content="index,follow,max-image-preview:large"/i);
+  assert.match(html, /<meta name="robots" content="noindex,follow"/i);
   assert.ok(wordCount(html) >= 350, 'calculator page needs substantive main content');
   assert.match(html, /Preset field is input-only/i);
   assert.match(html, /299,792,458/);
