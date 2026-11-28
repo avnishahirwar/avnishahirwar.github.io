@@ -231,10 +231,10 @@ test('owner-designated permanent website features are protected from accidental 
  
 test('Prime theme improves responsive calculator composition without hiding the assistant launcher', () => {
   const css=fs.readFileSync(path.join(root,'assets/prime-theme.css'),'utf8');
-  assert.match(css,/body main\\.wrap > \\.hero/);
-  assert.match(css,/body main\\.wrap > \\.panel/);
-  assert.match(css,/body main\\.wrap \\.fields\\{grid-template-columns:minmax\\(0,1fr\\);gap:13px\\}/);
-  assert.match(css,/#fc-ai-lazy-launch\\{\\s*position:static!important;/);
+  assert.match(css,/body main\.wrap > \.hero/);
+  assert.match(css,/body main\.wrap > \.panel/);
+  assert.match(css,/body main\.wrap \.fields\{grid-template-columns:minmax\(0,1fr\);gap:13px\}/);
+  assert.match(css,/#fc-ai-lazy-launch\{\s*position:static!important;/);
 });
 
 test('shared Header More menu includes all requested subject category destinations', () => {
