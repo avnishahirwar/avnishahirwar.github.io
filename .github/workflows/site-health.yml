@@ -54,6 +54,8 @@ jobs:
         run: node --test tests/calculator-formulas.test.cjs
       - name: Validate international calculator formulas
         run: node --test tests/international-calculators.test.cjs
+      - name: Validate UK mortgage repayment examples and tax references
+        run: node --test tests/uk-mortgage-repayment-calculator.test.cjs
       - name: Validate worldwide mortgage calculator coverage and formulas
         run: node --test tests/worldwide-mortgage-calculator.test.cjs
       - name: Validate secondary mortgage calculators

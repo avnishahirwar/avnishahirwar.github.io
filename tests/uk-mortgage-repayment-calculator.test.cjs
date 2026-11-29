@@ -1,0 +1,112 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { calculateUKMortgage } = require('../assets/global-mortgage-calculators.js');
+
+const page = fs.readFileSync(
+  path.join(__dirname, '..', 'international', 'uk-mortgage-calculator.html'),
+  'utf8',
+);
+
+function closeTo(actual, expected, tolerance = 0.0001) {
+  assert.ok(
+    Math.abs(actual - expected) <= tolerance,
+    `Expected ${actual} to be within ${tolerance} of ${expected}`,
+  );
+}
+
+test('UK mortgage worked example matches the calculator formula', () => {
+  const result = calculateUKMortgage({
+    propertyPrice: 300000,
+    deposit: 60000,
+    annualInterestRate: 4.5,
+    termYears: 25,
+  });
+
+  closeTo(result.principal, 240000);
+  closeTo(result.monthlyPrincipalAndInterest, 1333.997947108789, 0.000001);
+  closeTo(result.totalInterest, 160199.3841326367, 0.00001);
+  closeTo(result.loanToValue, 80);
+  assert.match(page, /about £1,334 per month/);
+  assert.match(page, /about £160,199/);
+});
+
+test('published 20-, 25- and 30-year comparison examples match formula output', () => {
+  const fixtures = [
+    { years: 20, monthly: 1265.30, interest: 103671.70 },
+    { years: 25, monthly: 1111.66, interest: 133499.49 },
+    { years: 30, monthly: 1013.37, interest: 164813.42 },
+  ];
+
+  for (const fixture of fixtures) {
+    const result = calculateUKMortgage({
+      propertyPrice: 200000,
+      deposit: 0,
+      annualInterestRate: 4.5,
+      termYears: fixture.years,
+    });
+    closeTo(Number(result.monthlyPrincipalAndInterest.toFixed(2)), fixture.monthly, 0.001);
+    closeTo(Number(result.totalInterest.toFixed(2)), fixture.interest, 0.001);
+    assert.ok(result.totalInterest > 0);
+  }
+
+  for (const fixture of fixtures) {
+    assert.ok(page.includes(`£${fixture.monthly.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`));
+    assert.ok(page.includes(`£${fixture.interest.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`));
+  }
+});
+
+test('UK mortgage calculator handles a zero-interest repayment correctly', () => {
+  const result = calculateUKMortgage({
+    propertyPrice: 12000,
+    deposit: 0,
+    annualInterestRate: 0,
+    termYears: 1,
+  });
+
+  assert.equal(result.months, 12);
+  assert.equal(result.monthlyPrincipalAndInterest, 1000);
+  assert.equal(result.totalPayments, 12000);
+  assert.equal(result.totalInterest, 0);
+});
+
+test('UK mortgage calculator rejects impossible or unsupported inputs', () => {
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 0, deposit: 0, annualInterestRate: 4.5, termYears: 25,
+  }), /positive property price/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: 200000, annualInterestRate: 4.5, termYears: 25,
+  }), /less than the positive property price/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: -1, annualInterestRate: 4.5, termYears: 25,
+  }), /Deposit must be a finite non-negative number/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: 0, annualInterestRate: -0.1, termYears: 25,
+  }), /Annual interest rate must be a finite non-negative number/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: 0, annualInterestRate: 100.1, termYears: 25,
+  }), /must not exceed 100%/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: 0, annualInterestRate: 4.5, termYears: 0,
+  }), /whole loan term from 1 to 50 years/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: 0, annualInterestRate: 4.5, termYears: 25.5,
+  }), /whole loan term from 1 to 50 years/);
+  assert.throws(() => calculateUKMortgage({
+    propertyPrice: 200000, deposit: 0, annualInterestRate: 4.5, termYears: 51,
+  }), /whole loan term from 1 to 50 years/);
+});
+
+test('UK mortgage page cites the correct national property transaction tax authorities', () => {
+  assert.match(page, /id="uk-property-tax"/);
+  assert.match(page, /https:\/\/www\.gov\.uk\/stamp-duty-land-tax/);
+  assert.match(page, /https:\/\/revenue\.scot\/taxes\/land-buildings-transaction-tax/);
+  assert.match(page, /https:\/\/www\.gov\.wales\/land-transaction-tax-rates-and-bands/);
+  assert.match(page, /England and Northern Ireland/);
+  assert.match(page, /Land and Buildings Transaction Tax \(LBTT\) applies in Scotland/);
+  assert.match(page, /Land Transaction Tax \(LTT\) applies in Wales/);
+  assert.match(page, /href="#uk-property-tax"/);
+  assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\/uk-mortgage-calculator\.html"/);
+  assert.doesNotMatch(page, /\\n/);
+});
