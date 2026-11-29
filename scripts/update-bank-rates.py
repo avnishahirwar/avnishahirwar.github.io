@@ -21,6 +21,10 @@ SOURCES = [
     {"bank": "Axis Bank", "product": "RD", "url": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates"},
     {"bank": "HDFC Bank", "product": "FD", "url": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate"},
     {"bank": "Punjab National Bank", "product": "FD", "url": "https://pnb.bank.in/Interest-Rates-Deposit.html"},
+    {"bank": "State Bank of India", "product": "Savings", "url": "https://sbi.bank.in/web/interest-rates/savings-bank-deposits"},
+    {"bank": "ICICI Bank", "product": "Savings", "url": "https://www.icici.bank.in/personal-banking/accounts/savings-account/interest-rates"},
+    {"bank": "HDFC Bank", "product": "Savings", "url": "https://www.hdfc.bank.in/savings-account/savings-interest-rate"},
+    {"bank": "Axis Bank", "product": "Savings", "url": "https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate"},
 ]
 RBI_URL = "https://rbi.org.in/home.aspx"
 TENURE_RE = re.compile(r"(?:\b\d+\s*(?:(?:to|-|–|—)\s*)?\d*\s*(?:days?|months?|years?|weeks?)\b|\b\d+\s*(?:days?|months?|years?)\b|\b\d+\s*(?:years?|months?)\s*\d*\s*days?\b)", re.I)
@@ -154,6 +158,60 @@ def cell_rate(row, index):
     return rate if 0 < rate <= 20 else None
 
 
+def parse_savings_rates(html, bank, url):
+    """Extract only explicit domestic savings-account balance/rate rows."""
+    parser = TableParser()
+    parser.feed(html)
+    page_text = extract_text(html)
+    page_date = effective_date(page_text)
+    records = []
+    for table in parser.tables:
+        table_text = " ".join(cell["text"] for row in table for cell in row).lower()
+        if not re.search(r"savings", table_text) and not re.search(r"savings", page_text, re.I):
+            continue
+        for row in table:
+            if len(row) < 2:
+                continue
+            balance_label = clean(row[0]["text"])
+            if not re.search(
+                r"(?:across all account balances|less than.*crores?|balance.*(?:all|below|less)|below.*crores?)",
+                balance_label, re.I
+            ):
+                continue
+            rate = next((cell_rate(row, i) for i in range(1, len(row)) if cell_rate(row, i) is not None), None)
+            if rate is None:
+                continue
+            records.append({
+                "bank": bank,
+                "product": "Savings",
+                "tenure": balance_label,
+                "general_rate": rate,
+                "senior_rate": None,
+                "source": url,
+                "effective_date": page_date,
+            })
+    # Some official pages surface the rate as a single text statement rather
+    # than a proper HTML table. Accept only explicit balance labels and rates.
+    if not records:
+        patterns = [
+            r"(?:across all account balances|across all balances)\s*[:|]?\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
+            r"less than\s*(?:₹|rs\.?)?\s*2,000\s*crores?\s*[:|]?\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, page_text, re.I)
+            if match:
+                label = "Less than ₹2,000 Crores" if "2,000" in pattern else "Across all account balances"
+                records.append({
+                    "bank": bank, "product": "Savings", "tenure": label,
+                    "general_rate": float(match.group(1)), "senior_rate": None,
+                    "source": url, "effective_date": page_date,
+                })
+    unique = {}
+    for item in records:
+        unique.setdefault(item["tenure"].lower(), item)
+    return list(unique.values())
+
+
 def eligible_deposit_table(table, bank):
     table_text = " ".join(cell["text"] for row in table for cell in row).lower()
     # Do not let penalty, premature-closure penalty, or non-callable premium
@@ -177,6 +235,8 @@ def eligible_deposit_table(table, bank):
 
 
 def parse_rates(html, bank, product, url):
+    if product == "Savings":
+        return parse_savings_rates(html, bank, url)
     parser = TableParser()
     parser.feed(html)
     page_text = extract_text(html)
