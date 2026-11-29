@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: friendly-calculator-bank-rates
   cancel-in-progress: false
@@ -40,13 +41,21 @@ jobs:
               assert row['senior_rate'] is None or 0 < row['senior_rate'] <= 20
           PY
       - name: Commit changed rate data
+        id: commit
         run: |
           if git diff --quiet -- data/bank-rates.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No rate-data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add data/bank-rates.json
           git commit -m "Refresh official bank rate data"
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request a GitHub Pages build for the refreshed rate data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
