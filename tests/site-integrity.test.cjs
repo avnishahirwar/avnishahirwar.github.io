@@ -271,7 +271,7 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(shell.includes("existingHeader.querySelector('.fc-global-nav .fc-top-row #fc-primary-navigation')"), 'Only a complete shared header may be reused.');
   assert.ok(shell.includes("activeHeader.classList.add('fc-mobile-nav-ready')"), 'Mobile navigation is hidden only after its menu control is initialized.');
   const shellCss=fs.readFileSync(path.join(root,'assets/site-shell.css'),'utf8');
-  assert.match(shellCss,/fc-global-header\\.fc-mobile-nav-ready \\.fc-global-links\\{display:none\\}/);
+  assert.ok(shellCss.includes('.fc-global-header.fc-mobile-nav-ready .fc-global-links{display:none}'));
   const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
   assert.match(homepage,/<header class="fc-global-header">[\s\S]*?class="fc-top-row"[\s\S]*?fc-more-navigation[\s\S]*?fc-header-language-slot/);
   assert.ok(shell.includes('const activeHeader=headerIsReady?existingHeader:h;'));
