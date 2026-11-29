@@ -52,6 +52,40 @@ test('Every published Mandarin page has clean Chinese metadata and its own canon
   }
 });
 
+test('Published Mandarin calculator pages do not leave common section headings in English', () => {
+  const untranslatedHeadings = [
+    'What is an age calculator?',
+    'How to use this age calculator',
+    'Formula and calculation method',
+    'Worked example',
+    'Important information',
+    'Frequently asked questions',
+    'More free calculators',
+    'Inputs explained',
+    'Common mistakes and practical use',
+    'What is a GST calculator?',
+    'How to use this GST calculator',
+    'What is a loan EMI calculator?',
+    'How to use this loan EMI calculator',
+    'What is a fixed deposit calculator?',
+    'How to use this fixed deposit calculator',
+    'What is an EPF calculator?',
+    'How to use this EPF calculator',
+    'Who should use this GST calculator?',
+    'Who should use this SIP calculator?',
+    'Who should use an FD calculator?',
+    'Related industry calculators'
+  ];
+  for (const file of localePages) {
+    const html = read(file);
+    const headings = [...html.matchAll(/<h[23]\\b[^>]*>([\\s\\S]*?)<\\/h[23]>/gi)]
+      .map(match => match[1].replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim());
+    for (const heading of untranslatedHeadings) {
+      assert.ok(!headings.includes(heading), file + ' still has untranslated heading: ' + heading);
+    }
+  }
+});
+
 test('Simplified Chinese homepage has useful links, clear limitations and consistent metadata', () => {
   const html = read('zh/index.html');
   const title = extract(html, /<title>([\s\S]*?)<\/title>/i, 'homepage title');
