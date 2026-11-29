@@ -202,6 +202,8 @@ const query=(input.value||'').trim().toLocaleLowerCase();
 let visible=0;
 cards.forEach(card=>{const matches=!query||(card.textContent||'').toLocaleLowerCase().includes(query);card.hidden=!matches;if(matches)visible++;});
 sections.forEach(section=>{section.hidden=!section.querySelector('.hi-directory-card:not([hidden])');});
+const categoryIndex=document.getElementById('category-index');
+if(categoryIndex) categoryIndex.hidden=!!query;
 status.textContent=query?(visible+' / 126 कैलकुलेटर मिले।'):'कुल 126 हिंदी Calculator उपलब्ध हैं।';
 };
 input.addEventListener('input',update);
