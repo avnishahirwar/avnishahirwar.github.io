@@ -72,6 +72,8 @@ jobs:
         run: node --test tests/seo-consolidation.test.cjs
       - name: Validate multilingual route switching
         run: node --test tests/language-routing.test.cjs
+      - name: Validate Arabic SEO description and social metadata parity
+        run: node --test tests/ar-meta-description-parity.test.cjs
       - name: Validate Hindi rural calculator localization
         run: node --test tests/hindi-rural-localization.test.cjs
       - name: Validate free smart assistant privacy and integration
