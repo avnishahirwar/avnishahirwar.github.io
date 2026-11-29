@@ -19,7 +19,7 @@ function runProductionPrepayment(values) {
     'const rate = (v.rate || 0) / 100;',
     'let r = {};',
     'const out = {};',
-    'function calculate() { switch ("prepay") { case "prepay": {' + body + '} } return { result: r, validationMessage: out.textContent || "" }; }',
+    'function calculate() { switch ("prepay") { case "prepay": {' + body + '} return { result: r, validationMessage: out.textContent || "" }; }',
     'globalThis.output = calculate();'
   ].join('\n');
   const sandbox = {};
