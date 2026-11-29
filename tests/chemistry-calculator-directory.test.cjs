@@ -96,3 +96,23 @@ test('Arrhenius calculator explains parameter units, temperature assumptions and
   assert.match(html, /https:\/\/openstax\.org\/books\/chemistry-2e\/pages\/12-5-collision-theory/);
   assert.match(html, /non-Arrhenius behaviour/);
 });
+
+
+test('Boiling Point Calculator explains Antoine units, water coefficient range and worked example', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/boiling-point-calculator.html'), 'utf8');
+  assert.ok(html.includes('log₁₀(P<sub>sat</sub>) = A − B / (T + C)'));
+  assert.ok(html.includes('T = B / (A − log₁₀(P)) − C'));
+  assert.ok(html.includes('Absolute external pressure P (mmHg)'));
+  assert.ok(html.includes('Antoine coefficient B (°C)'));
+  assert.ok(html.includes('Antoine coefficient C (°C)'));
+  assert.ok(html.includes('A = 8.07131, B = 1730.63, C = 233.426 and P = 760 mmHg'));
+  assert.ok(html.includes('T ≈ 99.997 °C, or about 100.0 °C'));
+  assert.ok(html.includes('1–100 °C'));
+  assert.ok(html.includes('pure liquid in vapour–liquid equilibrium'));
+  assert.ok(html.includes('absolute pressure'));
+  assert.ok(html.includes('DECHEMA Chemistry Data Series'));
+  assert.ok(html.includes('https://www.docenti.unina.it/webdocenti-be/allegati/materiale-didattico/66546'));
+  assert.ok(html.includes('Updated: 29 November 2026'));
+  const waterAtStandardPressure = 1730.63 / (8.07131 - Math.log10(760)) - 233.426;
+  assert.ok(Math.abs(waterAtStandardPressure - 100) < 0.01);
+});
