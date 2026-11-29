@@ -1701,10 +1701,10 @@ test('homepage exposes crawlable internal links to Hindi and Arabic language edi
   assert.match(homepage, /<meta name="description" content="[^"]*(?:calculators|calculators)[^"]*">/i);
   assert.ok(homepage.includes('property="og:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
-  assert.ok(homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'));
+  assert.ok(homepage.includes('<a href="/hi/" lang="hi">हिन्दी</a>'));
   assert.ok(homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  assert.ok(urls.includes('https://friendlycalculator.in/hi/'), 'The exact canonical Hindi homepage URL must appear in the sitemap');
+  assert.ok(urls.includes('https://friendlycalculator.in/ar/index.html'), 'The exact Arabic homepage URL must appear in the sitemap');
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
