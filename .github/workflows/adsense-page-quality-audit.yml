@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'calculators/**/*.html'
+      - 'docs/ADSENSE-PAGE-QUALITY-AUDIT.md'
       - 'scripts/adsense-page-quality-audit.cjs'
       - 'tests/adsense-page-quality-audit.test.cjs'
       - '.github/workflows/adsense-page-quality-audit.yml'
