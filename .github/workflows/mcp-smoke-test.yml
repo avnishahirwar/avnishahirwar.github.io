@@ -9,7 +9,7 @@ on:
       - ".well-known/ai-integration.json"
       - ".github/workflows/mcp-smoke-test.yml"
   push:
-    branches: [main]
+    branches: [main, friendly-calculator-mcp-smoke-test-20261129]
     paths:
       - "supabase/functions/friendly-calculator-mcp/**"
       - "calculator/ai-integration.html"
