@@ -59,6 +59,9 @@ test('source extracts contain expected official indicators and are linked from t
   }
   assert.match(plfs, /LFPR,15 years and above,usual status ps\+ss,All India,2025,59\.3,percent/);
   assert.match(plfs, /Youth unemployment,15-29 years,usual status ps\+ss,Urban,2025,13\.6,percent/);
+  assert.match(plfs, /Self-employed share,all workers,usual status ps\+ss,All India,2023,58\.2,percent/);
+  assert.match(plfs, /Self-employed share,all workers,usual status ps\+ss,All India,2025,56\.2,percent/);
+  assert.match(plfs, /Regular wage\/salaried share,all workers,usual status ps\+ss,All India,2025,23\.6,percent/);
   assert.match(asi, /Gross Value Added,All India,2024-25,2694\.2,thousand crore,9\.59 percent growth/);
   assert.match(asi, /GVA share,Tamil Nadu,2024-25,10\.90,percent/);
   assert.match(cpi, /CPI general inflation,Combined,October 2026,6\.09,percent,Provisional/);
