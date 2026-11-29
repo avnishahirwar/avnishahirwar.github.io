@@ -71,3 +71,17 @@ test('all-calculator directory and both sitemap files link to the chemistry dire
     assert.ok(sitemap.includes('https://friendlycalculator.in/calculator/chemistry-calculators.html'), `${sitemapFile} is missing the chemistry directory`);
   }
 });
+
+
+test('actual yield page explains stoichiometric basis, same-unit formula, worked example and source', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/actual-yield-calculator.html'), 'utf8');
+  assert.match(html, /Percent yield \(%\) = \(actual yield ÷ theoretical yield\) × 100/);
+  assert.match(html, /theoretical yield = 10\.0 g; actual yield = 8\.0 g/);
+  assert.match(html, /percent yield = 80%/);
+  assert.match(html, /balanced chemical equation and the limiting reactant/);
+  assert.match(html, /grams \\(g\\) only/);
+  assert.match(html, /https:\/\/openstax\.org\/books\/chemistry-2e\/pages\/4-4-reaction-yields/);
+  assert.match(html, /href="\/calculators\/molar-mass-calculator\.html"/);
+  assert.match(html, /href="\/calculators\/empirical-formula-calculator\.html"/);
+  assert.match(html, /id="actual" name="actual" type="number" step="any" value="8"/);
+});
