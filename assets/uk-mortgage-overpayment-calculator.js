@@ -13,14 +13,15 @@
     return principal * r * factor / (factor - 1);
   }
 
-  function amortize(principal, annualRate, termYears, extraMonthly = 0) {
+  function amortize(principal, annualRate, termYears, extraMonthly = 0, oneTime = 0) {
     const months = Math.round(termYears * 12);
     if (!Number.isFinite(principal) || principal <= 0) throw new RangeError('Enter a mortgage balance greater than zero.');
     if (!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) throw new RangeError('Enter an annual interest rate from 0% to 100%.');
     if (!Number.isFinite(termYears) || termYears <= 0 || termYears > 50) throw new RangeError('Enter a remaining term between 0 and 50 years.');
     if (!Number.isFinite(extraMonthly) || extraMonthly < 0) throw new RangeError('Enter a monthly overpayment of zero or more.');
+    if (!Number.isFinite(oneTime) || oneTime < 0 || oneTime > principal) throw new RangeError('Enter a one-off overpayment between zero and the outstanding balance.');
     const scheduled = monthlyPayment(principal, annualRate, months);
-    let balance = principal;
+    let balance = principal - oneTime;
     let interestTotal = 0;
     let count = 0;
     const rate = annualRate / 1200;
@@ -38,11 +39,14 @@
     return { scheduledMonthlyPayment: scheduled, months: count, interestTotal };
   }
 
-  function compare({ principal, annualRate, termYears, extraMonthly }) {
-    const base = amortize(Number(principal), Number(annualRate), Number(termYears), 0);
-    const accelerated = amortize(Number(principal), Number(annualRate), Number(termYears), Number(extraMonthly));
+  function compare({ principal, annualRate, termYears, extraMonthly, oneTime = 0 }) {
+    const base = amortize(Number(principal), Number(annualRate), Number(termYears), 0, 0);
+    const lumpSum = Number(oneTime);
+    const accelerated = amortize(Number(principal), Number(annualRate), Number(termYears), Number(extraMonthly), lumpSum);
     return {
       scheduledMonthlyPayment: base.scheduledMonthlyPayment,
+      oneTimeOverpayment: lumpSum,
+      extraMonthlyOverpayment: Number(extraMonthly),
       monthsWithoutOverpayment: base.months,
       monthsWithOverpayment: accelerated.months,
       interestWithoutOverpayment: base.interestTotal,
@@ -60,7 +64,8 @@
       principal: doc.getElementById('uk-overpayment-balance'),
       annualRate: doc.getElementById('uk-overpayment-rate'),
       termYears: doc.getElementById('uk-overpayment-term'),
-      extraMonthly: doc.getElementById('uk-overpayment-extra')
+      extraMonthly: doc.getElementById('uk-overpayment-extra'),
+      oneTime: doc.getElementById('uk-overpayment-lump-sum')
     };
     const result = doc.getElementById('uk-overpayment-result');
     const error = doc.getElementById('uk-overpayment-error');
@@ -76,6 +81,8 @@
         result.innerHTML =
           '<dl class="results-grid">' +
           '<div><dt>Estimated regular monthly payment</dt><dd>' + gbp(outcome.scheduledMonthlyPayment) + '</dd></div>' +
+          '<div><dt>One-off overpayment</dt><dd>' + gbp(outcome.oneTimeOverpayment) + '</dd></div>' +
+          '<div><dt>Extra monthly overpayment</dt><dd>' + gbp(outcome.extraMonthlyOverpayment) + '</dd></div>' +
           '<div><dt>Interest without overpayments</dt><dd>' + gbp(outcome.interestWithoutOverpayment) + '</dd></div>' +
           '<div><dt>Interest with overpayments</dt><dd>' + gbp(outcome.interestWithOverpayment) + '</dd></div>' +
           '<div class="total"><dt>Estimated interest saved</dt><dd>' + gbp(outcome.interestSaved) + '</dd></div>' +
