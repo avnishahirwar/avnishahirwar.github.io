@@ -38,7 +38,10 @@ test('rate widget escapes external data and displays effective dates and sources
   assert.match(widget, /Data checked:/);
   assert.match(widget, /Verify the exact amount, tenure/);
   assert.match(widget, /Effective from/);
-  assert.match(widget, /Official bank home-loan rate pages/);
+  assert.match(widget, /Official bank/);
+  assert.match(widget, /Education Loan/);
+  assert.match(widget, /Car Loan/);
+  assert.match(widget, /Personal Loan/);
   assert.match(widget, /noopener noreferrer/);
   assert.match(widget, /fallbackSources/);
   assert.match(widget, /Official sources:/);
