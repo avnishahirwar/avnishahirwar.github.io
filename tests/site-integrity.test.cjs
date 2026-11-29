@@ -258,7 +258,8 @@ test('shared Header More menu includes all requested subject category destinatio
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3]]"));
+  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,allCalculatorsUrl],links[2],links[3]]"));
+  assert.ok(shell.includes("const allCalculatorsUrl=currentLocale==='hi'?'/hi/calculator/site-directory.html':r+'site-directory.html';"));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
