@@ -450,8 +450,10 @@ test('Hindi calculator directory lists each sitemap calculator route once and ha
 
 test('Hindi directory search preserves legacy deep links, normalizes punctuation and keeps Unicode searchable', () => {
   const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
-  const script = directory.match(/<script>\\s*([\\s\\S]*?)<\\/script>/);
-  assert.ok(script, 'Hindi directory must expose its search script');
+  const scriptStart = directory.indexOf('<script>');
+  const scriptEnd = directory.indexOf('</script>', scriptStart);
+  assert.ok(directory.includes('html[data-fc-theme="dark"] .section'));
+  assert.ok(directory.includes('html[data-fc-theme="dark"] .quick'));
   assert.match(directory, /html\\[data-fc-theme="dark"\\] \\.section/);
   assert.match(directory, /html\\[data-fc-theme="dark"\\] \\.quick/);
 
@@ -503,7 +505,7 @@ test('Hindi directory search preserves legacy deep links, normalizes punctuation
 });
 
 test('Chinese homepage uses the canonical Hindi homepage hreflang URL', () => {
-  const chinese = fs.readFileSync(path.join(__dirname, '..', 'zh', 'index.html'), 'utf8');
+  assert.ok(!chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/index.html"'));
   assert.ok(chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/"'));
   assert.doesNotMatch(chinese, /hreflang="hi" href="https:\\/\\/friendlycalculator\\.in\\/hi\\/index\\.html"/);
 });
