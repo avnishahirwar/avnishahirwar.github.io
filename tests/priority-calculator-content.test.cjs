@@ -9,11 +9,12 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 function runAgeDifference(first,second){
  const source=read('assets/phase5-custom-calculators.js');
+ const makeElement=(value='')=>({value,listeners:{},addEventListener(type,handler){this.listeners[type]=handler;}});
  const elements={
-  dob1:{value:first,listeners:{}},
-  dob2:{value:second,listeners:{}},
-  calc:{listeners:{}},
-  result:{textContent:'',innerHTML:''}
+  dob1:makeElement(first),
+  dob2:makeElement(second),
+  calc:makeElement(),
+  result:makeElement()
  };
  const document={
   querySelector:()=>({dataset:{tool:'age-difference'}}),
