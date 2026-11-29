@@ -1,0 +1,49 @@
+series,geography,period,measure,value,unit,imputation,source
+MPCE,All India,2023-24,Rural,4122,INR_per_person_per_month,Without,MoSPI HCES 2023-24 Fact Sheet
+MPCE,All India,2023-24,Urban,6996,INR_per_person_per_month,Without,MoSPI HCES 2023-24 Fact Sheet
+MPCE with imputation,All India,2023-24,Rural,4247,INR_per_person_per_month,With,MoSPI HCES 2023-24 Press Note
+MPCE with imputation,All India,2023-24,Urban,7078,INR_per_person_per_month,With,MoSPI HCES 2023-24 Press Note
+MPCE,Andhra Pradesh,2023-24,Rural,5327,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Andhra Pradesh,2023-24,Urban,7182,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Assam,2023-24,Rural,3793,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Assam,2023-24,Urban,6794,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Bihar,2023-24,Rural,3670,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Bihar,2023-24,Urban,5080,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Chhattisgarh,2023-24,Rural,2739,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Chhattisgarh,2023-24,Urban,4927,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Gujarat,2023-24,Rural,4116,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Gujarat,2023-24,Urban,7175,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Haryana,2023-24,Rural,5377,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Haryana,2023-24,Urban,8427,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Jharkhand,2023-24,Rural,2946,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Jharkhand,2023-24,Urban,5393,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Karnataka,2023-24,Rural,4903,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Karnataka,2023-24,Urban,8076,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Kerala,2023-24,Rural,6611,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Kerala,2023-24,Urban,7783,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Madhya Pradesh,2023-24,Rural,3441,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Madhya Pradesh,2023-24,Urban,5538,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Maharashtra,2023-24,Rural,4145,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Maharashtra,2023-24,Urban,7363,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Odisha,2023-24,Rural,3357,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Odisha,2023-24,Urban,5825,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Punjab,2023-24,Rural,5817,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Punjab,2023-24,Urban,7359,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Rajasthan,2023-24,Rural,4510,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Rajasthan,2023-24,Urban,6574,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Tamil Nadu,2023-24,Rural,5701,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Tamil Nadu,2023-24,Urban,8165,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Telangana,2023-24,Rural,5435,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Telangana,2023-24,Urban,8978,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Uttar Pradesh,2023-24,Rural,3481,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,Uttar Pradesh,2023-24,Urban,5395,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,West Bengal,2023-24,Rural,3620,INR_per_person_per_month,Without,PIB PRID 2097601
+MPCE,West Bengal,2023-24,Urban,5775,INR_per_person_per_month,Without,PIB PRID 2097601
+Composition,All India,2023-24,Food share rural,47.04,percent,Without,MoSPI HCES 2023-24 Fact Sheet
+Composition,All India,2023-24,Food share urban,39.68,percent,Without,MoSPI HCES 2023-24 Fact Sheet
+Composition,All India,2023-24,Non-food share rural,52.96,percent,Without,MoSPI HCES 2023-24 Fact Sheet
+Composition,All India,2023-24,Non-food share urban,60.32,percent,Without,MoSPI HCES 2023-24 Fact Sheet
+Inequality,All India,2022-23,Rural Gini,0.266,index,Not applicable,PIB HCES release
+Inequality,All India,2023-24,Rural Gini,0.237,index,Not applicable,PIB HCES release
+Inequality,All India,2022-23,Urban Gini,0.314,index,Not applicable,PIB HCES release
+Inequality,All India,2023-24,Urban Gini,0.284,index,Not applicable,PIB HCES release
