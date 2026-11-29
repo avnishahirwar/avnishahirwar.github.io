@@ -19,12 +19,12 @@ function runProductionPrepayment(values) {
     'const rate = (v.rate || 0) / 100;',
     'let r = {};',
     'const out = {};',
-    'switch ("prepay") { case "prepay": {' + body + '} }',
-    'globalThis.result = r; globalThis.validationMessage = out.textContent || "";'
+    'function calculate() { switch ("prepay") { case "prepay": {' + body + '} } return { result: r, validationMessage: out.textContent || "" }; }',
+    'globalThis.output = calculate();'
   ].join('\n');
   const sandbox = {};
   vm.runInNewContext(source, sandbox, { timeout: 1000 });
-  return { result: sandbox.result, validationMessage: sandbox.validationMessage };
+  return sandbox.output;
 }
 
 function closeTo(actual, expected, tolerance = 0.02) {
