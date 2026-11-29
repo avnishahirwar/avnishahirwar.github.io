@@ -73,14 +73,41 @@ function isNoindex(html) {
     /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
 }
 
-function lastmodFor(file) {
+let lastmodByFile;
+
+function loadLastmodMap() {
+  if (lastmodByFile) return lastmodByFile;
+  lastmodByFile = new Map();
   try {
-    return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {
-      cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
-    }).trim();
+    // One history walk replaces one git process per HTML file. The previous
+    // implementation launched thousands of subprocesses on large repositories.
+    const history = execFileSync('git', [
+      'log', '--format=@@%cs', '--name-only', '--no-renames', '--', '*.html'
+    ], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 50 * 1024 * 1024,
+      timeout: 120000
+    });
+    let currentDate = '';
+    for (const line of history.split(/\\r?\\n/)) {
+      if (line.startsWith('@@')) {
+        currentDate = line.slice(2).trim();
+      } else if (currentDate && line && !lastmodByFile.has(line)) {
+        // git log is newest-first, so the first date is the latest change.
+        lastmodByFile.set(line, currentDate);
+      }
+    }
   } catch {
-    return '';
+    // lastmod is optional in the sitemap protocol; preserve valid URLs even
+    // when Git history is unavailable or exceeds the bounded lookup time.
   }
+  return lastmodByFile;
+}
+
+function lastmodFor(file) {
+  return loadLastmodMap().get(file) || '';
 }
 
 function localeFor(file) {
