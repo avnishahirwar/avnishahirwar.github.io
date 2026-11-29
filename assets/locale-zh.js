@@ -23,7 +23,35 @@ const labels={
 'Daily':'每日','One-time':'一次性','Yes':'是','No':'否','Value':'数值','Quantity':'数量','Unit price':'单价','Discount (%)':'折扣 (%)',
 'Tax rate (%)':'税率 (%)','From':'从','To':'转换为','Category':'类别','Currency':'货币','Country':'国家/地区',
 'Enter values and calculate your illustrative estimate.':'输入数值并计算示例估算结果。',
-'Adjust monthly investment from ₹500 to ₹1 lakh':'调整每月投资金额，范围为 ₹500 至 ₹1 lakh'
+'Adjust monthly investment from ₹500 to ₹1 lakh':'调整每月投资金额，范围为 ₹500 至 ₹1 lakh',
+'Age Calculator':'年龄计算器','What is an age calculator?':'什么是年龄计算器？','How to use this age calculator':'如何使用年龄计算器','How calendar age is calculated':'日历年龄的计算方法','Who should use an age calculator?':'哪些人适合使用年龄计算器？','Inputs explained':'输入项说明','Age calculator guide: years, months and days':'年龄计算指南：年、月与日',
+'CTC to In-Hand Salary Calculator India':'印度 CTC 实发工资计算器','Calculate your in-hand salary':'计算实发工资','How CTC breaks down':'CTC 薪资结构说明','CTC to in-hand salary guide: understand your offer':'CTC 实发工资指南：读懂薪资报价','Worked example: why CTC is not monthly take-home pay':'计算示例：为什么 CTC 不等于每月实发工资','Questions to ask HR before accepting an offer':'接受工作邀请前应向 HR 确认的问题','Tax and payroll assumptions':'税务与工资核算假设','Common salary comparison mistakes':'薪资比较中的常见误区','Who should use a CTC to in-hand salary calculator?':'哪些人适合使用 CTC 实发工资计算器？',
+'Currency Converter Calculator':'货币换算器','Enter your values':'输入数值','Result':'结果','How to use this calculator':'如何使用此计算器','Formula and method':'公式与计算方法','Understanding the result':'结果说明','Important assumptions and limitations':'重要假设与限制','Frequently asked questions':'常见问题',
+'Electricity Bill Calculator by State':'印度各邦电费计算器','What is a electricity bill calculator?':'什么是电费计算器？','How to use this electricity bill calculator':'如何使用电费计算器','Estimate an electricity bill from units':'根据用电量估算电费','Madhya Pradesh electricity bill calculator — FY 2026–27':'中央邦电费计算器 — 2026–27 财年','Electricity bill calculator guide: estimate energy charges':'电费计算指南：估算电能费用','Who should use this electricity bill calculator?':'哪些人适合使用电费计算器？',
+'What is an EPF calculator?':'什么是 EPF 计算器？','How to use this EPF calculator':'如何使用 EPF 计算器','Reading an EPF accumulation estimate':'如何理解 EPF 累积金额估算','EPF calculator guide: employee and employer contributions':'EPF 计算指南：员工与雇主缴款','Who should use an EPF calculator?':'哪些人适合使用 EPF 计算器？',
+'Fixed Deposit Calculator India':'印度定期存款计算器','What is a fixed deposit calculator?':'什么是定期存款计算器？','How to use this fixed deposit calculator':'如何使用定期存款计算器','Understanding an FD maturity estimate':'如何理解 FD 到期金额估算','Fixed deposit calculator guide: maturity and interest':'定期存款计算指南：到期金额与利息','Worked example: compare deposit terms, not just the headline rate':'示例：比较存款期限，不要只看宣传利率','What to verify in a bank FD':'办理银行 FD 前应核实的信息',
+'Fuel Cost Calculator':'燃油费用计算器','Calculate trip fuel cost':'计算旅途燃油费用','What is a fuel cost calculator?':'什么是燃油费用计算器？','How to use this fuel cost calculator':'如何使用燃油费用计算器','Planning a trip fuel budget':'规划旅途燃油预算','Fuel cost calculator guide for trip budgeting':'旅途预算中的燃油费用计算指南','Who should use this fuel cost calculator?':'哪些人适合使用燃油费用计算器？',
+'GST Calculator India':'印度 GST 计算器','Current GST rate guidance — Updated: 13 November 2026':'GST 税率说明 — 更新日期：2026 年 11 月 13 日','What is a GST calculator?':'什么是 GST 计算器？','How to use this GST calculator':'如何使用 GST 计算器','GST calculation questions':'GST 计算常见问题','Practical GST example: inclusive and exclusive prices':'GST 实例：含税价与未税价','GST calculation guide for Indian invoices':'印度发票 GST 计算指南',
+'HRA Exemption Calculator India':'印度 HRA 免税额计算器','Calculate HRA exemption':'计算 HRA 免税额','HRA exemption formula':'HRA 免税额公式','HRA exemption calculator guide under Indian tax rules':'印度税法下的 HRA 免税额计算指南','Who should use an HRA exemption calculator?':'哪些人适合使用 HRA 免税额计算器？','Common mistakes and practical use':'常见错误与实际使用方法',
+'Invoice Calculator':'发票计算器','How this calculator works':'计算器的工作方式','Related tools':'相关工具','Related business calculators':'相关商业计算器',
+'Loan Comparison Calculator':'贷款比较计算器','Option A annual interest rate (%)':'方案 A 年利率 (%)','Option A tenure (months)':'方案 A 期限（月）','Option B annual interest rate (%)':'方案 B 年利率 (%)','Option B tenure (months)':'方案 B 期限（月）','Compare loans':'比较贷款方案',
+'Loan EMI Calculator':'贷款 EMI 计算器','What is a loan EMI calculator?':'什么是贷款 EMI 计算器？','How to use this loan EMI calculator':'如何使用贷款 EMI 计算器','Loan EMI questions':'贷款 EMI 常见问题','How to compare two loan offers':'如何比较两份贷款报价','Loan EMI guide: principal, interest and repayment':'贷款 EMI 指南：本金、利息与还款','Who should use a loan EMI calculator?':'哪些人适合使用贷款 EMI 计算器？',
+'Calculate profit or loss':'计算利润或亏损','What is a profit and loss calculator?':'什么是盈亏计算器？','How to use this profit and loss calculator':'如何使用盈亏计算器','Profit and loss: a worked business example':'盈亏计算商业示例','Profit and loss calculator guide for sales and small businesses':'销售与小型企业盈亏计算指南',
+'Calculate PPF maturity':'计算 PPF 到期金额','How PPF interest works':'PPF 利息计算方式','Key PPF rules':'PPF 主要规则','PPF calculator guide: contributions and maturity':'PPF 计算指南：缴款与到期金额','Who should use a PPF calculator?':'哪些人适合使用 PPF 计算器？',
+'State / Union Territory':'邦 / 联邦属地','Annual salary / wages (₹) — Madhya Pradesh only':'年度薪资 / 工资 (₹) — 仅适用于中央邦','Monthly professional tax (₹) — other state / custom':'每月职业税 (₹) — 其他邦 / 自定义','Maharashtra statutory employee category':'Maharashtra 法定员工类别','Select category':'选择类别','Men — Schedule I':'男性 — 附表 I','Women — Schedule I':'女性 — 附表 I','Use a verified custom monthly amount':'使用已核实的自定义月度金额','Monthly salary / wages (₹) — Maharashtra only':'每月薪资 / 工资 (₹) — 仅适用于 Maharashtra','Period includes February':'计费期间是否包含 2 月','Number of months':'月数','Professional Tax Calculator':'职业税计算器','State-wise professional tax estimate':'各邦职业税估算','Madhya Pradesh professional tax slabs — 2026–27':'中央邦职业税税档 — 2026–27 财年','Maharashtra professional tax slabs — employees':'Maharashtra 员工职业税税档','Professional tax by state: how to verify your rate':'各邦职业税：如何核实适用税率',
+'Calculate profit or loss':'计算利润或亏损','Profit and Loss Calculator':'盈亏计算器','Cost price (₹)':'成本价 (₹)','Selling price (₹)':'售价 (₹)',
+'RD Calculator India | Monthly Deposit & Maturity Estimate':'印度 RD 定期存款计算器 | 月度存款与到期金额估算','Calculate RD maturity':'计算 RD 到期金额','What is an RD calculator?':'什么是 RD 计算器？','Worked example: ₹1,000 per month':'计算示例：每月存款 ₹1,000','Five-year RD examples at an assumed 6.7% rate':'假设年利率为 6.7% 的五年 RD 示例','Year-by-year RD maturity schedule':'逐年 RD 到期金额表','RD versus FD':'RD 与 FD 比较','More finance calculators':'更多金融计算器','Who should use an RD calculator?':'哪些人适合使用 RD 计算器？',
+'Scientific Calculator Online':'在线科学计算器','Step-by-step calculation':'分步计算','Interactive function graph':'交互式函数图','Scientific calculator functions':'科学计算器功能','Supported functions and syntax':'支持的函数与语法','Scientific calculator examples':'科学计算示例','Calculation method and limitations':'计算方法与限制','Expression':'表达式','Angle mode':'角度模式','Degrees':'度','Radians':'弧度',
+'SIP Calculator':'SIP 定投计算器','Calculate your SIP estimate':'计算 SIP 预估收益','What a SIP projection measures':'SIP 预测结果说明','How to use this SIP calculator':'如何使用 SIP 计算器','What this projection leaves out':'此预测未包含的因素','Compare contribution scenarios':'比较不同缴款情景','Why instalment timing changes the estimate':'缴款时间为何影响估算结果',
+'Supported unit conversions':'支持的单位换算','How to use the unit converter':'如何使用单位换算器','Conversion accuracy':'换算精度',
+'Amount to convert':'要换算的金额','From currency':'源货币','To currency':'目标货币','Exchange rate (target units per source unit)':'汇率（每单位源货币对应的目标货币数量）','Refresh reference rate':'刷新参考汇率',
+'Tariff category':'电价类别','Area type':'地区类型','Urban':'城镇','Rural':'农村','Sanctioned load (watts) — required for LV-1.1':'核准负荷（瓦）— LV-1.1 必填','Sanctioned load (0.1 kW blocks) — required above 150 units Example: 11 blocks = 1.1 kW. Use the sanctioned load shown on your bill.':'核准负荷（每档 0.1 kW）— 用电量超过 150 度时必填。示例：11 档 = 1.1 kW。请填写电费单显示的核准负荷。','Monthly consumption (units / kWh)':'每月用电量（度 / kWh）','Other monthly charges / adjustments (₹)':'其他月度费用 / 调整金额 (₹)','Estimate MP Bill':'估算中央邦电费',
+'Distance (km)':'行驶距离 (km)','Vehicle mileage (km/L)':'车辆油耗 (km/L)','Fuel price per litre (₹)':'燃油价格（每升，₹）','Calculate trip cost':'计算旅途费用',
+'Annual HRA received (₹)':'年度 HRA 收入 (₹)','Annual basic + DA (₹)':'年度基本工资 + DA (₹)','Annual rent paid (₹)':'年度租金支出 (₹)','Do you live in a metro city (Delhi/Mumbai/Kolkata/Chennai)?':'您是否居住在大都会城市（Delhi / Mumbai / Kolkata / Chennai）？','Calculate exemption':'计算免税额',
+'Yearly deposit (₹)':'每年存款金额 (₹)','Interest rate (% p.a.)':'年利率 (%)','Calculate maturity':'计算到期金额',
+'Option A annual interest rate (%)':'方案 A 年利率 (%)','Option A tenure (months)':'方案 A 期限（月）','Option B annual interest rate (%)':'方案 B 年利率 (%)','Option B tenure (months)':'方案 B 期限（月）',
+'X% of Y':'Y 的 X%','X as a percentage of Y':'X 占 Y 的百分比','Percentage change':'百分比变化','Percentage difference':'百分比差异',
+'USD · US Dollar':'美元（USD）','INR · Indian Rupee':'印度卢比（INR）','EUR · Euro':'欧元（EUR）','GBP · British Pound':'英镑（GBP）','AED · UAE Dirham':'阿联酋迪拉姆（AED）','CAD · Canadian Dollar':'加拿大元（CAD）','AUD · Australian Dollar':'澳大利亚元（AUD）','JPY · Japanese Yen':'日元（JPY）','SGD · Singapore Dollar':'新加坡元（SGD）','CHF · Swiss Franc':'瑞士法郎（CHF）','CNY · Chinese Yuan':'人民币（CNY）','NZD · New Zealand Dollar':'新西兰元（NZD）','SAR · Saudi Riyal':'沙特里亚尔（SAR）'
 };
 const translateTextNode=node=>{
  if(!node||node.nodeType!==Node.TEXT_NODE)return;
@@ -35,7 +63,7 @@ const translateTextNode=node=>{
 };
 const translateElement=element=>{
  if(!element||element.nodeType!==Node.ELEMENT_NODE)return;
- if(element.matches('label,button,option,summary,[role="status"],[aria-live]')){
+ if(element.matches('label,button,option,summary,h1,h2,h3,p,[role="status"],[aria-live]')){
    for(const child of element.childNodes)translateTextNode(child);
  }
  for(const attr of ['placeholder','aria-label','title']){
@@ -46,7 +74,7 @@ const translateElement=element=>{
 const scan=root=>{
  if(!root)return;
  if(root.nodeType===Node.ELEMENT_NODE)translateElement(root);
- if(root.querySelectorAll)root.querySelectorAll('label,button,option,summary,[role="status"],[aria-live],input,select,textarea').forEach(translateElement);
+ if(root.querySelectorAll)root.querySelectorAll('label,button,option,summary,h1,h2,h3,p,[role="status"],[aria-live],input,select,textarea').forEach(translateElement);
 };
 const start=()=>{
  scan(document.body);
