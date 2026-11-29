@@ -145,6 +145,7 @@ def cell_rate(row, index):
     value = clean(row[index]["text"])
     if not value or re.search(r"\b(?:na|not applicable|nil)\b", value, re.I):
         return None
+        return None
     match = RATE_RE.search(value)
     if not match:
         return None
@@ -165,12 +166,12 @@ def eligible_deposit_table(table, bank):
     if bank == "Axis Bank":
         return "recurring deposit" in table_text and "senior citizen" in table_text and "general" in table_text
     if bank == "HDFC Bank":
-        has_retail_bucket = bool(re.search(r"(?:<\\s*3\\s*crore|less than 3 crores?|below rs\\.?\\s*3 crores?)", table_text))
+        has_retail_bucket = bool(re.search(r"(?:<\s*3\s*crore|less than 3 crores?|below rs\.?\s*3 crores?)", table_text))
         return has_retail_bucket and "senior citizen" in table_text
     if bank == "Punjab National Bank":
         return ("period" in table_text and "revised rates" in table_text
                 and "public" in table_text and "senior citizen" in table_text
-                and not re.search(r"3\\s*cr(?:ore)?\\s*(?:to|and above)", table_text))
+                and not re.search(r"3\s*cr(?:ore)?\s*(?:to|and above)", table_text))
     return False
 
 
@@ -181,7 +182,7 @@ def parse_rates(html, bank, product, url):
     page_date = effective_date(page_text)
     # Require page-level evidence that the source is publishing deposit
     # interest rates, not merely a table of penalties or generic percentages.
-    if not re.search(r"(?:interest|deposit).{0,100}rates?|rates?.{0,100}(?:%\\s*p\\.?a\\.?|per annum)", page_text, re.I):
+    if not re.search(r"(?:interest|deposit).{0,100}rates?|rates?.{0,100}(?:%\s*p\.?a\.?|per annum)", page_text, re.I):
         return []
     for table in parser.tables:
         if not eligible_deposit_table(table, bank):
