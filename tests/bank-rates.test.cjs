@@ -1,0 +1,49 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const widget = fs.readFileSync(path.join(__dirname, '../assets/bank-rates-widget.js'), 'utf8');
+const updater = fs.readFileSync(path.join(__dirname, '../scripts/update-bank-rates.py'), 'utf8');
+const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/bank-rates-daily.yml'), 'utf8');
+const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/bank-rates.json'), 'utf8'));
+
+test('bank-rate updater uses official bank and RBI sources only', () => {
+  assert.match(updater, /sbi\.bank\.in/);
+  assert.match(updater, /icici\.bank\.in/);
+  assert.match(updater, /axisbank\.com/);
+  assert.match(updater, /www\.rbi\.org\.in/);
+  assert.doesNotMatch(updater, /rapidapi|third.party.rate.api/i);
+});
+
+test('updater fails closed instead of inventing rates', () => {
+  assert.match(updater, /No tenure\/rate rows matched/);
+  assert.match(updater, /refusing to publish an empty data set/);
+  assert.match(updater, /stale/);
+});
+
+test('SIP widget clearly separates market-linked assumptions from bank rates', () => {
+  assert.match(widget, /SIP is not a bank deposit/);
+  assert.match(widget, /not a bank interest rate or guaranteed return/);
+});
+
+test('rate widget escapes external data and discloses source and checked time', () => {
+  assert.match(widget, /const esc = value/);
+  assert.match(widget, /Data checked:/);
+  assert.match(widget, /Verify the exact amount, tenure/);
+  assert.match(widget, /noopener noreferrer/);
+});
+
+test('daily workflow is free GitHub Actions with manual dispatch and validation', () => {
+  assert.match(workflow, /schedule:/);
+  assert.match(workflow, /workflow_dispatch/);
+  assert.match(workflow, /permissions:\s+contents: write/);
+  assert.match(workflow, /Refresh rates from official public pages/);
+  assert.match(workflow, /git push origin HEAD:main/);
+});
+
+test('initial data contains no fabricated bank rate values', () => {
+  assert.deepEqual(data.bank_rates, []);
+  assert.deepEqual(data.rbi_benchmarks, []);
+  assert.equal(data.schema_version, 1);
+});
