@@ -145,6 +145,6 @@ test('nested element removal ignores tag-like text inside quoted attributes',()=
 test('Markdown candidate link labels escape brackets and line breaks before table pipes',()=>{
  const {escapeMarkdownLinkText,escapeMarkdownTableCell}=require('../scripts/adsense-page-quality-audit.cjs');
  const label=escapeMarkdownLinkText('A [nested] title\nnext | item');
- assert.equal(label,'A \[nested\] title next | item');
- assert.equal(escapeMarkdownTableCell(label),'A \[nested\] title next \| item');
+ assert.equal(label,'A \\[nested\\] title next | item');
+ assert.equal(escapeMarkdownTableCell(label),'A \\[nested\\] title next \\| item');
 });
