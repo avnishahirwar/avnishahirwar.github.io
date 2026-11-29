@@ -167,7 +167,7 @@ def eligible_deposit_table(table, bank):
     if bank == "Axis Bank":
         return "recurring deposit" in table_text and "senior citizen" in table_text and "general" in table_text
     if bank == "HDFC Bank":
-        has_retail_bucket = bool(re.search(r"(?:<\s*3\s*crore|less than 3 crores?|below rs\.?\s*3 crores?)", table_text))
+        has_retail_bucket = bool(re.search(r"(?:<\s*(?:₹|rs\.?)?\s*3\s*crores?|less than\s*(?:₹|rs\.?)?\s*3\s*crores?|below\s*(?:₹|rs\.?)?\s*3\s*crores?)", table_text))
         return has_retail_bucket and "senior citizen" in table_text
     if bank == "Punjab National Bank":
         return ("period" in table_text and "revised rates" in table_text
