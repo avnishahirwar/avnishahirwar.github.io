@@ -26,7 +26,7 @@ SOURCES = [
     {"bank": "HDFC Bank", "product": "Savings", "url": "https://www.hdfc.bank.in/savings-account/savings-interest-rate"},
     {"bank": "Axis Bank", "product": "Savings", "url": "https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate"},
 ]
-RBI_URL = "https://rbi.org.in/home.aspx"
+RBI_URL = "https://www.rbi.org.in/?id=12656"
 LOAN_RATE_SOURCES = [
     {"bank": "State Bank of India", "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current", "product": "Home Loan"},
     {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates", "product": "Home Loan"},
@@ -104,7 +104,7 @@ def extract_text(html):
 
 def effective_date(text):
     patterns = [
-        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|revised\s+rates?\s+(?:for\s+)?(?:public\s+)?w\.?e\.?f\.?|w\.?e\.?f\.?\s+(?:from\s+)?)\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})",
+        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|revised\s+rates?\s+(?:for\s+)?(?:public\s+)?w\.?e\.?f\.?|w\.?e\.?f\.?\s+(?:from\s+)?|from\s+)\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})",
         r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
         r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9},?\s*['’]?\s*\d{4})",
     ]
@@ -334,7 +334,7 @@ def parse_rbi(html, url):
         current_date = clean(date_match.group(1))
     result = []
     for label in labels:
-        pattern = re.escape(label) + r"\s*:?\s*(\d{1,2}(?:\.\d{1,2})?%?(?:\s*(?:-|to)\s*\d{1,2}(?:\.\d{1,2})?%?)?)"
+        pattern = re.escape(label) + r"\s*(?:\|\s*)?:*\s*(\d{1,2}(?:\.\d{1,2})?%?(?:\s*(?:-|to)\s*\d{1,2}(?:\.\d{1,2})?%?)?)"
         match = re.search(pattern, text, re.I)
         if match:
             rate = clean(match.group(1))
