@@ -66,7 +66,7 @@
         {bank:'Axis Bank', url:'https://www.axis.bank.in/deposits/recurring-deposits/interest-rates'},
         {bank:'HDFC Bank', url:'https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate'},
         {bank:'PNB', url:'https://pnb.bank.in/Interest-Rates-Deposit.html'},
-        {bank:'RBI', url:'https://www.rbi.org.in/'}
+        {bank:'RBI', url:'https://rbi.org.in/home.aspx'}
       ];
       let html = '';
       if (isSip) {
@@ -101,11 +101,16 @@
         }
       }
       if (isLoan) {
-        const loanSources = Array.isArray(data.loan_rate_sources) ? data.loan_rate_sources : [];
+        const loanProduct = /education/.test(path) ? 'Education Loan'
+          : /car|vehicle/.test(path) ? 'Car Loan'
+          : /personal/.test(path) ? 'Personal Loan'
+          : 'Home Loan';
+        const loanSources = (Array.isArray(data.loan_rate_sources) ? data.loan_rate_sources : [])
+          .filter(item => item.product === loanProduct);
         if (loanSources.length) {
-          html += '<p><strong>Official bank home-loan rate pages</strong></p><p>' +
+          html += '<p><strong>Official bank ' + esc(loanProduct.toLowerCase()) + ' rate pages</strong></p><p>' +
             loanSources.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') +
-            '</p><p class="fc-rate-note">Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; the RBI benchmark is not an individual loan quote.</p>';
+            '</p><p class="fc-rate-note">Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; RBI benchmarks are not individual loan quotes.</p>';
         }
       }
       html += '<p class="fc-rate-meta">Data checked: ' + (data.checked_at ? date(data.checked_at) : 'No automated rate refresh has completed yet') + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
@@ -119,6 +124,6 @@
       section.innerHTML = '<h2>' + title + '</h2>' + html;
     })
     .catch(() => {
-      section.innerHTML = '<h2>' + title + '</h2><p>Live rate data is temporarily unavailable. No rate is being estimated. Please check the linked bank or RBI source directly.</p><p><a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a> · <a href="https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" target="_blank" rel="noopener noreferrer">SBI deposit rates</a> · <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates" target="_blank" rel="noopener noreferrer">ICICI FD rates</a></p>';
+      section.innerHTML = '<h2>' + title + '</h2><p>Live rate data is temporarily unavailable. No rate is being estimated. Please check the linked bank or RBI source directly.</p><p><a href="https://rbi.org.in/home.aspx" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a> · <a href="https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" target="_blank" rel="noopener noreferrer">SBI deposit rates</a> · <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates" target="_blank" rel="noopener noreferrer">ICICI FD rates</a></p>';
     });
 })();
