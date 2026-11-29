@@ -8,11 +8,13 @@ const { expectedSearchIndexLength } = catalogueCounts;
 
 test('Study Calculator is indexed, discoverable and uses the published catalogue count', () => {
   const index = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index.json', 'utf8'));
+  const additions = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index-additions.json', 'utf8'));
+  const combinedIndex = [...index, ...additions.filter(item => !index.some(existing => existing.url === item.url))];
   const page = fs.readFileSync(root + '/calculators/study-calculator.html', 'utf8');
   const directory = fs.readFileSync(root + '/calculator/site-directory.html', 'utf8');
   const home = fs.readFileSync(root + '/index.html', 'utf8');
-  assert.equal(index.length, expectedSearchIndexLength);
-  assert.ok(index.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
+  assert.equal(combinedIndex.length, expectedSearchIndexLength);
+  assert.ok(combinedIndex.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
   assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
   assert.ok(home.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculators'));
@@ -23,13 +25,14 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
 
 test('Goal, deep-work and running search terms resolve to existing calculators without duplicates', () => {
   const index = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index.json', 'utf8'));
-  const lookup = term => index.filter(item => item.keywords.toLowerCase().includes(term));
+  const allIndex = [...index, ...JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index-additions.json', 'utf8'))];
+  const lookup = term => allIndex.filter(item => item.keywords.toLowerCase().includes(term));
   assert.ok(lookup('goal calculator').some(item => item.url === '/calculators/goal-success-calculator.html'));
   assert.ok(lookup('deep work calculator').some(item => item.url === '/calculators/pomodoro-session-planner.html'));
   assert.ok(lookup('running calculator').some(item => item.url === '/calculators/pace-calculator.html'));
-  assert.equal(index.filter(item => item.name === 'Goal Calculator').length, 0);
-  assert.equal(index.filter(item => item.name === 'Deep Work Calculator').length, 0);
-  assert.equal(index.filter(item => item.name === 'Running Calculator').length, 0);
+  assert.equal(allIndex.filter(item => item.name === 'Goal Calculator').length, 0);
+  assert.equal(allIndex.filter(item => item.name === 'Deep Work Calculator').length, 0);
+  assert.equal(allIndex.filter(item => item.name === 'Running Calculator').length, 0);
 });
 
 test('Study Calculator totals focus, breaks and weekly schedule correctly and validates inputs', () => {

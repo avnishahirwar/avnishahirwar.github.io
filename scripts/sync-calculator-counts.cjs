@@ -6,12 +6,14 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
+const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const DIRECTORY_FILES = ['calculator/site-directory.html', 'hi/calculator/site-directory.html'];
 
 function publishedCalculatorEntries() {
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
+  const additions = fs.existsSync(ADDITIONS_FILE) ? JSON.parse(fs.readFileSync(ADDITIONS_FILE, 'utf8')) : [];
   const entries = new Map();
-  for (const item of index) {
+  for (const item of [...index, ...additions]) {
     const url = String(item.url || '');
     if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
     const absolute = path.resolve(ROOT, url.slice(1));
