@@ -96,8 +96,8 @@
           html += '<p><strong>RBI savings-deposit reference</strong>: ' + savings.map(row => esc(row.rate)).join(', ') + '</p>';
         }
       }
-      if (rbi.length) {
-        const visibleRbi = isLoan ? rbi.filter(row => /Policy Repo Rate|Bank Rate|Base Rate|MCLR|Standing Deposit Facility Rate/i.test(row.label)) : rbi;
+      if (isLoan && rbi.length) {
+        const visibleRbi = rbi.filter(row => /Policy Repo Rate|Bank Rate|Base Rate|MCLR|Standing Deposit Facility Rate/i.test(row.label));
         if (visibleRbi.length) {
         html += '<p><strong>' + (isLoan ? 'RBI lending / policy benchmarks' : 'RBI reference rates') + '</strong></p><div class="fc-rate-scroll"><table><thead><tr><th>Benchmark</th><th>Rate</th><th>Effective / as at</th></tr></thead><tbody>';
         visibleRbi.forEach(row => { html += '<tr><td>' + esc(row.label) + '</td><td>' + esc(row.rate) + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td></tr>'; });
