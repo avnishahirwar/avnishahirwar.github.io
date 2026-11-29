@@ -20,13 +20,12 @@ function walkHtml(dir, out = []) {
 }
 
 function attribute(tag, name) {
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = tag.match(new RegExp('(?:^|\\s)' + escaped + '\\s*=\\s*(["\\'])(.*?)\\1', 'i'));
+  const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(["\\'])(.*?)\\1', 'i'));
   return match ? match[2].trim() : '';
 }
 
 function pageUrl(relativePath) {
-  return new URL('/' + relativePath.split(path.sep).join('/').replace(/^\\//, ''), ORIGIN).href;
+  return new URL('/' + relativePath.split(path.sep).join('/').replace(/^\//, ''), ORIGIN).href;
 }
 
 function normalizeUrl(value, base) {
@@ -40,7 +39,7 @@ function normalizeUrl(value, base) {
 }
 
 function languageFor(relativePath) {
-  const match = relativePath.replace(/\\\\/g, '/').match(/^([a-z]{2})\\/calculators\\//);
+  const match = relativePath.match(/^([a-z]{2})\/calculators\//);
   return match && LANGUAGES.includes(match[1]) ? match[1] : 'en';
 }
 
@@ -50,24 +49,24 @@ function normalizeTitle(value) {
     .replace(/&amp;/gi, '&').replace(/&nbsp;/gi, ' ')
     .replace(/friendly calculator/gi, ' ')
     .toLowerCase()
-    .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
-    .trim().replace(/\\s+/g, ' ');
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim().replace(/\s+/g, ' ');
 }
 
 function parsePage(root, file) {
   const relativePath = path.relative(root, file).split(path.sep).join('/');
   const html = fs.readFileSync(file, 'utf8');
   const ownUrl = pageUrl(relativePath);
-  const canonicalTag = (html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i) || [])[0] || '';
+  const canonicalTag = (html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i) || [])[0] || '';
   const canonicalHref = attribute(canonicalTag, 'href');
   const canonicalUrl = canonicalHref ? normalizeUrl(canonicalHref, ownUrl) : '';
-  const robotsTag = (html.match(/<meta\\b[^>]*\\bname=["']robots["'][^>]*>/i) || [])[0] || '';
+  const robotsTag = (html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i) || [])[0] || '';
   const robots = attribute(robotsTag, 'content').toLowerCase();
-  const title = ((html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || '').replace(/\\s+/g, ' ').trim();
-  const redirectOnly = /<meta\\b(?=[^>]*http-equiv=["']refresh["'])[^>]*>/i.test(html) && /noindex/i.test(robots);
+  const title = ((html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
+  const redirectOnly = /<meta\b(?=[^>]*http-equiv=["']refresh["'])[^>]*>/i.test(html) && /noindex/i.test(robots);
   const alternates = [];
-  for (const tag of html.match(/<link\\b[^>]*>/gi) || []) {
-    if (!/\\brel=["']alternate["']/i.test(tag)) continue;
+  for (const tag of html.match(/<link\b[^>]*>/gi) || []) {
+    if (!/\brel=["']alternate["']/i.test(tag)) continue;
     const hreflang = attribute(tag, 'hreflang').toLowerCase();
     const href = attribute(tag, 'href');
     if (hreflang && href) alternates.push({ hreflang, href: normalizeUrl(href, ownUrl) });
@@ -75,7 +74,7 @@ function parsePage(root, file) {
   return {
     path: relativePath, language: languageFor(relativePath), ownUrl,
     canonicalUrl, selfCanonical: !!canonicalUrl && canonicalUrl === ownUrl,
-    noindex: /(?:^|[,\\s])noindex(?:$|[,\\s])/i.test(robots),
+    noindex: /(?:^|[,\s])noindex(?:$|[,\s])/i.test(robots),
     redirectOnly, title, titleKey: normalizeTitle(title), alternates
   };
 }
@@ -172,7 +171,7 @@ function renderMarkdown(report) {
     '',
     '| Normalized title | Candidate routes |',
     '|---|---|',
-    ...report.possibleDuplicateEnglishTitleGroups.map(group => '| ' + group.title.replace(/\\|/g, '\\\\|') + ' | ' + group.paths.join('<br>') + ' |'),
+    ...report.possibleDuplicateEnglishTitleGroups.map(group => '| ' + group.title.replace(/\|/g, '\\|') + ' | ' + group.paths.join('<br>') + ' |'),
     '',
     '## Localized routes without an English alternate match',
     '',
@@ -184,7 +183,7 @@ function renderMarkdown(report) {
     '',
     'No automatic deletion, merging, redirect or deindexing is permitted from these findings.'
   ];
-  return rows.join('\\n') + '\\n';
+  return rows.join('\n') + '\n';
 }
 
 if (require.main === module) {
@@ -192,7 +191,7 @@ if (require.main === module) {
   const report = buildInventory(root);
   const out = path.join(root, 'artifacts');
   fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(out, 'calculator-concept-inventory.json'), JSON.stringify(report, null, 2) + '\\n');
+  fs.writeFileSync(path.join(out, 'calculator-concept-inventory.json'), JSON.stringify(report, null, 2) + '\n');
   fs.writeFileSync(path.join(out, 'calculator-concept-inventory.md'), renderMarkdown(report));
   console.log(JSON.stringify({ ...report.counts, json: 'artifacts/calculator-concept-inventory.json', markdown: 'artifacts/calculator-concept-inventory.md' }));
 }
