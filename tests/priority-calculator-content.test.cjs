@@ -3,8 +3,29 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+
+function runAgeDifference(first,second){
+ const source=read('assets/phase5-custom-calculators.js');
+ const elements={
+  dob1:{value:first,listeners:{}},
+  dob2:{value:second,listeners:{}},
+  calc:{listeners:{}},
+  result:{textContent:'',innerHTML:''}
+ };
+ const document={
+  querySelector:()=>({dataset:{tool:'age-difference'}}),
+  getElementById:id=>elements[id]
+ };
+ vm.runInNewContext(source,{document});
+ return {
+  elements,
+  output:()=>elements.result.innerHTML,
+  change:(id,value)=>{elements[id].value=value;elements[id].listeners.input();}
+ };
+}
 
 test('Absolute Return page publishes formula, example and time-period limitation',()=>{
  const html=read('calculators/absolute-return-calculator.html');
@@ -13,12 +34,25 @@ test('Absolute Return page publishes formula, example and time-period limitation
  assert.match(html,/does not annualise a return/);
  assert.match(html,/form\.addEventListener\('input',calculate\)/);
 });
-test('Age Difference page explains calendar arithmetic and recalculates on date changes',()=>{
+test('Age Difference browser calculation updates when either date changes',()=>{
  const html=read('calculators/age-difference-calculator.html');
- const shared=read('assets/phase5-custom-calculators.js');
  assert.match(html,/2 years, 5 months and 14 days/);
  assert.match(html,/896 calendar days/);
- assert.match(shared,/if\(tool==='age-difference'\)[\s\S]*dob1[\s\S]*dob2[\s\S]*addEventListener\('input',calc\)/);
+ const app=runAgeDifference('2000-01-01','2002-06-15');
+ assert.match(app.output(),/2 years, 5 months, 14 days/);
+ assert.match(app.output(),/896/);
+ app.change('dob1','2001-01-01');
+ assert.match(app.output(),/1 years, 5 months, 14 days/);
+ app.change('dob2','2003-06-15');
+ assert.match(app.output(),/2 years, 5 months, 14 days/);
+});
+test('Age Difference month-end intervals remain non-negative and symmetric',()=>{
+ const forward=runAgeDifference('2023-01-31','2023-03-01');
+ const reverse=runAgeDifference('2023-03-01','2023-01-31');
+ assert.match(forward.output(),/0 years, 1 months, 1 days/);
+ assert.match(reverse.output(),/0 years, 1 months, 1 days/);
+ assert.match(forward.output(),/29/);
+ assert.match(reverse.output(),/29/);
 });
 test('Property Loan-to-Value page explains LTV and automatically updates results',()=>{
  const html=read('calculators/loan-to-value-property-calculator.html');
@@ -26,9 +60,4 @@ test('Property Loan-to-Value page explains LTV and automatically updates results
  assert.match(html,/Property loan amount ÷ Appraised property value/);
  assert.match(html,/₹24,00,000/);
  assert.match(html,/f\.addEventListener\('input',calculate\)/);
-});
-test('Worked examples match the published formulas',()=>{
- assert.equal(((125000-100000)/100000)*100,25);
- assert.equal(Math.round(((new Date('2002-06-15')-new Date('2000-01-01'))/86400000)),896);
- assert.equal((2400000/3000000)*100,80);
 });
