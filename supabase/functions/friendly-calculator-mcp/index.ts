@@ -29,8 +29,9 @@ const CALCULATORS = [
 ] as const;
 
 const app = new Hono();
+const mcpApp = new Hono();
 
-app.use("*", cors({
+mcpApp.use("*", cors({
   origin: "*",
   allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
   allowHeaders: [
@@ -44,7 +45,7 @@ app.use("*", cors({
   exposeHeaders: ["Mcp-Session-Id", "Mcp-Protocol-Version"]
 }));
 
-app.get("/health", (c) => c.json({
+mcpApp.get("/health", (c) => c.json({
   ok: true,
   service: "friendly-calculator-mcp",
   protocol: "MCP Streamable HTTP",
@@ -53,7 +54,7 @@ app.get("/health", (c) => c.json({
   authentication: "A Friendly Calculator API key is required for calculate; tool discovery is public."
 }));
 
-app.all("*", async (c) => {
+mcpApp.all("/mcp", async (c) => {
   const apiKeyHeader = c.req.header("x-api-key") || "";
   const authorization = c.req.header("authorization") || "";
   const bearer = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || "";
@@ -173,4 +174,5 @@ app.all("*", async (c) => {
   return await transport.handleRequest(c.req.raw);
 });
 
+app.route("/friendly-calculator-mcp", mcpApp);
 Deno.serve(app.fetch);
