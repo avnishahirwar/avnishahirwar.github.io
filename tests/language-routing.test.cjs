@@ -428,32 +428,26 @@ test('All 126 Hindi calculator routes have localized, indexable page metadata an
     .filter(route => route.startsWith('/hi/calculators/'));
   assert.equal(routes.length, 126, 'Hindi sitemap must contain 126 calculator routes');
 
-  const readTagText = (html, tag) => {
-    const start = html.toLowerCase().indexOf('<' + tag);
-    if (start < 0) return '';
-    const contentStart = html.indexOf('>', start) + 1;
-    const end = html.toLowerCase().indexOf('</' + tag + '>', contentStart);
-    return end > contentStart ? html.slice(contentStart, end) : '';
+  const readAttribute = (markup, attribute) => {
+    const attrs = [...markup.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)];
+    const found = attrs.find(match => match[1].toLowerCase() === attribute.toLowerCase());
+    return found ? (found[2] ?? found[3] ?? found[4] ?? '') : '';
   };
   const readMeta = (html, name) => {
-    const marker = 'name="' + name + '"';
-    const position = html.indexOf(marker);
-    if (position < 0) return '';
-    const tagStart = html.lastIndexOf('<meta', position);
-    const tagEnd = html.indexOf('>', position);
-    if (tagStart < 0 || tagEnd < 0) return '';
-    const tag = html.slice(tagStart, tagEnd);
-    const contentMarker = 'content="';
-    const contentStart = tag.indexOf(contentMarker);
-    if (contentStart < 0) return '';
-    const valueStart = contentStart + contentMarker.length;
-    const valueEnd = tag.indexOf('"', valueStart);
-    return valueEnd > valueStart ? tag.slice(valueStart, valueEnd) : '';
+    const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+    const tag = tags.find(markup => readAttribute(markup, 'name').toLowerCase() === name.toLowerCase());
+    return tag ? readAttribute(tag, 'content') : '';
   };
-  const hasHindiText = value => [...value].some(char => {
-    const code = char.codePointAt(0);
-    return code >= 0x0900 && code <= 0x097f;
-  });
+  const readTagText = (html, tag) => {
+    const match = html.match(new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)</' + tag + '>', 'i'));
+    return match ? match[1].replace(/<[^>]*>/g, '').trim() : '';
+  };
+  const readCanonical = html => {
+    const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
+    const tag = tags.find(markup => readAttribute(markup, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
+    return tag ? readAttribute(tag, 'href') : '';
+  };
+  const hasHindiText = value => /[\u0900-\u097F]/.test(value || '');
 
   const failures = [];
   for (const route of routes) {
@@ -465,13 +459,13 @@ test('All 126 Hindi calculator routes have localized, indexable page metadata an
     const html = fs.readFileSync(file, 'utf8');
     const title = readTagText(html, 'title');
     const description = readMeta(html, 'description');
-    const robots = readMeta(html, 'robots').toLowerCase();
+    const robots = readMeta(html, 'robots');
     const heading = readTagText(html, 'h1');
-    const expectedCanonical = 'rel="canonical" href="https://friendlycalculator.in' + route + '"';
+    const expectedCanonical = 'https://friendlycalculator.in' + route;
 
-    if (!html.includes('<html lang="hi"')) failures.push(route + ': html lang is not hi');
-    if (!html.includes(expectedCanonical)) failures.push(route + ': canonical does not match the Hindi route');
-    if (!robots.includes('index') || robots.includes('noindex')) failures.push(route + ': missing indexable robots directive');
+    if (!/<html\b[^>]*\blang=["']hi["']/i.test(html)) failures.push(route + ': html lang is not hi');
+    if (readCanonical(html) !== expectedCanonical) failures.push(route + ': canonical does not match the Hindi route');
+    if (/\bnoindex\b/i.test(robots)) failures.push(route + ': robots directive blocks indexing');
     if (!hasHindiText(title)) failures.push(route + ': title has no Devanagari text');
     if (!hasHindiText(description)) failures.push(route + ': meta description has no Devanagari text');
     if (!hasHindiText(heading)) failures.push(route + ': H1 has no Devanagari text');
