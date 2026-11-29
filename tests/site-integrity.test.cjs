@@ -2515,6 +2515,7 @@ test('homepage header preserves the complete language fallback and safe mobile n
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   assert.ok(shell.includes("activeHeader.classList.add('fc-mobile-nav-ready')"),'Collapsed mobile navigation is enabled only after the menu toggle is initialized.');
   const shellCss=fs.readFileSync(path.join(root,'assets/site-shell.css'),'utf8');
-  assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-top-row>.fc-global-links{'), 'The mobile navigation hide rule must be gated by successful shell initialization.');
+  assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-global-links{display:none;'), 'The compact mobile navigation is hidden only after shell initialization.');
+  assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-top-row>.fc-global-links{'), 'The specific homepage navigation hide rule must also be gated by successful shell initialization.');
   assert.ok(shellCss.includes('.fc-top-row>.fc-global-links.fc-nav-open{') && shellCss.includes('display:flex!important;'),'The open-state rule must remain able to reveal the navigation.');
 });
