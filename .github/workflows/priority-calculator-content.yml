@@ -1,0 +1,22 @@
+name: Priority calculator content and input behaviour
+on:
+  pull_request:
+    paths:
+      - 'calculators/absolute-return-calculator.html'
+      - 'calculators/age-difference-calculator.html'
+      - 'calculators/loan-to-value-property-calculator.html'
+      - 'assets/phase5-custom-calculators.js'
+      - 'tests/priority-calculator-content.test.cjs'
+      - '.github/workflows/priority-calculator-content.yml'
+permissions:
+  contents: read
+jobs:
+  priority-calculator-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run formula, content and automatic-input regression tests
+        run: node --test tests/priority-calculator-content.test.cjs
