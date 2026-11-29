@@ -113,7 +113,8 @@ test('Boiling Point Calculator explains Antoine units, water coefficient range a
   assert.ok(html.includes('DECHEMA Chemistry Data Series'));
   assert.ok(html.includes('https://www.docenti.unina.it/webdocenti-be/allegati/materiale-didattico/66546'));
   assert.ok(html.includes('Updated: 29 November 2026'));
-  assert.equal([...html.matchAll(/"description":"Estimate a pure liquid's boiling temperature at an absolute pressure using the Antoine equation\\. Includes water coefficients, a worked example and model limits\\."/g)].length, 2);
+  const schemaDescription = '"description":"Estimate a pure liquid\'s boiling temperature at an absolute pressure using the Antoine equation. Includes water coefficients, a worked example and model limits."';
+  assert.equal(html.split(schemaDescription).length - 1, 2);
   const waterAtStandardPressure = 1730.63 / (8.07131 - Math.log10(760)) - 233.426;
   assert.ok(Math.abs(waterAtStandardPressure - 100) < 0.01);
 });
