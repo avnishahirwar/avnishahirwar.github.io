@@ -47,10 +47,10 @@ function removeNestedElementBlocks(source,tagName,options={}){
    continue;
   }
   let position=tagStart+1;
-  while(position<html.length&&/\\s/.test(html[position]))position++;
+  while(position<html.length&&/\s/.test(html[position]))position++;
   let closing=false;
   if(html[position]==='/'){closing=true;position++;}
-  while(position<html.length&&/\\s/.test(html[position]))position++;
+  while(position<html.length&&/\s/.test(html[position]))position++;
   const nameStart=position;
   while(position<html.length&&/[A-Za-z0-9:-]/.test(html[position]))position++;
   if(position===nameStart){
@@ -59,7 +59,7 @@ function removeNestedElementBlocks(source,tagName,options={}){
   }
   const foundName=html.slice(nameStart,position).toLowerCase();
   const delimiter=html[position]||'';
-  if(foundName!==wanted||(delimiter!=='>'&&delimiter!=='/'&&!/\\s/.test(delimiter))){
+  if(foundName!==wanted||(delimiter!=='>'&&delimiter!=='/'&&!/\s/.test(delimiter))){
    scan=tagStart+1;
    continue;
   }
@@ -77,7 +77,7 @@ function removeNestedElementBlocks(source,tagName,options={}){
   }
   if(tagEnd>=html.length)break;
   const token=html.slice(tagStart,tagEnd+1);
-  const selfClosing=!closing&&/\\/\\s*>$/.test(token);
+  const selfClosing=!closing&&/\/\s*>$/.test(token);
   if(closing){
    if(depth>0){
     depth--;
@@ -93,11 +93,11 @@ function removeNestedElementBlocks(source,tagName,options={}){
  return output;
 }
 function visibleMarkup(html){
- let filtered=String(html||'').replace(/<!--[\\s\\S]*?-->/g,' ');
+ let filtered=String(html||'').replace(/<!--[\s\S]*?-->/g,' ');
  for(const [tagName,nested] of [['script',false],['style',false],['noscript',false],['template',true],['svg',true]]){
   filtered=removeNestedElementBlocks(filtered,tagName,{nested});
  }
- const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
+ const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
@@ -232,7 +232,7 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
 }
 function escapeMarkdownLinkText(value){
- return String(value||'').replace(/\\\\/g,'\\\\\\\\').replace(/\\[/g,'\\\\[').replace(/\\]/g,'\\\\]').replace(/[\\r\\n]+/g,' ');
+ return String(value||'').replace(/\\/g,'\\\\').replace(/\[/g,'\\[').replace(/\]/g,'\\]').replace(/[\r\n]+/g,' ');
 }
 function escapeMarkdownTableCell(value){
  return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
