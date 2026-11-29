@@ -96,6 +96,7 @@ function classify(entry) {
   if (/career|salary hike|career growth|notice period|gratuity|employee/.test(t) || c.includes('career')) return 'career-salary';
   if (/recipe|cooking|food|ingredient|calorie in recipe|serving size|kitchen/.test(t) || c.includes('food')) return 'food-cooking';
   if (/health|medical|fitness|body mass|pregnancy|fertility|heart rate|workout|exercise|sports|bench press|squat one rep/.test(t) || /health|sports|workout|exercise/.test(c)) return 'health-family';
+  if (/architect|architectural|building orientation|room dimensions|ventilation airflow|occupancy load/.test(t) || c.includes('architecture')) return 'geometry-construction';
   if (/education|academic|student|grade|school|exam|study|learning|gpa|cgpa/.test(t) || c.includes('education') || c.includes('academic')) return 'education-learning';
   if (/energy|electricity|solar|power|watt|voltage|battery|emission|carbon|ecology|environment/.test(t) || /energy|ecology|environment|electrical/.test(c)) return 'energy-sustainability';
   if (/geometry|triangle|circle|polygon|angle|perimeter|area|volume|surface area|construction|concrete|roof|stair|wire size|measurement|dimension/.test(t) || /geometry|construction|architecture/.test(c)) return 'geometry-construction';
