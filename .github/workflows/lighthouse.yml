@@ -11,6 +11,7 @@ on:
       - "assets/site-shell.js"
       - "assets/site-shell.css"
       - "scripts/check-site-shell-runtime.cjs"
+      - "functions/_middleware.js"
       - "assets/page-calculators.js"
       - "assets/loan-emi-calculator.js"
       - "calculators/loan-emi-calculator.html"
@@ -49,6 +50,8 @@ on:
       - "tests/cross-browser-smoke.cjs"
       - "tests/safari-smoke.cjs"
       - "scripts/check-site-shell-runtime.cjs"
+      - "functions/_middleware.js"
+      - "tests/cloudflare-preview-redirect.test.cjs"
       - "_headers"
 
 permissions:
