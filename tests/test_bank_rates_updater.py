@@ -86,6 +86,26 @@ class OfficialBankTableParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["general_rate"], 5.5)
         self.assertEqual(rows[0]["senior_rate"], 6.0)
 
+    def test_sbi_non_callable_premium_table_is_excluded(self):
+        html = """
+        <p>Interest rates in % p.a.</p><table>
+          <tr><th>Tenors</th><th>Premium</th><th>General Public</th><th>Senior Citizen</th></tr>
+          <tr><td>1 year</td><td>0.15% above Card Rate</td><td>6.40</td><td>6.90</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "State Bank of India")
+        self.assertEqual(rows, [])
+
+    def test_icici_penalty_table_is_excluded(self):
+        html = """
+        <p>Fixed Deposit Interest Rates</p><table>
+          <tr><th>Tenure</th><th>General citizen</th><th>Senior citizen</th><th>Premature withdrawal penalty</th></tr>
+          <tr><td>1 Year</td><td>6.25%</td><td>6.75%</td><td>1.00%</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "ICICI Bank")
+        self.assertEqual(rows, [])
+
     def test_ambiguous_table_is_skipped_not_guessed(self):
         html = """
         <table>
