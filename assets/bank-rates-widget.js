@@ -57,11 +57,21 @@
         (isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
       const visibleStatuses = status.filter(item => isLoan
         ? item.product === 'benchmark'
-        : active.some(row => row.source === item.url));
+        : showBankRates
+          ? (isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
+          : false);
+      const fallbackSources = [
+        {bank:'SBI', url:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits'},
+        {bank:'ICICI Bank', url:'https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates'},
+        {bank:'Axis Bank', url:'https://www.axis.bank.in/deposits/recurring-deposits/interest-rates'},
+        {bank:'HDFC Bank', url:'https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate'},
+        {bank:'PNB', url:'https://pnb.bank.in/Interest-Rates-Deposit.html'},
+        {bank:'RBI', url:'https://www.rbi.org.in/'}
+      ];
       let html = '';
       if (isSip) {
         html += '<p><strong>SIP is not a bank deposit.</strong> The return entered in this calculator is a hypothetical market-linked assumption, not a bank interest rate or guaranteed return. Bank FD/RD rates are not used in the SIP formula.</p>';
-        if (rates.length) html += '<p>Compare the following published FD rates as a separate deposit alternative. These rates are not applied to the SIP projection.</p>';
+        html += '<p>Compare published FD rates as a separate deposit alternative when available. These rates are not applied to the SIP projection.</p>';
       } else if (isLoan) {
         html += '<p>RBI policy benchmarks are not the same as a bank\'s customer loan APR. Actual loan offers depend on credit profile, product, fees and lender terms.</p>';
       }
@@ -98,8 +108,13 @@
             '</p><p class="fc-rate-note">Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; the RBI benchmark is not an individual loan quote.</p>';
         }
       }
-      html += '<p class="fc-rate-meta">Data checked: ' + date(data.checked_at) + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
-      if (visibleStatuses.length) html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
+      html += '<p class="fc-rate-meta">Data checked: ' + (data.checked_at ? date(data.checked_at) : 'No automated rate refresh has completed yet') + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
+      if (visibleStatuses.length) {
+        html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
+      } else if (!status.length) {
+        const fallback = isLoan ? fallbackSources.filter(item => /RBI/.test(item.bank)) : fallbackSources.filter(item => item.bank !== 'RBI');
+        html += '<p class="fc-rate-note">Official sources: ' + fallback.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
+      }
       html += '<p class="fc-rate-note">' + esc(data.disclaimer || '') + '</p>';
       section.innerHTML = '<h2>' + title + '</h2>' + html;
     })
