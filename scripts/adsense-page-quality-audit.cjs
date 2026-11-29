@@ -192,9 +192,6 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
 function escapeMarkdownTableCell(value){
  return String(value||'').replace(/\\|/g,'\\\\|').replace(/[\\r\\n]+/g,' ');
 }
-function escapeMarkdownTableCell(value){
- return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
-}
 function normalizeFrequencyValue(value){return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function countBy(items,key){
  const counts=new Map();
