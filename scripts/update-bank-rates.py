@@ -23,7 +23,7 @@ SOURCES = [
     {"bank": "Punjab National Bank", "product": "FD", "url": "https://pnb.bank.in/Interest-Rates-Deposit.html"},
 ]
 RBI_URL = "https://www.rbi.org.in/"
-TENURE_RE = re.compile(r"(?:\b\d+\s*(?:to\s*)?\d*\s*(?:days?|months?|years?|weeks?)\b|\b\d+\s*(?:days?|months?|years?)\b|\b\d+\s*(?:years?|months?)\s*\d*\s*days?\b)", re.I)
+TENURE_RE = re.compile(r"(?:\b\d+\s*(?:(?:to|-|–|—)\s*)?\d*\s*(?:days?|months?|years?|weeks?)\b|\b\d+\s*(?:days?|months?|years?)\b|\b\d+\s*(?:years?|months?)\s*\d*\s*days?\b)", re.I)
 RATE_RE = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%?")
 
 
@@ -89,9 +89,9 @@ def extract_text(html):
 
 def effective_date(text):
     patterns = [
-        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|revised\s+rates?\s+(?:for\s+)?(?:public\s+)?w\.?e\.?f\.?)\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})",
+        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|revised\s+rates?\s+(?:for\s+)?(?:public\s+)?w\.?e\.?f\.?|w\.?e\.?f\.?\s+(?:from\s+)?)\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})",
         r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
-        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\s+\d{4})",
+        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9},?\s*['’]?\s*\d{4})",
     ]
     for pattern in patterns:
         match = re.search(pattern, text, re.I)
