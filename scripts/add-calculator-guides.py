@@ -509,6 +509,193 @@ pages['markup-calculator'] = dict(
   ('Does the calculator include GST or VAT?', 'No. Work out price and margin before tax, then add tax to the final price as the law requires.'),
  ])
 
+
+# ---------- Tip ----------
+bill, tp, ppl = 2400, 10, 4
+tip = bill*tp/100; tot = bill+tip
+pages['tip-calculator'] = dict(
+ title='Tip Calculator',
+ sections=[
+ ('How a tip is calculated', [
+  'A tip is a percentage of the pre-tax bill. The formula is <code>Tip = Bill × Tip% ÷ 100</code> and <code>Total = Bill + Tip</code>. To split between people, divide the total by the number of diners.',
+  'Customs differ by country. In the United States 15–20% is usual in restaurants, in India a service charge may already be on the bill and tips are typically small, and in parts of Europe and East Asia tipping is not expected.']),
+ ('Worked example', [
+  f'A bill of {inr_ind(bill)} with a {tp}% tip gives a tip of {inr_ind(tip)} and a total of {inr_ind(tot)}. Split among {ppl} people, each pays {inr_ind(tot/ppl)}.',
+  f'A quick mental shortcut for 10%: move the decimal one place left ({bill} becomes {bill/10:.0f}). For 20%, double that: {bill/5:.0f}.']),
+ ('Common mistakes', [
+  'Tipping on top of a service charge that is already printed on the bill.',
+  'Calculating the tip on the post-tax total when local custom is to tip on the pre-tax amount.',
+  'Rounding each person\'s share down, which leaves the table short. Round up and tip the difference.']),
+ ],
+ faqs=[
+  ('How do I calculate a tip?', 'Multiply the bill by the tip percentage and divide by 100. Add it to the bill for the total.'),
+  (f'What is a {tp}% tip on {inr_ind(bill)}?', f'{inr_ind(tip)}, making the total {inr_ind(tot)}.'),
+  ('How do I split a bill with a tip?', 'Add the tip to the bill and divide the total by the number of people.'),
+  ('Is a service charge the same as a tip?', 'No. A service charge is added by the restaurant; a tip is voluntary. Check whether one is already included.'),
+ ])
+
+# ---------- Length converter ----------
+pages['length-converter'] = dict(
+ title='Length Converter',
+ sections=[
+ ('Exact conversion factors', [
+  'All modern length units are defined from the metre. The international inch is exactly 25.4 mm, so 1 foot = 12 inches = 0.3048 m exactly, 1 yard = 0.9144 m and 1 mile = 1,609.344 m.',
+  'Metric prefixes are powers of ten: 1 km = 1,000 m, 1 m = 100 cm = 1,000 mm. Converting inside the metric system only moves the decimal point.']),
+ ('Worked example', [
+  f'Convert 5.5 feet to centimetres: 5.5 × 30.48 = {5.5*30.48:.2f} cm. Convert 10 km to miles: 10 ÷ 1.609344 = {10/1.609344:.3f} miles. Convert 72 inches to metres: 72 × 0.0254 = {72*0.0254:.4f} m.']),
+ ('Common mistakes', [
+  'Mixing the international foot with the older US survey foot, which differs by about 2 parts per million and matters only in land surveying.',
+  'Dividing when you should multiply. Going to a smaller unit gives a bigger number; going to a larger unit gives a smaller number.',
+  'Rounding the factor too early. Keep the full factor and round only the final answer.']),
+ ],
+ faqs=[
+  ('How many centimetres are in an inch?', 'Exactly 2.54 cm.'),
+  ('How many metres are in a mile?', 'Exactly 1,609.344 metres.'),
+  ('How do I convert feet to metres?', 'Multiply feet by 0.3048.'),
+  (f'What is 5.5 feet in centimetres?', f'{5.5*30.48:.2f} cm.'),
+ ])
+
+# ---------- VAT ----------
+net, vr = 1000, 20
+vat = net*vr/100
+pages['vat-calculator'] = dict(
+ title='VAT Calculator',
+ sections=[
+ ('Adding and removing VAT', [
+  'VAT is charged as a percentage of the net (ex-VAT) price. To add it: <code>Gross = Net × (1 + rate)</code>. To remove it from a gross price: <code>Net = Gross ÷ (1 + rate)</code>. The VAT amount is the difference.',
+  'A common error is removing VAT by subtracting the rate from the gross price. That works only if you divide, not subtract, as the rate applies to the net amount.']),
+ ('Worked example', [
+  f'Net price {net:,} at {vr}% VAT: VAT = {vat:,.0f}, gross = {net+vat:,.0f}. Going the other way, a gross price of {net+vat:,.0f} divided by 1.20 returns {net:,.0f}.',
+  f'Subtracting 20% from {net+vat:,.0f} would give {(net+vat)*0.8:,.0f}, which is wrong. The correct VAT inside the gross price is {(net+vat)-(net+vat)/1.2:,.0f}, i.e. {vr/(100+vr)*100:.2f}% of the gross.']),
+ ('Common mistakes', [
+  'Using the wrong rate. VAT rates differ by country and by product category, so confirm the rate with the tax authority.',
+  'Applying VAT to a price that already includes it.',
+  'Forgetting that some goods are zero-rated or exempt.']),
+ ],
+ faqs=[
+  ('How do I add VAT to a price?', 'Multiply the net price by (1 + rate). For 20%, multiply by 1.2.'),
+  ('How do I remove VAT from a price?', 'Divide the gross price by (1 + rate). Do not subtract the percentage.'),
+  (f'What is the VAT in {net+vat:,.0f} at {vr}%?', f'{(net+vat)-(net+vat)/1.2:,.0f}.'),
+  ('Does the calculator know my country\'s VAT rate?', 'No. Enter the rate that applies to your goods or services from your tax authority.'),
+ ])
+
+# ---------- Sales tax ----------
+sp, st = 250, 8.25
+stax = sp*st/100
+pages['sales-tax-calculator'] = dict(
+ title='Sales Tax Calculator',
+ sections=[
+ ('How sales tax works', [
+  'Sales tax is added at the point of sale as a percentage of the pre-tax price. <code>Tax = Price × Rate ÷ 100</code> and <code>Total = Price + Tax</code>. To work backward from a total, <code>Price = Total ÷ (1 + Rate ÷ 100)</code>.',
+  'In the United States the combined rate is the state rate plus any county or city rates, so it varies by address. Enter the combined rate for the place of sale.']),
+ ('Worked example', [
+  f'A {sp} item at {st}% tax: tax = {stax:.2f}, total = {sp+stax:.2f}. Working backward from a total of {sp+stax:.2f}, the pre-tax price is {sp+stax:.2f} ÷ {1+st/100:.4f} = {(sp+stax)/(1+st/100):.2f}.']),
+ ('Common mistakes', [
+  'Using only the state rate and forgetting local add-ons.',
+  'Assuming every item is taxable. Groceries, clothing or medicine are exempt in some places.',
+  'Subtracting the tax percentage from a total instead of dividing.']),
+ ],
+ faqs=[
+  ('How do I calculate sales tax?', 'Multiply the pre-tax price by the tax rate as a decimal and add it to the price.'),
+  (f'What is {st}% sales tax on {sp}?', f'{stax:.2f}, so the total is {sp+stax:.2f}.'),
+  ('How do I find the price before tax?', 'Divide the total by 1 plus the rate as a decimal.'),
+  ('Which rate should I enter?', 'The combined state, county and city rate for where the sale takes place. Check your tax authority.'),
+ ])
+
+# ---------- Paycheck ----------
+gross, pt, ded = 4000, 18, 150
+taxamt = gross*pt/100
+net_pay = gross - taxamt - ded
+pages['paycheck-calculator'] = dict(
+ title='Paycheck Calculator',
+ sections=[
+ ('From gross to take-home pay', [
+  'Gross pay is what you earn before anything is withheld. Take-home pay is gross minus income tax, social-security style contributions and other deductions such as insurance or retirement plans: <code>Net = Gross − Taxes − Deductions</code>.',
+  'Actual withholding depends on your country, filing status and employer. This calculator uses the rates you enter, so it is an estimate and not a payroll statement.']),
+ ('Worked example', [
+  f'Gross pay for the period is {gross:,}. At an assumed {pt}% combined tax rate, tax is {taxamt:,.0f}. With {ded} of other deductions, take-home pay = {gross:,} − {taxamt:,.0f} − {ded} = {net_pay:,.0f}, or {net_pay/gross*100:.1f}% of gross.']),
+ ('Common mistakes', [
+  'Using one flat tax rate for the whole year. Progressive systems tax higher slices at higher rates, so your average rate rises with pay.',
+  'Forgetting pre-tax deductions, which lower taxable income.',
+  'Mixing pay periods: do not apply an annual tax rate to a weekly amount without checking the basis.']),
+ ],
+ faqs=[
+  ('How do I calculate take-home pay?', 'Subtract taxes and deductions from gross pay.'),
+  (f'What is the net pay on {gross:,} gross at {pt}% tax and {ded} deductions?', f'{net_pay:,.0f}.'),
+  ('Is this the same as my payslip?', 'No. Payslips apply the exact tax tables and benefits that apply to you.'),
+  ('Does the calculator know my tax bracket?', 'No. Enter an effective rate from your tax authority or payslip.'),
+ ])
+
+# ---------- Savings goal ----------
+goal, months, sr = 120000, 24, 0
+need0 = goal/months
+rm = 6/12/100
+need6 = goal*rm/((1+rm)**months-1)
+pages['savings-goal-calculator'] = dict(
+ title='Savings Goal Calculator',
+ sections=[
+ ('How much should you save each month', [
+  'With no interest, the monthly amount is simply <code>Goal ÷ Months</code>. If your savings earn a monthly rate r, each deposit grows, so the required instalment is lower: <code>Deposit = Goal × r ÷ ((1 + r)^n − 1)</code>.']),
+ ('Worked example', [
+  f'To save {inr_ind(goal)} in {months} months with no interest you need {inr_ind(need0)} a month. If the money earns 6% a year (0.5% a month), the instalment is {inr_ind(need6)}, so interest shaves about {inr_ind(need0-need6)} off each deposit.']),
+ ('Common mistakes', [
+  'Counting a rate that is not guaranteed. A recurring deposit rate is declared, but a market-linked return is not.',
+  'Ignoring inflation when the goal is far away: the same item may cost more by the deadline.',
+  'Forgetting tax on interest, which lowers the effective rate.']),
+ ],
+ faqs=[
+  ('How do I calculate monthly savings for a goal?', 'Divide the goal by the number of months, or use the annuity formula if the savings earn interest.'),
+  (f'How much per month for {inr_ind(goal)} in {months} months?', f'{inr_ind(need0)} with no interest, or about {inr_ind(need6)} at 6% a year.'),
+  ('Does interest reduce what I need to save?', 'Yes, because each deposit earns interest until the deadline.'),
+  ('Should I add inflation?', 'For long goals, raise the target by expected inflation before calculating.'),
+ ])
+
+# ---------- Currency ----------
+amt, rate = 500, 83.5
+pages['currency-converter-calculator'] = dict(
+ title='Currency Converter',
+ sections=[
+ ('How a currency conversion works', [
+  'Converted amount = Amount × Exchange rate. The reverse rate is 1 ÷ rate. A quoted rate of 83.5 INR per 1 USD means 1 INR is worth 1 ÷ 83.5 = ' + f'{1/83.5:.5f} USD.',
+  'This calculator does not fetch live rates. Enter a rate from your bank, card issuer or a market source, because the rate you actually get includes a spread or fee.']),
+ ('Worked example', [
+  f'Converting {amt} USD at 83.5 INR per USD gives {amt*rate:,.0f} INR. Converting {amt*rate:,.0f} INR back at the reverse rate returns {amt*rate*(1/rate):,.0f} USD. If your bank charges a 2% margin, you effectively receive {amt*rate*0.98:,.0f} INR.']),
+ ('Common mistakes', [
+  'Using the mid-market rate from the news for a real transaction. Banks and card networks quote their own, less favourable rate.',
+  'Entering the rate upside down. Check whether it is quoted as units of A per B or B per A.',
+  'Ignoring fixed fees on small transfers.']),
+ ],
+ faqs=[
+  ('How do I convert one currency to another?', 'Multiply the amount by the exchange rate from the first currency to the second.'),
+  (f'What is {amt} USD in INR at 83.5?', f'{amt*rate:,.0f} INR.'),
+  ('Does this show live exchange rates?', 'No. You enter the rate, so use a current rate from your bank or provider.'),
+  ('Why is my bank rate different?', 'Banks add a margin or fee to the market rate.'),
+ ])
+
+# ---------- 401k ----------
+sal, cr, mt, ret, yrs401 = 60000, 6, 3, 7, 30
+annual = sal*(cr+mt)/100
+bal = annual*(((1+ret/100)**yrs401-1)/(ret/100))
+pages['401k-calculator'] = dict(
+ title='401(k) Calculator',
+ sections=[
+ ('How a 401(k) balance grows', [
+  'Each year you add your contribution plus any employer match, and the balance earns the assumed return. With a constant yearly contribution C, rate r and n years, the balance is <code>C × ((1 + r)^n − 1) ÷ r</code>.',
+  'Contribution limits, match formulas and tax treatment are set by law and your plan, so check the current limits with the IRS or your plan administrator.']),
+ ('Worked example', [
+  f'Salary {sal:,}, you contribute {cr}% and the employer matches {mt}%. Yearly contribution = {sal:,} × {cr+mt}% = {annual:,.0f}. At an assumed {ret}% a year for {yrs401} years, the balance is about {bal:,.0f}, of which {annual*yrs401:,.0f} is contributions and {bal-annual*yrs401:,.0f} is growth.']),
+ ('Common mistakes', [
+  'Assuming returns are steady. Real markets move up and down, so treat the result as a projection.',
+  'Forgetting that withdrawals from a traditional 401(k) are taxed.',
+  'Leaving employer match unclaimed. Contribute at least enough to receive the full match.']),
+ ],
+ faqs=[
+  ('How do I estimate my 401(k) balance at retirement?', 'Add yearly contributions and the employer match, then apply the expected return for each year until retirement.'),
+  (f'What does {cr}% plus a {mt}% match on {sal:,} become in {yrs401} years at {ret}%?', f'About {bal:,.0f}.'),
+  ('Is the result guaranteed?', 'No. It is a projection from the return you assume.'),
+  ('Are contribution limits included?', 'No. Check the current annual limit with the IRS or your plan.'),
+ ])
+
 def build(slug, d):
     out = ['<section class="content" id="guide">', f'<h2>Guide to the {html.escape(d["title"])}: method, example and FAQs</h2>']
     for h, paras in d['sections']:
