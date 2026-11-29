@@ -22,7 +22,7 @@ SOURCES = [
     {"bank": "HDFC Bank", "product": "FD", "url": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate"},
     {"bank": "Punjab National Bank", "product": "FD", "url": "https://pnb.bank.in/Interest-Rates-Deposit.html"},
 ]
-RBI_URL = "https://www.rbi.org.in/"
+RBI_URL = "https://rbi.org.in/home.aspx"
 TENURE_RE = re.compile(r"(?:\b\d+\s*(?:(?:to|-|–|—)\s*)?\d*\s*(?:days?|months?|years?|weeks?)\b|\b\d+\s*(?:days?|months?|years?)\b|\b\d+\s*(?:years?|months?)\s*\d*\s*days?\b)", re.I)
 RATE_RE = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%?")
 
