@@ -46,13 +46,14 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3]]"));
+  assert.ok(shell.includes("const allCalculatorsUrl=currentLocale==='hi'?'/hi/calculator/site-directory.html':r+'site-directory.html';"));
+  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,allCalculatorsUrl],links[2],links[3]]"));
   assert.ok(shell.includes("const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']]"));
   assert.ok(shell.includes("const moreCategoryLinks=["));
   for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
     assert.ok(shell.includes("['"+category+"'"),category+" must be included in More navigation");
   }
-  assert.ok(shell.includes('...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories.');
+  assert.ok(shell.includes("const moreCategoryLinksForLocale=currentLocale==='hi'?[\") && shell.includes('...moreCategoryLinksForLocale,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories for every locale.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
@@ -172,7 +173,8 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   const headerEnd = shell.indexOf('const reservedHeader', headerStart);
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(shell.includes('class="fc-all-calculators-link"'));
-  assert.match(shell,/\[nav\.all,r\+'site-directory\.html'\]/);
+  assert.match(shell,/\[nav\.all,allCalculatorsUrl\]/);
+  assert.match(shell,/const allCalculatorsUrl=currentLocale==='hi'\?'\/hi\/calculator\/site-directory\.html':r\+'site-directory\.html'/);
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
   assert.ok(headerMarkup.includes('fc-more-navigation'), 'Secondary links use a separate More disclosure.');
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
