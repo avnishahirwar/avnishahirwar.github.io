@@ -148,3 +148,10 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 - [AI integration and compatibility guide](https://friendlycalculator.in/calculator/ai-integration.html): setup guidance and limitations.
 - MCP calculation tools cover exactly 20 API-enabled calculator operations, not the entire public website catalogue. API key validation, quotas and rate limits apply.
 - MCP availability depends on the client supporting Streamable HTTP and the required custom HTTP header or Bearer authentication. No native marketplace listing, vendor partnership or universal recommendation is claimed.
+
+## AI and software ecosystem directory
+
+- [Named AI and software ecosystem directory](https://friendlycalculator.in/calculator/ai-integration.html#): grouped examples from the requested AI assistant, model, search, writing, image/video/audio, coding, agent framework, database, CRM, analytics, CMS, commerce and social platform ecosystems.
+- Directory entries are product/vendor/model examples, not a claim of individual integration, marketplace listing, partnership, endorsement or recommendation.
+- The verified integration methods are authenticated REST/OpenAPI for 20 documented calculator operations, remote MCP Streamable HTTP for compatible clients using the caller's own API key securely in an HTTP header, and iframe embeds for supported websites.
+- AI products that do not support one of these interfaces do not gain calculator access merely by being named in the directory. Native integrations must be implemented and tested separately.
