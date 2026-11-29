@@ -69,7 +69,7 @@ function findRawTextClosingTag(source,start,name){
  // In script/style raw text, characters such as "<" in JavaScript or CSS
  // expressions do not start ordinary HTML tags. Only the matching end-tag
  // sequence terminates the raw-text element.
- const closingTag=new RegExp('<\/'+name+'(?=[\s/>])[^>]*>','ig');
+ const closingTag=new RegExp('<\/'+name+'(?=[\\s/>])[^>]*>','ig');
  closingTag.lastIndex=start;
  const match=closingTag.exec(html);
  if(!match)return null;
