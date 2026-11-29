@@ -194,7 +194,9 @@ html[data-fc-theme="dark"] .fc-rate-update{background:#20334a!important;color:#e
   .fc-global-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
   .fc-global-brand{flex:1 1 auto;min-width:0;width:auto}
   .fc-nav-toggle{display:inline-flex;flex:0 0 auto}
-  .fc-global-links{display:none;order:3;flex:1 0 100%;width:100%;min-width:0;padding:10px 0 4px;border-top:1px solid #34475d;align-items:stretch;justify-content:flex-start;gap:6px}
+  .fc-global-links{display:flex;flex-direction:column;order:3;flex:1 0 100%;width:100%;min-width:0;padding:10px 0 4px;border-top:1px solid #34475d;align-items:stretch;justify-content:flex-start;gap:6px}
+  .fc-global-header.fc-mobile-nav-ready .fc-global-links{display:none}
+  .fc-global-header.fc-mobile-nav-ready .fc-global-links.fc-nav-open{display:flex}
   .fc-global-links.fc-nav-open{display:flex;flex-direction:column}
   .fc-global-links>a{display:flex;align-items:center;min-height:42px;padding:9px 10px;border-radius:6px;background:#172a40;font-size:.95rem}
   .fc-global-links>a[aria-current=page]{background:#263b54;color:#f0dfb5}
