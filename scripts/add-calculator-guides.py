@@ -427,6 +427,88 @@ pages['discount-calculator'] = dict(
   ('Is GST charged before or after discount?', 'Generally on the discounted transaction value, but follow the invoice.'),
  ])
 
+
+# ---------- Break-even ----------
+fc, price, vc = 120000, 500, 300
+be_u = fc / (price - vc)
+pages['break-even-calculator'] = dict(
+ title='Break-Even Calculator',
+ sections=[
+ ('What the break-even point means', [
+  'The break-even point is the sales volume at which total revenue equals total cost, so profit is exactly zero. Below it the business loses money; above it every extra unit adds its contribution margin to profit.',
+  'The formula is <code>Break-even units = Fixed costs ÷ (Selling price per unit − Variable cost per unit)</code>. The bracket is the contribution margin: what each unit sells for after paying the costs that rise with every unit made.']),
+ ('Worked example', [
+  f'A workshop has fixed costs of {inr_ind(fc)} a month (rent, salaries, loan interest). It sells a product at {inr_ind(price)} and spends {inr_ind(vc)} per unit on material and labour. The contribution margin is {inr_ind(price-vc)} per unit.',
+  f'Break-even units = {fc:,} ÷ {price-vc} = {be_u:,.0f} units. In revenue terms that is {be_u:,.0f} × {price} = {inr_ind(be_u*price)}. Selling 800 units gives a profit of 800 × {price-vc} − {fc:,} = {inr_ind(800*(price-vc)-fc)}.']),
+ ('Margin of safety', [
+  f'Margin of safety is how far actual sales sit above break-even. At 800 units against {be_u:,.0f} it is {(800-be_u)/800*100:.0f}% of sales, meaning sales can fall by that share before the business starts losing money.']),
+ ('Common mistakes', [
+  'Putting a cost in the wrong bucket: a salaried supervisor is fixed, packaging is variable. Misclassifying either one moves the result a lot.',
+  'Assuming the price and unit cost stay constant at every volume. Discounts for bulk buyers and overtime at high volume both change the margin.',
+  'Ignoring that fixed costs step up. If you must rent a second unit above 1,000 units, you have two break-even points, not one.']),
+ ],
+ faqs=[
+  ('What is the break-even formula?', 'Fixed costs divided by the contribution margin per unit, where contribution margin is selling price minus variable cost per unit.'),
+  (f'How many units to break even with {inr_ind(fc)} fixed costs?', f'At a price of {inr_ind(price)} and variable cost of {inr_ind(vc)}, you need {be_u:,.0f} units.'),
+  ('Can break-even be calculated in revenue?', 'Yes. Divide fixed costs by the contribution margin ratio, which is the contribution margin divided by the selling price.'),
+  ('Does break-even include tax?', 'No. It covers operating costs only. Add income tax and loan principal repayments separately when planning cash needs.'),
+ ])
+
+# ---------- Fuel consumption ----------
+km, litres, fprice = 450, 30, 100
+kmpl = km / litres
+pages['fuel-consumption-calculator'] = dict(
+ title='Fuel Consumption Calculator',
+ sections=[
+ ('Two ways to express fuel economy', [
+  'Mileage in India is quoted as kilometres per litre (km/l), where a higher figure is better. Many other countries use litres per 100 km (l/100 km), where a lower figure is better. The two are reciprocals: <code>l/100 km = 100 ÷ (km/l)</code>.',
+  'To measure your own figure, fill the tank, note the odometer, drive normally, then refill to the same level and note the litres added. Distance travelled divided by litres added is your real-world mileage.']),
+ ('Worked example', [
+  f'You drove {km} km and the refill took {litres} litres. Mileage = {km} ÷ {litres} = {kmpl:.1f} km/l, which is {100/kmpl:.2f} l/100 km.',
+  f'At a petrol price of {inr_ind(fprice)} per litre, the trip cost {litres} × {fprice} = {inr_ind(litres*fprice)}, so each kilometre cost ₹{litres*fprice/km:.2f}.']),
+ ('What changes your mileage', [
+  'Driving style: hard acceleration and braking can lower economy noticeably compared with steady driving.',
+  'Tyre pressure, load and air-conditioning use all raise consumption.',
+  'City traffic is usually worse than highway driving at steady speed, because of idling and stop-start movement.']),
+ ('Common mistakes', [
+  'Using the car display figure as exact. Trip computers are estimates; the full-tank method is more reliable.',
+  'Comparing km/l with l/100 km without converting, which reverses which number is better.',
+  'Measuring over a single short trip. Use at least one full tank to average out refuelling differences.']),
+ ],
+ faqs=[
+  ('How do I calculate fuel consumption?', 'Divide the distance travelled by the fuel used. In km and litres that gives km/l; invert and multiply by 100 for l/100 km.'),
+  (f'What is {km} km on {litres} litres?', f'{kmpl:.1f} km/l, or {100/kmpl:.2f} litres per 100 km.'),
+  ('How do I work out the cost per kilometre?', 'Multiply litres used by the price per litre and divide by the distance travelled.'),
+  ('Why is my real mileage lower than the claimed figure?', 'Claimed figures come from standard lab test cycles. Traffic, load, air-conditioning and tyre pressure usually reduce real-world results.'),
+ ])
+
+# ---------- Markup ----------
+cost, mk = 800, 25
+sell = cost * (1 + mk / 100)
+margin_pct = (sell - cost) / sell * 100
+pages['markup-calculator'] = dict(
+ title='Markup Calculator',
+ sections=[
+ ('Markup and margin are not the same', [
+  'Markup is profit as a percentage of cost. Margin is profit as a percentage of the selling price. Because the base is different, a 25% markup is only a 20% margin, and confusing them is the most common pricing error.',
+  'Formulas: <code>Selling price = Cost × (1 + markup%)</code>, <code>Markup% = (Price − Cost) ÷ Cost</code>, <code>Margin% = (Price − Cost) ÷ Price</code>.']),
+ ('Worked example', [
+  f'An item costs {inr_ind(cost)} and you add a {mk}% markup. Selling price = {cost} × {1+mk/100:.2f} = {inr_ind(sell)}. Profit is {inr_ind(sell-cost)} per unit.',
+  f'Margin on the same sale = {sell-cost:.0f} ÷ {sell:.0f} = {margin_pct:.1f}%. If you wanted a {margin_pct:.0f}% margin and mistakenly applied a {margin_pct:.0f}% markup, the price would be {inr_ind(cost*(1+margin_pct/100))} and you would be underpricing.']),
+ ('Converting between the two', [
+  f'Margin = markup ÷ (1 + markup). Markup = margin ÷ (1 − margin). A {mk}% markup converts to {mk/(100+mk)*100:.0f}% margin; a 50% margin needs a 100% markup.']),
+ ('Common mistakes', [
+  'Quoting a margin target but pricing with a markup formula, which leaves profit short.',
+  'Forgetting taxes and discounts. If you plan to offer discounts, set the markup after allowing for them.',
+  'Using purchase price only as cost. Include freight, handling and payment charges in cost first.']),
+ ],
+ faqs=[
+  ('What is the markup formula?', 'Markup % = (Selling price − Cost) ÷ Cost × 100. To get the price from cost, multiply cost by (1 + markup %).'),
+  ('What is the difference between markup and margin?', 'Markup is profit over cost, margin is profit over selling price. Markup is always the larger number for the same sale.'),
+  (f'What price gives a {mk}% markup on {inr_ind(cost)}?', f'{inr_ind(sell)}, which equals a {margin_pct:.0f}% margin.'),
+  ('Does the calculator include GST or VAT?', 'No. Work out price and margin before tax, then add tax to the final price as the law requires.'),
+ ])
+
 def build(slug, d):
     out = ['<section class="content" id="guide">', f'<h2>Guide to the {html.escape(d["title"])}: method, example and FAQs</h2>']
     for h, paras in d['sections']:
