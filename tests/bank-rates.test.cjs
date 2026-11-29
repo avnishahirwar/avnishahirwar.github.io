@@ -74,6 +74,8 @@ test('shared site shell loads the widget only on relevant finance calculator rou
 test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
   for (const name of [
     'test_sbi_chooses_revised_public',
+    'test_header_mapping_survives_tables_with_more_than_six_tenures',
+    'test_pnb_skips_bulk_deposit_table_before_retail_table',
     'test_pnb_maps_period_and_revised_rate_columns',
     'test_icici_uses_withdrawable_general_and_senior_columns',
     'test_hdfc_accepts_hyphenated_tenure',
