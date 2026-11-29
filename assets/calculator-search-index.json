@@ -27979,5 +27979,47 @@
     "category": "Finance",
     "keywords": "epf and eps contribution split calculator split the employer s provident fund contribution between the epf account and the pension eps account using the salary ceiling and the standard rates",
     "description": "Split the employer’s provident fund contribution between the EPF account and the pension (EPS) account using the salary ceiling and the standard rates."
+  },
+  {
+    "name": "Architect Fee Estimator",
+    "url": "/calculators/architect-fee-estimator.html",
+    "category": "Architecture",
+    "keywords": "architect fee estimator architect professional fee cost percentage square metre",
+    "description": "Estimate an architect’s professional fee using a project-cost percentage or a rate per square metre."
+  },
+  {
+    "name": "Architectural Drawing Scale Converter",
+    "url": "/calculators/architectural-drawing-scale-converter.html",
+    "category": "Architecture",
+    "keywords": "architectural drawing scale converter 1:50 1:100 drawing dimension real dimension",
+    "description": "Convert real-world dimensions to drawing dimensions and back for common architectural scales."
+  },
+  {
+    "name": "Building Occupancy Load Estimator",
+    "url": "/calculators/occupancy-load-estimator.html",
+    "category": "Architecture",
+    "keywords": "building occupancy load estimator floor area occupant capacity people per square metre",
+    "description": "Estimate a preliminary occupant count from usable floor area and a selected area-per-person planning factor."
+  },
+  {
+    "name": "Building Orientation Compass Calculator",
+    "url": "/calculators/building-orientation-compass-calculator.html",
+    "category": "Architecture",
+    "keywords": "building orientation compass calculator azimuth bearing facade direction",
+    "description": "Translate a building’s azimuth bearing into a compass direction for early site and façade studies."
+  },
+  {
+    "name": "Room Dimensions Planner",
+    "url": "/calculators/room-dimensions-planner.html",
+    "category": "Architecture",
+    "keywords": "room dimensions planner room area perimeter volume length width height",
+    "description": "Calculate room floor area, perimeter, volume and an indicative length-to-width ratio."
+  },
+  {
+    "name": "Ventilation Airflow Estimator",
+    "url": "/calculators/ventilation-airflow-estimator.html",
+    "category": "Architecture",
+    "keywords": "ventilation airflow estimator room volume air changes per hour ACH m3/h",
+    "description": "Estimate airflow from room volume and an assumed air-changes-per-hour target."
   }
 ]
