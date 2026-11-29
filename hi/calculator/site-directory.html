@@ -31,6 +31,14 @@
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}.card{display:grid;gap:4px;background:#fff;border:1px solid #dfe5eb;border-radius:9px;padding:12px;text-decoration:none;color:#172638}.card strong{font-size:.96rem}.card span{font-size:.86rem;color:#596b7c}
 .section-head h2{margin:0 0 6px}.section-head p{margin:0 0 12px;color:#596b7c}.section[hidden],.hi-directory-card[hidden]{display:none!important}
 .note{background:#fff9e8;border-color:#ead7aa;color:#594c31}.back-link{display:inline-block;margin:8px 0;font-weight:700}
+html[data-fc-theme="dark"] .section,
+html[data-fc-theme="dark"] .search-panel,
+html[data-fc-theme="dark"] .quick{background:#142235;color:#e6edf4;border-color:#34475d}
+html[data-fc-theme="dark"] .quick span,
+html[data-fc-theme="dark"] .section-head p,
+html[data-fc-theme="dark"] .search-status{color:#bdc9d5}
+html[data-fc-theme="dark"] #hiDirectorySearch{background:#0e1b2b;color:#edf3f8;border-color:#52657a}
+html[data-fc-theme="dark"] .note{background:#2d2a20;color:#e8ddbe;border-color:#79663b}
 @media(max-width:650px){.wrap{width:92%;margin-top:14px}.grid{grid-template-columns:1fr}.hero,.section,.search-panel,.note{padding:16px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"सभी हिंदी कैलकुलेटर","url":"https://friendlycalculator.in/hi/calculator/site-directory.html","inLanguage":"hi","numberOfItems":126,"isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}</script>
@@ -195,17 +203,20 @@
 (()=>{
 const input=document.getElementById('hiDirectorySearch');
 const status=document.getElementById('hiDirectorySearchStatus');
+if(!input||!status)return;
 const cards=[...document.querySelectorAll('.hi-directory-card')];
 const sections=[...document.querySelectorAll('.section[id]:not(#category-index)')];
-const update=()=>{
-const query=(input.value||'').trim().toLocaleLowerCase();
-let visible=0;
-cards.forEach(card=>{const matches=!query||(card.textContent||'').toLocaleLowerCase().includes(query);card.hidden=!matches;if(matches)visible++;});
-sections.forEach(section=>{section.hidden=!section.querySelector('.hi-directory-card:not([hidden])');});
 const categoryIndex=document.getElementById('category-index');
+const normalizeSearchText=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\\p{L}\\p{M}\\p{N}]+/gu,' ').trim();
+const update=()=>{
+const query=normalizeSearchText(input.value);
+let visible=0;
+cards.forEach(card=>{const matches=!query||normalizeSearchText(card.textContent||'').includes(query);card.hidden=!matches;if(matches)visible++;});
+sections.forEach(section=>{section.hidden=!section.querySelector('.hi-directory-card:not([hidden])');});
 if(categoryIndex) categoryIndex.hidden=!!query;
 status.textContent=query?(visible+' / 126 कैलकुलेटर मिले।'):'कुल 126 हिंदी Calculator उपलब्ध हैं।';
 };
+if(location.hash==='#siteSearch')input.focus();
 input.addEventListener('input',update);
 })();
 </script>
