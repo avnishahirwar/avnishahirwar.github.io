@@ -1989,7 +1989,7 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
 /* Load official bank-rate cards only on relevant financial calculator pages. */
 (()=> {
   const p = location.pathname.toLowerCase();
-  if (!/(?:sip|mutual-fund|lumpsum|fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings-interest|deposit|loan|emi|mortgage)/.test(p)) return;
+  if (!/(?:sip|mutual-fund|lumpsum|fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings|deposit|loan|emi|mortgage)/.test(p)) return;
   if (document.querySelector('script[data-fc-bank-rates-widget]')) return;
   const script = document.createElement('script');
   script.src = '/assets/bank-rates-widget.js?v=20261129';
