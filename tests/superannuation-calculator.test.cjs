@@ -60,11 +60,15 @@ test('Superannuation calculator applies the annual maximum contribution base', (
   assert.match(app.elements.future.textContent, /A\$32,499\.60/);
 });
 
-test('Superannuation calculator reports invalid inputs instead of producing a result', () => {
-  const app = runCalculator({ rate: '101' });
+test('Superannuation calculator clears stale results when an input becomes invalid', () => {
+  const app = runCalculator();
+  assert.equal(app.elements.contribution.textContent, 'A$10,200.00');
+  app.elements.rate.value = '101';
   app.calculate();
   assert.match(app.elements.error.textContent, /Check all inputs/);
   assert.equal(app.elements.contribution.textContent, 'A$—');
+  assert.equal(app.elements.future.textContent, '');
+  assert.equal(app.elements.detail.textContent, '');
 });
 
 test('Visible superannuation FAQs match FAQPage structured data', () => {
