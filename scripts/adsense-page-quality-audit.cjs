@@ -65,15 +65,14 @@ function readHtmlTag(source,start){
 }
 function findRawTextClosingTag(source,start,name){
  const html=String(source||'');
- let scan=start;
- while(scan<html.length){
-  const tagStart=html.indexOf('<',scan);
-  if(tagStart<0)return null;
-  const tag=readHtmlTag(html,tagStart);
-  if(tag&&tag.closing&&tag.name===name)return {...tag,start:tagStart};
-  scan=tag?tag.end:tagStart+1;
- }
- return null;
+ // In script/style raw text, characters such as "<" in JavaScript or CSS
+ // expressions do not start ordinary HTML tags. Only the matching end-tag
+ // sequence terminates the raw-text element.
+ const closingTag=new RegExp('<\/'+name+'(?=[\\s/>])[^>]*>','ig');
+ closingTag.lastIndex=start;
+ const match=closingTag.exec(html);
+ if(!match)return null;
+ return {name,closing:true,selfClosing:false,start:match.index,end:closingTag.lastIndex};
 }
 function removeNestedElementBlocks(source,tagName,options={}){
  const html=String(source||'');
