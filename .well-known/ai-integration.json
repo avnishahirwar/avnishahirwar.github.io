@@ -45,7 +45,7 @@
     },
     "mcp": {
       "protocol": "Model Context Protocol Streamable HTTP",
-      "endpoint": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp",
+      "endpoint": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp",
       "health": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health",
       "tools": [
         "list_supported_calculators",
