@@ -45,18 +45,36 @@ test('longer partial words still match their intended calculator names', () => {
 });
 
 
-test('cached search preparation preserves matching and accepts a pre-normalized query', () => {
+test('normalized item fields and display categories are cached across repeated searches', () => {
   const item = {
-    name: 'Percentage Increase Calculator',
-    category: 'Mathematics',
-    keywords: 'percent change growth',
+    name: 'General Purpose Tool',
+    category: 'Other',
+    keywords: 'general utility',
     description: ''
   };
-  const terms = ['percent'];
-  const expected = getCalculatorMatch(item, terms, 'percent', 'Mathematics');
-  const repeated = getCalculatorMatch(item, terms, 'percent', 'Mathematics', normalize('percent'));
-  assert.equal(repeated, expected);
-  assert.notEqual(repeated, null);
+  const normalizedQuery = normalize('general');
+  const originalNormalize = String.prototype.normalize;
+  let normalizeCalls = 0;
+  String.prototype.normalize = function (...args) {
+    normalizeCalls += 1;
+    return originalNormalize.apply(this, args);
+  };
+
+  try {
+    const first = getCalculatorMatch(item, ['general'], 'general', 'Science', normalizedQuery);
+    assert.notEqual(first, null);
+    assert.equal(normalizeCalls, 3, 'name, keywords and category should be normalized once');
+
+    const repeated = getCalculatorMatch(item, ['general'], 'general', 'Science', normalizedQuery);
+    assert.equal(repeated, first);
+    assert.equal(normalizeCalls, 3, 'repeated query should reuse cached fields and category tokens');
+
+    const alternateCategory = getCalculatorMatch(item, ['mathematics'], 'mathematics', 'Mathematics', normalize('mathematics'));
+    assert.notEqual(alternateCategory, null);
+    assert.equal(normalizeCalls, 5, 'only the new category and pre-normalized query should be normalized');
+  } finally {
+    String.prototype.normalize = originalNormalize;
+  }
 });
 
 test('cached category tokens remain isolated for different display categories', () => {
