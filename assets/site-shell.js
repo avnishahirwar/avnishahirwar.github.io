@@ -497,6 +497,7 @@ const moreCategoryLinks=[
   ['Chemistry',r+'chemistry-calculators.html'],
   ['Biology',r+'biology-calculators.html'],
   ['Science',r+'science-calculators.html'],
+  ['Design & Architecture',r+'design-architecture-calculators.html'],
   ['Government Calculators','/government-calculators/']
 ];
 const moreLinks=[links[1],...productLinks,[nav.global,globalCalculatorsUrl],...moreCategoryLinks,links[4],links[5],['Industry',r+'industry-calculators.html'],['Manufacturing',r+'manufacturing-calculators.html'],[nav.embed,'/embed/'],['Developers','/developers/']];

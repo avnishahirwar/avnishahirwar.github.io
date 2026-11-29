@@ -6,12 +6,14 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
+const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const DIRECTORY_FILES = ['calculator/site-directory.html', 'hi/calculator/site-directory.html'];
 
 function publishedCalculatorEntries() {
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
+  const additions = fs.existsSync(ADDITIONS_FILE) ? JSON.parse(fs.readFileSync(ADDITIONS_FILE, 'utf8')) : [];
   const entries = new Map();
-  for (const item of index) {
+  for (const item of [...index, ...additions]) {
     const url = String(item.url || '');
     if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
     const absolute = path.resolve(ROOT, url.slice(1));
@@ -67,8 +69,8 @@ function sectionCardCounts(html) {
   const markers = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = 0; i < markers.length; i++) {
     const start = markers[i].index;
-    const sectionEnd = html.indexOf('</section>', start);
-    const end = sectionEnd >= 0 ? sectionEnd + '</section>'.length : html.length;
+    const nextSectionStart = markers[i + 1]?.index ?? html.length;
+    const end = nextSectionStart;
     const section = html.slice(start, end);
     const routes = new Set([...section.matchAll(/href="((?:\/[a-z]{2,3})?\/calculators\/[^\"]+)"/g)].map(match => match[1]));
     counts.set(markers[i][1], routes.size);
@@ -82,8 +84,8 @@ function updateDirectoryCounters(html, total) {
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
-    const sectionEnd = html.indexOf('</section>', start);
-    const end = sectionEnd >= 0 ? sectionEnd + '</section>'.length : html.length;
+    const nextSectionStart = starts[i + 1]?.index ?? html.length;
+    const end = nextSectionStart;
     let section = html.slice(start, end);
     const count = counts.get(starts[i][1]) || 0;
     section = section.replace(/<strong>[\d,]+\s+tools?<\/strong>/i,

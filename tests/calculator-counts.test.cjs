@@ -10,7 +10,7 @@ const {catalogueCount, transformedFiles, sync} = require('../scripts/sync-calcul
 const root = path.join(__dirname, '..');
 
 function sitemapCalculatorUrls() {
-  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const sitemap = ['sitemap.xml', 'sitemap-architecture.xml'].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
   return [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
     .map(match => new URL(match[1]).pathname)
     .filter(url => url.startsWith('/calculators/') && url.endsWith('.html')))].sort();

@@ -9,8 +9,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const ASSIGNMENTS = require('../config/site-directory-category-assignments.json');
-const SITEMAP_FILE = path.join(ROOT, 'sitemap.xml');
+const SITEMAP_FILES = [path.join(ROOT, 'sitemap.xml'), path.join(ROOT, 'sitemap-architecture.xml')];
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
+const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const TARGET = path.join(ROOT, 'calculator', 'site-directory.html');
 
 const HUBS = [
@@ -25,6 +26,7 @@ const HUBS = [
   ['/calculator/money-calculators.html', 'Money & finance'],
   ['/calculator/economic-calculators.html', 'Economics'],
   ['/calculator/agriculture-calculators.html', 'Agriculture Calculators'],
+  ['/calculator/design-architecture-calculators.html', 'Design & Architecture'],
   ['/international/', 'International Calculators']
 ];
 
@@ -37,7 +39,7 @@ function esc(value) {
   return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function readCanonicalCalculatorUrls() {
-  const xml = fs.readFileSync(SITEMAP_FILE, 'utf8');
+  const xml = SITEMAP_FILES.filter(file => fs.existsSync(file)).map(file => fs.readFileSync(file, 'utf8')).join('\n');
   return [...new Set([...xml.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
     .map(match => new URL(match[1]).pathname)
     .filter(url => url.startsWith('/calculators/') && url.endsWith('.html')))].sort();
@@ -94,6 +96,7 @@ function classify(entry) {
   if (/career|salary hike|career growth|notice period|gratuity|employee/.test(t) || c.includes('career')) return 'career-salary';
   if (/recipe|cooking|food|ingredient|calorie in recipe|serving size|kitchen/.test(t) || c.includes('food')) return 'food-cooking';
   if (/health|medical|fitness|body mass|pregnancy|fertility|heart rate|workout|exercise|sports|bench press|squat one rep/.test(t) || /health|sports|workout|exercise/.test(c)) return 'health-family';
+  if (/architect|architectural|building orientation|room dimensions|ventilation airflow|occupancy load/.test(t) || c.includes('architecture')) return 'geometry-construction';
   if (/education|academic|student|grade|school|exam|study|learning|gpa|cgpa/.test(t) || c.includes('education') || c.includes('academic')) return 'education-learning';
   if (/energy|electricity|solar|power|watt|voltage|battery|emission|carbon|ecology|environment/.test(t) || /energy|ecology|environment|electrical/.test(c)) return 'energy-sustainability';
   if (/geometry|triangle|circle|polygon|angle|perimeter|area|volume|surface area|construction|concrete|roof|stair|wire size|measurement|dimension/.test(t) || /geometry|construction|architecture/.test(c)) return 'geometry-construction';
@@ -107,7 +110,8 @@ function classify(entry) {
 function build() {
   const routes = readCanonicalCalculatorUrls();
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
-  const indexByUrl = new Map(index.map(item => [item.url, item]));
+  const additions = fs.existsSync(ADDITIONS_FILE) ? JSON.parse(fs.readFileSync(ADDITIONS_FILE, 'utf8')) : [];
+  const indexByUrl = new Map([...index, ...additions].map(item => [item.url, item]));
   const entries = new Map(routes.map(url => [url, readPageEntry(url, indexByUrl)]));
   const categories = ASSIGNMENTS.categories.map(category => ({
     ...category,
