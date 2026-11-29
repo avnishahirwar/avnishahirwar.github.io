@@ -696,6 +696,34 @@ pages['401k-calculator'] = dict(
   ('Are contribution limits included?', 'No. Check the current annual limit with the IRS or your plan.'),
  ])
 
+
+# ---------- Scientific calculator ----------
+import math as _m
+pages['scientific-calculator'] = dict(
+ title='Scientific Calculator',
+ sections=[
+ ('What a scientific calculator adds', [
+  'A basic calculator handles addition, subtraction, multiplication and division. A scientific calculator adds trigonometric functions (sin, cos, tan), logarithms (log base 10 and natural ln), square roots and powers, and lets you work in degrees or radians.',
+  'These functions are used in school and college maths and physics, engineering, surveying and many finance formulas, for example when a compound growth formula needs a logarithm.']),
+ ('Degrees versus radians', [
+  f'A full turn is 360 degrees or 2π radians, so 180° = π radians. Trigonometric functions give different answers depending on the mode: sin(30°) = {_m.sin(_m.radians(30)):.4f}, but sin(30 radians) = {_m.sin(30):.4f}. Always check the mode before you read a result.']),
+ ('Worked examples', [
+  f'sin(30°) = {_m.sin(_m.radians(30)):.1f}. cos(60°) = {_m.cos(_m.radians(60)):.1f}. tan(45°) = {_m.tan(_m.radians(45)):.1f}.',
+  f'log(1000) = {_m.log10(1000):.0f} because 10<sup>3</sup> = 1000. ln(e<sup>2</sup>) = 2, and ln(10) = {_m.log(10):.4f}.',
+  f'√144 = {_m.sqrt(144):.0f}, and 2<sup>10</sup> = {2**10:,}. A doubling time check: ln(2) ÷ ln(1.08) = {_m.log(2)/_m.log(1.08):.2f} years at 8% growth.']),
+ ('Common mistakes', [
+  'Leaving the calculator in radian mode while working in degrees, or the reverse.',
+  'Mixing up log (base 10) and ln (base e). They differ by a factor of about 2.303.',
+  'Ignoring the order of operations: multiplication and powers are done before addition. Use brackets when in doubt.',
+  'Taking the square root or logarithm of a negative number, which has no real result.']),
+ ],
+ faqs=[
+  ('Is this scientific calculator free?', 'Yes. It is free to use, needs no sign-up and runs in your browser.'),
+  ('What is the difference between log and ln?', 'log is the base-10 logarithm and ln is the natural logarithm with base e (about 2.71828).'),
+  ('Why is my sine answer wrong?', 'Most often the mode is wrong. Switch between degrees and radians to match your problem.'),
+  (f'What is sin(30°)?', f'{_m.sin(_m.radians(30)):.1f} in degree mode.'),
+ ])
+
 def build(slug, d):
     out = ['<section class="content" id="guide">', f'<h2>Guide to the {html.escape(d["title"])}: method, example and FAQs</h2>']
     for h, paras in d['sections']:
