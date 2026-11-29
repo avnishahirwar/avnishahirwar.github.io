@@ -1,0 +1,11 @@
+series,quarter_ended,base_year,indicator,value,unit,source
+NHB RESIDEX composite HPI@Assessment Prices,2025-06,FY 2024-25,Composite Housing Price Index for 50 cities,100.17,index_points,NHB RESIDEX dashboard
+NHB RESIDEX composite HPI@Assessment Prices,2025-09,FY 2024-25,Composite Housing Price Index for 50 cities,100.78,index_points,NHB RESIDEX dashboard
+NHB RESIDEX composite HPI@Assessment Prices,2025-12,FY 2024-25,Composite Housing Price Index for 50 cities,102.46,index_points,NHB RESIDEX dashboard
+NHB RESIDEX composite HPI@Assessment Prices,2026-03,FY 2024-25,Composite Housing Price Index for 50 cities,104.39,index_points,NHB RESIDEX dashboard
+NHB RESIDEX composite HPI@Assessment Prices,2026-06,FY 2024-25,Composite Housing Price Index for 50 cities,107.16,index_points,NHB RESIDEX dashboard
+Derived quarter-on-quarter change,2025-09,FY 2024-25,Index change from previous quarter,0.608965,percent,Friendly Calculator calculation from displayed values
+Derived quarter-on-quarter change,2025-12,FY 2024-25,Index change from previous quarter,1.666997,percent,Friendly Calculator calculation from displayed values
+Derived quarter-on-quarter change,2026-03,FY 2024-25,Index change from previous quarter,1.883662,percent,Friendly Calculator calculation from displayed values
+Derived quarter-on-quarter change,2026-06,FY 2024-25,Index change from previous quarter,2.653511,percent,Friendly Calculator calculation from displayed values
+Derived annual change,2026-06,FY 2024-25,Index change from June 2025,6.978137,percent,Friendly Calculator calculation from displayed values
