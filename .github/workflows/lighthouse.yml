@@ -123,6 +123,22 @@ jobs:
               candidate="$(grep -Eo "https://deploy-preview-$PR_NUMBER--[a-z0-9-]+\\.netlify\\.app" <<<"$comments" | tail -n1 || true)"
             fi
             if [ -n "$candidate" ]; then
+              preview_root_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/" || true)"
+              preview_calculator_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/calculators/income-tax-calculator.html" || true)"
+              case "$preview_root_final" in
+                "$candidate/"*) ;;
+                *)
+                  echo "::warning::Hosted preview root redirected away from its branch host ($preview_root_final); using the local PR checkout instead."
+                  break
+                  ;;
+              esac
+              case "$preview_calculator_final" in
+                "$candidate/calculators/income-tax-calculator.html"*) ;;
+                *)
+                  echo "::warning::Hosted calculator preview redirected away from its branch host ($preview_calculator_final); using the local PR checkout instead."
+                  break
+                  ;;
+              esac
               html="$(curl -fsSL "$candidate/calculators/income-tax-calculator.html" || true)"
               service_worker="$(curl -fsSL "$candidate/sw.js" || true)"
               if grep -q 'fc-calculator-reserved' <<<"$html" && grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" <<<"$service_worker" && grep -q "__fc_home_refresh" <<<"$service_worker"; then
