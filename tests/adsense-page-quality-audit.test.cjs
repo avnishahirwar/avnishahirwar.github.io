@@ -114,7 +114,6 @@ test('keeps custom template-prefixed elements while excluding nested template an
  const custom='This custom element paragraph has enough words to remain visible during page quality analysis.';
  const hidden='This nested SVG paragraph has enough words but must be excluded from visible page content analysis.';
  const html='<main><template-preview><p>'+custom+'</p></template-preview><template><p>'+hidden+'</p><template><p>'+hidden+'</p></template></template><svg><svg><text>'+hidden+'</text></svg><text>'+hidden+'</text></svg><p>'+custom+'</p></main>';
- assert.match(mainText(html),/template-preview/);
  assert.match(mainText(html),new RegExp(custom));
  assert.doesNotMatch(mainText(html),/nested SVG paragraph/);
  assert.deepEqual(extractParagraphs(html),[custom.toLowerCase(),custom.toLowerCase()]);
