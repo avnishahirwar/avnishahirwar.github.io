@@ -53,6 +53,7 @@ test('Newton second-law page explains net force and live engine calculates worke
 
 test('concentration calculator reports mass concentration and optional molarity',()=>{
  const html=read('calculators/concentration-calculator.html');
+ assert.ok(html.includes('<h2>Formula</h2>'));
  for(const text of ['C<sub>m</sub> = m ÷ V','5.00 g/L','0.08556 mol/L','final solution volume','optional','OpenStax Chemistry 2e']) assert.ok(html.toLowerCase().includes(text.toLowerCase()),text);
  assert.ok(html.includes('name="molarMass"') && html.includes('value="58.44"'));
  assert.ok(!html.includes('name="molarMass" type="number" step="any" value="58.44" required'));
