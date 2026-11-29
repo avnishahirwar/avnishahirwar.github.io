@@ -504,10 +504,27 @@ test('Hindi directory search preserves legacy deep links, normalizes punctuation
   assert.equal(categoryIndex.hidden, false, 'Clearing search must restore category shortcuts');
 });
 
-test('Chinese homepage uses the canonical Hindi homepage hreflang URL', () => {
-  const chinese = fs.readFileSync(path.join(__dirname, '..', 'zh', 'index.html'), 'utf8');
-  assert.ok(chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/"'));
-  assert.ok(!chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/index.html"'));
+test('Published localized homepages consistently use the canonical Hindi hreflang URL', () => {
+  const root = path.join(__dirname, '..');
+  const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'config', 'language-catalogue.json'), 'utf8'));
+  let localizedHomepagesWithHindiAlternate = 0;
+
+  for (const locale of catalogue.locales) {
+    const file = locale.code === 'en' ? path.join(root, 'index.html') : path.join(root, locale.code, 'index.html');
+    assert.ok(fs.existsSync(file), 'Missing published language homepage: ' + locale.code);
+    const html = fs.readFileSync(file, 'utf8');
+    const languageTag = html.match(/<html[^>]*lang="([^"]+)"/i);
+    if (!languageTag || languageTag[1] !== locale.code) continue;
+
+    localizedHomepagesWithHindiAlternate++;
+    assert.ok(html.includes('hreflang="hi" href="https://friendlycalculator.in/hi/"'),
+      'Homepage ' + locale.code + ' must point its Hindi alternate at the canonical /hi/ URL');
+    assert.ok(!html.includes('https://friendlycalculator.in/hi/index.html'),
+      'Homepage ' + locale.code + ' must not retain the legacy Hindi homepage URL');
+  }
+
+  assert.equal(localizedHomepagesWithHindiAlternate, 49,
+    'All 49 published language homepages (excluding the English-language UK market hub) must reciprocate the Hindi homepage alternate');
 });
 
 
