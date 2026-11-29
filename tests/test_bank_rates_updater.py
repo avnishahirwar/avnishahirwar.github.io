@@ -97,6 +97,22 @@ class OfficialBankTableParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["general_rate"], 5.5)
         self.assertEqual(rows[0]["senior_rate"], 6.0)
 
+    def test_savings_rate_sources_parse_balance_based_rates(self):
+        cases = [
+            ("State Bank of India", "<table><tr><th>Savings Bank</th><th>Interest Rate (w.e.f. 15.06.2025)</th></tr><tr><td>Across all account Balances</td><td>2.50% p.a.</td></tr></table>", 2.50),
+            ("ICICI Bank", "<table><tr><th>On Balances (in ₹)</th><th>Rate of Interest (% p.a.)</th></tr><tr><td>Across all account balances</td><td>2.5%</td></tr></table>", 2.50),
+            ("HDFC Bank", "<table><tr><th>Savings Account Balance</th><th>Interest Rate p.a</th></tr><tr><td>Across All Account Balances</td><td>2.50%</td></tr></table>", 2.50),
+            ("Axis Bank", "<table><tr><th>Balance Slabs</th><th>Applicable Rate of Interest</th></tr><tr><td>Less than ₹2,000 Crores</td><td>2.50%</td></tr><tr><td>₹2,000 Crores and above</td><td>Overnight MIBOR + 1.01%</td></tr></table>", 2.50),
+        ]
+        for bank, html, expected_rate in cases:
+            rows = MODULE.parse_savings_rates(html, bank, "https://official.example/savings")
+            self.assertEqual(len(rows), 1, bank)
+            self.assertEqual(rows[0]["product"], "Savings")
+            self.assertEqual(rows[0]["general_rate"], expected_rate)
+            self.assertIsNone(rows[0]["senior_rate"])
+        axis_rows = MODULE.parse_savings_rates(cases[-1][1], "Axis Bank", "https://official.example/savings")
+        self.assertEqual(axis_rows[0]["tenure"], "Less than ₹2,000 Crores")
+
     def test_sbi_non_callable_premium_table_is_excluded(self):
         html = """
         <p>Interest rates in % p.a.</p><table>
