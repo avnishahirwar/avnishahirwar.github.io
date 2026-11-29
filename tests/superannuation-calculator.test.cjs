@@ -13,10 +13,15 @@ function runCalculator(values = {}) {
     earnings: '85000', rate: '12', cap: '270830', balance: '25000',
     return: '5', years: '20', fee: '300'
   };
-  const elements = Object.fromEntries(Object.entries({ ...defaults, ...values }).map(([id, value]) => [id, {
+  const makeElement = value => ({
     value, textContent: '', handler: null,
-    addEventListener(type, handler) { if (type === 'click') this.handler = handler; }
-  }]));
+    addEventListener(type, handler) { if (type === 'click') this.handler = handler; },
+    click() { if (this.handler) this.handler(); }
+  });
+  const elements = Object.fromEntries(Object.entries({ ...defaults, ...values }).map(([id, value]) => [id, makeElement(value)]));
+  for (const id of ['calculate', 'contribution', 'future', 'detail', 'error']) {
+    if (!elements[id]) elements[id] = makeElement('');
+  }
   const document = { getElementById: id => elements[id] };
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .map(match => match[1].trim()).find(source => source.startsWith('(()=>'));
