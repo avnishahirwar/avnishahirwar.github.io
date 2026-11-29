@@ -439,6 +439,8 @@ test('Hindi calculator directory lists each sitemap calculator route once and ha
   assert.match(directory, /126 हिंदी Calculator URLs/);
   assert.ok(directory.includes('if(categoryIndex) categoryIndex.hidden=!!query;'), 'Category shortcuts must be hidden while search filters category sections.');
   const englishDirectory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'site-directory.html'), 'utf8');
+  const englishDirectoryGenerator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-site-directory.cjs'), 'utf8');
+  assert.match(englishDirectoryGenerator, /hreflang=\\"hi\\" href=\\"https:\\/\\/friendlycalculator\\.in\\/hi\\/calculator\\/site-directory\\.html\\"/);
   assert.match(englishDirectory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
   assert.match(englishDirectory, /hreflang="en" href="https:\/\/friendlycalculator\.in\/calculator\/site-directory\.html"/);
   assert.match(shell, /const allCalculatorsUrl=currentLocale==='hi'\?'\/hi\/calculator\/site-directory\.html':r\+'site-directory\.html'/);
