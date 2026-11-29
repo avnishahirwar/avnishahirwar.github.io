@@ -103,6 +103,11 @@ test('paragraph extraction ignores nested template and other non-rendered contai
  const html='<main><p>'+visible+'</p><template><p>'+hidden+'</p><template><p>'+hidden+'</p></template><p>'+hidden+'</p></template><script><p>'+hidden+'</p></script><style><p>'+hidden+'</p></style><p>'+visible+'</p></main>';
  assert.deepEqual(extractParagraphs(html),[visible.toLowerCase()]);
 });
+test('custom elements with template-like names remain visible',()=>{
+ const visible='This custom element paragraph contains visible text and should remain included in the page quality assessment.';
+ const html='<main><template-card><p>'+visible+'</p></template-card><p>Additional visible content remains available to the audit.</p></main>';
+ assert.equal(mainText(html).includes(visible),true);
+});
 test('Markdown report table cells escape pipe characters and line breaks',()=>{
  const {escapeMarkdownTableCell}=require('../scripts/adsense-page-quality-audit.cjs');
  assert.equal(escapeMarkdownTableCell('Quality Calculator | Friendly Calculator'),'Quality Calculator \\| Friendly Calculator');
