@@ -135,3 +135,31 @@ test('published interest-rate sensitivity examples match the UK mortgage formula
   assert.match(page, /This page does not fetch live rates/);
   assert.match(page, /MoneyHelper’s mortgage repayment calculator/);
 });
+
+test('UK mortgage annual schedule reconciles principal, interest and final balance', () => {
+  const result = calculateUKMortgage({
+    propertyPrice: 300000,
+    deposit: 60000,
+    annualInterestRate: 4.5,
+    termYears: 25,
+  });
+  assert.equal(result.annualSchedule.length, 25);
+  assert.equal(result.annualSchedule[0].year, 1);
+  closeTo(result.annualSchedule[0].totalPayments, 16007.9753653, 0.00001);
+  closeTo(result.annualSchedule[0].principalRepaid, 5316.7439355, 0.00001);
+  closeTo(result.annualSchedule[0].interestPaid, 10691.2314298, 0.00001);
+  closeTo(result.annualSchedule[0].closingBalance, 234683.2560645, 0.00001);
+  closeTo(result.annualSchedule.reduce((sum, row) => sum + row.principalRepaid, 0), result.principal, 0.00001);
+  closeTo(result.annualSchedule.reduce((sum, row) => sum + row.interestPaid, 0), result.totalInterest, 0.00001);
+  assert.equal(result.annualSchedule.at(-1).closingBalance, 0);
+});
+
+test('UK mortgage result renders an accessible annual schedule only on the UK calculator', () => {
+  const engine = fs.readFileSync(path.join(__dirname, '..', 'assets/global-mortgage-calculators.js'), 'utf8');
+  assert.match(page, /id="uk-mortgage-result"/);
+  assert.match(page, /year-by-year summary/i);
+  assert.match(engine, /heading\.textContent='Annual repayment schedule'/);
+  assert.match(engine, /className='schedule-table-wrap'/);
+  assert.match(engine, /formId==='uk-mortgage-form'&&result\.annualSchedule/);
+  assert.match(engine, /annualSchedule/);
+});
