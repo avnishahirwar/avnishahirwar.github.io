@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Friendly Calculator",
+  "website": "https://friendlycalculator.in/",
+  "documentation": "https://friendlycalculator.in/calculator/ai-integration.html",
+  "discovery": {
+    "llms_txt": "https://friendlycalculator.in/llms.txt",
+    "robots_txt": "https://friendlycalculator.in/robots.txt",
+    "sitemap": "https://friendlycalculator.in/sitemap.xml"
+  },
+  "integrations": {
+    "rest_api": {
+      "documentation": "https://friendlycalculator.in/calculator/api.html",
+      "openapi": "https://friendlycalculator.in/api/openapi.json",
+      "base_url": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/calculator-api",
+      "method": "POST",
+      "authentication": {
+        "header": "x-api-key",
+        "scheme": "Friendly Calculator API key"
+      },
+      "calculator_operations": [
+        "gst",
+        "emi",
+        "fd",
+        "discount",
+        "profit-loss",
+        "income-tax",
+        "salary-tds",
+        "bmi",
+        "epf",
+        "savings-interest",
+        "salary",
+        "inflation",
+        "fuel-cost",
+        "age",
+        "electricity",
+        "sip",
+        "ppf",
+        "ctc-salary",
+        "hra",
+        "basic"
+      ],
+      "operation_count": 20,
+      "scope_note": "Only the listed API-enabled calculator operations are available through this API; this is not the full public calculator catalogue."
+    },
+    "mcp": {
+      "protocol": "Model Context Protocol Streamable HTTP",
+      "endpoint": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp",
+      "health": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health",
+      "tools": [
+        "list_supported_calculators",
+        "calculate"
+      ],
+      "authentication": {
+        "required_for_calculation": true,
+        "accepted_headers": [
+          "x-api-key",
+          "Authorization: Bearer"
+        ],
+        "note": "Use the caller's own API key. Never embed a key in public source code or browser JavaScript."
+      },
+      "stateless": true,
+      "scope_note": "The calculate tool proxies the existing authenticated API, preserving its input validation, quota and rate limits."
+    },
+    "embeds": {
+      "builder": "https://friendlycalculator.in/embed/",
+      "developer_guide": "https://friendlycalculator.in/developers/",
+      "authentication_required": false,
+      "note": "Iframe availability depends on the embedding website allowing iframe content."
+    }
+  },
+  "support_boundaries": {
+    "web_discovery": "Provider-controlled; robots and sitemap support discovery but do not guarantee indexing or citations.",
+    "mcp": "Available to clients that support Streamable HTTP and custom HTTP headers or Bearer authentication.",
+    "native_vendor_marketplace_listings": "Not claimed",
+    "official_vendor_partnerships": "Not claimed",
+    "universal_model_recommendation": "Not guaranteed"
+  },
+  "last_reviewed": "2026-11-29"
+}
