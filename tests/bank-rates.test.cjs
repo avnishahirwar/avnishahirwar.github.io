@@ -7,6 +7,7 @@ const widget = fs.readFileSync(path.join(__dirname, '../assets/bank-rates-widget
 const updater = fs.readFileSync(path.join(__dirname, '../scripts/update-bank-rates.py'), 'utf8');
 const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/bank-rates-daily.yml'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/bank-rates.json'), 'utf8'));
+const emptyFixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/empty-bank-rates.json'), 'utf8'));
 const shell = fs.readFileSync(path.join(__dirname, '../assets/site-shell.js'), 'utf8');
 const parserTests = fs.readFileSync(path.join(__dirname, 'test_bank_rates_updater.py'), 'utf8');
 
@@ -17,10 +18,12 @@ test('updater reads only official SBI, ICICI, Axis, HDFC, PNB and RBI sources', 
   assert.doesNotMatch(updater, /rapidapi|third.party.rate.api/i);
 });
 
-test('updater maps rate columns explicitly and fails closed on ambiguous pages', () => {
+test('updater maps rates by explicit columns, excludes penalty/premium rows and fails closed', () => {
   assert.match(updater, /choose_rate_columns/);
-  assert.match(updater, /No unambiguous tenure\/general\/senior rate columns were found/);
-  assert.match(updater, /refusing to publish an empty data set/);
+  assert.match(updater, /eligible_deposit_table/);
+  assert.match(updater, /above card rate/);
+  assert.match(updater, /All official bank deposit-rate sources failed/);
+  assert.match(updater, /successful_bank_refreshes/);
   assert.match(updater, /stale/);
 });
 
@@ -37,33 +40,59 @@ test('rate widget escapes external data and displays effective dates and sources
   assert.match(widget, /Effective from/);
   assert.match(widget, /Official bank home-loan rate pages/);
   assert.match(widget, /noopener noreferrer/);
+  assert.match(widget, /fallbackSources/);
+  assert.match(widget, /Official sources:/);
 });
 
-test('daily workflow is manual plus daily, and validates before writing data', () => {
+test('daily workflow is scheduled and manually dispatchable, and requests a Pages build', () => {
   assert.match(workflow, /schedule:/);
   assert.match(workflow, /workflow_dispatch/);
   assert.match(workflow, /permissions:\s+contents: write/);
+  assert.match(workflow, /pages: write/);
   assert.match(workflow, /Test official bank-rate HTML table parsing/);
   assert.match(workflow, /Refresh rates from official public pages/);
   assert.match(workflow, /git push origin HEAD:main/);
+  assert.match(workflow, /Request a GitHub Pages build/);
+  assert.match(workflow, /gh api --method POST/);
 });
 
 test('shared site shell loads the widget only on relevant finance calculator routes', () => {
   assert.match(shell, /data-fc-bank-rates-widget/);
-  assert.match(shell, /bank-rates-widget\\.js/);
+  assert.ok(shell.includes('bank-rates-widget.js'));
 });
 
-test('fixture tests cover each table layout and RBI benchmark ranges', () => {
-  assert.match(parserTests, /test_sbi_chooses_revised_public/);
-  assert.match(parserTests, /test_pnb_maps_period_and_revised_rate_columns/);
-  assert.match(parserTests, /test_icici_uses_withdrawable_general_and_senior_columns/);
-  assert.match(parserTests, /test_hdfc_accepts_hyphenated_tenure/);
-  assert.match(parserTests, /test_rbi_parses_policy_and_range_benchmarks/);
+test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
+  for (const name of [
+    'test_sbi_chooses_revised_public',
+    'test_pnb_maps_period_and_revised_rate_columns',
+    'test_icici_uses_withdrawable_general_and_senior_columns',
+    'test_hdfc_accepts_hyphenated_tenure',
+    'test_sbi_non_callable_premium_table_is_excluded',
+    'test_icici_penalty_table_is_excluded',
+    'test_rbi_parses_policy_and_range_benchmarks'
+  ]) assert.ok(parserTests.includes(name), 'Missing parser test: ' + name);
 });
 
-test('initial data contains no fabricated bank rate values', () => {
-  assert.deepEqual(data.bank_rates, []);
-  assert.deepEqual(data.rbi_benchmarks, []);
+test('empty fixture tests initial state, while published rates data remains mutable', () => {
+  assert.deepEqual(emptyFixture.bank_rates, []);
+  assert.deepEqual(emptyFixture.rbi_benchmarks, []);
+  assert.equal(emptyFixture.schema_version, 1);
+
   assert.equal(data.schema_version, 1);
-  assert.ok(Array.isArray(data.loan_rate_sources));
+  assert.ok(Array.isArray(data.bank_rates));
+  assert.ok(Array.isArray(data.rbi_benchmarks));
+  assert.ok(Array.isArray(data.sources));
+  for (const row of data.bank_rates) {
+    assert.equal(typeof row.bank, 'string');
+    assert.equal(typeof row.tenure, 'string');
+    assert.equal(typeof row.general_rate, 'number');
+    assert.ok(row.general_rate > 0 && row.general_rate <= 20);
+    assert.ok(row.senior_rate === null || (typeof row.senior_rate === 'number' && row.senior_rate > 0 && row.senior_rate <= 20));
+    assert.equal(typeof row.source, 'string');
+  }
+  for (const row of data.rbi_benchmarks) {
+    assert.equal(typeof row.label, 'string');
+    assert.equal(typeof row.rate, 'string');
+    assert.ok(/^\d{1,2}(?:\.\d{1,2})?%(?:\s*-\s*\d{1,2}(?:\.\d{1,2})?%)?$/.test(row.rate));
+  }
 });
