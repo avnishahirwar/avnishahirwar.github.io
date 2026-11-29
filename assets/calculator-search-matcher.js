@@ -22,23 +22,50 @@
   const normalize = value => String(value || '').normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const tokensOf = value => normalize(value).split(/\s+/).filter(Boolean);
+  const tokensFromNormalized = value => value ? value.split(/\s+/).filter(Boolean) : [];
   // Short acronyms must match whole tokens; longer words retain prefix matching.
   const tokenMatches = (token, term) => token === term || (term.length >= 4 && token.startsWith(term));
+  const preparedItems = new WeakMap();
 
-  function hasSynonym(term, field) {
-    return (SYNONYMS[term] || []).some(alias => normalize(field).includes(alias));
+  function hasSynonym(term, normalizedField) {
+    return (SYNONYMS[term] || []).some(alias => normalizedField.includes(alias));
   }
 
-  function getCalculatorMatch(item, terms, query, categoryLabel) {
-    if (!item || !Array.isArray(terms) || !terms.length) return null;
+  function prepareItem(item, categoryLabel) {
+    let prepared = preparedItems.get(item);
+    if (!prepared) {
+      const name = normalize(item.name);
+      const keywords = normalize(item.keywords);
+      prepared = {
+        name,
+        keywords,
+        nameTokens: tokensFromNormalized(name),
+        keywordTokens: tokensFromNormalized(keywords),
+        categories: new Map()
+      };
+      preparedItems.set(item, prepared);
+    }
 
-    const name = normalize(item.name);
-    const keywords = normalize(item.keywords);
     const category = normalize(categoryLabel || item.category);
-    const nameTokens = tokensOf(name);
-    const keywordTokens = tokensOf(keywords);
-    const categoryTokens = tokensOf(category);
+    if (!prepared.categories.has(category)) {
+      prepared.categories.set(category, tokensFromNormalized(category));
+    }
+    return {
+      name: prepared.name,
+      keywords: prepared.keywords,
+      nameTokens: prepared.nameTokens,
+      keywordTokens: prepared.keywordTokens,
+      categoryTokens: prepared.categories.get(category)
+    };
+  }
+
+  function getCalculatorMatch(item, terms, query, categoryLabel, normalizedQueryValue) {
+    if (!item || typeof item !== 'object' || !Array.isArray(terms) || !terms.length) return null;
+
+    // Calculator names, keywords and category tokens are normalized once per
+    // catalogue item, not again on every keystroke.
+    const fields = prepareItem(item, categoryLabel);
+    const {name, keywords, nameTokens, keywordTokens, categoryTokens} = fields;
 
     // Every query term must be present in the calculator name, preventing
     // unrelated catalogue entries from being combined across fields.
@@ -62,7 +89,9 @@
     if (!nameMatch && !keywordMatch && !categoryMatch) return null;
 
     let score = nameMatch ? 120 * terms.length : keywordMatch ? 60 * terms.length : 25 * terms.length;
-    const normalizedQuery = normalize(query);
+    const normalizedQuery = typeof normalizedQueryValue === 'string'
+      ? normalizedQueryValue
+      : normalize(query);
     if (name === normalizedQuery) score += 1000;
     else if (name.startsWith(normalizedQuery)) score += 500;
     else if (name.includes(normalizedQuery)) score += 300;
