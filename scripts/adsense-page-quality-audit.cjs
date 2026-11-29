@@ -34,15 +34,17 @@ function walk(dir,rel=''){
  });
 }
 function removeNestedElementBlocks(source,tagName){
- const token=new RegExp('<[/]?'+tagName+'\\b[^>]*>','gi');
+ const token=new RegExp('<\\s*(\\/?)\\s*'+tagName+'(?=[\\s/>])[^>]*>','gi');
  let output='',cursor=0,depth=0,match;
  while((match=token.exec(source))){
-  if(match[0].charAt(1)==='/'){
+  const closing=match[1]==='/';
+  const selfClosing=!closing&&/\/\s*>$/.test(match[0]);
+  if(closing){
    if(depth>0){
     depth--;
     if(depth===0)cursor=token.lastIndex;
    }
-  }else{
+  }else if(!selfClosing){
    if(depth===0)output+=source.slice(cursor,match.index);
    depth++;
   }
@@ -52,10 +54,11 @@ function removeNestedElementBlocks(source,tagName){
 }
 function visibleMarkup(html){
  let filtered=String(html||'')
-  .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi,' ')
-  .replace(/<!--[\s\S]*?-->/g,' ');
+  .replace(/<(script|style|noscript)\\b[\\s\\S]*?<\\/\\1>/gi,' ')
+  .replace(/<!--[\\s\\S]*?-->/g,' ');
  filtered=removeNestedElementBlocks(filtered,'template');
- const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
+ filtered=removeNestedElementBlocks(filtered,'svg');
+ const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
