@@ -26,7 +26,7 @@ test('insurance research separates penetration, density and public-sector premiu
   assert.match(page, /US\$97/);
   assert.match(page, /₹6,38,970 cr/);
   assert.match(page, /not the total premium for the entire Indian insurance market/i);
-  assert.match(page, /DFS Data Snapshot summary marks FY 2024–25 penetration and density cells as “NA”/);
+  assert.match(page, //Department of Financial Services Data Snapshot marks FY 2024–25 penetration and density cells as “NA”//);
   assert.match(page, /rbi\.org\.in/);
   assert.match(page, /financialservices\.gov\.in/);
 });
