@@ -657,7 +657,7 @@ pages['currency-converter-calculator'] = dict(
  sections=[
  ('How a currency conversion works', [
   'Converted amount = Amount × Exchange rate. The reverse rate is 1 ÷ rate. A quoted rate of 83.5 INR per 1 USD means 1 INR is worth 1 ÷ 83.5 = ' + f'{1/83.5:.5f} USD.',
-  'This calculator does not fetch live rates. Enter a rate from your bank, card issuer or a market source, because the rate you actually get includes a spread or fee.']),
+  'The calculator uses the rate you enter. The live-rate box on this page can fetch the latest ECB reference rate on request, but the rate you actually get from a bank or card includes a spread or fee.']),
  ('Worked example', [
   f'Converting {amt} USD at 83.5 INR per USD gives {amt*rate:,.0f} INR. Converting {amt*rate:,.0f} INR back at the reverse rate returns {amt*rate*(1/rate):,.0f} USD. If your bank charges a 2% margin, you effectively receive {amt*rate*0.98:,.0f} INR.']),
  ('Common mistakes', [
@@ -668,7 +668,7 @@ pages['currency-converter-calculator'] = dict(
  faqs=[
   ('How do I convert one currency to another?', 'Multiply the amount by the exchange rate from the first currency to the second.'),
   (f'What is {amt} USD in INR at 83.5?', f'{amt*rate:,.0f} INR.'),
-  ('Does this show live exchange rates?', 'No. You enter the rate, so use a current rate from your bank or provider.'),
+  ('Does this show live exchange rates?', 'Yes, on request. The live-rate box fetches the latest European Central Bank reference rate when you press the button. It is a reference rate, not the rate your bank will give.'),
   ('Why is my bank rate different?', 'Banks add a margin or fee to the market rate.'),
  ])
 
