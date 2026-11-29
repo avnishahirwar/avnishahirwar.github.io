@@ -64,6 +64,8 @@ jobs:
         run: node --test tests/graphing-calculator.test.cjs
       - name: Validate property calculators and embeds
         run: node --test tests/property-tools.test.cjs
+      - name: Validate architecture calculator formulas, examples and navigation
+        run: node --test tests/architecture-calculators.test.cjs
       - name: Validate SEO consolidation and sitemap exclusions
         run: node --test tests/seo-consolidation.test.cjs
       - name: Validate multilingual route switching
