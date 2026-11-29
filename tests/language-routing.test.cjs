@@ -393,3 +393,26 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const catalogue = require('../config/language-catalogue.json');
   assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
 });
+
+
+test('Hindi shared navigation, More menu, footer, regional settings and install help are localized', () => {
+  assert.match(shell, /hi:\{home:'मुखपृष्ठ'/);
+  for (const phrase of [
+    'सभी कैलकुलेटर','वित्त','कर','व्यवसाय टूल','रोज़मर्रा के टूल','भाषा',
+    'अर्थशास्त्र (अंग्रेज़ी)','बीमा (अंग्रेज़ी)','कैलकुलेटर सीखने का केंद्र',
+    'गोपनीयता नीति (अंग्रेज़ी)','नियम एवं शर्तें (अंग्रेज़ी)','अस्वीकरण (अंग्रेज़ी)',
+    'प्रदर्शित मुद्रा','देश और क्षेत्रीय प्रारूप','तारीख़ का प्रारूप','मापन की इकाइयाँ',
+    'Friendly Calculator इंस्टॉल करें','ऐप इंस्टॉल और ऑफ़लाइन सहायता','आप ऑफ़लाइन हैं',
+    'इंटरनेट कनेक्शन फिर से उपलब्ध है','मुफ़्त टूल। स्पष्ट गणनाएँ।'
+  ]) {
+    assert.ok(shell.includes(phrase), 'Missing Hindi shared-shell phrase: ' + phrase);
+  }
+  assert.match(shell, /const moreCategoryLinksForLocale=currentLocale==='hi'\?/);
+  assert.ok(shell.includes("['कैलकुलेटर सीखने का केंद्र','/hi/guides/index.html']"));
+  assert.match(shell, /footerLabels=\{[\s\S]*?hi:\['हमारे बारे में','गणना की पद्धति'/);
+  const localeRuntime = fs.readFileSync(path.join(__dirname, '..', 'assets', 'global-locale.js'), 'utf8');
+  assert.ok(localeRuntime.includes('यह केवल प्रदर्शित मुद्रा बदलता है।'));
+  assert.ok(shell.includes('const currencyNamesHi='));
+  assert.ok(shell.includes('const countryNamesHi='));
+  assert.ok(shell.includes('const formatLocaleNamesHi='));
+});
