@@ -4,7 +4,16 @@
   "disclaimer": "Indicative rates transcribed from official public pages. Savings, FD and RD rates depend on balance, tenure, customer type, booking date and product conditions. Confirm with the bank before acting. RBI benchmarks are not personal loan offers. SIP returns are market-linked assumptions, not bank deposit rates.",
   "bank_rates": [],
   "rbi_benchmarks": [],
-  "sources": [],
+  "sources": [
+    {
+      "bank": "Reserve Bank of India",
+      "product": "benchmark",
+      "status": "unavailable",
+      "rows": 0,
+      "checked_at": null,
+      "url": "https://www.rbi.org.in/?id=12656"
+    }
+  ],
   "loan_rate_sources": [
     {
       "bank": "State Bank of India",
