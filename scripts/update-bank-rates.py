@@ -152,17 +152,41 @@ def cell_rate(row, index):
     return rate if 0 < rate <= 20 else None
 
 
+def eligible_deposit_table(table, bank):
+    table_text = " ".join(cell["text"] for row in table for cell in row).lower()
+    # Do not let penalty, premature-closure penalty, or non-callable premium
+    # schedules get mixed with the standard retail deposit card rates.
+    if any(term in table_text for term in ("penalty", "penal rate", "non-callable", "above card rate", "premium over card")):
+        return False
+    if bank == "State Bank of India":
+        return "revised rates for public" in table_text and "senior citizen" in table_text and "tenor" in table_text
+    if bank == "ICICI Bank":
+        return "with premature withdrawal facility" in table_text and "tenure" in table_text
+    if bank == "Axis Bank":
+        return "recurring deposit" in table_text and "senior citizen" in table_text and "general" in table_text
+    if bank == "HDFC Bank":
+        has_retail_bucket = bool(re.search(r"(?:<\\s*3\\s*crore|less than 3 crores?|below rs\\.?\\s*3 crores?)", table_text))
+        return has_retail_bucket and "senior citizen" in table_text
+    if bank == "Punjab National Bank":
+        return ("period" in table_text and "revised rates" in table_text
+                and "public" in table_text and "senior citizen" in table_text
+                and not re.search(r"3\\s*cr(?:ore)?\\s*(?:to|and above)", table_text))
+    return False
+
+
 def parse_rates(html, bank, product, url):
     parser = TableParser()
     parser.feed(html)
     page_text = extract_text(html)
     page_date = effective_date(page_text)
-    records = []
+    # Require page-level evidence that the source is publishing deposit
+    # interest rates, not merely a table of penalties or generic percentages.
+    if not re.search(r"(?:interest|deposit).{0,100}rates?|rates?.{0,100}(?:%\\s*p\\.?a\\.?|per annum)", page_text, re.I):
+        return []
     for table in parser.tables:
-        table_text = " ".join(cell["text"] for row in table for cell in row).lower()
-        # The public under-₹3-crore tables are the comparable retail rates.
-        if "non-callable" in table_text or re.search(r"\b(?:3\s*cr(?:ore)?\s*(?:and above|to\s*5)|5\s*cr(?:ore)?\s*and above)\b", table_text):
+        if not eligible_deposit_table(table, bank):
             continue
+        records = []
         for data_index, row in enumerate(table):
             tenure_index = next((i for i, cell in enumerate(row) if is_tenure(cell["text"])), None)
             if tenure_index is None or data_index == 0:
@@ -183,11 +207,11 @@ def parse_rates(html, bank, product, url):
                 "source": url,
                 "effective_date": page_date,
             })
-    unique = {}
-    for record in records:
-        unique.setdefault(record["tenure"].lower(), record)
-    return list(unique.values())
-
+        # The first source-qualified public retail table is the intended rate
+        # card; later tables can be premium, large-ticket or alternative products.
+        if records:
+            return list({item["tenure"].lower(): item for item in records}.values())
+    return []
 
 def parse_rbi(html, url):
     text = extract_text(html)
@@ -228,12 +252,14 @@ def main():
         old_by_source.setdefault(item.get("source"), []).append(item)
 
     bank_rates, source_status = [], []
+    successful_refreshes = 0
     for source in SOURCES:
         try:
             rows = parse_rates(fetch(source["url"]), source["bank"], source["product"], source["url"])
             if not rows:
                 raise RuntimeError("No unambiguous tenure/general/senior rate columns were found")
             bank_rates.extend(rows)
+            successful_refreshes += 1
             source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "updated", "rows": len(rows), "effective_date": rows[0].get("effective_date"), "checked_at": now})
         except Exception as exc:
             bank_rates.extend(old_by_source.get(source["url"], []))
@@ -244,13 +270,14 @@ def main():
         rbi_rates = parse_rbi(rbi_html, RBI_URL)
         if not rbi_rates:
             raise RuntimeError("No RBI benchmark values matched")
+        successful_refreshes += 1
         rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "updated", "rows": len(rbi_rates), "effective_date": next((item.get("effective_date") for item in rbi_rates if item.get("effective_date")), None), "checked_at": now}
     except Exception as exc:
         rbi_rates = old.get("rbi_benchmarks", [])
         rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "stale" if rbi_rates else "unavailable", "rows": len(rbi_rates), "checked_at": now, "error": str(exc)[:240]}
 
-    if not bank_rates and not rbi_rates:
-        print("No official rate source could be refreshed; refusing to publish an empty data set.", file=sys.stderr)
+    if successful_refreshes == 0:
+        print("All official rate sources failed; leaving the previous data file unchanged.", file=sys.stderr)
         return 1
 
     payload = {
