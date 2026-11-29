@@ -108,5 +108,5 @@ test('UK mortgage page cites the correct national property transaction tax autho
   assert.match(page, /LTT applies in Wales/);
   assert.match(page, /href="#uk-property-tax"/);
   assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\/uk-mortgage-calculator\.html"/);
-  assert.doesNotMatch(page, /\\\\n/);
+  assert.doesNotMatch(page, /\\n/);
 });
