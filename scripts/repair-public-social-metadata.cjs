@@ -63,12 +63,10 @@ function inspectAndRepair(relPath, html) {
   }
 
   let updated = html;
-  if (relPath === 'index.html') {
-    const homeTitle = 'Free Online Calculators | Friendly Calculator';
-    updated = updated.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${homeTitle}</title>`);
-    const existingOgTitle = getMeta(updated, 'og:title', 'property');
-    if (existingOgTitle) updated = updated.replace(existingOgTitle.tag, `<meta property="og:title" content="${homeTitle}">`);
-  }
+  // Preserve the homepage's curated, page-specific title and social title.
+  // The general metadata pass below reads the existing title/description and
+  // fills only missing social fields; it must not restore an obsolete generic title.
+
   updated = updated.replace(/(<title\b[^>]*>[\s\S]*?)&amp;amp;([\s\S]*?<\/title>)/i, '$1&amp;$2');
   const canonical = getLink(updated, 'canonical');
   const canonicalUrl = canonical && canonical.value
