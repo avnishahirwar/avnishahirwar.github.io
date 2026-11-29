@@ -37,7 +37,7 @@ jobs:
       - name: Validate programmatic SEO pages
         run: node --test tests/programmatic-seo.test.cjs
       - name: Validate original research reports and data extracts
-        run: node --test tests/research-data-reports.test.cjs tests/research-agriculture-education.test.cjs
+        run: node --test tests/research-data-reports.test.cjs tests/research-agriculture-education.test.cjs tests/research-banking-insurance.test.cjs
       - name: Validate curated calculator index policy
         run: node --test tests/adsense-curate.test.cjs
       - name: Validate AdSense priority-page content and FAQ data

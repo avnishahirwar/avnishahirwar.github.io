@@ -1,0 +1,41 @@
+bank_group,indicator,financial_year,value,unit,source,source_url,notes
+PSB,Total deposits,2020-21,9900766,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Total deposits,2021-22,10717362,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Total deposits,2022-23,11709581,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Total deposits,2023-24,12896766,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Total deposits,2024-25,14196270,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Total deposits,2020-21,4819469,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Total deposits,2021-22,5464181,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Total deposits,2022-23,6299332,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Total deposits,2023-24,7561502,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Total deposits,2024-25,8502193,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Gross loans and advances,2020-21,6770363,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Gross loans and advances,2021-22,7433006,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Gross loans and advances,2022-23,8610115,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Gross loans and advances,2023-24,9773488,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Gross loans and advances,2024-25,10977762,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Gross loans and advances,2020-21,4097040,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Gross loans and advances,2021-22,4700912,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Gross loans and advances,2022-23,5462976,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Gross loans and advances,2023-24,6959146,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PVB,Gross loans and advances,2024-25,7574750,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Offsite Returns Scheduled Commercial Banks
+PSB,Gross NPA ratio,2020-21,9.10,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Gross NPA ratio,2021-22,7.30,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Gross NPA ratio,2022-23,5.00,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Gross NPA ratio,2023-24,3.50,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Gross NPA ratio,2024-25,2.60,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net NPA ratio,2020-21,3.10,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net NPA ratio,2021-22,2.20,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net NPA ratio,2022-23,1.20,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net NPA ratio,2023-24,0.80,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net NPA ratio,2024-25,0.52,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net profit,2020-21,31820,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net profit,2021-22,66543,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net profit,2022-23,104649,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net profit,2023-24,141202,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,Net profit,2024-25,178364,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,PSB ratios
+PSB,CRAR,2020-21,14.04,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Capital adequacy
+PSB,CRAR,2021-22,14.62,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Capital adequacy
+PSB,CRAR,2022-23,15.53,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Capital adequacy
+PSB,CRAR,2023-24,15.53,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Capital adequacy
+PSB,CRAR,2024-25,16.10,percent,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Capital adequacy

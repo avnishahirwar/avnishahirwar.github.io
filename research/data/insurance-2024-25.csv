@@ -1,0 +1,16 @@
+indicator,financial_year,value,unit,source,source_url,notes
+Insurance penetration,2020-21,4.2,percent_of_GDP,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Penetration ratio
+Insurance penetration,2021-22,4.2,percent_of_GDP,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Penetration ratio
+Insurance penetration,2022-23,4.0,percent_of_GDP,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Penetration ratio
+Insurance penetration,2023-24,3.7,percent_of_GDP,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Penetration ratio
+Insurance penetration,2024-25,3.7,percent_of_GDP,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,DFS Data Snapshot summary marks this FY value NA; RBI FSR supplies it
+Insurance density,2020-21,78,USD_per_capita,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Premium per capita
+Insurance density,2021-22,91,USD_per_capita,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Premium per capita
+Insurance density,2022-23,92,USD_per_capita,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Premium per capita
+Insurance density,2023-24,95,USD_per_capita,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,Premium per capita
+Insurance density,2024-25,97,USD_per_capita,RBI Financial Stability Report December 2025 citing IRDAI,https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1314&UrlPage=,DFS Data Snapshot summary marks this FY value NA; RBI FSR supplies it
+Public-sector insurance companies premium,2020-21,537565,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Seven public-sector insurance companies aggregate
+Public-sector insurance companies premium,2021-22,563508,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Seven public-sector insurance companies aggregate
+Public-sector insurance companies premium,2022-23,612205,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Seven public-sector insurance companies aggregate
+Public-sector insurance companies premium,2023-24,617065,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Seven public-sector insurance companies aggregate
+Public-sector insurance companies premium,2024-25,638970,INR_crore,DFS Data Snapshot 2025,https://financialservices.gov.in/sites/default/files/2025-12/DFS-Data-Snapshot_0.pdf,Seven public-sector insurance companies aggregate
