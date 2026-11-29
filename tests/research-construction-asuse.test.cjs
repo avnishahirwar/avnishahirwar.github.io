@@ -28,7 +28,7 @@ test('construction report uses only the 2022-23 base-year constant-price series'
   assert.match(page, /does not splice the old-base observations/i);
   assert.match(page, /Provisional Estimate/);
   assert.match(page, /2025–26/);
-  assert.match(page, /2,670,543/);
+  assert.match(page, /26,70,543/);
   assert.match(page, /RBI/);
   assert.match(csv, /Construction,Real gross value added,2025-26,2670543/);
   assert.match(csv, /All sectors,Total GVA at basic prices,2025-26,29491088/);
