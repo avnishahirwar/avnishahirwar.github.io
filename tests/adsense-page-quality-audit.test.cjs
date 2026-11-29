@@ -106,5 +106,5 @@ test('paragraph extraction ignores template and other non-rendered containers',(
 test('Markdown report table cells escape pipe characters and line breaks',()=>{
  const {escapeMarkdownTableCell}=require('../scripts/adsense-page-quality-audit.cjs');
  assert.equal(escapeMarkdownTableCell('Quality Calculator | Friendly Calculator'),'Quality Calculator \\| Friendly Calculator');
- assert.equal(escapeMarkdownTableCell('First line\\nSecond line'),'First line Second line');
+ assert.equal(escapeMarkdownTableCell('First line\nSecond line'),'First line Second line');
 });
