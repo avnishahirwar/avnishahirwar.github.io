@@ -30,7 +30,7 @@ test('India trade report has unique canonical, indexable metadata and shared sit
   assert.match(page, /46\.27%/);
   assert.match(page, /22\.26%/);
   assert.match(page, /24\.01%/);
-  assert.match(page, /does not mean exports alone/i);
+  assert.match(page, /not a measure of exports alone/i);
   assert.match(page, /not the nominal rupee value/i);
 });
 
