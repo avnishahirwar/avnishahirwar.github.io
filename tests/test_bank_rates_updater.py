@@ -102,6 +102,14 @@ class OfficialBankTableParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["general_rate"], 6.50)
         self.assertEqual(rows[0]["senior_rate"], 7.10)
 
+    def test_icici_does_not_borrow_senior_maximum_for_general_rate(self):
+        html = """
+        <h2>FD interest rates</h2>
+        <p>General citizens receive 6.50% per annum. Senior citizens can get rates up to 7.10% per annum.</p>
+        """
+        rows = self.parse(html, "ICICI Bank")
+        self.assertEqual(rows, [])
+
     def test_axis_rd_table_is_mapped_to_rd_product(self):
         html = """
         <p>Recurring Deposit Interest Rates</p><table>
@@ -186,7 +194,7 @@ class OfficialBankTableParserTests(unittest.TestCase):
     def test_rbi_parses_policy_and_range_benchmarks_with_source_date(self):
         html = """
         <p>Policy Repo Rate : 5.50%</p>
-        <p>Base Rate : 8.40% - 10.00%</p>
+        <p>Base Rate : 8.40% to 10.00%</p>
         <p>MCLR (Overnight) : 7.85% - 8.10%</p>
         <p>Savings Deposit Rate : 2.50%</p>
         <p>Term Deposit Rate &gt; 1 Year : 6.00% - 6.80%</p>
