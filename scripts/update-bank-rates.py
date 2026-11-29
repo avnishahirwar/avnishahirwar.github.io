@@ -113,7 +113,7 @@ def is_tenure(value):
 
 def header_text(rows, column, end_index):
     parts = []
-    for row in rows[max(0, end_index - 6):end_index]:
+    for row in rows[:end_index]:
         if column < len(row):
             value = row[column]["text"]
             if value and (row[column]["header"] or re.search(r"tenure|period|general|public|senior|citizen|rate|revised|existing|w\.?e\.?f", value, re.I)):
@@ -169,8 +169,8 @@ def parse_savings_rates(html, bank, url):
         table_text = " ".join(cell["text"] for row in table for cell in row).lower()
         if not re.search(r"savings", table_text) and not re.search(r"savings", page_text, re.I):
             continue
-        for row in table:
-            if len(row) < 2:
+        for data_index, row in enumerate(table):
+            if len(row) < 2 or data_index == 0:
                 continue
             balance_label = clean(row[0]["text"])
             if not re.search(
@@ -178,7 +178,13 @@ def parse_savings_rates(html, bank, url):
                 balance_label, re.I
             ):
                 continue
-            rate = next((cell_rate(row, i) for i in range(1, len(row)) if cell_rate(row, i) is not None), None)
+            rate_columns = [
+                index for index in range(1, len(row))
+                if re.search(r"(?:interest rate|rate of interest|applicable rate)", header_text(table, index, data_index), re.I)
+            ]
+            if not rate_columns:
+                continue
+            rate = cell_rate(row, rate_columns[0])
             if rate is None:
                 continue
             records.append({
@@ -256,10 +262,13 @@ def parse_rates(html, bank, product, url):
             general_index, senior_index = choose_rate_columns(table, data_index, tenure_index)
             if general_index is None:
                 continue
+            general_heading = header_text(table, general_index, data_index)
+            senior_heading = header_text(table, senior_index, data_index) if senior_index is not None else ""
             general_rate = cell_rate(row, general_index)
             if general_rate is None:
                 continue
             senior_rate = cell_rate(row, senior_index)
+            selected_date = effective_date(general_heading) or effective_date(senior_heading) or page_date
             records.append({
                 "bank": bank,
                 "product": product,
@@ -267,7 +276,7 @@ def parse_rates(html, bank, product, url):
                 "general_rate": general_rate,
                 "senior_rate": senior_rate,
                 "source": url,
-                "effective_date": page_date,
+                "effective_date": selected_date,
             })
         # The first source-qualified public retail table is the intended rate
         # card; later tables can be premium, large-ticket or alternative products.
