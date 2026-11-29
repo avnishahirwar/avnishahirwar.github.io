@@ -420,6 +420,67 @@ test('Hindi shared navigation, More menu, footer, regional settings and install 
 });
 
 
+test('All 126 Hindi calculator routes have localized, indexable page metadata and headings', () => {
+  const root = path.join(__dirname, '..');
+  const sitemapHi = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const routes = [...sitemapHi.matchAll(/<loc>([^<]+)<\\/loc>/g)]
+    .map(match => match[1].replace('https://friendlycalculator.in', ''))
+    .filter(route => route.startsWith('/hi/calculators/'));
+  assert.equal(routes.length, 126, 'Hindi sitemap must contain 126 calculator routes');
+
+  const readTagText = (html, tag) => {
+    const start = html.toLowerCase().indexOf('<' + tag);
+    if (start < 0) return '';
+    const contentStart = html.indexOf('>', start) + 1;
+    const end = html.toLowerCase().indexOf('</' + tag + '>', contentStart);
+    return end > contentStart ? html.slice(contentStart, end) : '';
+  };
+  const readMeta = (html, name) => {
+    const marker = 'name="' + name + '"';
+    const position = html.indexOf(marker);
+    if (position < 0) return '';
+    const tagStart = html.lastIndexOf('<meta', position);
+    const tagEnd = html.indexOf('>', position);
+    if (tagStart < 0 || tagEnd < 0) return '';
+    const tag = html.slice(tagStart, tagEnd);
+    const contentMarker = 'content="';
+    const contentStart = tag.indexOf(contentMarker);
+    if (contentStart < 0) return '';
+    const valueStart = contentStart + contentMarker.length;
+    const valueEnd = tag.indexOf('"', valueStart);
+    return valueEnd > valueStart ? tag.slice(valueStart, valueEnd) : '';
+  };
+  const hasHindiText = value => [...value].some(char => {
+    const code = char.codePointAt(0);
+    return code >= 0x0900 && code <= 0x097f;
+  });
+
+  const failures = [];
+  for (const route of routes) {
+    const file = path.join(root, route.slice(1));
+    if (!fs.existsSync(file)) {
+      failures.push(route + ': missing HTML file');
+      continue;
+    }
+    const html = fs.readFileSync(file, 'utf8');
+    const title = readTagText(html, 'title');
+    const description = readMeta(html, 'description');
+    const robots = readMeta(html, 'robots').toLowerCase();
+    const heading = readTagText(html, 'h1');
+    const expectedCanonical = 'rel="canonical" href="https://friendlycalculator.in' + route + '"';
+
+    if (!html.includes('<html lang="hi"')) failures.push(route + ': html lang is not hi');
+    if (!html.includes(expectedCanonical)) failures.push(route + ': canonical does not match the Hindi route');
+    if (!robots.includes('index') || robots.includes('noindex')) failures.push(route + ': missing indexable robots directive');
+    if (!hasHindiText(title)) failures.push(route + ': title has no Devanagari text');
+    if (!hasHindiText(description)) failures.push(route + ': meta description has no Devanagari text');
+    if (!hasHindiText(heading)) failures.push(route + ': H1 has no Devanagari text');
+  }
+
+  assert.deepEqual(failures, [], failures.slice(0, 30).join('\n'));
+});
+
+
 test('Hindi calculator directory lists each sitemap calculator route once and has reciprocal home links', () => {
   const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
   const links = [...directory.matchAll(/<a class="card hi-directory-card" href="([^"]+)"/g)].map(match => match[1]);
