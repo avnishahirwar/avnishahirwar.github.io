@@ -140,8 +140,8 @@ function visibleMarkup(html){
  }
  // At this point raw-text elements are already removed, so HTML comment
  // delimiters can be filtered without interpreting script source as comments.
- filtered=filtered.replace(/<!--[\\s\\S]*?-->/g,' ');
- const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
+ filtered=filtered.replace(/<!--\s\S]*?-->/g,' ');
+ const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
