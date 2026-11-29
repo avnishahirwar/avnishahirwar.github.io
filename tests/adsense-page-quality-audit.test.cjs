@@ -187,6 +187,7 @@ test('literal less-than text cannot consume a following script element',()=>{
  const hidden='hiddenPayload should never be counted as visible page text.';
  const html='<main><p>Compare a < b before running <script> '+hidden+' </script>'+visible+'</p></main>';
  assert.equal(mainText(html).includes(visible),true);
+ assert.equal(mainText(html).includes('Compare a < b before running'),true);
  assert.equal(mainText(html).includes('hiddenPayload'),false);
 });
 
