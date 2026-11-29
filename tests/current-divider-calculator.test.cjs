@@ -15,7 +15,7 @@ test("two-branch current divider matches the worked example", () => {
 
 test("supports multiple parallel resistive branches", () => {
   const result = calculate(12, [4, 4, 2, 1]);
-  assert.deepEqual(result.branchCurrents, [1, 1, 2, 8]);
+  assert.deepEqual(result.branchCurrents, [1.5, 1.5, 3, 6]);
   assert.equal(result.calculatedTotal, 12);
 });
 
