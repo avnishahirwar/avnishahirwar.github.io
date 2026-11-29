@@ -125,9 +125,9 @@ test('generated calculator directory surfaces the specific boiling-point model d
   const cardEnd = directory.indexOf('</a>', cardStart);
   assert.notEqual(cardEnd, -1, 'Boiling Point Calculator directory card must close');
   const card = directory.slice(cardStart, cardEnd + 4);
-  assert.match(card[0], /antoine equation/i);
-  assert.match(card[0], /absolute pressure/i);
-  assert.match(card[0], /water coefficients/i);
-  assert.match(card[0], /worked example/i);
-  assert.match(card[0], /model limits/i);
+  assert.match(card, /antoine equation/i);
+  assert.match(card, /absolute pressure/i);
+  assert.match(card, /water coefficients/i);
+  assert.match(card, /worked example/i);
+  assert.match(card, /model limits/i);
 });
