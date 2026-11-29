@@ -172,3 +172,11 @@ test('HTML script elements are not self-closing when an unquoted src ends in sla
  assert.equal(mainText(html).includes(hidden),false);
  assert.equal(mainText(html).includes(visible),true);
 });
+
+test('script comparisons containing less-than do not hide following visible content',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='Visible content after a script comparison remains part of the audit.';
+ const html='<main><script>if (a < b && ready) run();</script><p>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(visible),true);
+ assert.equal(mainText(html).includes('if (a < b'),false);
+});
