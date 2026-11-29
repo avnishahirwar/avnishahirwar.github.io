@@ -43,6 +43,8 @@ test('rate widget escapes external data and displays effective dates and sources
   assert.match(widget, /Education Loan/);
   assert.match(widget, /Car Loan/);
   assert.match(widget, /Personal Loan/);
+  assert.match(widget, /savings account interest rates/);
+  assert.match(widget, /row.product === 'Savings'/);
   assert.match(widget, /noopener noreferrer/);
   assert.match(widget, /fallbackSources/);
   assert.match(widget, /Official sources:/);
@@ -72,6 +74,7 @@ test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
     'test_icici_uses_withdrawable_general_and_senior_columns',
     'test_hdfc_accepts_hyphenated_tenure',
     'test_icici_headline_maximum_rates_are_not_given_a_fabricated_tenure',
+    'test_savings_rate_sources_parse_balance_based_rates',
     'test_sbi_non_callable_premium_table_is_excluded',
     'test_icici_penalty_table_is_excluded',
     'test_rbi_parses_policy_and_range_benchmarks'
