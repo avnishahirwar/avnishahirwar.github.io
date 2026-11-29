@@ -180,3 +180,12 @@ test('script comparisons containing less-than do not hide following visible cont
  assert.equal(mainText(html).includes(visible),true);
  assert.equal(mainText(html).includes('if (a < b'),false);
 });
+
+test('literal less-than text cannot consume a following script element',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='Visible text after the script element remains available to the audit.';
+ const hidden='hiddenPayload should never be counted as visible page text.';
+ const html='<main><p>Compare a < b before running <script> '+hidden+' </script>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(visible),true);
+ assert.equal(mainText(html).includes('hiddenPayload'),false);
+});
