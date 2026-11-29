@@ -27,6 +27,17 @@ SOURCES = [
     {"bank": "Axis Bank", "product": "Savings", "url": "https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate"},
 ]
 RBI_URL = "https://rbi.org.in/home.aspx"
+LOAN_RATE_SOURCES = [
+    {"bank": "State Bank of India", "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current", "product": "Home Loan"},
+    {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates", "product": "Home Loan"},
+    {"bank": "Axis Bank", "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges", "product": "Home Loan"},
+    {"bank": "HDFC Bank", "url": "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates", "product": "Home Loan"},
+    {"bank": "State Bank of India", "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans", "product": "Car Loan"},
+    {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/interest-rate", "product": "Car Loan"},
+    {"bank": "State Bank of India", "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme", "product": "Education Loan"},
+    {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/education-loan/interest-rates", "product": "Education Loan"},
+    {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates", "product": "Personal Loan"},
+]
 TENURE_RE = re.compile(r"(?:\b\d+\s*(?:(?:to|-|–|—)\s*)?\d*\s*(?:days?|months?|years?|weeks?)\b|\b\d+\s*(?:days?|months?|years?)\b|\b\d+\s*(?:years?|months?)\s*\d*\s*days?\b)", re.I)
 RATE_RE = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%?")
 
@@ -288,11 +299,11 @@ def parse_rates(html, bank, product, url):
     # row label; never infer a tenure from a headline maximum.
     if bank == "ICICI Bank":
         general_match = re.search(
-            r"general citizens? .*?rates? up to\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
+            r"\bgeneral citizens?\b[^.!?;]{0,180}?\brates? up to\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
             page_text, re.I
         )
         senior_match = re.search(
-            r"senior citizens? .*?rates? up to\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
+            r"\bsenior citizens?\b[^.!?;]{0,180}?\brates? up to\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
             page_text, re.I
         )
         if general_match:
@@ -327,6 +338,8 @@ def parse_rbi(html, url):
         match = re.search(pattern, text, re.I)
         if match:
             rate = clean(match.group(1))
+            rate = re.sub(r"\s+to\s+", " - ", rate, flags=re.I)
+            rate = re.sub(r"\s*-\s*", " - ", rate)
             if "%" not in rate:
                 rate = re.sub(r"(\d+(?:\.\d+)?)", r"\1%", rate)
             result.append({"label": label, "rate": rate, "source": url, "effective_date": current_date})
@@ -379,12 +392,7 @@ def main():
         "disclaimer": "Indicative rates transcribed from official public pages. Bank rates depend on amount, tenure, customer type, withdrawal option and booking date. RBI benchmarks are not personal loan offers. Confirm the applicable product terms directly with the institution. SIP returns are market-linked assumptions, not bank deposit rates.",
         "bank_rates": bank_rates,
         "rbi_benchmarks": rbi_rates,
-        "loan_rate_sources": [
-            {"bank": "State Bank of India", "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current", "product": "Home Loan"},
-            {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates", "product": "Home Loan"},
-            {"bank": "Axis Bank", "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges", "product": "Home Loan"},
-            {"bank": "HDFC Bank", "url": "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates", "product": "Home Loan"},
-        ],
+        "loan_rate_sources": LOAN_RATE_SOURCES,
         "sources": source_status + [rbi_status],
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
