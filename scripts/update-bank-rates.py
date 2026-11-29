@@ -18,7 +18,7 @@ OUTPUT = ROOT / "data" / "bank-rates.json"
 SOURCES = [
     {"bank": "State Bank of India", "product": "FD", "url": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits"},
     {"bank": "ICICI Bank", "product": "FD", "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates"},
-    {"bank": "Axis Bank", "product": "RD", "url": "https://www.axisbank.com/retail/deposits/recurring-deposits/interest-rates"},
+    {"bank": "Axis Bank", "product": "RD", "url": "https://cug.axisbank.com/deposits/recurring-deposits/interest-rates"},
 ]
 RBI_URL = "https://www.rbi.org.in/"
 
