@@ -418,18 +418,27 @@ test('Hindi shared navigation, More menu, footer, regional settings and install 
 });
 
 
-test('Hindi calculator directory lists each sitemap calculator route once and has reciprocal home links', () => {
+test('Hindi master directory preserves the original catalogue and adds all unique Hindi calculator routes', () => {
   const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
-  const links = [...directory.matchAll(/<a class="card hi-directory-card" href="([^"]+)"/g)].map(match => match[1]);
+  const links = [...directory.matchAll(/<a class="card" href="(\\/hi\\/calculators\\/[^"]+)" data-type="calculator"/g)].map(match => match[1]);
   assert.equal(links.length, 126, 'Hindi directory must list the 126 calculator routes currently in the Hindi sitemap');
   assert.equal(new Set(links).size, 126, 'Hindi directory must not repeat calculator URLs');
-  assert.match(directory, /<html lang="hi" dir="ltr">/);
-  assert.match(directory, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
-  assert.match(directory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
-  assert.match(directory, /126 हिंदी Calculator URLs/);
+  assert.match(directory, /<html lang="hi"/);
+  assert.match(directory, /rel="canonical" href="https:\\/\\/friendlycalculator\\.in\\/hi\\/calculator\\/site-directory\\.html"/);
+  assert.match(directory, /id="hindi-calculators"/);
+  assert.match(directory, /title>हिंदी कैलकुलेटर और वेबसाइट Directory/);
+  // Preserve the original comprehensive directory, its master search, categories, footer and chrome.
+  for (const marker of ['id="siteSearch"', 'id="calculator-category-index"', 'id="savings-investments"', 'id="home-travel"', 'Showing 3,124 calculator links listed below', '/assets/site-chrome.js?v=1']) {
+    assert.ok(directory.includes(marker), 'Original directory content missing: ' + marker);
+  }
+  const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
+  const sitemapRoutes = [...sitemap.matchAll(/<loc>https:\\/\\/friendlycalculator\\.in(\\/hi\\/calculators\\/[^<]+)<\\/loc>/g)].map(match => match[1]);
+  assert.equal(sitemapRoutes.length, 126);
+  assert.deepEqual([...links].sort(), [...sitemapRoutes].sort(), 'Hindi directory links must match the Hindi sitemap exactly');
   const englishDirectory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'site-directory.html'), 'utf8');
-  assert.match(englishDirectory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
-  assert.match(shell, /const allCalculatorsUrl=currentLocale==='hi'\?'\/hi\/calculator\/site-directory\.html':r\+'site-directory\.html'/);
+  assert.doesNotMatch(englishDirectory, /hreflang="hi"/, 'Do not claim a reciprocal translation alternate for a bilingual master directory');
+  assert.match(shell, /const allCalculatorsUrl=currentLocale==='hi'\\?'\\/hi\\/calculator\\/site-directory\\.html':r\\+'site-directory\\.html'/);
+  assert.match(directory, /replace\\(\\/\\[\\^\\\\p\\{L\\}\\\\p\\{M\\}\\\\p\\{N\\}\\]\\+\\/gu/);
 });
 
 
