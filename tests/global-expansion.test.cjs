@@ -53,7 +53,7 @@ test('primary navigation follows category order and exposes the international hu
   for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
     assert.ok(shell.includes("['"+category+"'"),category+" must be included in More navigation");
   }
-  assert.ok(shell.includes("const moreCategoryLinksForLocale=currentLocale==='hi'?[\") && shell.includes('...moreCategoryLinksForLocale,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories for every locale.');
+  assert.ok(shell.includes("const moreCategoryLinksForLocale=currentLocale==='hi'?[" ) && shell.includes('...moreCategoryLinksForLocale,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories for every locale.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
