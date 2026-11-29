@@ -14,7 +14,7 @@ function loadHelper(file,marker,elementIds){
  assert.ok(script,'Expected calculator inline script should be present');
  const elements={};
  for(const id of elementIds)elements[id]={addEventListener(){},textContent:'',hidden:false,replaceChildren(){},innerHTML:''};
- const context={window:{},document:{getElementById:id=>elements[id]},Number,Math,Intl,Array,Error,location:{pathname:'/test'}};
+ const context={window:{},document:{getElementById:id=>elements[id],querySelectorAll:()=>[]},Number,Math,Intl,Array,Error,location:{pathname:'/test'}};
  vm.runInNewContext(script,context);
  return {helper:context.window,elements,html};
 }
@@ -44,7 +44,7 @@ test('Hardy-Weinberg calculator validates genotype counts and matches p/q expect
  assert.ok(Math.abs(r.q-0.4)<1e-12);
  assert.equal(r.expected.AA,0.36);
  assert.equal(r.expected.Aa,0.48);
- assert.equal(r.expected.aa,0.16);
+ assert.ok(Math.abs(r.expected.aa-0.16)<1e-12);
  assert.equal(r.expectedCounts.Aa,48);
  assert.throws(()=>app.helper.FC_HARDY_WEINBERG_CALCULATOR.calculate({aa:1.5,ab:2,bb:3}),/whole-number/i);
  assert.throws(()=>app.helper.FC_HARDY_WEINBERG_CALCULATOR.calculate({aa:-1,ab:2,bb:3}),/negative/i);
