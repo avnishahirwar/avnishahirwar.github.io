@@ -431,3 +431,10 @@ test('Hindi calculator directory lists each sitemap calculator route once and ha
   assert.match(englishDirectory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
   assert.match(shell, /const allCalculatorsUrl=currentLocale==='hi'\?'\/hi\/calculator\/site-directory\.html':r\+'site-directory\.html'/);
 });
+
+
+test('Hindi homepage calculator directory CTA opens the localized directory', () => {
+  const home = fs.readFileSync(path.join(__dirname, '..', 'hi', 'index.html'), 'utf8');
+  assert.match(home, /href="\/hi\/calculator\/site-directory\.html">सभी कैलकुलेटर की सूची देखें/);
+  assert.doesNotMatch(home, /href="\/calculator\/site-directory\.html">सभी कैलकुलेटर की सूची देखें/);
+});
