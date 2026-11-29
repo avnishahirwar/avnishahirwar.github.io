@@ -99,6 +99,6 @@ test('repeated paragraph subtraction retains every occurrence while corpus frequ
  const unique='This page explains a distinct measurement method and its relevant units and practical constraints.';
  const html='<main><h1>Specific calculator</h1><p>'+repeated+'</p><p>'+repeated+'</p><p>'+unique+'</p><label>Wall length<input></label></main>';
  const page=auditPage('specific-calculator.html',html,new Set([repeated.toLowerCase()]));
- assert.equal(page.features.repeatedParagraphWords,repeated.split(/\\s+/).length*2);
+ assert.equal(page.features.repeatedParagraphWords,repeated.split(/\s+/).length*2);
  assert.equal(page.features.pageSpecificWords,page.features.words-page.features.repeatedParagraphWords);
 });
