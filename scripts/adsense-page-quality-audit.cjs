@@ -34,7 +34,7 @@ function walk(dir,rel=''){
  });
 }
 function removeNestedElementBlocks(source,tagName){
- const token=new RegExp('<[/]?'+tagName+'\\\\b[^>]*>','gi');
+ const token=new RegExp('<[/]?'+tagName+'\\b[^>]*>','gi');
  let output='',cursor=0,depth=0,match;
  while((match=token.exec(source))){
   if(match[0].charAt(1)==='/'){
