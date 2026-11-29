@@ -496,7 +496,8 @@ const moreCategoryLinks=[
   ['Physics',r+'physics-calculators.html'],
   ['Chemistry',r+'chemistry-calculators.html'],
   ['Biology',r+'biology-calculators.html'],
-  ['Science',r+'science-calculators.html']
+  ['Science',r+'science-calculators.html'],
+  ['Government Calculators','/government-calculators/']
 ];
 const moreLinks=[links[1],...productLinks,[nav.global,globalCalculatorsUrl],...moreCategoryLinks,links[4],links[5],['Industry',r+'industry-calculators.html'],['Manufacturing',r+'manufacturing-calculators.html'],[nav.embed,'/embed/'],['Developers','/developers/']];
 const navLink=([name,url])=>'<a'+(url===r+'site-directory.html'?' class="fc-all-calculators-link"':url===r+'dashboard.html'?' class="fc-login-link"':'')+' href="'+url+'"'+(p===url?' aria-current="page"':'')+'>'+name+'</a>';
