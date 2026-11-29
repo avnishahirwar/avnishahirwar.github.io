@@ -31,6 +31,24 @@ class OfficialBankTableParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["senior_rate"], 3.55)
         self.assertEqual(rows[0]["effective_date"], "15/12/2025")
 
+    def test_pnb_skips_bulk_deposit_table_before_retail_table(self):
+        html = """
+        <p>Domestic Term Deposit interest rates and bulk deposits</p>
+        <table>
+          <tr><th>Period</th><th>Revised Rates For Public</th><th>Revised Rates for Senior Citizens</th></tr>
+          <tr><td>3 crore to less than 5 crore</td><td>6.25</td><td>6.75</td></tr>
+        </table>
+        <table>
+          <tr><th>Sl. No</th><th>Period</th><th>Revised Rates For Public w.e.f. 05.11.2026</th><th>Revised Rates for Senior Citizens w.e.f. 05.11.2026</th><th>Revised Rates for Super Senior Citizens</th></tr>
+          <tr><td>1</td><td>7 to 14 Days</td><td>3.00</td><td>3.50</td><td>3.75</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "Punjab National Bank")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["tenure"], "7 to 14 Days")
+        self.assertEqual(rows[0]["general_rate"], 3.0)
+        self.assertEqual(rows[0]["senior_rate"], 3.5)
+
     def test_pnb_maps_period_and_revised_rate_columns_without_percent_signs(self):
         html = """
         <p>Domestic Term Deposit interest rates below Rs. 3 crore</p><table>
@@ -96,6 +114,28 @@ class OfficialBankTableParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["product"], "RD")
         self.assertEqual(rows[0]["general_rate"], 5.5)
         self.assertEqual(rows[0]["senior_rate"], 6.0)
+
+    def test_header_mapping_survives_tables_with_more_than_six_tenures(self):
+        html = """
+        <p>Interest rates in % p.a.</p><table>
+          <tr><th>Tenors</th><th>Revised Rates for Public w.e.f. 15/12/2025</th><th>Revised Rates for Senior Citizen w.e.f. 15/12/2025</th></tr>
+          <tr><td>7 days</td><td>3.05</td><td>3.55</td></tr>
+          <tr><td>14 days</td><td>3.10</td><td>3.60</td></tr>
+          <tr><td>30 days</td><td>3.15</td><td>3.65</td></tr>
+          <tr><td>45 days</td><td>3.20</td><td>3.70</td></tr>
+          <tr><td>60 days</td><td>3.25</td><td>3.75</td></tr>
+          <tr><td>90 days</td><td>3.30</td><td>3.80</td></tr>
+          <tr><td>120 days</td><td>3.35</td><td>3.85</td></tr>
+          <tr><td>180 days</td><td>3.40</td><td>3.90</td></tr>
+          <tr><td>1 year</td><td>6.40</td><td>6.90</td></tr>
+          <tr><td>2 years</td><td>6.50</td><td>7.00</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "State Bank of India")
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(rows[-1]["tenure"], "2 years")
+        self.assertEqual(rows[-1]["general_rate"], 6.50)
+        self.assertEqual(rows[-1]["effective_date"], "15/12/2025")
 
     def test_savings_rate_sources_parse_balance_based_rates(self):
         cases = [
