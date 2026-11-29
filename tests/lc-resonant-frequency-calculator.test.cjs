@@ -38,4 +38,8 @@ test("page exposes semantic field names, unit guidance, formula, example, FAQ an
   assert.match(html, /Last reviewed: 29 November 2026/);
   assert.match(html, /parasitic capacitance/);
   assert.match(html, /lc-resonant-frequency-calculator\.js/);
+  assert.match(html, /aria-live="polite"/);
+  assert.match(html, /What is the LC resonant frequency\?/);
+  assert.match(html, /Does the formula work for series and parallel LC circuits\?/);
+  assert.match(html, /Why can a measured resonant frequency differ\?/);
 });
