@@ -116,3 +116,15 @@ test('Boiling Point Calculator explains Antoine units, water coefficient range a
   const waterAtStandardPressure = 1730.63 / (8.07131 - Math.log10(760)) - 233.426;
   assert.ok(Math.abs(waterAtStandardPressure - 100) < 0.01);
 });
+
+
+test('generated calculator directory surfaces the specific boiling-point model description', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const card = directory.match(/<a class="card" href="\\/calculators\\/boiling-point-calculator\\.html"[\\s\\S]*?<\\/a>/);
+  assert.ok(card, 'Boiling Point Calculator must remain in the generated directory');
+  assert.match(card[0], /antoine equation/i);
+  assert.match(card[0], /absolute pressure/i);
+  assert.match(card[0], /water coefficients/i);
+  assert.match(card[0], /worked example/i);
+  assert.match(card[0], /model limits/i);
+});
