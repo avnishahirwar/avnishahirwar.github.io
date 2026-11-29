@@ -101,6 +101,178 @@ Disallow: /calculator/admin.html
 Disallow: /tests/
 Disallow: /avnish-ai/
 
+# Google Search, Google Ads/AdSense (Mediapartners-Google), social-sharing previews
+# and additional search/assistant crawlers. All public pages are allowed; the same
+# private paths stay restricted because named groups do not inherit the wildcard group.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Googlebot-Video
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Mediapartners-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Storebot-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: YandexBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Slurp
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Twitterbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: LinkedInBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Pinterestbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: WhatsApp
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Slackbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Discordbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: TelegramBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: CCBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
 # Keep the standard sitemap index, all-pages sitemap, and additive locale indexes discoverable.
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
 Sitemap: https://friendlycalculator.in/sitemap.xml
