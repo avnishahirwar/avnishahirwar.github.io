@@ -492,6 +492,30 @@ Disallow: /calculator/admin.html
 Disallow: /tests/
 Disallow: /avnish-ai/
 
+# Additional verified search crawler: Kagi Search.
+# Public application/software pages, browser assets, mobile pages and locale URLs
+# are already crawlable through the wildcard Allow: / rule above.
+# Googlebot's robots token covers both Smartphone and Desktop crawlers; they
+# cannot be separately controlled by device type in robots.txt.
+User-agent: Kagibot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# GoogleOther media crawlers (Google's documented crawler tokens).
+User-agent: GoogleOther-Image
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+User-agent: GoogleOther-Video
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+
 # Keep the standard sitemap index, all-pages sitemap, and additive locale indexes discoverable.
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
 Sitemap: https://friendlycalculator.in/sitemap.xml
