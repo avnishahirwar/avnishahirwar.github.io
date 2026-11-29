@@ -189,3 +189,12 @@ test('literal less-than text cannot consume a following script element',()=>{
  assert.equal(mainText(html).includes(visible),true);
  assert.equal(mainText(html).includes('hiddenPayload'),false);
 });
+
+test('raw-text closing tags may contain HTML whitespace before the closing angle bracket',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const hidden='Hidden script text must be excluded when the end tag has whitespace.';
+ const visible='Visible paragraph remains after the whitespace-bearing end tag.';
+ const html='<main><script> '+hidden+' </script   ><p>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(hidden),false);
+ assert.equal(mainText(html).includes(visible),true);
+});
