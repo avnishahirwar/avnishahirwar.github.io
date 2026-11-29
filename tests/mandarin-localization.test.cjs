@@ -30,7 +30,10 @@ test('Every published Mandarin page has clean Chinese metadata and its own canon
     const html = read(file);
     const title = extract(html, /<title>([\s\S]*?)<\/title>/i, file + ' title');
     const description = extract(html, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i, file + ' meta description');
+    const h1 = extract(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i, file + ' H1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     const canonical = extract(html, /<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i, file + ' canonical');
+    assert.match(title, /[\u3400-\u9fff]/, file + ' SEO title must include Simplified Chinese');
+    assert.match(h1, /[\u3400-\u9fff]/, file + ' H1 must include Simplified Chinese');
     assert.doesNotMatch(title, /中文（普通话）|\[中文/i, file + ' must not expose translation marker');
     assert.doesNotMatch(description, /中文（普通话）|\[中文|on Friendly Calculator|— .* on Friendly Calculator/i, file + ' must not expose placeholder or template suffix');
     assert.match(description, /[\u3400-\u9fff]/, file + ' description must contain Chinese copy');
@@ -93,7 +96,12 @@ test('Shared UI localizes Chinese navigation, settings, and partial-English dest
     "countryNameZh",
     "经济学（英文）",
     "保险（英文）",
-    "关于我们（英文）"
+    "关于我们（英文）",
+    "年龄计算器",
+    "什么是年龄计算器？",
+    "如何使用年龄计算器",
+    "分步计算",
+    "显示货币"
   ]) assert.ok(shell.includes(phrase), 'Missing localized shared UI string: ' + phrase);
 });
 
@@ -111,7 +119,7 @@ test('All Chinese routes load the safe form-label translation layer', () => {
 test('Mandarin localization keeps existing calculator names, URLs, and language selector code', () => {
   const shell = read('assets/site-shell.js');
   const html = read('zh/calculators/loan-emi-calculator.html');
-  assert.match(html, /<h1[^>]*>Loan EMI Calculator<\/h1>/i);
+  assert.match(html, /<h1[^>]*>贷款 EMI 计算器<\/h1>/i);
   assert.match(html, /https:\/\/friendlycalculator\.in\/zh\/calculators\/loan-emi-calculator\.html/);
   assert.match(shell, /zh:'\/zh\/index\.html'/);
   assert.match(shell, /zh:'中文（普通话）'/);
