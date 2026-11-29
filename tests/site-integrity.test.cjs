@@ -2504,3 +2504,17 @@ test('Acre to Are converter documents exact factors, regional-unit limits and so
  assert.match(html,/bigha, biswa, katha, guntha, kanal or marla/);
  assert.match(logic,/"acre-to-are-conversion":\{fields:\[\["acres","Area \(acres\)",1\]\],calc:v=>v\.acres<0\?\[\]:\[\["Area in ares",v\.acres\*40\.468564224,"ares"\],\["Area in hectares",v\.acres\*0\.40468564224,"hectares"\],\["Area in square metres",v\.acres\*4046\.8564224,"m²"\]\]\}/);
 });
+
+test('homepage header preserves the complete language fallback and safe mobile navigation fallback',()=>{
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const catalogue=JSON.parse(fs.readFileSync(path.join(root,'config/language-catalogue.json'),'utf8'));
+  const languageSelect=homepage.match(/<select id="fc-language-select"[^>]*>([\s\S]*?)<\/select>/);
+  assert.ok(languageSelect,'Homepage must render a static language selector before JavaScript runs.');
+  const optionCodes=[...languageSelect[1].matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(optionCodes,catalogue.locales.map(locale=>locale.code),'Static fallback must include the complete canonical language catalogue in order.');
+  const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
+  assert.ok(shell.includes("activeHeader.classList.add('fc-mobile-nav-ready')"),'Collapsed mobile navigation is enabled only after the menu toggle is initialized.');
+  const shellCss=fs.readFileSync(path.join(root,'assets/site-shell.css'),'utf8');
+  assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-top-row>.fc-global-links{'), 'The mobile navigation hide rule must be gated by successful shell initialization.');
+  assert.ok(shellCss.includes('.fc-top-row>.fc-global-links.fc-nav-open{') && shellCss.includes('display:flex!important;'),'The open-state rule must remain able to reveal the navigation.');
+});
