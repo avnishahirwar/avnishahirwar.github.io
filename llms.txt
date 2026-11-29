@@ -143,7 +143,7 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 ## MCP server and AI integration manifest
 
 - [Remote MCP Streamable HTTP server](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp): exposes calculator discovery and calculation tools; calculation calls require the caller's own API key in an x-api-key or Bearer HTTP header.
-- [MCP health endpoint](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp/health): service status and tool names.
+- [MCP health endpoint](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health): service status and tool names.
 - [AI integration manifest](https://friendlycalculator.in/.well-known/ai-integration.json): machine-readable integration routes, API scope and support boundaries.
 - [AI integration and compatibility guide](https://friendlycalculator.in/calculator/ai-integration.html): setup guidance and limitations.
 - MCP calculation tools cover exactly 20 API-enabled calculator models, not the entire public website catalogue. API key validation, quotas and rate limits apply.
