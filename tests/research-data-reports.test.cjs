@@ -16,6 +16,8 @@ const reportFiles = [
   'research/india-inflation-cpi-food-vs-headline-october-2026.html',
   'research/india-horticulture-production-2025-26.html',
   'research/india-school-education-indicators-udise-2024-25.html',
+  'research/india-banking-deposits-credit-asset-quality-2024-25.html',
+  'research/india-insurance-penetration-density-premiums-2024-25.html',
 ];
 
 function read(relative) {
@@ -58,7 +60,7 @@ test('source extracts contain expected official indicators and are linked from t
   const cpi = read('research/data/cpi-october-2026.csv');
   const horticulture = read('research/data/horticulture-2025-26.csv');
   const udise = read('research/data/udise-2024-25.csv');
-  for (const file of ['plfs-2025.csv', 'asi-2024-25.csv', 'cpi-october-2026.csv', 'horticulture-2025-26.csv', 'udise-2024-25.csv']) {
+  for (const file of ['plfs-2025.csv', 'asi-2024-25.csv', 'cpi-october-2026.csv', 'horticulture-2025-26.csv', 'udise-2024-25.csv', 'banking-2024-25.csv', 'insurance-2024-25.csv']) {
     assert.ok(hub.includes('/research/data/' + file), 'Missing CSV hub link: ' + file);
   }
   assert.match(plfs, /LFPR,15 years and above,usual status ps\+ss,All India,2025,59\.3,percent/);
@@ -74,6 +76,15 @@ test('source extracts contain expected official indicators and are linked from t
   assert.match(horticulture, /Potato production,All India,2025-26,655\.70,lakh_tonnes/);
   assert.match(udise, /Dropout rate,Secondary,13\.8,10\.9,8\.2,percent/);
   assert.match(udise, /Internet access,All schools,49\.7,53\.9,63\.5,percent/);
+  const banking = read('research/data/banking-2024-25.csv');
+  const insurance = read('research/data/insurance-2024-25.csv');
+  assert.match(banking, /PSB,Total deposits,2024-25,14196270,INR_crore/);
+  assert.match(banking, /PVB,Total deposits,2024-25,8502193,INR_crore/);
+  assert.match(banking, /PSB,Gross NPA ratio,2024-25,2\.60,percent/);
+  assert.match(insurance, /Insurance penetration,2024-25,3\.7,percent_of_GDP/);
+  assert.match(insurance, /Insurance density,2024-25,97,USD_per_capita/);
+  assert.match(insurance, /Public-sector insurance companies premium,2024-25,638970,INR_crore/);
+
 });
 
 test('published report arithmetic is shown as percentage-point comparisons', () => {
