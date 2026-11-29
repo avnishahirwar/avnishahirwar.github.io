@@ -80,10 +80,16 @@ function extractCanonical(html){
  }catch(_){return '';}
 }
 function hasNoindex(html){
- return /<meta\b[^>]*(?:name\s*=\s*["'](?:robots|googlebot)["'][^>]*content\s*=\s*["'][^"']*\bnoindex\b|content\s*=\s*["'][^"']*\bnoindex\b[^>]*name\s*=\s*["'](?:robots|googlebot)["'])/i.test(html);
+ const tags=[...String(html||'').matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]);
+ return tags.some(tag=>{
+  const name=attrValue(tag,'name').toLowerCase();
+  const content=attrValue(tag,'content').toLowerCase();
+  return (name==='robots'||name==='googlebot')&&/(?:^|[,\s])noindex(?:$|[,\s])/i.test(content);
+ });
 }
 function hasRefreshRedirect(html){
- return /<meta\b(?=[^>]*http-equiv\s*=\s*["']refresh["'])[^>]*>/i.test(html);
+ const tags=[...String(html||'').matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]);
+ return tags.some(tag=>attrValue(tag,'http-equiv').toLowerCase()==='refresh');
 }
 function isSelfCanonical(file,canonical){
  const expected='https://friendlycalculator.in/calculators/'+file.replace(/\\/g,'/');
