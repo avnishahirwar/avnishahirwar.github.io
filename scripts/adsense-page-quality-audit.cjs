@@ -37,10 +37,11 @@ function readHtmlTag(source,start){
  const html=String(source||'');
  if(html[start]!=='<')return null;
  let position=start+1;
- while(position<html.length&&/\s/.test(html[position]))position++;
+ // HTML tag-open syntax does not permit whitespace immediately after "<"
+ // or between "</" and the end-tag name. Treat "< b" as text, not markup.
+ if(position>=html.length||/\\s/.test(html[position]))return null;
  let closing=false;
  if(html[position]==='/'){closing=true;position++;}
- while(position<html.length&&/\s/.test(html[position]))position++;
  const nameStart=position;
  while(position<html.length&&/[A-Za-z0-9:-]/.test(html[position]))position++;
  if(position===nameStart)return null;
