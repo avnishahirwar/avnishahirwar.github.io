@@ -110,3 +110,28 @@ test('UK mortgage page cites the correct national property transaction tax autho
   assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\/uk-mortgage-calculator\.html"/);
   assert.doesNotMatch(page, /\\n/);
 });
+
+test('published interest-rate sensitivity examples match the UK mortgage formula', () => {
+  const fixtures = [
+    { rate: 3.5, monthly: 1001.25, interest: 100374.14 },
+    { rate: 4.5, monthly: 1111.66, interest: 133499.49 },
+    { rate: 5.5, monthly: 1228.17, interest: 168452.50 },
+  ];
+
+  for (const fixture of fixtures) {
+    const result = calculateUKMortgage({
+      propertyPrice: 200000,
+      deposit: 0,
+      annualInterestRate: fixture.rate,
+      termYears: 25,
+    });
+    closeTo(Number(result.monthlyPrincipalAndInterest.toFixed(2)), fixture.monthly, 0.001);
+    closeTo(Number(result.totalInterest.toFixed(2)), fixture.interest, 0.001);
+    assert.ok(page.includes(`<td>${fixture.rate.toFixed(1)}%</td>`));
+    assert.ok(page.includes(`£${fixture.monthly.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`));
+    assert.ok(page.includes(`£${fixture.interest.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>`));
+  }
+
+  assert.match(page, /This page does not fetch live rates/);
+  assert.match(page, /MoneyHelper’s mortgage repayment calculator/);
+});
