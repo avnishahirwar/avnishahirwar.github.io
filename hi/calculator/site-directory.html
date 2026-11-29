@@ -207,7 +207,7 @@ if(!input||!status)return;
 const cards=[...document.querySelectorAll('.hi-directory-card')];
 const sections=[...document.querySelectorAll('.section[id]:not(#category-index)')];
 const categoryIndex=document.getElementById('category-index');
-const normalizeSearchText=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\\p{L}\\p{M}\\p{N}]+/gu,' ').trim();
+const normalizeSearchText=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
 const update=()=>{
 const query=normalizeSearchText(input.value);
 let visible=0;
