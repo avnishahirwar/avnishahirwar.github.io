@@ -133,7 +133,7 @@ jobs:
                   ;;
               esac
               case "$preview_calculator_final" in
-                "$candidate/calculators/income-tax-calculator.html"*) ;;
+                "$candidate/"*) ;;
                 *)
                   echo "::warning::Hosted calculator preview redirected away from its branch host ($preview_calculator_final); using the local PR checkout instead."
                   break
