@@ -33,32 +33,71 @@ function walk(dir,rel=''){
   return e.isFile()&&e.name.toLowerCase().endsWith('.html')?[relative]:[];
  });
 }
-function removeNestedElementBlocks(source,tagName){
- const token=new RegExp('<\\s*(\\/?)\\s*'+tagName+'(?=[\\s/>])[^>]*>','gi');
- let output='',cursor=0,depth=0,match;
- while((match=token.exec(source))){
-  const closing=match[1]==='/';
-  const selfClosing=!closing&&/\/\s*>$/.test(match[0]);
+function removeNestedElementBlocks(source,tagName,options={}){
+ const html=String(source||'');
+ const wanted=String(tagName||'').toLowerCase();
+ const nested=options.nested!==false;
+ let output='',cursor=0,depth=0,scan=0;
+ while(scan<html.length){
+  const tagStart=html.indexOf('<',scan);
+  if(tagStart<0)break;
+  if(html.startsWith('<!--',tagStart)){
+   const commentEnd=html.indexOf('-->',tagStart+4);
+   scan=commentEnd<0?html.length:commentEnd+3;
+   continue;
+  }
+  let position=tagStart+1;
+  while(position<html.length&&/\\s/.test(html[position]))position++;
+  let closing=false;
+  if(html[position]==='/'){closing=true;position++;}
+  while(position<html.length&&/\\s/.test(html[position]))position++;
+  const nameStart=position;
+  while(position<html.length&&/[A-Za-z0-9:-]/.test(html[position]))position++;
+  if(position===nameStart){
+   scan=tagStart+1;
+   continue;
+  }
+  const foundName=html.slice(nameStart,position).toLowerCase();
+  const delimiter=html[position]||'';
+  if(foundName!==wanted||(delimiter!=='>'&&delimiter!=='/'&&!/\\s/.test(delimiter))){
+   scan=tagStart+1;
+   continue;
+  }
+  let quote='';
+  let tagEnd=position;
+  for(;tagEnd<html.length;tagEnd++){
+   const character=html[tagEnd];
+   if(quote){
+    if(character===quote)quote='';
+   }else if(character==='"'||character==="'"){
+    quote=character;
+   }else if(character==='>'){
+    break;
+   }
+  }
+  if(tagEnd>=html.length)break;
+  const token=html.slice(tagStart,tagEnd+1);
+  const selfClosing=!closing&&/\\/\\s*>$/.test(token);
   if(closing){
    if(depth>0){
     depth--;
-    if(depth===0)cursor=token.lastIndex;
+    if(depth===0)cursor=tagEnd+1;
    }
-  }else if(!selfClosing){
-   if(depth===0)output+=source.slice(cursor,match.index);
+  }else if(!selfClosing&&(nested||depth===0)){
+   if(depth===0)output+=html.slice(cursor,tagStart);
    depth++;
   }
+  scan=tagEnd+1;
  }
- if(depth===0)output+=source.slice(cursor);
+ if(depth===0)output+=html.slice(cursor);
  return output;
 }
 function visibleMarkup(html){
- let filtered=String(html||'')
-  .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi,' ')
-  .replace(/<!--[\s\S]*?-->/g,' ');
- filtered=removeNestedElementBlocks(filtered,'template');
- filtered=removeNestedElementBlocks(filtered,'svg');
- const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
+ let filtered=String(html||'').replace(/<!--[\\s\\S]*?-->/g,' ');
+ for(const [tagName,nested] of [['script',false],['style',false],['noscript',false],['template',true],['svg',true]]){
+  filtered=removeNestedElementBlocks(filtered,tagName,{nested});
+ }
+ const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
@@ -192,6 +231,9 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  const hardThin=qualitySignalCount>=2&&selfCanonical&&!noindex&&!redirectOnly&&!sensitiveExcluded;
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
 }
+function escapeMarkdownLinkText(value){
+ return String(value||'').replace(/\\\\/g,'\\\\\\\\').replace(/\\[/g,'\\\\[').replace(/\\]/g,'\\\\]').replace(/[\\r\\n]+/g,' ');
+}
 function escapeMarkdownTableCell(value){
  return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
 }
@@ -269,7 +311,7 @@ function audit(root=ROOT){
  };
  fs.mkdirSync(OUT,{recursive:true});
  fs.writeFileSync(path.join(OUT,'adsense-page-quality-audit.json'),JSON.stringify(summary,null,2)+'\n');
- const rows=candidates.map((p,i)=>'| '+(i+1)+' | ['+escapeMarkdownTableCell(p.title||p.slug)+'](https://friendlycalculator.in/calculators/'+p.file+') | '+p.score+' | '+(p.features.formula?'✓':'—')+' | '+(p.features.workedExample?'✓':'—')+' | '+(p.features.faq?'✓':'—')+' | '+(p.features.assumptions?'✓':'—')+' | '+(p.features.source?'✓':'—')+' |');
+ const rows=candidates.map((p,i)=>'| '+(i+1)+' | ['+escapeMarkdownTableCell(escapeMarkdownLinkText(p.title||p.slug))+'](https://friendlycalculator.in/calculators/'+p.file+') | '+p.score+' | '+(p.features.formula?'✓':'—')+' | '+(p.features.workedExample?'✓':'—')+' | '+(p.features.faq?'✓':'—')+' | '+(p.features.assumptions?'✓':'—')+' | '+(p.features.source?'✓':'—')+' |');
  const md=[
   '# Friendly Calculator — AdSense page-quality audit','',
   'Generated: '+summary.generatedAt,'',
@@ -319,4 +361,4 @@ if(require.main===module){
   report:'artifacts/adsense-page-quality-audit.md'
  }));
 }
-module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownTableCell};
+module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownLinkText,escapeMarkdownTableCell};
