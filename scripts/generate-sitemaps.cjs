@@ -78,14 +78,40 @@ function isNoindex(html) {
     /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
 }
 
-function getLastmod(file) {
+let lastmodByFile;
+
+function loadLastmodMap() {
+  if (lastmodByFile) return lastmodByFile;
+  lastmodByFile = new Map();
   try {
-    return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], {
-      cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
-    }).trim();
+    // Read file dates in one Git history walk instead of spawning a process
+    // for every HTML page in the repository.
+    const history = execFileSync('git', [
+      'log', '--format=@@%cs', '--name-only', '--no-renames', '--', '*.html'
+    ], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 50 * 1024 * 1024,
+      timeout: 120000
+    });
+    let currentDate = '';
+    for (const line of history.split(/\\r?\\n/)) {
+      if (line.startsWith('@@')) {
+        currentDate = line.slice(2).trim();
+      } else if (currentDate && line && !lastmodByFile.has(line)) {
+        // Git history is newest-first; the first date is the latest change.
+        lastmodByFile.set(line, currentDate);
+      }
+    }
   } catch {
-    return '';
+    // lastmod is optional; keep the sitemap valid if Git history is unavailable.
   }
+  return lastmodByFile;
+}
+
+function getLastmod(file) {
+  return loadLastmodMap().get(file) || '';
 }
 
 function xmlEscape(value) {
