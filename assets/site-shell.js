@@ -507,12 +507,22 @@ h.innerHTML='<div class="fc-global-nav"><div class="fc-top-row"><a class="fc-glo
 const reservedHeader=document.getElementById('fc-header-reservation');
 const existingHeader=[...document.body.children].find(e=>e.tagName==='HEADER');
 const existingHeaderIsNavigation=!!(existingHeader&&(existingHeader.querySelector('.fc-brand,.fc-global-brand')||existingHeader.querySelector('nav[aria-label="Main navigation"]')));
-const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav #fc-primary-navigation'));
-if(headerIsReady){existingHeader.replaceWith(h);if(reservedHeader)reservedHeader.remove();}
+const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav .fc-top-row #fc-primary-navigation'));
+if(headerIsReady){
+  // Reuse the complete static homepage header to prevent a post-paint layout shift.
+  if(reservedHeader)reservedHeader.remove();
+}else if(reservedHeader){
+  reservedHeader.replaceWith(h);
+  if(existingHeaderIsNavigation)existingHeader.remove();
+}else if(existingHeaderIsNavigation){
+  existingHeader.replaceWith(h);
+}else{
+  document.body.prepend(h);
+}
 else if(reservedHeader){reservedHeader.replaceWith(h);if(existingHeaderIsNavigation)existingHeader.remove();}
 else if(existingHeaderIsNavigation){existingHeader.replaceWith(h);}
 else document.body.prepend(h);
-const activeHeader=h;
+const activeHeader=headerIsReady?existingHeader:h;
 
 const removeDuplicateLegacyHeaders=()=>{
   // Remove legacy navigation bars on every page, while retaining content hero headers.
@@ -609,6 +619,7 @@ if(primaryNav&&!activeHeader.querySelector('.fc-nav-toggle')){
   };
   window.addEventListener('resize',syncNav,{passive:true});
   (activeHeader.querySelector('.fc-top-row')||activeHeader.querySelector('.fc-global-nav'))?.insertBefore(toggle,primaryNav);
+  activeHeader.classList.add('fc-mobile-nav-ready');
 }
 const routeLanguageSelect=document.getElementById('fc-language-select');
 const localeScript=document.createElement('script');localeScript.src='/assets/global-locale.js';localeScript.defer=true;document.head.appendChild(localeScript);
