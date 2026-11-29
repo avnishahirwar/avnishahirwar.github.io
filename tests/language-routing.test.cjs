@@ -426,7 +426,6 @@ test('All 126 Hindi calculator routes have localized, indexable page metadata an
   const routes = sitemapHi.split('<loc>').slice(1)
     .map(entry => entry.split('</loc>')[0].replace('https://friendlycalculator.in', ''))
     .filter(route => route.startsWith('/hi/calculators/'));
-    .filter(route => route.startsWith('/hi/calculators/'));
   assert.equal(routes.length, 126, 'Hindi sitemap must contain 126 calculator routes');
 
   const readTagText = (html, tag) => {
