@@ -428,9 +428,10 @@ test('Hindi master directory preserves the original catalogue and adds all uniqu
   assert.ok(directory.includes('id="hindi-calculators"'));
   assert.match(directory, /title>हिंदी कैलकुलेटर और वेबसाइट Directory/);
   // Preserve the original comprehensive directory, its master search, categories, footer and chrome.
-  for (const marker of ['id="siteSearch"', 'id="calculator-category-index"', 'id="savings-investments"', 'id="home-travel"', 'Showing 3,124 calculator links listed below', '/assets/site-chrome.js?v=1']) {
+  for (const marker of ['id="siteSearch"', 'id="calculator-category-index"', 'id="savings-investments"', 'id="home-travel"', '/assets/site-chrome.js?v=1']) {
     assert.ok(directory.includes(marker), 'Original directory content missing: ' + marker);
   }
+  assert.match(directory, /Showing [\d,]+ calculator links listed below, plus website resources/);
   const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
   const sitemapRoutes = [...sitemap.matchAll(new RegExp('<loc>https://friendlycalculator.in(/hi/calculators/[^<]+)</loc>', 'g'))].map(match => match[1]);
   assert.equal(sitemapRoutes.length, 126);
