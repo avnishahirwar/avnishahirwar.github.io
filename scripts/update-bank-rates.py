@@ -145,6 +145,7 @@ def cell_rate(row, index):
     value = clean(row[index]["text"])
     if not value or re.search(r"\b(?:na|not applicable|nil)\b", value, re.I):
         return None
+    if re.search(r"(?:above card rate|premium|spread|penalty|bps|non-callable)", value, re.I):
         return None
     match = RATE_RE.search(value)
     if not match:
