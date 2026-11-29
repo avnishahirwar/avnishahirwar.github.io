@@ -52,10 +52,10 @@ function removeNestedElementBlocks(source,tagName){
 }
 function visibleMarkup(html){
  let filtered=String(html||'')
-  .replace(/<(script|style|svg|noscript)\\b[\\s\\S]*?<\\/\\1>/gi,' ')
-  .replace(/<!--[\\s\\S]*?-->/g,' ');
+  .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi,' ')
+  .replace(/<!--[\s\S]*?-->/g,' ');
  filtered=removeNestedElementBlocks(filtered,'template');
- const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
+ const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
@@ -190,7 +190,7 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
 }
 function escapeMarkdownTableCell(value){
- return String(value||'').replace(/\\|/g,'\\\\|').replace(/[\\r\\n]+/g,' ');
+ return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
 }
 function normalizeFrequencyValue(value){return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function countBy(items,key){
