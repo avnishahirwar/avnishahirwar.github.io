@@ -1,0 +1,28 @@
+name: LC Resonant Frequency Calculator Regression
+on:
+  pull_request:
+    paths:
+      - 'calculators/lc-resonant-frequency-calculator.html'
+      - 'assets/lc-resonant-frequency-calculator.js'
+      - 'tests/lc-resonant-frequency-calculator.test.cjs'
+      - '.github/workflows/lc-resonant-frequency-calculator.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'calculators/lc-resonant-frequency-calculator.html'
+      - 'assets/lc-resonant-frequency-calculator.js'
+      - 'tests/lc-resonant-frequency-calculator.test.cjs'
+      - '.github/workflows/lc-resonant-frequency-calculator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lc-resonance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/lc-resonant-frequency-calculator.test.cjs
+      - run: node --check assets/lc-resonant-frequency-calculator.js
