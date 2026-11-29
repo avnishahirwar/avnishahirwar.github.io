@@ -4,9 +4,9 @@
   window.__fcBankRatesWidget = true;
   const path = location.pathname.toLowerCase();
   const isSip = /sip|mutual-fund|lumpsum/.test(path);
-  const isDeposit = /fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings-interest|deposit/.test(path);
-  const isLoan = /loan|emi|mortgage|home-loan|car-loan|personal-loan|education-loan/.test(path);
   const isSavings = /savings/.test(path);
+  const isDeposit = /fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|deposit/.test(path) || isSavings;
+  const isLoan = /loan|emi|mortgage|home-loan|car-loan|personal-loan|education-loan/.test(path);
   const isFdPath = /fd-|fixed-deposit/.test(path);
   const isRdPath = /rd-|recurring-deposit/.test(path);
   const showBankRates = isDeposit || isSip;
@@ -34,7 +34,7 @@
   section.className = 'fc-bank-rates';
   section.setAttribute('data-fc-bank-rates', '1');
   section.setAttribute('aria-live', 'polite');
-  const title = isSip ? 'Investment return assumptions' : isLoan ? 'Official lending benchmarks & rate sources' : 'Bank deposit interest rates';
+  const title = isSavings ? 'Savings account interest rates' : isSip ? 'Investment return assumptions' : isLoan ? 'Official lending benchmarks & rate sources' : 'Bank deposit interest rates';
   section.innerHTML = '<h2>' + title + '</h2><p>Loading the latest verified public rate data…</p>';
   const heading = main.querySelector('h1');
   const intro = heading && heading.parentElement;
@@ -54,19 +54,23 @@
       const rbi = Array.isArray(data.rbi_benchmarks) ? data.rbi_benchmarks : [];
       const status = Array.isArray(data.sources) ? data.sources : [];
       const active = rates.filter(row => row && row.bank && row.tenure && showBankRates &&
-        (isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
+        (isSavings ? row.product === 'Savings' : isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
       const visibleStatuses = status.filter(item => isLoan
         ? item.product === 'benchmark'
         : showBankRates
-          ? (isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
+          ? (isSavings ? item.product === 'Savings' : isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
           : false);
       const fallbackSources = [
-        {bank:'SBI', url:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits'},
-        {bank:'ICICI Bank', url:'https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates'},
-        {bank:'Axis Bank', url:'https://www.axis.bank.in/deposits/recurring-deposits/interest-rates'},
-        {bank:'HDFC Bank', url:'https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate'},
-        {bank:'PNB', url:'https://pnb.bank.in/Interest-Rates-Deposit.html'},
-        {bank:'RBI', url:'https://rbi.org.in/home.aspx'}
+        {bank:'SBI', product:'FD', url:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits'},
+        {bank:'ICICI Bank', product:'FD', url:'https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates'},
+        {bank:'Axis Bank', product:'RD', url:'https://www.axis.bank.in/deposits/recurring-deposits/interest-rates'},
+        {bank:'HDFC Bank', product:'FD', url:'https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate'},
+        {bank:'PNB', product:'FD', url:'https://pnb.bank.in/Interest-Rates-Deposit.html'},
+        {bank:'SBI', product:'Savings', url:'https://sbi.bank.in/web/interest-rates/savings-bank-deposits'},
+        {bank:'ICICI Bank', product:'Savings', url:'https://www.icici.bank.in/personal-banking/accounts/savings-account/interest-rates'},
+        {bank:'HDFC Bank', product:'Savings', url:'https://www.hdfc.bank.in/savings-account/savings-interest-rate'},
+        {bank:'Axis Bank', product:'Savings', url:'https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate'},
+        {bank:'RBI', product:'benchmark', url:'https://rbi.org.in/home.aspx'}
       ];
       let html = '';
       if (isSip) {
@@ -117,7 +121,9 @@
       if (visibleStatuses.length) {
         html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
       } else if (!status.length) {
-        const fallback = isLoan ? fallbackSources.filter(item => /RBI/.test(item.bank)) : fallbackSources.filter(item => item.bank !== 'RBI');
+        const fallback = isLoan ? fallbackSources.filter(item => /RBI/.test(item.bank))
+          : isSavings ? fallbackSources.filter(item => item.product === 'Savings')
+          : fallbackSources.filter(item => item.bank !== 'RBI');
         html += '<p class="fc-rate-note">Official sources: ' + fallback.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
       }
       html += '<p class="fc-rate-note">' + esc(data.disclaimer || '') + '</p>';
