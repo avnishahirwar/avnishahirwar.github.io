@@ -1,0 +1,162 @@
+name: Friendly Calculator MCP smoke test
+
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/friendly-calculator-mcp/**"
+      - "calculator/ai-integration.html"
+      - "llms.txt"
+      - ".well-known/ai-integration.json"
+      - ".github/workflows/mcp-smoke-test.yml"
+  push:
+    branches: [main, friendly-calculator-mcp-smoke-test-20261129]
+    paths:
+      - "supabase/functions/friendly-calculator-mcp/**"
+      - "calculator/ai-integration.html"
+      - "llms.txt"
+      - ".well-known/ai-integration.json"
+      - ".github/workflows/mcp-smoke-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-protocol-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Initialize MCP and verify public tools and authentication guard
+        env:
+          MCP_URL: https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          url = os.environ["MCP_URL"]
+          base_headers = {
+              "Accept": "application/json, text/event-stream",
+              "Content-Type": "application/json",
+          }
+
+          def request_rpc(payload, protocol_version=None):
+              headers = dict(base_headers)
+              if protocol_version:
+                  headers["MCP-Protocol-Version"] = protocol_version
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers=headers,
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      return response.status, response.read().decode("utf-8"), response.headers
+              except urllib.error.HTTPError as exc:
+                  body = exc.read().decode("utf-8", errors="replace")
+                  raise RuntimeError(f"MCP HTTP {exc.code}: {body}") from exc
+
+          def parse_rpc(body):
+              body = body.strip()
+              if not body:
+                  raise RuntimeError("MCP response body was empty.")
+              if body.startswith("data:") or "\ndata:" in body:
+                  data_lines = [line[5:].strip() for line in body.splitlines() if line.startswith("data:")]
+                  if not data_lines:
+                      raise RuntimeError(f"No JSON-RPC data event in MCP response: {body[:500]}")
+                  return json.loads(data_lines[-1])
+              return json.loads(body)
+
+          status, body, headers = request_rpc({
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "initialize",
+              "params": {
+                  "protocolVersion": "2025-11-25",
+                  "capabilities": {},
+                  "clientInfo": {"name": "friendly-calculator-ci", "version": "1.0.0"},
+              },
+          })
+          if status != 200:
+              raise RuntimeError(f"Unexpected initialize status: {status}")
+          initialized = parse_rpc(body)
+          if "error" in initialized:
+              raise RuntimeError(f"MCP initialize failed: {initialized['error']}")
+          protocol = initialized.get("result", {}).get("protocolVersion")
+          if not protocol:
+              raise RuntimeError(f"MCP initialize response missing protocolVersion: {initialized}")
+
+          notify_req = urllib.request.Request(
+              url,
+              data=json.dumps({
+                  "jsonrpc": "2.0",
+                  "method": "notifications/initialized",
+                  "params": {},
+              }).encode("utf-8"),
+              headers={
+                  **base_headers,
+                  "MCP-Protocol-Version": protocol,
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(notify_req, timeout=25) as response:
+                  if response.status not in (200, 202, 204):
+                      raise RuntimeError(f"Unexpected initialized notification status: {response.status}")
+          except urllib.error.HTTPError as exc:
+              raise RuntimeError(f"MCP initialized notification failed: HTTP {exc.code}") from exc
+
+          status, body, _ = request_rpc({
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/list",
+              "params": {},
+          }, protocol)
+          listed = parse_rpc(body)
+          if "error" in listed:
+              raise RuntimeError(f"MCP tools/list failed: {listed['error']}")
+          names = {tool["name"] for tool in listed.get("result", {}).get("tools", [])}
+          expected = {"list_supported_calculators", "calculate"}
+          if names != expected:
+              raise RuntimeError(f"Unexpected MCP tool set: {sorted(names)}")
+
+          status, body, _ = request_rpc({
+              "jsonrpc": "2.0",
+              "id": 3,
+              "method": "tools/call",
+              "params": {
+                  "name": "list_supported_calculators",
+                  "arguments": {},
+              },
+          }, protocol)
+          listed_tools = parse_rpc(body)
+          if "error" in listed_tools:
+              raise RuntimeError(f"Calculator discovery tool failed: {listed_tools['error']}")
+          content = listed_tools.get("result", {}).get("content", [])
+          payload = json.loads(next(item["text"] for item in content if item.get("type") == "text"))
+          if payload.get("calculator_count") != 20:
+              raise RuntimeError(f"Expected 20 API calculators; got {payload.get('calculator_count')}")
+
+          status, body, _ = request_rpc({
+              "jsonrpc": "2.0",
+              "id": 4,
+              "method": "tools/call",
+              "params": {
+                  "name": "calculate",
+                  "arguments": {"calculator": "basic", "inputs": {}},
+              },
+          }, protocol)
+          auth_check = parse_rpc(body)
+          result = auth_check.get("result", {})
+          auth_text = " ".join(item.get("text", "") for item in result.get("content", []))
+          if not result.get("isError") or "Authentication required" not in auth_text:
+              raise RuntimeError("Unauthenticated calculate call was not rejected as expected.")
+
+          print("MCP initialize: PASS")
+          print("MCP tools/list: PASS")
+          print("Calculator discovery: PASS (20 API-enabled operations)")
+          print("Unauthenticated calculate guard: PASS")
+          PY
