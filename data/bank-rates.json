@@ -4,5 +4,27 @@
   "disclaimer": "Indicative rates transcribed from official public pages. Rates depend on amount, tenure, customer type, booking date and product conditions. Confirm with the bank before acting. SIP returns are market-linked assumptions, not bank deposit rates.",
   "bank_rates": [],
   "rbi_benchmarks": [],
-  "sources": []
+  "sources": [],
+  "loan_rate_sources": [
+    {
+      "bank": "State Bank of India",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "Axis Bank",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "HDFC Bank",
+      "url": "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates",
+      "product": "Home Loan"
+    }
+  ]
 }
