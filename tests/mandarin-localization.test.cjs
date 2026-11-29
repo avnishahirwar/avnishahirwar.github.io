@@ -88,12 +88,24 @@ test('Shared UI localizes Chinese navigation, settings, and partial-English dest
     "currentLocale==='zh'?'测量单位系统':'Measurement unit system'",
     "currentLocale==='zh'?'公制':'Metric'",
     "currentLocale==='zh'?'英制':'Imperial'",
+    "formatLocaleZh",
     "currencyNameZh",
     "countryNameZh",
     "经济学（英文）",
     "保险（英文）",
     "关于我们（英文）"
   ]) assert.ok(shell.includes(phrase), 'Missing localized shared UI string: ' + phrase);
+});
+
+test('All Chinese routes load the safe form-label translation layer', () => {
+  const script = read('assets/locale-zh.js');
+  assert.doesNotThrow(() => new vm.Script(script), 'Mandarin UI script must remain valid JavaScript');
+  for (const phrase of ['Amount (₹)':'金额 (₹)','Verified GST rate (%)':'已核实的 GST 税率 (%)','Monthly investment (₹)':'每月投资金额 (₹)','Calculate GST':'计算 GST','Calculate SIP estimate':'计算 SIP 估算','End of each month':'每月月末','Reset':'重置']) {
+    assert.ok(script.includes(phrase), 'Missing calculator control translation: ' + phrase);
+  }
+  for (const file of localePages) {
+    assert.match(read(file), /\/assets\/locale-zh\.js(?:[?#"'])/i, file + ' must load the Mandarin UI translation script');
+  }
 });
 
 test('Mandarin localization keeps existing calculator names, URLs, and language selector code', () => {
