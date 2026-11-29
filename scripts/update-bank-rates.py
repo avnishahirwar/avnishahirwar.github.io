@@ -213,6 +213,29 @@ def parse_rates(html, bank, product, url):
         # card; later tables can be premium, large-ticket or alternative products.
         if records:
             return list({item["tenure"].lower(): item for item in records}.values())
+
+    # ICICI's current public FD page exposes the headline maximums as text rather
+    # than a crawlable tenure table. Preserve the "up to" qualification in the
+    # row label; never infer a tenure from a headline maximum.
+    if bank == "ICICI Bank":
+        general_match = re.search(
+            r"general citizens? .*?rates? up to\\s*(\\d{1,2}(?:\\.\\d{1,2})?)\\s*%",
+            page_text, re.I
+        )
+        senior_match = re.search(
+            r"senior citizens? .*?rates? up to\\s*(\\d{1,2}(?:\\.\\d{1,2})?)\\s*%",
+            page_text, re.I
+        )
+        if general_match:
+            return [{
+                "bank": bank,
+                "product": product,
+                "tenure": "Maximum published rate (tenure-dependent)",
+                "general_rate": float(general_match.group(1)),
+                "senior_rate": float(senior_match.group(1)) if senior_match else None,
+                "source": url,
+                "effective_date": page_date,
+            }]
     return []
 
 def parse_rbi(html, url):
