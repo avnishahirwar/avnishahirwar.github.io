@@ -54,11 +54,11 @@ function removeNestedElementBlocks(source,tagName){
 }
 function visibleMarkup(html){
  let filtered=String(html||'')
-  .replace(/<(script|style|noscript)\\b[\\s\\S]*?<\\/\\1>/gi,' ')
-  .replace(/<!--[\\s\\S]*?-->/g,' ');
+  .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi,' ')
+  .replace(/<!--[\s\S]*?-->/g,' ');
  filtered=removeNestedElementBlocks(filtered,'template');
  filtered=removeNestedElementBlocks(filtered,'svg');
- const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
+ const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
