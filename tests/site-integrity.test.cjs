@@ -2493,3 +2493,14 @@ test('Legal & Compliance light hero overrides dark-theme text colours with acces
   assert.match(html, /body main \.hero>p\.notice strong\{color:var\(--ink\)!important\}/);
   assert.match(html, /background:#fbf8f0/);
 });
+
+test('Acre to Are converter documents exact factors, regional-unit limits and source',()=>{
+ const html=fs.readFileSync(path.join(root,'calculators/acre-to-are-conversion-calculator.html'),'utf8');
+ const logic=fs.readFileSync(path.join(root,'assets/keyword-calculators.js'),'utf8');
+ assert.match(html,/1 acre = 40\.468564224 ares/);
+ assert.match(html,/0\.40468564224 hectares/);
+ assert.match(html,/4,046\.8564224 square metres/);
+ assert.match(html,/NIST Handbook 133 \(2026\), Appendix E/);
+ assert.match(html,/bigha, biswa, katha, guntha, kanal or marla/);
+ assert.match(logic,/"acre-to-are-conversion":\{fields:\[\["acres","Area \(acres\)",1\]\],calc:v=>v\.acres<0\?\[\]:\[\["Area in ares",v\.acres\*40\.468564224,"ares"\],\["Area in hectares",v\.acres\*0\.40468564224,"hectares"\],\["Area in square metres",v\.acres\*4046\.8564224,"m²"\]\]\}/);
+});
