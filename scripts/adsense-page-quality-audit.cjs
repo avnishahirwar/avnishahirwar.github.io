@@ -60,7 +60,7 @@ function visibleMarkup(html){
 }
 function stripMarkup(html){
  return String(html||'').replace(/<[^>]+>/g,' ')
-  .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi,' ').replace(/\\s+/g,' ').trim();
+  .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi,' ').replace(/\s+/g,' ').trim();
 }
 function mainText(html){
  return stripMarkup(visibleMarkup(html));
@@ -71,7 +71,7 @@ function tagText(html,tag){
 }
 function attrValue(tag,name){
  const wanted=String(name||'').toLowerCase();
- const attributes=/\\s+([^\\s=/>]+)\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/g;
+ const attributes=/\s+([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
  let match;
  while((match=attributes.exec(String(tag||'')))){
   if(match[1].toLowerCase()===wanted)return match[2]??match[3]??match[4]??'';
@@ -98,15 +98,15 @@ function extractCanonical(html){
  }catch(_){return '';}
 }
 function hasNoindex(html){
- const tags=[...String(html||'').matchAll(/<meta\\b[^>]*>/gi)].map(match=>match[0]);
+ const tags=[...String(html||'').matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]);
  return tags.some(tag=>{
   const name=attrValue(tag,'name').toLowerCase();
   const content=attrValue(tag,'content').toLowerCase();
-  return (name==='robots'||name==='googlebot')&&/(?:^|[,\\s])noindex(?:$|[,\\s])/i.test(content);
+  return (name==='robots'||name==='googlebot')&&/(?:^|[,\s])noindex(?:$|[,\s])/i.test(content);
  });
 }
 function hasRefreshRedirect(html){
- const tags=[...String(html||'').matchAll(/<meta\\b[^>]*>/gi)].map(match=>match[0]);
+ const tags=[...String(html||'').matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]);
  return tags.some(tag=>attrValue(tag,'http-equiv').toLowerCase()==='refresh');
 }
 function isSelfCanonical(file,canonical){
@@ -115,9 +115,9 @@ function isSelfCanonical(file,canonical){
 }
 function extractParagraphs(html){
  const main=visibleMarkup(html);
- return [...main.matchAll(/<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi)]
-  .map(m=>stripMarkup(m[1]).toLowerCase().replace(/\\s+/g,' ').trim())
-  .filter(p=>p.split(/\\s+/).length>=10);
+ return [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+  .map(m=>stripMarkup(m[1]).toLowerCase().replace(/\s+/g,' ').trim())
+  .filter(p=>p.split(/\s+/).length>=10);
 }
 function countMatches(text,re){
  const globalRe=new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g');
@@ -191,6 +191,9 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
 }
 function escapeMarkdownTableCell(value){
  return String(value||'').replace(/\\|/g,'\\\\|').replace(/[\\r\\n]+/g,' ');
+}
+function escapeMarkdownTableCell(value){
+ return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
 }
 function normalizeFrequencyValue(value){return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function countBy(items,key){
