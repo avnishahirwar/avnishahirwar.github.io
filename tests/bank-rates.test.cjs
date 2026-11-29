@@ -26,6 +26,9 @@ test('updater maps rates by explicit columns, excludes penalty/premium rows and 
   assert.match(updater, /successful_bank_refreshes/);
   assert.match(updater, /stale/);
   assert.match(updater, /Maximum published rate \(tenure-dependent\)/);
+  for (const product of ['Home Loan', 'Car Loan', 'Education Loan', 'Personal Loan']) {
+    assert.ok(updater.includes('"product": "' + product + '"'), 'Missing persistent loan links for ' + product);
+  }
 });
 
 test('SIP widget separates market-linked assumptions from bank rates', () => {
@@ -43,7 +46,7 @@ test('rate widget escapes external data and displays effective dates and sources
   assert.match(widget, /Education Loan/);
   assert.match(widget, /Car Loan/);
   assert.match(widget, /Personal Loan/);
-  assert.match(widget, /savings account interest rates/);
+  assert.match(widget, /savings account interest rates/i);
   assert.match(widget, /Savings account rates \(reference\)/);
   assert.match(widget, /These are published savings-account rates for reference only/);
   assert.match(widget, /row.product === 'Savings'/);
@@ -82,6 +85,7 @@ test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
     'test_icici_uses_withdrawable_general_and_senior_columns',
     'test_hdfc_accepts_hyphenated_tenure',
     'test_icici_headline_maximum_rates_are_not_given_a_fabricated_tenure',
+    'test_icici_does_not_borrow_senior_max_for_general_rate',
     'test_savings_rate_sources_parse_balance_based_rates',
     'test_sbi_non_callable_premium_table_is_excluded',
     'test_icici_penalty_table_is_excluded',
@@ -98,6 +102,9 @@ test('empty fixture tests initial state, while published rates data remains muta
   assert.ok(Array.isArray(data.bank_rates));
   assert.ok(Array.isArray(data.rbi_benchmarks));
   assert.ok(Array.isArray(data.sources));
+  for (const product of ['Home Loan', 'Car Loan', 'Education Loan', 'Personal Loan']) {
+    assert.ok(data.loan_rate_sources.some(item => item.product === product), 'Missing data-file loan links for ' + product);
+  }
   for (const row of data.bank_rates) {
     assert.equal(typeof row.bank, 'string');
     assert.equal(typeof row.tenure, 'string');
