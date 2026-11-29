@@ -1,0 +1,56 @@
+name: Calculator concept inventory
+on:
+  pull_request:
+    paths:
+      - 'calculators/**/*.html'
+      - 'hi/calculators/**/*.html'
+      - 'es/calculators/**/*.html'
+      - 'fr/calculators/**/*.html'
+      - 'pt/calculators/**/*.html'
+      - 'ar/calculators/**/*.html'
+      - 'id/calculators/**/*.html'
+      - 'bn/calculators/**/*.html'
+      - 'ta/calculators/**/*.html'
+      - 'de/calculators/**/*.html'
+      - 'scripts/audit-calculator-concepts.cjs'
+      - 'tests/calculator-concept-inventory.test.cjs'
+      - '.github/workflows/calculator-concept-inventory.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'calculators/**/*.html'
+      - 'hi/calculators/**/*.html'
+      - 'es/calculators/**/*.html'
+      - 'fr/calculators/**/*.html'
+      - 'pt/calculators/**/*.html'
+      - 'ar/calculators/**/*.html'
+      - 'id/calculators/**/*.html'
+      - 'bn/calculators/**/*.html'
+      - 'ta/calculators/**/*.html'
+      - 'de/calculators/**/*.html'
+      - 'scripts/audit-calculator-concepts.cjs'
+      - 'tests/calculator-concept-inventory.test.cjs'
+      - '.github/workflows/calculator-concept-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build read-only calculator concept inventory
+        run: node scripts/audit-calculator-concepts.cjs
+      - name: Test locale, alias and duplicate-title classification
+        run: node --test tests/calculator-concept-inventory.test.cjs
+      - name: Upload inventory reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-concept-inventory
+          path: |
+            artifacts/calculator-concept-inventory.json
+            artifacts/calculator-concept-inventory.md
+          retention-days: 30
