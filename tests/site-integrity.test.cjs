@@ -1703,7 +1703,7 @@ test('homepage exposes crawlable internal links to Hindi and Arabic language edi
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'));
   assert.ok(homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
+  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/'));
   assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
 });
 
@@ -2237,7 +2237,7 @@ test('shared header and footer fail-safe normalizes legacy navigation and nested
   assert.ok(fallback > 0 && fallback < firstEnhancement, 'Site chrome fallback must run before optional enhancements');
   assert.ok(script.includes("['Sitemap','/sitemap.html']"), 'Fallback Footer must link to Sitemap.');
   assert.ok(!script.slice(script.indexOf("header.innerHTML ="),script.indexOf('document.body.prepend(header)')).includes('Sitemap'), 'Sitemap must remain out of the Header.');
-  assert.ok(script.includes('aria-label="Footer navigation"'), 'Fallback footer must have accessible navigation');
+  assert.ok(script.includes("nav.setAttribute('aria-label','Footer navigation')"), 'Fallback footer must have accessible navigation');
   assert.ok(script.includes("document.body.prepend(header)"), 'Fallback header must be inserted before page content');
   assert.ok(script.includes("removeDuplicateLegacyHeaders"), 'Legacy navigation headers must be removed before rendering the shared header.');
   assert.ok(script.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'All legacy navigation header patterns must be recognized.');
@@ -2333,7 +2333,7 @@ test('visible brand text is included in accessible names and homepage feature ic
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."'));
-  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"'));
+  assert.ok(shell.includes("currentLocale==='hi'?'Friendly Calculator का मुखपृष्ठ':'FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home'"));
   assert.ok(homepage.includes('aria-label="FRIENDLY CALCULATOR Home"'));
   assert.ok(homepage.includes('.fc-feature-icon{color:#80632f}'));
   assert.ok(!homepage.includes('.fc-feature-icon{color:#caa347}'));
