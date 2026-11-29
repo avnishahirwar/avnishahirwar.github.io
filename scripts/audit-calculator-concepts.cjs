@@ -20,7 +20,7 @@ function walkHtml(dir, out = []) {
 }
 
 function attribute(tag, name) {
-  const match = tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(["\\'])(.*?)\\1', 'i'));
+  const match = tag.match(new RegExp("(?:^|\\s)" + name + "\\s*=\\s*([\\"'])(.*?)\\1", "i"));
   return match ? match[2].trim() : '';
 }
 
