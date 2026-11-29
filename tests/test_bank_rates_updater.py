@@ -73,6 +73,17 @@ class OfficialBankTableParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["senior_rate"], 3.25)
         self.assertEqual(rows[0]["effective_date"], "4th Nov, 2026")
 
+    def test_icici_headline_maximum_rates_are_not_given_a_fabricated_tenure(self):
+        html = """
+        <h2>FD interest rates</h2>
+        <p>Senior citizens (60+) can enjoy rates up to 7.10% per annum and general citizens can benefit from rates up to 6.50% per annum.</p>
+        """
+        rows = self.parse(html, "ICICI Bank")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["tenure"], "Maximum published rate (tenure-dependent)")
+        self.assertEqual(rows[0]["general_rate"], 6.50)
+        self.assertEqual(rows[0]["senior_rate"], 7.10)
+
     def test_axis_rd_table_is_mapped_to_rd_product(self):
         html = """
         <p>Recurring Deposit Interest Rates</p><table>
