@@ -2332,6 +2332,7 @@ test('visible brand text is included in accessible names and homepage feature ic
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."'));
+  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"'));
   assert.ok(homepage.includes('aria-label="FRIENDLY CALCULATOR Home"'));
   assert.ok(homepage.includes('.fc-feature-icon{color:#80632f}'));
   assert.ok(!homepage.includes('.fc-feature-icon{color:#caa347}'));
@@ -2479,4 +2480,16 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   assert.match(styles, /form#gst-live-form/);
   assert.match(styles, /#live-page-calculator \.fc-result-chart/);
   assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5 !important/);
+});
+
+
+
+test('Legal & Compliance light hero overrides dark-theme text colours with accessible contrast', () => {
+  const html = fs.readFileSync(path.join(root, 'calculator/legal-compliance.html'), 'utf8');
+  assert.match(html, /body main \.hero>p\{color:var\(--ink\)!important\}/);
+  assert.match(html, /body main \.hero>p\.eyebrow\{color:#80652d!important\}/);
+  assert.match(html, /body main \.hero>p\.date\{color:var\(--muted\)!important\}/);
+  assert.match(html, /body main \.hero>p\.notice\{color:var\(--ink\)!important\}/);
+  assert.match(html, /body main \.hero>p\.notice strong\{color:var\(--ink\)!important\}/);
+  assert.match(html, /background:#fbf8f0/);
 });
