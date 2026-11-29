@@ -33,11 +33,29 @@ function walk(dir,rel=''){
   return e.isFile()&&e.name.toLowerCase().endsWith('.html')?[relative]:[];
  });
 }
+function removeNestedElementBlocks(source,tagName){
+ const token=new RegExp('<\\\\/?'+tagName+'\\\\b[^>]*>','gi');
+ let output='',cursor=0,depth=0,match;
+ while((match=token.exec(source))){
+  if(/^<\\\\//.test(match[0])){
+   if(depth>0){
+    depth--;
+    if(depth===0)cursor=token.lastIndex;
+   }
+  }else{
+   if(depth===0)output+=source.slice(cursor,match.index);
+   depth++;
+  }
+ }
+ if(depth===0)output+=source.slice(cursor);
+ return output;
+}
 function visibleMarkup(html){
- const filtered=String(html||'')
-  .replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi,' ')
-  .replace(/<!--[\s\S]*?-->/g,' ');
- const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
+ let filtered=String(html||'')
+  .replace(/<(script|style|svg|noscript)\\b[\\s\\S]*?<\\/\\1>/gi,' ')
+  .replace(/<!--[\\s\\S]*?-->/g,' ');
+ filtered=removeNestedElementBlocks(filtered,'template');
+ const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
