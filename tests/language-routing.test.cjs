@@ -28,6 +28,7 @@ test('language switching preserves the current route when its translation exists
   assert.match(shell, /response\.body\?\.cancel\(\)/);
   assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target;return;\}/);
   assert.match(shell, /return localeHome\[next\]/);
+  assert.match(shell, /const localeHome=\{[^}]*hi:'\/hi\/'/);
   assert.match(shell, /fc-language-notice/);
 });
 
