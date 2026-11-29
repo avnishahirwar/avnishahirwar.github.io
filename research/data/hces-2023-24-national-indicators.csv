@@ -1,0 +1,48 @@
+metric,period,sector,category,value,unit,price_basis,imputation_status,source
+average_mpce,2011-12,Rural,All-India,1430,INR/person/month,current_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2011-12,Urban,All-India,2630,INR/person/month,current_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2022-23,Rural,All-India,3773,INR/person/month,current_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2022-23,Urban,All-India,6459,INR/person/month,current_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2023-24,Rural,All-India,4122,INR/person/month,current_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2023-24,Urban,All-India,6996,INR/person/month,current_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2022-23,Rural,All-India,2008,INR/person/month,2011-12_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2022-23,Urban,All-India,3510,INR/person/month,2011-12_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2023-24,Rural,All-India,2079,INR/person/month,2011-12_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2023-24,Urban,All-India,3632,INR/person/month,2011-12_prices,without_imputation,MoSPI HCES; PIB PRID 2150168
+average_mpce,2022-23,Rural,All-India,3860,INR/person/month,current_prices,with_imputed_free_welfare_items,MoSPI HCES; PIB PRID 2097601
+average_mpce,2022-23,Urban,All-India,6521,INR/person/month,current_prices,with_imputed_free_welfare_items,MoSPI HCES; PIB PRID 2097601
+average_mpce,2023-24,Rural,All-India,4247,INR/person/month,current_prices,with_imputed_free_welfare_items,MoSPI HCES; PIB PRID 2097601
+average_mpce,2023-24,Urban,All-India,7078,INR/person/month,current_prices,with_imputed_free_welfare_items,MoSPI HCES; PIB PRID 2097601
+urban_rural_gap,2011-12,All-India,Nominal,84,percent_above_rural,current_prices,published,MoSPI HCES; PIB PRID 2150168
+urban_rural_gap,2022-23,All-India,Nominal,71,percent_above_rural,current_prices,published,MoSPI HCES; PIB PRID 2150168
+urban_rural_gap,2023-24,All-India,Nominal,70,percent_above_rural,current_prices,published,MoSPI HCES; PIB PRID 2150168
+urban_rural_gap,2011-12,All-India,Real,84,percent_above_rural,2011-12_prices,published,MoSPI HCES; PIB PRID 2150168
+urban_rural_gap,2022-23,All-India,Real,75,percent_above_rural,2011-12_prices,published,MoSPI HCES; PIB PRID 2150168
+urban_rural_gap,2023-24,All-India,Real,75,percent_above_rural,2011-12_prices,published,MoSPI HCES; PIB PRID 2150168
+gini_coefficient,2022-23,Rural,All-India,0.266,coefficient_0_to_1,consumption_expenditure,published,MoSPI HCES; PIB PRID 2097601
+gini_coefficient,2022-23,Urban,All-India,0.314,coefficient_0_to_1,consumption_expenditure,published,MoSPI HCES; PIB PRID 2097601
+gini_coefficient,2023-24,Rural,All-India,0.237,coefficient_0_to_1,consumption_expenditure,published,MoSPI HCES; PIB PRID 2097601
+gini_coefficient,2023-24,Urban,All-India,0.284,coefficient_0_to_1,consumption_expenditure,published,MoSPI HCES; PIB PRID 2097601
+food_share,2023-24,Rural,Food,47.04,percent_of_total_mpce,current_prices,published,MoSPI HCES factsheet; PIB PRID 2097601
+food_share,2023-24,Rural,Non-food,52.96,percent_of_total_mpce,current_prices,published,MoSPI HCES factsheet; PIB PRID 2097601
+food_share,2023-24,Urban,Food,39.68,percent_of_total_mpce,current_prices,published,MoSPI HCES factsheet; PIB PRID 2097601
+food_share,2023-24,Urban,Non-food,60.32,percent_of_total_mpce,current_prices,published,MoSPI HCES factsheet; PIB PRID 2097601
+item_group_share,2023-24,Rural,Beverages refreshments processed food,9.84,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Milk and milk products,8.44,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Vegetables,6.03,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Cereals and cereal substitutes,4.99,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Conveyance,7.59,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Medical,6.83,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Clothing bedding footwear,6.63,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Rural,Durable goods,6.48,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Beverages refreshments processed food,11.09,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Milk and milk products,7.19,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Vegetables,4.12,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Conveyance,8.46,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Miscellaneous goods and entertainment,6.92,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Durable goods,6.87,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+item_group_share,2023-24,Urban,Rent,6.58,percent_of_total_mpce,current_prices,published,MoSPI HCES; PIB PRID 2097601
+percentile_mpce,2023-24,Rural,Bottom 5 percent,1677,INR/person/month,current_prices,without_imputation,MoSPI HCES factsheet 2023-24
+percentile_mpce,2023-24,Urban,Bottom 5 percent,2376,INR/person/month,current_prices,without_imputation,MoSPI HCES factsheet 2023-24
+percentile_mpce,2023-24,Rural,Top 5 percent,10137,INR/person/month,current_prices,without_imputation,MoSPI HCES factsheet 2023-24
+percentile_mpce,2023-24,Urban,Top 5 percent,20310,INR/person/month,current_prices,without_imputation,MoSPI HCES factsheet 2023-24
