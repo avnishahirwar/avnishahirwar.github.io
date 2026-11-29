@@ -94,7 +94,7 @@ test('FAR explanatory example agrees with the existing generated equation engine
  const html=read('calculators/floor-area-ratio-calculator.html');
  const result=engine.solve(engine.prepare(getEquationConfig(html)),{TotalLandArea:500,TotalBuiltUpArea:600});
  assert.ok(Math.abs(result.derived.FSI-1.2)<1e-12);
- for(const s of ['1.20','120%','40%','site coverage','Delhi Development Authority','National Model Design Code'])assert.ok(html.toLowerCase().includes(s.toLowerCase()),s);
+ for(const s of ['1.20','120%','40%','site coverage','Delhi Development Authority','National Model Design Code','<h1>Floor Area Ratio (FAR / FSI) Calculator</h1>','How this calculator works','local authority includes or excludes'])assert.ok(html.toLowerCase().includes(s.toLowerCase()),s);
  assert.ok(html.includes('window.FC_EQUATION_CONFIG='));
  assert.ok(html.includes('assets/generated-equation-calculator.js'));
  assert.ok(html.includes('name="robots" content="index,follow,max-image-preview:large"'));
