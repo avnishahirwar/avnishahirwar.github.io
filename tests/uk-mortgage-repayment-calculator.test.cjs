@@ -155,9 +155,11 @@ test('UK mortgage annual schedule reconciles principal, interest and final balan
 });
 
 test('UK mortgage result renders an accessible annual schedule only on the UK calculator', () => {
+  const engine = fs.readFileSync(path.join(__dirname, '..', 'assets/global-mortgage-calculators.js'), 'utf8');
   assert.match(page, /id="uk-mortgage-result"/);
-  assert.match(page, /Annual repayment schedule/);
   assert.match(page, /year-by-year summary/i);
-  assert.match(page, /schedule-table-wrap/);
-  assert.match(page, /annualSchedule/);
+  assert.match(engine, /heading\.textContent='Annual repayment schedule'/);
+  assert.match(engine, /className='schedule-table-wrap'/);
+  assert.match(engine, /formId==='uk-mortgage-form'&&result\.annualSchedule/);
+  assert.match(engine, /annualSchedule/);
 });
