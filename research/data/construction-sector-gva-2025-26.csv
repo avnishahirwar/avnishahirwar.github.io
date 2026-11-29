@@ -1,0 +1,18 @@
+sector,indicator,period,value,unit,notes,source
+Construction,Real gross value added,2022-23,2109100,INR_crore_constant_2022-23_prices,NSO national accounts series at 2022-23 base year,RBI Table 3
+Construction,Real gross value added,2023-24,2318266,INR_crore_constant_2022-23_prices,NSO national accounts series at 2022-23 base year,RBI Table 3
+Construction,Real gross value added,2024-25,2487430,INR_crore_constant_2022-23_prices,First Revised Estimate,RBI Table 3
+Construction,Real gross value added,2025-26,2670543,INR_crore_constant_2022-23_prices,Provisional Estimate,RBI Table 3
+All sectors,Total GVA at basic prices,2022-23,23763761,INR_crore_constant_2022-23_prices,NSO national accounts series at 2022-23 base year,RBI Table 3
+All sectors,Total GVA at basic prices,2023-24,25481220,INR_crore_constant_2022-23_prices,NSO national accounts series at 2022-23 base year,RBI Table 3
+All sectors,Total GVA at basic prices,2024-25,27336495,INR_crore_constant_2022-23_prices,First Revised Estimate,RBI Table 3
+All sectors,Total GVA at basic prices,2025-26,29491088,INR_crore_constant_2022-23_prices,Provisional Estimate,RBI Table 3
+Construction,Real GVA annual growth,2023-24,9.92,percent,Derived from consecutive 2022-23 base-year constant-price values,RBI Table 3
+Construction,Real GVA annual growth,2024-25,7.30,percent,Derived from consecutive 2022-23 base-year constant-price values,RBI Table 3
+Construction,Real GVA annual growth,2025-26,7.36,percent,Derived from consecutive 2022-23 base-year constant-price values,RBI Table 3
+Construction,Share of total real GVA,2022-23,8.88,percent,Derived construction GVA divided by total GVA at basic prices,RBI Table 3
+Construction,Share of total real GVA,2023-24,9.10,percent,Derived construction GVA divided by total GVA at basic prices,RBI Table 3
+Construction,Share of total real GVA,2024-25,9.10,percent,Derived construction GVA divided by total GVA at basic prices,RBI Table 3
+Construction,Share of total real GVA,2025-26,9.06,percent,Derived construction GVA divided by total GVA at basic prices,RBI Table 3
+Construction,Cumulative real GVA change,2022-23_to_2025-26,26.62,percent,Derived across three annual intervals,RBI Table 3
+Construction,Compound annual real GVA growth,2022-23_to_2025-26,8.19,percent,Derived over three annual intervals,RBI Table 3
