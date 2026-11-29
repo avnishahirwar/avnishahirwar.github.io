@@ -7,7 +7,6 @@ Disallow: /calculator/admin.html
 Disallow: /admin/
 Disallow: /tests/
 Disallow: /avnish-ai/
-Disallow: /admin/
 
 # Search access is separate from model-training preferences.
 # Named crawler groups repeat the private-path exclusions because specific
