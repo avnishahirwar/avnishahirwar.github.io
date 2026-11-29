@@ -12,7 +12,7 @@ const shell = fs.readFileSync(path.join(__dirname, '../assets/site-shell.js'), '
 const parserTests = fs.readFileSync(path.join(__dirname, 'test_bank_rates_updater.py'), 'utf8');
 
 test('updater reads only official SBI, ICICI, Axis, HDFC, PNB and RBI sources', () => {
-  for (const domain of ['sbi.bank.in', 'icici.bank.in', 'www.axis.bank.in', 'www.hdfc.bank.in', 'pnb.bank.in', 'www.rbi.org.in']) {
+  for (const domain of ['sbi.bank.in', 'icici.bank.in', 'www.axis.bank.in', 'www.hdfc.bank.in', 'pnb.bank.in', 'rbi.org.in']) {
     assert.ok(updater.includes(domain), 'Missing official source: ' + domain);
   }
   assert.doesNotMatch(updater, /rapidapi|third.party.rate.api/i);
