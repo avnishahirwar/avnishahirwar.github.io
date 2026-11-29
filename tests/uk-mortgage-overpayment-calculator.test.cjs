@@ -33,3 +33,32 @@ test('UK mortgage overpayment page explains its term-reduction assumption', () =
   assert.match(html, /early repayment charge/);
   assert.match(html, /uk-mortgage-overpayment-calculator\.js/);
 });
+
+test('UK mortgage one-off and monthly overpayments combine in one amortisation schedule', () => {
+  const result = compare({ principal: 200000, annualRate: 4.5, termYears: 20, extraMonthly: 150, oneTime: 5000 });
+  assert.equal(result.monthsWithoutOverpayment, 240);
+  assert.equal(result.monthsWithOverpayment, 195);
+  assert.equal(result.monthsSaved, 45);
+  assert.ok(Math.abs(result.interestWithOverpayment - 79919.1173) < 0.02);
+  assert.ok(Math.abs(result.interestSaved - 23752.5833) < 0.02);
+  assert.equal(result.oneTimeOverpayment, 5000);
+  assert.equal(result.extraMonthlyOverpayment, 150);
+});
+
+test('UK mortgage one-off overpayment is applied before monthly interest and cannot exceed the balance', () => {
+  const paidOff = amortize(12000, 0, 1, 0, 12000);
+  assert.equal(paidOff.months, 0);
+  assert.equal(paidOff.interestTotal, 0);
+  assert.throws(() => amortize(12000, 4, 1, 0, -1), /one-off overpayment/i);
+  assert.throws(() => amortize(12000, 4, 1, 0, 12001), /one-off overpayment/i);
+});
+
+test('UK mortgage overpayment page exposes the lump-sum input and matching worked example', () => {
+  const html = fs.readFileSync(path.join(root, 'international/uk-mortgage-overpayment-calculator.html'), 'utf8');
+  assert.match(html, /id="uk-overpayment-lump-sum"/);
+  assert.match(html, /One-off overpayment now/);
+  assert.match(html, /£5,000 one-off payment/);
+  assert.match(html, /£79,919\.12/);
+  assert.match(html, /£23,752\.58/);
+  assert.match(html, /When is the one-off overpayment applied/);
+});
