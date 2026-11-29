@@ -5437,5 +5437,68 @@
     "category": "Everyday Life",
     "keywords": "youtube thumbnail size checker calculator",
     "description": "Free youtube thumbnail size checker calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Crop Plant Count by Spacing Calculator",
+    "url": "/calculators/crop-plant-count-by-spacing-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "crop plant count by spacing calculator calculate how many plants fit in a field from the row spacing and plant spacing and the plant population per hectare",
+    "description": "Calculate how many plants fit in a field from the row spacing and plant spacing, and the plant population per hectare."
+  },
+  {
+    "name": "Crop Profit per Acre Calculator",
+    "url": "/calculators/crop-profit-per-acre-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "crop profit per acre calculator work out profit per acre profit margin and the minimum selling price per quintal from yield price and the main cultivation costs",
+    "description": "Work out profit per acre, profit margin and the minimum selling price per quintal from yield, price and the main cultivation costs."
+  },
+  {
+    "name": "Property Capital Appreciation Calculator",
+    "url": "/calculators/property-capital-appreciation-calculator.html",
+    "category": "Finance",
+    "keywords": "property capital appreciation calculator calculate the gain on a property from purchase price current value and years held including the average yearly appreciation rate",
+    "description": "Calculate the gain on a property from purchase price, current value and years held, including the average yearly appreciation rate."
+  },
+  {
+    "name": "Fiscal Deficit Calculator",
+    "url": "/calculators/fiscal-deficit-calculator.html",
+    "category": "Finance",
+    "keywords": "fiscal deficit calculator calculate a government s fiscal deficit primary deficit and deficit as a percentage of gdp from expenditure receipts interest payments and gdp",
+    "description": "Calculate a government’s fiscal deficit, primary deficit and deficit as a percentage of GDP from expenditure, receipts, interest payments and GDP."
+  },
+  {
+    "name": "Trade Balance Calculator",
+    "url": "/calculators/trade-balance-calculator.html",
+    "category": "Finance",
+    "keywords": "trade balance calculator calculate a country s trade balance its size relative to gdp and the export to import cover ratio",
+    "description": "Calculate a country’s trade balance, its size relative to GDP and the export-to-import cover ratio."
+  },
+  {
+    "name": "Negative Marking Exam Score Calculator",
+    "url": "/calculators/negative-marking-exam-score-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "negative marking exam score calculator calculate your exam score accuracy and attempts when each wrong answer carries a negative mark",
+    "description": "Calculate your exam score, accuracy and attempts when each wrong answer carries a negative mark."
+  },
+  {
+    "name": "Human Life Value Calculator",
+    "url": "/calculators/human-life-value-calculator.html",
+    "category": "Finance",
+    "keywords": "human life value calculator estimate the life cover suggested by the income replacement method the present value of your future income after personal expenses until retirement",
+    "description": "Estimate the life cover suggested by the income-replacement method: the present value of your future income after personal expenses until retirement."
+  },
+  {
+    "name": "Claim Settlement Ratio Calculator",
+    "url": "/calculators/claim-settlement-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "claim settlement ratio calculator calculate an insurer s claim settlement ratio and rejection percentage from claims received and settled",
+    "description": "Calculate an insurer’s claim settlement ratio and rejection percentage from claims received and settled."
+  },
+  {
+    "name": "Insurance Premium to Income Ratio Calculator",
+    "url": "/calculators/premium-to-income-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "insurance premium to income ratio calculator check what share of your income goes to insurance premiums and how it compares with a limit you choose",
+    "description": "Check what share of your income goes to insurance premiums and how it compares with a limit you choose."
   }
 ]

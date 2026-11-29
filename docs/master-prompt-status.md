@@ -4,7 +4,7 @@ Measured on the repository main branch, 2026-11-29. Only items marked "verified"
 
 ## A. Website audit
 - HTML files scanned for metadata: 12,246 (8,797 are noindex or lack public metadata by design).
-- Calculator pages in `/calculators/`: 3,999; indexable: 1,688 (the rest are `noindex,follow` thin-content holds).
+- Calculator pages in `/calculators/`: 4,014; indexable: 1,703 (the rest are `noindex,follow` thin-content holds).
 - Fixed in this programme: 828 truncated titles, ~2,886 canonical-duplicate Hindi pages (now noindex), 1,872 one-way hreflang links, 154 hreflang tags on noindex pages, calculator JS errors, GST/factorial edge cases.
 - Tests: 841 of 841 local tests pass; all GitHub Actions workflows green on main (formula tests, site health, SEO metadata, locale coverage, sitemap, Lighthouse, Pages deployment).
 
