@@ -188,6 +188,14 @@ Object.assign(labels,{
 'Maharashtra statutory employee category':'马哈拉施特拉邦法定员工类别'
 });
 
+Object.assign(labels,{
+'Monthly deposit (₹)':'每月存款金额 (₹)','Additional months':'额外月数',
+'Maharashtra statutory employee category':'马哈拉施特拉邦法定员工类别',
+'您是否居住在大都会城市（Delhi / Mumbai / Kolkata / Chennai）？':'您是否居住在大都会城市（德里 / 孟买 / 加尔各答 / 金奈）？',
+'Maharashtra 法定员工类别':'马哈拉施特拉邦法定员工类别',
+'每月薪资 / 工资 (₹) — 仅适用于 Maharashtra':'每月薪资 / 工资 (₹) — 仅适用于马哈拉施特拉邦'
+});
+
 const translateTextNode=node=>{
  if(!node||node.nodeType!==Node.TEXT_NODE)return;
  const original=node.nodeValue||'';
