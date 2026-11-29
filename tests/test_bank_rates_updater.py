@@ -193,7 +193,8 @@ class OfficialBankTableParserTests(unittest.TestCase):
 
     def test_rbi_parses_policy_and_range_benchmarks_with_source_date(self):
         html = """
-        <p>Policy Repo Rate : 5.50%</p>
+        <p>Current Rates</p>
+        <p>Policy Repo Rate | : 5.50%</p>
         <p>Base Rate : 8.40% to 10.00%</p>
         <p>MCLR (Overnight) : 7.85% - 8.10%</p>
         <p>Savings Deposit Rate : 2.50%</p>
