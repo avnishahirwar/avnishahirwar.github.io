@@ -102,3 +102,21 @@ test('repeated paragraph subtraction retains every occurrence while corpus frequ
  assert.equal(page.features.repeatedParagraphWords,repeated.split(/\s+/).length*2);
  assert.equal(page.features.pageSpecificWords,page.features.words-page.features.repeatedParagraphWords);
 });
+
+test('data-content does not shadow a real noindex content attribute',()=>{
+ const {hasNoindex}=require('../scripts/adsense-page-quality-audit.cjs');
+ assert.equal(hasNoindex('<meta name="robots" data-content="index" content="noindex">'),true);
+ assert.equal(hasNoindex('<meta name="robots" data-content="noindex" content="index,follow">'),false);
+});
+test('paragraph extraction ignores template and other non-rendered containers',()=>{
+ const {extractParagraphs}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='This visible paragraph contains enough words to be included in the repeated paragraph audit and should remain counted.';
+ const hidden='This hidden template paragraph contains enough words to be included in the repeated paragraph audit but must never be counted.';
+ const html='<main><p>'+visible+'</p><template><p>'+hidden+'</p></template><script><p>'+hidden+'</p></script><style><p>'+hidden+'</p></style></main>';
+ assert.deepEqual(extractParagraphs(html),[visible.toLowerCase()]);
+});
+test('Markdown report table cells escape pipe characters and line breaks',()=>{
+ const {escapeMarkdownTableCell}=require('../scripts/adsense-page-quality-audit.cjs');
+ assert.equal(escapeMarkdownTableCell('Quality Calculator | Friendly Calculator'),'Quality Calculator \\| Friendly Calculator');
+ assert.equal(escapeMarkdownTableCell('First line\\nSecond line'),'First line Second line');
+});
