@@ -507,7 +507,7 @@ h.innerHTML='<div class="fc-global-nav"><div class="fc-top-row"><a class="fc-glo
 const reservedHeader=document.getElementById('fc-header-reservation');
 const existingHeader=[...document.body.children].find(e=>e.tagName==='HEADER');
 const existingHeaderIsNavigation=!!(existingHeader&&(existingHeader.querySelector('.fc-brand,.fc-global-brand')||existingHeader.querySelector('nav[aria-label="Main navigation"]')));
-const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav #fc-primary-navigation'));
+const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav .fc-top-row #fc-primary-navigation'));
 if(headerIsReady){
   // Reuse the already-rendered shared header. Replacing it after first paint
   // changes its responsive height and shifts the page content.
@@ -617,6 +617,7 @@ if(primaryNav&&!activeHeader.querySelector('.fc-nav-toggle')){
   };
   window.addEventListener('resize',syncNav,{passive:true});
   (activeHeader.querySelector('.fc-top-row')||activeHeader.querySelector('.fc-global-nav'))?.insertBefore(toggle,primaryNav);
+  activeHeader.classList.add('fc-mobile-nav-ready');
 }
 const routeLanguageSelect=document.getElementById('fc-language-select');
 const localeScript=document.createElement('script');localeScript.src='/assets/global-locale.js';localeScript.defer=true;document.head.appendChild(localeScript);
