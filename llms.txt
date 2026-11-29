@@ -110,6 +110,14 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 - [About Friendly Calculator](https://friendlycalculator.in/calculator/about.html): Publisher information.
 - [Contact Friendly Calculator](https://friendlycalculator.in/calculator/contact.html): Contact and correction requests.
 
+## AI and developer integrations
+
+- [AI integration hub](https://friendlycalculator.in/calculator/ai-integration.html): Current guidance for AI assistants, LLM search systems, API consumers, and developers.
+- [OpenAPI 3.1 specification](https://friendlycalculator.in/api/openapi.json): Machine-readable description of the existing authenticated calculator REST API.
+- [Calculator API documentation](https://friendlycalculator.in/calculator/api.html): Supported API calculators, request schemas, authentication, quotas, and examples.
+- [Developer guide](https://friendlycalculator.in/developers/): Embedding and integration guidance.
+- [MCP status](https://friendlycalculator.in/calculator/ai-integration.html#mcp-status): Verify public Model Context Protocol availability before configuring a client.
+
 ## Discovery and technical resources
 
 - [Sitemap](https://friendlycalculator.in/sitemap.xml): XML list of published canonical and localized URLs.
