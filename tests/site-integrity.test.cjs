@@ -268,6 +268,10 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
   assert.ok(shell.includes('if(headerIsReady){')&&shell.includes('const activeHeader=headerIsReady?existingHeader:h;')&&!shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.match(homepage,/<header class="fc-global-header">[\\s\\S]*?class="fc-top-row"[\\s\\S]*?fc-more-navigation[\\s\\S]*?fc-header-language-slot/);
+  assert.ok(shell.includes('const activeHeader=headerIsReady?existingHeader:h;'));
+  assert.ok(!shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
