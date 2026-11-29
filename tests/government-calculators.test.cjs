@@ -120,3 +120,22 @@ test('all new pages have canonical metadata, calculation explanation, official s
     assert.match(html, /https?:\/\//, page);
   }
 });
+
+
+test('government directory includes current India official calculator sources', () => {
+  const html = fs.readFileSync(path.join(root, 'international/government-calculators.html'), 'utf8');
+  assert.match(html, /INDIA · GOVERNMENT OF INDIA/);
+  assert.match(html, /https:\/\/www\.incometax\.gov\.in\/iec\/foportal\/income-tax-calculator/);
+  assert.match(html, /https:\/\/pmfby\.gov\.in\/home/);
+  assert.match(html, /Income-tax Act, 2025/);
+  assert.match(html, /Income-tax Act, 1961/);
+});
+
+test('shared More menu retains requested subject hubs and adds government calculators', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const categoryBlock = shell.match(/const moreCategoryLinks=\[([\s\S]*?)\];/);
+  assert.ok(categoryBlock, 'More category links block exists');
+  for (const label of ['Economics', 'Insurance', 'Agriculture', 'International', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Science', 'Government Calculators']) {
+    assert.ok(categoryBlock[1].includes("['" + label + "'"), 'More menu includes ' + label);
+  }
+});
