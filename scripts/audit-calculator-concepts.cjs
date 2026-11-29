@@ -20,10 +20,13 @@ function walkHtml(dir, out = []) {
 }
 
 function attribute(tag, name) {
-  const match = tag.match(new RegExp("(?:^|\\s)" + name + "\\s*=\\s*([\\"'])(.*?)\\1", "i"));
-  return match ? match[2].trim() : '';
+  const pattern = /([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let match;
+  while ((match = pattern.exec(tag))) {
+    if (match[1].toLowerCase() === name.toLowerCase()) return (match[2] ?? match[3] ?? '').trim();
+  }
+  return '';
 }
-
 function pageUrl(relativePath) {
   return new URL('/' + relativePath.split(path.sep).join('/').replace(/^\//, ''), ORIGIN).href;
 }
