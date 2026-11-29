@@ -66,7 +66,8 @@ test('concentration calculator reports mass concentration and optional molarity'
 
 test('cross-price elasticity guide matches midpoint method and live engine result',()=>{
  const html=read('calculators/cross-price-elasticity-calculator.html');
- for(const text of ['midpoint (arc) method','Good B','Good A','+1.00','substitute goods','complementary goods','OpenStax Principles of Microeconomics 3e','not a correlation coefficient']) assert.ok(html.toLowerCase().includes(text.toLowerCase()),text);
+ assert.ok(!html.includes('correlation between the price of product A'));
+ for(const text of ['percentage response in quantity demanded of Good B','midpoint (arc) method','Good B','Good A','+1.00','substitute goods','complementary goods','OpenStax Principles of Microeconomics 3e','not a correlation coefficient']) assert.ok(html.toLowerCase().includes(text.toLowerCase()),text);
  const config=getEquationConfig(html);
  const solved=engine.solve(engine.prepare(config),{priceA1:10,priceA2:12,quantityB1:100,quantityB2:120});
  assert.equal(solved.derived.elasticity,1);
@@ -77,5 +78,7 @@ test('building coverage distinguishes site coverage from open space and rejects 
  for(const text of ['Site coverage (%) = building footprint ÷ site area × 100','36%','320 m²','not automatically landscaped','not floor-area ratio','RICS guidance note','Building footprint cannot exceed total site area']) assert.ok(html.toLowerCase().includes(text.toLowerCase()),text);
  assert.ok(html.includes('if(v.footprint>v.site)'));
  assert.ok(html.includes('Area outside building footprint'));
+ assert.ok(html.includes('<footer class="fc-global-footer">'));
+ assert.ok(html.includes('<div class="fc-global-footer-inner">'));
  assert.ok(html.includes('https://friendlycalculator.in/calculators/building-coverage-calculator.html'));
 });
