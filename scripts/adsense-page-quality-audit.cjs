@@ -39,7 +39,7 @@ function readHtmlTag(source,start){
  let position=start+1;
  // HTML tag-open syntax does not permit whitespace immediately after "<"
  // or between "</" and the end-tag name. Treat "< b" as text, not markup.
- if(position>=html.length||/\\s/.test(html[position]))return null;
+ if(position>=html.length||/\s/.test(html[position]))return null;
  let closing=false;
  if(html[position]==='/'){closing=true;position++;}
  const nameStart=position;
