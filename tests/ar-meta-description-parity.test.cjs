@@ -34,14 +34,11 @@ const targetedPages = [
   'unit-converter.html',
 ];
 
-function getMetaContent(html, attribute, value) {
-  const escapedAttribute = attribute.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const escapedValue = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(
-    `<meta\\s+${escapedAttribute}=["']${escapedValue}["']\\s+content=["']([^"']*)["']`,
-    'i',
-  );
-  return (html.match(pattern) || [])[1] || null;
+function getMetaContent(html, selector) {
+  const tag = (html.match(/<meta\b[^>]*>/gi) || []).find(item => selector.test(item));
+  if (!tag) return null;
+  const match = tag.match(/\bcontent=["']([^"']*)["']/i);
+  return match ? match[1] : null;
 }
 
 test('no Arabic calculator description contains the English site-name suffix', () => {
@@ -51,8 +48,8 @@ test('no Arabic calculator description contains the English site-name suffix', (
   const offenders = [];
   for (const file of files) {
     const html = fs.readFileSync(path.join(arabicCalculatorDir, file), 'utf8');
-    const description = getMetaContent(html, 'name', 'description');
-    if (description && / on Friendly Calculator\\.$/.test(description)) {
+    const description = getMetaContent(html, /\bname=["']description["']/i);
+    if (description && / on Friendly Calculator\.$/.test(description)) {
       offenders.push(file);
     }
   }
@@ -63,15 +60,15 @@ test('no Arabic calculator description contains the English site-name suffix', (
 test('the 26 corrected Arabic calculator pages keep description, Open Graph and Twitter copy aligned', () => {
   for (const file of targetedPages) {
     const html = fs.readFileSync(path.join(arabicCalculatorDir, file), 'utf8');
-    const description = getMetaContent(html, 'name', 'description');
-    const ogDescription = getMetaContent(html, 'property', 'og:description');
-    const twitterDescription = getMetaContent(html, 'name', 'twitter:description');
+    const description = getMetaContent(html, /\bname=["']description["']/i);
+    const ogDescription = getMetaContent(html, /\bproperty=["']og:description["']/i);
+    const twitterDescription = getMetaContent(html, /\bname=["']twitter:description["']/i);
 
     assert.ok(description, file + ': meta description missing');
     assert.ok(ogDescription, file + ': og:description missing');
     assert.ok(twitterDescription, file + ': twitter:description missing');
     assert.equal(description, ogDescription, file + ': description and Open Graph copy differ');
     assert.equal(description, twitterDescription, file + ': description and Twitter copy differ');
-    assert.doesNotMatch(description, / on Friendly Calculator\\.$/);
+    assert.doesNotMatch(description, / on Friendly Calculator\.$/);
   }
 });
