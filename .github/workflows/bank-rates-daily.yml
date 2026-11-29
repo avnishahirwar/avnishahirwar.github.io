@@ -1,0 +1,61 @@
+name: Daily official bank-rate refresh
+on:
+  schedule:
+    - cron: '35 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: friendly-calculator-bank-rates
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate updater and widget tests
+        run: node --check assets/bank-rates-widget.js && node --test tests/bank-rates.test.cjs
+      - name: Test official bank-rate HTML table parsing
+        run: python -m unittest discover -s tests -p 'test_bank_rates_updater.py'
+      - name: Refresh rates from official public pages
+        run: python scripts/update-bank-rates.py
+      - name: Validate JSON and rate bounds
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path('data/bank-rates.json').read_text())
+          assert data['schema_version'] == 1
+          assert data['bank_rates'] or data['rbi_benchmarks']
+          for row in data['bank_rates']:
+              assert 0 < row['general_rate'] <= 20
+              assert row['senior_rate'] is None or 0 < row['senior_rate'] <= 20
+          PY
+      - name: Commit changed rate data
+        id: commit
+        run: |
+          if git diff --quiet -- data/bank-rates.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No rate-data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bank-rates.json
+          git commit -m "Refresh official bank rate data"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request a GitHub Pages build for the refreshed rate data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

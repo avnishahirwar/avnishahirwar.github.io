@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "checked_at": null,
+  "disclaimer": "Indicative rates transcribed from official public pages. Savings, FD and RD rates depend on balance, tenure, customer type, booking date and product conditions. Confirm with the bank before acting. RBI benchmarks are not personal loan offers. SIP returns are market-linked assumptions, not bank deposit rates.",
+  "bank_rates": [],
+  "rbi_benchmarks": [],
+  "sources": [
+    {
+      "bank": "Reserve Bank of India",
+      "product": "benchmark",
+      "status": "unavailable",
+      "rows": 0,
+      "checked_at": null,
+      "url": "https://www.rbi.org.in/?id=12656"
+    }
+  ],
+  "loan_rate_sources": [
+    {
+      "bank": "State Bank of India",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "Axis Bank",
+      "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "HDFC Bank",
+      "url": "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates",
+      "product": "Home Loan"
+    },
+    {
+      "bank": "State Bank of India",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "product": "Car Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/interest-rate",
+      "product": "Car Loan"
+    },
+    {
+      "bank": "State Bank of India",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "product": "Education Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/education-loan/interest-rates",
+      "product": "Education Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "product": "Personal Loan"
+    }
+  ]
+}
