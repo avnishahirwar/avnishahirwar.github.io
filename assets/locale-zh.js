@@ -164,6 +164,30 @@ Object.assign(labels,{
 'Who should use this SIP calculator?':'哪些人适合使用 SIP 计算器？'
 });
 
+Object.assign(labels,{
+'Domestic LV-1.2 — standard metered':'居民用电 LV-1.2 — 标准电表计费',
+'LV-1.1 — sanctioned load ≤100 W and use ≤30 units':'LV-1.1 — 核准负荷不超过 100 W 且用电量不超过 30 度',
+'Sanctioned load (0.1 kW blocks) — required above 150 units':'核准负荷（每档 0.1 kW）— 用电量超过 150 度时必填',
+'Example: 11 blocks = 1.1 kW. Use the sanctioned load shown on your bill.':'示例：11 档 = 1.1 kW。请填写电费单显示的核准负荷。',
+'Estimated energy charges':'预估电能费用','Fixed charge':'固定费用',
+'Other entered charges / adjustments':'其他已填费用 / 调整金额','Estimated subtotal':'预估小计',
+'Estimated professional tax':'预估职业税','Madhya Pradesh employee annual slabs and Maharashtra employee monthly salary slabs are built in. For other states, enter an amount verified from the relevant state authority.':'系统已配置中央邦员工年度税档与马哈拉施特拉邦员工月度薪资税档。其他邦请填写经当地主管部门核实的金额。',
+'Andhra Pradesh':'安得拉邦','Arunachal Pradesh':'阿鲁纳恰尔邦','Assam':'阿萨姆邦','Bihar':'比哈尔邦',
+'Chhattisgarh':'恰蒂斯加尔邦','Goa':'果阿邦','Gujarat':'古吉拉特邦','Haryana':'哈里亚纳邦',
+'Himachal Pradesh':'喜马偕尔邦','Jharkhand':'贾坎德邦','Karnataka':'卡纳塔克邦','Kerala':'喀拉拉邦',
+'Madhya Pradesh':'中央邦','Madhya Pradesh — verified employee schedule':'中央邦 — 已核实员工税档',
+'Maharashtra':'马哈拉施特拉邦','Maharashtra — verified employee schedule':'马哈拉施特拉邦 — 已核实员工税档',
+'Manipur':'曼尼普尔邦','Meghalaya':'梅加拉亚邦','Mizoram':'米佐拉姆邦','Nagaland':'那加兰邦',
+'Odisha':'奥迪沙邦','Punjab':'旁遮普邦','Rajasthan':'拉贾斯坦邦','Sikkim':'锡金邦',
+'Tamil Nadu':'泰米尔纳德邦','Telangana':'特伦甘纳邦','Tripura':'特里普拉邦',
+'Uttar Pradesh':'北方邦','Uttarakhand':'北阿坎德邦','West Bengal':'西孟加拉邦',
+'Andaman and Nicobar Islands':'安达曼和尼科巴群岛','Chandigarh':'昌迪加尔',
+'Dadra and Nagar Haveli and Daman and Diu':'达德拉-纳加尔哈维利和达曼-第乌',
+'Delhi':'德里','Jammu and Kashmir':'查谟和克什米尔','Ladakh':'拉达克',
+'Lakshadweep':'拉克沙群岛','Puducherry':'本地治里',
+'Maharashtra statutory employee category':'马哈拉施特拉邦法定员工类别'
+});
+
 const translateTextNode=node=>{
  if(!node||node.nodeType!==Node.TEXT_NODE)return;
  const original=node.nodeValue||'';
