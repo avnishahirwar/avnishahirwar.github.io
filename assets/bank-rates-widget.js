@@ -71,7 +71,7 @@
         {bank:'ICICI Bank', product:'Savings', url:'https://www.icici.bank.in/personal-banking/accounts/savings-account/interest-rates'},
         {bank:'HDFC Bank', product:'Savings', url:'https://www.hdfc.bank.in/savings-account/savings-interest-rate'},
         {bank:'Axis Bank', product:'Savings', url:'https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate'},
-        {bank:'RBI', product:'benchmark', url:'https://rbi.org.in/home.aspx'}
+        {bank:'RBI', product:'benchmark', url:'https://www.rbi.org.in/?id=12656'}
       ];
       let html = '';
       if (isSimpleInterest) {
@@ -128,6 +128,6 @@
       section.innerHTML = '<h2>' + title + '</h2>' + html;
     })
     .catch(() => {
-      section.innerHTML = '<h2>' + title + '</h2><p>Live rate data is temporarily unavailable. No rate is being estimated. Please check the linked bank or RBI source directly.</p><p><a href="https://rbi.org.in/home.aspx" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a> · <a href="https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" target="_blank" rel="noopener noreferrer">SBI deposit rates</a> · <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates" target="_blank" rel="noopener noreferrer">ICICI FD rates</a></p>';
+      section.innerHTML = '<h2>' + title + '</h2><p>Live rate data is temporarily unavailable. No rate is being estimated. Please check the linked bank or RBI source directly.</p><p><a href="https://www.rbi.org.in/?id=12656" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a> · <a href="https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" target="_blank" rel="noopener noreferrer">SBI deposit rates</a> · <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates" target="_blank" rel="noopener noreferrer">ICICI FD rates</a></p>';
     });
 })();
