@@ -9,13 +9,10 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const engine=require(path.join(root,'assets/generated-equation-calculator.js'));
 
 function getEquationConfig(html){
- const start=html.indexOf('window.FC_EQUATION_CONFIG=');
- assert.notEqual(start,-1,'page should define its equation configuration');
- const end=html.indexOf('";',start);
- assert.notEqual(end,-1,'equation configuration should terminate');
- const context={window:{}};
- vm.runInNewContext(html.slice(start,end+2),context);
- return context.window.FC_EQUATION_CONFIG;
+ const match=html.match(/window\\.FC_EQUATION_CONFIG="((?:\\\\.|[^"\\\\])*)";/);
+ assert.ok(match,'page should define its equation configuration');
+ const configString=JSON.parse('"'+match[1]+'"');
+ return JSON.parse(configString);
 }
 function runPythagorean(a,b){
  const make=(value='')=>({value:String(value),type:'number',listeners:{},addEventListener(type,fn){this.listeners[type]=fn;}});
