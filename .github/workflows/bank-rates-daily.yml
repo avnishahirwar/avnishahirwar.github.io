@@ -23,6 +23,8 @@ jobs:
           python-version: '3.12'
       - name: Validate updater and widget tests
         run: node --check assets/bank-rates-widget.js && node --test tests/bank-rates.test.cjs
+      - name: Test official bank-rate HTML table parsing
+        run: python -m unittest discover -s tests -p 'test_bank_rates_updater.py'
       - name: Refresh rates from official public pages
         run: python scripts/update-bank-rates.py
       - name: Validate JSON and rate bounds
