@@ -145,7 +145,7 @@ function visibleMarkup(html){
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
- return String(html||'').replace(/<[^>]+>/g,' ')
+ return String(html||'').replace(/<(?=[A-Za-z/!])[^>]*>/g,' ')
   .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi,' ').replace(/\s+/g,' ').trim();
 }
 function mainText(html){
