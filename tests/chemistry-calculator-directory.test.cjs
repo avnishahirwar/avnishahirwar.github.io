@@ -120,8 +120,11 @@ test('Boiling Point Calculator explains Antoine units, water coefficient range a
 
 test('generated calculator directory surfaces the specific boiling-point model description', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
-  const card = directory.match(/<a class="card" href="\\/calculators\\/boiling-point-calculator\\.html"[\\s\\S]*?<\\/a>/);
-  assert.ok(card, 'Boiling Point Calculator must remain in the generated directory');
+  const cardStart = directory.indexOf('<a class="card" href="/calculators/boiling-point-calculator.html"');
+  assert.notEqual(cardStart, -1, 'Boiling Point Calculator must remain in the generated directory');
+  const cardEnd = directory.indexOf('</a>', cardStart);
+  assert.notEqual(cardEnd, -1, 'Boiling Point Calculator directory card must close');
+  const card = directory.slice(cardStart, cardEnd + 4);
   assert.match(card[0], /antoine equation/i);
   assert.match(card[0], /absolute pressure/i);
   assert.match(card[0], /water coefficients/i);
