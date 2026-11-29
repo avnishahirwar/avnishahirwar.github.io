@@ -43,6 +43,12 @@ test('daily editorial posts have unique metadata, one H1 and transparent disclos
 
 test('distance converter is indexable, validates non-negative input and explains its factor', () => {
   const html = read('calculators/distance-converter.html');
+  const additions = JSON.parse(read('assets/calculator-search-index-additions.json'));
+  const entry = additions.find(item => item.url === '/calculators/distance-converter.html');
+  assert.ok(entry && entry.keywords.includes('distance converter'), 'search index includes the directory page-name phrase');
+  const directory = read('calculator/site-directory.html');
+  const card = directory.match(/<a class="card" href="\\/calculators\\/distance-converter\\.html" data-search="([^"]+)"/);
+  assert.ok(card && card[1].includes('distance converter'), 'directory search data contains the phrase users type');
   assert.match(html, /<meta name="robots" content="index,follow/i);
   assert.doesNotMatch(html, /<meta\b[^>]*name=["']robots["'][^>]*noindex/i);
   assert.match(html, /0\.621371192237334/);
