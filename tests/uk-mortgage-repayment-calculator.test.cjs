@@ -104,8 +104,8 @@ test('UK mortgage page cites the correct national property transaction tax autho
   assert.match(page, /https:\/\/revenue\.scot\/taxes\/land-buildings-transaction-tax/);
   assert.match(page, /https:\/\/www\.gov\.wales\/land-transaction-tax-rates-and-bands/);
   assert.match(page, /England and Northern Ireland/);
-  assert.match(page, /LBTT applies in Scotland/);
-  assert.match(page, /LTT applies in Wales/);
+  assert.match(page, /Land and Buildings Transaction Tax \\(LBTT\\) applies in Scotland/);
+  assert.match(page, /Land Transaction Tax \\(LTT\\) applies in Wales/);
   assert.match(page, /href="#uk-property-tax"/);
   assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\/uk-mortgage-calculator\.html"/);
   assert.doesNotMatch(page, /\\n/);
