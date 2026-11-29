@@ -75,3 +75,15 @@ test('published report arithmetic is shown as percentage-point comparisons', () 
   assert.match(asi, /54\.87%/);
   assert.match(cpi, /2\.85 percentage points/);
 });
+
+test('all original research pages are included in the generated canonical sitemap', () => {
+  const sitemap = read('sitemap.xml');
+  const urls = [
+    'https://friendlycalculator.in/research/',
+    'https://friendlycalculator.in/research/methodology.html',
+    ...reportFiles.map(relative => 'https://friendlycalculator.in/' + relative),
+  ];
+  for (const url of urls) {
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'Research page missing from sitemap: ' + url);
+  }
+});
