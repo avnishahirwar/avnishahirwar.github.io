@@ -519,9 +519,7 @@ if(headerIsReady){
 }else{
   document.body.prepend(h);
 }
-else if(reservedHeader){reservedHeader.replaceWith(h);if(existingHeaderIsNavigation)existingHeader.remove();}
-else if(existingHeaderIsNavigation){existingHeader.replaceWith(h);}
-else document.body.prepend(h);
+
 const activeHeader=headerIsReady?existingHeader:h;
 
 const removeDuplicateLegacyHeaders=()=>{
