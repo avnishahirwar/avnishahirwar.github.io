@@ -155,6 +155,15 @@ Object.assign(labels,{
 'How to use this loan EMI calculator':'如何使用贷款 EMI 计算器'
 });
 
+Object.assign(labels,{
+'Related industry calculators':'相关行业计算器','Who should use an FD calculator?':'哪些人适合使用 FD 计算器？',
+'GST Calculator':'GST 计算器','Calculation result':'计算结果','How this result was calculated':'本结果的计算方法',
+'Result chart':'结果图表','Check before using the result':'使用结果前请先核对',
+'Who should use this GST calculator?':'哪些人适合使用 GST 计算器？',
+'How the PPF estimate is calculated':'PPF 估算方法','Limits':'使用限制',
+'Who should use this SIP calculator?':'哪些人适合使用 SIP 计算器？'
+});
+
 const translateTextNode=node=>{
  if(!node||node.nodeType!==Node.TEXT_NODE)return;
  const original=node.nodeValue||'';
