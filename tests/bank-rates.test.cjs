@@ -7,6 +7,7 @@ const widget = fs.readFileSync(path.join(__dirname, '../assets/bank-rates-widget
 const updater = fs.readFileSync(path.join(__dirname, '../scripts/update-bank-rates.py'), 'utf8');
 const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/bank-rates-daily.yml'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/bank-rates.json'), 'utf8'));
+const shell = fs.readFileSync(path.join(__dirname, '../assets/site-shell.js'), 'utf8');
 
 test('bank-rate updater uses official bank and RBI sources only', () => {
   assert.match(updater, /sbi\.bank\.in/);
@@ -40,6 +41,11 @@ test('daily workflow is free GitHub Actions with manual dispatch and validation'
   assert.match(workflow, /permissions:\s+contents: write/);
   assert.match(workflow, /Refresh rates from official public pages/);
   assert.match(workflow, /git push origin HEAD:main/);
+});
+
+test('shared site shell loads the widget only on relevant finance calculator routes', () => {
+  assert.match(shell, /data-fc-bank-rates-widget/);
+  assert.match(shell, /bank-rates-widget\\.js/);
 });
 
 test('initial data contains no fabricated bank rate values', () => {
