@@ -452,10 +452,10 @@ test('Hindi directory search preserves legacy deep links, normalizes punctuation
   const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
   const scriptStart = directory.indexOf('<script>');
   const scriptEnd = directory.indexOf('</script>', scriptStart);
+  assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'Hindi directory must expose its search script');
+  const script = directory.slice(scriptStart + '<script>'.length, scriptEnd);
   assert.ok(directory.includes('html[data-fc-theme="dark"] .section'));
   assert.ok(directory.includes('html[data-fc-theme="dark"] .quick'));
-  assert.match(directory, /html\\[data-fc-theme="dark"\\] \\.section/);
-  assert.match(directory, /html\\[data-fc-theme="dark"\\] \\.quick/);
 
   const cards = [
     { textContent: 'Break-Even Point Calculator', hidden: false },
@@ -484,7 +484,7 @@ test('Hindi directory search preserves legacy deep links, normalizes punctuation
     querySelectorAll: selector => selector === '.hi-directory-card' ? cards
       : selector === '.section[id]:not(#category-index)' ? sections : []
   };
-  vm.runInNewContext(script[1], { document, location: { hash: '#siteSearch' } });
+  vm.runInNewContext(script, { document, location: { hash: '#siteSearch' } });
   assert.equal(focused, true, 'Legacy #siteSearch links must focus the Hindi search field');
   assert.equal(typeof inputHandler, 'function', 'Search input handler must be registered');
 
@@ -505,10 +505,11 @@ test('Hindi directory search preserves legacy deep links, normalizes punctuation
 });
 
 test('Chinese homepage uses the canonical Hindi homepage hreflang URL', () => {
-  assert.ok(!chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/index.html"'));
+  const chinese = fs.readFileSync(path.join(__dirname, '..', 'zh', 'index.html'), 'utf8');
   assert.ok(chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/"'));
-  assert.doesNotMatch(chinese, /hreflang="hi" href="https:\\/\\/friendlycalculator\\.in\\/hi\\/index\\.html"/);
+  assert.ok(!chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/index.html"'));
 });
+
 
 test('Hindi homepage calculator directory CTA opens the localized directory', () => {
   const home = fs.readFileSync(path.join(__dirname, '..', 'hi', 'index.html'), 'utf8');
