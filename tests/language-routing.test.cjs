@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const isNoindex = html => {
   const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
@@ -28,6 +29,7 @@ test('language switching preserves the current route when its translation exists
   assert.match(shell, /response\.body\?\.cancel\(\)/);
   assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target;return;\}/);
   assert.match(shell, /return localeHome\[next\]/);
+  assert.match(shell, /const localeHome=\{[^}]*hi:'\/hi\/'/);
   assert.match(shell, /fc-language-notice/);
 });
 
@@ -392,4 +394,197 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const actual = [...prefixes[1].matchAll(/'([a-z]{2,3})'/g)].map(match => match[1]);
   const catalogue = require('../config/language-catalogue.json');
   assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
+});
+
+
+test('Hindi shared navigation, More menu, footer, regional settings and install help are localized', () => {
+  assert.match(shell, /hi:\{home:'मुखपृष्ठ'/);
+  for (const phrase of [
+    'सभी कैलकुलेटर','वित्त','कर','व्यवसाय टूल','रोज़मर्रा के टूल','भाषा',
+    'अर्थशास्त्र (अंग्रेज़ी)','बीमा (अंग्रेज़ी)','कैलकुलेटर सीखने का केंद्र',
+    'गोपनीयता नीति (अंग्रेज़ी)','नियम एवं शर्तें (अंग्रेज़ी)','अस्वीकरण (अंग्रेज़ी)',
+    'प्रदर्शित मुद्रा','देश और क्षेत्रीय प्रारूप','तारीख़ का प्रारूप','मापन की इकाइयाँ',
+    'Friendly Calculator इंस्टॉल करें','ऐप इंस्टॉल और ऑफ़लाइन सहायता','आप ऑफ़लाइन हैं',
+    'इंटरनेट कनेक्शन फिर से उपलब्ध है','मुफ़्त टूल। स्पष्ट गणनाएँ।'
+  ]) {
+    assert.ok(shell.includes(phrase), 'Missing Hindi shared-shell phrase: ' + phrase);
+  }
+  assert.match(shell, /const moreCategoryLinksForLocale=currentLocale==='hi'\?/);
+  assert.ok(shell.includes("['कैलकुलेटर सीखने का केंद्र','/hi/guides/index.html']"));
+  assert.match(shell, /footerLabels=\{[\s\S]*?hi:\['हमारे बारे में','गणना की पद्धति'/);
+  const localeRuntime = fs.readFileSync(path.join(__dirname, '..', 'assets', 'global-locale.js'), 'utf8');
+  assert.ok(localeRuntime.includes('यह केवल प्रदर्शित मुद्रा बदलता है।'));
+  assert.ok(shell.includes('const currencyNamesHi='));
+  assert.ok(shell.includes('const countryNamesHi='));
+  assert.ok(shell.includes('const formatLocaleNamesHi='));
+});
+
+
+test('All 126 Hindi calculator routes have localized, indexable page metadata and headings', () => {
+  const root = path.join(__dirname, '..');
+  const sitemapHi = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const routes = sitemapHi.split('<loc>').slice(1)
+    .map(entry => entry.split('</loc>')[0].replace('https://friendlycalculator.in', ''))
+    .filter(route => route.startsWith('/hi/calculators/'));
+  assert.equal(routes.length, 126, 'Hindi sitemap must contain 126 calculator routes');
+
+  const readAttribute = (markup, attribute) => {
+    const attrs = [...markup.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)];
+    const found = attrs.find(match => match[1].toLowerCase() === attribute.toLowerCase());
+    return found ? (found[2] ?? found[3] ?? found[4] ?? '') : '';
+  };
+  const readMeta = (html, name) => {
+    const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+    const tag = tags.find(markup => readAttribute(markup, 'name').toLowerCase() === name.toLowerCase());
+    return tag ? readAttribute(tag, 'content') : '';
+  };
+  const readTagText = (html, tag) => {
+    const match = html.match(new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)</' + tag + '>', 'i'));
+    return match ? match[1].replace(/<[^>]*>/g, '').trim() : '';
+  };
+  const readCanonical = html => {
+    const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
+    const tag = tags.find(markup => readAttribute(markup, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
+    return tag ? readAttribute(tag, 'href') : '';
+  };
+  const hasHindiText = value => /[\u0900-\u097F]/.test(value || '');
+
+  const failures = [];
+  for (const route of routes) {
+    const file = path.join(root, route.slice(1));
+    if (!fs.existsSync(file)) {
+      failures.push(route + ': missing HTML file');
+      continue;
+    }
+    const html = fs.readFileSync(file, 'utf8');
+    const title = readTagText(html, 'title');
+    const description = readMeta(html, 'description');
+    const robots = readMeta(html, 'robots');
+    const heading = readTagText(html, 'h1');
+    const expectedCanonical = 'https://friendlycalculator.in' + route;
+
+    if (!/<html\b[^>]*\blang=["']hi["']/i.test(html)) failures.push(route + ': html lang is not hi');
+    if (readCanonical(html) !== expectedCanonical) failures.push(route + ': canonical does not match the Hindi route');
+    if (/\bnoindex\b/i.test(robots)) failures.push(route + ': robots directive blocks indexing');
+    if (!hasHindiText(title)) failures.push(route + ': title has no Devanagari text');
+    if (!hasHindiText(description)) failures.push(route + ': meta description has no Devanagari text');
+    if (!hasHindiText(heading)) failures.push(route + ': H1 has no Devanagari text');
+  }
+
+  assert.deepEqual(failures, [], failures.slice(0, 30).join('\n'));
+});
+
+
+test('Hindi calculator directory lists each sitemap calculator route once and has reciprocal home links', () => {
+  const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
+  const links = [...directory.matchAll(/<a class="card hi-directory-card" href="([^"]+)"/g)].map(match => match[1]);
+  const sitemapHi = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
+  const sitemapRoutes = [...sitemapHi.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(match => match[1].replace('https://friendlycalculator.in', ''))
+    .filter(route => route.startsWith('/hi/calculators/'))
+    .sort();
+  assert.equal(links.length, 126, 'Hindi directory must list the 126 calculator routes currently in the Hindi sitemap');
+  assert.equal(new Set(links).size, 126, 'Hindi directory must not repeat calculator URLs');
+  assert.deepEqual([...links].sort(), sitemapRoutes, 'Hindi directory routes must exactly match the Hindi calculator sitemap routes');
+  for (const route of sitemapRoutes) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', route.slice(1))), 'Missing Hindi calculator page: ' + route);
+  }
+  assert.match(directory, /<html lang="hi" dir="ltr">/);
+  assert.match(directory, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
+  assert.match(directory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
+  assert.match(directory, /126 हिंदी Calculator URLs/);
+  assert.ok(directory.includes('if(categoryIndex) categoryIndex.hidden=!!query;'), 'Category shortcuts must be hidden while search filters category sections.');
+  const englishDirectory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'site-directory.html'), 'utf8');
+  const englishDirectoryGenerator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-site-directory.cjs'), 'utf8');
+  assert.ok(englishDirectoryGenerator.includes('hreflang="hi" href="https://friendlycalculator.in/hi/calculator/site-directory.html"'), 'Directory generator must keep the reciprocal Hindi alternate.');
+  assert.match(englishDirectory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
+  assert.match(englishDirectory, /hreflang="en" href="https:\/\/friendlycalculator\.in\/calculator\/site-directory\.html"/);
+  assert.match(shell, /const allCalculatorsUrl=currentLocale==='hi'\?'\/hi\/calculator\/site-directory\.html':r\+'site-directory\.html'/);
+});
+
+
+test('Hindi directory search preserves legacy deep links, normalizes punctuation and keeps Unicode searchable', () => {
+  const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
+  const scriptStart = directory.indexOf('<script>');
+  const scriptEnd = directory.indexOf('</script>', scriptStart);
+  assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'Hindi directory must expose its search script');
+  const script = directory.slice(scriptStart + '<script>'.length, scriptEnd);
+  assert.ok(directory.includes('html[data-fc-theme="dark"] .section'));
+  assert.ok(directory.includes('html[data-fc-theme="dark"] .quick'));
+
+  const cards = [
+    { textContent: 'Break-Even Point Calculator', hidden: false },
+    { textContent: 'GST Calculator', hidden: false },
+    { textContent: 'कर-गणना कैलकुलेटर', hidden: false }
+  ];
+  const sections = cards.map(card => ({
+    hidden: false,
+    querySelector: () => card.hidden ? null : card
+  }));
+  const status = { textContent: '' };
+  const categoryIndex = { hidden: false };
+  let inputHandler = null;
+  let focused = false;
+  const input = {
+    value: 'break even point',
+    focus: () => { focused = true; },
+    addEventListener: (type, callback) => { if (type === 'input') inputHandler = callback; }
+  };
+  const document = {
+    getElementById: id => ({
+      hiDirectorySearch: input,
+      hiDirectorySearchStatus: status,
+      'category-index': categoryIndex
+    })[id] || null,
+    querySelectorAll: selector => selector === '.hi-directory-card' ? cards
+      : selector === '.section[id]:not(#category-index)' ? sections : []
+  };
+  vm.runInNewContext(script, { document, location: { hash: '#siteSearch' } });
+  assert.equal(focused, true, 'Legacy #siteSearch links must focus the Hindi search field');
+  assert.equal(typeof inputHandler, 'function', 'Search input handler must be registered');
+
+  inputHandler();
+  assert.equal(cards[0].hidden, false, 'A space-separated query must match a hyphenated title');
+  assert.equal(cards[1].hidden, true);
+  assert.equal(cards[2].hidden, true);
+
+  input.value = 'कर गणना';
+  inputHandler();
+  assert.equal(cards[2].hidden, false, 'Unicode letters and combining marks must remain searchable');
+  assert.equal(cards[0].hidden, true);
+
+  input.value = '';
+  inputHandler();
+  assert.equal(cards.every(card => !card.hidden), true, 'Clearing search must restore all calculator links');
+  assert.equal(categoryIndex.hidden, false, 'Clearing search must restore category shortcuts');
+});
+
+test('Published localized homepages consistently use the canonical Hindi hreflang URL', () => {
+  const root = path.join(__dirname, '..');
+  const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'config', 'language-catalogue.json'), 'utf8'));
+  let localizedHomepagesWithHindiAlternate = 0;
+
+  for (const locale of catalogue.locales) {
+    const file = locale.code === 'en' ? path.join(root, 'index.html') : path.join(root, locale.code, 'index.html');
+    assert.ok(fs.existsSync(file), 'Missing published language homepage: ' + locale.code);
+    const html = fs.readFileSync(file, 'utf8');
+    const languageTag = html.match(/<html[^>]*lang="([^"]+)"/i);
+    if (!languageTag || languageTag[1] !== locale.code) continue;
+
+    localizedHomepagesWithHindiAlternate++;
+    assert.ok(html.includes('hreflang="hi" href="https://friendlycalculator.in/hi/"'),
+      'Homepage ' + locale.code + ' must point its Hindi alternate at the canonical /hi/ URL');
+    assert.ok(!html.includes('https://friendlycalculator.in/hi/index.html'),
+      'Homepage ' + locale.code + ' must not retain the legacy Hindi homepage URL');
+  }
+
+  assert.equal(localizedHomepagesWithHindiAlternate, 49,
+    'All 49 published language homepages (excluding the English-language UK market hub) must reciprocate the Hindi homepage alternate');
+});
+
+
+test('Hindi homepage calculator directory CTA opens the localized directory', () => {
+  const home = fs.readFileSync(path.join(__dirname, '..', 'hi', 'index.html'), 'utf8');
+  assert.match(home, /href="\/hi\/calculator\/site-directory\.html">सभी कैलकुलेटर की सूची देखें/);
+  assert.doesNotMatch(home, /href="\/calculator\/site-directory\.html">सभी कैलकुलेटर की सूची देखें/);
 });

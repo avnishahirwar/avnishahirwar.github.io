@@ -25,7 +25,7 @@ const EXCLUDED_PATHS = new Set([
 const BRAND_IMAGE_URL = SITE_ORIGIN + '/assets/friendly-calculator-brand-illustration.svg';
 const BRAND_IMAGE_PAGES = new Set([
   SITE_ORIGIN + '/',
-  SITE_ORIGIN + '/hi/index.html',
+  SITE_ORIGIN + '/hi/',
   SITE_ORIGIN + '/calculator/about.html',
   SITE_ORIGIN + '/calculator/site-directory.html'
 ]);

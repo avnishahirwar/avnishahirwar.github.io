@@ -36,7 +36,7 @@ setUnitSystem(value){if(value!=='metric'&&value!=='imperial')return false;unitSy
 window.FCLocale=api;
 const countrySelect=document.getElementById('fc-country-select'),currencySelect=document.getElementById('fc-currency-select'),localeSelect=document.getElementById('fc-locale-select'),unitSelect=document.getElementById('fc-unit-system-select');
 if(countrySelect){countrySelect.value=country;countrySelect.addEventListener('change',()=>api.setCountry(countrySelect.value));}
-if(currencySelect){currencySelect.title='Display currency only. Changing it does not convert existing numeric inputs.';currencySelect.value=currency;currencySelect.addEventListener('change',()=>api.setCurrency(currencySelect.value));}
+if(currencySelect){currencySelect.title=isHindiPath?'यह केवल प्रदर्शित मुद्रा बदलता है। इससे पहले से दर्ज संख्यात्मक मान अपने-आप परिवर्तित नहीं होते।':'Display currency only. Changing it does not convert existing numeric inputs.';currencySelect.value=currency;currencySelect.addEventListener('change',()=>api.setCurrency(currencySelect.value));}
 if(localeSelect){localeSelect.value=formatLocale;localeSelect.addEventListener('change',()=>api.setLocale(localeSelect.value));}
 if(unitSelect){unitSelect.value=unitSystem;unitSelect.addEventListener('change',()=>api.setUnitSystem(unitSelect.value));}
 document.documentElement.dataset.fcCountry=country;document.documentElement.dataset.fcCurrency=currency;document.documentElement.dataset.fcLocale=formatLocale;document.documentElement.dataset.fcUnitSystem=unitSystem;updateCurrencyLabels();window.dispatchEvent(new CustomEvent('fc:locale-ready',{detail:{currency,locale:formatLocale,unitSystem}}));

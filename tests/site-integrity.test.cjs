@@ -258,7 +258,8 @@ test('shared Header More menu includes all requested subject category destinatio
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3]]"));
+  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,allCalculatorsUrl],links[2],links[3]]"));
+  assert.ok(shell.includes("const allCalculatorsUrl=currentLocale==='hi'?'/hi/calculator/site-directory.html':r+'site-directory.html';"));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -1700,19 +1701,22 @@ test('homepage exposes crawlable internal links to Hindi and Arabic language edi
   assert.match(homepage, /<meta name="description" content="[^"]*(?:calculators|calculators)[^"]*">/i);
   assert.ok(homepage.includes('property="og:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
-  assert.ok(homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'));
+  assert.ok(homepage.includes('<a href="/hi/" lang="hi">हिन्दी</a>'));
   assert.ok(homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  assert.ok(urls.includes('https://friendlycalculator.in/hi/'), 'The exact canonical Hindi homepage URL must appear in the sitemap');
+  assert.ok(urls.includes('https://friendlycalculator.in/ar/index.html'), 'The exact Arabic homepage URL must appear in the sitemap');
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
   const hindi = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
   const arabic = fs.readFileSync(path.join(root, 'ar/index.html'), 'utf8');
-  assert.ok(hindi.includes('<a class="button secondary" href="/">English version</a>'));
-  assert.ok(hindi.includes('<a class="button secondary" href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/">English</a>'));
-  assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/hi/index.html" lang="hi">हिन्दी</a>'));
+  // The shared locale selector is injected by site-shell.js; verify the
+  // reciprocal language alternates in the document head rather than stale
+  // page-specific button markup.
+  assert.ok(hindi.includes('<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">'));
+  assert.ok(hindi.includes('<link rel="alternate" hreflang="ar" href="https://friendlycalculator.in/ar/index.html">'));
+  assert.ok(arabic.includes('<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">'));
+  assert.ok(arabic.includes('<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/">'));
 });
 
 test('income tax page title and heading identify the current salary-estimate tax year', () => {
@@ -2236,7 +2240,7 @@ test('shared header and footer fail-safe normalizes legacy navigation and nested
   assert.ok(fallback > 0 && fallback < firstEnhancement, 'Site chrome fallback must run before optional enhancements');
   assert.ok(script.includes("['Sitemap','/sitemap.html']"), 'Fallback Footer must link to Sitemap.');
   assert.ok(!script.slice(script.indexOf("header.innerHTML ="),script.indexOf('document.body.prepend(header)')).includes('Sitemap'), 'Sitemap must remain out of the Header.');
-  assert.ok(script.includes('aria-label="Footer navigation"'), 'Fallback footer must have accessible navigation');
+  assert.ok(script.includes("nav.setAttribute('aria-label','Footer navigation')"), 'Fallback footer must have accessible navigation');
   assert.ok(script.includes("document.body.prepend(header)"), 'Fallback header must be inserted before page content');
   assert.ok(script.includes("removeDuplicateLegacyHeaders"), 'Legacy navigation headers must be removed before rendering the shared header.');
   assert.ok(script.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'All legacy navigation header patterns must be recognized.');
@@ -2332,7 +2336,7 @@ test('visible brand text is included in accessible names and homepage feature ic
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."'));
-  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"'));
+  assert.ok(shell.includes("currentLocale==='hi'?'Friendly Calculator का मुखपृष्ठ':'FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home'"));
   assert.ok(homepage.includes('aria-label="FRIENDLY CALCULATOR Home"'));
   assert.ok(homepage.includes('.fc-feature-icon{color:#80632f}'));
   assert.ok(!homepage.includes('.fc-feature-icon{color:#caa347}'));
