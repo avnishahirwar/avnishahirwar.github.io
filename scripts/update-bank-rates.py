@@ -252,14 +252,14 @@ def main():
         old_by_source.setdefault(item.get("source"), []).append(item)
 
     bank_rates, source_status = [], []
-    successful_refreshes = 0
+    successful_bank_refreshes = 0
     for source in SOURCES:
         try:
             rows = parse_rates(fetch(source["url"]), source["bank"], source["product"], source["url"])
             if not rows:
                 raise RuntimeError("No unambiguous tenure/general/senior rate columns were found")
             bank_rates.extend(rows)
-            successful_refreshes += 1
+            successful_bank_refreshes += 1
             source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "updated", "rows": len(rows), "effective_date": rows[0].get("effective_date"), "checked_at": now})
         except Exception as exc:
             bank_rates.extend(old_by_source.get(source["url"], []))
@@ -270,14 +270,13 @@ def main():
         rbi_rates = parse_rbi(rbi_html, RBI_URL)
         if not rbi_rates:
             raise RuntimeError("No RBI benchmark values matched")
-        successful_refreshes += 1
         rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "updated", "rows": len(rbi_rates), "effective_date": next((item.get("effective_date") for item in rbi_rates if item.get("effective_date")), None), "checked_at": now}
     except Exception as exc:
         rbi_rates = old.get("rbi_benchmarks", [])
         rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "stale" if rbi_rates else "unavailable", "rows": len(rbi_rates), "checked_at": now, "error": str(exc)[:240]}
 
-    if successful_refreshes == 0:
-        print("All official rate sources failed; leaving the previous data file unchanged.", file=sys.stderr)
+    if successful_bank_refreshes == 0:
+        print("All official bank deposit-rate sources failed; leaving the previous data file unchanged.", file=sys.stderr)
         return 1
 
     payload = {
