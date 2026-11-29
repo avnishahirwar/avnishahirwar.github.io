@@ -73,12 +73,12 @@ test('UK mortgage overpayment page clearly limits its model to capital-and-inter
 
 test('visible UK mortgage overpayment FAQs exactly match FAQPage structured data', () => {
   const html = fs.readFileSync(path.join(root, 'international/uk-mortgage-overpayment-calculator.html'), 'utf8');
-  const block = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   assert.ok(block, 'JSON-LD block should exist');
   const data = JSON.parse(block[1]);
   const schema = data.find(item => item['@type'] === 'FAQPage');
   assert.ok(schema, 'FAQPage schema should exist');
-  const visible = [...html.matchAll(/<details><summary>([\\s\\S]*?)<\\/summary>/gi)]
+  const visible = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>/gi)]
     .map(match => match[1].replace(/<[^>]+>/g, '').trim());
   assert.deepEqual(schema.mainEntity.map(item => item.name), visible);
   assert.ok(visible.includes('Can I use this calculator for an interest-only mortgage?'));
