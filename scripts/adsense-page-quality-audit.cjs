@@ -115,7 +115,7 @@ function mainHeadingInfo(html){
 }
 function auditPage(file,html,repeatedParagraphs=new Set()){
  const text=mainText(html),words=text?text.split(/\s+/).length:0;
- const paragraphs=[...new Set(extractParagraphs(html))];
+ const paragraphs=extractParagraphs(html);
  const repeated=paragraphs.filter(p=>repeatedParagraphs.has(p));
  const repeatedParagraphWords=repeated.reduce((n,p)=>n+p.split(/\s+/).length,0);
  const pageSpecificWords=Math.max(0,words-repeatedParagraphWords);
@@ -163,10 +163,11 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  const hardThin=qualitySignalCount>=2&&selfCanonical&&!noindex&&!redirectOnly&&!sensitiveExcluded;
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
 }
+function normalizeFrequencyValue(value){return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function countBy(items,key){
  const counts=new Map();
  for(const item of items){
-  const value=String(item[key]||'').toLowerCase().replace(/\s+/g,' ').trim();
+  const value=normalizeFrequencyValue(item[key]);
   if(value)counts.set(value,(counts.get(value)||0)+1);
  }
  return counts;
@@ -182,9 +183,9 @@ function audit(root=ROOT){
  const canonicalFrequency=countBy(pages,'canonical');
  for(const page of pages){
   const f=page.features;
-  f.duplicateTitle=(titleFrequency.get(String(page.title||'').toLowerCase())||0)>1;
-  f.duplicateDescription=(descriptionFrequency.get(String(page.description||'').toLowerCase())||0)>1;
-  f.duplicateCanonical=(canonicalFrequency.get(String(page.canonical||'').toLowerCase())||0)>1;
+  f.duplicateTitle=(titleFrequency.get(normalizeFrequencyValue(page.title))||0)>1;
+  f.duplicateDescription=(descriptionFrequency.get(normalizeFrequencyValue(page.description))||0)>1;
+  f.duplicateCanonical=(canonicalFrequency.get(normalizeFrequencyValue(page.canonical))||0)>1;
   f.qualityEligible=f.baseEligible&&!f.duplicateTitle&&!f.duplicateDescription&&!f.duplicateCanonical;
  }
  const excludedSensitive=pages.filter(p=>p.features.sensitiveExcluded).length;
@@ -286,4 +287,4 @@ if(require.main===module){
   report:'artifacts/adsense-page-quality-audit.md'
  }));
 }
-module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup};
+module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue};
