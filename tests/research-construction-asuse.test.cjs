@@ -60,7 +60,7 @@ test('research report pages include canonical, social and site-shell metadata', 
     'research/india-unincorporated-manufacturing-asuse-2025.html',
   ]) {
     const page = read(relative);
-    assert.match(page, /<link rel="canonical" href="https://friendlycalculator\.in\/research\//);
+    assert.ok(page.includes('<link rel="canonical" href="https://friendlycalculator.in/research/'));
     assert.match(page, /<meta name="robots" content="index,follow/);
     assert.match(page, /<meta property="og:title"/);
     assert.match(page, /<meta name="twitter:card" content="summary_large_image"/);
