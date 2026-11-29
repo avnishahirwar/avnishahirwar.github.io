@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { getCalculatorMatch } = require('../assets/calculator-search-matcher.js');
+const { normalize, getCalculatorMatch } = require('../assets/calculator-search-matcher.js');
 
 test('short acronyms match exact calculator tokens without emission false positives', () => {
   const emission = {
@@ -42,4 +42,30 @@ test('longer partial words still match their intended calculator names', () => {
     description: ''
   };
   assert.notEqual(getCalculatorMatch(item, ['percent'], 'percent', 'Mathematics'), null);
+});
+
+
+test('cached search preparation preserves matching and accepts a pre-normalized query', () => {
+  const item = {
+    name: 'Percentage Increase Calculator',
+    category: 'Mathematics',
+    keywords: 'percent change growth',
+    description: ''
+  };
+  const terms = ['percent'];
+  const expected = getCalculatorMatch(item, terms, 'percent', 'Mathematics');
+  const repeated = getCalculatorMatch(item, terms, 'percent', 'Mathematics', normalize('percent'));
+  assert.equal(repeated, expected);
+  assert.notEqual(repeated, null);
+});
+
+test('cached category tokens remain isolated for different display categories', () => {
+  const item = {
+    name: 'General Purpose Tool',
+    category: 'Other',
+    keywords: '',
+    description: ''
+  };
+  assert.notEqual(getCalculatorMatch(item, ['science'], 'science', 'Science'), null);
+  assert.equal(getCalculatorMatch(item, ['science'], 'science', 'Mathematics'), null);
 });
