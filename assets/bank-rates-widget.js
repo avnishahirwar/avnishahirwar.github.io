@@ -90,12 +90,6 @@
       } else if (showBankRates) {
         html += '<p>Verified bank deposit rows are not available yet. Use the official source links below; no estimated or invented rate is shown.</p>';
       }
-      if (isSavings) {
-        const savings = rbi.filter(row => /Savings Deposit Rate/i.test(row.label));
-        if (savings.length) {
-          html += '<p><strong>RBI savings-deposit reference</strong>: ' + savings.map(row => esc(row.rate)).join(', ') + '</p>';
-        }
-      }
       if (isLoan && rbi.length) {
         const visibleRbi = rbi.filter(row => /Policy Repo Rate|Bank Rate|Base Rate|MCLR|Standing Deposit Facility Rate/i.test(row.label));
         if (visibleRbi.length) {
