@@ -41,4 +41,7 @@ test("page explains its DC resistive scope, formula, example and canonical URL",
   assert.match(html, /complex impedance and phase calculations/);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /current-divider-calculator\.js/);
+  assert.match(html, /og:image:alt/);
+  assert.match(html, /twitter:image:alt/);
+  assert.match(html, /Physics current divider calculator:/);
 });
