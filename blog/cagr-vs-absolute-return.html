@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAGR vs Absolute Return: What Each Number Shows</title>
+<meta name="description" content="Compare absolute return with CAGR using a worked example. Learn what each measure shows, what it hides, and when dated cash flows call for XIRR.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/blog/cagr-vs-absolute-return.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="CAGR vs Absolute Return: What Each Number Shows">
+<meta property="og:description" content="Compare absolute return with CAGR using a worked example. Learn what each measure shows, what it hides, and when dated cash flows call for XIRR.">
+<meta property="og:url" content="https://friendlycalculator.in/blog/cagr-vs-absolute-return.html">
+<meta property="og:image" content="https://friendlycalculator.in/assets/blog-covers/og/cagr-vs-absolute-return.png">
+<meta property="og:image:alt" content="Illustrated growth chart and calculator for a guide to CAGR and absolute return">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAGR vs Absolute Return: What Each Number Shows">
+<meta name="twitter:description" content="Compare absolute return with CAGR using a worked example. Learn what each measure shows, what it hides, and when dated cash flows call for XIRR.">
+<meta name="twitter:image" content="https://friendlycalculator.in/assets/blog-covers/og/cagr-vs-absolute-return.png">
+<meta name="twitter:image:alt" content="Illustrated growth chart and calculator for a guide to CAGR and absolute return">
+<link rel="icon" href="/favicon-96.png" type="image/png">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<style>
+:root{--ink:#172638;--muted:#5b6b7b;--navy:#101c2c;--gold:#d8bd82;--line:#dfe5eb;--paper:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(900px,92%);margin:auto}main{padding:28px 0 48px}.crumb{font-size:.9rem;color:var(--muted)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.5rem 0 1rem}h2{font-size:1.45rem;line-height:1.25;margin:1.8rem 0 .7rem}
+p,li{color:#354658}.muted{color:var(--muted)}.callout{background:#eef3f7;border-left:4px solid var(--gold);padding:14px 17px;border-radius:7px;margin:18px 0}
+.formula{padding:14px;background:#edf3f7;border-radius:8px;overflow-wrap:anywhere;font-weight:650}
+.article-cover{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:18px 0 24px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf2f6}
+.related{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:24px 0}.related li{margin:8px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 16px;margin:10px 0}.faq summary{font-weight:750;cursor:pointer}
+a{color:#174d79}@media(max-width:620px){.related{padding:15px}th,td{padding:9px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"CAGR vs Absolute Return: What Each Number Shows","description":"Compare absolute return with CAGR using a worked example. Learn what each measure shows, what it hides, and when dated cash flows call for XIRR.","inLanguage":"en-IN","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/calculator/about.html"},"publisher":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"},"image":"https://friendlycalculator.in/assets/blog-covers/og/cagr-vs-absolute-return.png","mainEntityOfPage":"https://friendlycalculator.in/blog/cagr-vs-absolute-return.html","articleSection":"Finance and calculation methods"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://friendlycalculator.in/blog/"},{"@type":"ListItem","position":3,"name":"CAGR vs Absolute Return: What Each Number Shows","item":"https://friendlycalculator.in/blog/cagr-vs-absolute-return.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does absolute return measure?","acceptedAnswer":{"@type":"Answer","text":"Absolute return measures the total percentage change between a starting value and an ending value. It does not annualise the result."}},{"@type":"Question","name":"Is CAGR the same as absolute return?","acceptedAnswer":{"@type":"Answer","text":"No. Absolute return is the total change over the full period. CAGR expresses the equivalent compounded rate per year between the same start and end values."}},{"@type":"Question","name":"Does CAGR show what happened in each year?","acceptedAnswer":{"@type":"Answer","text":"No. CAGR smooths the start and end values into one equivalent annual rate. It does not show the sequence of gains, losses or volatility between them."}},{"@type":"Question","name":"When is XIRR more appropriate than CAGR?","acceptedAnswer":{"@type":"Answer","text":"XIRR is more appropriate when there are multiple dated contributions or withdrawals because it accounts for the timing and size of those cash flows."}}]}
+</script>
+<script defer src="/assets/site-shell.js"></script>
+</head>
+<body>
+<main class="wrap" id="fc-main-content">
+<p class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / CAGR vs Absolute Return</p>
+<h1>CAGR vs Absolute Return: What Each Number Shows</h1>
+<p class="muted">By Friendly Calculator · Published 30 November 2026 · Formula and example checked 30 November 2026</p>
+<img class="article-cover" src="/assets/blog-covers/cagr-vs-absolute-return.webp" alt="Illustrated growth chart and calculator for a guide to CAGR and absolute return" width="1200" height="420" loading="lazy" decoding="async">
+<p>Absolute return and compound annual growth rate (CAGR) can describe the same change in value, but they answer different questions. Absolute return tells you the total percentage change between two points. CAGR converts that change into an equivalent compounded rate per year. The distinction matters whenever the time period is more than one year.</p>
+<div class="callout"><strong>Quick distinction:</strong> absolute return is the total change over the whole period; CAGR is an annualised rate that mathematically connects the same starting and ending values.</div>
+<h2>1. Absolute return: the total change</h2>
+<p>Absolute return compares the ending value with the starting value. It does not adjust the result for how long the change took.</p>
+<div class="formula">Absolute return (%) = ((Ending value − Starting value) ÷ Starting value) × 100</div>
+<p>If a value moves from ₹1,00,000 to ₹1,50,000, the gain is ₹50,000. Dividing that gain by the starting value gives a 50% absolute return for the full period. The period must still be stated: a 50% change over one year is not the same time comparison as a 50% change over five years.</p>
+<h2>2. CAGR: the equivalent compounded rate per year</h2>
+<p>CAGR answers a different question: what constant annual compounded rate would turn the starting value into the ending value over the stated number of years? It is a mathematical summary, not a claim that the value actually changed by the same percentage every year.</p>
+<div class="formula">CAGR (%) = (((Ending value ÷ Starting value) ^ (1 ÷ Number of years)) − 1) × 100</div>
+<p>The formula assumes positive starting and ending values and a positive time period. Use the same currency and comparable valuation dates for both values. If the starting value is zero or negative, this standard CAGR formula is not meaningful.</p>
+<h2>3. Worked example: 50% total growth over three years</h2>
+<p>Assume a value starts at ₹1,00,000 and ends at ₹1,50,000 exactly three years later, with no intermediate cash flows.</p>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+<tr><td>Absolute return</td><td>((₹1,50,000 − ₹1,00,000) ÷ ₹1,00,000) × 100</td><td><strong>50.00% total</strong></td></tr>
+<tr><td>CAGR</td><td>(((₹1,50,000 ÷ ₹1,00,000) ^ (1 ÷ 3)) − 1) × 100</td><td><strong>14.47% per year</strong></td></tr>
+</tbody></table></div>
+<p>The 14.47% figure is the constant compounded annual rate that reproduces the same three-year start and end values. It does not mean the value rose by exactly 14.47% in each individual year. The path between the two dates could have been uneven.</p>
+<h2>4. What each measure does not tell you</h2>
+<ul>
+<li><strong>Year-by-year movement:</strong> neither a single absolute-return figure nor CAGR shows the sequence of gains and losses between the two dates.</li>
+<li><strong>Volatility and drawdowns:</strong> two paths can end at the same value and therefore have the same CAGR, even if their interim movements were very different.</li>
+<li><strong>Cash-flow timing:</strong> a start value and end value alone do not account for several deposits or withdrawals made on different dates.</li>
+<li><strong>Fees, taxes and inflation:</strong> the result reflects only the values entered. It does not automatically deduct charges, tax or changes in purchasing power.</li>
+</ul>
+<h2>5. When dated cash flows call for XIRR</h2>
+<p>If money is added or withdrawn at different dates, a simple start-and-end CAGR can hide the timing of those cash flows. XIRR estimates an annualised, money-weighted rate using each cash-flow amount and its date. It is a different measure, not a correction to CAGR. Choose the calculation that matches the data you actually have.</p>
+<p>For a single starting value and one ending value over a known period, the <a href="/calculators/cagr-calculator.html">CAGR Calculator</a> can reproduce the formula. For total gain or loss between two values, use the <a href="/calculators/absolute-return-calculator.html">Absolute Return Calculator</a>. For irregular dated contributions and withdrawals, see the <a href="/calculators/xirr-calculator.html">XIRR Calculator</a>. The <a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a> is useful for exploring a stated rate and compounding frequency as a separate mathematical scenario.</p>
+<h2>6. A practical interpretation checklist</h2>
+<ol>
+<li>Write down the start date, end date and the exact values being compared.</li>
+<li>Use absolute return when you want the total change across the whole period.</li>
+<li>Use CAGR when you need an equivalent annual compounded rate between two positive values.</li>
+<li>Use XIRR when multiple dated cash flows are part of the calculation.</li>
+<li>State whether the figures are before or after fees, taxes and inflation; do not imply those adjustments were made if they were not.</li>
+</ol>
+<p class="callout"><strong>Important:</strong> CAGR is a historical calculation from the values and period entered. It is not a forecast, guarantee or recommendation, and it cannot show the risk taken along the way.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What does absolute return measure?</summary><p>It measures the total percentage change between a starting value and an ending value. It does not annualise the result.</p></details>
+<details><summary>Is CAGR the same as absolute return?</summary><p>No. Absolute return is the total change over the full period. CAGR expresses the equivalent compounded rate per year between the same start and end values.</p></details>
+<details><summary>Does CAGR show what happened in each year?</summary><p>No. CAGR smooths the start and end values into one equivalent annual rate. It does not show the sequence of gains, losses or volatility between them.</p></details>
+<details><summary>When is XIRR more appropriate than CAGR?</summary><p>XIRR is more appropriate when there are multiple dated contributions or withdrawals because it accounts for the timing and size of those cash flows.</p></details>
+</div>
+<section class="related"><h2>Related calculators</h2><ul>
+<li><a href="/calculators/cagr-calculator.html">CAGR Calculator</a> — annualise the change between two positive values.</li>
+<li><a href="/calculators/absolute-return-calculator.html">Absolute Return Calculator</a> — calculate total gain or loss between two values.</li>
+<li><a href="/calculators/xirr-calculator.html">XIRR Calculator</a> — estimate a money-weighted rate from dated cash flows.</li>
+<li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a> — explore a stated rate and compounding frequency.</li>
+</ul></section>
+<p class="muted">Editorial note: Friendly Calculator presents the formulas and a reproducible arithmetic example. The figures are illustrative and do not describe any financial product or future result. Last reviewed 30 November 2026.</p>
+</main>
+</body>
+</html>
