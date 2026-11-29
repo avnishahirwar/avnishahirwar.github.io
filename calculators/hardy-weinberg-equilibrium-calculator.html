@@ -42,6 +42,7 @@
 <script>
 (()=>{
   function calculate(input) {
+    if (['aa','ab','bb'].some(key=>input[key]===undefined||input[key]===null||String(input[key]).trim()==='')) throw new Error('Enter all three genotype counts.');
     const aa=Number(input.aa), ab=Number(input.ab), bb=Number(input.bb);
     if (![aa,ab,bb].every(Number.isSafeInteger)) throw new Error('Enter whole-number genotype counts.');
     if ([aa,ab,bb].some(n=>n<0)) throw new Error('Genotype counts cannot be negative.');
