@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {auditPage,mainText,stripMarkup}=require('../scripts/adsense-page-quality-audit.cjs');
+const {auditPage,mainText,stripMarkup,normalizeFrequencyValue}=require('../scripts/adsense-page-quality-audit.cjs');
 test('visible main text excludes script and style boilerplate',()=>{
  const text=mainText('<main><h1>Loan calculator</h1><p>Formula and worked example</p><script>fake words</script><style>.x{}</style></main>');
  assert.equal(text,'Loan calculator Formula and worked example');
@@ -76,4 +76,17 @@ test('two distinct thin-content signals can enter the suggested noindex review q
  const html='<head><title>Generic helper | Friendly Calculator</title><link rel="canonical" href="https://friendlycalculator.in/calculators/generic-helper.html"></head><main><h1>Generic helper</h1><p>This calculator performs the displayed calculation. This calculator performs the displayed calculation.</p></main>';
  const page=auditPage('generic-helper.html',html);
  assert.equal(page.features.hardThin,true);
+});
+
+test('counts every repeated paragraph occurrence in per-page repeated-word ratios',()=>{
+ const repeated='This shared explanation contains enough words to qualify as a meaningful paragraph and is repeated.';
+ const html='<main><h1>Specific calculator</h1><p>'+repeated+'</p><p>'+repeated+'</p><p>This page includes distinct formula details and a useful example for its own calculation.</p><label>Amount<input></label></main>';
+ const page=auditPage('specific-calculator.html',html,new Set([repeated.toLowerCase()]));
+ assert.equal(page.features.repeatedParagraphWords,repeated.split(/\s+/).length*2);
+ assert.ok(page.features.repeatedParagraphRatio>0.35);
+ assert.equal(page.features.qualityEligible,false);
+});
+test('normalizes description frequency keys and lookups identically',()=>{
+ assert.equal(normalizeFrequencyValue(' A useful  calculator description '),'a useful calculator description');
+ assert.equal(normalizeFrequencyValue('A useful calculator description'),normalizeFrequencyValue('A useful  calculator description'));
 });
