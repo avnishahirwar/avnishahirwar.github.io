@@ -33,30 +33,32 @@ function walk(dir,rel=''){
   return e.isFile()&&e.name.toLowerCase().endsWith('.html')?[relative]:[];
  });
 }
+function visibleMarkup(html){
+ const filtered=String(html||'')
+  .replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi,' ')
+  .replace(/<!--[\s\S]*?-->/g,' ');
+ const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
+ return m?m[0]:filtered;
+}
 function stripMarkup(html){
- return html.replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi,' ')
-  .replace(/<!--[\s\S]*?-->/g,' ').replace(/<[^>]+>/g,' ')
+ return String(html||'').replace(/<[^>]+>/g,' ')
   .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi,' ').replace(/\s+/g,' ').trim();
 }
 function mainText(html){
- const s=html.replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi,' ');
- const m=s.match(/<main\b[\s\S]*?<\/main>/i)||s.match(/<article\b[\s\S]*?<\/article>/i);
- return stripMarkup(m?m[0]:s);
+ return stripMarkup(visibleMarkup(html));
 }
 function tagText(html,tag){
  return [...html.matchAll(new RegExp('<'+tag+'\\b[^>]*>([\\s\\S]*?)<\\/'+tag+'>','gi'))]
   .map(m=>stripMarkup(m[1])).filter(Boolean);
 }
 function attrValue(tag,name){
- const match=new RegExp("\\b"+name+"\\s*=\\s*","i").exec(tag);
- if(!match)return '';
- const rest=tag.slice(match.index+match[0].length);
- const quote=rest[0];
- if(quote==='"'||quote==="'"){
-  const end=rest.indexOf(quote,1);
-  return end<0?'':rest.slice(1,end);
+ const wanted=String(name||'').toLowerCase();
+ const attributes=/([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+ let match;
+ while((match=attributes.exec(String(tag||'')))){
+  if(match[1].toLowerCase()===wanted)return match[2]??match[3]??match[4]??'';
  }
- return (rest.match(/^[^\s>]+/)||[''])[0];
+ return '';
 }
 function extractTitle(html){
  const tag=(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'';
@@ -88,7 +90,7 @@ function isSelfCanonical(file,canonical){
  return canonical===expected;
 }
 function extractParagraphs(html){
- const main=(html.match(/<main\b[\s\S]*?<\/main>/i)||html.match(/<article\b[\s\S]*?<\/article>/i)||[])[0]||html;
+ const main=visibleMarkup(html);
  return [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
   .map(m=>stripMarkup(m[1]).toLowerCase().replace(/\s+/g,' ').trim())
   .filter(p=>p.split(/\s+/).length>=10);
@@ -162,6 +164,9 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  const qualitySignalCount=[veryShort,obviousTemplate,repeatedThin,rawUi,missingPurpose,(historicalYear&&rateSensitive)].filter(Boolean).length;
  const hardThin=qualitySignalCount>=2&&selfCanonical&&!noindex&&!redirectOnly&&!sensitiveExcluded;
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
+}
+function escapeMarkdownTableCell(value){
+ return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
 }
 function normalizeFrequencyValue(value){return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function countBy(items,key){
@@ -237,7 +242,7 @@ function audit(root=ROOT){
  };
  fs.mkdirSync(OUT,{recursive:true});
  fs.writeFileSync(path.join(OUT,'adsense-page-quality-audit.json'),JSON.stringify(summary,null,2)+'\n');
- const rows=candidates.map((p,i)=>'| '+(i+1)+' | ['+(p.title||p.slug)+'](https://friendlycalculator.in/calculators/'+p.file+') | '+p.score+' | '+(p.features.formula?'✓':'—')+' | '+(p.features.workedExample?'✓':'—')+' | '+(p.features.faq?'✓':'—')+' | '+(p.features.assumptions?'✓':'—')+' | '+(p.features.source?'✓':'—')+' |');
+ const rows=candidates.map((p,i)=>'| '+(i+1)+' | ['+escapeMarkdownTableCell(p.title||p.slug)+'](https://friendlycalculator.in/calculators/'+p.file+') | '+p.score+' | '+(p.features.formula?'✓':'—')+' | '+(p.features.workedExample?'✓':'—')+' | '+(p.features.faq?'✓':'—')+' | '+(p.features.assumptions?'✓':'—')+' | '+(p.features.source?'✓':'—')+' |');
  const md=[
   '# Friendly Calculator — AdSense page-quality audit','',
   'Generated: '+summary.generatedAt,'',
@@ -287,4 +292,4 @@ if(require.main===module){
   report:'artifacts/adsense-page-quality-audit.md'
  }));
 }
-module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue};
+module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownTableCell};
