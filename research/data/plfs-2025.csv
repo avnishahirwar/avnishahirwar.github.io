@@ -1,0 +1,21 @@
+indicator,age_group,status,geography,year,value,unit,source
+LFPR,15 years and above,usual status ps+ss,All India,2024,59.6,percent,MoSPI PLFS Annual Report 2025
+LFPR,15 years and above,usual status ps+ss,All India,2025,59.3,percent,MoSPI PLFS Annual Report 2025
+LFPR,15 years and above,usual status ps+ss,Male,2024,79.2,percent,MoSPI PLFS Annual Report 2025
+LFPR,15 years and above,usual status ps+ss,Male,2025,79.1,percent,MoSPI PLFS Annual Report 2025
+LFPR,15 years and above,usual status ps+ss,Female,2024,40.3,percent,MoSPI PLFS Annual Report 2025
+LFPR,15 years and above,usual status ps+ss,Female,2025,40.0,percent,MoSPI PLFS Annual Report 2025
+WPR,15 years and above,usual status ps+ss,All India,2025,57.4,percent,MoSPI PLFS Annual Report 2025
+WPR,15 years and above,usual status ps+ss,Male,2025,76.6,percent,MoSPI PLFS Annual Report 2025
+WPR,15 years and above,usual status ps+ss,Female,2025,38.8,percent,MoSPI PLFS Annual Report 2025
+Youth unemployment,15-29 years,usual status ps+ss,All India,2024,10.3,percent,MoSPI PLFS Annual Report 2025
+Youth unemployment,15-29 years,usual status ps+ss,All India,2025,9.9,percent,MoSPI PLFS Annual Report 2025
+Youth unemployment,15-29 years,usual status ps+ss,Rural,2024,8.7,percent,MoSPI PLFS Annual Report 2025
+Youth unemployment,15-29 years,usual status ps+ss,Rural,2025,8.3,percent,MoSPI PLFS Annual Report 2025
+Youth unemployment,15-29 years,usual status ps+ss,Urban,2024,14.3,percent,MoSPI PLFS Annual Report 2025
+Youth unemployment,15-29 years,usual status ps+ss,Urban,2025,13.6,percent,MoSPI PLFS Annual Report 2025
+Self-employed share,all workers,usual status ps+ss,All India,2023,58.2,percent,MoSPI PLFS Annual Report 2025
+Self-employed share,all workers,usual status ps+ss,All India,2024,57.5,percent,MoSPI PLFS Annual Report 2025
+Self-employed share,all workers,usual status ps+ss,All India,2025,56.2,percent,MoSPI PLFS Annual Report 2025
+Regular wage/salaried share,all workers,usual status ps+ss,All India,2024,22.4,percent,MoSPI PLFS Annual Report 2025
+Regular wage/salaried share,all workers,usual status ps+ss,All India,2025,23.6,percent,MoSPI PLFS Annual Report 2025
