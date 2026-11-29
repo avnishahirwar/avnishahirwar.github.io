@@ -148,3 +148,27 @@ test('Markdown candidate link labels escape brackets and line breaks before tabl
  assert.equal(label,'A \\[nested\\] title next | item');
  assert.equal(escapeMarkdownTableCell(label),'A \\[nested\\] title next \\| item');
 });
+
+test('script comment-like text does not hide the closing script boundary',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='Visible content after the script should still be counted by the audit.';
+ const html='<main><script>const marker = "<!--";</script><p>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(visible),true);
+ assert.equal(mainText(html).includes('const marker'),false);
+});
+test('tag-like text in an ordinary quoted attribute cannot close a nested template',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const hidden='Hidden words inside the template must not reach visible word extraction.';
+ const visible='Visible words after the complete template block must remain available.';
+ const html='<main><template><div data-note="</template>">'+hidden+'</div></template><p>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(hidden),false);
+ assert.equal(mainText(html).includes(visible),true);
+});
+test('HTML script elements are not self-closing when an unquoted src ends in slash',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const hidden='Hidden script payload should be excluded from the page quality word count.';
+ const visible='Visible content after the script is retained in the page quality report.';
+ const html='<main><script src=/app.js/>'+hidden+'</script><p>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(hidden),false);
+ assert.equal(mainText(html).includes(visible),true);
+});
