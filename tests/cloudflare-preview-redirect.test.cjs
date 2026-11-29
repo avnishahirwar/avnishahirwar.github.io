@@ -83,9 +83,9 @@ test('keeps both project-root and branch preview hostnames non-indexable', () =>
 test('Lighthouse and shared-shell preview QA opt in to the actual Cloudflare branch preview', () => {
   const lighthouse = fs.readFileSync(path.join(__dirname, '..', '.github/workflows/lighthouse.yml'), 'utf8');
   const runtime = fs.readFileSync(path.join(__dirname, '..', 'scripts/check-site-shell-runtime.cjs'), 'utf8');
-  assert.match(lighthouse, /income-tax-calculator\\.html\\?fc-preview=1/);
-  assert.match(lighthouse, /preview_query=\"\?fc-preview=1\"/);
-  assert.match(runtime, /url\\.searchParams\\.set\\('fc-preview', '1'\\)/);
+  assert.ok(lighthouse.includes('income-tax-calculator.html?fc-preview=1'));
+  assert.ok(lighthouse.includes('preview_query="?fc-preview=1"'));
+  assert.ok(runtime.includes("url.searchParams.set('fc-preview', '1')"));
 });
 
 test('leaves canonical and www production hosts to the normal Pages pipeline', async (t) => {
