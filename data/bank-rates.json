@@ -25,6 +25,31 @@
       "bank": "HDFC Bank",
       "url": "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates",
       "product": "Home Loan"
+    },
+    {
+      "bank": "State Bank of India",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "product": "Car Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/interest-rate",
+      "product": "Car Loan"
+    },
+    {
+      "bank": "State Bank of India",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "product": "Education Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/education-loan/interest-rates",
+      "product": "Education Loan"
+    },
+    {
+      "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
+      "product": "Personal Loan"
     }
   ]
 }
