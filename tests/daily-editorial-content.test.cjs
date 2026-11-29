@@ -91,9 +91,9 @@ test('every published mortgage table value matches the calculator model', () => 
     { label: '£3,000 one-off payment', extraMonthly: 0, oneTime: 3000 },
     { label: '£100 monthly extra plus £3,000 one-off', extraMonthly: 100, oneTime: 3000 }
   ];
-  const tableHeader = html.match(/<thead><tr>([\\s\\S]*?)<\\/tr><\\/thead>/i);
+  const tableHeader = html.match(/<thead><tr>([\s\S]*?)<\/tr><\/thead>/i);
   assert.ok(tableHeader, 'article includes a labelled scenario table');
-  const headerLabels = [...tableHeader[1].matchAll(/<th[^>]*>([^<]+)<\\/th>/gi)].map(match => match[1].trim());
+  const headerLabels = [...tableHeader[1].matchAll(/<th[^>]*>([^<]+)<\/th>/gi)].map(match => match[1].trim());
   assert.deepEqual(headerLabels, ['Scenario', 'Estimated payoff time', 'Total interest', 'Interest saved vs no overpayment'], 'published columns match the model fields');
   const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>£([\d,]+\.\d{2})<\/td><td>£([\d,]+\.\d{2})<\/td><\/tr>/g)];
   assert.equal(rows.length, cases.length, 'article publishes all four modelled scenarios');
