@@ -78,10 +78,16 @@ function extractCanonical(html){
  }catch(_){return '';}
 }
 function hasNoindex(html){
- return /<meta\b[^>]*(?:name\s*=\s*["'](?:robots|googlebot)["'][^>]*content\s*=\s*["'][^"']*\bnoindex\b|content\s*=\s*["'][^"']*\bnoindex\b[^>]*name\s*=\s*["'](?:robots|googlebot)["'])/i.test(html);
+ const tags=[...html.matchAll(/<meta\\b[^>]*>/gi)].map(m=>m[0]);
+ return tags.some(tag=>{
+  const name=attrValue(tag,'name').toLowerCase();
+  const content=attrValue(tag,'content').toLowerCase();
+  return (name==='robots'||name==='googlebot')&&/(?:^|[,\\s])noindex(?:$|[,\\s])/i.test(content);
+ });
 }
 function hasRefreshRedirect(html){
- return /<meta\b(?=[^>]*http-equiv\s*=\s*["']refresh["'])[^>]*>/i.test(html);
+ const tags=[...html.matchAll(/<meta\\b[^>]*>/gi)].map(m=>m[0]);
+ return tags.some(tag=>attrValue(tag,'http-equiv').toLowerCase()==='refresh');
 }
 function isSelfCanonical(file,canonical){
  const expected='https://friendlycalculator.in/calculators/'+file.replace(/\\/g,'/');
@@ -115,7 +121,7 @@ function mainHeadingInfo(html){
 }
 function auditPage(file,html,repeatedParagraphs=new Set()){
  const text=mainText(html),words=text?text.split(/\s+/).length:0;
- const paragraphs=[...new Set(extractParagraphs(html))];
+ const paragraphs=extractParagraphs(html);
  const repeated=paragraphs.filter(p=>repeatedParagraphs.has(p));
  const repeatedParagraphWords=repeated.reduce((n,p)=>n+p.split(/\s+/).length,0);
  const pageSpecificWords=Math.max(0,words-repeatedParagraphWords);
@@ -182,9 +188,9 @@ function audit(root=ROOT){
  const canonicalFrequency=countBy(pages,'canonical');
  for(const page of pages){
   const f=page.features;
-  f.duplicateTitle=(titleFrequency.get(String(page.title||'').toLowerCase())||0)>1;
-  f.duplicateDescription=(descriptionFrequency.get(String(page.description||'').toLowerCase())||0)>1;
-  f.duplicateCanonical=(canonicalFrequency.get(String(page.canonical||'').toLowerCase())||0)>1;
+  f.duplicateTitle=(titleFrequency.get(normalizeMetadata(page.title))||0)>1;
+  f.duplicateDescription=(descriptionFrequency.get(normalizeMetadata(page.description))||0)>1;
+  f.duplicateCanonical=(canonicalFrequency.get(normalizeMetadata(page.canonical))||0)>1;
   f.qualityEligible=f.baseEligible&&!f.duplicateTitle&&!f.duplicateDescription&&!f.duplicateCanonical;
  }
  const excludedSensitive=pages.filter(p=>p.features.sensitiveExcluded).length;
