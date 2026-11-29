@@ -85,6 +85,7 @@ test('Lighthouse and shared-shell preview QA opt in to the actual Cloudflare bra
   const runtime = fs.readFileSync(path.join(__dirname, '..', 'scripts/check-site-shell-runtime.cjs'), 'utf8');
   assert.ok(lighthouse.includes('income-tax-calculator.html?fc-preview=1'));
   assert.ok(lighthouse.includes('preview_query="?fc-preview=1"'));
+  assert.ok(lighthouse.indexOf('preview_query="?fc-preview=1"') < lighthouse.indexOf("while IFS='|' read -r name url; do"), 'The preview flag must be computed before the Lighthouse URL list is read.');
   assert.ok(runtime.includes("url.searchParams.set('fc-preview', '1')"));
 });
 
