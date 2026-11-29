@@ -118,3 +118,33 @@ test('keeps custom template-prefixed elements while excluding nested template an
  assert.doesNotMatch(mainText(html),/nested SVG paragraph/);
  assert.deepEqual(extractParagraphs(html),[custom.toLowerCase(),custom.toLowerCase()]);
 });
+
+test('visible-markup parsing removes comments before excluded blocks and preserves custom elements',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='Visible script-card text has enough detail to remain part of the calculator page quality review.';
+ const hidden='Hidden non-rendered text should never become part of the visible calculator page quality review.';
+ const html='<main><!-- fake <script>'+hidden+'</script> -->'+
+  '<script >'+hidden+'</script >'+
+  '<style >'+hidden+'</style >'+
+  '<noscript >'+hidden+'</noscript >'+
+  '<script-card><p>'+visible+'</p></script-card>'+
+  '<style-guide><p>'+visible+'</p></style-guide>'+
+  '<noscript-note><p>'+visible+'</p></noscript-note>'+
+  '</main>';
+ assert.equal(mainText(html).includes(visible),true);
+ assert.equal(mainText(html).includes(hidden),false);
+});
+test('nested element removal ignores tag-like text inside quoted attributes',()=>{
+ const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='This paragraph remains visible after a complete template block is removed.';
+ const hidden='This paragraph is inside a template and must be excluded from visible page text.';
+ const html='<main><template data-note="</template>"><p>'+hidden+'</p></template><p>'+visible+'</p></main>';
+ assert.equal(mainText(html).includes(visible),true);
+ assert.equal(mainText(html).includes(hidden),false);
+});
+test('Markdown candidate link labels escape brackets and line breaks before table pipes',()=>{
+ const {escapeMarkdownLinkText,escapeMarkdownTableCell}=require('../scripts/adsense-page-quality-audit.cjs');
+ const label=escapeMarkdownLinkText('A [nested] title\\nnext | item');
+ assert.equal(label,'A \\[nested\\] title next | item');
+ assert.equal(escapeMarkdownTableCell(label),'A \\[nested\\] title next \\| item');
+});
