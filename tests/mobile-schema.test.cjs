@@ -81,8 +81,9 @@ test('priority pages render the shared header before shell hydration to prevent 
     assert.ok(html.includes('id="fc-language-select"'), name + ' must include the language selector');
   }
   assert.ok(shell.includes('const headerIsReady=!!(existingHeader&&existingHeader.classList.contains(\'fc-global-header\')'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'), 'The existing shared header must be replaced with the canonical header before enhancements.');
-  assert.ok(shell.includes('const activeHeader=h;'), 'Enhancements must bind to the canonical header after normalization.');
+  assert.ok(shell.includes("existingHeader.querySelector('.fc-global-nav .fc-top-row #fc-primary-navigation')"), 'Only a complete rendered header is reused.');
+  assert.ok(shell.includes('if(headerIsReady){') && shell.includes('const activeHeader=headerIsReady?existingHeader:h;'), 'A complete homepage header is reused while incomplete priority-page headers use the canonical replacement.');
+  assert.ok(shell.includes('else if(existingHeaderIsNavigation){\n  existingHeader.replaceWith(h);'), 'Incomplete legacy headers must be replaced before enhancements.');
 });
 
 test('homepage calculator search loads its index only after typing and renders a bounded result set', () => {
