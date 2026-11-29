@@ -14,6 +14,8 @@ const reportFiles = [
   'research/india-manufacturing-state-gva-shares-asi-2024-25.html',
   'research/india-factory-capital-size-output-asi-2024-25.html',
   'research/india-inflation-cpi-food-vs-headline-october-2026.html',
+  'research/india-horticulture-production-2025-26.html',
+  'research/india-school-education-indicators-udise-2024-25.html',
 ];
 
 function read(relative) {
@@ -54,7 +56,9 @@ test('source extracts contain expected official indicators and are linked from t
   const plfs = read('research/data/plfs-2025.csv');
   const asi = read('research/data/asi-2024-25.csv');
   const cpi = read('research/data/cpi-october-2026.csv');
-  for (const file of ['plfs-2025.csv', 'asi-2024-25.csv', 'cpi-october-2026.csv']) {
+  const horticulture = read('research/data/horticulture-2025-26.csv');
+  const udise = read('research/data/udise-2024-25.csv');
+  for (const file of ['plfs-2025.csv', 'asi-2024-25.csv', 'cpi-october-2026.csv', 'horticulture-2025-26.csv', 'udise-2024-25.csv']) {
     assert.ok(hub.includes('/research/data/' + file), 'Missing CSV hub link: ' + file);
   }
   assert.match(plfs, /LFPR,15 years and above,usual status ps\+ss,All India,2025,59\.3,percent/);
@@ -66,6 +70,10 @@ test('source extracts contain expected official indicators and are linked from t
   assert.match(asi, /GVA share,Tamil Nadu,2024-25,10\.90,percent/);
   assert.match(cpi, /CPI general inflation,Combined,October 2026,6\.09,percent,Provisional/);
   assert.match(cpi, /Consumer Food Price Index inflation,Combined,October 2026,8\.94,percent,Provisional/);
+  assert.match(horticulture, /Total horticulture production,All India,2025-26,3869\.15,lakh_tonnes,third_advance_estimate/);
+  assert.match(horticulture, /Potato production,All India,2025-26,655\.70,lakh_tonnes/);
+  assert.match(udise, /Dropout rate,Secondary,13\.8,10\.9,8\.2,percent/);
+  assert.match(udise, /Internet access,All schools,49\.7,53\.9,63\.5,percent/);
 });
 
 test('published report arithmetic is shown as percentage-point comparisons', () => {
