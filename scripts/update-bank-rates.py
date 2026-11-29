@@ -124,7 +124,7 @@ def choose_rate_columns(rows, data_index, tenure_index):
         if column == tenure_index:
             continue
         heading = header_text(rows, column, data_index)
-        if re.search(r"\b(?:general|public)\b", heading):
+        if re.search(r"\b(?:general|public)\b", heading) or ("interest rate" in heading and "senior" not in heading):
             score = (3 if "revised" in heading else 0) + (2 if "w.e.f" in heading or "w.e.f." in heading else 0) - (4 if "existing" in heading else 0)
             general.append((score, column))
         if "senior" in heading and "citizen" in heading:
