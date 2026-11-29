@@ -65,6 +65,7 @@ test('daily workflow is scheduled and manually dispatchable, and requests a Page
 test('shared site shell loads the widget only on relevant finance calculator routes', () => {
   assert.match(shell, /data-fc-bank-rates-widget/);
   assert.ok(shell.includes('bank-rates-widget.js'));
+  assert.match(shell, /savings/);
 });
 
 test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
