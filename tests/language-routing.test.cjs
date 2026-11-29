@@ -421,8 +421,17 @@ test('Hindi shared navigation, More menu, footer, regional settings and install 
 test('Hindi calculator directory lists each sitemap calculator route once and has reciprocal home links', () => {
   const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
   const links = [...directory.matchAll(/<a class="card hi-directory-card" href="([^"]+)"/g)].map(match => match[1]);
+  const sitemapHi = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
+  const sitemapRoutes = [...sitemapHi.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(match => match[1].replace('https://friendlycalculator.in', ''))
+    .filter(route => route.startsWith('/hi/calculators/'))
+    .sort();
   assert.equal(links.length, 126, 'Hindi directory must list the 126 calculator routes currently in the Hindi sitemap');
   assert.equal(new Set(links).size, 126, 'Hindi directory must not repeat calculator URLs');
+  assert.deepEqual([...links].sort(), sitemapRoutes, 'Hindi directory routes must exactly match the Hindi calculator sitemap routes');
+  for (const route of sitemapRoutes) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', route.slice(1))), 'Missing Hindi calculator page: ' + route);
+  }
   assert.match(directory, /<html lang="hi" dir="ltr">/);
   assert.match(directory, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
   assert.match(directory, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculator\/site-directory\.html"/);
