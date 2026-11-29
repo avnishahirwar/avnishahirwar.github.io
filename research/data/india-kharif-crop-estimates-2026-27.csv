@@ -1,0 +1,27 @@
+crop_or_group,estimate_year,season,production_value,unit,estimate_status,source
+Total foodgrains,2026-27,Kharif,1671.43,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Five-year average implied from release,previous five kharif seasons,Kharif,1573.76,lakh_tonnes,Derived reference average,1671.43 minus 97.67 from PIB PRID 2342093
+Difference above five-year average,2026-27,Kharif,97.67,lakh_tonnes,Reported difference,PIB PRID 2342093
+Rice,2026-27,Kharif,1219.05,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Nutri-cereals and coarse cereals,2026-27,Kharif,381.05,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Maize,2026-27,Kharif,260.64,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Bajra,2026-27,Kharif,89.43,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Jowar,2026-27,Kharif,14.79,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Ragi,2026-27,Kharif,12.48,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Small millets,2026-27,Kharif,3.71,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Total pulses,2026-27,Kharif,71.32,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Tur,2026-27,Kharif,31.22,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Moong,2026-27,Kharif,16.59,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Urad,2026-27,Kharif,14.49,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Other pulses,2026-27,Kharif,9.02,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Total oilseeds,2026-27,Kharif,239.47,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Groundnut,2026-27,Kharif,111.68,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Soybean,2026-27,Kharif,102.44,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Castor,2026-27,Kharif,18.97,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Sesame,2026-27,Kharif,4.91,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Sunflower,2026-27,Kharif,1.17,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Niger seed,2026-27,Kharif,0.30,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Sugarcane,2026-27,Kharif,4543.39,lakh_tonnes,First advance estimate,PIB PRID 2342093
+Cotton,2026-27,Kharif,248.66,lakh_bales_170kg,First advance estimate,PIB PRID 2342093
+Jute & mesta,2026-27,Kharif,97.06,lakh_bales_180kg,First advance estimate,PIB PRID 2342093
+Derived foodgrain change vs five-year average,2026-27,Kharif,6.206156,percent,Derived calculation,PIB PRID 2342093
