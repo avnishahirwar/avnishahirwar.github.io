@@ -145,6 +145,22 @@ test('All Chinese routes load the safe form-label translation layer', () => {
   }
 });
 
+test('High-use Mandarin calculator fields and buttons are localized in static HTML', () => {
+  const expectations = {
+    'zh/calculators/gst-calculator.html': ['金额 (₹)', '已核实的 GST 税率 (%)', '计算 GST', '加 GST', '拆分 GST'],
+    'zh/calculators/ctc-salary-calculator.html': ['年度 CTC (₹)', '员工 PF（基本工资的百分比）', '计算实发工资'],
+    'zh/calculators/currency-converter-calculator.html': ['要换算的金额', '源货币', '目标货币', '刷新参考汇率'],
+    'zh/calculators/electricity-bill-calculator.html': ['电价类别', '居民用电 LV-1.2 — 标准电表计费', '估算中央邦电费'],
+    'zh/calculators/hra-calculator.html': ['年度 HRA 收入 (₹)', '计算免税额'],
+    'zh/calculators/loan-comparison-calculator.html': ['贷款金额 (₹)', '方案 A 年利率 (%)', '比较贷款方案'],
+    'zh/calculators/professional-tax-calculator.html': ['邦 / 联邦属地', '安得拉邦', '中央邦 — 已核实员工税档', '马哈拉施特拉邦 — 已核实员工税档']
+  };
+  for (const [file, phrases] of Object.entries(expectations)) {
+    const html = read(file);
+    for (const phrase of phrases) assert.ok(html.includes(phrase), file + ' missing static Chinese control: ' + phrase);
+  }
+});
+
 test('Mandarin localization keeps existing calculator names, URLs, and language selector code', () => {
   const shell = read('assets/site-shell.js');
   const html = read('zh/calculators/loan-emi-calculator.html');
