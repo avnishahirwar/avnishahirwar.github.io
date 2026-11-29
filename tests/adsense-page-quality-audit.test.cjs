@@ -195,7 +195,8 @@ test('raw-text closing tags may contain HTML whitespace before the closing angle
  const {mainText}=require('../scripts/adsense-page-quality-audit.cjs');
  const hidden='Hidden script text must be excluded when the end tag has whitespace.';
  const visible='Visible paragraph remains after the whitespace-bearing end tag.';
- const html='<main><script> '+hidden+' </script   ><p>'+visible+'</p></main>';
+ const html='<main><script> const marker = "</scripts>"; '+hidden+' </script   ><p>'+visible+'</p></main>';
  assert.equal(mainText(html).includes(hidden),false);
+ assert.equal(mainText(html).includes('const marker'),false);
  assert.equal(mainText(html).includes(visible),true);
 });
