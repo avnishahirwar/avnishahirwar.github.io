@@ -1,0 +1,115 @@
+import importlib.util
+from pathlib import Path
+import unittest
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "update-bank-rates.py"
+SPEC = importlib.util.spec_from_file_location("bank_rates_updater", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class OfficialBankTableParserTests(unittest.TestCase):
+    def parse(self, html, bank="Test Bank", product="FD"):
+        return MODULE.parse_rates(html, bank, product, "https://official.example/rates")
+
+    def test_sbi_chooses_revised_public_and_revised_senior_columns(self):
+        html = """
+        <table>
+          <tr>
+            <th>Tenors</th>
+            <th>Existing Rates for Public w.e.f. 15/07/2025</th>
+            <th>Revised Rates for Public w.e.f. 15/12/2025</th>
+            <th>Existing Rates for Senior Citizen w.e.f. 15/07/2025</th>
+            <th>Revised Rates for Senior Citizen w.e.f. 15/12/2025</th>
+          </tr>
+          <tr><td>7 days to 45 days</td><td>3.00</td><td>3.05</td><td>3.50</td><td>3.55</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "State Bank of India")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["general_rate"], 3.05)
+        self.assertEqual(rows[0]["senior_rate"], 3.55)
+        self.assertEqual(rows[0]["effective_date"], "15/12/2025")
+
+    def test_pnb_maps_period_and_revised_rate_columns_without_percent_signs(self):
+        html = """
+        <table>
+          <tr><th>Sl. No</th><th>Period</th><th>Revised Rates For Public w.e.f. 05.11.2026</th><th>Revised Rates for Senior Citizens w.e.f. 05.11.2026</th><th>Revised Rates for Super Senior Citizens</th></tr>
+          <tr><td>1</td><td>7 to 14 Days</td><td>3.00</td><td>3.50</td><td>3.75</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "Punjab National Bank")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["tenure"], "7 to 14 Days")
+        self.assertEqual(rows[0]["general_rate"], 3.0)
+        self.assertEqual(rows[0]["senior_rate"], 3.5)
+        self.assertEqual(rows[0]["effective_date"], "05.11.2026")
+
+    def test_icici_uses_withdrawable_general_and_senior_columns(self):
+        html = """
+        <table>
+          <tr><th>General citizen</th><th>Senior citizen</th><th>Tenure</th><th>General citizen</th><th>Senior citizen</th></tr>
+          <tr><td>6.25%</td><td>6.75%</td><td>1 Year to 389 Days</td><td>6.50%</td><td>6.50%</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "ICICI Bank")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["general_rate"], 6.25)
+        self.assertEqual(rows[0]["senior_rate"], 6.75)
+
+    def test_hdfc_accepts_hyphenated_tenure_and_interest_rate_heading(self):
+        html = """
+        <div>Applicable from 4th Nov, 2026</div>
+        <table>
+          <tr><th>Tenure Bucket</th><th>Interest Rate (per annum)</th><th>Senior Citizen Rates (per annum)</th></tr>
+          <tr><td>7 - 14 days</td><td>2.75%</td><td>3.25%</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "HDFC Bank")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["general_rate"], 2.75)
+        self.assertEqual(rows[0]["senior_rate"], 3.25)
+        self.assertEqual(rows[0]["effective_date"], "4th Nov, 2026")
+
+    def test_axis_rd_table_is_mapped_to_rd_product(self):
+        html = """
+        <table>
+          <tr><th>Tenure</th><th>General</th><th>Senior Citizen</th></tr>
+          <tr><td>6 months</td><td>5.50%</td><td>6.00%</td></tr>
+        </table>
+        """
+        rows = self.parse(html, "Axis Bank", "RD")
+        self.assertEqual(rows[0]["product"], "RD")
+        self.assertEqual(rows[0]["general_rate"], 5.5)
+        self.assertEqual(rows[0]["senior_rate"], 6.0)
+
+    def test_ambiguous_table_is_skipped_not_guessed(self):
+        html = """
+        <table>
+          <tr><th>Tenure</th><th>Rate</th><th>Notes</th></tr>
+          <tr><td>1 Year</td><td>6.25%</td><td>Indicative</td></tr>
+        </table>
+        """
+        self.assertEqual(self.parse(html), [])
+
+    def test_rbi_parses_policy_and_range_benchmarks_with_source_date(self):
+        html = """
+        <p>Policy Repo Rate : 5.50%</p>
+        <p>Base Rate : 8.40% - 10.00%</p>
+        <p>MCLR (Overnight) : 7.85% - 8.10%</p>
+        <p>Savings Deposit Rate : 2.50%</p>
+        <p>Term Deposit Rate &gt; 1 Year : 6.00% - 6.80%</p>
+        <p>(As at 1.00pm of November 27, 2026)</p>
+        """
+        rows = MODULE.parse_rbi(html, "https://www.rbi.org.in/")
+        values = {row["label"]: row for row in rows}
+        self.assertEqual(values["Policy Repo Rate"]["rate"], "5.50%")
+        self.assertEqual(values["Base Rate"]["rate"], "8.40% - 10.00%")
+        self.assertEqual(values["MCLR (Overnight)"]["rate"], "7.85% - 8.10%")
+        self.assertEqual(values["Savings Deposit Rate"]["rate"], "2.50%")
+        self.assertEqual(values["Term Deposit Rate > 1 Year"]["rate"], "6.00% - 6.80%")
+        self.assertEqual(values["Policy Repo Rate"]["effective_date"], "November 27, 2026")
+
+
+if __name__ == "__main__":
+    unittest.main()
