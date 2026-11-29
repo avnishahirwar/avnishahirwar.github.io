@@ -89,7 +89,7 @@ class OfficialBankTableParserTests(unittest.TestCase):
     def test_sbi_non_callable_premium_table_is_excluded(self):
         html = """
         <p>Interest rates in % p.a.</p><table>
-          <tr><th>Tenors</th><th>Premium</th><th>General Public</th><th>Senior Citizen</th></tr>
+          <tr><th>Tenors</th><th>Non-Callable Premium</th><th>Revised Rates for Public w.e.f. 15/12/2025</th><th>Revised Rates for Senior Citizen w.e.f. 15/12/2025</th></tr>
           <tr><td>1 year</td><td>0.15% above Card Rate</td><td>6.40</td><td>6.90</td></tr>
         </table>
         """
@@ -99,6 +99,7 @@ class OfficialBankTableParserTests(unittest.TestCase):
     def test_icici_penalty_table_is_excluded(self):
         html = """
         <p>Fixed Deposit Interest Rates</p><table>
+          <tr><th colspan="3">With premature withdrawal facility</th></tr>
           <tr><th>Tenure</th><th>General citizen</th><th>Senior citizen</th><th>Premature withdrawal penalty</th></tr>
           <tr><td>1 Year</td><td>6.25%</td><td>6.75%</td><td>1.00%</td></tr>
         </table>
