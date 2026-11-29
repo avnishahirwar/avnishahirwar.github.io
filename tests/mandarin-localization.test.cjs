@@ -100,7 +100,7 @@ test('Shared UI localizes Chinese navigation, settings, and partial-English dest
 test('All Chinese routes load the safe form-label translation layer', () => {
   const script = read('assets/locale-zh.js');
   assert.doesNotThrow(() => new vm.Script(script), 'Mandarin UI script must remain valid JavaScript');
-  for (const phrase of ['Amount (₹)':'金额 (₹)','Verified GST rate (%)':'已核实的 GST 税率 (%)','Monthly investment (₹)':'每月投资金额 (₹)','Calculate GST':'计算 GST','Calculate SIP estimate':'计算 SIP 估算','End of each month':'每月月末','Reset':'重置']) {
+  for (const phrase of ['金额 (₹)','已核实的 GST 税率 (%)','每月投资金额 (₹)','计算 GST','计算 SIP 估算','每月月末','重置']) {
     assert.ok(script.includes(phrase), 'Missing calculator control translation: ' + phrase);
   }
   for (const file of localePages) {
