@@ -219,11 +219,11 @@ def parse_rates(html, bank, product, url):
     # row label; never infer a tenure from a headline maximum.
     if bank == "ICICI Bank":
         general_match = re.search(
-            r"general citizens? .*?rates? up to\\s*(\\d{1,2}(?:\\.\\d{1,2})?)\\s*%",
+            r"general citizens? .*?rates? up to\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
             page_text, re.I
         )
         senior_match = re.search(
-            r"senior citizens? .*?rates? up to\\s*(\\d{1,2}(?:\\.\\d{1,2})?)\\s*%",
+            r"senior citizens? .*?rates? up to\s*(\d{1,2}(?:\.\d{1,2})?)\s*%",
             page_text, re.I
         )
         if general_match:
