@@ -423,8 +423,9 @@ test('Hindi shared navigation, More menu, footer, regional settings and install 
 test('All 126 Hindi calculator routes have localized, indexable page metadata and headings', () => {
   const root = path.join(__dirname, '..');
   const sitemapHi = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
-  const routes = [...sitemapHi.matchAll(/<loc>([^<]+)<\\/loc>/g)]
-    .map(match => match[1].replace('https://friendlycalculator.in', ''))
+  const routes = sitemapHi.split('<loc>').slice(1)
+    .map(entry => entry.split('</loc>')[0].replace('https://friendlycalculator.in', ''))
+    .filter(route => route.startsWith('/hi/calculators/'));
     .filter(route => route.startsWith('/hi/calculators/'));
   assert.equal(routes.length, 126, 'Hindi sitemap must contain 126 calculator routes');
 
