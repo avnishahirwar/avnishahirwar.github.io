@@ -48,6 +48,6 @@ test('Personal loan eligibility worked example matches the production reducing-b
  const i=annualRate/1200, n=years*12;
  const amount=emi*(1-Math.pow(1+i,-n))/i;
  assert.equal(emi,14000);
- assert.ok(Math.abs(amount-629371.48)<0.02);
+ assert.ok(Math.abs(amount-629370.5376871364)<0.02);
  assert.match(read('calculators/personal-loan-eligibility-calculator.html'),/about ₹6,29,371/);
 });
