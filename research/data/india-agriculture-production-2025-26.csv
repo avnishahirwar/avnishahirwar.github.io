@@ -1,0 +1,32 @@
+crop_or_group,year,production_value,unit,comparison_2024_25,change_percent,source
+Foodgrains,2024-25,3577.32,lakh_tonnes,,,
+Foodgrains,2025-26,3785.38,lakh_tonnes,3577.32,5.816086,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Rice,2024-25,1501.84,lakh_tonnes,,,
+Rice,2025-26,1551.54,lakh_tonnes,1501.84,3.309274,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Wheat,2024-25,1179.45,lakh_tonnes,,,
+Wheat,2025-26,1220.64,lakh_tonnes,1179.45,3.492306,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Maize,2024-25,434.09,lakh_tonnes,,,
+Maize,2025-26,550.25,lakh_tonnes,434.09,26.759427,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Nutri/coarse cereals,2024-25,639.21,lakh_tonnes,,,
+Nutri/coarse cereals,2025-26,740.80,lakh_tonnes,639.21,15.893055,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Shri Anna (millets),2024-25,185.92,lakh_tonnes,,,
+Shri Anna (millets),2025-26,172.09,lakh_tonnes,185.92,-7.438684,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Total pulses,2024-25,256.83,lakh_tonnes,,,
+Total pulses,2025-26,272.40,lakh_tonnes,256.83,6.062376,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Total oilseeds,2024-25,429.89,lakh_tonnes,,,
+Total oilseeds,2025-26,432.55,lakh_tonnes,429.89,0.618763,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Groundnut,2024-25,119.42,lakh_tonnes,,,
+Groundnut,2025-26,131.71,lakh_tonnes,119.42,10.291408,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Rapeseed & mustard,2024-25,126.67,lakh_tonnes,,,
+Rapeseed & mustard,2025-26,137.66,lakh_tonnes,126.67,8.676087,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Soybean,2024-25,152.68,lakh_tonnes,,,
+Soybean,2025-26,126.36,lakh_tonnes,152.68,-17.238670,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Sugarcane,2024-25,4546.10,lakh_tonnes,,,
+Sugarcane,2025-26,5037.29,lakh_tonnes,4546.10,10.804646,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Cotton,2024-25,297.24,lakh_bales_170kg,,,
+Cotton,2025-26,280.06,lakh_bales_170kg,297.24,-5.781813,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Jute & mesta,2024-25,88.00,lakh_bales_180kg,,,
+Jute & mesta,2025-26,94.28,lakh_bales_180kg,88.00,7.136364,PIB PRID 2342093; 2024-25 PIB PRID 2192315
+Moong,2025-26,43.96,lakh_tonnes,,,PIB PRID 2342093
+Gram,2025-26,125.13,lakh_tonnes,,,PIB PRID 2342093
+Tur (arhar),2025-26,35.99,lakh_tonnes,,,PIB PRID 2342093
