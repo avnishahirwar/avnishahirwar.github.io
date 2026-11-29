@@ -86,6 +86,7 @@ test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
     'test_hdfc_accepts_hyphenated_tenure',
     'test_icici_headline_maximum_rates_are_not_given_a_fabricated_tenure',
     'test_icici_does_not_borrow_senior_max_for_general_rate',
+    'test_icici_does_not_borrow_senior_max_for_general_rate',
     'test_savings_rate_sources_parse_balance_based_rates',
     'test_sbi_non_callable_premium_table_is_excluded',
     'test_icici_penalty_table_is_excluded',
