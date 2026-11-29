@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UK Mortgage Overpayments: Monthly Extras vs Lump Sums</title>
+  <meta name="description" content="Compare monthly and one-off UK mortgage overpayments, understand the repayment formula and check lender-specific limits and charges.">
+  <meta name="author" content="Friendly Calculator">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://friendlycalculator.in/blog/daily/2026-11-30-morning.html">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Friendly Calculator">
+  <meta property="og:title" content="UK Mortgage Overpayments: Monthly Extras vs Lump Sums">
+  <meta property="og:description" content="Compare monthly and one-off UK mortgage overpayments, understand the repayment formula and check lender-specific limits and charges.">
+  <meta property="og:url" content="https://friendlycalculator.in/blog/daily/2026-11-30-morning.html">
+  <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+  <meta property="og:image:alt" content="Friendly Calculator — practical calculation guides">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UK Mortgage Overpayments: Monthly Extras vs Lump Sums">
+  <meta name="twitter:description" content="Compare monthly and one-off UK mortgage overpayments, understand the repayment formula and check lender-specific limits and charges.">
+  <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+  <style>
+    body{font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172638;background:#f5f6f8}
+    .wrap{width:min(920px,92%);margin:28px auto}
+    .panel{background:#fff;border:1px solid #dce2e8;border-radius:14px;padding:clamp(18px,3vw,30px);margin:18px 0}
+    .muted{color:#526273;font-size:.94rem}
+    .formula{padding:14px 16px;background:#edf3f7;border-radius:10px;overflow-wrap:anywhere}
+    table{width:100%;border-collapse:collapse;margin:14px 0}
+    th,td{padding:10px 12px;border:1px solid #dce2e8;text-align:left;vertical-align:top}
+    th{background:#edf3f7}
+    a{color:#164f83}
+    .source-list li{margin:.45rem 0}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "headline":"UK Mortgage Overpayments: Monthly Extras vs Lump Sums",
+    "description":"Compare monthly and one-off UK mortgage overpayments, understand the repayment formula and check lender-specific limits and charges.",
+    "datePublished":"2026-11-30",
+    "dateModified":"2026-11-30",
+    "inLanguage":"en-GB",
+    "articleSection":"Mortgage calculation",
+    "author":{"@type":"Organization","name":"Friendly Calculator"},
+    "publisher":{"@type":"Organization","name":"Friendly Calculator"},
+    "mainEntityOfPage":{"@type":"WebPage","@id":"https://friendlycalculator.in/blog/daily/2026-11-30-morning.html"}
+  }
+  </script>
+</head>
+<body>
+<main class="wrap">
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / UK mortgage overpayments</nav>
+  <article class="panel">
+    <p class="muted">Calculator guide · <time datetime="2026-11-30">30 November 2026</time> · Friendly Calculator · AI-assisted article; not independently reviewed by a human editor</p>
+    <h1>UK Mortgage Overpayments: Monthly Extras vs Lump Sums</h1>
+    <p>A mortgage overpayment is an amount paid above the scheduled repayment. When it is applied to the outstanding capital on a repayment mortgage, the balance falls sooner and less interest may accrue in later months. The size of the difference depends on the interest rate, timing, payment rules and the lender's contract.</p>
+    <p>This guide explains the calculation model used by the <a href="/international/uk-mortgage-overpayment-calculator.html">UK Mortgage Overpayment Calculator</a>. It compares a regular monthly extra payment with a one-off lump sum using a reproducible example. It is general educational information, not a recommendation to borrow or overpay.</p>
+
+    <h2>What changes when an overpayment is made?</h2>
+    <p>For a capital-and-interest mortgage, each scheduled payment first covers the interest accrued for that period. The remainder reduces the balance. An additional amount that is applied to capital reduces the balance further, so subsequent interest calculations start from a lower amount.</p>
+    <p>If the scheduled payment is kept unchanged, the lower balance is usually paid off in fewer monthly periods in a simplified fixed-rate model. A lender may instead recalculate the required monthly payment, apply an overpayment on a different date, or use a daily-interest method. Those details can change the result.</p>
+
+    <h2>How the repayment calculation works</h2>
+    <p>For a fixed-rate repayment mortgage, the standard monthly payment is calculated from the opening balance, the monthly interest rate and the number of scheduled payments:</p>
+    <p class="formula"><strong>Monthly payment = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</strong></p>
+    <ul>
+      <li><strong>P</strong> is the opening mortgage balance.</li>
+      <li><strong>r</strong> is the nominal annual interest rate divided by 1,200.</li>
+      <li><strong>n</strong> is the number of monthly payments in the original term.</li>
+    </ul>
+    <p>For each month, the model calculates interest as <code>opening balance × r</code>. The scheduled payment reduces that month's interest and then the capital. A monthly overpayment is added to the capital reduction. A one-off overpayment is deducted from the starting balance before the first monthly interest calculation.</p>
+    <p>The calculator keeps the scheduled monthly payment unchanged in its comparison and estimates the earlier payoff date. It does not model a lender changing the contractual payment after an overpayment.</p>
+
+    <h2>Worked example: monthly extra, lump sum or both</h2>
+    <p>Consider an illustrative repayment mortgage with a balance of £180,000, a nominal annual rate of 4.25% and 18 years remaining. The calculated scheduled payment is about £1,193.74 per month. The comparison below keeps that scheduled payment unchanged and assumes a fixed rate for the full modelled period.</p>
+    <table>
+      <thead><tr><th scope="col">Scenario</th><th scope="col">Estimated payoff time</th><th scope="col">Total interest</th><th scope="col">Interest saved vs no overpayment</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">No overpayment</th><td>18 years</td><td>£77,847.43</td><td>£0.00</td></tr>
+        <tr><th scope="row">£100 extra each month</th><td>16 years</td><td>£68,386.29</td><td>£9,461.14</td></tr>
+        <tr><th scope="row">£3,000 one-off payment</th><td>17 years, 7 months</td><td>£74,459.06</td><td>£3,388.36</td></tr>
+        <tr><th scope="row">£100 monthly extra plus £3,000 one-off</th><td>15 years, 8 months</td><td>£65,509.48</td><td>£12,337.95</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Illustrative calculation only. Values use the calculator's monthly amortisation method and are displayed to the nearest penny. Actual lender statements can differ because of payment dates, daily interest, rate changes, fees and contract rules.</p>
+    <p>The example shows why the two types of overpayment should be entered separately: a lump sum changes the starting balance, while a recurring extra changes the amount applied each month. The calculator lets you compare either input or both together.</p>
+
+    <h2>Check the mortgage terms before interpreting a result</h2>
+    <p>Overpayment allowances are product-specific. MoneyHelper says many lenders allow up to 10% of the mortgage balance per year without a penalty, but this is not a universal rule: the allowance, calculation year and treatment of lump sums vary. Check the current mortgage offer or ask the lender how its limit is calculated.</p>
+    <p>Some contracts may apply an early repayment charge when payments exceed the permitted allowance or when the mortgage is repaid early. The FCA Handbook's <a href="https://handbook.fca.org.uk/handbook/mcob12/mcob12s3" rel="noopener noreferrer">MCOB 12.3 section on early repayment charges</a> covers regulated mortgage contracts. The calculator does not estimate a lender's charge or determine whether a particular contract permits an overpayment.</p>
+
+    <h2>What this calculator does not model</h2>
+    <ul>
+      <li>Variable rates, future rate resets or changes to the contractual monthly payment.</li>
+      <li>Daily-interest timing, payment-date differences or a lender's specific capital-allocation rules.</li>
+      <li>Early repayment charges, annual overpayment caps, product fees or administration fees.</li>
+      <li>Offset or flexible mortgage features, payment holidays, interest-only loans or arrears arrangements.</li>
+    </ul>
+    <p>Use the estimate to understand the arithmetic, then compare it with the lender's own illustration and contract. A result from a calculator is not a lender quote.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Does every UK lender allow a 10% overpayment?</h3>
+    <p>No. MoneyHelper notes that many lenders allow up to 10% a year without penalties, but the limit and its calculation vary by product. Check the specific mortgage terms rather than assuming the same allowance applies to every loan.</p>
+    <h3>Does this calculator reduce the scheduled monthly payment?</h3>
+    <p>No. Its comparison keeps the scheduled payment unchanged and models the balance being cleared sooner. A lender may calculate a different contractual payment after receiving an overpayment.</p>
+    <h3>Does the estimate include an early repayment charge?</h3>
+    <p>No. It models the repayment arithmetic only. Check the mortgage offer and ask the lender whether a charge or overpayment limit applies.</p>
+    <h3>Can it model an interest-only mortgage?</h3>
+    <p>No. The calculation is for a capital-and-interest repayment schedule.</p>
+
+    <h2>Sources and related tools</h2>
+    <ul class="source-list">
+      <li><a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/should-you-pay-off-your-mortgage-early" rel="noopener noreferrer">MoneyHelper: Should you pay off your mortgage early?</a> — overpayment allowances and contract checks. Accessed 30 November 2026.</li>
+      <li><a href="https://handbook.fca.org.uk/handbook/mcob12/mcob12s3" rel="noopener noreferrer">FCA Handbook, MCOB 12.3</a> — early repayment charges for regulated mortgage contracts. Accessed 30 November 2026.</li>
+      <li><a href="/international/uk-mortgage-overpayment-calculator.html">UK Mortgage Overpayment Calculator</a> — compare monthly and one-off inputs.</li>
+      <li><a href="/international/uk-mortgage-calculator.html">UK Mortgage Calculator</a> — estimate a standard repayment schedule.</li>
+      <li><a href="/calculator/methodology.html">Calculation methodology</a> — how Friendly Calculator explains assumptions and limitations.</li>
+    </ul>
+    <p class="muted">Last updated: 30 November 2026. Educational information only; not personalised financial, legal or mortgage advice.</p>
+  </article>
+</main>
+<script src="/assets/site-shell.js" defer></script>
+</body>
+</html>
