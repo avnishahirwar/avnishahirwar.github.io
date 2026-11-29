@@ -105,6 +105,8 @@ test('Lighthouse and shared-shell preview QA opt in to the actual Cloudflare bra
   assert.ok(lighthouse.includes('preview_query="?fc-preview=1"'));
   assert.ok(lighthouse.indexOf('preview_query="?fc-preview=1"') < lighthouse.indexOf("while IFS='|' read -r name url; do"), 'The preview flag must be computed before the Lighthouse URL list is read.');
   assert.ok(runtime.includes("url.searchParams.set('fc-preview', '1')"));
+  assert.ok(lighthouse.includes('functions/_middleware.js'), 'Changes to preview middleware must rerun Lighthouse against preview assets.');
+  assert.ok(lighthouse.includes('tests/cloudflare-preview-redirect.test.cjs'), 'Preview routing regression changes must rerun Lighthouse QA.');
 });
 
 test('leaves canonical and www production hosts to the normal Pages pipeline', async (t) => {
