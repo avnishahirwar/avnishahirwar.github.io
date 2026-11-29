@@ -1,15 +1,170 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Distance Converter | Friendly Calculator</title><link rel="canonical" href="https://friendlycalculator.in/calculators/distance-converter.html"><meta name="description" content="Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate."><link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1"><style>body{font:16px/1.6 system-ui;color:#172638;background:#f5f6f8}.wrap{width:min(900px,92%);margin:auto}.panel{background:white;border:1px solid #dce2e8;border-radius:14px;padding:22px;margin:18px 0}.fields input{display:block;padding:10px;margin:6px 0}.btn{padding:11px 18px;background:#142338;color:white;border:0;border-radius:8px;cursor:pointer}.result{background:#edf3f7;padding:14px;margin-top:15px}.result strong{display:block;font-size:1.5rem}</style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kilometres to Miles Converter | Friendly Calculator</title>
+<link rel="canonical" href="https://friendlycalculator.in/calculators/distance-converter.html">
+<meta name="description" content="Convert kilometres to miles using the international-mile factor. Review the formula, worked examples, rounding and common questions.">
+<meta name="author" content="Friendly Calculator">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<style>
+body{font:16px/1.6 system-ui;color:#172638;background:#f5f6f8}
+.wrap{width:min(900px,92%);margin:28px auto}
+.panel{background:white;border:1px solid #dce2e8;border-radius:14px;padding:22px;margin:18px 0}
+.fields input{display:block;max-width:100%;padding:10px;margin:6px 0}
+.btn{padding:11px 18px;background:#142338;color:white;border:0;border-radius:8px;cursor:pointer}
+.result{background:#edf3f7;padding:14px;margin-top:15px}
+.result strong{display:block;font-size:1.5rem}
+.muted{color:#526273;font-size:.94rem}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{padding:10px 12px;border:1px solid #dce2e8;text-align:left}
+th{background:#edf3f7}
+a{color:#164f83}
+</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
-<meta property="og:title" content="Distance Converter | Friendly Calculator">
-<meta property="og:description" content="Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.">
+<meta property="og:title" content="Kilometres to Miles Converter | Friendly Calculator">
+<meta property="og:description" content="Convert kilometres to miles using the international-mile factor. Review the formula, worked examples, rounding and common questions.">
 <meta property="og:url" content="https://friendlycalculator.in/calculators/distance-converter.html">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Distance Converter | Friendly Calculator">
-<meta name="twitter:description" content="Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.">
+<meta name="twitter:title" content="Kilometres to Miles Converter | Friendly Calculator">
+<meta name="twitter:description" content="Convert kilometres to miles using the international-mile factor. Review the formula, worked examples, rounding and common questions.">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
-<meta name="robots" content="noindex,follow" data-quality-pass="thin">  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Distance Converter | Friendly Calculator","description":"Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.","url":"https://friendlycalculator.in/calculators/distance-converter.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Friendly Calculator","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://friendlycalculator.in/calculators/"},{"@type":"ListItem","position":3,"name":"Distance Converter","item":"https://friendlycalculator.in/calculators/distance-converter.html"}]}]}</script>
-</head><body><main class="wrap"><p><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a></p><header><p>UNIT CONVERSION</p><h1>Distance Converter</h1><p>Convert km to mi.</p></header><section class="panel"><h2>Convert</h2><div class="fields"><label>Value (km)<input id="v" type="number" step="any" value="1"></label></div><button class="btn" id="go">Convert</button><div class="result"><span>Result (mi)</span><strong id="out" aria-live="polite">—</strong></div><p id="err" role="alert"></p></section><section class="panel"><h2>Formula and method</h2><p>Result = input × 0.621371192237; based on exact or conventional unit definitions. Output is rounded to 10 significant digits.</p></section><section class="panel"><h2>Worked example</h2><p>1 km = 0.6213711922 mi.</p></section><section class="panel"><h2>Validation and limitations</h2><p>Enter a finite numeric value. This performs unit arithmetic in your browser only. It does not infer context-dependent quantities such as mass-to-volume without material density, nor account for measurement uncertainty.</p></section></main><script>const input=document.querySelector('#v'),out=document.querySelector('#out'),err=document.querySelector('#err');function calc(){const x=Number(input.value);if(input.value.trim()===''||!Number.isFinite(x)){out.textContent='—';err.textContent='Enter a finite number.';return}err.textContent='';out.textContent=(x*0.621371192237334).toPrecision(10).replace(/(?:\.0+|(?:(\.\d*?)0+))(?=e|$)/,'$1')}document.querySelector('#go').addEventListener('click',calc);input.addEventListener('input',calc);calc();</script><script src="/assets/site-shell.js" defer></script></body></html>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebPage",
+      "name":"Kilometres to Miles Converter | Friendly Calculator",
+      "description":"Convert kilometres to miles using the international-mile factor. Review the formula, worked examples, rounding and common questions.",
+      "url":"https://friendlycalculator.in/calculators/distance-converter.html",
+      "inLanguage":"en",
+      "dateModified":"2026-11-30",
+      "isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}
+    },
+    {
+      "@type":"SoftwareApplication",
+      "name":"Kilometres to Miles Converter",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any",
+      "isAccessibleForFree":true,
+      "description":"A browser-based converter for kilometres to international miles.",
+      "url":"https://friendlycalculator.in/calculators/distance-converter.html"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Is one international mile exactly 1.609344 kilometres?","acceptedAnswer":{"@type":"Answer","text":"Yes. The international mile is exactly 1,609.344 metres, or 1.609344 kilometres. The reciprocal used for kilometres to miles is a repeating decimal."}},
+        {"@type":"Question","name":"Why can the final digits differ between converters?","acceptedAnswer":{"@type":"Answer","text":"Converters may use different internal precision or round at different stages. Keep the full factor during calculation and round only the displayed result."}},
+        {"@type":"Question","name":"Does this tool calculate road or route distance?","acceptedAnswer":{"@type":"Answer","text":"No. It converts a numeric length from kilometres to miles and does not calculate a route or geographic distance."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Friendly Calculator","item":"https://friendlycalculator.in/"},
+        {"@type":"ListItem","position":2,"name":"Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},
+        {"@type":"ListItem","position":3,"name":"Kilometres to Miles Converter","item":"https://friendlycalculator.in/calculators/distance-converter.html"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main class="wrap">
+  <p><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a></p>
+  <header>
+    <p>UNIT CONVERSION</p>
+    <h1>Kilometres to Miles Converter</h1>
+    <p>Convert a length in kilometres to international miles. This is a unit converter, not a route-distance or map calculator.</p>
+    <p class="muted">Last updated: 30 November 2026.</p>
+  </header>
+  <section class="panel">
+    <h2>Convert kilometres to miles</h2>
+    <div class="fields">
+      <label for="v">Distance in kilometres (km)</label>
+      <input id="v" type="number" min="0" step="any" value="1" required inputmode="decimal">
+    </div>
+    <button class="btn" id="go" type="button">Convert to miles</button>
+    <div class="result">
+      <span>Distance in miles (mi)</span>
+      <strong id="out" aria-live="polite">—</strong>
+    </div>
+    <p id="err" role="alert" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+    <h2>Formula and method</h2>
+    <p><strong>Miles = kilometres ÷ 1.609344</strong></p>
+    <p><strong>Miles = kilometres × 0.621371192237334…</strong></p>
+    <p>The international mile is exactly 1,609.344 metres, or 1.609344 kilometres. The kilometre-to-mile multiplier is a repeating decimal, so the converter keeps the factor in its calculation and rounds the result to 10 significant digits for display.</p>
+    <p>For the reverse direction, multiply miles by 1.609344 to get kilometres. Do not use the reverse factor for a kilometre-to-mile conversion.</p>
+  </section>
+  <section class="panel">
+    <h2>Worked examples</h2>
+    <p>For 1 km: 1 × 0.621371192237334… = 0.621371 mi (rounded to 6 decimal places).</p>
+    <p>For 5 km: 5 × 0.621371192237334… = 3.106856 mi (rounded to 6 decimal places).</p>
+    <p>For 10 km: 10 × 0.621371192237334… = 6.213712 mi (rounded to 6 decimal places).</p>
+  </section>
+  <section class="panel">
+    <h2>Quick conversion table</h2>
+    <table>
+      <thead><tr><th scope="col">Kilometres</th><th scope="col">Miles, rounded to 6 decimals</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 km</th><td>0.621371 mi</td></tr>
+        <tr><th scope="row">2 km</th><td>1.242742 mi</td></tr>
+        <tr><th scope="row">5 km</th><td>3.106856 mi</td></tr>
+        <tr><th scope="row">10 km</th><td>6.213712 mi</td></tr>
+        <tr><th scope="row">20 km</th><td>12.427424 mi</td></tr>
+        <tr><th scope="row">50 km</th><td>31.068560 mi</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">The table is rounded to six decimal places. The interactive result uses up to ten significant digits.</p>
+  </section>
+  <section class="panel">
+    <h2>Validation and limitations</h2>
+    <p>Enter a finite numeric value of zero or more kilometres. Negative values and non-numeric input are rejected. This performs unit arithmetic in your browser only; it does not infer a route, travel time, or geographic distance.</p>
+    <p>This tool uses the international/statute mile. A nautical mile is a different unit and is not used here. For other length units, use the <a href="/calculators/length-converter.html">Length Converter</a>.</p>
+  </section>
+  <section class="panel">
+    <h2>Frequently asked questions</h2>
+    <h3>Is one international mile exactly 1.609344 kilometres?</h3>
+    <p>Yes. The international mile is exactly 1,609.344 metres. The reciprocal used for kilometres to miles is a repeating decimal.</p>
+    <h3>Why can the last digits differ between converters?</h3>
+    <p>Different tools may use different internal precision or round at different stages. Keep the full factor during calculation and round only the displayed result.</p>
+    <h3>Does this calculate the distance between two places?</h3>
+    <p>No. It converts a numeric length from kilometres to miles. It does not calculate a road distance, route or travel time.</p>
+  </section>
+  <section class="panel">
+    <h2>Source and related guides</h2>
+    <p><a href="https://www.nist.gov/system/files/documents/2022/11/30/2023%20NIST%20Handbook%2044.pdf" rel="noopener noreferrer">NIST Handbook 44 (2023), Appendix C</a> lists the international mile as 1,609.344 metres. Accessed 30 November 2026.</p>
+    <p>Read the <a href="/blog/daily/2026-11-30-evening.html">kilometres-to-miles formula and rounding guide</a> or the broader <a href="/blog/unit-conversion-and-significant-digits.html">unit conversion and significant digits guide</a>.</p>
+  </section>
+</main>
+<script>
+const input=document.querySelector('#v');
+const out=document.querySelector('#out');
+const err=document.querySelector('#err');
+function calc(){
+  const raw=input.value.trim();
+  if(raw===''){out.textContent='—';err.textContent='Enter a distance in kilometres.';return}
+  const x=Number(raw);
+  if(!Number.isFinite(x)){out.textContent='—';err.textContent='Enter a finite number.';return}
+  if(x<0){out.textContent='—';err.textContent='Enter zero or a positive number of kilometres.';return}
+  err.textContent='';
+  out.textContent=(x*0.621371192237334).toPrecision(10).replace(/(?:\.0+|(?:(\.\d*?)0+))(?=e|$)/,'$1');
+}
+document.querySelector('#go').addEventListener('click',calc);
+input.addEventListener('input',calc);
+calc();
+</script>
+<script src="/assets/site-shell.js" defer></script>
+</body>
+</html>
