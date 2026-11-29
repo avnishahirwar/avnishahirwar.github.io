@@ -62,6 +62,8 @@ jobs:
         run: node --test tests/worldwide-mortgage-calculator.test.cjs
       - name: Validate secondary mortgage calculators
         run: node --test tests/mortgage-tools.test.cjs
+      - name: Validate loan prepayment formula, example and RBI references
+        run: node --test tests/loan-prepayment-content.test.cjs
       - name: Validate insurance premium calculator
         run: node --test tests/insurance-premium-calculator.test.cjs
       - name: Validate graphing calculator
