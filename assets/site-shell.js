@@ -84,7 +84,7 @@ try {
     nav.setAttribute('aria-label','Footer navigation');
     const requiredLinks=[
       ['All Calculators','/calculator/site-directory.html'],['About','/calculator/about.html'],
-      ['Methodology','/calculator/methodology.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy','/calculator/cookies.html'],
+      ['Methodology','/calculator/methodology.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy','/calculator/cookies.html'],
       ['Terms','/calculator/terms.html'],['Disclaimer','/calculator/disclaimer.html'],['Affiliate Disclosure','/affiliate-disclosure.html'],['DMCA / Copyright','/dmca.html'],
       ['Legal & Compliance','/calculator/legal-compliance.html'],['Embed','/embed/'],['Sitemap','/sitemap.html'],['Contact','/calculator/contact.html']
     ];
@@ -498,6 +498,7 @@ const moreCategoryLinks=[
   ['Biology',r+'biology-calculators.html'],
   ['Science',r+'science-calculators.html'],
   ['Design & Architecture',r+'design-architecture-calculators.html'],
+  ['Calculator Learning Center',r+'calculator-learning-center.html'],
   ['Government Calculators','/government-calculators/']
 ];
 const moreLinks=[links[1],...productLinks,[nav.global,globalCalculatorsUrl],...moreCategoryLinks,links[4],links[5],['Industry',r+'industry-calculators.html'],['Manufacturing',r+'manufacturing-calculators.html'],[nav.embed,'/embed/'],['Developers','/developers/']];
