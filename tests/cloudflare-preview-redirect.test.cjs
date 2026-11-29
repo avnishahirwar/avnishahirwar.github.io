@@ -7,6 +7,7 @@ const middlewareSource = fs.readFileSync(
   path.join(__dirname, '..', 'functions', '_middleware.js'),
   'utf8',
 );
+const headersSource = fs.readFileSync(path.join(__dirname, '..', '_headers'), 'utf8');
 const middlewareModule = import(
   `data:text/javascript;base64,${Buffer.from(middlewareSource).toString('base64')}`,
 );
@@ -25,7 +26,7 @@ async function invokeMiddleware(requestUrl) {
   return { response, nextCalls };
 }
 
-test('redirects a Cloudflare preview hostname to production and preserves path/query', async () => {
+test('redirects an unqualified Cloudflare preview hostname to production and preserves path/query', async () => {
   const { response, nextCalls } = await invokeMiddleware(
     'https://feature-branch.friendly-calculator.pages.dev/hi/calculator?amount=42&unit=kg',
   );
@@ -38,7 +39,17 @@ test('redirects a Cloudflare preview hostname to production and preserves path/q
   assert.equal(nextCalls, 0);
 });
 
-test('redirects the Cloudflare Pages project root hostname', async () => {
+test('serves a branch preview when the explicit QA flag is present', async () => {
+  const { response, nextCalls } = await invokeMiddleware(
+    'https://feature-branch.friendly-calculator.pages.dev/international/uk-mortgage-calculator.html?fc-preview=1',
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), 'served by Pages');
+  assert.equal(nextCalls, 1);
+});
+
+test('redirects the Cloudflare Pages project root hostname by default', async () => {
   const { response, nextCalls } = await invokeMiddleware(
     'https://friendly-calculator.pages.dev/?campaign=preview',
   );
@@ -46,6 +57,27 @@ test('redirects the Cloudflare Pages project root hostname', async () => {
   assert.equal(response.status, 301);
   assert.equal(response.headers.get('location'), 'https://friendlycalculator.in/?campaign=preview');
   assert.equal(nextCalls, 0);
+});
+
+test('serves the Pages project root hostname when the explicit QA flag is present', async () => {
+  const { response, nextCalls } = await invokeMiddleware(
+    'https://friendly-calculator.pages.dev/?fc-preview=1',
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), 'served by Pages');
+  assert.equal(nextCalls, 1);
+});
+
+test('keeps both project-root and branch preview hostnames non-indexable', () => {
+  assert.match(
+    headersSource,
+    /https:\/\/friendly-calculator\.pages\.dev\/\*[\s\S]*?X-Robots-Tag: noindex/,
+  );
+  assert.match(
+    headersSource,
+    /https:\/\/:version\.friendly-calculator\.pages\.dev\/\*[\s\S]*?X-Robots-Tag: noindex/,
+  );
 });
 
 test('leaves canonical and www production hosts to the normal Pages pipeline', async (t) => {
