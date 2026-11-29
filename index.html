@@ -433,6 +433,7 @@ input.addEventListener('focus',()=>{loadCatalogue().catch(()=>{});},{once:true})
 input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(search,100);});
 input.addEventListener('search',search);
 clear.addEventListener('click',()=>{input.value='';search();input.focus();});
+if(input.value.trim())search();
 })();
 });
 </script>
