@@ -5,7 +5,8 @@
   const path = location.pathname.toLowerCase();
   const isSip = /sip|mutual-fund|lumpsum/.test(path);
   const isSavings = /savings/.test(path);
-  const isDeposit = /fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|deposit/.test(path) || isSavings;
+  const isSimpleInterest = /simple-interest/.test(path);
+  const isDeposit = /fd-|fixed-deposit|rd-|recurring-deposit|compound-interest|deposit/.test(path) || isSavings || isSimpleInterest;
   const isLoan = /loan|emi|mortgage|home-loan|car-loan|personal-loan|education-loan/.test(path);
   const isFdPath = /fd-|fixed-deposit/.test(path);
   const isRdPath = /rd-|recurring-deposit/.test(path);
@@ -34,7 +35,7 @@
   section.className = 'fc-bank-rates';
   section.setAttribute('data-fc-bank-rates', '1');
   section.setAttribute('aria-live', 'polite');
-  const title = isSavings ? 'Savings account interest rates' : isSip ? 'Investment return assumptions' : isLoan ? 'Official lending benchmarks & rate sources' : 'Bank deposit interest rates';
+  const title = isSimpleInterest ? 'Savings account rates (reference)' : isSavings ? 'Savings account interest rates' : isSip ? 'Investment return assumptions' : isLoan ? 'Official lending benchmarks & rate sources' : 'Bank deposit interest rates';
   section.innerHTML = '<h2>' + title + '</h2><p>Loading the latest verified public rate data…</p>';
   const heading = main.querySelector('h1');
   const intro = heading && heading.parentElement;
@@ -54,11 +55,11 @@
       const rbi = Array.isArray(data.rbi_benchmarks) ? data.rbi_benchmarks : [];
       const status = Array.isArray(data.sources) ? data.sources : [];
       const active = rates.filter(row => row && row.bank && row.tenure && showBankRates &&
-        (isSavings ? row.product === 'Savings' : isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
+        (isSavings || isSimpleInterest ? row.product === 'Savings' : isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
       const visibleStatuses = status.filter(item => isLoan
         ? item.product === 'benchmark'
         : showBankRates
-          ? (isSavings ? item.product === 'Savings' : isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
+          ? (isSavings || isSimpleInterest ? item.product === 'Savings' : isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
           : false);
       const fallbackSources = [
         {bank:'SBI', product:'FD', url:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits'},
@@ -73,6 +74,9 @@
         {bank:'RBI', product:'benchmark', url:'https://rbi.org.in/home.aspx'}
       ];
       let html = '';
+      if (isSimpleInterest) {
+        html += '<p>These are published savings-account rates for reference only. This calculator continues to apply the simple-interest formula to the rate and time entered by the visitor. A bank may calculate savings interest on daily balances and credit it periodically, so the bank product terms are not identical to this calculator model.</p>';
+      }
       if (isSip) {
         html += '<p><strong>SIP is not a bank deposit.</strong> The return entered in this calculator is a hypothetical market-linked assumption, not a bank interest rate or guaranteed return. Bank FD/RD rates are not used in the SIP formula.</p>';
         html += '<p>Compare published FD rates as a separate deposit alternative when available. These rates are not applied to the SIP projection.</p>';
@@ -116,7 +120,7 @@
         html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
       } else if (!status.length) {
         const fallback = isLoan ? fallbackSources.filter(item => /RBI/.test(item.bank))
-          : isSavings ? fallbackSources.filter(item => item.product === 'Savings')
+          : (isSavings || isSimpleInterest) ? fallbackSources.filter(item => item.product === 'Savings')
           : fallbackSources.filter(item => item.bank !== 'RBI');
         html += '<p class="fc-rate-note">Official sources: ' + fallback.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
       }
