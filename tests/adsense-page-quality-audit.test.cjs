@@ -90,3 +90,31 @@ test('normalizes description frequency keys and lookups identically',()=>{
  assert.equal(normalizeFrequencyValue(' A useful  calculator description '),'a useful calculator description');
  assert.equal(normalizeFrequencyValue('A useful calculator description'),normalizeFrequencyValue('A useful  calculator description'));
 });
+
+test('data-content does not shadow a real noindex content attribute',()=>{
+ const {hasNoindex}=require('../scripts/adsense-page-quality-audit.cjs');
+ assert.equal(hasNoindex('<meta name="robots" data-content="index" content="noindex">'),true);
+ assert.equal(hasNoindex('<meta name="robots" data-content="noindex" content="index,follow">'),false);
+});
+test('paragraph extraction ignores nested template and other non-rendered containers',()=>{
+ const {extractParagraphs}=require('../scripts/adsense-page-quality-audit.cjs');
+ const visible='This visible paragraph contains enough words to be included in the repeated paragraph audit and should remain counted.';
+ const hidden='This hidden template paragraph contains enough words to be included in the repeated paragraph audit but must never be counted.';
+ const html='<main><p>'+visible+'</p><template><p>'+hidden+'</p><template><p>'+hidden+'</p></template><p>'+hidden+'</p></template><script><p>'+hidden+'</p></script><style><p>'+hidden+'</p></style><p>'+visible+'</p></main>';
+ assert.deepEqual(extractParagraphs(html),[visible.toLowerCase(),visible.toLowerCase()]);
+});
+test('Markdown report table cells escape pipe characters and line breaks',()=>{
+ const {escapeMarkdownTableCell}=require('../scripts/adsense-page-quality-audit.cjs');
+ assert.equal(escapeMarkdownTableCell('Quality Calculator | Friendly Calculator'),'Quality Calculator \\| Friendly Calculator');
+ assert.equal(escapeMarkdownTableCell('First line\nSecond line'),'First line Second line');
+});
+
+test('keeps custom template-prefixed elements while excluding nested template and SVG blocks',()=>{
+ const {mainText,extractParagraphs}=require('../scripts/adsense-page-quality-audit.cjs');
+ const custom='This custom element paragraph has enough words to remain visible during page quality analysis.';
+ const hidden='This nested SVG paragraph has enough words but must be excluded from visible page content analysis.';
+ const html='<main><template-preview><p>'+custom+'</p></template-preview><template><p>'+hidden+'</p><template><p>'+hidden+'</p></template></template><svg><svg><text>'+hidden+'</text></svg><text>'+hidden+'</text></svg><p>'+custom+'</p></main>';
+ assert.match(mainText(html),new RegExp(custom));
+ assert.doesNotMatch(mainText(html),/nested SVG paragraph/);
+ assert.deepEqual(extractParagraphs(html),[custom.toLowerCase(),custom.toLowerCase()]);
+});
