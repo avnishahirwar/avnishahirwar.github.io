@@ -1,0 +1,21 @@
+dataset,country,country_iso3,year,exports_percent_gdp,imports_percent_gdp,trade_percent_gdp,source_updated
+India annual series,India,IND,2015,19.813189,22.109725,41.922914,2026-11-11
+India annual series,India,IND,2016,19.158235,20.924251,40.082486,2026-11-11
+India annual series,India,IND,2017,18.791765,21.950732,40.742497,2026-11-11
+India annual series,India,IND,2018,19.927829,23.689141,43.616969,2026-11-11
+India annual series,India,IND,2019,18.664265,21.241139,39.905404,2026-11-11
+India annual series,India,IND,2020,18.682477,19.075628,37.758105,2026-11-11
+India annual series,India,IND,2021,21.399158,24.023930,45.423089,2026-11-11
+India annual series,India,IND,2022,24.040172,26.657767,50.697938,2026-11-11
+India annual series,India,IND,2023,22.354802,23.968150,46.322952,2026-11-11
+India annual series,India,IND,2024,22.063982,23.852709,45.916691,2026-11-11
+India annual series,India,IND,2025,22.263041,24.005160,46.268201,2026-11-11
+Selected economies 2025,Bangladesh,BGD,2025,,,27.950584,2026-11-11
+Selected economies 2025,Brazil,BRA,2025,,,35.291482,2026-11-11
+Selected economies 2025,China,CHN,2025,,,37.956388,2026-11-11
+Selected economies 2025,Indonesia,IDN,2025,,,43.391207,2026-11-11
+Selected economies 2025,India,IND,2025,22.263041,24.005160,46.268201,2026-11-11
+Selected economies 2025,Germany,DEU,2025,,,78.512811,2026-11-11
+Selected economies 2025,Malaysia,MYS,2025,,,136.396420,2026-11-11
+Selected economies 2025,Thailand,THA,2025,,,138.413686,2026-11-11
+Selected economies 2025,Viet Nam,VNM,2025,,,190.336809,2026-11-11
