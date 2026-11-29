@@ -14,7 +14,7 @@ class OfficialBankTableParserTests(unittest.TestCase):
 
     def test_sbi_chooses_revised_public_and_revised_senior_columns(self):
         html = """
-        <table>
+        <p>Interest rates in % p.a.</p><table>
           <tr>
             <th>Tenors</th>
             <th>Existing Rates for Public w.e.f. 15/07/2025</th>
@@ -33,7 +33,7 @@ class OfficialBankTableParserTests(unittest.TestCase):
 
     def test_pnb_maps_period_and_revised_rate_columns_without_percent_signs(self):
         html = """
-        <table>
+        <p>Domestic Term Deposit interest rates below Rs. 3 crore</p><table>
           <tr><th>Sl. No</th><th>Period</th><th>Revised Rates For Public w.e.f. 05.11.2026</th><th>Revised Rates for Senior Citizens w.e.f. 05.11.2026</th><th>Revised Rates for Super Senior Citizens</th></tr>
           <tr><td>1</td><td>7 to 14 Days</td><td>3.00</td><td>3.50</td><td>3.75</td></tr>
         </table>
@@ -47,7 +47,8 @@ class OfficialBankTableParserTests(unittest.TestCase):
 
     def test_icici_uses_withdrawable_general_and_senior_columns(self):
         html = """
-        <table>
+        <p>Fixed Deposit Interest Rates</p><table>
+          <tr><th colspan="2">With premature withdrawal facility</th><th>Tenure</th><th colspan="2">Without premature withdrawal facility</th></tr>
           <tr><th>General citizen</th><th>Senior citizen</th><th>Tenure</th><th>General citizen</th><th>Senior citizen</th></tr>
           <tr><td>6.25%</td><td>6.75%</td><td>1 Year to 389 Days</td><td>6.50%</td><td>6.50%</td></tr>
         </table>
@@ -59,8 +60,9 @@ class OfficialBankTableParserTests(unittest.TestCase):
 
     def test_hdfc_accepts_hyphenated_tenure_and_interest_rate_heading(self):
         html = """
-        <div>Applicable from 4th Nov, 2026</div>
+        <div>Fixed Deposit interest rates. Applicable from 4th Nov, 2026</div>
         <table>
+          <tr><th colspan="3">Less than 3 Crore</th></tr>
           <tr><th>Tenure Bucket</th><th>Interest Rate (per annum)</th><th>Senior Citizen Rates (per annum)</th></tr>
           <tr><td>7 - 14 days</td><td>2.75%</td><td>3.25%</td></tr>
         </table>
@@ -73,7 +75,8 @@ class OfficialBankTableParserTests(unittest.TestCase):
 
     def test_axis_rd_table_is_mapped_to_rd_product(self):
         html = """
-        <table>
+        <p>Recurring Deposit Interest Rates</p><table>
+          <tr><th>Recurring Deposit Interest Rates</th><th>General</th><th>Senior Citizen</th></tr>
           <tr><th>Tenure</th><th>General</th><th>Senior Citizen</th></tr>
           <tr><td>6 months</td><td>5.50%</td><td>6.00%</td></tr>
         </table>
