@@ -85,3 +85,14 @@ test('actual yield page explains stoichiometric basis, same-unit formula, worked
   assert.match(html, /href="\/calculators\/empirical-formula-calculator\.html"/);
   assert.match(html, /id="actual" name="actual" type="number" step="any" value="8"/);
 });
+
+
+test('Arrhenius calculator explains parameter units, temperature assumptions and a reproducible example', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/arrhenius-equation-calculator.html'), 'utf8');
+  assert.match(html, /k = A × exp\[−Ea \/ \(R × T\)\]/);
+  assert.match(html, /A = 1\.00 × 10⁶ s⁻¹, Ea = 50\.0 kJ\/mol and T = 300\.0 K/);
+  assert.match(html, /k ≈ 1\.97 × 10⁻³ s⁻¹/);
+  assert.match(html, /same units as A/);
+  assert.match(html, /https:\/\/openstax\.org\/books\/chemistry-2e\/pages\/12-5-collision-theory/);
+  assert.match(html, /non-Arrhenius behaviour/);
+});
