@@ -300,4 +300,4 @@ if(require.main===module){
   report:'artifacts/adsense-page-quality-audit.md'
  }));
 }
-module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,attrValue,escapeMarkdownTableCell};function audit(root=ROOT){
+module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,attrValue,escapeMarkdownTableCell};
