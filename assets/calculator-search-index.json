@@ -28098,5 +28098,54 @@
     "category": "Business",
     "keywords": "ai token cost calculator estimate the cost of using an ai or llm api from tokens per request request volume and the per million token prices you enter",
     "description": "Estimate the cost of using an AI or LLM API from tokens per request, request volume and the per-million-token prices you enter."
+  },
+  {
+    "name": "Gross NPA Ratio Calculator",
+    "url": "/calculators/gross-npa-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "gross npa ratio calculator calculate a bank s gross non performing assets ratio from gross npas and gross advances",
+    "description": "Calculate a bank’s gross non-performing assets ratio from gross NPAs and gross advances."
+  },
+  {
+    "name": "Net NPA Ratio Calculator",
+    "url": "/calculators/net-npa-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "net npa ratio calculator calculate a bank s net npa ratio after deducting provisions from gross npas and gross advances",
+    "description": "Calculate a bank’s net NPA ratio after deducting provisions from gross NPAs and gross advances."
+  },
+  {
+    "name": "FOIR (Fixed Obligation to Income Ratio) Calculator",
+    "url": "/calculators/foir-calculator.html",
+    "category": "Finance",
+    "keywords": "foir fixed obligation to income ratio calculator calculate foir from monthly income and emis and see how much room is left under the limit a lender may use",
+    "description": "Calculate FOIR from monthly income and EMIs, and see how much room is left under the limit a lender may use."
+  },
+  {
+    "name": "Book Value per Share Calculator",
+    "url": "/calculators/book-value-per-share-calculator.html",
+    "category": "Finance",
+    "keywords": "book value per share calculator calculate book value per share and the price to book ratio from assets liabilities preference capital and shares outstanding",
+    "description": "Calculate book value per share and the price-to-book ratio from assets, liabilities, preference capital and shares outstanding."
+  },
+  {
+    "name": "Rule of 114 and Rule of 144 Calculator",
+    "url": "/calculators/rule-of-114-and-144-calculator.html",
+    "category": "Finance",
+    "keywords": "rule of 114 and rule of 144 calculator estimate how many years it takes to triple or quadruple money at a given annual return with the exact compound figure alongside the rule of thumb",
+    "description": "Estimate how many years it takes to triple or quadruple money at a given annual return, with the exact compound figure alongside the rule of thumb."
+  },
+  {
+    "name": "Cost Averaging Calculator",
+    "url": "/calculators/cost-averaging-calculator.html",
+    "category": "Finance",
+    "keywords": "cost averaging calculator see the average cost per unit when you invest the same amount at three different prices compared with the simple average of those prices",
+    "description": "See the average cost per unit when you invest the same amount at three different prices, compared with the simple average of those prices."
+  },
+  {
+    "name": "RD Premature Closure Calculator",
+    "url": "/calculators/rd-premature-closure-calculator.html",
+    "category": "Finance",
+    "keywords": "rd premature closure calculator estimate the payout when a recurring deposit is closed early using a reduced interest rate after the penalty your bank applies",
+    "description": "Estimate the payout when a recurring deposit is closed early, using a reduced interest rate after the penalty your bank applies."
   }
 ]
