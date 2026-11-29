@@ -1,0 +1,19 @@
+sector,indicator,period,value,unit,notes,source
+Unincorporated manufacturing,Estimated establishments,ASUSE 2025,2.14,crore,Published rounded estimate,MoSPI ASUSE 2025 Factsheet
+Unincorporated manufacturing,Share of all covered establishments,ASUSE 2025,27,percent,Share of manufacturing trade and other services establishments,MoSPI ASUSE 2025 Factsheet
+Unincorporated manufacturing,Establishment growth,ASUSE 2023-24_to_ASUSE 2025,6.48,percent,Official round-to-round growth rate,MoSPI ASUSE 2025 Press Note
+Unincorporated manufacturing,Worker growth,ASUSE 2023-24_to_ASUSE 2025,3.60,percent,Official round-to-round growth rate,MoSPI ASUSE 2025 Factsheet
+Unincorporated manufacturing,GVA growth current prices,ASUSE 2023-24_to_ASUSE 2025,8.52,percent,Nominal growth not adjusted for inflation,MoSPI ASUSE 2025 Press Note
+Unincorporated manufacturing,Share of GVA in covered sectors,ASUSE 2025,21,percent,Share of GVA across manufacturing trade and other services only,MoSPI ASUSE 2025 Factsheet
+Manufacturing market establishments,Annual GVA per worker,ASUSE 2023-24,112869,INR_per_worker,Nominal market-establishment measure,MoSPI ASUSE 2025 Full Report Figure 20
+Manufacturing market establishments,Annual GVA per worker,ASUSE 2025,118274,INR_per_worker,Nominal market-establishment measure,MoSPI ASUSE 2025 Full Report Figure 20
+Manufacturing market establishments,Annual GVA per worker change,ASUSE 2023-24_to_ASUSE 2025,4.79,percent,Reported change for market establishments,MoSPI ASUSE 2025 Full Report Figure 20
+Manufacturing market establishments,Annual GVA per establishment,ASUSE 2023-24,188789,INR_per_establishment,Nominal market-establishment measure,MoSPI ASUSE 2025 Full Report Figure 17
+Manufacturing market establishments,Annual GVA per establishment,ASUSE 2025,192405,INR_per_establishment,Nominal market-establishment measure,MoSPI ASUSE 2025 Full Report Figure 17
+Manufacturing market establishments,Annual GVA per establishment change,ASUSE 2023-24_to_ASUSE 2025,1.92,percent,Reported change for market establishments,MoSPI ASUSE 2025 Full Report Figure 17
+Unincorporated economy all covered sectors,Estimated establishments,ASUSE 2023-24,7.34,crore,Manufacturing trade and other services,MoSPI ASUSE 2025 Press Note
+Unincorporated economy all covered sectors,Estimated establishments,ASUSE 2025,7.92,crore,Manufacturing trade and other services,MoSPI ASUSE 2025 Press Note
+Unincorporated economy all covered sectors,Estimated workers,ASUSE 2023-24,12.06,crore,Manufacturing trade and other services,MoSPI ASUSE 2025 Press Note
+Unincorporated economy all covered sectors,Estimated workers,ASUSE 2025,12.81,crore,Manufacturing trade and other services,MoSPI ASUSE 2025 Press Note
+Unincorporated economy all covered sectors,Internet-using establishments,ASUSE 2023-24,26.7,percent,Across all covered establishments,MoSPI ASUSE 2025 Press Note
+Unincorporated economy all covered sectors,Internet-using establishments,ASUSE 2025,39.4,percent,Across all covered establishments,MoSPI ASUSE 2025 Press Note
