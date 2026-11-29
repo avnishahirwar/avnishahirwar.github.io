@@ -34,7 +34,7 @@ function walk(dir,rel=''){
  });
 }
 function removeNestedElementBlocks(source,tagName){
- const token=new RegExp('<[/]?'+tagName+'\\b[^>]*>','gi');
+ const token=new RegExp('<[/]?'+tagName+'(?=[\\s/>])[^>]*>','gi');
  let output='',cursor=0,depth=0,match;
  while((match=token.exec(source))){
   if(match[0].charAt(1)==='/'){
@@ -52,10 +52,10 @@ function removeNestedElementBlocks(source,tagName){
 }
 function visibleMarkup(html){
  let filtered=String(html||'')
-  .replace(/<(script|style|svg|noscript)\\b[\\s\\S]*?<\\/\\1>/gi,' ')
-  .replace(/<!--[\\s\\S]*?-->/g,' ');
+  .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi,' ')
+  .replace(/<!--[\s\S]*?-->/g,' ');
  filtered=removeNestedElementBlocks(filtered,'template');
- const m=filtered.match(/<main\\b[\\s\\S]*?<\\/main>/i)||filtered.match(/<article\\b[\\s\\S]*?<\\/article>/i);
+ const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
