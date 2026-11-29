@@ -190,6 +190,10 @@ jobs:
           mkdir -p lighthouse-results
           printf '| Page | Performance | Accessibility | Best Practices | SEO | LCP (s) | CLS | TBT (ms) |\n' >> "$GITHUB_STEP_SUMMARY"
           printf '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n' >> "$GITHUB_STEP_SUMMARY"
+          preview_query=""
+          if [[ "$BASE_URL" == "https://friendly-calculator.pages.dev" || "$BASE_URL" == https://*.friendly-calculator.pages.dev ]]; then
+            preview_query="?fc-preview=1"
+          fi
           while IFS='|' read -r name url; do
             echo "Auditing $url"
             npx --yes lighthouse@12 "$url" \
@@ -222,10 +226,6 @@ jobs:
             echo "CLS audit diagnostics ($name):"
             jq -r '{layout_shift_elements: .audits["layout-shift-elements"].details.items[:8], layout_shift_culprits: .audits["layout-shift-culprits"].details.items[:8], layout_shifts: .audits["layout-shifts"].details.items[:8]} | to_entries[] | .key as $key | (.value // [])[]? | "- " + $key + ": " + ((.node.selector // .node.snippet // .url // .reason // .summary // "diagnostic detail unavailable") | tostring)' "lighthouse-results/$name.json"
           done <<URLS
-          preview_query=""
-          if [[ "$BASE_URL" == "https://friendly-calculator.pages.dev" || "$BASE_URL" == https://*.friendly-calculator.pages.dev ]]; then
-            preview_query="?fc-preview=1"
-          fi
           homepage|${BASE_URL}/${preview_query}
           directory|${BASE_URL}/calculator/site-directory.html${preview_query}
           gst-calculator|${BASE_URL}/calculators/gst-calculator.html${preview_query}
