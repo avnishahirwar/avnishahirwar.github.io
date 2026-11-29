@@ -62,3 +62,25 @@ test('UK mortgage overpayment page exposes the lump-sum input and matching worke
   assert.match(html, /£23,752\.58/);
   assert.match(html, /When is the one-off overpayment applied/);
 });
+
+test('UK mortgage overpayment page clearly limits its model to capital-and-interest repayment mortgages', () => {
+  const html = fs.readFileSync(path.join(root, 'international/uk-mortgage-overpayment-calculator.html'), 'utf8');
+  assert.match(html, /capital-and-interest repayment mortgage/i);
+  assert.match(html, /does not model an interest-only repayment plan/i);
+  assert.match(html, /ways-of-repaying-an-interest-only-mortgage/);
+  assert.match(html, /extra monthly payments or a one-off lump sum/i);
+});
+
+test('visible UK mortgage overpayment FAQs exactly match FAQPage structured data', () => {
+  const html = fs.readFileSync(path.join(root, 'international/uk-mortgage-overpayment-calculator.html'), 'utf8');
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  assert.ok(block, 'JSON-LD block should exist');
+  const data = JSON.parse(block[1]);
+  const schema = data.find(item => item['@type'] === 'FAQPage');
+  assert.ok(schema, 'FAQPage schema should exist');
+  const visible = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>/gi)]
+    .map(match => match[1].replace(/<[^>]+>/g, '').trim());
+  assert.deepEqual(schema.mainEntity.map(item => item.name), visible);
+  assert.ok(visible.includes('Can I use this calculator for an interest-only mortgage?'));
+  assert.ok(visible.includes('When is the one-off overpayment applied?'));
+});
