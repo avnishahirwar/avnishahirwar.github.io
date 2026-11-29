@@ -68,13 +68,13 @@ test('every published mortgage table value matches the calculator model', () => 
   const calculator = require('../assets/uk-mortgage-overpayment-calculator.js');
   const html = read('blog/daily/2026-11-30-morning.html');
   const base = { principal: 180000, annualRate: 4.25, termYears: 18 };
-  const monthlyText = html.match(/scheduled payment is about £([\\d,]+\\.\\d{2}) per month/i);
+  const monthlyText = html.match(/scheduled payment is about £([\d,]+\.\d{2}) per month/i);
   assert.ok(monthlyText, 'article states the scheduled monthly payment');
   const noOverpayment = calculator.compare({ ...base, extraMonthly: 0, oneTime: 0 });
   const parseMoney = value => Number(value.replace(/[£,]/g, ''));
   const parseMonths = value => {
-    const years = Number((value.match(/(\\d+)\\s+years?/) || [])[1] || 0);
-    const months = Number((value.match(/(\\d+)\\s+months?/) || [])[1] || 0);
+    const years = Number((value.match(/(\d+)\s+years?/) || [])[1] || 0);
+    const months = Number((value.match(/(\d+)\s+months?/) || [])[1] || 0);
     return years * 12 + months;
   };
   assert.ok(Math.abs(parseMoney(monthlyText[1]) - noOverpayment.scheduledMonthlyPayment) < 0.01);
@@ -85,7 +85,7 @@ test('every published mortgage table value matches the calculator model', () => 
     { label: '£3,000 one-off payment', extraMonthly: 0, oneTime: 3000 },
     { label: '£100 monthly extra plus £3,000 one-off', extraMonthly: 100, oneTime: 3000 }
   ];
-  const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\\/th><td>([^<]+)<\\/td><td>£([\\d,]+\\.\\d{2})<\\/td><td>£([\\d,]+\\.\\d{2})<\\/td><\\/tr>/g)];
+  const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>£([\d,]+\.\d{2})<\/td><td>£([\d,]+\.\d{2})<\/td><\/tr>/g)];
   assert.equal(rows.length, cases.length, 'article publishes all four modelled scenarios');
 
   for (let i = 0; i < cases.length; i++) {
@@ -98,7 +98,6 @@ test('every published mortgage table value matches the calculator model', () => 
     assert.ok(Math.abs(parseMoney(row[4]) - result.interestSaved) < 0.01, scenario.label + ' interest saved matches');
   }
 });
-
 test('generated sitemap contains the new indexable editorial and calculator URLs', () => {
   const sitemap = read('sitemap.xml');
   for (const url of [
