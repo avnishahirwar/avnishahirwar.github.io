@@ -44,6 +44,8 @@ test('rate widget escapes external data and displays effective dates and sources
   assert.match(widget, /Car Loan/);
   assert.match(widget, /Personal Loan/);
   assert.match(widget, /savings account interest rates/);
+  assert.match(widget, /Savings account rates \(reference\)/);
+  assert.match(widget, /These are published savings-account rates for reference only/);
   assert.match(widget, /row.product === 'Savings'/);
   assert.match(widget, /if \(isLoan && rbi\.length\)/);
   assert.match(widget, /item.product === 'benchmark'/);
