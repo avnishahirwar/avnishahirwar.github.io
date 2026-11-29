@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const isNoindex = html => {
   const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
@@ -446,6 +447,66 @@ test('Hindi calculator directory lists each sitemap calculator route once and ha
   assert.match(shell, /const allCalculatorsUrl=currentLocale==='hi'\?'\/hi\/calculator\/site-directory\.html':r\+'site-directory\.html'/);
 });
 
+
+test('Hindi directory search preserves legacy deep links, normalizes punctuation and keeps Unicode searchable', () => {
+  const directory = fs.readFileSync(path.join(__dirname, '..', 'hi', 'calculator', 'site-directory.html'), 'utf8');
+  const script = directory.match(/<script>\\s*([\\s\\S]*?)<\\/script>/);
+  assert.ok(script, 'Hindi directory must expose its search script');
+  assert.match(directory, /html\\[data-fc-theme="dark"\\] \\.section/);
+  assert.match(directory, /html\\[data-fc-theme="dark"\\] \\.quick/);
+
+  const cards = [
+    { textContent: 'Break-Even Point Calculator', hidden: false },
+    { textContent: 'GST Calculator', hidden: false },
+    { textContent: 'कर-गणना कैलकुलेटर', hidden: false }
+  ];
+  const sections = cards.map(card => ({
+    hidden: false,
+    querySelector: () => card.hidden ? null : card
+  }));
+  const status = { textContent: '' };
+  const categoryIndex = { hidden: false };
+  let inputHandler = null;
+  let focused = false;
+  const input = {
+    value: 'break even point',
+    focus: () => { focused = true; },
+    addEventListener: (type, callback) => { if (type === 'input') inputHandler = callback; }
+  };
+  const document = {
+    getElementById: id => ({
+      hiDirectorySearch: input,
+      hiDirectorySearchStatus: status,
+      'category-index': categoryIndex
+    })[id] || null,
+    querySelectorAll: selector => selector === '.hi-directory-card' ? cards
+      : selector === '.section[id]:not(#category-index)' ? sections : []
+  };
+  vm.runInNewContext(script[1], { document, location: { hash: '#siteSearch' } });
+  assert.equal(focused, true, 'Legacy #siteSearch links must focus the Hindi search field');
+  assert.equal(typeof inputHandler, 'function', 'Search input handler must be registered');
+
+  inputHandler();
+  assert.equal(cards[0].hidden, false, 'A space-separated query must match a hyphenated title');
+  assert.equal(cards[1].hidden, true);
+  assert.equal(cards[2].hidden, true);
+
+  input.value = 'कर गणना';
+  inputHandler();
+  assert.equal(cards[2].hidden, false, 'Unicode letters and combining marks must remain searchable');
+  assert.equal(cards[0].hidden, true);
+
+  input.value = '';
+  inputHandler();
+  assert.equal(cards.every(card => !card.hidden), true, 'Clearing search must restore all calculator links');
+  assert.equal(categoryIndex.hidden, false, 'Clearing search must restore category shortcuts');
+});
+
+test('Chinese homepage uses the canonical Hindi homepage hreflang URL', () => {
+  const chinese = fs.readFileSync(path.join(__dirname, '..', 'zh', 'index.html'), 'utf8');
+  assert.ok(chinese.includes('hreflang="hi" href="https://friendlycalculator.in/hi/"'));
+  assert.doesNotMatch(chinese, /hreflang="hi" href="https:\\/\\/friendlycalculator\\.in\\/hi\\/index\\.html"/);
+});
 
 test('Hindi homepage calculator directory CTA opens the localized directory', () => {
   const home = fs.readFileSync(path.join(__dirname, '..', 'hi', 'index.html'), 'utf8');
