@@ -28084,5 +28084,19 @@
     "category": "Finance",
     "keywords": "insurance premium to income ratio calculator check what share of your income goes to insurance premiums and how it compares with a limit you choose",
     "description": "Check what share of your income goes to insurance premiums and how it compares with a limit you choose."
+  },
+  {
+    "name": "High Net Worth (HNI) Calculator",
+    "url": "/calculators/high-net-worth-calculator.html",
+    "category": "Finance",
+    "keywords": "high net worth hni calculator check how your investable assets compare with the common us 1 million high net worth us 5 million very high net worth and us 30 million ultra high net worth thresholds",
+    "description": "Check how your investable assets compare with the common US$1 million high-net-worth, US$5 million very-high-net-worth and US$30 million ultra-high-net-worth thresholds."
+  },
+  {
+    "name": "AI Token Cost Calculator",
+    "url": "/calculators/ai-token-cost-calculator.html",
+    "category": "Business",
+    "keywords": "ai token cost calculator estimate the cost of using an ai or llm api from tokens per request request volume and the per million token prices you enter",
+    "description": "Estimate the cost of using an AI or LLM API from tokens per request, request volume and the per-million-token prices you enter."
   }
 ]
