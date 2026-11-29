@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch publicly displayed bank deposit rates from official bank pages.
+"""Fetch publicly displayed deposit and RBI benchmark rates from official pages.
 
-This updater is deliberately fail-closed: it only publishes rows with an explicit
-tenure and percentage rate. It never invents rates or substitutes an RBI policy
-rate for a bank's customer lending/deposit rate.
+The parser is deliberately conservative: it maps rates by their column headings,
+selects explicitly revised/public and senior-citizen columns, and skips ambiguous
+tables instead of guessing. Failed sources retain last-known rows marked stale.
 """
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -18,31 +18,38 @@ OUTPUT = ROOT / "data" / "bank-rates.json"
 SOURCES = [
     {"bank": "State Bank of India", "product": "FD", "url": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits"},
     {"bank": "ICICI Bank", "product": "FD", "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates"},
-    {"bank": "Axis Bank", "product": "RD", "url": "https://cug.axisbank.com/deposits/recurring-deposits/interest-rates"},
+    {"bank": "Axis Bank", "product": "RD", "url": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates"},
+    {"bank": "HDFC Bank", "product": "FD", "url": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate"},
+    {"bank": "Punjab National Bank", "product": "FD", "url": "https://pnb.bank.in/Interest-Rates-Deposit.html"},
 ]
 RBI_URL = "https://www.rbi.org.in/"
+TENURE_RE = re.compile(r"(?:\b\d+\s*(?:to\s*)?\d*\s*(?:days?|months?|years?|weeks?)\b|\b\d+\s*(?:days?|months?|years?)\b|\b\d+\s*(?:years?|months?)\s*\d*\s*days?\b)", re.I)
+RATE_RE = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%?")
 
 
 class TableParser(HTMLParser):
     def __init__(self):
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.tables, self.table, self.row, self.cell = [], None, None, None
 
     def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
         if tag == "table":
             self.table = []
         elif tag == "tr" and self.table is not None:
             self.row = []
         elif tag in ("td", "th") and self.row is not None:
-            self.cell = []
+            self.cell = {"text": "", "header": tag == "th"}
 
     def handle_data(self, data):
         if self.cell is not None:
-            self.cell.append(data)
+            self.cell["text"] += data
 
     def handle_endtag(self, tag):
+        tag = tag.lower()
         if tag in ("td", "th") and self.cell is not None:
-            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell["text"] = clean(self.cell["text"])
+            self.row.append(self.cell)
             self.cell = None
         elif tag == "tr" and self.row is not None:
             if self.row:
@@ -53,50 +60,129 @@ class TableParser(HTMLParser):
             self.table = None
 
 
+class TextParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def clean(value):
+    return re.sub(r"\s+", " ", value or "").replace("\u00a0", " ").strip()
+
+
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "FriendlyCalculatorRateBot/1.0 (public rate-page monitoring)"})
+    request = Request(url, headers={"User-Agent": "FriendlyCalculatorRateBot/1.1 (+https://friendlycalculator.in; public-rate-page-monitor)"})
     with urlopen(request, timeout=25) as response:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
         return response.read().decode("utf-8", "replace")
 
 
-def clean(value):
-    return re.sub(r"\s+", " ", value or "").strip()
+def extract_text(html):
+    parser = TextParser()
+    parser.feed(html)
+    return clean(" ".join(parser.parts))
+
+
+def effective_date(text):
+    patterns = [
+        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|revised\s+rates?\s+(?:for\s+)?(?:public\s+)?w\.?e\.?f\.?)\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})",
+        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{4})",
+        r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|w\.?e\.?f\.?)\s*[:.]?\s*(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\s+\d{4})",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return clean(match.group(1))
+    return None
+
+
+def is_tenure(value):
+    value = clean(value)
+    if not value or re.search(r"\b(?:tenure|period|maturity|particulars|sl\.?\s*no)\b", value, re.I):
+        return False
+    return bool(TENURE_RE.search(value))
+
+
+def header_text(rows, column, end_index):
+    parts = []
+    for row in rows[max(0, end_index - 6):end_index]:
+        if column < len(row):
+            value = row[column]["text"]
+            if value and (row[column]["header"] or re.search(r"tenure|period|general|public|senior|citizen|rate|revised|existing|w\.?e\.?f", value, re.I)):
+                parts.append(value)
+    return clean(" ".join(parts)).lower()
+
+
+def choose_rate_columns(rows, data_index, tenure_index):
+    width = max(len(row) for row in rows[:data_index + 1])
+    general, senior = [], []
+    for column in range(width):
+        if column == tenure_index:
+            continue
+        heading = header_text(rows, column, data_index)
+        if re.search(r"\b(?:general|public)\b", heading):
+            score = (3 if "revised" in heading else 0) + (2 if "w.e.f" in heading or "w.e.f." in heading else 0) - (4 if "existing" in heading else 0)
+            general.append((score, column))
+        if "senior" in heading and "citizen" in heading:
+            score = (3 if "revised" in heading else 0) + (2 if "w.e.f" in heading or "w.e.f." in heading else 0) - (4 if "existing" in heading else 0)
+            senior.append((score, column))
+    if not general:
+        return None, None
+    # For multiple general/senior columns (e.g. ICICI's withdrawal options),
+    # the first equally ranked column represents the standard/withdrawable product.
+    general_index = sorted(general, key=lambda item: (-item[0], item[1]))[0][1]
+    senior_index = sorted(senior, key=lambda item: (-item[0], item[1]))[0][1] if senior else None
+    return general_index, senior_index
+
+
+def cell_rate(row, index):
+    if index is None or index >= len(row):
+        return None
+    value = clean(row[index]["text"])
+    if not value or re.search(r"\b(?:na|not applicable|nil)\b", value, re.I):
+        return None
+    match = RATE_RE.search(value)
+    if not match:
+        return None
+    rate = float(match.group(1))
+    return rate if 0 < rate <= 20 else None
 
 
 def parse_rates(html, bank, product, url):
     parser = TableParser()
     parser.feed(html)
+    page_text = extract_text(html)
+    page_date = effective_date(page_text)
     records = []
     for table in parser.tables:
-        for row in table:
-            if len(row) < 2:
+        table_text = " ".join(cell["text"] for row in table for cell in row).lower()
+        # The public under-₹3-crore tables are the comparable retail rates.
+        if "non-callable" in table_text or re.search(r"\b(?:3\s*cr(?:ore)?\s*(?:and above|to\s*5)|5\s*cr(?:ore)?\s*and above)\b", table_text):
+            continue
+        for data_index, row in enumerate(table):
+            tenure_index = next((i for i, cell in enumerate(row) if is_tenure(cell["text"])), None)
+            if tenure_index is None or data_index == 0:
                 continue
-            tenure = clean(row[0])
-            if not re.search(r"\b(?:days?|d|months?|years?|yr|weeks?)\b|\d+\s*(?:D|days?)", tenure, re.I):
+            general_index, senior_index = choose_rate_columns(table, data_index, tenure_index)
+            if general_index is None:
                 continue
-            if re.search(r"^(?:tenure|period|maturity|particulars)$", tenure, re.I):
+            general_rate = cell_rate(row, general_index)
+            if general_rate is None:
                 continue
-            rates = []
-            for cell in row[1:]:
-                match = re.search(r"(?<![\d.])(\d{1,2}(?:\.\d{1,2})?)\s*%", cell)
-                if match:
-                    value = float(match.group(1))
-                    if 0 < value <= 20:
-                        rates.append(value)
-            if not rates:
-                continue
+            senior_rate = cell_rate(row, senior_index)
             records.append({
                 "bank": bank,
                 "product": product,
-                "tenure": tenure,
-                "general_rate": rates[0],
-                "senior_rate": rates[1] if len(rates) > 1 else None,
+                "tenure": clean(row[tenure_index]["text"]),
+                "general_rate": general_rate,
+                "senior_rate": senior_rate,
                 "source": url,
-                "effective_date": None,
+                "effective_date": page_date,
             })
-    # Keep first occurrence of a tenure; avoid duplicate table variants.
     unique = {}
     for record in records:
         unique.setdefault(record["tenure"].lower(), record)
@@ -104,14 +190,28 @@ def parse_rates(html, bank, product, url):
 
 
 def parse_rbi(html, url):
-    text = clean(re.sub(r"<[^>]+>", " ", html))
-    labels = ["Policy Repo Rate", "Standing Deposit Facility Rate", "Marginal Standing Facility Rate", "Bank Rate", "Fixed Reverse Repo Rate", "Savings Deposit Rate", "Term Deposit Rate > 1 Year"]
+    text = extract_text(html)
+    labels = [
+        "Policy Repo Rate", "Standing Deposit Facility Rate",
+        "Marginal Standing Facility Rate", "Bank Rate",
+        "Fixed Reverse Repo Rate", "Cash Reserve Ratio (CRR)",
+        "Statutory Liquidity Ratio (SLR)", "Base Rate",
+        "MCLR (Overnight)", "Savings Deposit Rate",
+        "Term Deposit Rate > 1 Year",
+    ]
+    current_date = None
+    date_match = re.search(r"As at\s+\d{1,2}\.\d{2}\s*pm\s+of\s+([A-Za-z]+\s+\d{1,2},?\s+\d{4})", text, re.I)
+    if date_match:
+        current_date = clean(date_match.group(1))
     result = []
     for label in labels:
-        pattern = re.escape(label) + r"\s*:?\s*(\d{1,2}(?:\.\d{1,2})?)\s*%"
+        pattern = re.escape(label) + r"\s*:?\s*(\d{1,2}(?:\.\d{1,2})?%?(?:\s*(?:-|to)\s*\d{1,2}(?:\.\d{1,2})?%?)?)"
         match = re.search(pattern, text, re.I)
         if match:
-            result.append({"label": label, "rate": float(match.group(1)), "source": url})
+            rate = clean(match.group(1))
+            if "%" not in rate:
+                rate = re.sub(r"(\d+(?:\.\d+)?)", r"\1%", rate)
+            result.append({"label": label, "rate": rate, "source": url, "effective_date": current_date})
     return result
 
 
@@ -132,11 +232,10 @@ def main():
         try:
             rows = parse_rates(fetch(source["url"]), source["bank"], source["product"], source["url"])
             if not rows:
-                raise RuntimeError("No tenure/rate rows matched the expected official-page table")
+                raise RuntimeError("No unambiguous tenure/general/senior rate columns were found")
             bank_rates.extend(rows)
-            source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "updated", "rows": len(rows), "checked_at": now})
+            source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "updated", "rows": len(rows), "effective_date": rows[0].get("effective_date"), "checked_at": now})
         except Exception as exc:
-            # Keep the last known rows, but mark them stale; never call them live.
             bank_rates.extend(old_by_source.get(source["url"], []))
             source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "stale" if old_by_source.get(source["url"]) else "unavailable", "rows": len(old_by_source.get(source["url"], [])), "checked_at": now, "error": str(exc)[:240]})
 
@@ -145,7 +244,7 @@ def main():
         rbi_rates = parse_rbi(rbi_html, RBI_URL)
         if not rbi_rates:
             raise RuntimeError("No RBI benchmark values matched")
-        rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "updated", "rows": len(rbi_rates), "checked_at": now}
+        rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "updated", "rows": len(rbi_rates), "effective_date": next((item.get("effective_date") for item in rbi_rates if item.get("effective_date")), None), "checked_at": now}
     except Exception as exc:
         rbi_rates = old.get("rbi_benchmarks", [])
         rbi_status = {"url": RBI_URL, "bank": "Reserve Bank of India", "product": "benchmark", "status": "stale" if rbi_rates else "unavailable", "rows": len(rbi_rates), "checked_at": now, "error": str(exc)[:240]}
@@ -157,9 +256,15 @@ def main():
     payload = {
         "schema_version": 1,
         "checked_at": now,
-        "disclaimer": "Indicative rates transcribed from official public pages. Rates depend on amount, tenure, customer type, booking date and product conditions. Confirm with the bank before acting. SIP returns are market-linked assumptions, not bank deposit rates.",
+        "disclaimer": "Indicative rates transcribed from official public pages. Bank rates depend on amount, tenure, customer type, withdrawal option and booking date. RBI benchmarks are not personal loan offers. Confirm the applicable product terms directly with the institution. SIP returns are market-linked assumptions, not bank deposit rates.",
         "bank_rates": bank_rates,
         "rbi_benchmarks": rbi_rates,
+        "loan_rate_sources": [
+            {"bank": "State Bank of India", "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current", "product": "Home Loan"},
+            {"bank": "ICICI Bank", "url": "https://www.icici.bank.in/personal-banking/loans/home-loan/interest-rates", "product": "Home Loan"},
+            {"bank": "Axis Bank", "url": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges", "product": "Home Loan"},
+            {"bank": "HDFC Bank", "url": "https://homeloans.hdfc.bank.in/checklist/home-loan-interest-rates", "product": "Home Loan"},
+        ],
         "sources": source_status + [rbi_status],
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
