@@ -33,6 +33,7 @@
 (()=>{
  const $=id=>document.getElementById(id);
  function calculate(input){
+  if(['p1','p2','q1','q2'].some(key=>input[key]===undefined||input[key]===null||String(input[key]).trim()===''))throw new Error('Enter all four price and quantity values.');
   const p1=Number(input.p1),p2=Number(input.p2),q1=Number(input.q1),q2=Number(input.q2);
   if(![p1,p2,q1,q2].every(Number.isFinite))throw new Error('Enter finite numeric values in all four fields.');
   if(p1<=0||p2<=0)throw new Error('Both prices must be greater than zero.');
