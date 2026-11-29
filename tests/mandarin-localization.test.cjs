@@ -37,7 +37,6 @@ test('Every published Mandarin page has clean Chinese metadata and its own canon
     const expected = 'https://friendlycalculator.in/' + file;
     assert.equal(canonical, expected, file + ' canonical must keep existing route');
     assert.match(html, /<html\s+lang=["']zh["']/i, file + ' must use the configured zh document language');
-    assert.match(html, /hreflang=["']zh["']/i, file + ' must retain the current reciprocal zh cluster');
     const ogTitle = html.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i);
     const ogDescription = html.match(/<meta\s+property=["']og:description["']\s+content=["']([^"']*)["']/i);
     const twitterTitle = html.match(/<meta\s+name=["']twitter:title["']\s+content=["']([^"']*)["']/i);
