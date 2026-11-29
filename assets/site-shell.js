@@ -509,12 +509,29 @@ const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-direct
 const productLabels=currentLocale==='hi'?{portal:'ग्राहक पोर्टल',dashboard:'API डैशबोर्ड',admin:'एडमिन डैशबोर्ड',saas:'SaaS'}:currentLocale==='zh'?{portal:'客户门户（英文）',dashboard:'API 控制台（英文）',admin:'管理控制台（英文）',saas:'SaaS'}:{portal:'Customer Portal',dashboard:'API Dashboard',admin:'Admin Dashboard',saas:'SaaS'};
 const productBase=currentLocale==='hi'?'/hi/calculator/':'/calculator/';
 const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']];
-const moreCategoryLinks=currentLocale==='zh'?
-  [['经济学（英文）',r+'economic-calculators.html'],['保险（英文）',r+'insurance-calculators.html'],['农业（英文）',r+'agriculture-calculators.html'],['国际计算器（英文）','/international/'],['数学（英文）',r+'math-calculators.html'],['物理学（英文）',r+'physics-calculators.html'],['化学（英文）',r+'chemistry-calculators.html'],['生物学（英文）',r+'biology-calculators.html'],['科学（英文）',r+'science-calculators.html'],['设计与建筑（英文）',r+'design-architecture-calculators.html'],['计算器学习中心（英文）',r+'calculator-learning-center.html'],['政府计算器（英文）','/government-calculators/']]:[
-  ['Economics',r+'economic-calculators.html'],['Insurance',r+'insurance-calculators.html'],['Agriculture',r+'agriculture-calculators.html'],['International','/international/'],['Mathematics',r+'math-calculators.html'],['Physics',r+'physics-calculators.html'],['Chemistry',r+'chemistry-calculators.html'],['Biology',r+'biology-calculators.html'],['Science',r+'science-calculators.html'],['Design & Architecture',r+'design-architecture-calculators.html'],['Calculator Learning Center',r+'calculator-learning-center.html'],['Government Calculators','/government-calculators/']
+const moreCategoryLinks=[
+  ['Economics',r+'economic-calculators.html'],
+  ['Insurance',r+'insurance-calculators.html'],
+  ['Agriculture',r+'agriculture-calculators.html'],
+  ['International','/international/'],
+  ['Mathematics',r+'math-calculators.html'],
+  ['Physics',r+'physics-calculators.html'],
+  ['Chemistry',r+'chemistry-calculators.html'],
+  ['Biology',r+'biology-calculators.html'],
+  ['Science',r+'science-calculators.html'],
+  ['Design & Architecture',r+'design-architecture-calculators.html'],
+  ['Calculator Learning Center',r+'calculator-learning-center.html'],
+  ['Government Calculators','/government-calculators/']
 ];
+const moreCategoryNamesZh={
+  Economics:'经济学（英文）',Insurance:'保险（英文）',Agriculture:'农业（英文）',International:'国际计算器（英文）',
+  Mathematics:'数学（英文）',Physics:'物理学（英文）',Chemistry:'化学（英文）',Biology:'生物学（英文）',
+  Science:'科学（英文）','Design & Architecture':'设计与建筑（英文）',
+  'Calculator Learning Center':'计算器学习中心（英文）','Government Calculators':'政府计算器（英文）',
+  Industry:'行业（英文）',Manufacturing:'制造业（英文）',Developers:'开发者文档（英文）'
+};
 const moreLinks=currentLocale==='zh'?[links[1],...productLinks,[nav.global,globalCalculatorsUrl],...moreCategoryLinks,links[4],links[5],['行业（英文）',r+'industry-calculators.html'],['制造业（英文）',r+'manufacturing-calculators.html'],[nav.embed,'/embed/'],['开发者文档（英文）','/developers/']]:[links[1],...productLinks,[nav.global,globalCalculatorsUrl],...moreCategoryLinks,links[4],links[5],['Industry',r+'industry-calculators.html'],['Manufacturing',r+'manufacturing-calculators.html'],[nav.embed,'/embed/'],['Developers','/developers/']];
-const navLink=([name,url])=>'<a'+(url===r+'site-directory.html'?' class="fc-all-calculators-link"':url===r+'dashboard.html'?' class="fc-login-link"':'')+' href="'+url+'"'+(p===url?' aria-current="page"':'')+'>'+name+'</a>';
+const navLink=([name,url])=>{const label=currentLocale==='zh'?(moreCategoryNamesZh[name]||name):name;return '<a'+(url===r+'site-directory.html'?' class="fc-all-calculators-link"':url===r+'dashboard.html'?' class="fc-login-link"':'')+' href="'+url+'"'+(p===url?' aria-current="page"':'')+'>'+label+'</a>';};
 h.innerHTML='<div class="fc-global-nav"><div class="fc-top-row"><a class="fc-global-brand" href="'+localeHome[currentLocale]+'" aria-label="'+(currentLocale==='zh'?'Friendly Calculator 首页':'FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home')+'"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="46" height="46" alt="Friendly Calculator logo" decoding="async"><span class="fc-brand-copy"><span>FRIENDLY <b>CALCULATOR</b></span><small>'+(currentLocale==='zh'?'免费工具，清晰计算。':'Free tools. Clear calculations.')+'</small></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="'+(navigationNames[currentLocale]||navigationNames.en)+'">'+primaryLinks.map(navLink).join('')+'<details class="fc-more-navigation"><summary>'+moreLabel+'</summary><div class="fc-more-menu">'+moreLinks.map(navLink).join('')+'</div></details>'+navLink(links[6])+'<span class="fc-header-language-slot">'+languageControl+'</span></nav></div></div>';
 const reservedHeader=document.getElementById('fc-header-reservation');
 const existingHeader=[...document.body.children].find(e=>e.tagName==='HEADER');
