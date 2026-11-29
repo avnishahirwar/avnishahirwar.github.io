@@ -508,11 +508,19 @@ const reservedHeader=document.getElementById('fc-header-reservation');
 const existingHeader=[...document.body.children].find(e=>e.tagName==='HEADER');
 const existingHeaderIsNavigation=!!(existingHeader&&(existingHeader.querySelector('.fc-brand,.fc-global-brand')||existingHeader.querySelector('nav[aria-label="Main navigation"]')));
 const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav #fc-primary-navigation'));
-if(headerIsReady){existingHeader.replaceWith(h);if(reservedHeader)reservedHeader.remove();}
-else if(reservedHeader){reservedHeader.replaceWith(h);if(existingHeaderIsNavigation)existingHeader.remove();}
-else if(existingHeaderIsNavigation){existingHeader.replaceWith(h);}
-else document.body.prepend(h);
-const activeHeader=h;
+if(headerIsReady){
+  // Reuse the already-rendered shared header. Replacing it after first paint
+  // changes its responsive height and shifts the page content.
+  if(reservedHeader)reservedHeader.remove();
+}else if(reservedHeader){
+  reservedHeader.replaceWith(h);
+  if(existingHeaderIsNavigation)existingHeader.remove();
+}else if(existingHeaderIsNavigation){
+  existingHeader.replaceWith(h);
+}else{
+  document.body.prepend(h);
+}
+const activeHeader=headerIsReady?existingHeader:h;
 
 const removeDuplicateLegacyHeaders=()=>{
   // Remove legacy navigation bars on every page, while retaining content hero headers.
