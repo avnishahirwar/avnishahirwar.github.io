@@ -2492,6 +2492,13 @@
     "description": "Free Kick Scooter Commute Time with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Kilometres to Miles Converter",
+    "url": "/calculators/distance-converter.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "kilometres to miles converter km to mi international mile length conversion",
+    "description": "Convert kilometres to international miles using the exact 1 mile = 1.609344 km relationship."
+  },
+  {
     "name": "Kitchen Chimney Suction Calculator",
     "url": "/calculators/kitchen-chimney-suction.html",
     "category": "Home & Garden",
