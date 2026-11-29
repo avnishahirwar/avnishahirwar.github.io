@@ -169,10 +169,13 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  const hardThin=qualitySignalCount>=2&&selfCanonical&&!noindex&&!redirectOnly&&!sensitiveExcluded;
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
 }
+function normalizeMetadata(value){
+ return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();
+}
 function countBy(items,key){
  const counts=new Map();
  for(const item of items){
-  const value=String(item[key]||'').toLowerCase().replace(/\s+/g,' ').trim();
+  const value=normalizeMetadata(item[key]);
   if(value)counts.set(value,(counts.get(value)||0)+1);
  }
  return counts;
