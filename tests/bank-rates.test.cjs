@@ -66,6 +66,7 @@ test('shared site shell loads the widget only on relevant finance calculator rou
   assert.match(shell, /data-fc-bank-rates-widget/);
   assert.ok(shell.includes('bank-rates-widget.js'));
   assert.match(shell, /savings/);
+  assert.match(shell, /savings/);
 });
 
 test('fixture tests cover all source layouts and RBI benchmark ranges', () => {
