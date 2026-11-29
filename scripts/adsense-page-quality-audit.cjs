@@ -33,36 +33,119 @@ function walk(dir,rel=''){
   return e.isFile()&&e.name.toLowerCase().endsWith('.html')?[relative]:[];
  });
 }
-function removeNestedElementBlocks(source,tagName){
- const token=new RegExp('<\\s*(\\/?)\\s*'+tagName+'(?=[\\s/>])[^>]*>','gi');
- let output='',cursor=0,depth=0,match;
- while((match=token.exec(source))){
-  const closing=match[1]==='/';
-  const selfClosing=!closing&&/\/\s*>$/.test(match[0]);
-  if(closing){
-   if(depth>0){
-    depth--;
-    if(depth===0)cursor=token.lastIndex;
-   }
-  }else if(!selfClosing){
-   if(depth===0)output+=source.slice(cursor,match.index);
-   depth++;
+function readHtmlTag(source,start){
+ const html=String(source||'');
+ if(html[start]!=='<')return null;
+ let position=start+1;
+ // HTML tag-open syntax does not permit whitespace immediately after "<"
+ // or between "</" and the end-tag name. Treat "< b" as text, not markup.
+ if(position>=html.length||/\s/.test(html[position]))return null;
+ let closing=false;
+ if(html[position]==='/'){closing=true;position++;}
+ const nameStart=position;
+ while(position<html.length&&/[A-Za-z0-9:-]/.test(html[position]))position++;
+ if(position===nameStart)return null;
+ const name=html.slice(nameStart,position).toLowerCase();
+ const delimiter=html[position]||'';
+ if(delimiter!=='>'&&delimiter!=='/'&&!/\s/.test(delimiter))return null;
+ let quote='';
+ let tagEnd=position;
+ for(;tagEnd<html.length;tagEnd++){
+  const character=html[tagEnd];
+  if(quote){
+   if(character===quote)quote='';
+  }else if(character==='"'||character==="'"){
+   quote=character;
+  }else if(character==='>'){
+   break;
   }
  }
- if(depth===0)output+=source.slice(cursor);
+ if(tagEnd>=html.length)return null;
+ const raw=html.slice(start,tagEnd+1);
+ return {name,closing,selfClosing:!closing&&/\/\s*>$/.test(raw),end:tagEnd+1};
+}
+function findRawTextClosingTag(source,start,name){
+ const html=String(source||'');
+ // In script/style raw text, characters such as "<" in JavaScript or CSS
+ // expressions do not start ordinary HTML tags. Only the matching end-tag
+ // sequence terminates the raw-text element.
+ const closingTag=new RegExp('<\\/'+name+'(?=[\\\\t\\\\n\\\\f\\\\r />])[^>]*>','ig');
+ closingTag.lastIndex=start;
+ const match=closingTag.exec(html);
+ if(!match)return null;
+ return {name,closing:true,selfClosing:false,start:match.index,end:closingTag.lastIndex};
+}
+function removeNestedElementBlocks(source,tagName,options={}){
+ const html=String(source||'');
+ const wanted=String(tagName||'').toLowerCase();
+ const nested=options.nested!==false;
+ let output='',cursor=0,depth=0,scan=0;
+ while(scan<html.length){
+  const tagStart=html.indexOf('<',scan);
+  if(tagStart<0)break;
+  if(html.startsWith('<!--',tagStart)){
+   const commentEnd=html.indexOf('-->',tagStart+4);
+   scan=commentEnd<0?html.length:commentEnd+3;
+   continue;
+  }
+  const tag=readHtmlTag(html,tagStart);
+  if(!tag){
+   scan=tagStart+1;
+   continue;
+  }
+  // Script and style are raw-text elements: comment-like text and markup-like
+  // strings inside them are not parsed as HTML until their matching end tag.
+  if(!tag.closing&&(tag.name==='script'||tag.name==='style')){
+   if(tag.name===wanted){
+    if(depth===0)output+=html.slice(cursor,tagStart);
+    const closing=findRawTextClosingTag(html,tag.end,tag.name);
+    cursor=closing?closing.end:html.length;
+    scan=cursor;
+    if(!closing)break;
+   }else{
+    const closing=findRawTextClosingTag(html,tag.end,tag.name);
+    scan=closing?closing.end:html.length;
+    if(!closing)break;
+   }
+   continue;
+  }
+  if(tag.name===wanted){
+   if(tag.closing){
+    if(depth>0){
+     depth--;
+     if(depth===0)cursor=tag.end;
+    }
+   }else if(wanted==='svg'&&tag.selfClosing){
+    if(depth===0){
+     output+=html.slice(cursor,tagStart);
+     cursor=tag.end;
+    }
+   }else if(nested||depth===0){
+    if(depth===0)output+=html.slice(cursor,tagStart);
+    depth++;
+   }
+  }
+  // Advance past every complete tag, not merely matching tags. This prevents
+  // tag-like text inside quoted attributes of ordinary elements from being
+  // interpreted as markup by the next scan.
+  scan=tag.end;
+ }
+ if(depth===0)output+=html.slice(cursor);
  return output;
 }
 function visibleMarkup(html){
- let filtered=String(html||'')
-  .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi,' ')
-  .replace(/<!--[\s\S]*?-->/g,' ');
- filtered=removeNestedElementBlocks(filtered,'template');
- filtered=removeNestedElementBlocks(filtered,'svg');
+ let filtered=String(html||'');
+ for(const [tagName,nested] of [['script',false],['style',false],['noscript',false],['template',true],['svg',true]]){
+  filtered=removeNestedElementBlocks(filtered,tagName,{nested});
+ }
+ // At this point raw-text elements are already removed, so HTML comment
+ // delimiters can be filtered without interpreting script source as comments.
+ filtered=filtered.replace(/<!--[\s\S]*?-->/g,' ');
  const m=filtered.match(/<main\b[\s\S]*?<\/main>/i)||filtered.match(/<article\b[\s\S]*?<\/article>/i);
  return m?m[0]:filtered;
 }
 function stripMarkup(html){
- return String(html||'').replace(/<[^>]+>/g,' ')
+ return String(html||'').replace(/<(?=[A-Za-z/!])[^>]*>/g,' ')
   .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi,' ').replace(/\s+/g,' ').trim();
 }
 function mainText(html){
@@ -192,6 +275,9 @@ function auditPage(file,html,repeatedParagraphs=new Set()){
  const hardThin=qualitySignalCount>=2&&selfCanonical&&!noindex&&!redirectOnly&&!sensitiveExcluded;
  return {file,slug,title,description,canonical,h1,score:Math.max(0,Math.min(100,Math.round(score))),features:{...features,baseEligible,qualityEligible:false,hardThin}};
 }
+function escapeMarkdownLinkText(value){
+ return String(value||'').replace(/\\/g,'\\\\').replace(/\[/g,'\\[').replace(/\]/g,'\\]').replace(/[\r\n]+/g,' ');
+}
 function escapeMarkdownTableCell(value){
  return String(value||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
 }
@@ -269,7 +355,7 @@ function audit(root=ROOT){
  };
  fs.mkdirSync(OUT,{recursive:true});
  fs.writeFileSync(path.join(OUT,'adsense-page-quality-audit.json'),JSON.stringify(summary,null,2)+'\n');
- const rows=candidates.map((p,i)=>'| '+(i+1)+' | ['+escapeMarkdownTableCell(p.title||p.slug)+'](https://friendlycalculator.in/calculators/'+p.file+') | '+p.score+' | '+(p.features.formula?'✓':'—')+' | '+(p.features.workedExample?'✓':'—')+' | '+(p.features.faq?'✓':'—')+' | '+(p.features.assumptions?'✓':'—')+' | '+(p.features.source?'✓':'—')+' |');
+ const rows=candidates.map((p,i)=>'| '+(i+1)+' | ['+escapeMarkdownTableCell(escapeMarkdownLinkText(p.title||p.slug))+'](https://friendlycalculator.in/calculators/'+p.file+') | '+p.score+' | '+(p.features.formula?'✓':'—')+' | '+(p.features.workedExample?'✓':'—')+' | '+(p.features.faq?'✓':'—')+' | '+(p.features.assumptions?'✓':'—')+' | '+(p.features.source?'✓':'—')+' |');
  const md=[
   '# Friendly Calculator — AdSense page-quality audit','',
   'Generated: '+summary.generatedAt,'',
@@ -319,4 +405,4 @@ if(require.main===module){
   report:'artifacts/adsense-page-quality-audit.md'
  }));
 }
-module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownTableCell};
+module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownLinkText,escapeMarkdownTableCell};
