@@ -1,0 +1,22 @@
+indicator,stage,2022-23,2023-24,2024-25,unit,source
+Teachers,All stages,9483294,9807600,10122420,persons,PIB UDISE+ 2024-25 release PRID 2161543
+Pupil-teacher ratio,Foundational,11,10,10,ratio,PIB UDISE+ 2024-25 release PRID 2161543
+Pupil-teacher ratio,Preparatory,14,13,13,ratio,PIB UDISE+ 2024-25 release PRID 2161543
+Pupil-teacher ratio,Middle,18,18,17,ratio,PIB UDISE+ 2024-25 release PRID 2161543
+Pupil-teacher ratio,Secondary,23,21,21,ratio,PIB UDISE+ 2024-25 release PRID 2161543
+Dropout rate,Preparatory,8.7,3.7,2.3,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Dropout rate,Middle,8.1,5.2,3.5,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Dropout rate,Secondary,13.8,10.9,8.2,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Retention rate,Foundational,92.1,98.0,98.9,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Retention rate,Preparatory,90.9,85.4,92.4,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Retention rate,Middle,75.8,78.0,82.8,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Retention rate,Secondary,44.1,45.6,47.2,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Computer access,All schools,47.7,57.2,64.7,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Internet access,All schools,49.7,53.9,63.5,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Electricity,All schools,91.7,91.8,93.6,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Drinking water,All schools,98.4,98.3,99.3,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Girls toilets,All schools,97.0,97.2,97.3,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Library,All schools,88.3,89.0,89.5,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Ramps with handrails,All schools,51.0,52.3,54.9,percent,PIB UDISE+ 2024-25 release PRID 2161543
+Single-teacher schools,All schools,118190,110971,104125,schools,PIB UDISE+ 2024-25 release PRID 2161543
+Zero-enrolment schools,All schools,10294,12954,7993,schools,PIB UDISE+ 2024-25 release PRID 2161543
