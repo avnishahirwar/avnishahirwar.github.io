@@ -77,3 +77,28 @@ test('two distinct thin-content signals can enter the suggested noindex review q
  const page=auditPage('generic-helper.html',html);
  assert.equal(page.features.hardThin,true);
 });
+
+
+test('recognises quoted and unquoted noindex directives in either attribute order',()=>{
+ const {hasNoindex}=require('../scripts/adsense-page-quality-audit.cjs');
+ assert.equal(hasNoindex('<meta name=robots content=noindex,follow>'),true);
+ assert.equal(hasNoindex('<meta content=noindex name=googlebot>'),true);
+ assert.equal(hasNoindex('<meta name=robots content=index,follow>'),false);
+ assert.equal(hasNoindex('<meta name=description content=noindex>'),false);
+});
+
+test('refresh detection supports quoted and unquoted attribute values in either order',()=>{
+ const {hasRefreshRedirect}=require('../scripts/adsense-page-quality-audit.cjs');
+ assert.equal(hasRefreshRedirect('<meta http-equiv=refresh content="0;url=/new.html">'),true);
+ assert.equal(hasRefreshRedirect('<meta content="0;url=/new.html" http-equiv="refresh">'),true);
+ assert.equal(hasRefreshRedirect('<meta name=description content="A calculator">'),false);
+});
+
+test('repeated paragraph subtraction retains every occurrence while corpus frequency is per-page deduplicated',()=>{
+ const repeated='This generic explanation is repeated across many calculator pages and adds no page-specific guidance.';
+ const unique='This page explains a distinct measurement method and its relevant units and practical constraints.';
+ const html='<main><h1>Specific calculator</h1><p>'+repeated+'</p><p>'+repeated+'</p><p>'+unique+'</p><label>Wall length<input></label></main>';
+ const page=auditPage('specific-calculator.html',html,new Set([repeated.toLowerCase()]));
+ assert.equal(page.features.repeatedParagraphWords,repeated.split(/\\s+/).length*2);
+ assert.equal(page.features.pageSpecificWords,page.features.words-page.features.repeatedParagraphWords);
+});
