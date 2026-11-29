@@ -6,6 +6,10 @@
   const isSip = /sip|mutual-fund|lumpsum/.test(path);
   const isDeposit = /fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings-interest|deposit/.test(path);
   const isLoan = /loan|emi|mortgage|home-loan|car-loan|personal-loan|education-loan/.test(path);
+  const isSavings = /savings/.test(path);
+  const isFdPath = /fd-|fixed-deposit/.test(path);
+  const isRdPath = /rd-|recurring-deposit/.test(path);
+  const showBankRates = isDeposit || isSip;
   if (!isSip && !isDeposit && !isLoan) return;
   const main = document.querySelector('main');
   if (!main || document.querySelector('[data-fc-bank-rates]')) return;
@@ -49,32 +53,53 @@
       const rates = Array.isArray(data.bank_rates) ? data.bank_rates : [];
       const rbi = Array.isArray(data.rbi_benchmarks) ? data.rbi_benchmarks : [];
       const status = Array.isArray(data.sources) ? data.sources : [];
-      const active = rates.filter(row => row && row.bank && row.tenure && (isDeposit ? row.product === 'FD' || row.product === 'RD' : false));
+      const active = rates.filter(row => row && row.bank && row.tenure && showBankRates &&
+        (isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
+      const visibleStatuses = status.filter(item => isLoan
+        ? item.product === 'benchmark'
+        : active.some(row => row.source === item.url));
       let html = '';
       if (isSip) {
         html += '<p><strong>SIP is not a bank deposit.</strong> The return entered in this calculator is a hypothetical market-linked assumption, not a bank interest rate or guaranteed return. Bank FD/RD rates are not used in the SIP formula.</p>';
-        if (rates.length) html += '<p>For a separate fixed-deposit comparison, see the official bank rate sources below.</p>';
+        if (rates.length) html += '<p>Compare the following published FD rates as a separate deposit alternative. These rates are not applied to the SIP projection.</p>';
       } else if (isLoan) {
         html += '<p>RBI policy benchmarks are not the same as a bank\'s customer loan APR. Actual loan offers depend on credit profile, product, fees and lender terms.</p>';
       }
-      if (isDeposit && active.length) {
-        html += '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th><th>Tenure</th><th>General</th><th>Senior citizen</th><th>Official source</th></tr></thead><tbody>';
+      if (showBankRates && active.length) {
+        html += '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th><th>Tenure</th><th>General</th><th>Senior citizen</th><th>Effective from</th><th>Official source</th></tr></thead><tbody>';
         active.forEach(row => {
           const source = status.find(item => item.url === row.source);
           const stale = source && source.status !== 'updated';
-          html += '<tr><td>' + esc(row.bank) + (stale ? ' (last available)' : '') + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
+          html += '<tr><td>' + esc(row.bank) + (stale ? ' (stale)' : '') + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
         });
         html += '</tbody></table></div>';
-      } else if (isDeposit) {
+      } else if (showBankRates) {
         html += '<p>Verified bank deposit rows are not available yet. Use the official source links below; no estimated or invented rate is shown.</p>';
       }
+      if (isSavings) {
+        const savings = rbi.filter(row => /Savings Deposit Rate/i.test(row.label));
+        if (savings.length) {
+          html += '<p><strong>RBI savings-deposit reference</strong>: ' + savings.map(row => esc(row.rate)).join(', ') + '</p>';
+        }
+      }
       if (rbi.length) {
-        html += '<p><strong>RBI reference rates</strong></p><div class="fc-rate-scroll"><table><thead><tr><th>Benchmark</th><th>Rate</th></tr></thead><tbody>';
-        rbi.forEach(row => { html += '<tr><td>' + esc(row.label) + '</td><td>' + esc(row.rate) + '%</td></tr>'; });
+        const visibleRbi = isLoan ? rbi.filter(row => /Policy Repo Rate|Bank Rate|Base Rate|MCLR|Standing Deposit Facility Rate/i.test(row.label)) : rbi;
+        if (visibleRbi.length) {
+        html += '<p><strong>' + (isLoan ? 'RBI lending / policy benchmarks' : 'RBI reference rates') + '</strong></p><div class="fc-rate-scroll"><table><thead><tr><th>Benchmark</th><th>Rate</th><th>Effective / as at</th></tr></thead><tbody>';
+        visibleRbi.forEach(row => { html += '<tr><td>' + esc(row.label) + '</td><td>' + esc(row.rate) + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td></tr>'; });
         html += '</tbody></table></div>';
+        }
+      }
+      if (isLoan) {
+        const loanSources = Array.isArray(data.loan_rate_sources) ? data.loan_rate_sources : [];
+        if (loanSources.length) {
+          html += '<p><strong>Official bank home-loan rate pages</strong></p><p>' +
+            loanSources.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') +
+            '</p><p class="fc-rate-note">Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; the RBI benchmark is not an individual loan quote.</p>';
+        }
       }
       html += '<p class="fc-rate-meta">Data checked: ' + date(data.checked_at) + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
-      html += '<p class="fc-rate-note">Sources: ' + status.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
+      if (visibleStatuses.length) html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
       html += '<p class="fc-rate-note">' + esc(data.disclaimer || '') + '</p>';
       section.innerHTML = '<h2>' + title + '</h2>' + html;
     })
