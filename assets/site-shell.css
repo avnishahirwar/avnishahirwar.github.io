@@ -501,7 +501,7 @@ html[data-fc-theme="dark"] body>.fc-display-panel .fc-theme-mode-options .fc-dis
   .fc-top-row{flex-wrap:wrap}
   .fc-top-row>.fc-language-control{order:2;flex:1 0 100%;width:100%;margin:0;padding:8px 0 0;border-left:0;border-top:1px solid #34475d;justify-content:flex-start}
   .fc-top-row>.fc-language-control select{width:100%;max-width:none;min-height:40px}
-  .fc-top-row>.fc-global-links{order:3}
+  :where(.fc-global-header.fc-mobile-nav-ready) .fc-top-row>.fc-global-links{order:3}
 }
 @media(min-width:761px){
   .fc-top-row>.fc-language-control{align-self:center}
