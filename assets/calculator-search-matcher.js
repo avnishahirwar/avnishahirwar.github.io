@@ -46,16 +46,18 @@
       preparedItems.set(item, prepared);
     }
 
-    const category = normalize(categoryLabel || item.category);
-    if (!prepared.categories.has(category)) {
-      prepared.categories.set(category, tokensFromNormalized(category));
+    const rawCategory = categoryLabel || item.category || '';
+    let categoryTokens = prepared.categories.get(rawCategory);
+    if (!categoryTokens) {
+      categoryTokens = tokensFromNormalized(normalize(rawCategory));
+      prepared.categories.set(rawCategory, categoryTokens);
     }
     return {
       name: prepared.name,
       keywords: prepared.keywords,
       nameTokens: prepared.nameTokens,
       keywordTokens: prepared.keywordTokens,
-      categoryTokens: prepared.categories.get(category)
+      categoryTokens
     };
   }
 
