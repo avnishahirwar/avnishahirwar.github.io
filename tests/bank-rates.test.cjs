@@ -50,6 +50,13 @@ test('shared site shell loads the widget only on relevant finance calculator rou
   assert.match(shell, /bank-rates-widget\\.js/);
 });
 
+test('Python parser fixtures are part of the regression suite', () => {
+  const parserTests = fs.readFileSync(path.join(__dirname, 'test_bank_rates_updater.py'), 'utf8');
+  assert.match(parserTests, /test_sbi_chooses_revised_public/);
+  assert.match(parserTests, /test_icici_uses_withdrawable_general_and_senior_columns/);
+  assert.match(parserTests, /test_rbi_parses_policy_and_range_benchmarks/);
+});
+
 test('initial data contains no fabricated bank rate values', () => {
   assert.deepEqual(data.bank_rates, []);
   assert.deepEqual(data.rbi_benchmarks, []);
