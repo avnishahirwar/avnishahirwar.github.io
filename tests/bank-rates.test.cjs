@@ -12,7 +12,7 @@ const shell = fs.readFileSync(path.join(__dirname, '../assets/site-shell.js'), '
 test('bank-rate updater uses official bank and RBI sources only', () => {
   assert.match(updater, /sbi\.bank\.in/);
   assert.match(updater, /icici\.bank\.in/);
-  assert.match(updater, /axisbank\.com/);
+  assert.match(updater, /www\.axis\.bank\.in/);
   assert.match(updater, /www\.rbi\.org\.in/);
   assert.doesNotMatch(updater, /rapidapi|third.party.rate.api/i);
 });
@@ -32,6 +32,8 @@ test('rate widget escapes external data and discloses source and checked time', 
   assert.match(widget, /const esc = value/);
   assert.match(widget, /Data checked:/);
   assert.match(widget, /Verify the exact amount, tenure/);
+  assert.match(widget, /Official bank home-loan rate pages/);
+  assert.match(widget, /Effective from/);
   assert.match(widget, /noopener noreferrer/);
 });
 
