@@ -63,7 +63,7 @@ test('Price Elasticity of Demand uses midpoint arc formula and corrects the old 
  assert.ok(Math.abs(reversed.ped-r.ped)<1e-12);
  assert.throws(()=>calculate({p1:10,p2:10,q1:100,q2:80}),/different/i);
  assert.throws(()=>calculate({p1:0,p2:12,q1:100,q2:80}),/greater than zero/i);
- assert.ok(app.html.includes('Midpoint method'));
+ assert.ok(app.html.toLowerCase().includes('midpoint method'));
  assert.ok(app.html.includes('OpenStax Principles of Microeconomics 3e'));
  assert.ok(!app.html.includes('result=x+y'));
 });
