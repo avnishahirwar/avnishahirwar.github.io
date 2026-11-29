@@ -53,7 +53,7 @@ function tagText(html,tag){
 }
 function attrValue(tag,name){
  const wanted=String(name||'').toLowerCase();
- const attributes=/([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
+ const attributes=/\s+([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g;
  let match;
  while((match=attributes.exec(String(tag||'')))){
   if(match[1].toLowerCase()===wanted)return match[2]??match[3]??match[4]??'';
