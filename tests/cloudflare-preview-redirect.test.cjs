@@ -49,6 +49,24 @@ test('serves a branch preview when the explicit QA flag is present', async () =>
   assert.equal(nextCalls, 1);
 });
 
+
+test('serves public static assets from a Cloudflare preview without requiring a document query flag', async () => {
+  for (const path of ['/assets/site-shell.css', '/assets/site-shell.js', '/sw.js', '/manifest.webmanifest']) {
+    const { response, nextCalls } = await invokeMiddleware('https://feature-branch.friendly-calculator.pages.dev' + path);
+    assert.equal(response.status, 200, path + ' is served by the preview deployment');
+    assert.equal(nextCalls, 1, path + ' does not fall through to production');
+  }
+});
+
+test('keeps unqualified HTML documents redirected while allowing preview assets', async () => {
+  const { response, nextCalls } = await invokeMiddleware(
+    'https://feature-branch.friendly-calculator.pages.dev/calculators/loan-emi-calculator.html',
+  );
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), 'https://friendlycalculator.in/calculators/loan-emi-calculator.html');
+  assert.equal(nextCalls, 0);
+});
+
 test('redirects the Cloudflare Pages project root hostname by default', async () => {
   const { response, nextCalls } = await invokeMiddleware(
     'https://friendly-calculator.pages.dev/?campaign=preview',
