@@ -2,6 +2,14 @@ name: AdSense page-quality audit
 on:
   pull_request:
     paths:
+      - 'calculators/**/*.html'
+      - 'scripts/adsense-page-quality-audit.cjs'
+      - 'tests/adsense-page-quality-audit.test.cjs'
+      - '.github/workflows/adsense-page-quality-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'calculators/**/*.html'
       - 'scripts/adsense-page-quality-audit.cjs'
       - 'tests/adsense-page-quality-audit.test.cjs'
       - '.github/workflows/adsense-page-quality-audit.yml'
