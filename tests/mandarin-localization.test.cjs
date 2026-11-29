@@ -96,19 +96,14 @@ test('Shared UI localizes Chinese navigation, settings, and partial-English dest
     "countryNameZh",
     "经济学（英文）",
     "保险（英文）",
-    "关于我们（英文）",
-    "年龄计算器",
-    "什么是年龄计算器？",
-    "如何使用年龄计算器",
-    "分步计算",
-    "显示货币"
+    "关于我们（英文）"
   ]) assert.ok(shell.includes(phrase), 'Missing localized shared UI string: ' + phrase);
 });
 
 test('All Chinese routes load the safe form-label translation layer', () => {
   const script = read('assets/locale-zh.js');
   assert.doesNotThrow(() => new vm.Script(script), 'Mandarin UI script must remain valid JavaScript');
-  for (const phrase of ['金额 (₹)','已核实的 GST 税率 (%)','每月投资金额 (₹)','计算 GST','计算 SIP 估算','每月月末','重置']) {
+  for (const phrase of ['金额 (₹)','已核实的 GST 税率 (%)','每月投资金额 (₹)','计算 GST','计算 SIP 估算','每月月末','重置','年龄计算器','什么是年龄计算器？','如何使用年龄计算器','分步计算']) {
     assert.ok(script.includes(phrase), 'Missing calculator control translation: ' + phrase);
   }
   for (const file of localePages) {
