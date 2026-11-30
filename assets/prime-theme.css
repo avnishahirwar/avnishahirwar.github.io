@@ -151,3 +151,246 @@ body main.wrap > .content :focus-visible{scroll-margin-top:90px}
   body main.wrap > .panel,
   body main.wrap > .content{padding:16px 13px!important}
 }
+
+
+/* 2026-11-30: user-approved soft-blue calculator experience.
+   Additive visual layer only: no routes, copy, formulas, inputs or calculator logic changed. */
+:root{
+  --fc-brand-navy:#397fb8;
+  --fc-brand-navy-deep:#285f91;
+  --fc-brand-gold:#78a9d1;
+  --fc-brand-gold-strong:#397fb8;
+  --fc-text:#24364a;
+  --fc-text-muted:#718398;
+  --fc-page:#e8f3ff;
+  --fc-surface:#ffffff;
+  --fc-border:#d7e7f5;
+  --fc-soft:#f1f7fd;
+  --fc-link:#286fa9;
+  --fc-radius:20px;
+  --fc-shadow:0 12px 32px rgba(54,112,164,.10);
+  color-scheme:light;
+}
+html{background:#e8f3ff}
+body{background:linear-gradient(180deg,#dcecff 0,#edf6ff 360px,#f7fbff 100%);color:#24364a}
+body a{color:#286fa9}
+body a:hover{color:#174f80}
+body :where(.panel,.section,.card,.quick,.note,.callout,.formula,.faq details,.calculator-card,.tool-card,.feature-card,.content-card,.result-card,.calc-card){
+  border-color:#d7e7f5;border-radius:20px;box-shadow:0 10px 28px rgba(54,112,164,.08)
+}
+body :where(.panel,.card,.quick,.note,.calculator-card,.tool-card,.feature-card,.content-card,.result-card,.calc-card){background:#fff}
+body :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero){
+  background:linear-gradient(135deg,#eaf4ff 0%,#dcecff 100%)!important;
+  color:#24364a!important;border:1px solid #d2e4f4!important;border-radius:24px!important;
+  box-shadow:0 12px 32px rgba(54,112,164,.08)
+}
+body :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) :where(h1,h2,h3,strong,p,li){color:#24364a!important}
+body :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) a{color:#286fa9!important}
+body :where(button,.btn,.button,.primary-button,input[type=submit],input[type=button]){
+  border-radius:12px;font-weight:750;transition:background-color .18s ease,border-color .18s ease,transform .18s ease
+}
+body :where(.btn,.button,.primary-button,input[type=submit],input[type=button]){
+  background:#397fb8!important;border:1px solid #397fb8!important;color:#fff!important;text-decoration:none
+}
+body :where(.btn,.button,.primary-button,input[type=submit],input[type=button]):hover{
+  background:#286fa9!important;border-color:#286fa9!important;color:#fff!important
+}
+body :where(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),select,textarea){
+  border:1px solid #c9dced;border-radius:12px;background:#fff;color:#24364a;min-height:46px
+}
+body :where(input,select,textarea):focus-visible{
+  outline:3px solid rgba(75,145,199,.28);outline-offset:2px;border-color:#397fb8
+}
+body :where(input[type=range]){accent-color:#397fb8;min-height:24px;cursor:pointer}
+body :where(table){border-color:#d7e7f5;border-radius:14px;overflow:hidden;background:#fff}
+body :where(th){background:#edf6ff;color:#24364a;font-weight:800}
+body :where(td,th){border-color:#d7e7f5}
+body :where(.muted,.note,.crumb,.eyebrow,.section-head p){color:#718398}
+body :where(.callout,.formula){background:#f1f7fd;border-color:#d7e7f5}
+body :where(.fc-global-header){
+  background:rgba(255,255,255,.97)!important;color:#24364a!important;
+  border-bottom:1px solid #d7e7f5!important;box-shadow:0 4px 18px rgba(54,112,164,.07)!important
+}
+body :where(.fc-global-brand){color:#24364a!important}
+body :where(.fc-global-brand b){color:#397fb8!important}
+body :where(.fc-global-links a){color:#405c78!important}
+body :where(.fc-global-links a:hover,.fc-global-links a[aria-current=page]){color:#286fa9!important}
+body :where(.fc-global-links .fc-admin-link){background:#397fb8!important;color:#fff!important;border-color:#397fb8!important}
+body :where(.fc-global-footer){background:#e3f0fc!important;color:#526d88!important;border-top:1px solid #d2e4f4!important}
+body :where(.fc-global-footer a){color:#286fa9!important}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#397fb8}
+body main.wrap{
+  width:min(1180px,calc(100% - 40px));max-width:1180px;margin:22px auto 36px;
+}
+body main.wrap>.hero{
+  background:linear-gradient(135deg,#eaf4ff 0%,#dcecff 100%)!important;
+  border:1px solid #d2e4f4!important;border-radius:24px!important;
+  box-shadow:0 12px 32px rgba(54,112,164,.08)!important;
+  color:#24364a!important;
+}
+body main.wrap>.hero :where(h1,h2,h3,strong,p,li){color:#24364a!important}
+body main.wrap>.hero a{color:#286fa9!important}
+body main.wrap>.panel,body main.wrap>.content{
+  border:1px solid #d7e7f5!important;border-radius:22px!important;background:#fff!important;
+  box-shadow:0 12px 30px rgba(54,112,164,.08)!important;
+}
+body main.wrap .field label{color:#405c78;font-weight:750}
+body main.wrap .field input,body main.wrap .field select,body main.wrap .field textarea{
+  min-height:48px;border:1px solid #c9dced;border-radius:12px;background:#fff;color:#24364a;
+}
+body main.wrap .fields .btn,body main.wrap form button[type=submit]{
+  min-height:48px;border-radius:12px;background:#397fb8!important;border-color:#397fb8!important;color:#fff!important;
+}
+body main.wrap .result{
+  min-height:76px;margin:18px 0 12px;padding:20px 22px;
+  border:1px solid #d7e7f5;border-radius:18px;background:#fff;
+  box-shadow:0 8px 24px rgba(54,112,164,.07);color:#24364a;
+  font-size:1.06rem;line-height:1.6;overflow-wrap:anywhere;
+}
+body main.wrap .result strong,body main.wrap .result b{color:#286fa9;font-size:clamp(1.35rem,3vw,2rem);font-weight:850}
+body main.wrap details{border:1px solid #d7e7f5;border-radius:14px;background:#f8fbff}
+body main.wrap details summary{color:#405c78}
+#fc-ai-lazy-launch{border-radius:999px!important}
+@media(max-width:700px){
+  body main.wrap{width:calc(100% - 28px);margin:14px auto 28px}
+  body main.wrap>.hero{border-radius:20px!important}
+  body main.wrap>.panel,body main.wrap>.content{border-radius:18px!important}
+  body main.wrap .result{padding:16px;border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+
+/* Homepage companion styling: keep the existing information architecture and links. */
+body .home-intro{
+  background:linear-gradient(135deg,#e8f3ff 0%,#d8ebff 100%)!important;
+  border:0!important;border-bottom:1px solid #d2e4f4!important;
+  padding:clamp(28px,5vw,58px) 0!important;color:#24364a!important;
+}
+body .home-intro :where(h1,h2,h3,strong,p,li){color:#24364a!important}
+body .home-intro a{color:#286fa9!important}
+body main.home-main{background:transparent!important}
+body main.home-main :where(.search-panel,.home-tool-search,.home-category-directory,.home-learning,.home-note,.home-top20,.fc-home-personal){
+  background:#fff!important;border:1px solid #d7e7f5!important;border-radius:20px!important;
+  box-shadow:0 10px 28px rgba(54,112,164,.08)!important;
+}
+body main.home-main :where(.search-panel,.home-tool-search) input{
+  min-height:50px!important;border:1px solid #c9dced!important;border-radius:13px!important;
+}
+body main.home-main :where(.search-panel,.home-tool-search) button{
+  min-height:48px!important;border-radius:12px!important;background:#397fb8!important;color:#fff!important;
+}
+body main.home-main .home-popular-tools a,
+body main.home-main .home-category-index a,
+body main.home-main .home-search-result,
+body main.home-main .top20-all a{
+  background:#fff!important;border:1px solid #d7e7f5!important;border-radius:14px!important;
+  box-shadow:0 5px 16px rgba(54,112,164,.05);color:#286fa9!important;
+}
+body main.home-main .category{background:#fff!important;border:1px solid #d7e7f5!important;border-radius:18px!important}
+body main.home-main .category h2{background:#f1f7fd!important;color:#24364a!important;border-color:#d7e7f5!important}
+body main.home-main .category-links a{color:#286fa9!important}
+body main.home-main .home-category-index a:hover,
+body main.home-main .home-popular-tools a:hover,
+body main.home-main .top20-all a:hover{border-color:#8bb8dd!important;background:#f8fbff!important}
+body main.home-main .home-note,
+body main.home-main .home-learning-grid article{background:#f8fbff!important;border-color:#d7e7f5!important}
+@media(max-width:760px){
+  body .home-intro{padding:24px 0!important}
+  body main.home-main{width:calc(100% - 28px)!important}
+  body main.home-main :where(.search-panel,.home-tool-search,.home-category-directory,.home-learning,.home-top20){border-radius:17px!important}
+}
+
+
+/* Match real calculator form markup, including pages that use direct form labels
+   instead of the optional .field/.fields wrapper classes. */
+body main.wrap form label{
+  display:block;color:#405c78;font-weight:700;line-height:1.55;
+}
+body main.wrap form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+body main.wrap form select,
+body main.wrap form textarea{
+  width:100%;min-width:0;min-height:48px;margin-top:6px;padding:11px 13px!important;
+  border:1px solid #c9dced!important;border-radius:12px!important;
+  background:#fff!important;color:#24364a!important;font:inherit;
+}
+body main.wrap form button[type=submit]{
+  min-height:48px;padding:11px 20px;border:1px solid #397fb8;
+  border-radius:12px;background:#397fb8;color:#fff;font-weight:800;
+}
+body main.wrap form :where(input,select,textarea,button):focus-visible{
+  outline:3px solid rgba(75,145,199,.28);outline-offset:2px;border-color:#397fb8!important;
+}
+
+
+/* Preserve the existing site-wide Dark Mode; the soft-blue palette is the
+   normal/light appearance only. Existing Settings remain the source of theme state. */
+html[data-fc-theme="dark"] body{
+  background:#0b1420!important;color:#e6edf4!important;
+}
+html[data-fc-theme="dark"] body :where(.home-intro){
+  background:linear-gradient(135deg,#142235 0%,#1b3048 100%)!important;
+  border-color:#34475d!important;color:#e6edf4!important;
+}
+html[data-fc-theme="dark"] body .home-intro :where(h1,h2,h3,strong,p,li){
+  color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body .home-intro a{color:#91c8ff!important}
+html[data-fc-theme="dark"] body main.home-main :where(
+  .search-panel,.home-tool-search,.home-category-directory,.home-learning,
+  .home-note,.home-top20,.fc-home-personal,.category,.home-search-result,
+  .home-category-index a,.top20-all a,.home-popular-tools a
+){
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+html[data-fc-theme="dark"] body main.home-main :where(h2,h3,label,strong,p,li,summary){
+  color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body main.home-main :where(a,.home-popular-tools a,.category-links a){
+  color:#91c8ff!important;
+}
+html[data-fc-theme="dark"] body main.home-main .category h2{
+  background:#20334a!important;color:#edf3f8!important;border-color:#40536a!important;
+}
+html[data-fc-theme="dark"] body main.home-main input,
+html[data-fc-theme="dark"] body main.home-main select,
+html[data-fc-theme="dark"] body main.home-main textarea{
+  background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero{
+  background:linear-gradient(135deg,#142235 0%,#1b3048 100%)!important;
+  border-color:#34475d!important;color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero :where(h1,h2,h3,strong,p,li){
+  color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero a{color:#91c8ff!important}
+html[data-fc-theme="dark"] body main.wrap>.panel,
+html[data-fc-theme="dark"] body main.wrap>.content{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+}
+html[data-fc-theme="dark"] body main.wrap .field label,
+html[data-fc-theme="dark"] body main.wrap form label{
+  color:#d5e0eb!important;
+}
+html[data-fc-theme="dark"] body main.wrap .field input,
+html[data-fc-theme="dark"] body main.wrap .field select,
+html[data-fc-theme="dark"] body main.wrap .field textarea,
+html[data-fc-theme="dark"] body main.wrap form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+html[data-fc-theme="dark"] body main.wrap form select,
+html[data-fc-theme="dark"] body main.wrap form textarea{
+  background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
+}
+html[data-fc-theme="dark"] body main.wrap .result{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+html[data-fc-theme="dark"] body main.wrap .result strong,
+html[data-fc-theme="dark"] body main.wrap .result b{color:#91c8ff!important}
+html[data-fc-theme="dark"] body main.wrap details{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+}
+html[data-fc-theme="dark"] body main.wrap details summary{color:#d5e0eb!important}
