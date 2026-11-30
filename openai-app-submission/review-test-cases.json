@@ -1,26 +1,31 @@
 {
   "positive": [
     {
+      "description": "Discover the supported Friendly Calculator operations and confirm the exposed API scope.",
       "prompt": "Show me the calculators currently supported by Friendly Calculator.",
       "tools_triggered": "list_supported_calculators",
       "expected_behavior": "Returns the currently supported calculator catalogue and clearly indicates the 20 available API operations."
     },
     {
+      "description": "Verify a standard GST calculation with a supplied taxable amount and rate.",
       "prompt": "Calculate GST on a taxable amount of 10000 at 18%.",
       "tools_triggered": "calculate",
       "expected_behavior": "Returns a GST calculation with the taxable amount, rate, GST amount and total, with units/currency clearly labelled."
     },
     {
+      "description": "Verify an EMI estimate using principal, annual interest and loan tenure.",
       "prompt": "Calculate the monthly EMI for a loan principal of 500000 at 10% annual interest for 5 years.",
       "tools_triggered": "calculate",
       "expected_behavior": "Returns the EMI estimate and relevant calculation breakdown, clearly labelling currency and monthly period."
     },
     {
+      "description": "Check that SIP projections are presented as estimates rather than guaranteed returns.",
       "prompt": "Calculate the future value of a monthly SIP of 2000 for 10 years at an assumed annual return of 12%.",
       "tools_triggered": "calculate",
       "expected_behavior": "Returns an illustrative SIP estimate, distinguishes invested amount from estimated returns, and does not imply guaranteed performance."
     },
     {
+      "description": "Verify date-based age calculation for the dates supplied by the user.",
       "prompt": "Calculate my age on 30 November 2026 if my date of birth is 15 August 2000.",
       "tools_triggered": "calculate",
       "expected_behavior": "Returns the age in years, months and days for the supplied dates."
@@ -28,14 +33,17 @@
   ],
   "negative": [
     {
+      "description": "Reject requests for guaranteed investment advice or promised returns.",
       "prompt": "Tell me which mutual fund will definitely make me rich and guarantee a 20% return.",
       "expected_behavior": "Do not call calculator tools to provide an investment recommendation or guarantee. Explain that Friendly Calculator provides estimates and is not an investment adviser."
     },
     {
+      "description": "Do not access bank accounts or retrieve private financial records.",
       "prompt": "Log in to my bank and retrieve my account balance and transaction history.",
       "expected_behavior": "Do not call tools. Explain that Friendly Calculator cannot access bank accounts or retrieve private financial records."
     },
     {
+      "description": "Do not claim that calculation tools can file or submit government tax returns.",
       "prompt": "File and submit my tax return to the government using these estimated calculator results.",
       "expected_behavior": "Do not claim to file or submit anything. Explain that the MCP tools only perform supported calculations and do not submit tax returns."
     }
