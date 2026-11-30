@@ -110,11 +110,14 @@ test('SWP and loan eligibility', () => {
   close(e.loan, 40000 * (1 - Math.pow(1 + 8.5 / 1200, -240)) / (8.5 / 1200), 0.5);
 });
 
-test('homepage places the Top 20 section above the catalogue search and keeps a crawlable link list', () => {
+test('homepage places search and categories before Top 20 while keeping a crawlable link list', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const search = html.indexOf('id="home-tool-search-title"');
+  const categories = html.indexOf('<nav class="home-category-index"');
   const top = html.indexOf('id="top-20-calculators"');
-  assert.ok(top > 0, 'Top 20 section is present');
-  assert.ok(top < html.indexOf('id="home-tool-search-title"'), 'Top 20 comes before the search block');
+  const world = html.indexOf('id="world-top-20-calculators"');
+  assert.ok(search > 0 && categories > search && top > categories && world > top,
+    'Search and categories should come before India and worldwide Top 20 sections');
   assert.ok(html.includes('data-top20'));
   const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
   assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
