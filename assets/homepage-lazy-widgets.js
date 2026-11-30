@@ -9,6 +9,7 @@
     { selector: '[data-world20]', src: '/assets/world-top20.js?v=20261127' }
   ];
   var loaded = Object.create(null);
+  var attempts = Object.create(null);
   var hosts = [];
   var stylesReady = false;
   var stylesLoading = false;
@@ -25,23 +26,36 @@
     var link = doc.createElement('link');
     link.rel = 'stylesheet';
     link.href = '/assets/home-top20.css?v=20261130-lazy';
-    link.onload = link.onerror = function () {
+    function finishStyles() {
+      if (stylesReady) return;
       stylesReady = true;
       var callbacks = styleCallbacks.slice();
       styleCallbacks.length = 0;
       callbacks.forEach(function (run) { run(); });
-    };
+    }
+    link.onload = link.onerror = finishStyles;
     doc.head.appendChild(link);
+    // Some embedded browsers fail to dispatch stylesheet load/error events.
+    // Do not let a missing event keep both widget scripts queued forever.
+    if (typeof root.setTimeout === 'function') root.setTimeout(finishStyles, 3000);
   }
 
   function load(widget) {
     if (!widget || loaded[widget.src]) return;
     loaded[widget.src] = true;
+    var attempt = (attempts[widget.src] || 0) + 1;
+    attempts[widget.src] = attempt;
     withStyles(function () {
       var script = doc.createElement('script');
       script.src = widget.src;
       script.async = true;
-      script.onerror = function () { loaded[widget.src] = false; };
+      script.onerror = function () {
+        loaded[widget.src] = false;
+        // Retry one transient script failure; stop after the second attempt.
+        if (attempt < 2 && typeof root.setTimeout === 'function') {
+          root.setTimeout(function () { load(widget); }, 1000);
+        }
+      };
       doc.head.appendChild(script);
     });
   }
