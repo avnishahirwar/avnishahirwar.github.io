@@ -55,6 +55,23 @@ test('daily editorial posts have unique metadata, one H1 and transparent disclos
   assert.equal(new Set(titles).size, titles.length, 'the two daily posts have distinct titles');
 });
 
+test('daily guides and e^x calculator use the shared production-host analytics gate', () => {
+  const pages = [
+    'blog/daily/2026-12-01-morning.html',
+    'blog/daily/2026-12-01-evening.html',
+    'calculators/e-calculator-ex-e-raised-to-power-of-x.html'
+  ];
+  for (const file of pages) {
+    const html = read(file);
+    assert.ok(html.includes('/assets/site-shell.js'), file + ' loads the shared site shell');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'), file + ' does not load GA4 outside the shared host gate');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), file + ' does not configure GA4 locally');
+  }
+  const shell = read('assets/site-shell.js');
+  assert.ok(shell.includes("isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes"));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost'));
+});
+
 test('distance converter is indexable, validates non-negative input and explains its factor', () => {
   const html = read('calculators/distance-converter.html');
   const additions = JSON.parse(read('assets/calculator-search-index-additions.json'));
