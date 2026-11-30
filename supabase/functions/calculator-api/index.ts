@@ -371,7 +371,7 @@ Deno.serve(async (req: Request) => {
       return reply({ error: error instanceof Error ? error.message : "Invalid calculator inputs.", code: "INVALID_INPUT", calculator }, 400);
     }
     if (!anonymous) await admin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", keyRow.id);
-    await finalize(admin, usageId, 200, started);
+    if (!anonymous) await finalize(admin, usageId, 200, started);
     return reply({
       ok: true, calculator, result,
       usage: {
