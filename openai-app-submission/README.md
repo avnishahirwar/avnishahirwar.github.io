@@ -16,13 +16,13 @@
 
 - `plugin.json`: portable plugin manifest and initial directory metadata draft.
 - `mcp.json`: production remote MCP endpoint configuration.
-- `review-test-cases.json`: exactly five positive and three negative case drafts.
+- `review-test-cases.json`: exactly five positive and three negative case drafts, each with a description and expected behavior.
 
 ## Public listing copy
 
 **Name:** Friendly Calculator
 
-**Short description:** Free calculators for finance, tax, salary, business and everyday maths.
+**Short description:** Free finance & tax calculators
 
 **Long description:** Calculate estimates with Friendly Calculator's free tools. Discover supported calculators, run calculations from ChatGPT, and review the formulas, assumptions and limitations. The current MCP integration exposes 20 calculator operations. Results are estimates, not professional financial, tax, legal or medical advice.
 
@@ -33,6 +33,10 @@
 **Terms:** https://friendlycalculator.in/calculator/terms.html
 
 **Support:** https://friendlycalculator.in/calculator/contact.html
+
+## Release notes
+
+Initial public ChatGPT app submission draft. Provides calculator discovery and calculation through the Friendly Calculator remote MCP server. Anonymous access is limited to 10 calculations per client IP per UTC day and 5 calculation requests per minute; shared public IPs share these limits. No user content is created, edited or deleted.
 
 ## Tool annotation rationale
 
@@ -48,7 +52,7 @@
 5. After the portal provides the exact challenge URL/token, implement and verify the required plain-text challenge response on the specified host. This has not been implemented because the token and exact challenge host are not yet available.
 6. Wait for the portal's MCP tool scan. Resolve all required findings and confirm both tools are discovered with the expected annotations.
 7. Run the five positive and three negative cases against the connected app. The cases in `review-test-cases.json` are drafts, not yet reviewer-executed results.
-8. Record a reviewer-accessible walkthrough video demonstrating the positive and negative scenarios, then add its real URL as `review.demo_recording_url` in `plugin.json`. No video URL is fabricated here.
+8. Record a reviewer-accessible walkthrough video demonstrating the positive and negative scenarios, then follow the current portal's supported field for its URL. No video URL is fabricated here.
 9. Review country availability, support details, listing metadata and required policy attestations. The authorised publisher must personally accept applicable attestations and submit the draft for review.
 10. OpenAI review and publication are external decisions. Do not describe the app as published until the directory listing is visible.
 
