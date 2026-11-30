@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   validate:
-    name: Official agy strict validation
+    name: Official agy validation and local install
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -31,8 +31,14 @@ jobs:
           curl -fsSL https://antigravity.google/cli/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Verify CLI and validate plugin
+      - name: Strictly validate plugin package
         shell: bash
         run: |
           agy --version
           agy plugin validate --strict ./integrations/antigravity/friendly-calculator
+
+      - name: Install plugin locally and verify discovery
+        shell: bash
+        run: |
+          agy plugin install ./integrations/antigravity/friendly-calculator
+          agy plugin list --json
