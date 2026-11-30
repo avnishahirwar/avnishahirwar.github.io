@@ -394,3 +394,33 @@ html[data-fc-theme="dark"] body main.wrap details{
   background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
 }
 html[data-fc-theme="dark"] body main.wrap details summary{color:#d5e0eb!important}
+
+
+/* Keep the Footer Settings control tappable above the separate fixed Assistant
+   launcher when either overlaps the viewport near the bottom of a small screen. */
+body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+  position:relative!important;
+  z-index:10002!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  padding:9px 13px!important;
+  margin:2px!important;
+  border:1px solid #b6d2e7!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#286fa9!important;
+  box-shadow:0 3px 12px rgba(54,112,164,.10)!important;
+  font:700 .86rem/1.25 system-ui,sans-serif!important;
+  white-space:nowrap!important;
+  touch-action:manipulation;
+}
+body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link:hover{
+  background:#f1f7fd!important;color:#174f80!important;border-color:#8bb8dd!important;
+}
+html[data-fc-theme="dark"] body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+  background:#142235!important;color:#91c8ff!important;border-color:#52657a!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.22)!important;
+}
