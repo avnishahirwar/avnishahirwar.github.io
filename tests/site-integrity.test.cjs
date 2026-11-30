@@ -2522,3 +2522,18 @@ test('homepage header preserves the complete language fallback and safe mobile n
   assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-top-row>.fc-global-links{'), 'The specific homepage navigation hide rule must also be gated by successful shell initialization.');
   assert.ok(shellCss.includes('.fc-top-row>.fc-global-links.fc-nav-open{') && shellCss.includes('display:flex!important;'),'The open-state rule must remain able to reveal the navigation.');
 });
+
+test('homepage reserves final compact intro typography before the top-20 stylesheet loads',()=>{
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const top20=fs.readFileSync(path.join(root,'assets/home-top20.css'),'utf8');
+  const compactRules=[
+    'body .home-intro{padding:14px 0 12px!important}',
+    'body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}',
+    'body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}',
+    'body .home-intro .home-partnership-cta span{display:none}'
+  ];
+  for(const rule of compactRules){
+    assert.ok(homepage.includes(rule),'critical inline CSS reserves: '+rule);
+    assert.ok(top20.includes(rule),'deferred stylesheet must match the initial critical rule: '+rule);
+  }
+});
