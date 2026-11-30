@@ -2504,3 +2504,11 @@ test('Acre to Are converter documents exact factors, regional-unit limits and so
  assert.match(html,/bigha, biswa, katha, guntha, kanal or marla/);
  assert.match(logic,/"acre-to-are-conversion":\{fields:\[\["acres","Area \(acres\)",1\]\],calc:v=>v\.acres<0\?\[\]:\[\["Area in ares",v\.acres\*40\.468564224,"ares"\],\["Area in hectares",v\.acres\*0\.40468564224,"hectares"\],\["Area in square metres",v\.acres\*4046\.8564224,"m²"\]\]\}/);
 });
+
+test('calculator directory workflow validates search-index additions on pull requests',()=>{
+  const workflow=fs.readFileSync(path.join(root,'.github/workflows/generate-site-directory.yml'),'utf8');
+  const pushPaths=workflow.split('  push:')[1]?.split('  pull_request:')[0]||'';
+  const pullRequestPaths=workflow.split('  pull_request:')[1]?.split('  workflow_dispatch:')[0]||'';
+  assert.match(pushPaths,/assets\/calculator-search-index-additions\.json/,'main updates must regenerate the directory when search additions change');
+  assert.match(pullRequestPaths,/assets\/calculator-search-index-additions\.json/,'PRs must validate additions-only directory changes before merge');
+});

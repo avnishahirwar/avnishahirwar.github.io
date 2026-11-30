@@ -1,0 +1,120 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+
+const posts = [
+  {
+    file: 'blog/daily/2026-11-30-morning.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-11-30-morning.html',
+    required: ['MoneyHelper', 'FCA Handbook', '£180,000', '£12,337.95', 'AI-assisted article; not independently reviewed by a human editor']
+  },
+  {
+    file: 'blog/daily/2026-11-30-evening.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
+    required: ['1.609344', '0.621371192237334', '3.106856', 'NIST Handbook 44 (2026)', 'AI-assisted article; not independently reviewed by a human editor']
+  }
+];
+
+test('daily editorial posts have unique metadata, one H1 and transparent disclosures', () => {
+  const titles = [];
+  for (const post of posts) {
+    const html = read(post.file);
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+    assert.ok(title, post.file + ' has a title');
+    titles.push(title);
+    assert.match(html, /<meta name="description" content="[^"]{80,160}">/i, post.file + ' has a concise description');
+    assert.ok(html.includes('<link rel="canonical" href="' + post.canonical + '">'), post.file + ' has a self-canonical');
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, post.file + ' has exactly one H1');
+    assert.match(html, /"@type":"Article"/, post.file + ' has Article structured data');
+    assert.match(html, /<meta name="twitter:image:alt" content="[^"]+">/i, post.file + ' has descriptive Twitter image alt text');
+    assert.match(html, /"datePublished":"2026-11-30"/, post.file + ' has a publication date');
+    assert.match(html, /"dateModified":"2026-11-30"/, post.file + ' has an update date');
+    assert.match(html, /AI-assisted article; not independently reviewed by a human editor/);
+    for (const phrase of post.required) {
+      assert.ok(html.includes(phrase), post.file + ' contains required source/example/disclosure text: ' + phrase);
+    }
+  }
+  assert.equal(new Set(titles).size, titles.length, 'the two daily posts have distinct titles');
+});
+
+test('distance converter is indexable, validates non-negative input and explains its factor', () => {
+  const html = read('calculators/distance-converter.html');
+  const additions = JSON.parse(read('assets/calculator-search-index-additions.json'));
+  const entry = additions.find(item => item.url === '/calculators/distance-converter.html');
+  assert.ok(entry && entry.keywords.includes('distance converter'), 'search index includes the directory page-name phrase');
+  const directory = read('calculator/site-directory.html');
+  const card = directory.match(/<a class="card" href="\/calculators\/distance-converter\.html" data-search="([^"]+)"/);
+  assert.ok(card && card[1].includes('distance converter'), 'directory search data contains the phrase users type');
+  assert.match(html, /<meta name="robots" content="index,follow/i);
+  assert.doesNotMatch(html, /<meta\b[^>]*name=["']robots["'][^>]*noindex/i);
+  assert.match(html, /0\.621371192237334/);
+  assert.match(html, /NIST Handbook 44 \(2026\)/);
+  assert.match(html, /NIST\.HB\.44-2026\.pdf/);
+  assert.match(html, /<meta name="twitter:image:alt" content="[^"]+">/i);
+  assert.match(html, /min="0"/);
+  assert.match(html, /x < 0|x<0/);
+  assert.equal((html.match(/<h1\b/gi) || []).length, 1);
+});
+
+test('calculator pages and blog index discover both daily guides', () => {
+  const index = read('blog/index.html');
+  assert.match(index, /daily\/2026-11-30-morning\.html/);
+  assert.match(index, /daily\/2026-11-30-evening\.html/);
+  const mortgage = read('international/uk-mortgage-overpayment-calculator.html');
+  assert.match(mortgage, /daily\/2026-11-30-morning\.html/);
+  const distance = read('calculators/distance-converter.html');
+  assert.match(distance, /daily\/2026-11-30-evening\.html/);
+});
+
+test('every published mortgage table value matches the calculator model', () => {
+  const calculator = require('../assets/uk-mortgage-overpayment-calculator.js');
+  const html = read('blog/daily/2026-11-30-morning.html');
+  const base = { principal: 180000, annualRate: 4.25, termYears: 18 };
+  const monthlyText = html.match(/scheduled payment is about £([\d,]+\.\d{2}) per month/i);
+  assert.ok(monthlyText, 'article states the scheduled monthly payment');
+  const noOverpayment = calculator.compare({ ...base, extraMonthly: 0, oneTime: 0 });
+  const parseMoney = value => Number(value.replace(/[£,]/g, ''));
+  const parseMonths = value => {
+    const years = Number((value.match(/(\d+)\s+years?/) || [])[1] || 0);
+    const months = Number((value.match(/(\d+)\s+months?/) || [])[1] || 0);
+    return years * 12 + months;
+  };
+  assert.ok(Math.abs(parseMoney(monthlyText[1]) - noOverpayment.scheduledMonthlyPayment) < 0.01);
+
+  const cases = [
+    { label: 'No overpayment', extraMonthly: 0, oneTime: 0 },
+    { label: '£100 extra each month', extraMonthly: 100, oneTime: 0 },
+    { label: '£3,000 one-off payment', extraMonthly: 0, oneTime: 3000 },
+    { label: '£100 monthly extra plus £3,000 one-off', extraMonthly: 100, oneTime: 3000 }
+  ];
+  const tableHeader = html.match(/<thead><tr>([\s\S]*?)<\/tr><\/thead>/i);
+  assert.ok(tableHeader, 'article includes a labelled scenario table');
+  const headerLabels = [...tableHeader[1].matchAll(/<th[^>]*>([^<]+)<\/th>/gi)].map(match => match[1].trim());
+  assert.deepEqual(headerLabels, ['Scenario', 'Estimated payoff time', 'Total interest', 'Interest saved vs no overpayment'], 'published columns match the model fields');
+  const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>£([\d,]+\.\d{2})<\/td><td>£([\d,]+\.\d{2})<\/td><\/tr>/g)];
+  assert.equal(rows.length, cases.length, 'article publishes all four modelled scenarios');
+
+  for (let i = 0; i < cases.length; i++) {
+    const row = rows[i];
+    const scenario = cases[i];
+    assert.equal(row[1], scenario.label, 'article scenario label matches its model input');
+    const result = calculator.compare({ ...base, extraMonthly: scenario.extraMonthly, oneTime: scenario.oneTime });
+    assert.equal(parseMonths(row[2]), result.monthsWithOverpayment, scenario.label + ' payoff duration matches');
+    assert.ok(Math.abs(parseMoney(row[3]) - result.interestWithOverpayment) < 0.01, scenario.label + ' total interest matches');
+    assert.ok(Math.abs(parseMoney(row[4]) - result.interestSaved) < 0.01, scenario.label + ' interest saved matches');
+  }
+});
+test('generated sitemap contains the new indexable editorial and calculator URLs', () => {
+  const sitemap = read('sitemap.xml');
+  for (const url of [
+    'https://friendlycalculator.in/blog/daily/2026-11-30-morning.html',
+    'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
+    'https://friendlycalculator.in/calculators/distance-converter.html'
+  ]) {
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap includes ' + url);
+  }
+});
