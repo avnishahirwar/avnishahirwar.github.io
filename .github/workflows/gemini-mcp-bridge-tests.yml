@@ -5,6 +5,8 @@ on:
     paths:
       - "workers/gemini-mcp-bridge/**"
       - "supabase/functions/friendly-calculator-mcp/index.ts"
+      - "functions/_middleware.js"
+      - "workers/gemini-mcp-bridge/test/pages-middleware.test.mjs"
       - ".github/workflows/gemini-mcp-bridge-tests.yml"
 
 permissions:
