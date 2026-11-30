@@ -89,6 +89,16 @@ test('About page explains available, indexable and international calculator coun
   assert.equal(sections.length, 20);
 });
 
+test('English and Hindi About pages use matching available and indexable catalogue counts', () => {
+  const english = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const hindi = fs.readFileSync(path.join(root, 'hi/calculator/about.html'), 'utf8');
+  const stats = catalogueStats();
+  const indexable = sitemapCalculatorUrls().length;
+  const summary = `It includes ${stats.core.toLocaleString('en-US')} available core calculator pages and ${stats.international.toLocaleString('en-US')} international calculator entries (${stats.total.toLocaleString('en-US')} available pages in total). The curated directory lists ${indexable.toLocaleString('en-US')} canonical, indexable calculator pages.`;
+  assert.ok(english.includes(summary), 'English About page should explain available and indexable counts');
+  assert.ok(hindi.includes(summary), 'Hindi About page should use the same current count distinction');
+});
+
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
   const {total} = transformedFiles();
   const staleCount = total - 1;
