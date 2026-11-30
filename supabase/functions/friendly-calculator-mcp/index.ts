@@ -39,6 +39,18 @@ app.use("*", cors({
   allowHeaders: ["Content-Type"]
 }));
 
+// Glama appends /.well-known/glama.json to the exact MCP endpoint URL.
+// Handle the proof suffix at the outer function router before the MCP sub-app mount.
+app.use("*", async (c, next) => {
+  if (c.req.method === "GET" && c.req.path.endsWith("/mcp/.well-known/glama.json")) {
+    return c.json({
+      "$schema": "https://glama.ai/mcp/schemas/connector.json",
+      "claim": "glama_claim_U2YTijKnvtRZm4Ogq7pyOWBS9yKBDHg8"
+    });
+  }
+  await next();
+});
+
 mcpApp.use("*", cors({
   origin: "*",
   allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
