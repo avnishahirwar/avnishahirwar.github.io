@@ -25,6 +25,8 @@ jobs:
         run: node --test tests/homepage-lazy-widgets.test.cjs
       - name: Run landed cost calculator regression tests
         run: node --test tests/landed-cost-calculator.test.cjs
+      - name: Run India Top 20 homepage calculator tests
+        run: node --test tests/home-top20.test.cjs
       - name: Run worldwide Top 20 homepage calculator tests
         run: node --test tests/world-top20.test.cjs
       - name: Run calculator regression tests
