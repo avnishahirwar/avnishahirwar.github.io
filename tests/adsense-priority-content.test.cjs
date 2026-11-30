@@ -64,3 +64,25 @@ test('Accuracy Calculator explains its count-based metric with a reproducible wo
   assert.deepEqual(faqData(html, 'Accuracy Calculator'), visibleFaqs(html));
   assert.equal(visibleFaqs(html).length, 5);
 });
+
+
+test('Lumpsum Investment Calculator explains its fixed-rate compounding model and assumptions', () => {
+  const html = read('calculators/lumpsum-investment-calculator.html');
+  assert.ok(html.includes('rel="canonical" href="https://friendlycalculator.in/calculators/lumpsum-investment-calculator.html"'));
+  assert.ok(html.includes('name="robots" content="index,follow,max-image-preview:large"'));
+  assert.ok(html.includes('id="calcForm"'));
+  assert.ok(html.includes('id="principal"'));
+  assert.ok(html.includes('id="rate"'));
+  assert.ok(html.includes('id="years"'));
+  assert.ok(html.includes('id="frequency" name="frequency" type="number" min="1" step="1"'));
+  assert.ok(html.includes('FV = P × (1 + r/n)'));
+  assert.ok(html.includes('₹2,59,374.25'));
+  assert.ok(html.includes('₹1,59,374.25'));
+  assert.ok(html.includes('Compounding periods per year must be a positive whole number'));
+  assert.ok(html.includes('investor.sebi.gov.in'));
+  assert.ok(html.includes('amfiindia.com/investor/knowledge-center-info?zoneName=riskInMutualFunds'));
+  assert.ok(html.includes('does not model recurring monthly contributions'));
+  assert.ok(html.includes('mutual fund returns are not guaranteed'));
+  assert.deepEqual(faqData(html, 'Lumpsum Investment Calculator'), visibleFaqs(html));
+  assert.equal(visibleFaqs(html).length, 5);
+});
