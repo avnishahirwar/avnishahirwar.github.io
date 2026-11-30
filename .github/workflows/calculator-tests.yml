@@ -18,6 +18,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run Simplified Chinese localization regression tests
+        run: node --test tests/mandarin-localization.test.cjs
       - name: Build the complete published calculator catalogue
         run: node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
       - name: Run calculator search matcher regression tests
