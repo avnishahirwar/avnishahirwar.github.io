@@ -86,7 +86,7 @@ Put price = K·e^(−rT)·N(−d₂) − S·N(−d₁)
 </tbody></table>
 <p>Here S is the spot price, K the strike, σ the annual implied volatility as a decimal, T the time to expiry in years, r the annual risk-free rate as a decimal, N(·) the standard normal cumulative distribution and n(·) the standard normal density. Theta is divided by 365 and vega and rho are scaled per 1% in the displayed results.</p>
 <h3>Worked example</h3>
-<p>Take S = 100, K = 100, σ = 20%, T = 90 days (0.2466 years) and r = 6%. Then d₁ = [0 + (0.06 + 0.02)·0.2466] / (0.2·0.4966) ≈ 0.1986 and d₂ ≈ 0.1986 − 0.0993 ≈ 0.0993. With N(d₁) ≈ 0.5787 and N(d₂) ≈ 0.5395, the call price ≈ 100·0.5787 − 100·e^(−0.0148)·0.5395 ≈ 4.71. The put, by put-call parity (C − P = S − K·e^(−rT)), is worth about 2.51. Try these numbers above and compare.</p></section>
+<p>Take S = 100, K = 100, σ = 20%, T = 90 days (0.2466 years) and r = 6%. Then d₁ = [0 + (0.06 + 0.02)·0.2466] / (0.2·0.4966) ≈ 0.1988 and d₂ ≈ 0.1988 − 0.0993 ≈ 0.0995. With N(0.1988) ≈ 0.5788 and N(0.0995) ≈ 0.5396, the call price ≈ 100·0.5788 − 100·e^(−0.0148)·0.5396 ≈ 5.01. The put, by put-call parity, is worth about 3.54. Try these numbers above and compare.</p></section>
 
 <section class="panel"><h2>How was this calculation performed?</h2>
 <p>This section updates with your own inputs so you can verify every step:</p>
@@ -122,9 +122,7 @@ r value.</p></details>
 <ul>
 <li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — option price only, with more detail on the model.</li>
 <li><a href="/calculators/call-option-calculator.html">Call Option Calculator</a> — payoff and profit at expiry.</li>
-<li><a href="/calculators/options-profit-calculator.html">Options Profit Calculator</a> — P&L scenarios at different expiry prices.</li>
 <li><a href="/calculators/brokerage-calculator.html">Brokerage Calculator</a> — all-in costs per trade.</li>
-<li><a href="/calculators/implied-volatility-calculator.html">Implied Volatility Calculator</a> — back out σ from a market premium.</li>
 </ul></section>
 
 <p class="foot">Founded by <a href="/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
