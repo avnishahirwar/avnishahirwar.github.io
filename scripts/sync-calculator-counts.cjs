@@ -98,6 +98,10 @@ function sectionCardCounts(html) {
 function updateDirectoryCounters(html, total) {
   const counts = sectionCardCounts(html);
   const groupedTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const directoryIntro = `This curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator pages across ${counts.size} categories. The full site search includes ${total.toLocaleString('en-US')} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  const currentIntroPattern = /This curated directory lists [\d,]+ canonical, indexable calculator pages across [\d,]+ categories\. The full site search includes [\d,]+ available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review\./gi;
+  html = html.replace(currentIntroPattern, directoryIntro);
+  html = html.replace(/Browse calculator tools, business services and website information from one organized directory\./gi, directoryIntro);
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
@@ -141,8 +145,9 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
   html = html.replace(/(Search\s+all\s+)[\d,]+(\s+calculator\s+entries)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(All\s+\d+\s+categories\s+·\s+)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${core.toLocaleString('en-US')}${b}`);
   html = html.replace(/(Total\s+catalogue:\s*)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
-  html = html.replace(/Search the full calculator catalogue or choose a category below\.\s*Total catalogue:\s*[\d,]+\s+calculators?\./i,
-    `Search all ${formatted} available calculator pages. Browse ${indexableFormatted} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`);
+  const homepageStatus = `Search all ${formatted} available calculator pages. Browse ${indexableFormatted} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  html = html.replace(/Search the full calculator catalogue or choose a category below\.\s*Total catalogue:\s*[\d,]+\s+calculators?\./i, homepageStatus);
+  html = html.replace(/Search all [\d,]+ available calculator pages\. Browse [\d,]+ indexable calculators in the categories below\. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review\./gi, homepageStatus);
   if (categoryCounts) {
     for (const [id, count] of categoryCounts) {
       const re = new RegExp(`(<a\\b[^>]*href="/calculator/site-directory\\.html#${id}"[^>]*>[\\s\\S]*?<span>)[\\d,]+(\\s+calculators?<\\/span>)`, 'i');
@@ -160,6 +165,12 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
     (_, a, b) => a + coreFormatted + b.replace(/ sitemap/, ''));
   html = html.replace(/([\d,]+)(\s+core catalogue entries are indexed for search)/i,
     () => coreFormatted + ' core catalogue entries are available in on-site search');
+  html = html.replace(/[\d,]+\s+core catalogue entries are available in on-site search/gi,
+    coreFormatted + ' core catalogue entries are available in on-site search');
+  html = html.replace(/\([\d,]+ calculator pages total\)/gi,
+    `(${formatted} calculator pages total)`);
+  html = html.replace(/[\d,]+ available calculator pages in on-site search/gi,
+    formatted + ' available calculator pages in on-site search');
   html = html.replace(/[\d,]+ public calculator pages, including international tools/gi,
     `${coreFormatted} public calculators in the core catalogue plus ${internationalFormatted} international calculators (${formatted} calculator pages total)`);
   // About lists the full available catalogue; the sitemap-backed directory lists indexable routes only.
