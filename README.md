@@ -31,7 +31,7 @@ For clients that support remote Streamable HTTP MCP servers, add this configurat
 }
 ```
 
-The server currently exposes public tool discovery. Anonymous calculation access is temporarily awaiting completion of the production signing-secret configuration and live verification; do not assume that no-key `calculate` calls are available until the MCP documentation reports that check as passed. Client configuration and remote MCP support vary by product.
+The production health endpoint currently reports anonymous calculations as available: up to 10 calculations per client per UTC day and 5 requests per minute, without an API key. API-key callers use the existing account quota and rate limits. Client configuration and remote MCP support vary by product; see the MCP server documentation for current connection and security details.
 
 ## Project structure
 
