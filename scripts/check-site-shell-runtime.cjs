@@ -113,7 +113,7 @@ const expression = [
   '  documentWidth: document.documentElement.scrollWidth,',
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
-  '  shellCssLoaded, stylesheetHrefs',
+  '  shellCssLoaded, primeCssLoaded, stylesheetHrefs',
   ' };',
   '})()'
 ].join('\n');
