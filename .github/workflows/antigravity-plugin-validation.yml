@@ -1,0 +1,38 @@
+name: Antigravity plugin validation
+
+on:
+  pull_request:
+    paths:
+      - "integrations/antigravity/friendly-calculator/**"
+      - ".github/workflows/antigravity-plugin-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "integrations/antigravity/friendly-calculator/**"
+      - ".github/workflows/antigravity-plugin-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Official agy strict validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install official Antigravity CLI
+        shell: bash
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify CLI and validate plugin
+        shell: bash
+        run: |
+          agy --version
+          agy plugin validate --strict ./integrations/antigravity/friendly-calculator
