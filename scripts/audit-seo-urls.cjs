@@ -48,6 +48,7 @@ function auditSite(root) {
   const entries = collectSitemapUrls(root);
   const redirects = readRedirects(root);
   const issues = [];
+  const warnings = [];
   const seenInSitemap = new Map();
   const seenPaths = new Map();
   const rootCalculatorEntries = entries.filter(({ url }) =>
@@ -115,7 +116,7 @@ function auditSite(root) {
   for (const redirect of redirectBySource.values()) {
     if (redirect.status !== '301' && redirect.status !== '308') continue;
     const next = redirectBySource.get(redirect.to);
-    if (next) issues.push({ type: 'redirect-chain', from: redirect.from, to: redirect.to, next: next.to });
+    if (next) warnings.push({ type: 'redirect-chain', from: redirect.from, to: redirect.to, next: next.to });
   }
 
   return {
@@ -128,9 +129,11 @@ function auditSite(root) {
       rootCalculatorUrls: calculatorEntries.length,
       uniqueRootCalculatorPaths: calculatorEntries.length,
       redirectRules: redirects.length,
-      issues: issues.length
+      issues: issues.length,
+      warnings: warnings.length
     },
-    issues
+    issues,
+    warnings
   };
 }
 
