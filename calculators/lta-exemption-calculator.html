@@ -162,43 +162,7 @@
 </section>
 </main>
 <footer class="fc-global-footer"><div class="fc-global-footer-inner"><a href="/calculator/about.html">About</a><a href="/calculator/methodology.html">Methodology</a><a href="/calculator/contact.html">Contact</a><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/disclaimer.html">Disclaimer</a><a href="/calculator/site-directory.html">All pages</a></div></footer>
-<script>
-(()=>{'use strict';
-const form=document.getElementById('lta-form');
-const result=document.getElementById('result');
-const error=document.getElementById('error');
-const money=value=>'₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value);
-form.addEventListener('submit',event=>{
- event.preventDefault();
- error.textContent='';
- const regime=document.getElementById('regime').value;
- const lta=Number(document.getElementById('lta').value);
- const actual=Number(document.getElementById('actual').value);
- const ceiling=Number(document.getElementById('ceiling').value);
- const used=Number(document.getElementById('used').value);
- const carry=document.getElementById('carry').value==='yes';
- const india=document.getElementById('india').checked;
- const completed=document.getElementById('completed').checked;
- const employer=document.getElementById('employer').checked;
- if([lta,actual,ceiling].some(value=>!Number.isFinite(value)||value<0)||!Number.isInteger(used)||used<0||used>2){
-  result.hidden=true;error.textContent='Enter valid non-negative amounts and a journey count from 0 to 2.';return;
- }
- let reason='';
- if(regime==='new')reason='The new tax regime does not allow this exemption.';
- else if(!india)reason='Only qualifying travel within India is covered.';
- else if(!completed)reason='The journey must actually be performed and fare incurred.';
- else if(!employer)reason='The concession or assistance must be provided by an employer or former employer.';
- else if(used>=2&&!carry)reason='Two journeys have already been claimed in the current block and no eligible carry-over was declared.';
- const eligible=!reason;
- const exempt=eligible?Math.min(lta,actual,ceiling):0;
- const taxable=Math.max(0,lta-exempt);
- const blockTreatment=used<2?'This journey uses one of the two journeys in the 2026–2029 block.':'This journey is treated as the declared carry-over from the preceding block; verify that it is the first calendar year of the succeeding block and that the previous block entitlement was unused.';
- result.innerHTML='<h3>Your estimate</h3><div class="result-grid"><div class="result-item"><span>Estimated LTA exemption</span><strong>'+money(exempt)+'</strong></div><div class="result-item"><span>Unexempted LTA balance</span><strong>'+money(taxable)+'</strong></div><div class="result-item"><span>Eligible LTA received</span><strong>'+money(lta)+'</strong></div><div class="result-item"><span>Fare ceiling applied</span><strong>'+money(ceiling)+'</strong></div></div><p><strong>Eligibility:</strong> '+(eligible?'Inputs indicate a potentially eligible journey.':'Not eligible based on the selected inputs.')+'</p>'+(reason?'<p role="status">'+reason+'</p>':'<p>'+blockTreatment+'</p>')+'<p class="muted">Exemption is the lowest of the allowance, actual qualifying fare and admissible fare ceiling. This is not a tax-saving or tax-liability calculation.</p>';
- result.hidden=false;
-});
-form.addEventListener('reset',()=>{result.hidden=true;error.textContent='';});
-})();
-</script>
+<script src="/assets/lta-exemption-calculator.js" defer></script>
 <script src="/assets/site-shell.js" defer></script>
 <script src="/assets/site-chrome.js?v=1" defer></script>
 </body>
