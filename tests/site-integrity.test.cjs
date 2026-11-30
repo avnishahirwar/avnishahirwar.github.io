@@ -340,6 +340,8 @@ test('calculator directory exposes its curated core catalogue and keeps business
   const section = directory.slice(services, directory.indexOf('</section>', services));
   assert.equal((section.match(/class="card"/g) || []).length, 4);
   assert.ok(!directory.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'));
+  assert.match(directory, /section\\.section\\.calculator-category\\{content-visibility:auto;contain-intrinsic-size:auto 1600px\\}/,
+    'Long category sections should defer off-screen rendering while reserving layout space.');
 });
 
 test('shared shell routes homepage calculator hash links to the current tool', () => {
