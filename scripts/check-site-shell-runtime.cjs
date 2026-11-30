@@ -12,7 +12,11 @@ const PAGES = [
   ['tax-category', '/calculator/tax'],
   ['finance-category', '/calculator/finance-calculators.html'],
   ['mortgage', '/calculators/mortgage-calculator.html'],
-  ['worldwide-mortgage', '/international/global-mortgage-calculator.html']
+  ['worldwide-mortgage', '/international/global-mortgage-calculator.html'],
+  ['blog', '/blog/'],
+  ['site-directory', '/calculator/site-directory.html'],
+  ['learning-center', '/calculator/calculator-learning-center.html'],
+  ['methodology', '/calculator/methodology.html']
 ];
 
 const chrome = spawn('google-chrome', [
@@ -103,6 +107,8 @@ const expression = [
   '  settingsBorderRadius: settingsStyle && settingsStyle.borderRadius,',
   '  mortgageResultBackground: mortgageResultStyle && mortgageResultStyle.backgroundColor,',
   '  mortgageResultColor: mortgageResultStyle && mortgageResultStyle.color,',
+  '  viewportWidth: document.documentElement.clientWidth,',
+  '  documentWidth: document.documentElement.scrollWidth,'
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
   '  shellCssLoaded, stylesheetHrefs',
@@ -110,7 +116,8 @@ const expression = [
   '})()'
 ].join('\n');
 
-const inspectPage = async (name, path) => {
+const inspectPage = async (name, path, width) => {
+  await cdp('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true });
   await cdp('Page.navigate', { url: new URL(path, ORIGIN).href });
   let result;
   try {
@@ -136,6 +143,7 @@ const inspectPage = async (name, path) => {
   assert.equal(result.settingsInFooter, true, name + ': Settings trigger is in Footer');
   assert.equal(result.settingsLastInFooter, true, name + ': Settings is the final Footer navigation item');
   assert.equal(result.brandTextColor, 'rgb(245, 247, 250)', name + ': Friendly brand word remains readable on the navy Header');
+  assert.ok(result.documentWidth <= result.viewportWidth + 2, name + ': no horizontal page overflow at ' + width + 'px');
   assert.equal(result.settingsBackground, 'rgba(0, 0, 0, 0)', name + ': Settings uses a normal transparent navigation surface');
   assert.equal(result.settingsBorderRadius, '8px', name + ': Settings matches the ordinary navigation corner radius');
   if (path.includes('mortgage-calculator')) {
@@ -181,7 +189,9 @@ const inspectPage = async (name, path) => {
 
     await cdp('Page.enable');
     await cdp('Runtime.enable');
-    for (const [name, path] of PAGES) await inspectPage(name, path);
+    for (const [name, path] of PAGES) {
+      for (const width of [390, 320]) await inspectPage(name + '-' + width, path, width);
+    }
     process.stdout.write('PASS all representative pages share the same Header, Footer and Settings dock.\n');
   } catch (error) {
     process.stderr.write((error && error.stack) || String(error));
