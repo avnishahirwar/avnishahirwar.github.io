@@ -21,6 +21,8 @@ jobs:
         run: node scripts/merge-search-index.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
       - name: Run calculator search matcher regression tests
         run: node --test tests/search-matcher-acronyms.test.cjs
+      - name: Run homepage lazy-widget loading regression tests
+        run: node --test tests/homepage-lazy-widgets.test.cjs
       - name: Run landed cost calculator regression tests
         run: node --test tests/landed-cost-calculator.test.cjs
       - name: Run worldwide Top 20 homepage calculator tests
