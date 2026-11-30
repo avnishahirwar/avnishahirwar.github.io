@@ -17,11 +17,20 @@ The current MCP server exposes exactly 20 API-enabled operations:
 
 This is a limited API/MCP subset, not the full Friendly Calculator website catalogue. Ask the MCP server for the current list before assuming an operation is supported.
 
-## Install locally
+## Install on a desktop Antigravity environment
 
-1. Clone the Friendly Calculator repository:
-   `git clone https://github.com/avnishahirwar/avnishahirwar.github.io.git`
-2. Change into the repository directory.
+The Antigravity plugin must be installed in the Antigravity desktop app, CLI, or supported IDE environment. It does not install into the ChatGPT Android app.
+
+1. Install the official Antigravity CLI:
+   - macOS / Linux: `curl -fsSL https://antigravity.google/cli/install.sh | bash`
+   - Windows PowerShell: `irm https://antigravity.google/cli/install.ps1 | iex`
+2. Clone this plugin branch while the pull request is pending:
+
+   ```bash
+   git clone --branch integration/antigravity-plugin-verified-20261130 --single-branch https://github.com/avnishahirwar/avnishahirwar.github.io.git
+   cd avnishahirwar.github.io
+   ```
+
 3. Validate and install the plugin:
 
    ```bash
@@ -31,6 +40,8 @@ This is a limited API/MCP subset, not the full Friendly Calculator website catal
    ```
 
 4. In Antigravity, open **Customizations → Installed**, enable Friendly Calculator if needed, and test the suggested prompts.
+
+After this PR is merged, use the default `main` branch instead of the feature branch when cloning.
 
 Official Antigravity references:
 - [Build plugins](https://antigravity.google/docs/build-plugins)
