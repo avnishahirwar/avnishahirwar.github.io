@@ -1191,7 +1191,12 @@ if(isCalculatorRoute&&main){
 // WebApplication is a schema.org subtype of SoftwareApplication. Do not invent ratings or reviews.
 function getCalculatorSchemaPageContext(){
   const pathname=window.location.pathname;
-  if(!pathname.toLowerCase().includes('/calculators/')||!pathname.toLowerCase().endsWith('.html'))return null;
+  const normalizedPath=pathname.toLowerCase();
+  const isCoreCalculatorRoute=normalizedPath.includes('/calculators/')&&normalizedPath.endsWith('.html');
+  // International tools live in /international/ rather than /calculators/ but are still calculator pages.
+  const isInternationalCalculatorRoute=normalizedPath.startsWith('/international/')&&
+    normalizedPath.endsWith('.html')&&normalizedPath.includes('calculator');
+  if(!isCoreCalculatorRoute&&!isInternationalCalculatorRoute)return null;
   const directives=[...document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')]
     .map(node=>String(node.content||''));
   if(directives.some(value=>/\bnoindex\b/i.test(value)))return null;
