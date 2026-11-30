@@ -243,4 +243,4 @@ if (require.main === module) {
     ? `Calculator counts are synchronized: ${total.toLocaleString('en-US')} catalog calculators across ${checked} public count surfaces.`
     : `Synchronized ${total.toLocaleString('en-US')} catalog calculators across ${changed.length} updated pages (${checked} checked).`);
 }
-module.exports = {catalogueCount, catalogueStats, sectionCardCounts, transformedFiles, sync, updateDirectoryCounters, updateHomepage};
+module.exports = {catalogueCount, catalogueStats, sectionCardCounts, transformedFiles, sync, updateAboutCatalogue, updateDirectoryCounters, updateGlobalText, updateHomepage};
