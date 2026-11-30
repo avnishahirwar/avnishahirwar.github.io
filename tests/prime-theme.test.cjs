@@ -18,7 +18,7 @@ test('shared shell preserves the original page styling and does not force-load t
   assert.doesNotMatch(homepage, /prime-theme\.css|data-fc-prime-theme/);
   assert.match(shellCss, /--fc-navy:#101c2c/);
   assert.match(shellCss, /--fc-shell-blue:#d8bd82/);
-  assert.match(hindiHomepage, /background:linear-gradient\\(135deg,#101c2c,#174f82\\)/);
+  assert.ok(hindiHomepage.includes('background:linear-gradient(135deg,#101c2c,#174f82)'));
   assert.match(hindiHomepage, /color:#fff;padding:48px 0/);
 });
 
