@@ -60,6 +60,19 @@ test('homepage category totals match the directory sections and canonical sitema
   assert.equal(links.length, sitemapCalculatorUrls().length);
 });
 
+test('homepage and directory distinguish the full available catalogue from indexable pages', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const {sections} = directoryCategoryLinks(directory);
+  const available = catalogueCount().toLocaleString('en-US');
+  const indexable = sitemapCalculatorUrls().length.toLocaleString('en-US');
+  assert.ok(catalogueCount() >= sitemapCalculatorUrls().length, 'The full search catalogue cannot be smaller than its indexable directory');
+  const expectedHomepage = `Search all ${available} available calculator pages. Browse ${indexable} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  const expectedDirectory = `This curated directory lists ${indexable} canonical, indexable calculator pages across ${sections.length} categories. The full site search includes ${available} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  assert.ok(homepage.includes(expectedHomepage), 'Homepage must explain the full search count and the smaller indexable directory count');
+  assert.ok(directory.includes(expectedDirectory), 'Directory must explain why its indexable count differs from full site search');
+});
+
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
   const {total} = transformedFiles();
   const staleCount = total - 1;
