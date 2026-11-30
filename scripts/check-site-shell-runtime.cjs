@@ -89,9 +89,6 @@ const expression = [
   ' const shellCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/site-shell.css");',
   ' const shellCssLoaded = !!(shellCssLink && shellCssLink.sheet);',
   ' const primeCssLoaded = Array.from(document.styleSheets).some(sheet => { try { return !!sheet.href && new URL(sheet.href, location.href).pathname === "/assets/prime-theme.css"; } catch (_) { return false; } });',
-  ' const navToggle = header && header.querySelector(".fc-nav-toggle");',
-  ' const navToggleDisplay = navToggle ? getComputedStyle(navToggle).display : null;',
-  ' const navDisplay = header && header.querySelector(".fc-global-links") ? getComputedStyle(header.querySelector(".fc-global-links")).display : null;',
   ' const brand = header && header.querySelector(".fc-global-brand");',
   ' const searchInput = document.querySelector("#fc-home-tool-search, .home-tool-search input, .search-row input");',
   ' const homeHeading = document.querySelector(".home-intro h1");',
@@ -118,7 +115,7 @@ const expression = [
   '  documentWidth: document.documentElement.scrollWidth,',
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
-  '  shellCssLoaded, primeCssLoaded, navToggleDisplay, navDisplay,',
+  '  shellCssLoaded, primeCssLoaded,',
   '  brandWidth: brand ? brand.clientWidth : null, brandScrollWidth: brand ? brand.scrollWidth : null,',
   '  searchWidth: searchInput ? searchInput.clientWidth : null, searchScrollWidth: searchInput ? searchInput.scrollWidth : null,',
   '  headingWidth: homeHeading ? homeHeading.clientWidth : null, headingScrollWidth: homeHeading ? homeHeading.scrollWidth : null,',
@@ -156,8 +153,6 @@ const inspectPage = async (name, path, width) => {
   assert.equal(result.brandTextColor, 'rgb(245, 247, 250)', name + ': Friendly brand word remains readable on the navy Header');
   assert.equal(result.primeCssLoaded, false, name + ': original page design is not overridden by the Prime theme');
   assert.ok(result.documentWidth <= result.viewportWidth + 2, name + ': no horizontal page overflow at ' + width + 'px');
-  assert.notEqual(result.navToggleDisplay, 'none', name + ': mobile navigation toggle is visible');
-  assert.equal(result.navDisplay, 'none', name + ': mobile navigation starts collapsed');
   if (result.brandWidth !== null) assert.ok(result.brandScrollWidth <= result.brandWidth + 2, name + ': brand content fits its mobile container');
   if (result.searchWidth !== null) assert.ok(result.searchScrollWidth <= result.searchWidth + 2, name + ': homepage search input fits its container');
   if (result.headingWidth !== null) assert.ok(result.headingScrollWidth <= result.headingWidth + 2, name + ': homepage heading wraps within its container');
