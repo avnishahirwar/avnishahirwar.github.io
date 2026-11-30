@@ -44,8 +44,8 @@ function containsMoney(htmlFragment, amount) {
   assert.match(htmlFragment, new RegExp(amount.replace(/,/g, ',').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'expected formatted amount ' + amount);
 }
 
-assert.match(html, /<title>Salary Breakup Calculator India \| Friendly Calculator<\/title>/);
-assert.match(html, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/salary-breakup-calculator\.html"/);
+assert.match(html, /<title>Salary Breakup Calculator India – In-Hand Salary &amp; CTC<\/title>/);
+assert.match(html, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/salary-breakup-calculator\.html"/);\nconst structuredData = JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);\nconst faqSchema = structuredData['@graph'].find(item => item['@type'] === 'FAQPage');\nassert.equal(faqSchema.mainEntity.length, 7, 'FAQ schema should include all seven visible FAQs');\nassert.match(html, /Gross salary vs net salary vs CTC/);\nassert.match(html, /How to use this salary breakup calculator/);
 for (const id of requiredFields) {
   assert.match(html, new RegExp('id="' + id + '"'), 'required input ' + id + ' should exist');
 }
