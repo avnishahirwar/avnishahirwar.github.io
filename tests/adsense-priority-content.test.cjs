@@ -45,3 +45,22 @@ test('Graphing Calculator includes a reproducible quadratic table and explains i
   assert.deepEqual(faqData(html, 'Graphing Calculator'), visibleFaqs(html));
   assert.equal(visibleFaqs(html).length, 8);
 });
+
+test('Accuracy Calculator explains its count-based metric with a reproducible worked example', () => {
+  const html = read('calculators/accuracy-calculator.html');
+  assert.ok(html.includes('rel="canonical" href="https://friendlycalculator.in/calculators/accuracy-calculator.html"'));
+  assert.ok(html.includes('data-calculator="accuracy"'));
+  assert.ok(html.includes('id="fcNewCalc"'));
+  assert.ok(html.includes('assets/keyword-calculators.js'));
+  assert.ok(html.includes('assets/site-shell.js'));
+  assert.ok(html.includes('Accuracy rate (%) = (Correct results ÷ Total observations) × 100'));
+  for (const value of ['100 − 92 = 8','(92 ÷ 100) × 100 = <strong>92%</strong>','(8 ÷ 100) × 100 = <strong>8%</strong>']) {
+    assert.ok(html.includes(value), 'Missing accuracy example detail: ' + value);
+  }
+  assert.ok(html.includes('imbalanced datasets'));
+  assert.ok(html.includes('developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall'));
+  assert.ok(html.includes('nist.gov/glossary-term/36846'));
+  assert.ok(!html.includes('Enter the requested values. For lists, use the separators described in the input label.'));
+  assert.deepEqual(faqData(html, 'Accuracy Calculator'), visibleFaqs(html));
+  assert.equal(visibleFaqs(html).length, 5);
+});
