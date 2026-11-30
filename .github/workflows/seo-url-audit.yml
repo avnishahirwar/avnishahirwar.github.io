@@ -1,0 +1,50 @@
+name: SEO URL audit regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit-seo-urls.cjs"
+      - "tests/audit-seo-urls.test.cjs"
+      - ".github/workflows/seo-url-audit.yml"
+      - "sitemap*.xml"
+      - "_redirects"
+      - "calculators/*.html"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-seo-urls.cjs"
+      - "tests/audit-seo-urls.test.cjs"
+      - ".github/workflows/seo-url-audit.yml"
+      - "sitemap*.xml"
+      - "_redirects"
+      - "calculators/*.html"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-url-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  seo-url-audit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check audit script syntax
+        run: node --check scripts/audit-seo-urls.cjs
+      - name: Run SEO URL audit regression tests
+        run: node --test tests/audit-seo-urls.test.cjs
+      - name: Run full repository URL and canonical audit
+        run: node scripts/audit-seo-urls.cjs . /tmp/friendly-calculator-seo-url-audit.json
+      - name: Upload full URL audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-seo-url-audit
+          path: /tmp/friendly-calculator-seo-url-audit.json
+          if-no-files-found: ignore
