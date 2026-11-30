@@ -121,10 +121,15 @@ mcpApp.all("/mcp", async (c) => {
     }
   }
 
-  const server = new McpServer({
-    name: "friendly-calculator",
-    version: "1.0.0"
-  });
+  const server = new McpServer(
+    {
+      name: "friendly-calculator",
+      version: "1.0.0"
+    },
+    {
+      instructions: "Friendly Calculator exposes 20 API-enabled calculators, not the full website catalogue. Use list_supported_calculators to confirm an exact calculator ID when uncertain. Call calculate with that ID and validated input fields only; do not invent missing values. Results are estimates, not professional tax, financial, legal, or medical advice. Anonymous use is limited to 10 calculations per client IP per UTC day and 5 per minute; shared IPs share limits. API-key callers use their account quota."
+    }
+  );
 
   server.registerTool(
     "list_supported_calculators",

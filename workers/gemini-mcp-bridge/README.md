@@ -47,4 +47,4 @@ Run:
 npm test
 ```
 
-The local Node tests cover token serving, the unconfigured-token guard, fixed-upstream MCP request forwarding, rejected arbitrary paths and rejected HTTP methods. They do not replace live Cloudflare, DNS, TLS, CORS or Google Console tests.
+The local Node tests cover token serving, the unconfigured-token guard, fixed-upstream MCP request forwarding, rejected arbitrary paths and rejected HTTP methods. They do not replace live Cloudflare, DNS, TLS, CORS or Google Console tests. Cloudflare documents that `CF-Connecting-IP` is preserved for Worker subrequests to a non-Cloudflare customer zone when the incoming headers are forwarded unchanged; the bridge deliberately preserves the original request headers so the Supabase anonymous per-client quota can continue to identify the caller.
