@@ -9,6 +9,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: friendly-calculator-catalogue-sync-main
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -69,7 +73,19 @@ jobs:
             ':(glob)*/index.html'
           if ! git diff --cached --quiet; then
             git commit -m "chore(catalogue): synchronize calculator index and public counts"
-            git push
+            # Other trusted automation may update main while this job is generating.
+            # Rebase our additive catalogue commit on the newest main; never force-push.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                echo "Catalogue changes pushed after $attempt attempt(s)."
+                exit 0
+              fi
+              echo "main moved during push; will safely rebase and retry (attempt $attempt/3)."
+            done
+            echo "::error::Could not push catalogue synchronization after three safe rebase attempts."
+            exit 1
           else
             echo "Search index, counts and human sitemap are already up to date."
           fi
