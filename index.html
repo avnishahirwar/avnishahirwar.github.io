@@ -213,7 +213,127 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
 
-<style id="fc-perf-cv">[data-top20],[data-world20]{min-height:900px}@media(min-width:481px){[data-top20],[data-world20]{min-height:470px}}@media(min-width:900px){[data-top20],[data-world20]{min-height:414px}}#world-top-20-calculators,.home-category-index,.home-learning,.home-category-directory,.home-note,.home-search-group{content-visibility:auto;contain-intrinsic-size:auto 900px}body .home-intro{padding:14px 0 12px!important}body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}body .home-intro .home-founder-credit,body .home-intro .home-related-tool{display:inline-block;margin:0 14px 0 0!important;font-size:.9rem!important}body .home-intro .home-partnership-cta{margin:4px 0 0!important}body .home-intro .home-partnership-cta a{padding:6px 12px!important;font-size:.9rem!important}body .home-intro .home-partnership-cta span{display:none}body .home-intro .button,body .home-intro .btn,body .home-intro a[class*="basic"]{padding:8px 14px!important;font-size:.95rem!important}@media (max-width:560px){body .home-intro p{font-size:.92rem!important}}</style></head>
+<style id="fc-perf-cv">[data-top20],[data-world20]{min-height:900px}@media(min-width:481px){[data-top20],[data-world20]{min-height:470px}}@media(min-width:900px){[data-top20],[data-world20]{min-height:414px}}#world-top-20-calculators,.home-category-index,.home-learning,.home-category-directory,.home-note,.home-search-group{content-visibility:auto;contain-intrinsic-size:auto 900px}body .home-intro{padding:14px 0 12px!important}body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}body .home-intro .home-founder-credit,body .home-intro .home-related-tool{display:inline-block;margin:0 14px 0 0!important;font-size:.9rem!important}body .home-intro .home-partnership-cta{margin:4px 0 0!important}body .home-intro .home-partnership-cta a{padding:6px 12px!important;font-size:.9rem!important}body .home-intro .home-partnership-cta span{display:none}body .home-intro .button,body .home-intro .btn,body .home-intro a[class*="basic"]{padding:8px 14px!important;font-size:.95rem!important}@media (max-width:560px){body .home-intro p{font-size:.92rem!important}}</style><style id="fc-home-premium">
+/* Search-first, mobile-first homepage refinement. Existing sections and links remain in the document. */
+body .home-intro{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(26px,4.2vw,50px) 0 27px!important;
+  border:0!important;border-bottom:0!important;
+  background:linear-gradient(122deg,#0b1928 0%,#142a42 60%,#203b55 100%)!important;
+  color:#fff!important;
+}
+body .home-intro::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 88% 12%,rgba(216,189,130,.2),transparent 28%),
+             radial-gradient(circle at 5% 100%,rgba(91,132,164,.18),transparent 32%);
+}
+body .home-intro>.page-wrap{position:relative;z-index:1;width:min(1180px,92%);margin-inline:auto}
+body .home-intro h1{
+  max-width:920px;margin:0 0 13px!important;color:#fff!important;
+  font-size:clamp(2rem,5vw,3.35rem)!important;line-height:1.08!important;
+  letter-spacing:-.04em;font-weight:850;
+}
+body .home-intro p{
+  max-width:890px;margin:0 0 9px!important;color:#e0e9f1!important;
+  font-size:clamp(.94rem,1.18vw,1.06rem)!important;line-height:1.62!important;
+}
+body .home-intro .home-featured-tool a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  margin-top:7px;padding:11px 17px!important;border:1px solid #d8bd82;
+  border-radius:11px;background:#d8bd82!important;color:#101c2c!important;
+  font-size:.96rem!important;font-weight:850;box-shadow:0 5px 16px rgba(0,0,0,.16);
+}
+body .home-intro .home-featured-tool a:hover{background:#ead7aa!important;color:#101c2c!important;text-decoration:none}
+body .home-intro .home-founder-credit,body .home-intro .home-related-tool{color:#c7d3df!important}
+body .home-intro .home-founder-credit a,body .home-intro .home-related-tool a{color:#f2dfb5!important;text-underline-offset:3px}
+body .home-intro .home-partnership-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 4px!important}
+body .home-intro .home-partnership-cta a{
+  min-height:40px;padding:8px 13px!important;border:1px solid rgba(216,189,130,.78);
+  border-radius:10px;background:transparent!important;color:#f0dfb5!important;
+}
+body .home-intro .home-partnership-cta span{display:inline!important;color:#c7d3df!important}
+
+body main.home-main{width:min(1180px,94%);max-width:1180px;margin-inline:auto;padding:18px 0 42px}
+body main.home-main>.home-tool-search{
+  margin:0 0 18px;padding:clamp(18px,3vw,28px);
+  border:1px solid #d8e1e9;border-radius:18px;background:#fff;
+  box-shadow:0 12px 30px rgba(16,28,44,.075);
+}
+body main.home-main .home-tool-search label{color:#172638;font-size:1.08rem;font-weight:850}
+body main.home-main .home-tool-search input{
+  min-height:52px;padding:12px 15px;border:1px solid #c4d0da;
+  border-radius:11px;background:#fff;font-size:1rem;
+}
+body main.home-main .home-tool-search input:focus-visible{
+  outline:3px solid rgba(181,139,61,.28);outline-offset:2px;border-color:#b58b3d;
+}
+body main.home-main .home-tool-search button{
+  min-height:48px;padding:10px 17px;border:1px solid #101c2c;
+  border-radius:11px;background:#101c2c;color:#fff;font-weight:800;
+}
+body main.home-main .home-tool-search button:hover{background:#243b55}
+body main.home-main .home-tool-search-status{color:#596b7c;font-size:.88rem}
+body main.home-main .home-popular-title{margin-top:18px;color:#172638;font-size:1.08rem;font-weight:850}
+body main.home-main .home-popular-tools{gap:9px}
+body main.home-main .home-popular-tools a{
+  display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;
+  border:1px solid #d8e1e9;border-radius:10px;background:#f7f9fb;
+  color:#20364b;font-size:.88rem;font-weight:700;text-decoration:none;
+}
+body main.home-main .home-popular-tools a:hover{border-color:#b58b3d;background:#fffaf0;text-decoration:none}
+body main.home-main .fc-home-personal{border-color:#d8e1e9;border-radius:14px;background:#f9fbfc}
+
+body main.home-main>.home-category-index{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 20px;
+}
+body main.home-main>.home-category-index a{
+  min-height:76px;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:6px;padding:13px 14px;
+  border:1px solid #dce4eb;border-radius:13px;background:#fff;
+  color:#20364b;box-shadow:0 3px 12px rgba(16,28,44,.035);
+  font-size:.9rem;text-decoration:none;
+}
+body main.home-main>.home-category-index a strong{line-height:1.35}
+body main.home-main>.home-category-index a span{white-space:normal;color:#657587;font-size:.78rem}
+body main.home-main>.home-category-index a:hover{
+  transform:translateY(-2px);border-color:#b58b3d;
+  box-shadow:0 8px 18px rgba(16,28,44,.08);text-decoration:none;
+}
+body main.home-main>.home-top20{
+  margin:0 0 18px;padding:clamp(18px,3vw,26px);
+  border:1px solid #dce4eb;border-radius:18px;background:#fff;
+  box-shadow:0 5px 18px rgba(16,28,44,.045);
+}
+body main.home-main>.home-top20 h2{margin:0 0 9px;color:#172638;font-weight:850}
+body main.home-main>.home-top20>p{max-width:850px;color:#596b7c}
+body main.home-main .top20-all{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px 18px;margin:13px 0 0;padding:0;list-style:none;
+}
+body main.home-main .top20-all a{
+  display:block;padding:8px 10px;border:1px solid #edf1f5;border-radius:9px;
+  color:#24445f;font-size:.88rem;text-decoration:none;
+}
+body main.home-main .top20-all a:hover{border-color:#d8bd82;background:#fffaf0;text-decoration:none}
+@media(max-width:900px){
+  body main.home-main>.home-category-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  body .home-intro{padding:25px 0 23px!important}
+  body .home-intro h1{font-size:clamp(1.85rem,8vw,2.4rem)!important}
+  body .home-intro .home-partnership-cta{align-items:flex-start}
+  body main.home-main{width:calc(100% - 28px);padding-top:14px}
+  body main.home-main>.home-tool-search{padding:17px 14px;border-radius:15px}
+  body main.home-main>.home-category-index{grid-template-columns:1fr;gap:8px}
+  body main.home-main>.home-category-index a{min-height:58px}
+  body main.home-main .top20-all{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  body main.home-main>.home-category-index a{transition:none!important}
+  body main.home-main>.home-category-index a:hover{transform:none}
+}
+</style>
+</head>
 <body>
 <header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Choose website language"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
 <section class="home-intro"><div class="page-wrap"><h1>Free Online Calculators for India and Worldwide</h1><p>Use free calculators for loan EMI, income tax, GST, salary, savings, business and everyday maths. India-focused tools and selected international calculators explain their formulas, inputs and assumptions.</p><p class="home-featured-tool"><a href="/calculators/basic-calculator.html">Open the free basic calculator</a> <span>for addition, subtraction, multiplication, division and percentages.</span></p>
@@ -221,13 +341,6 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 <p class="home-partnership-cta"><a href="/business/partnerships.html">Business &amp; Partnership Enquiries</a> <span>For brands, publishers, educators and technology partners.</span></p>
 <p class="home-related-tool">Explore specialist tools: <a href="/in/">India Calculators</a>, <a href="/international/">Worldwide Calculators</a>, <a href="/calculators/scientific-calculator.html">Scientific Calculator</a>, <a href="/calculators/friendship-calculator.html">Friendship Calculator</a> and <a href="/calculators/high-net-worth-calculator.html">High Net Worth (HNI) Calculator</a>.</p></div></section>
 <main class="page-wrap home-main">
-<section class="home-top20" id="top-20-calculators" aria-labelledby="top20-title"><h2 id="top20-title">Top 20 Calculators in India</h2><p>The calculators Indians use most for loans, savings, tax, salary and everyday maths. Pick one and calculate right here, no page change needed.</p><div data-top20></div><ul class="top20-all" aria-label="All top 20 calculators"><li><a href="/calculators/loan-emi-calculator.html">EMI Calculator</a></li><li><a href="/calculators/sip-calculator.html">SIP Calculator</a></li><li><a href="/calculators/lumpsum-calculator.html">Lumpsum Calculator</a></li><li><a href="/calculators/fd-calculator.html">FD Calculator</a></li><li><a href="/calculators/rd-calculator.html">RD Calculator</a></li><li><a href="/calculators/ppf-calculator.html">PPF Calculator</a></li><li><a href="/calculators/gst-calculator.html">GST Calculator</a></li><li><a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a></li><li><a href="/calculators/hra-calculator.html">HRA Calculator</a></li><li><a href="/calculators/gratuity-calculator.html">Gratuity Calculator</a></li><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="/calculators/cagr-calculator.html">CAGR Calculator</a></li><li><a href="/calculators/bmi-calculator.html">BMI Calculator</a></li><li><a href="/calculators/age-calculator.html">Age Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/salary-hike-calculator.html">Salary Hike Calculator</a></li><li><a href="/calculators/swp-calculator.html">SWP Calculator</a></li><li><a href="/calculators/home-loan-eligibility-calculator.html">Loan Eligibility Calculator</a></li></ul></section>
-<section class="home-top20 home-top20-world" id="world-top-20-calculators" aria-labelledby="world-top20-title">
-<h2 id="world-top20-title">Top 20 Calculators in the World</h2>
-<p>Explore widely useful calculators for everyday money, work, travel and measurement. Enter your own rates and assumptions; tax and currency rules differ by country.</p>
-<div data-world20></div>
-<ul class="top20-all" aria-label="All top 20 worldwide calculators"><li><a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/calculators/paycheck-calculator.html">Paycheck Calculator</a></li><li><a href="/calculators/401k-calculator.html">401(k) Growth Calculator</a></li><li><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></li><li><a href="/international/vat-calculator.html">VAT Calculator</a></li><li><a href="/calculators/sales-tax-calculator.html">Sales Tax Calculator</a></li><li><a href="/calculators/tip-calculator.html">Tip Calculator</a></li><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="/calculators/simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/age-calculator.html">Age Calculator</a></li><li><a href="/calculators/savings-goal-calculator.html">Savings Goal Calculator</a></li><li><a href="/calculators/fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="/calculators/date-calculator.html">Date Difference Calculator</a></li><li><a href="/calculators/length-converter.html">Length Converter</a></li><li><a href="/calculators/break-even-calculator.html">Break-even Calculator</a></li><li><a href="/calculators/markup-calculator.html">Markup Calculator</a></li><li><a href="/calculators/loan-emi-calculator.html">Loan EMI Calculator</a></li><li><a href="/calculators/inflation-calculator.html">Inflation Calculator</a></li></ul>
-</section>
 <section class="home-tool-search" aria-labelledby="home-tool-search-title">
 <label id="home-tool-search-title" for="fc-home-tool-search">Search all calculators</label>
 <div class="home-tool-search-row">
@@ -271,7 +384,6 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
   <p class="fc-home-personal-privacy">Your recent list and favourites stay in this browser on this device. They are not sent to our servers.</p>
 </section>
 </section>
-
 <nav class="home-category-index" aria-label="Calculator categories">
 <a href="/calculator/site-directory.html#savings-investments"><strong>Savings, Investment &amp; Retirement</strong><span>309 calculators</span></a>
 <a href="/calculator/site-directory.html#loans-credit"><strong>Loans, EMI &amp; Credit</strong><span>51 calculators</span></a>
@@ -295,6 +407,18 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 <a href="/calculator/site-directory.html#biology-chemistry"><strong>Biology &amp; Chemistry</strong><span>127 calculators</span></a>
 </nav>
 <p class="home-category-extra">Explore dedicated hubs: <a href="/calculator/math-calculators.html">Mathematics and Statistics</a> · <a href="/calculator/medical-health-calculators.html">Medical and Health Calculators</a> · <a href="/calculator/physics-calculators.html">Physics Calculators</a> · <a href="/calculator/science-calculators.html">Science Calculators</a> · <a href="/calculator/chemistry-calculators.html">Chemistry Calculators</a> · <a href="/calculator/economic-calculators.html">Economics Calculators</a>.</p>
+
+
+<section class="home-top20" id="top-20-calculators" aria-labelledby="top20-title"><h2 id="top20-title">Top 20 Calculators in India</h2><p>The calculators Indians use most for loans, savings, tax, salary and everyday maths. Pick one and calculate right here, no page change needed.</p><div data-top20></div><ul class="top20-all" aria-label="All top 20 calculators"><li><a href="/calculators/loan-emi-calculator.html">EMI Calculator</a></li><li><a href="/calculators/sip-calculator.html">SIP Calculator</a></li><li><a href="/calculators/lumpsum-calculator.html">Lumpsum Calculator</a></li><li><a href="/calculators/fd-calculator.html">FD Calculator</a></li><li><a href="/calculators/rd-calculator.html">RD Calculator</a></li><li><a href="/calculators/ppf-calculator.html">PPF Calculator</a></li><li><a href="/calculators/gst-calculator.html">GST Calculator</a></li><li><a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a></li><li><a href="/calculators/hra-calculator.html">HRA Calculator</a></li><li><a href="/calculators/gratuity-calculator.html">Gratuity Calculator</a></li><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="/calculators/cagr-calculator.html">CAGR Calculator</a></li><li><a href="/calculators/bmi-calculator.html">BMI Calculator</a></li><li><a href="/calculators/age-calculator.html">Age Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/salary-hike-calculator.html">Salary Hike Calculator</a></li><li><a href="/calculators/swp-calculator.html">SWP Calculator</a></li><li><a href="/calculators/home-loan-eligibility-calculator.html">Loan Eligibility Calculator</a></li></ul></section>
+<section class="home-top20 home-top20-world" id="world-top-20-calculators" aria-labelledby="world-top20-title">
+<h2 id="world-top20-title">Top 20 Calculators in the World</h2>
+<p>Explore widely useful calculators for everyday money, work, travel and measurement. Enter your own rates and assumptions; tax and currency rules differ by country.</p>
+<div data-world20></div>
+<ul class="top20-all" aria-label="All top 20 worldwide calculators"><li><a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/calculators/paycheck-calculator.html">Paycheck Calculator</a></li><li><a href="/calculators/401k-calculator.html">401(k) Growth Calculator</a></li><li><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></li><li><a href="/international/vat-calculator.html">VAT Calculator</a></li><li><a href="/calculators/sales-tax-calculator.html">Sales Tax Calculator</a></li><li><a href="/calculators/tip-calculator.html">Tip Calculator</a></li><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="/calculators/simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/age-calculator.html">Age Calculator</a></li><li><a href="/calculators/savings-goal-calculator.html">Savings Goal Calculator</a></li><li><a href="/calculators/fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="/calculators/date-calculator.html">Date Difference Calculator</a></li><li><a href="/calculators/length-converter.html">Length Converter</a></li><li><a href="/calculators/break-even-calculator.html">Break-even Calculator</a></li><li><a href="/calculators/markup-calculator.html">Markup Calculator</a></li><li><a href="/calculators/loan-emi-calculator.html">Loan EMI Calculator</a></li><li><a href="/calculators/inflation-calculator.html">Inflation Calculator</a></li></ul>
+</section>
+
+
+
 <figure class="fc-brand-visual"><img src="/assets/friendly-calculator-brand-illustration.svg" alt="Friendly Calculator brand illustration showing a calculator for finance, tax, business and everyday calculations" width="1200" height="630" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Friendly Calculator — Practical tools for everyday calculations.</figcaption></figure>
 <section class="home-learning" aria-labelledby="global-calculators-title"><h2 id="global-calculators-title">Calculators for users worldwide</h2><p>Friendly Calculator includes general-purpose tools and selected country-oriented calculators. Tax rates, lending rules and retirement plans differ by jurisdiction; use only the tools and assumptions that match your location.</p><div class="home-learning-grid"><article><h3><a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a></h3><p>Estimate a home-loan payment using your property price, deposit, interest rate and term. Add local tax and insurance amounts where relevant.</p></article><article><h3><a href="/calculators/401k-calculator.html">US 401(k) Growth Calculator</a></h3><p>Explore an illustrative retirement balance using contributions, employer match and assumed returns. Check current IRS limits and plan terms separately.</p></article><article><h3><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></h3><p>Convert between supported currencies using dated reference rates, with a manual-rate fallback.</p></article><article><h3><a href="/international/vat-calculator.html">VAT Calculator</a></h3><p>Estimate VAT from a rate you enter. VAT rates and rules vary by country and product category.</p></article><article><h3><a href="/calculators/sales-tax-calculator.html">Sales Tax Calculator</a></h3><p>Calculate tax using a manually entered rate. State, county and city rules are not automatically selected.</p></article><article><h3><a href="/calculators/tip-calculator.html">Tip Calculator</a></h3><p>Calculate a tip, total bill and per-person split using your chosen percentage and currency context.</p></article></div><p><a href="/international/">Explore international calculator guidance →</a> · <a href="/international/countries/">Browse calculators by country →</a> · <a href="/calculator/tax.html">India tax and salary calculators →</a></p></section>
 <section class="home-learning" aria-labelledby="home-learning-title"><h2 id="home-learning-title">Understand the numbers before you decide</h2><p>Use a calculator to explore a scenario, then read the method, assumptions and limitations behind the result. Our India-focused guides explain common tax, salary, savings and borrowing calculations in plain language.</p><div class="home-learning-grid"><article><h3><a href="/blog/old-vs-new-tax-regime.html">Old vs New Tax Regime</a></h3><p>Compare tax assumptions, eligible deductions and financial-year rules before relying on an estimate.</p><a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a></article><article><h3><a href="/blog/sip-vs-fd.html">SIP vs Fixed Deposit</a></h3><p>Understand market-linked projections versus deposit terms, including risk and liquidity.</p><a href="/calculators/sip-calculator.html">SIP Calculator</a> · <a href="/calculators/fd-calculator.html">FD Calculator</a></article><article><h3><a href="/blog/home-loan-prepayment.html">Home Loan Prepayment</a></h3><p>Explore how extra principal payments can change interest and remaining tenure.</p><a href="/calculators/loan-emi-calculator.html">Loan EMI Calculator</a></article></div><p class="home-learning-trust">Our <a href="/calculator/methodology.html">calculation methodology</a> explains formulas and exclusions. Read our <a href="/calculator/editorial-policy.html">editorial policy</a> for sourcing, authorship and corrections. Important decisions should be checked against official sources and qualified advice.</p><a class="home-learning-more" href="/blog/">Explore all finance and calculator guides</a></section>
