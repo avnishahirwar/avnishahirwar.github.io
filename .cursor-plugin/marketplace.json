@@ -1,0 +1,17 @@
+{
+  "name": "friendly-calculator",
+  "owner": {
+    "name": "Avnish Ahirwar"
+  },
+  "metadata": {
+    "description": "Friendly Calculator MCP integration for Cursor",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "friendly-calculator",
+      "source": "./plugins/friendly-calculator",
+      "description": "Connect Cursor to Friendly Calculator's public finance, tax, salary and everyday calculator tools over MCP Streamable HTTP."
+    }
+  ]
+}
