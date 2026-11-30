@@ -55,10 +55,27 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function updateAboutCatalogue(html, entries) {
+function updateAboutCatalogue(html, entries, stats = {}) {
   const list = entries.filter(item => item.url.startsWith('/calculators/'))
     .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
     .join('\n');
+  const total = Number(stats.total || 0).toLocaleString('en-US');
+  const core = Number(stats.core || 0).toLocaleString('en-US');
+  const international = Number(stats.international || 0).toLocaleString('en-US');
+  const indexable = Number(stats.indexable || 0).toLocaleString('en-US');
+  const summary = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes ' +
+    core + ' core calculator pages and ' + international + ' international calculator entries (' + total +
+    ' available pages in total). The curated directory lists ' + indexable +
+    ' canonical, indexable calculator pages. Additional pages remain available through on-site search while they are excluded from the XML sitemap during content-quality review. The platform has an India-first focus and also offers general-purpose tools for visitors in other regions.</p>';
+  const summaryPattern = /<p><strong>Friendly Calculator<\/strong> is an independent online calculator platform[\s\S]*?<\/p>/i;
+  if (!summaryPattern.test(html)) throw new Error('Could not locate the About-page platform summary.');
+  html = html.replace(summaryPattern, summary);
+  const platform = '<p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> ' +
+    total + ' available calculator pages in on-site search; ' + indexable +
+    ' canonical, indexable calculators in the curated directory · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p>';
+  const platformPattern = /<p><strong>Creator and maintainer:<\/strong>[\s\S]*?<\/p>/i;
+  if (!platformPattern.test(html)) throw new Error('Could not locate the About-page platform facts line.');
+  html = html.replace(platformPattern, platform);
   const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
   return html.replace(pattern, (_, heading) => heading + '<ol>\n' + list + '\n</ol>');
@@ -162,6 +179,11 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
 
 function transformedFiles() {
   const {total, core, international, entries} = catalogueStats();
+  const directorySource = path.join(ROOT, 'calculator/site-directory.html');
+  const directorySections = fs.existsSync(directorySource)
+    ? sectionCardCounts(fs.readFileSync(directorySource, 'utf8'))
+    : new Map();
+  const indexable = [...directorySections.values()].reduce((sum, count) => sum + count, 0);
   const result = new Map();
   const englishFiles = [
     'index.html', 'calculator/about.html', 'calculator/api.html',
@@ -174,7 +196,7 @@ function transformedFiles() {
     let html = fs.readFileSync(absolute, 'utf8');
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
-    else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
+    else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries, {total, core, international, indexable});
     else html = updateGlobalText(html, total, core, international);
     result.set(relative, html);
   }
