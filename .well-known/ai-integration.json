@@ -6,7 +6,9 @@
   "discovery": {
     "llms_txt": "https://friendlycalculator.in/llms.txt",
     "robots_txt": "https://friendlycalculator.in/robots.txt",
-    "sitemap": "https://friendlycalculator.in/sitemap.xml"
+    "sitemap": "https://friendlycalculator.in/sitemap.xml",
+    "mcp_registry": "https://registry.modelcontextprotocol.io/",
+    "glama": "https://glama.ai/mcp/connect"
   },
   "integrations": {
     "rest_api": {
@@ -52,15 +54,23 @@
         "calculate"
       ],
       "authentication": {
-        "required_for_calculation": true,
+        "required_for_calculation": false,
+        "anonymous_access": {
+          "available": true,
+          "quota": {
+            "calculations_per_client_per_utc_day": 10,
+            "requests_per_minute": 5
+          }
+        },
+        "api_key_optional": true,
         "accepted_headers": [
           "x-api-key",
           "Authorization: Bearer"
         ],
-        "note": "Use the caller's own API key. Never embed a key in public source code or browser JavaScript."
+        "note": "No key or header is required for the anonymous tier. Callers may optionally use their own API key for existing account quota and rate limits; never embed keys in public source code or browser JavaScript."
       },
       "stateless": true,
-      "scope_note": "The calculate tool proxies the existing authenticated API, preserving its input validation, quota and rate limits."
+      "scope_note": "Two tools expose 20 API-enabled calculator operations only. Anonymous calculations are limited to 10 per client per UTC day and 5 requests per minute; optional API-key calls use the existing account quota and rate limits."
     },
     "embeds": {
       "builder": "https://friendlycalculator.in/embed/",
@@ -71,10 +81,10 @@
   },
   "support_boundaries": {
     "web_discovery": "Provider-controlled; robots and sitemap support discovery but do not guarantee indexing or citations.",
-    "mcp": "Available to clients that support Streamable HTTP and custom HTTP headers or Bearer authentication.",
+    "mcp": "Available to compatible Streamable HTTP clients. Anonymous tier requires no API key and is rate-limited; optional API-key access is supported.",
     "native_vendor_marketplace_listings": "Not claimed",
     "official_vendor_partnerships": "Not claimed",
     "universal_model_recommendation": "Not guaranteed"
   },
-  "last_reviewed": "2026-11-29"
+  "last_reviewed": "2026-11-30"
 }
