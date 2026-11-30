@@ -1361,3 +1361,30 @@ test('credit utilization page explains its formula, worked example and limits', 
   assert.ok(ratio(125000, 100000) > 100);
   assert.ok(Number.isNaN(ratio(25000, 0)));
 });
+
+test('e^x calculator evaluates the natural exponential and validates floating-point limits', () => {
+  const html = fs.readFileSync(new URL('../calculators/e-calculator-ex-e-raised-to-power-of-x.html', 'file://' + __filename), 'utf8');
+  const script = inlineScripts(html).find(item => item.includes('Math.exp(x)'));
+  assert.ok(script, 'e^x calculator uses the browser exponential function');
+  const dom = makeTestDom({ 'x-value': '1' });
+  vm.runInNewContext(script, { document: dom.document, Number, Math, Intl });
+  closeTo(Number(dom.get('result-value').textContent), Math.exp(1), 1e-10);
+  dom.get('x-value').value = '0';
+  dom.get('x-value').listeners.input();
+  closeTo(Number(dom.get('result-value').textContent), 1, 1e-12);
+  dom.get('x-value').value = '-1';
+  dom.get('x-value').listeners.input();
+  closeTo(Number(dom.get('result-value').textContent), Math.exp(-1), 1e-10);
+  dom.get('x-value').value = '710';
+  dom.get('x-value').listeners.input();
+  assert.equal(dom.get('result-value').textContent, '—');
+  assert.match(dom.get('result-status').textContent, /exceeds the supported floating-point range/i);
+  dom.get('x-value').value = '-746';
+  dom.get('x-value').listeners.input();
+  assert.equal(dom.get('result-value').textContent, '—');
+  assert.match(dom.get('result-status').textContent, /too small to represent/i);
+  dom.get('x-value').value = '';
+  dom.get('x-value').listeners.input();
+  assert.equal(dom.get('result-value').textContent, '—');
+  assert.match(dom.get('result-status').textContent, /enter a real number/i);
+});
