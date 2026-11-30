@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "friendly-calculator-gemini-mcp-bridge",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-30",
+  "routes": [
+    {
+      "pattern": "mcp.friendlycalculator.in",
+      "custom_domain": true
+    }
+  ]
+}
