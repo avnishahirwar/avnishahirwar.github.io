@@ -1,0 +1,26 @@
+{
+  "serverInfo": {
+    "name": "io.github.avnishahirwar/friendly-calculator",
+    "title": "Friendly Calculator",
+    "version": "1.0.1"
+  },
+  "description": "Finance, tax, salary and everyday calculator tools (20 API-enabled operations).",
+  "documentationUrl": "https://friendlycalculator.in/calculator/ai-integration.html",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp"
+  },
+  "authentication": {
+    "required": false,
+    "note": "Free anonymous tier: 10 calculations per IP per UTC day, 5 requests per minute. Optional API key via x-api-key or Authorization: Bearer."
+  },
+  "tools": [
+    {
+      "name": "list_supported_calculators"
+    },
+    {
+      "name": "calculate"
+    }
+  ],
+  "registry": "https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest"
+}
