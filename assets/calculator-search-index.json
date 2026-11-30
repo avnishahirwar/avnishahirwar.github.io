@@ -28182,5 +28182,33 @@
     "category": "Tax & Compliance",
     "keywords": "salary breakup calculator India basic salary HRA special allowance other allowances variable pay employee PF employer PF gratuity professional tax TDS monthly gross take home annual CTC",
     "description": "Break down monthly basic pay, HRA, allowances, PF, gratuity, deductions, estimated take-home pay and annual CTC."
+  },
+  {
+    "name": "Section 80C Deduction Calculator (Tax Saved, Unused Limit)",
+    "url": "/calculators/section-80c-deduction-calculator.html",
+    "category": "Finance",
+    "keywords": "section 80c deduction calculator tax saved unused limit add up your 80c investments see how much of the 1 50 000 limit you use the tax it saves under the old regime and how much limit is still unused",
+    "description": "Add up your 80C investments, see how much of the ₹1,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused."
+  },
+  {
+    "name": "Section 80D Health Insurance Deduction Calculator",
+    "url": "/calculators/section-80d-health-insurance-calculator.html",
+    "category": "Finance",
+    "keywords": "section 80d health insurance deduction calculator work out how much of your health insurance premium is deductible under 80d for self family and parents and the tax it saves under the old regime",
+    "description": "Work out how much of your health insurance premium is deductible under 80D for self, family and parents, and the tax it saves under the old regime."
+  },
+  {
+    "name": "7th Pay Commission Salary Calculator (Basic, DA, HRA)",
+    "url": "/calculators/seventh-pay-commission-salary-calculator.html",
+    "category": "Finance",
+    "keywords": "7th pay commission salary calculator basic da hra estimate monthly gross and take home before tax for a central government employee from the basic pay da rate hra rate transport allowance and nps",
+    "description": "Estimate monthly gross and take-home before tax for a central government employee from the basic pay, DA rate, HRA rate, transport allowance and NPS."
+  },
+  {
+    "name": "LTA Exemption Calculator (Leave Travel Allowance)",
+    "url": "/calculators/lta-exemption-calculator.html",
+    "category": "Finance",
+    "keywords": "lta exemption calculator leave travel allowance check how much of your leave travel allowance is exempt from tax under the old regime how much is taxable and what tax that adds",
+    "description": "Check how much of your leave travel allowance is exempt from tax under the old regime, how much is taxable and what tax that adds."
   }
 ]
