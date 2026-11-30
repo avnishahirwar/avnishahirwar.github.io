@@ -1055,3 +1055,14 @@ html[data-fc-theme="dark"] body header.fc-global-header .fc-global-brand .fc-bra
 html[data-fc-theme="dark"] body header.fc-global-header .fc-global-brand b{
   color:#f3c329!important;
 }
+
+/* The shared navigation is always navy, so keep its brand copy high-contrast in either page theme. */
+body header.fc-global-header{
+  background:#071321!important;color:#f5f7fa!important;
+}
+body header.fc-global-header .fc-global-brand,
+body header.fc-global-header .fc-global-brand>span,
+body header.fc-global-header .fc-global-brand .fc-brand-copy>span{
+  color:#f5f7fa!important;
+}
+body header.fc-global-header .fc-global-brand b{color:#f3c329!important}
