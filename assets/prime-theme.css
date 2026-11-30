@@ -502,3 +502,124 @@ html[data-fc-theme="dark"] body main.wrap>.panel :where(input,select,textarea),
 html[data-fc-theme="dark"] body main.wrap>.content :where(input,select,textarea){
   background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
 }
+
+
+/* UNIVERSAL READABILITY LAYER — applies to all public templates through
+   site-shell.css. Light text is reserved for dark surfaces; pale/white cards
+   always use dark text. No page content, routes, formulas or interactions change. */
+:root{
+  --fc-font-sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --fc-text:#24364a;
+  --fc-text-strong:#14283e;
+  --fc-text-body:#40546a;
+  --fc-text-muted:#5c7084;
+  --fc-link:#1d659e;
+  --fc-surface:#ffffff;
+  --fc-surface-soft:#f4f8fc;
+  --fc-border:#d5e2ee;
+}
+html,body{font-family:var(--fc-font-sans)!important}
+body{font-size:16px!important;line-height:1.65!important;color:var(--fc-text)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body :where(h1,h2,h3,h4,h5,h6){font-family:var(--fc-font-sans)!important;color:var(--fc-text-strong)!important;letter-spacing:-.02em;line-height:1.2}
+body :where(h1){font-size:clamp(1.85rem,4.4vw,3.05rem)!important;font-weight:850!important;line-height:1.12!important}
+body :where(h2){font-size:clamp(1.35rem,2.7vw,2rem)!important;font-weight:800!important;line-height:1.24!important}
+body :where(h3){font-size:clamp(1.08rem,2vw,1.3rem)!important;font-weight:750!important;line-height:1.35!important}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(p,li,dd,dt,figcaption,blockquote){font-size:1rem;line-height:1.7!important;color:var(--fc-text-body)}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(small,.muted,.text-muted,.help-text,.field-hint,.form-hint){color:var(--fc-text-muted)!important}
+body :where(a){color:var(--fc-link);text-decoration-thickness:1px;text-underline-offset:3px}
+body :where(a:hover){color:#174f80;text-decoration-thickness:2px}
+body :where(button,.btn,.button,input[type=submit],input[type=button]){font-family:var(--fc-font-sans)!important;font-weight:700;line-height:1.35;min-height:44px}
+body :where(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),select,textarea){font-family:var(--fc-font-sans)!important;font-size:16px!important;line-height:1.45!important;color:#24364a!important;background:#fff!important}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(label,legend){font-size:.96rem!important;line-height:1.45!important;font-weight:700!important;color:#34485d!important}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero){
+  background:linear-gradient(135deg,#eaf4ff 0%,#dcecff 100%)!important;
+  color:#24364a!important;border-color:#d2e4f4!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) :where(h1,h2,h3,h4,p,li,strong,b,small,.eyebrow){
+  color:#24364a!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) a{color:#1d659e!important}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides){
+  background:#fff!important;color:#34485d!important;border-color:#d5e2ee!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :where(h1,h2,h3,h4,h5,h6){
+  color:#172b40!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :where(p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,figcaption,caption){
+  color:#40546a!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) a{color:#1d659e!important}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box){
+  background:#eef6ff!important;color:#172b40!important;border:1px solid #c8def1!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box) :where(*){
+  color:#172b40!important;
+}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(table){width:100%;border-collapse:collapse}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(th){background:#edf4fa!important;color:#172b40!important}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(td,th){border-color:#d5e2ee!important;padding:10px 12px}
+body :where(main,article,.fc-content,.post-content,.article-content) :where(pre,code){font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #236da6!important;outline-offset:3px!important}
+@media(max-width:700px){
+ body{font-size:16px!important}
+ body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.card,.section){padding:clamp(14px,4vw,20px)}
+ body :where(main,article,.fc-content,.post-content,.article-content) :where(table){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Dark Mode retains dark surfaces with light text and readable links. */
+html[data-fc-theme="dark"]{
+  --fc-text:#e5edf5;--fc-text-strong:#f3f7fb;--fc-text-body:#d2deea;
+  --fc-text-muted:#b5c4d3;--fc-link:#91c8ff;--fc-surface:#142235;
+  --fc-surface-soft:#1b3048;--fc-border:#405873;color-scheme:dark;
+}
+html[data-fc-theme="dark"] body{background:#0b1420!important;color:#e5edf5!important}
+html[data-fc-theme="dark"] body :where(h1,h2,h3,h4,h5,h6,p,li,dd,dt,figcaption,blockquote){color:#e5edf5!important}
+html[data-fc-theme="dark"] body :where(small,.muted,.text-muted,.help-text,.field-hint,.form-hint){color:#b5c4d3!important}
+html[data-fc-theme="dark"] body :where(a){color:#91c8ff!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero){
+  background:linear-gradient(135deg,#142235 0%,#1b3048 100%)!important;color:#e5edf5!important;border-color:#405873!important;
+}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) :where(h1,h2,h3,h4,p,li,strong,b,small,.eyebrow){color:#e5edf5!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides){
+  background:#142235!important;color:#d2deea!important;border-color:#405873!important;
+}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :where(h1,h2,h3,h4,h5,h6){color:#f3f7fb!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :where(p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,figcaption,caption){color:#d2deea!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box){background:#1b3048!important;color:#e5edf5!important;border-color:#405873!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box) :where(*){color:#e5edf5!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(th){background:#1f3852!important;color:#f3f7fb!important}
+html[data-fc-theme="dark"] body :where(main,article,.fc-content,.post-content,.article-content) :where(td,th){border-color:#405873!important}
+html[data-fc-theme="dark"] body :where(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),select,textarea){background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important}
+html[data-fc-theme="dark"] body :where(label,legend){color:#d5e0eb!important}
+
+
+/* High-specificity safeguards against legacy page-level !important rules.
+   The old dark hero text rules caused white text on the new pale-blue surfaces. */
+html:not([data-fc-theme="dark"]) body main :is(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) :is(h1,h2,h3,h4,p,li,strong,b,small,.eyebrow){
+  color:#24364a!important;
+}
+html:not([data-fc-theme="dark"]) body main.wrap>.hero :is(h1,h2,h3,h4,p,li,strong,b,small,.eyebrow){
+  color:#24364a!important;
+}
+html:not([data-fc-theme="dark"]) body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :is(h1,h2,h3,h4,h5,h6){
+  color:#172b40!important;
+}
+html:not([data-fc-theme="dark"]) body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :is(p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,figcaption,caption){
+  color:#40546a!important;
+}
+html:not([data-fc-theme="dark"]) body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) a{
+  color:#1d659e!important;
+}
+html[data-fc-theme="dark"] body main :is(.hero,.page-hero,.fc-hero,.hero-section,.directory-hero) :is(h1,h2,h3,h4,p,li,strong,b,small,.eyebrow){
+  color:#e5edf5!important;
+}
+html[data-fc-theme="dark"] body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :is(h1,h2,h3,h4,h5,h6){
+  color:#f3f7fb!important;
+}
+html[data-fc-theme="dark"] body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) :is(p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,figcaption,caption){
+  color:#d2deea!important;
+}
+html[data-fc-theme="dark"] body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) a{
+  color:#91c8ff!important;
+}

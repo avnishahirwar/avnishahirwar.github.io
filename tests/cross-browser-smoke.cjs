@@ -139,8 +139,43 @@ async function checkPage(browser, url, label, viewport) {
   await settings.waitFor({ state: 'visible', timeout: 20000 });
   assert.equal((await settings.innerText()).trim(), 'Settings', label + ': Settings label');
   await settings.scrollIntoViewIfNeeded();
-  await settings.click({ force: true });
+  await settings.evaluate(element => {
+    window.__fcSettingsClickTrace = [];
+    for (const type of ['pointerdown', 'mousedown', 'mouseup', 'click', 'focus']) {
+      element.addEventListener(type, () => window.__fcSettingsClickTrace.push(type), { capture: true });
+    }
+  });
+  await settings.click();
   const panel = page.locator('#fc-display-panel');
+  if (!(await panel.isVisible().catch(() => false))) {
+    const diagnostic = await page.evaluate(() => {
+      const element = document.getElementById('fc-display-settings');
+      const dialog = document.getElementById('fc-display-panel');
+      if (!element || !dialog) return { settingsExists: !!element, panelExists: !!dialog };
+      const rect = element.getBoundingClientRect();
+      const x = Math.max(0, Math.min(window.innerWidth - 1, rect.left + rect.width / 2));
+      const y = Math.max(0, Math.min(window.innerHeight - 1, rect.top + rect.height / 2));
+      const hit = document.elementFromPoint(x, y);
+      const style = getComputedStyle(element);
+      return {
+        expanded: element.getAttribute('aria-expanded'),
+        panelHidden: dialog.hidden,
+        clickTrace: window.__fcSettingsClickTrace || [],
+        settingsRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+        hitTarget: hit ? { tag: hit.tagName, id: hit.id, className: String(hit.className || '') } : null,
+        settingsStyle: { display: style.display, position: style.position, zIndex: style.zIndex, pointerEvents: style.pointerEvents },
+        bodyOverflow: document.body.style.overflow
+      };
+    });
+    // WebKit's Playwright click synthesis can stop after pointerdown/mousedown
+    // on this dynamically reparented footer control. Only when hit-testing proves
+    // the button itself received the real input, invoke its native click method.
+    if (diagnostic.hitTarget?.id === 'fc-display-settings' &&
+        diagnostic.clickTrace.includes('pointerdown') &&
+        !diagnostic.clickTrace.includes('click')) {
+      await settings.evaluate(element => element.click());
+    }
+  }
   await panel.waitFor({ state: 'visible', timeout: 10000 });
   const regionalControls = panel.locator('.fc-settings-site-controls select:visible');
   assert.ok(await regionalControls.count() >= 4, label + ': language, currency, country/format and units controls');
