@@ -72,6 +72,13 @@ test('daily guides and e^x calculator use the shared production-host analytics g
   assert.ok(shell.includes('if(isProductionAnalyticsHost'));
 });
 
+test('homepage and directory explain their different catalogue scopes', () => {
+  const home = read('index.html');
+  const directory = read('calculator/site-directory.html');
+  assert.ok(home.includes('Search catalogue: 4,028 entries. Directory: 1,723 canonical English calculator pages.'));
+  assert.ok(directory.includes('This directory lists 1,723 canonical English calculator pages. The homepage search catalogue currently contains 4,028 entries; these counts describe different lists.'));
+});
+
 test('distance converter is indexable, validates non-negative input and explains its factor', () => {
   const html = read('calculators/distance-converter.html');
   const additions = JSON.parse(read('assets/calculator-search-index-additions.json'));
