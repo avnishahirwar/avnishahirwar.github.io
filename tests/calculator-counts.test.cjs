@@ -90,9 +90,41 @@ test('About page explains available, indexable and international calculator coun
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
   const {total} = transformedFiles();
   const staleCount = total - 1;
-  const {updateHomepage} = require('../scripts/sync-calculator-counts.cjs');
+  const {
+    updateAboutCatalogue,
+    updateDirectoryCounters,
+    updateGlobalText,
+    updateHomepage
+  } = require('../scripts/sync-calculator-counts.cjs');
+
   const stale = `<meta content="Search all ${staleCount.toLocaleString('en-US')} calculator entries"> <p>Total catalogue: ${staleCount.toLocaleString('en-US')} calculators</p>`;
   const updated = updateHomepage(stale, total);
   assert.ok(updated.includes(`Search all ${total.toLocaleString('en-US')} calculator entries`));
   assert.ok(updated.includes(`Total catalogue: ${total.toLocaleString('en-US')} calculators`));
+
+  const firstHome = updateHomepage(
+    '<p>Search all 2 available calculator pages. Browse 1 indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.</p>',
+    3, false, 2, new Map([['finance', 1]])
+  );
+  const secondHome = updateHomepage(firstHome, 5, false, 4, new Map([['finance', 1], ['math', 2]]));
+  assert.ok(secondHome.includes('Search all 5 available calculator pages. Browse 3 indexable calculators in the categories below.'));
+
+  const originalIntro = 'This curated directory lists 1 canonical, indexable calculator pages across 1 categories. The full site search includes 2 available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.';
+  let directory = '<main><p>' + originalIntro + '</p><section class="section calculator-category" id="finance"><a href="/calculators/emi-calculator.html">EMI</a></section><p>' + originalIntro + '</p></main>';
+  directory = updateDirectoryCounters(directory, 3);
+  directory = directory.replace('</main>', '<section class="section calculator-category" id="math"><a href="/calculators/mean-calculator.html">Mean</a></section></main>');
+  const secondDirectory = updateDirectoryCounters(directory, 5);
+  assert.equal((secondDirectory.match(/This curated directory lists 2 canonical, indexable calculator pages across 2 categories\. The full site search includes 5 available calculator pages/g) || []).length, 2);
+
+  const entries = [{url:'/calculators/emi-calculator.html',name:'EMI Calculator'}];
+  const aboutBase = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes old counts.</p><p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> old counts · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p><h2>Available calculators (1 tools)</h2><ol><li><a href="/calculators/emi-calculator.html">EMI Calculator</a></li></ol>';
+  const firstAbout = updateAboutCatalogue(aboutBase, entries, {total:3,core:2,international:1,indexable:1});
+  const secondAbout = updateAboutCatalogue(firstAbout, entries, {total:5,core:3,international:2,indexable:2});
+  assert.ok(secondAbout.includes('It includes 3 core calculator pages and 2 international calculator entries (5 available pages in total). The curated directory lists 2 canonical, indexable calculator pages.'));
+  assert.ok(secondAbout.includes('5 available calculator pages in on-site search; 2 canonical, indexable calculators in the curated directory'));
+
+  const globalAbout = updateGlobalText('2 core catalogue entries are available in on-site search; (3 calculator pages total); 2 available calculator pages in on-site search', 5, 3, 2);
+  assert.ok(globalAbout.includes('3 core catalogue entries are available in on-site search'));
+  assert.ok(globalAbout.includes('(5 calculator pages total)'));
+  assert.ok(globalAbout.includes('5 available calculator pages in on-site search'));
 });
