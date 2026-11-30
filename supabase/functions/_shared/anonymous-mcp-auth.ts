@@ -44,8 +44,8 @@ export async function createAnonymousIdentity(
   if (!validSecret(secret)) throw new Error("MCP_ANON_IP_HASH_SECRET must contain at least 32 bytes.");
   if (!Number.isSafeInteger(now) || now < 0) throw new Error("Invalid identity timestamp.");
 
-  const ipHash = await hmacHex(secret, "ip:" + ip);
   const date = new Date(now).toISOString().slice(0, 10);
+  const ipHash = await hmacHex(secret, "ip:" + ip + ":" + date);
   const timestamp = String(now);
   const signature = await hmacHex(secret, "api-anon:" + ipHash + ":" + date + ":" + timestamp);
   return { ipHash, date, timestamp, signature };
