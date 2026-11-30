@@ -46,7 +46,7 @@ function containsMoney(htmlFragment, amount) {
 
 assert.match(html, /<title>Salary Breakup Calculator India – In-Hand Salary &amp; CTC<\/title>/);
 assert.match(html, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/salary-breakup-calculator\.html"/);
-const structuredData = JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+const structuredData = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const faqSchema = structuredData['@graph'].find(item => item['@type'] === 'FAQPage');
 assert.equal(faqSchema.mainEntity.length, 7, 'FAQ schema should include all seven visible FAQs');
 assert.match(html, /Gross salary vs net salary vs CTC/);
