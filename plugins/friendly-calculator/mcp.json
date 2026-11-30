@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "friendly-calculator": {
+      "url": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp"
+    }
+  }
+}
