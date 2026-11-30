@@ -11,7 +11,6 @@ test('SEO URL audit accepts clean canonical calculator routes and 301 aliases', 
   try {
     fs.writeFileSync(path.join(root, 'sitemap-en.xml'),
       '<?xml version="1.0"?><urlset><url><loc>https://friendlycalculator.in/calculators/loan-emi-calculator.html</loc></url></urlset>');
-    fs.writeFileSync(path.join(root, 'calculators'), '');
     fs.mkdirSync(path.join(root, 'calculators'));
     fs.writeFileSync(path.join(root, 'calculators', 'loan-emi-calculator.html'),
       '<html><head><title>Loan EMI Calculator</title><link rel="canonical" href="https://friendlycalculator.in/calculators/loan-emi-calculator.html"></head><body><h1>Loan EMI Calculator</h1></body></html>');
