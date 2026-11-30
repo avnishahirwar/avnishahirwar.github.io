@@ -32,6 +32,13 @@ const CALCULATORS = [
 const app = new Hono();
 const mcpApp = new Hono();
 
+// Public Glama ownership proof is read by a separate origin during verification.
+app.use("*", cors({
+  origin: "*",
+  allowMethods: ["GET", "OPTIONS"],
+  allowHeaders: ["Content-Type"]
+}));
+
 mcpApp.use("*", cors({
   origin: "*",
   allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
