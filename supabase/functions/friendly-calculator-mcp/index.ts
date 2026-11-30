@@ -131,7 +131,12 @@ mcpApp.all("/mcp", async (c) => {
     {
       title: "List supported Friendly Calculator tools",
       description: "Returns the exact 20 calculator operations currently available through the Friendly Calculator API. This list is narrower than the full public website catalogue.",
-      inputSchema: {}
+      inputSchema: {},
+      annotations: {
+        readOnlyHint: true,
+        openWorldHint: false,
+        destructiveHint: false
+      }
     },
     async () => ({
       content: [{
@@ -151,10 +156,15 @@ mcpApp.all("/mcp", async (c) => {
     "calculate",
     {
       title: "Run a Friendly Calculator calculation",
-      description: "Runs one of the 20 API-enabled calculators. Anonymous callers receive up to 10 free calculations per UTC day and 5 per minute per IP; API-key callers use their existing account quota. Inputs are validated server-side.",
+      description: "Computes one of the 20 API-enabled calculators. Anonymous callers receive up to 10 free calculations per UTC day and 5 per minute per IP; API-key callers use their existing account quota. Inputs are validated server-side. This operation updates usage/quota metering only; it does not create, edit, or delete user content.",
       inputSchema: {
         calculator: z.enum(CALCULATORS.map((item) => item.id) as [string, ...string[]]),
         inputs: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
+      },
+      annotations: {
+        readOnlyHint: false,
+        openWorldHint: false,
+        destructiveHint: false
       }
     },
     async ({ calculator, inputs }) => {
