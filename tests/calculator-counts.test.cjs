@@ -70,6 +70,8 @@ test('homepage and directory distinguish the full available catalogue from index
   const expectedHomepage = `Search all ${available} available calculator pages. Browse ${indexable} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
   const expectedDirectory = `This curated directory lists ${indexable} canonical, indexable calculator pages across ${sections.length} categories. The full site search includes ${available} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
   assert.ok(homepage.includes(expectedHomepage), 'Homepage must explain the full search count and the smaller indexable directory count');
+  assert.ok(homepage.includes('Choose a category to browse its canonical, indexable calculators. Additional available pages remain searchable while they undergo content-quality review and are excluded from the XML sitemap.'));
+  assert.doesNotMatch(homepage, /Every calculator also has its own indexable page/i);
   assert.ok(directory.includes(expectedDirectory), 'Directory must explain why its indexable count differs from full site search');
 });
 
