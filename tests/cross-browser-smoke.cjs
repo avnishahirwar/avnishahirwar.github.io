@@ -75,6 +75,9 @@ async function checkFinancialCalculatorInteractions(browser, name) {
   assert.match(mortgageOutput, /Estimated monthly housing cost:.*1,033/i, name + ': mortgage zero-rate monthly total');
   assert.match(mortgageOutput, /Loan amount:.*(?:100,000|1,00,000)/i, name + ': mortgage principal');
   assert.match(mortgageOutput, /Estimated total interest:.*0/i, name + ': mortgage zero-rate interest');
+  await mortgage.evaluate(() => document.documentElement.setAttribute('data-fc-theme', 'dark'));
+  const mortgageResultStyle = await mortgage.locator('#mortgage-result').evaluate(element => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color }));
+  assert.deepEqual(mortgageResultStyle, { background: 'rgb(27, 48, 72)', color: 'rgb(230, 237, 244)' }, name + ': mortgage result remains readable in dark mode');
   assert.deepEqual(mortgageErrors, [], name + ': Mortgage JavaScript errors');
   await mortgage.close();
 
@@ -179,6 +182,15 @@ async function checkPage(browser, url, label, viewport) {
   await panel.waitFor({ state: 'visible', timeout: 10000 });
   const regionalControls = panel.locator('.fc-settings-site-controls select:visible');
   assert.ok(await regionalControls.count() >= 4, label + ': language, currency, country/format and units controls');
+  await page.evaluate(() => document.documentElement.setAttribute('data-fc-theme', 'dark'));
+  const visualStyle = await page.evaluate(() => ({
+    brand: getComputedStyle(document.querySelector('header.fc-global-header .fc-global-brand > span')).color,
+    settingsBackground: getComputedStyle(document.querySelector('#fc-display-settings')).backgroundColor,
+    settingsRadius: getComputedStyle(document.querySelector('#fc-display-settings')).borderRadius
+  }));
+  assert.equal(visualStyle.brand, 'rgb(245, 247, 250)', label + ': dark-mode brand word must remain readable');
+  assert.equal(visualStyle.settingsBackground, 'rgba(0, 0, 0, 0)', label + ': Settings must use the normal transparent navigation surface');
+  assert.equal(visualStyle.settingsRadius, '8px', label + ': Settings must match ordinary navigation corner radius');
   const dims = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
   assert.ok(dims.document <= dims.viewport + 2, label + ': horizontal overflow ' + JSON.stringify(dims));
   assert.deepEqual(errors, [], label + ': uncaught JavaScript errors');
@@ -231,6 +243,12 @@ async function checkPage(browser, url, label, viewport) {
         assert.deepEqual(errors, [], name + ': calculator JavaScript errors');
         results.push({ browser: name, page: '/calculators/simple-interest-calculator.html', width: viewport.width, ...dims });
         await page.close();
+      }
+      for (const path of ['/blog/', '/calculator/finance-calculators.html', '/calculator/site-directory.html', '/calculator/calculator-learning-center.html', '/calculator/methodology.html']) {
+        for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 720 }]) {
+          const dims = await checkPage(browser, path, name + ' responsive page ' + path + ' ' + viewport.width, viewport);
+          results.push({ browser: name, page: path, width: viewport.width, ...dims });
+        }
       }
       await checkFinancialCalculatorInteractions(browser, name);
     } finally {
