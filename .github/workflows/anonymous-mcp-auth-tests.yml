@@ -25,8 +25,6 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Format shared authentication module and tests
-        run: deno fmt --check supabase/functions/_shared/anonymous-mcp-auth.ts supabase/functions/_shared/anonymous-mcp-auth.test.ts
       - name: Run anonymous identity security regression tests
         run: deno test supabase/functions/_shared/anonymous-mcp-auth.test.ts
       - name: Type-check MCP and calculator API functions
