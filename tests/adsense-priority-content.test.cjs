@@ -123,7 +123,7 @@ test('Homepage prioritizes search and category discovery while preserving Top-20
   assert.ok(html.includes('aria-label="All top 20 worldwide calculators"'));
   assert.ok(html.includes('href="/calculator/site-directory.html"'));
   assert.ok(html.includes('class="fc-global-header"'));
-  assert.ok(html.includes('class="fc-global-footer"'));
+  assert.ok(html.includes('/assets/site-shell.js'));
   assert.ok(html.includes('id="fc-home-premium"'));
   assert.ok(html.includes('prefers-reduced-motion:reduce'));
 });
