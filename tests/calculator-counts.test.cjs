@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {catalogueCount, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
+const {catalogueCount, catalogueStats, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
 const root = path.join(__dirname, '..');
 
 function sitemapCalculatorUrls() {
@@ -71,6 +71,20 @@ test('homepage and directory distinguish the full available catalogue from index
   const expectedDirectory = `This curated directory lists ${indexable} canonical, indexable calculator pages across ${sections.length} categories. The full site search includes ${available} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
   assert.ok(homepage.includes(expectedHomepage), 'Homepage must explain the full search count and the smaller indexable directory count');
   assert.ok(directory.includes(expectedDirectory), 'Directory must explain why its indexable count differs from full site search');
+});
+
+test('About page explains available, indexable and international calculator counts accurately', () => {
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const stats = catalogueStats();
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const {sections} = directoryCategoryLinks(directory);
+  const indexable = sitemapCalculatorUrls().length;
+  const expectedSummary = `It includes ${stats.core.toLocaleString('en-US')} core calculator pages and ${stats.international.toLocaleString('en-US')} international calculator entries (${stats.total.toLocaleString('en-US')} available pages in total). The curated directory lists ${indexable.toLocaleString('en-US')} canonical, indexable calculator pages.`;
+  assert.ok(about.includes(expectedSummary), 'About summary must distinguish available core, international and indexable counts');
+  assert.ok(about.includes(`${stats.total.toLocaleString('en-US')} available calculator pages in on-site search; ${indexable.toLocaleString('en-US')} canonical, indexable calculators in the curated directory`));
+  const aboutCoreLinks = [...about.matchAll(/<li><a href="\/calculators\/[^\"]+">/g)];
+  assert.equal(aboutCoreLinks.length, stats.core, 'About available calculator list must match core search catalogue entries');
+  assert.equal(sections.length, 20);
 });
 
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
