@@ -213,7 +213,130 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
 
-<style id="fc-perf-cv">[data-top20],[data-world20]{min-height:900px}@media(min-width:481px){[data-top20],[data-world20]{min-height:470px}}@media(min-width:900px){[data-top20],[data-world20]{min-height:414px}}#world-top-20-calculators,.home-category-index,.home-learning,.home-category-directory,.home-note,.home-search-group{content-visibility:auto;contain-intrinsic-size:auto 900px}body .home-intro{padding:14px 0 12px!important}body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}body .home-intro .home-founder-credit,body .home-intro .home-related-tool{display:inline-block;margin:0 14px 0 0!important;font-size:.9rem!important}body .home-intro .home-partnership-cta{margin:4px 0 0!important}body .home-intro .home-partnership-cta a{padding:6px 12px!important;font-size:.9rem!important}body .home-intro .home-partnership-cta span{display:none}body .home-intro .button,body .home-intro .btn,body .home-intro a[class*="basic"]{padding:8px 14px!important;font-size:.95rem!important}@media (max-width:560px){body .home-intro p{font-size:.92rem!important}}</style></head>
+<style id="fc-perf-cv">[data-top20],[data-world20]{min-height:900px}@media(min-width:481px){[data-top20],[data-world20]{min-height:470px}}@media(min-width:900px){[data-top20],[data-world20]{min-height:414px}}#world-top-20-calculators,.home-category-index,.home-learning,.home-category-directory,.home-note,.home-search-group{content-visibility:auto;contain-intrinsic-size:auto 900px}body .home-intro{padding:14px 0 12px!important}body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}body .home-intro .home-founder-credit,body .home-intro .home-related-tool{display:inline-block;margin:0 14px 0 0!important;font-size:.9rem!important}body .home-intro .home-partnership-cta{margin:4px 0 0!important}body .home-intro .home-partnership-cta a{padding:6px 12px!important;font-size:.9rem!important}body .home-intro .home-partnership-cta span{display:none}body .home-intro .button,body .home-intro .btn,body .home-intro a[class*="basic"]{padding:8px 14px!important;font-size:.95rem!important}@media (max-width:560px){body .home-intro p{font-size:.92rem!important}}</style>
+<style id="fc-home-prime-refresh">
+/* 2026-11-30: additive homepage visual refresh; keeps all content, links and calculator behavior intact. */
+body{background:#f3f6f9}
+body .home-intro{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(42px,6vw,76px) 0 clamp(38px,5vw,62px)!important;
+  border:0!important;border-bottom:1px solid #293d52!important;
+  background:radial-gradient(ellipse at 85% 8%,rgba(216,189,130,.18),transparent 34%),linear-gradient(122deg,#0b1928 0%,#142b43 58%,#203b55 100%)!important;
+  color:#f6f8fb;
+}
+body .home-intro .page-wrap{width:min(1180px,calc(100% - 40px));position:relative;z-index:1}
+body .home-intro h1{
+  max-width:850px;margin:0 0 16px!important;color:#fff!important;
+  font-size:clamp(2.1rem,5.2vw,3.65rem)!important;line-height:1.08!important;
+  letter-spacing:-.045em;font-weight:850;
+}
+body .home-intro p{max-width:780px;margin:0 0 12px!important;color:#dce6ef!important;font-size:1.04rem!important;line-height:1.7!important}
+body .home-intro .home-featured-tool{margin:22px 0 14px!important}
+body .home-intro .home-featured-tool a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:12px 20px!important;border:1px solid #e4cc98;border-radius:10px!important;
+  background:#d8bd82!important;color:#142235!important;font-weight:800;text-decoration:none;
+  box-shadow:0 8px 22px rgba(0,0,0,.16);transition:transform .18s ease,background .18s ease;
+}
+body .home-intro .home-featured-tool a:hover{background:#ead7aa!important;transform:translateY(-1px)}
+body .home-intro .home-founder-credit,body .home-intro .home-related-tool{
+  display:inline-block;margin:6px 18px 0 0!important;color:#cbd7e2!important;font-size:.91rem!important
+}
+body .home-intro a:not(.home-featured-tool a){color:#f0dba9;text-underline-offset:3px}
+body .home-intro .home-partnership-cta{display:inline-flex!important;align-items:center;gap:10px;margin:12px 0 0!important}
+body .home-intro .home-partnership-cta a{
+  display:inline-flex;align-items:center;min-height:44px;padding:9px 15px!important;
+  border:1px solid rgba(240,219,169,.65);border-radius:9px;background:rgba(255,255,255,.07);
+  color:#f7e7c3!important;font-weight:750;text-decoration:none
+}
+body .home-intro .home-partnership-cta a:hover{background:rgba(255,255,255,.14)}
+body .home-intro .home-partnership-cta span{display:inline!important;color:#cbd7e2!important;font-size:.88rem}
+body main.home-main{width:min(1180px,calc(100% - 40px));padding:30px 0 64px}
+body .home-top20,body .home-learning,body .home-category-directory{
+  margin:0 0 22px!important;padding:clamp(20px,3vw,30px)!important;
+  border:1px solid #dfe6ed!important;border-radius:18px!important;background:#fff!important;
+  box-shadow:0 8px 26px rgba(16,28,44,.045)!important
+}
+body .home-top20 h2,body .home-learning h2,body .home-category-directory h2{
+  margin:0 0 10px!important;color:#172638!important;font-size:clamp(1.35rem,2.4vw,1.85rem)!important;
+  letter-spacing:-.025em
+}
+body .home-top20>p,body .home-learning>p,body .home-category-directory>p{
+  max-width:850px;color:#596b7c!important;font-size:.98rem!important;line-height:1.7
+}
+body .home-top20 [data-top20],body .home-top20 [data-world20]{
+  margin:18px 0 12px
+}
+body .home-top20 .top20-all{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap:8px 10px;margin:16px 0 0;padding:0;list-style:none
+}
+body .home-top20 .top20-all li{margin:0;min-width:0}
+body .home-top20 .top20-all a{
+  display:flex;align-items:center;min-height:44px;padding:10px 12px;
+  border:1px solid #e4eaf0;border-radius:9px;background:#f8fafc;
+  color:#20364b;font-size:.91rem;font-weight:650;text-decoration:none;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease
+}
+body .home-top20 .top20-all a:hover{border-color:#b58b3d;background:#fffaf0;transform:translateY(-1px)}
+body .home-tool-search{
+  margin:0 0 22px!important;padding:clamp(20px,3vw,30px)!important;
+  border:1px solid #dce4ec!important;border-radius:18px!important;background:#fff!important;
+  box-shadow:0 10px 30px rgba(16,28,44,.07)!important
+}
+body .home-tool-search>label{font-size:1.18rem!important;font-weight:800!important;color:#172638!important}
+body .home-tool-search input{
+  min-height:52px!important;padding:13px 15px!important;border:1px solid #b9c7d4!important;
+  border-radius:10px!important;font-size:1rem!important
+}
+body .home-tool-search button{
+  min-height:48px;border-radius:9px!important;padding:10px 18px!important;
+  background:#101c2c!important;color:#fff!important
+}
+body .home-tool-search button:hover{background:#263e57!important}
+body .home-tool-search-status{color:#596b7c!important}
+body .home-popular-tools a{
+  min-height:40px;padding:9px 13px!important;border-radius:999px!important;
+  border-color:#dce4ec!important;background:#f7f9fb!important;color:#20364b!important
+}
+body .home-popular-tools a:hover{border-color:#b58b3d!important;background:#fffaf0!important}
+body .home-category-index{gap:12px!important;margin:0 0 22px!important}
+body .home-category-index a{
+  min-height:66px;padding:13px 15px!important;border:1px solid #dfe6ed!important;
+  border-radius:12px!important;background:#fff!important;color:#20364b!important;
+  box-shadow:0 3px 12px rgba(16,28,44,.035);transition:transform .16s ease,border-color .16s ease
+}
+body .home-category-index a:hover{transform:translateY(-2px);border-color:#b58b3d!important;background:#fffdf8!important}
+body .home-category-index a strong{font-size:.91rem;line-height:1.35}
+body .home-category-index a span{color:#596b7c!important}
+body .fc-home-personal{border:1px solid #e1e8ef!important;border-radius:14px!important;background:#f8fafc!important}
+body .home-learning-grid article{
+  border:1px solid #e1e8ef!important;border-radius:12px!important;background:#f8fafc!important;
+  transition:transform .16s ease,border-color .16s ease
+}
+body .home-learning-grid article:hover{transform:translateY(-2px);border-color:#c7b17f!important}
+body .home-learning-more{min-height:44px;padding:11px 16px!important;border-radius:9px!important}
+body .home-category-directory-link{display:inline-flex;align-items:center;min-height:44px}
+body .fc-brand-visual img{border-radius:18px!important;box-shadow:0 14px 36px rgba(16,28,44,.10)!important}
+body .home-note{border-radius:14px!important}
+:where(body .home-main a,body .home-intro a,body .home-main button,body .home-intro button):focus-visible{
+  outline:3px solid #b58b3d!important;outline-offset:3px!important
+}
+@media(max-width:700px){
+  body .home-intro{padding:38px 0 34px!important}
+  body .home-intro .page-wrap,body main.home-main{width:calc(100% - 28px)}
+  body .home-intro h1{font-size:clamp(2rem,8vw,2.7rem)!important}
+  body .home-intro p{font-size:.98rem!important}
+  body .home-intro .home-partnership-cta{align-items:flex-start;flex-direction:column}
+  body .home-top20,body .home-learning,body .home-category-directory,body .home-tool-search{padding:19px 16px!important;border-radius:14px!important}
+  body .home-top20 .top20-all{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){body .home-top20 .top20-all{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  body .home-intro .home-featured-tool a,body .home-top20 .top20-all a,body .home-category-index a,body .home-learning-grid article{transition:none!important}
+}
+</style>
+</head>
 <body>
 <header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Choose website language"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
 <section class="home-intro"><div class="page-wrap"><h1>Free Online Calculators for India and Worldwide</h1><p>Use free calculators for loan EMI, income tax, GST, salary, savings, business and everyday maths. India-focused tools and selected international calculators explain their formulas, inputs and assumptions.</p><p class="home-featured-tool"><a href="/calculators/basic-calculator.html">Open the free basic calculator</a> <span>for addition, subtraction, multiplication, division and percentages.</span></p>
