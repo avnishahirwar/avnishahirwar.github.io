@@ -1,0 +1,35 @@
+name: SEO URL audit regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit-seo-urls.cjs"
+      - "tests/audit-seo-urls.test.cjs"
+      - ".github/workflows/seo-url-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-seo-urls.cjs"
+      - "tests/audit-seo-urls.test.cjs"
+      - ".github/workflows/seo-url-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-url-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  seo-url-audit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check audit script syntax
+        run: node --check scripts/audit-seo-urls.cjs
+      - name: Run SEO URL audit regression tests
+        run: node --test tests/audit-seo-urls.test.cjs
