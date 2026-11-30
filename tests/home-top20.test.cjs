@@ -116,7 +116,9 @@ test('homepage places the Top 20 section above the catalogue search and keeps a 
   assert.ok(top > 0, 'Top 20 section is present');
   assert.ok(top < html.indexOf('id="home-tool-search-title"'), 'Top 20 comes before the search block');
   assert.ok(html.includes('data-top20'));
-  assert.ok(html.includes('/assets/home-top20.js'));
+  const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
+  assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
+  assert.ok(lazyLoader.includes('/assets/home-top20.js'));
   const section = html.slice(top, html.indexOf('</section>', top));
   for (const c of T.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' link in static list');
 });

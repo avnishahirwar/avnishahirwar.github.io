@@ -26,7 +26,9 @@ test('homepage renders the world section directly after India Top 20 and loads i
   const search = html.indexOf('id="home-tool-search-title"');
   assert.ok(india >= 0 && world > india && world < search);
   assert.ok(html.includes('data-world20'));
-  assert.ok(html.includes('/assets/world-top20.js'));
+  const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
+  assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
+  assert.ok(lazyLoader.includes('/assets/world-top20.js'));
   const section = html.slice(world, html.indexOf('</section>', world));
   for (const c of W.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' crawlable link missing');
 });
