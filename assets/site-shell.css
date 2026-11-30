@@ -1802,3 +1802,98 @@ html[data-fc-theme="dark"] main form#gst-live-form small {
   header.fc-global-header{min-height:141px}
   header.fc-global-header .fc-global-links:not(.fc-nav-open){display:none!important}
 }
+
+
+/* Shared navigation design tokens: Header and Footer options use one type scale,
+   one link surface, one interaction model and the same accessible contrast. */
+:root{
+  --fc-chrome-link:#edf3f8;
+  --fc-chrome-link-hover:#101c2c;
+  --fc-chrome-accent:#d8bd82;
+  --fc-chrome-hover-bg:#d8bd82;
+  --fc-chrome-hover-border:#d8bd82;
+  --fc-chrome-link-bg:transparent;
+  --fc-chrome-link-border:transparent;
+  --fc-chrome-font:14px;
+  --fc-chrome-weight:650;
+  --fc-chrome-line:1.4;
+  --fc-chrome-radius:8px;
+}
+header.fc-global-header .fc-global-links>a,
+footer.fc-global-footer .fc-global-footer-links>a,
+footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  border:1px solid var(--fc-chrome-link-border)!important;
+  border-radius:var(--fc-chrome-radius)!important;
+  background:var(--fc-chrome-link-bg)!important;
+  color:var(--fc-chrome-link)!important;
+  font-family:inherit!important;
+  font-size:var(--fc-chrome-font)!important;
+  font-style:normal!important;
+  font-weight:var(--fc-chrome-weight)!important;
+  line-height:var(--fc-chrome-line)!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  text-transform:none!important;
+  white-space:normal!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease!important;
+}
+header.fc-global-header .fc-global-links>a:hover,
+header.fc-global-header .fc-global-links>a:focus-visible,
+footer.fc-global-footer .fc-global-footer-links>a:hover,
+footer.fc-global-footer .fc-global-footer-links>a:focus-visible,
+footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link:hover,
+footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link:focus-visible{
+  background:var(--fc-chrome-hover-bg)!important;
+  border-color:var(--fc-chrome-hover-border)!important;
+  color:var(--fc-chrome-link-hover)!important;
+  text-decoration:none!important;
+}
+header.fc-global-header .fc-global-links>a[aria-current="page"],
+footer.fc-global-footer .fc-global-footer-links>a[aria-current="page"],
+header.fc-global-header .fc-global-links>a[aria-current="location"],
+footer.fc-global-footer .fc-global-footer-links>a[aria-current="location"]{
+  background:#263e57!important;
+  border-color:#d8bd82!important;
+  color:#f5d995!important;
+  font-weight:750!important;
+  text-decoration:none!important;
+}
+header.fc-global-header .fc-global-links>a:focus-visible,
+footer.fc-global-footer .fc-global-footer-links>a:focus-visible,
+footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link:focus-visible{
+  outline:3px solid #f0d58e!important;
+  outline-offset:2px!important;
+}
+@media(max-width:760px){
+  header.fc-global-header .fc-global-links>a,
+  footer.fc-global-footer .fc-global-footer-links>a,
+  footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+    justify-content:flex-start!important;
+    width:auto!important;
+    min-height:42px!important;
+    padding:9px 12px!important;
+    text-align:left!important;
+  }
+  header.fc-global-header .fc-global-links>a{width:100%!important}
+  footer.fc-global-footer .fc-global-footer-links>a,
+  footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+    flex:0 1 auto!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  header.fc-global-header .fc-global-links>a,
+  footer.fc-global-footer .fc-global-footer-links>a,
+  footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+    transition:none!important;
+  }
+}
