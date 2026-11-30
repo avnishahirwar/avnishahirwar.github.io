@@ -14,12 +14,10 @@ function collectSitemapUrls(root) {
   const urls = [];
   for (const name of files) {
     const xml = readText(path.join(root, name));
-    if (!xml || !/<urlset\b/i.test(xml)) continue; // Ignore sitemap-index files; their loc values are sitemap files, not pages.
+    if (!xml || !/<urlset\b/i.test(xml)) continue;
     for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
       const value = match[1].trim();
-      if (/^https:\/\/friendlycalculator\.in\//i.test(value)) {
-        urls.push({ url: value, sitemap: name });
-      }
+      if (/^https:\/\/friendlycalculator\.in\//i.test(value)) urls.push({ url: value, sitemap: name });
     }
   }
   return urls;
@@ -34,6 +32,16 @@ function readRedirects(root) {
     if (parts.length < 3) return { line: index + 1, raw: trimmed, invalid: true };
     return { from: parts[0], to: parts[1], status: parts[2], line: index + 1 };
   }).filter(Boolean);
+}
+
+function getAttribute(tag, name) {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return tag.match(new RegExp('\\b' + escaped + '\\s*=\\s*["\\']([^"\\']*)["\\']', 'i'))?.[1];
+}
+
+function hasVisibleElementText(html, tagName) {
+  const matches = [...html.matchAll(new RegExp('<' + tagName + '\\b[^>]*>([\\s\\S]*?)<\\/' + tagName + '>', 'gi'))];
+  return matches.some(match => match[1].replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/gi, ' ').trim().length > 0);
 }
 
 function auditSite(root) {
@@ -58,27 +66,25 @@ function auditSite(root) {
     const pathname = new URL(entry.url).pathname;
     const filename = pathname.slice(1);
     const slug = path.basename(filename, '.html');
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      issues.push({ type: 'non-seo-slug', url: entry.url, slug });
-    }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) issues.push({ type: 'non-seo-slug', url: entry.url, slug });
     const file = path.join(root, filename);
     const html = readText(file);
     if (html === null) {
       issues.push({ type: 'missing-local-file', url: entry.url, file: filename });
       continue;
     }
-    const canonical = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i)?.[0] || '';
-    const href = canonical.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
-    if (!href) issues.push({ type: 'missing-canonical', url: entry.url, file: filename });
-    else if (href.replace(/\/+$/, '') !== entry.url.replace(/\/+$/, '')) {
+
+    const canonicalTags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(tag =>
+      (getAttribute(tag, 'rel') || '').toLowerCase().split(/\s+/).includes('canonical')
+    );
+    const href = canonicalTags.length === 1 ? getAttribute(canonicalTags[0], 'href') : null;
+    if (canonicalTags.length !== 1 || !href) {
+      issues.push({ type: canonicalTags.length > 1 ? 'multiple-canonicals' : 'missing-canonical', url: entry.url, file: filename });
+    } else if (href !== entry.url) {
       issues.push({ type: 'canonical-mismatch', url: entry.url, canonical: href, file: filename });
     }
-    if (!/<title\b[^>]*>[\s\S]*?<\/title>/i.test(html)) {
-      issues.push({ type: 'missing-title', url: entry.url, file: filename });
-    }
-    if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html)) {
-      issues.push({ type: 'missing-h1', url: entry.url, file: filename });
-    }
+    if (!hasVisibleElementText(html, 'title')) issues.push({ type: 'missing-title', url: entry.url, file: filename });
+    if (!hasVisibleElementText(html, 'h1')) issues.push({ type: 'missing-h1', url: entry.url, file: filename });
   }
 
   const redirectBySource = new Map();
@@ -87,14 +93,10 @@ function auditSite(root) {
       issues.push({ type: 'invalid-redirect-rule', ...redirect });
       continue;
     }
-    if (redirectBySource.has(redirect.from)) {
-      issues.push({ type: 'duplicate-redirect-source', from: redirect.from, line: redirect.line });
-    }
+    if (redirectBySource.has(redirect.from)) issues.push({ type: 'duplicate-redirect-source', from: redirect.from, line: redirect.line });
     redirectBySource.set(redirect.from, redirect);
-    if (redirect.status === '301' || redirect.status === '308') {
-      if (seen.has(redirect.from.toLowerCase())) {
-        issues.push({ type: 'redirect-source-in-sitemap', from: redirect.from, to: redirect.to });
-      }
+    if ((redirect.status === '301' || redirect.status === '308') && seen.has(redirect.from.toLowerCase())) {
+      issues.push({ type: 'redirect-source-in-sitemap', from: redirect.from, to: redirect.to });
     }
   }
 
@@ -124,7 +126,7 @@ if (require.main === module) {
   const root = process.argv[2] || process.cwd();
   const result = auditSite(path.resolve(root));
   const output = process.argv[3];
-  const json = JSON.stringify(result, null, 2) + '\n';
+  const json = JSON.stringify(result, null, 2) + '\\n';
   if (output) fs.writeFileSync(path.resolve(output), json);
   process.stdout.write(json);
   if (result.issues.length) process.exitCode = 1;
