@@ -12,7 +12,11 @@ const PAGES = [
   ['tax-category', '/calculator/tax'],
   ['finance-category', '/calculator/finance-calculators.html'],
   ['mortgage', '/calculators/mortgage-calculator.html'],
-  ['worldwide-mortgage', '/international/global-mortgage-calculator.html']
+  ['worldwide-mortgage', '/international/global-mortgage-calculator.html'],
+  ['blog', '/blog/'],
+  ['site-directory', '/calculator/site-directory.html'],
+  ['learning-center', '/calculator/calculator-learning-center.html'],
+  ['methodology', '/calculator/methodology.html']
 ];
 
 const chrome = spawn('google-chrome', [
@@ -67,6 +71,7 @@ const evaluate = async expression => {
 
 const expression = [
   '(() => {',
+  ' document.documentElement.setAttribute("data-fc-theme", "dark");',
   ' const header = document.querySelector("header.fc-global-header");',
   ' const footer = document.querySelector("footer.fc-global-footer");',
   ' const settings = document.getElementById("fc-display-settings");',
@@ -77,8 +82,20 @@ const expression = [
   ' const footerNav = footer && footer.querySelector(".fc-global-footer-links");',
   ' const allCalculators = header && header.querySelector(".fc-all-calculators-link");',
   ' const assistantStyle = assistant ? getComputedStyle(assistant) : null;',
+  ' const brandText = header && (header.querySelector(".fc-global-brand .fc-brand-copy>span") || header.querySelector(".fc-global-brand>span"));',
+  ' const settingsStyle = settings ? getComputedStyle(settings) : null;',
+  ' const mortgageResult = document.getElementById("mortgage-result");',
+  ' const mortgageResultStyle = mortgageResult ? getComputedStyle(mortgageResult) : null;',
   ' const shellCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/site-shell.css");',
   ' const shellCssLoaded = !!(shellCssLink && shellCssLink.sheet);',
+  ' const primeCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/prime-theme.css");',
+  ' const primeCssLoaded = !!(primeCssLink && primeCssLink.sheet && primeCssLink.sheet.cssRules.length);',
+  ' const navToggle = header && header.querySelector(".fc-nav-toggle");',
+  ' const navToggleDisplay = navToggle ? getComputedStyle(navToggle).display : null;',
+  ' const navDisplay = header && header.querySelector(".fc-global-links") ? getComputedStyle(header.querySelector(".fc-global-links")).display : null;',
+  ' const brand = header && header.querySelector(".fc-global-brand");',
+  ' const searchInput = document.querySelector("#fc-home-tool-search, .home-tool-search input, .search-row input");',
+  ' const homeHeading = document.querySelector(".home-intro h1");',
   ' const stylesheetHrefs = Array.from(document.styleSheets).map(sheet => sheet.href).filter(Boolean);',
   ' return {',
   '  readyState: document.readyState, path: location.pathname,',
@@ -93,14 +110,26 @@ const expression = [
   '  assistantOnPage: !!assistant && document.body.contains(assistant) && !(quick && quick.contains(assistant)),',
   '  assistantOutsideSettings: !!assistant && !assistant.closest("#fc-display-panel"),',
   '  assistantPosition: assistantStyle && assistantStyle.position,',
+  '  brandTextColor: brandText ? getComputedStyle(brandText).color : null,',
+  '  settingsBackground: settingsStyle && settingsStyle.backgroundColor,',
+  '  settingsBorderRadius: settingsStyle && settingsStyle.borderRadius,',
+  '  mortgageResultBackground: mortgageResultStyle && mortgageResultStyle.backgroundColor,',
+  '  mortgageResultColor: mortgageResultStyle && mortgageResultStyle.color,',
+  '  viewportWidth: document.documentElement.clientWidth,',
+  '  documentWidth: document.documentElement.scrollWidth,',
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
-  '  shellCssLoaded, stylesheetHrefs',
+  '  shellCssLoaded, primeCssLoaded, navToggleDisplay, navDisplay,',
+  '  brandWidth: brand ? brand.clientWidth : null, brandScrollWidth: brand ? brand.scrollWidth : null,',
+  '  searchWidth: searchInput ? searchInput.clientWidth : null, searchScrollWidth: searchInput ? searchInput.scrollWidth : null,',
+  '  headingWidth: homeHeading ? homeHeading.clientWidth : null, headingScrollWidth: homeHeading ? homeHeading.scrollWidth : null,',
+  '  stylesheetHrefs',
   ' };',
   '})()'
 ].join('\n');
 
-const inspectPage = async (name, path) => {
+const inspectPage = async (name, path, width) => {
+  await cdp('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true });
   await cdp('Page.navigate', { url: new URL(path, ORIGIN).href });
   let result;
   try {
@@ -108,7 +137,7 @@ const inspectPage = async (name, path) => {
       const value = await evaluate(expression);
       if (value && value.readyState === 'complete' && value.headerCount === 1 && value.footerCount === 1 &&
           value.settingsInFooter && value.settingsLastInFooter && value.installInQuickActions &&
-          value.assistantOnPage && value.assistantOutsideSettings && value.assistantPosition === 'static' && value.shellCssLoaded) return value;
+          value.assistantOnPage && value.assistantOutsideSettings && value.assistantPosition === 'static' && value.shellCssLoaded && value.primeCssLoaded) return value;
       return null;
     }, 'shared shell on ' + path, 20000);
   } catch (error) {
@@ -125,6 +154,19 @@ const inspectPage = async (name, path) => {
   assert.equal(result.settingsInDock, false, name + ': no obsolete floating Settings dock');
   assert.equal(result.settingsInFooter, true, name + ': Settings trigger is in Footer');
   assert.equal(result.settingsLastInFooter, true, name + ': Settings is the final Footer navigation item');
+  assert.equal(result.brandTextColor, 'rgb(245, 247, 250)', name + ': Friendly brand word remains readable on the navy Header');
+  assert.ok(result.documentWidth <= result.viewportWidth + 2, name + ': no horizontal page overflow at ' + width + 'px');
+  assert.notEqual(result.navToggleDisplay, 'none', name + ': mobile navigation toggle is visible');
+  assert.equal(result.navDisplay, 'none', name + ': mobile navigation starts collapsed');
+  if (result.brandWidth !== null) assert.ok(result.brandScrollWidth <= result.brandWidth + 2, name + ': brand content fits its mobile container');
+  if (result.searchWidth !== null) assert.ok(result.searchScrollWidth <= result.searchWidth + 2, name + ': homepage search input fits its container');
+  if (result.headingWidth !== null) assert.ok(result.headingScrollWidth <= result.headingWidth + 2, name + ': homepage heading wraps within its container');
+  assert.ok(['rgba(0, 0, 0, 0)', 'rgb(20, 34, 53)'].includes(result.settingsBackground), name + ': Settings retains its accessible theme-aware surface');
+  assert.equal(result.settingsBorderRadius, '8px', name + ': Settings matches the ordinary navigation corner radius');
+  if (path === '/calculators/mortgage-calculator.html') {
+    assert.ok(['rgb(20, 34, 53)', 'rgb(27, 48, 72)'].includes(result.mortgageResultBackground), name + ': Mortgage result background remains readable in dark mode');
+    assert.equal(result.mortgageResultColor, 'rgb(230, 237, 244)', name + ': Mortgage result text is readable in dark mode');
+  }
   assert.equal(result.installInQuickActions, true, name + ': Install action is inside Settings');
   assert.equal(result.assistantInQuickActions, false, name + ': Assistant remains outside Settings');
   assert.equal(result.assistantOnPage, true, name + ': Open Assistant remains on the page');
@@ -164,7 +206,9 @@ const inspectPage = async (name, path) => {
 
     await cdp('Page.enable');
     await cdp('Runtime.enable');
-    for (const [name, path] of PAGES) await inspectPage(name, path);
+    for (const [name, path] of PAGES) {
+      for (const width of [390, 320]) await inspectPage(name + '-' + width, path, width);
+    }
     process.stdout.write('PASS all representative pages share the same Header, Footer and Settings dock.\n');
   } catch (error) {
     process.stderr.write((error && error.stack) || String(error));

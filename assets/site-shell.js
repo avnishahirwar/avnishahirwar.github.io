@@ -1,9 +1,9 @@
 /* Load the unified Prime theme after page-level styles so public pages share one visual system. */
 (()=> {
-  if(!document.head || document.querySelector('link[data-fc-prime-theme]') || document.querySelector('link[rel="stylesheet"][href*="site-shell.css"]')) return;
+  if(!document.head || document.querySelector('link[data-fc-prime-theme]')) return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/assets/prime-theme.css?v=20261130-world-class-mobile-v2';
+  link.href='/assets/prime-theme.css?v=20261130-mobile-brand-v6';
   link.setAttribute('data-fc-prime-theme','1');
   document.head.appendChild(link);
 })();
@@ -35,10 +35,13 @@ try {
     const legacyHeaderCandidates = document.querySelectorAll('body > header:not(.fc-global-header), body > .top, body > .site-header, body > .fc-site-header');
     legacyHeaderCandidates.forEach(node => {
       // Hide legacy navigation only; many page-level headers contain the real H1 and introduction.
-      const navNodes = node.querySelectorAll('nav, .site-nav, .main-nav, .navigation, .top-nav');
+      const navNodes = node.querySelectorAll('nav, .site-nav, .main-nav, .navigation, .top-nav, .fc-links, .fc-global-links');
       navNodes.forEach(nav => { nav.hidden = true; nav.setAttribute('aria-hidden', 'true'); nav.classList.add('fc-legacy-chrome'); });
       const hasPageContent = !!node.querySelector('h1, h2, p, .hero, .page-intro, .calculator-intro');
-      const hasNavigationLinks = node.querySelectorAll('a[href]').length >= 3;
+      const hasNavigationLinks = node.querySelectorAll('a[href]').length >= 2;
+      if (hasNavigationLinks) {
+        node.querySelectorAll('.fc-brand, .site-brand, .brand-logo').forEach(brand => { brand.hidden = true; brand.setAttribute('aria-hidden', 'true'); brand.classList.add('fc-legacy-chrome'); });
+      }
       if (!hasPageContent && (navNodes.length || hasNavigationLinks)) {
         node.hidden = true;
         node.setAttribute('aria-hidden', 'true');

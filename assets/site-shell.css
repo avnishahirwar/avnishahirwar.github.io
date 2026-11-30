@@ -1897,3 +1897,18 @@ footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-s
     transition:none!important;
   }
 }
+
+
+/* Keep Footer Settings visually identical to ordinary navigation links. */
+html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{
+  position:static!important;inset:auto!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;min-width:0!important;min-height:40px!important;width:auto!important;max-width:none!important;
+  margin:0!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:8px!important;
+  background:transparent!important;color:var(--fc-chrome-link,#edf3f8)!important;box-shadow:none!important;
+  font:650 14px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;
+}
+html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link:hover,
+html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link:focus-visible{
+  background:var(--fc-chrome-hover-bg,#d8bd82)!important;border-color:var(--fc-chrome-hover-border,#d8bd82)!important;color:var(--fc-chrome-link-hover,#101c2c)!important;
+}
+@media(max-width:760px){html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{min-height:42px!important}}

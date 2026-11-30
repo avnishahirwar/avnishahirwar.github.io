@@ -232,6 +232,12 @@ async function checkPage(browser, url, label, viewport) {
         results.push({ browser: name, page: '/calculators/simple-interest-calculator.html', width: viewport.width, ...dims });
         await page.close();
       }
+      for (const path of ['/blog/', '/calculator/finance-calculators.html', '/calculator/site-directory.html', '/calculator/calculator-learning-center.html', '/calculator/methodology.html']) {
+        for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 720 }]) {
+          const dims = await checkPage(browser, path, name + ' responsive page ' + path + ' ' + viewport.width, viewport);
+          results.push({ browser: name, page: path, width: viewport.width, ...dims });
+        }
+      }
       await checkFinancialCalculatorInteractions(browser, name);
     } finally {
       if (browser) await browser.close();
