@@ -3,7 +3,7 @@
   if(!document.head || document.querySelector('link[data-fc-prime-theme]')) return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/assets/prime-theme.css?v=20261130-soft-blue';
+  link.href='/assets/prime-theme.css?v=20261130-contrast-fix';
   link.setAttribute('data-fc-prime-theme','1');
   document.head.appendChild(link);
 })();
