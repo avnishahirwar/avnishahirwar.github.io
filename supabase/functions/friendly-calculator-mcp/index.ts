@@ -225,5 +225,15 @@ mcpApp.all("/mcp", async (c) => {
   return await transport.handleRequest(c.req.raw);
 });
 
+const glamaProof = (c: { json: (value: unknown) => Response }) => c.json({
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "claim": "glama_claim_U2YTijKnvtRZm4Ogq7pyOWBS9yKBDHg8"
+});
+
+// Supabase routing can expose either the function-prefixed path or the
+// function-relative path to the app. Serve Glama's exact proof URL in both cases.
+app.get("/mcp/.well-known/glama.json", glamaProof);
+app.get("/friendly-calculator-mcp/mcp/.well-known/glama.json", glamaProof);
+
 app.route("/friendly-calculator-mcp", mcpApp);
 Deno.serve(app.fetch);
