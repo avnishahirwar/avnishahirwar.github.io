@@ -157,6 +157,25 @@ function findEntities(value, type, found = []) {
 }
 
 {
+  const pricedBySpecification = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Subscription Example',
+    offers: {
+      '@type': 'Offer',
+      priceSpecification: { '@type': 'PriceSpecification', price: '19.99', priceCurrency: 'EUR' }
+    }
+  };
+  const { scripts, appended } = makeHarness({ scripts: [pricedBySpecification] });
+  const normalized = parsedScripts(scripts).flatMap(data => findEntities(data, 'SoftwareApplication'));
+  assert.equal(normalized.length, 1);
+  assert.equal(normalized[0].offers.price, '19.99', 'priceSpecification must remain a paid offer, not become free');
+  assert.equal(normalized[0].offers.priceCurrency, 'EUR');
+  assert.equal(normalized[0].isAccessibleForFree, false);
+  assert.equal(appended.length, 0);
+}
+
+{
   const { scripts, appended } = makeHarness({
     path: '/calculators/noindex-example.html',
     robots: ['noindex,follow'],
