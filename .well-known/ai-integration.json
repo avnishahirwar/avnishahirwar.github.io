@@ -71,7 +71,12 @@
         "note": "No key or header is required for the anonymous tier. Callers may optionally use their own API key for existing account quota and rate limits; never embed keys in public source code or browser JavaScript."
       },
       "stateless": true,
-      "scope_note": "Two tools expose 20 API-enabled calculator operations only. Anonymous limits are 10 calculations per client IP address per UTC day and 5 requests per minute; clients sharing an IP address share these limits. Optional API-key calls use the existing account quota and rate limits."
+      "scope_note": "Two tools expose 20 API-enabled calculator operations only. Anonymous limits are 10 calculations per client IP address per UTC day and 5 requests per minute; clients sharing an IP address share these limits. Optional API-key calls use the existing account quota and rate limits.",
+      "registry": {
+        "server_name": "io.github.avnishahirwar/friendly-calculator",
+        "latest_version": "1.0.1",
+        "status": "active"
+      }
     },
     "embeds": {
       "builder": "https://friendlycalculator.in/embed/",
