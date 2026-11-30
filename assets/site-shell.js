@@ -38,7 +38,10 @@ try {
       const navNodes = node.querySelectorAll('nav, .site-nav, .main-nav, .navigation, .top-nav, .fc-links, .fc-global-links');
       navNodes.forEach(nav => { nav.hidden = true; nav.setAttribute('aria-hidden', 'true'); nav.classList.add('fc-legacy-chrome'); });
       const hasPageContent = !!node.querySelector('h1, h2, p, .hero, .page-intro, .calculator-intro');
-      const hasNavigationLinks = node.querySelectorAll('a[href]').length >= 2;\n      if (hasNavigationLinks) {\n        node.querySelectorAll('.fc-brand, .site-brand, .brand-logo').forEach(brand => { brand.hidden = true; brand.setAttribute('aria-hidden', 'true'); brand.classList.add('fc-legacy-chrome'); });\n      }
+      const hasNavigationLinks = node.querySelectorAll('a[href]').length >= 2;
+      if (hasNavigationLinks) {
+        node.querySelectorAll('.fc-brand, .site-brand, .brand-logo').forEach(brand => { brand.hidden = true; brand.setAttribute('aria-hidden', 'true'); brand.classList.add('fc-legacy-chrome'); });
+      }
       if (!hasPageContent && (navNodes.length || hasNavigationLinks)) {
         node.hidden = true;
         node.setAttribute('aria-hidden', 'true');
