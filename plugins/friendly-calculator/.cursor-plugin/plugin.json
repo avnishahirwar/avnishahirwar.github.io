@@ -1,0 +1,21 @@
+{
+  "name": "friendly-calculator",
+  "displayName": "Friendly Calculator",
+  "version": "1.0.0",
+  "description": "Use Friendly Calculator's MCP tools for supported finance, tax, salary and everyday calculations.",
+  "author": {
+    "name": "Avnish Ahirwar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "calculator",
+    "finance",
+    "tax",
+    "salary",
+    "GST",
+    "EMI",
+    "MCP",
+    "streamable-http"
+  ],
+  "logo": "assets/logo.svg"
+}
