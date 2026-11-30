@@ -323,3 +323,74 @@ body main.wrap form button[type=submit]{
 body main.wrap form :where(input,select,textarea,button):focus-visible{
   outline:3px solid rgba(75,145,199,.28);outline-offset:2px;border-color:#397fb8!important;
 }
+
+
+/* Preserve the existing site-wide Dark Mode; the soft-blue palette is the
+   normal/light appearance only. Existing Settings remain the source of theme state. */
+html[data-fc-theme="dark"] body{
+  background:#0b1420!important;color:#e6edf4!important;
+}
+html[data-fc-theme="dark"] body :where(.home-intro){
+  background:linear-gradient(135deg,#142235 0%,#1b3048 100%)!important;
+  border-color:#34475d!important;color:#e6edf4!important;
+}
+html[data-fc-theme="dark"] body .home-intro :where(h1,h2,h3,strong,p,li){
+  color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body .home-intro a{color:#91c8ff!important}
+html[data-fc-theme="dark"] body main.home-main :where(
+  .search-panel,.home-tool-search,.home-category-directory,.home-learning,
+  .home-note,.home-top20,.fc-home-personal,.category,.home-search-result,
+  .home-category-index a,.top20-all a,.home-popular-tools a
+){
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+html[data-fc-theme="dark"] body main.home-main :where(h2,h3,label,strong,p,li,summary){
+  color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body main.home-main :where(a,.home-popular-tools a,.category-links a){
+  color:#91c8ff!important;
+}
+html[data-fc-theme="dark"] body main.home-main .category h2{
+  background:#20334a!important;color:#edf3f8!important;border-color:#40536a!important;
+}
+html[data-fc-theme="dark"] body main.home-main input,
+html[data-fc-theme="dark"] body main.home-main select,
+html[data-fc-theme="dark"] body main.home-main textarea{
+  background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero{
+  background:linear-gradient(135deg,#142235 0%,#1b3048 100%)!important;
+  border-color:#34475d!important;color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero :where(h1,h2,h3,strong,p,li){
+  color:#edf3f8!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero a{color:#91c8ff!important}
+html[data-fc-theme="dark"] body main.wrap>.panel,
+html[data-fc-theme="dark"] body main.wrap>.content{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+}
+html[data-fc-theme="dark"] body main.wrap .field label,
+html[data-fc-theme="dark"] body main.wrap form label{
+  color:#d5e0eb!important;
+}
+html[data-fc-theme="dark"] body main.wrap .field input,
+html[data-fc-theme="dark"] body main.wrap .field select,
+html[data-fc-theme="dark"] body main.wrap .field textarea,
+html[data-fc-theme="dark"] body main.wrap form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+html[data-fc-theme="dark"] body main.wrap form select,
+html[data-fc-theme="dark"] body main.wrap form textarea{
+  background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
+}
+html[data-fc-theme="dark"] body main.wrap .result{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+html[data-fc-theme="dark"] body main.wrap .result strong,
+html[data-fc-theme="dark"] body main.wrap .result b{color:#91c8ff!important}
+html[data-fc-theme="dark"] body main.wrap details{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+}
+html[data-fc-theme="dark"] body main.wrap details summary{color:#d5e0eb!important}
