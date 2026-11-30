@@ -52,7 +52,7 @@ mcpApp.get("/health", (c) => c.json({
   protocol: "MCP Streamable HTTP",
   tools: ["list_supported_calculators", "calculate"],
   calculator_count: CALCULATORS.length,
-  authentication: "A Friendly Calculator API key is required for calculate; tool discovery is public."
+  authentication: "Anonymous calculations are available without an API key (10 per client per UTC day and 5 per minute); API keys use the existing account quota."
 }));
 
 mcpApp.all("/mcp", async (c) => {
