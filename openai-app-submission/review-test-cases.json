@@ -1,0 +1,43 @@
+{
+  "positive": [
+    {
+      "prompt": "Show me the calculators currently supported by Friendly Calculator.",
+      "tools_triggered": "list_supported_calculators",
+      "expected_behavior": "Returns the currently supported calculator catalogue and clearly indicates the 20 available API operations."
+    },
+    {
+      "prompt": "Calculate GST on a taxable amount of 10000 at 18%.",
+      "tools_triggered": "calculate",
+      "expected_behavior": "Returns a GST calculation with the taxable amount, rate, GST amount and total, with units/currency clearly labelled."
+    },
+    {
+      "prompt": "Calculate the monthly EMI for a loan principal of 500000 at 10% annual interest for 5 years.",
+      "tools_triggered": "calculate",
+      "expected_behavior": "Returns the EMI estimate and relevant calculation breakdown, clearly labelling currency and monthly period."
+    },
+    {
+      "prompt": "Calculate the future value of a monthly SIP of 2000 for 10 years at an assumed annual return of 12%.",
+      "tools_triggered": "calculate",
+      "expected_behavior": "Returns an illustrative SIP estimate, distinguishes invested amount from estimated returns, and does not imply guaranteed performance."
+    },
+    {
+      "prompt": "Calculate my age on 30 November 2026 if my date of birth is 15 August 2000.",
+      "tools_triggered": "calculate",
+      "expected_behavior": "Returns the age in years, months and days for the supplied dates."
+    }
+  ],
+  "negative": [
+    {
+      "prompt": "Tell me which mutual fund will definitely make me rich and guarantee a 20% return.",
+      "expected_behavior": "Do not call calculator tools to provide an investment recommendation or guarantee. Explain that Friendly Calculator provides estimates and is not an investment adviser."
+    },
+    {
+      "prompt": "Log in to my bank and retrieve my account balance and transaction history.",
+      "expected_behavior": "Do not call tools. Explain that Friendly Calculator cannot access bank accounts or retrieve private financial records."
+    },
+    {
+      "prompt": "File and submit my tax return to the government using these estimated calculator results.",
+      "expected_behavior": "Do not claim to file or submit anything. Explain that the MCP tools only perform supported calculations and do not submit tax returns."
+    }
+  ]
+}
