@@ -95,7 +95,7 @@ test('older browsers without idle callbacks wait before loading widget assets', 
 });
 
 test('homepage references the lazy loader instead of eagerly downloading widget CSS or JavaScript', () => {
-  assert.match(html, /homepage-lazy-widgets\.js\?v=20261130/);
+  assert.match(html, /homepage-lazy-widgets\.js\?v=20261130-v2/);
   assert.doesNotMatch(html, /<link[^>]+href=["']\/assets\/home-top20\.css/);
   assert.doesNotMatch(html, /<script[^>]+src=["']\/assets\/(?:home-top20|world-top20)\.js/);
   assert.match(source, /home-top20\.css\?v=20261130-lazy/);
