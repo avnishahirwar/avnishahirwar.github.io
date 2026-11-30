@@ -357,17 +357,17 @@ Deno.serve(async (req: Request) => {
     }
     if (!anonymous) usageId = Number(reservation.usage_id);
     if (!body || typeof body !== "object" || Array.isArray(body) || !body.inputs || typeof body.inputs !== "object" || Array.isArray(body.inputs)) {
-      await finalize(admin, usageId, 400, started);
+      if (usageId) await finalize(admin, usageId, 400, started);
       return reply({ error: "Request body must contain calculator and an inputs object.", code: "INVALID_REQUEST_BODY" }, 400);
     }
     if (typeof body.calculator !== "string" || !calculator) {
-      await finalize(admin, usageId, 400, started);
+      if (usageId) await finalize(admin, usageId, 400, started);
       return reply({ error: "Choose a calculator identifier.", code: "INVALID_CALCULATOR" }, 400);
     }
     let result: Record<string, unknown>;
     try { result = calculate(calculator, body.inputs); }
     catch (error) {
-      await finalize(admin, usageId, 400, started);
+      if (usageId) await finalize(admin, usageId, 400, started);
       return reply({ error: error instanceof Error ? error.message : "Invalid calculator inputs.", code: "INVALID_INPUT", calculator }, 400);
     }
     if (!anonymous) await admin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", keyRow.id);
