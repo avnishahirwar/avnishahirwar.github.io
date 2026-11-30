@@ -8,6 +8,31 @@ The original application source code in this repository is available under the M
 
 **The software license does not cover the website's editorial articles, educational explanations, or other written content.** Original educational content expressly covered by the site's [Content Licence](https://friendlycalculator.in/calculator/content-license.html) is licensed separately under CC BY 4.0. Logos, trademarks, brand illustrations, third-party assets, datasets, fonts, and other externally licensed works are not granted under the MIT License; check their individual notices and terms before reuse.
 
+## Remote MCP server
+
+Friendly Calculator also exposes its calculator catalogue through a public Model Context Protocol (MCP) endpoint using Streamable HTTP.
+
+- **MCP endpoint:** `https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp`
+- **Health endpoint:** `https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health`
+- **Tools:** `list_supported_calculators` (discover available calculator operations) and `calculate` (run a supported calculation).
+- **Detailed setup and current availability:** [MCP server documentation](mcp-server/README.md).
+
+### Generic remote MCP client configuration
+
+For clients that support remote Streamable HTTP MCP servers, add this configuration:
+
+```json
+{
+  "mcpServers": {
+    "friendly-calculator": {
+      "url": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp"
+    }
+  }
+}
+```
+
+The server currently exposes public tool discovery. Anonymous calculation access is temporarily awaiting completion of the production signing-secret configuration and live verification; do not assume that no-key `calculate` calls are available until the MCP documentation reports that check as passed. Client configuration and remote MCP support vary by product.
+
 ## Project structure
 
 - `index.html`, `calculators/`, `calculator/`, `blog/`, and language/country folders contain static pages.
