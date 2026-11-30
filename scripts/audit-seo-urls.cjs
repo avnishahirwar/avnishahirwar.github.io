@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+'use strict';
+
+// Read-only SEO URL audit. It never renames pages or edits redirects.
+const fs = require('node:fs');
+const path = require('node:path');
+
+function readText(file) {
+  try { return fs.readFileSync(file, 'utf8'); } catch { return null; }
+}
+
+function collectSitemapUrls(root) {
+  const files = fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name));
+  const urls = [];
+  for (const name of files) {
+    const xml = readText(path.join(root, name));
+    if (!xml) continue;
+    for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
+      const value = match[1].trim();
+      if (/^https:\/\/friendlycalculator\.in\//i.test(value)) {
+        urls.push({ url: value, sitemap: name });
+      }
+    }
+  }
+  return urls;
+}
+
+function readRedirects(root) {
+  const content = readText(path.join(root, '_redirects')) || '';
+  return content.split(/\r?\n/).map((line, index) => {
+    const trimmed = line.replace(/#.*/, '').trim();
+    if (!trimmed) return null;
+    const parts = trimmed.split(/\s+/);
+    if (parts.length < 3) return { line: index + 1, raw: trimmed, invalid: true };
+    return { from: parts[0], to: parts[1], status: parts[2], line: index + 1 };
+  }).filter(Boolean);
+}
+
+function auditSite(root) {
+  const entries = collectSitemapUrls(root);
+  const redirects = readRedirects(root);
+  const issues = [];
+  const seen = new Map();
+  const calculatorEntries = entries.filter(({ url }) =>
+    /^https:\/\/friendlycalculator\.in\/calculators\/[^/]+\.html$/i.test(url)
+  );
+
+  for (const entry of entries) {
+    let parsed;
+    try { parsed = new URL(entry.url); }
+    catch { issues.push({ type: 'invalid-url', ...entry }); continue; }
+    const key = parsed.pathname.toLowerCase();
+    if (seen.has(key)) issues.push({ type: 'duplicate-sitemap-url', url: entry.url, first: seen.get(key), sitemap: entry.sitemap });
+    else seen.set(key, entry.url);
+  }
+
+  for (const entry of calculatorEntries) {
+    const pathname = new URL(entry.url).pathname;
+    const filename = pathname.slice(1);
+    const slug = path.basename(filename, '.html');
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      issues.push({ type: 'non-seo-slug', url: entry.url, slug });
+    }
+    const file = path.join(root, filename);
+    const html = readText(file);
+    if (html === null) {
+      issues.push({ type: 'missing-local-file', url: entry.url, file: filename });
+      continue;
+    }
+    const canonical = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i)?.[0] || '';
+    const href = canonical.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (!href) issues.push({ type: 'missing-canonical', url: entry.url, file: filename });
+    else if (href.replace(/\/+$/, '') !== entry.url.replace(/\/+$/, '')) {
+      issues.push({ type: 'canonical-mismatch', url: entry.url, canonical: href, file: filename });
+    }
+    if (!/<title\b[^>]*>[\s\S]*?<\/title>/i.test(html)) {
+      issues.push({ type: 'missing-title', url: entry.url, file: filename });
+    }
+    if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html)) {
+      issues.push({ type: 'missing-h1', url: entry.url, file: filename });
+    }
+  }
+
+  const redirectBySource = new Map();
+  for (const redirect of redirects) {
+    if (redirect.invalid) {
+      issues.push({ type: 'invalid-redirect-rule', ...redirect });
+      continue;
+    }
+    if (redirectBySource.has(redirect.from)) {
+      issues.push({ type: 'duplicate-redirect-source', from: redirect.from, line: redirect.line });
+    }
+    redirectBySource.set(redirect.from, redirect);
+    if (redirect.status === '301' || redirect.status === '308') {
+      if (seen.has(redirect.from.toLowerCase())) {
+        issues.push({ type: 'redirect-source-in-sitemap', from: redirect.from, to: redirect.to });
+      }
+      const next = redirectBySource.get(redirect.to);
+      if (next) issues.push({ type: 'redirect-chain', from: redirect.from, to: redirect.to, next: next.to });
+    }
+  }
+
+  const uniqueCalculatorPaths = new Set(calculatorEntries.map(({ url }) => new URL(url).pathname.toLowerCase()));
+  return {
+    generatedAt: new Date().toISOString(),
+    scope: 'Read-only audit of sitemap URLs, root calculator files, canonical tags, titles, H1s and _redirects rules.',
+    totals: {
+      sitemapUrlEntries: entries.length,
+      uniqueSitemapPaths: seen.size,
+      rootCalculatorUrls: calculatorEntries.length,
+      uniqueRootCalculatorPaths: uniqueCalculatorPaths.size,
+      redirectRules: redirects.length,
+      issues: issues.length
+    },
+    issues
+  };
+}
+
+if (require.main === module) {
+  const root = process.argv[2] || process.cwd();
+  const result = auditSite(path.resolve(root));
+  const output = process.argv[3];
+  const json = JSON.stringify(result, null, 2) + '\n';
+  if (output) fs.writeFileSync(path.resolve(output), json);
+  process.stdout.write(json);
+  if (result.issues.length) process.exitCode = 1;
+}
+
+module.exports = { auditSite, collectSitemapUrls, readRedirects };
