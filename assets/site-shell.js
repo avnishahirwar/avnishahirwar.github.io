@@ -3,7 +3,7 @@
   if(!document.head || document.querySelector('link[data-fc-prime-theme]') || document.querySelector('link[rel="stylesheet"][href*="site-shell.css"]')) return;
   const link=document.createElement('link');
   link.rel='stylesheet';
-  link.href='/assets/prime-theme.css?v=20261130-cross-mode-contrast';
+  link.href='/assets/prime-theme.css?v=20261130-world-class-mobile-v2';
   link.setAttribute('data-fc-prime-theme','1');
   document.head.appendChild(link);
 })();
