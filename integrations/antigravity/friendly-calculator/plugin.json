@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "friendly-calculator",
+  "displayName": "Friendly Calculator",
+  "version": "1.0.0",
+  "description": "Use Friendly Calculator's remote MCP tools for 20 supported everyday and financial calculations with clear inputs, limits, and estimate disclaimers.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show me all calculations Friendly Calculator supports.",
+    "Calculate GST on ₹10,000 at 18%.",
+    "Estimate the EMI for a ₹5 lakh loan at 9% over 5 years."
+  ],
+  "author": {
+    "name": "Avnish Ahirwar",
+    "url": "https://friendlycalculator.in/"
+  },
+  "homepage": "https://friendlycalculator.in/",
+  "repository": "https://github.com/avnishahirwar/avnishahirwar.github.io",
+  "keywords": [
+    "calculator",
+    "gst",
+    "emi",
+    "fixed-deposit",
+    "income-tax",
+    "salary",
+    "savings",
+    "inflation",
+    "india",
+    "finance"
+  ]
+}
