@@ -14,5 +14,5 @@ const block = source.slice(start, end);
 assert.match(block, /hostname[^\n]*===\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(block, /if\s*\(isProductionAdHost\s*&&\s*!document\.querySelector/, 'AdSense loader is guarded by the production hostname');
 assert.ok(block.indexOf('isProductionAdHost') < block.indexOf("document.createElement('script')"), 'hostname guard runs before script creation');
-assert.match(block, /pagead\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'publisher script URL is retained for production');
+assert.match(block, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained for production');
 console.log('PASS AdSense script is restricted to friendlycalculator.in; localhost and preview hosts are excluded.');
