@@ -9,3 +9,8 @@
 /calculators/ / 301
 /portal /calculator/portal.html 301
 /portal/ /calculator/portal.html 301
+
+# Canonicalize provider preview hosts to the primary site.
+# This file is consumed by Cloudflare Pages and Netlify; GitHub Pages ignores it.
+# Preserve the requested path and query string when forwarding.
+/* https://friendlycalculator.in/:splat 301!
