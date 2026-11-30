@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Google Analytics 4: Friendly Calculator -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QVWQSEDRGL');
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Back out the annualised implied volatility of a call or put from its market premium using the Black-Scholes model and bisection."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/calculators/implied-volatility-calculator.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="Implied Volatility Calculator – Black-Scholes IV from Option Price"><meta property="og:description" content="Back out the annualised implied volatility of a call or put from its market premium using the Black-Scholes model and bisection.">
+<meta property="og:url" content="https://friendlycalculator.in/calculators/implied-volatility-calculator.html">
+<meta property="og:image" content="https://friendlycalculator.in/assets/og-friendly-calculator.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://friendlycalculator.in/assets/og-friendly-calculator.png">
+<meta name="twitter:title" content="Implied Volatility Calculator – Black-Scholes IV from Option Price"><meta name="twitter:description" content="Back out the annualised implied volatility of a call or put from its market premium using the Black-Scholes model and bisection.">
+<title>Implied Volatility Calculator – Black-Scholes IV from Option Price</title>
+<style>:root{--ink:#172638;--muted:#596b7c;--navy:#101c2c;--gold:#d8bd82;--line:#e0e5ea;--paper:#f5f6f8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(900px,92%);margin:auto}.hero{padding:42px 0 24px}.eyebrow{color:#92733d;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:.5rem 0 1rem}.muted,.hero p{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}h2{line-height:1.2;margin-top:0}.formula{background:#edf3f7;border-radius:10px;padding:16px;overflow-wrap:anywhere}.example{border-left:4px solid var(--gold);padding:12px 16px;background:#fff}.btn{display:inline-block;background:var(--navy);color:white;padding:11px 17px;border-radius:9px;text-decoration:none;font-weight:750}.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}.foot{padding:26px 0;color:var(--muted);font-size:.9rem}.field{margin:10px 0}.field label{font-weight:650;display:block}.field input,.field select{width:100%;max-width:280px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}th{background:#f0f4f8}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Implied Volatility Calculator – Black-Scholes IV from Option Price","description":"Back out the annualised implied volatility of a call or put from its market premium using the Black-Scholes model and bisection.","url":"https://friendlycalculator.in/calculators/implied-volatility-calculator.html","isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://friendlycalculator.in/#tools"},{"@type":"ListItem","position":3,"name":"Implied Volatility Calculator","item":"https://friendlycalculator.in/calculators/implied-volatility-calculator.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is implied volatility?","acceptedAnswer":{"@type":"Answer","text":"It is the annualised volatility that makes a theoretical option model, such as Black-Scholes, output exactly the price observed in the market."}},{"@type":"Question","name":"Why can the calculator find no solution?","acceptedAnswer":{"@type":"Answer","text":"If the premium is below intrinsic value or above the model maximum, no volatility reproduces it; the calculator reports this instead of inventing a number."}},{"@type":"Question","name":"Does the interest rate change the result?","acceptedAnswer":{"@type":"Answer","text":"Yes, mildly. Higher rates raise call values and lower put values, shifting IV slightly; use a short-term risk-free rate."}},{"@type":"Question","name":"What is a good implied volatility level?","acceptedAnswer":{"@type":"Answer","text":"There is no universal level. Compare the result with historical volatility and with implied volatility on nearby strikes and expiries."}}]}</script>
+<link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<meta name="theme-color" content="#101c2c">
+<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/implied-volatility-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/implied-volatility-calculator.html">
+</head><body>
+<main class="wrap">
+<nav class="foot"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Implied Volatility Calculator</nav>
+<header class="hero"><div class="eyebrow">Free online calculator · Options trading</div>
+<h1>Implied Volatility Calculator</h1>
+<p>Enter an option's market premium and the model inputs; the calculator reverses Black-Scholes with bisection and reports the annualised implied volatility (IV). Results update instantly as you type.</p></header>
+
+<section class="panel" id="iv-tool" style="scroll-margin-top:100px">
+<h2>Calculate implied volatility</h2>
+<div class="grid">
+<div class="field"><label for="iType">Option type</label><select id="iType"><option value="call">Call</option><option value="put">Put</option></select></div>
+<div class="field"><label for="iSpot">Spot price (S)</label><input id="iSpot" type="number" step="any" min="0" value="100"></div>
+<div class="field"><label for="iStrike">Strike price (K)</label><input id="iStrike" type="number" step="any" min="0" value="100"></div>
+<div class="field"><label for="iDays">Days to expiry</label><input id="iDays" type="number" step="any" min="1" value="30"></div>
+<div class="field"><label for="iRate">Risk-free rate (% per year)</label><input id="iRate" type="number" step="any" value="6"></div>
+<div class="field"><label for="iPrem">Market premium</label><input id="iPrem" type="number" step="any" min="0" value="3"></div>
+</div>
+<div class="field"><button id="iCalc" class="btn" type="button">Recalculate</button></div>
+<table><tbody id="iOut"></tbody></table>
+<div class="example" id="iHow" hidden></div>
+</section>
+
+<section class="panel"><h2>What implied volatility means</h2>
+<p>Implied volatility is the market's forward-looking estimate of price movement, expressed as one annualised percentage. Unlike historical volatility, which measures the past, IV is backed out of today's option prices: it is the volatility that makes the Black-Scholes model reproduce the observed premium exactly. Traders use it to judge whether an option is relatively cheap or expensive, and exchanges publish IV-based indices such as India's India VIX.</p></section>
+
+<section class="panel"><h2>Method: inverting Black-Scholes by bisection</h2>
+<p>There is no closed-form formula for IV, so the calculator solves numerically. It defines f(σ) = Black-Scholes price(σ) − market premium, evaluates f at 0.01% and 500% volatility, and, when the premium lies between those bounds, bisects the interval 200 times — halving it each step until the model price matches the premium to several decimal places.</p>
+<h3>Worked example</h3>
+<p>With S = 100, K = 100, 30 days to expiry, r = 6% and a call premium of 3, the bisection converges to an IV of roughly 25% per year. Verify it on the <a href="/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> by entering that volatility: the theoretical price should reproduce your premium.</p></section>
+
+<section class="panel"><h2>How was this calculation performed?</h2>
+<p>After every input change, the step list under the results table records your inputs, the year-fraction conversion, the model prices at the search bounds, and the converged volatility with a verification row. If no solution exists in the search range — for example, when the premium is below intrinsic value — the calculator says so instead of returning a misleading number.</p></section>
+
+<section class="panel"><h2>Assumptions and limitations</h2>
+<ul><li>IV depends on the Black-Scholes assumptions: log-normal prices, constant rates and no dividends. Dividend-paying underlyings shift the result slightly.</li>
+<li>European-style pricing is assumed; early-exercise value in American options makes quoted IVs model-dependent.</li>
+<li>A single option gives a single point on the volatility smile, not a whole curve.</li>
+<li>Educational tool; not trading advice. High IV reflects uncertainty, not guaranteed movement.</li></ul></section>
+
+<section class="panel faq"><h2>Frequently asked questions</h2>
+<details><summary>What is implied volatility?</summary><p>The annualised volatility that makes a theoretical model such as Black-Scholes output exactly the observed market price of the option.</p></details>
+<details><summary>Why can the calculator find no solution?</summary><p>If the premium is below intrinsic value or above the model maximum, no volatility reproduces it; the calculator reports this instead of inventing a number.</p></details>
+<details><summary>Does the interest rate change the result?</summary><p>Yes, mildly. Higher rates raise call values and lower put values, shifting IV slightly; use a short-term risk-free rate.</p></details>
+<details><summary>What is a good IV level?</summary><p>None universally. Compare with historical volatility and with IVs on nearby strikes and expiries.</p></details>
+</section>
+
+<section class="panel"><h2>Related calculators</h2>
+<ul>
+<li><a href="/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — price and Greeks at a given volatility.</li>
+<li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — the forward direction of this inversion.</li>
+<li><a href="/calculators/options-profit-calculator.html">Options Profit Calculator</a> — payoff and break-even.</li>
+</ul></section>
+<p class="foot">Founded by <a href="/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
+</main>
+<script>(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const erfApprox=x=>{const t=1/(1+0.3275911*Math.abs(x));const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:1-y;};
+const N=x=>0.5*(1+erfApprox(x/Math.SQRT2));
+const bsPrice=(S,K,r,T,vol,isCall)=>{if(vol<=0)return Math.max(isCall?S-K:K-S,0);const v=vol*Math.sqrt(T),d1=(Math.log(S/K)+(r+vol*vol/2)*T)/v,d2=d1-v,disc=Math.exp(-r*T);return isCall?S*N(d1)-K*disc*N(d2):K*disc*N(-d2)-S*N(-d1);};
+const fmt=(v,d)=>Number.isFinite(v)?v.toFixed(d===undefined?4:d):'—';
+function calc(){
+  const S=parseFloat($('iSpot').value),K=parseFloat($('iStrike').value),days=parseFloat($('iDays').value),r=parseFloat($('iRate').value)/100,prem=parseFloat($('iPrem').value),isCall=$('iType').value==='call';
+  const out=$('iOut'),how=$('iHow');
+  if(![S,K,days,prem].every(Number.isFinite)||S<=0||K<=0||days<=0||prem<0){out.innerHTML='<tr><td colspan="2">Enter positive spot, strike and days, and a non-negative market premium.</td></tr>';how.hidden=true;return;}
+  const T=days/365;
+  const intrinsic=Math.max(isCall?S-K:K-S,0);
+  const lower=0.0001,upper=5;
+  const fLo=bsPrice(S,K,r,T,lower,isCall)-prem,fHi=bsPrice(S,K,r,T,upper,isCall)-prem;
+  let vol=null;
+  if(fLo===0)vol=lower;else if(fHi===0)vol=upper;else if(fLo*fHi<0){let lo=lower,hi=upper;for(let i=0;i<200;i++){const mid=(lo+hi)/2,fm=bsPrice(S,K,r,T,mid,isCall)-prem;if(fm===0){lo=hi=mid;break;}if(fm*fLo<0)hi=mid;else lo=mid;}vol=(lo+hi)/2;}
+  if(vol===null){out.innerHTML='<tr><td colspan="2">No implied volatility found in the 0.01%–500% range. Check that the premium is above intrinsic value ('+fmt(intrinsic)+') and below the model maximum.</td></tr>';how.hidden=true;return;}
+  const rows=[['Implied volatility (annualised)',(vol*100).toFixed(2)+'%'],['Time to expiry (T)',fmt(T,6)+' years'],['Intrinsic value',fmt(intrinsic)],['Time value in premium',fmt(Math.max(prem-intrinsic,0))],['Check: Black-Scholes at this IV',fmt(bsPrice(S,K,r,T,vol,isCall))]];
+  out.replaceChildren(...rows.map((rw,i)=>{const tr=document.createElement('tr');const th=document.createElement(i===0?'td':'th');th.scope='row';th.textContent=rw[0];const td=document.createElement('td');td.textContent=rw[1];tr.append(th,td);return tr;}));
+  how.hidden=false;
+  how.innerHTML='<strong>How was this calculation performed?</strong><ol>'+
+    '<li>Inputs: S = '+S+', K = '+K+', days = '+days+', r = '+$('iRate').value+'%, market premium = '+prem+', type = '+(isCall?'call':'put')+'.</li>'+
+    '<li>T = '+days+' ÷ 365 = '+fmt(T,6)+' years.</li>'+
+    '<li>Lower bound price at 0.01% vol = '+fmt(bsPrice(S,K,r,T,lower,isCall))+', upper bound at 500% vol = '+fmt(bsPrice(S,K,r,T,upper,isCall))+'.</li>'+
+    '<li>The market premium '+prem+' lies between them, so bisection narrows the volatility interval 200 times until the model price matches the premium.</li>'+
+    '<li>Implied volatility = '+(vol*100).toFixed(2)+'% per year. The verification row recomputes Black-Scholes at this volatility — it matches your premium.</li></ol>';
+}
+$('iCalc').addEventListener('click',calc);
+['iSpot','iStrike','iDays','iRate','iPrem'].forEach(id=>$(id).addEventListener('input',calc));
+$('iType').addEventListener('change',calc);
+calc();
+})();</script>
+<script src="/assets/site-shell.js" defer></script>
+</body></html>
