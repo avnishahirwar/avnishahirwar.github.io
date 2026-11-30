@@ -144,7 +144,7 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 
 - Remote MCP Streamable HTTP server endpoint: `https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp` — exposes `list_supported_calculators` and `calculate`.
 - [Glama connector listing](https://glama.ai/mcp/connectors/io.github.avnishahirwar/friendly-calculator): public directory listing; publisher ownership is verified.
-- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest): `io.github.avnishahirwar/friendly-calculator`, active, latest published version 1.0.1.
+- [Official MCP Registry search](https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest): searches for the intended server identity `io.github.avnishahirwar/friendly-calculator`. This query URL is not a verified record URL; exact listing status and version were not independently confirmed in the latest audit.
 - [MCP health endpoint](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health): live service status, available tools, and anonymous-access readiness.
 - [AI integration manifest](https://friendlycalculator.in/.well-known/ai-integration.json): machine-readable integration routes, per-IP quota, client compatibility and support boundaries.
 - [AI integration and compatibility guide](https://friendlycalculator.in/calculator/ai-integration.html): setup guidance, directory discovery routes, platform limitations and security notes.
