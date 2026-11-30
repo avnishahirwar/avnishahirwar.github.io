@@ -29,6 +29,7 @@ on:
       - 'index.html'
       - 'sitemap.xml'
       - 'assets/calculator-search-index.json'
+      - 'assets/calculator-search-index-additions.json'
       - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
