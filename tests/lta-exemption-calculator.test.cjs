@@ -65,6 +65,13 @@ test('published page is indexable, canonical, source-linked and versioned',()=>{
  assert.doesNotMatch(html,/name="robots" content="[^"]*noindex/i);
 });
 
+test('calculator form uses isolated responsive classes to avoid shared-shell grid collisions',()=>{
+ assert.match(html,/class="lta-fields"/);
+ assert.match(html,/class="lta-field"/);
+ assert.doesNotMatch(html,/class="fields"/);
+ assert.doesNotMatch(html,/class="field"/);
+});
+
 test('visible FAQs explain new regime, fare cap and journeys',()=>{
  for(const text of ['Is LTA exemption available under the new tax regime?','What amount can be exempt?','How many journeys can qualify?']){
   assert.ok(html.includes(text),'Missing FAQ: '+text);
