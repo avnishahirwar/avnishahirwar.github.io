@@ -1,4 +1,4 @@
-/* Load below-the-fold homepage calculator widgets only as visitors approach them. */
+/* Load below-the-fold homepage calculator widgets and their styles only as visitors approach them. */
 (function (root) {
   'use strict';
   var doc = root.document;
@@ -10,15 +10,40 @@
   ];
   var loaded = Object.create(null);
   var hosts = [];
+  var stylesReady = false;
+  var stylesLoading = false;
+  var styleCallbacks = [];
+
+  function withStyles(callback) {
+    if (stylesReady) {
+      callback();
+      return;
+    }
+    styleCallbacks.push(callback);
+    if (stylesLoading) return;
+    stylesLoading = true;
+    var link = doc.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/assets/home-top20.css?v=20261130-lazy';
+    link.onload = link.onerror = function () {
+      stylesReady = true;
+      var callbacks = styleCallbacks.slice();
+      styleCallbacks.length = 0;
+      callbacks.forEach(function (run) { run(); });
+    };
+    doc.head.appendChild(link);
+  }
 
   function load(widget) {
     if (!widget || loaded[widget.src]) return;
     loaded[widget.src] = true;
-    var script = doc.createElement('script');
-    script.src = widget.src;
-    script.async = true;
-    script.onerror = function () { loaded[widget.src] = false; };
-    doc.head.appendChild(script);
+    withStyles(function () {
+      var script = doc.createElement('script');
+      script.src = widget.src;
+      script.async = true;
+      script.onerror = function () { loaded[widget.src] = false; };
+      doc.head.appendChild(script);
+    });
   }
 
   widgets.forEach(function (widget) {
