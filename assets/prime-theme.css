@@ -623,3 +623,82 @@ html[data-fc-theme="dark"] body main :is(.panel,.content,.fc-content,.section,.c
 html[data-fc-theme="dark"] body main :is(.panel,.content,.fc-content,.section,.card,.calculator-card,.content-card,.result-card,.calc-card,.faq,.seo-guide,.note,.callout,.formula,.example,.related-calculators,.related-guides) a{
   color:#91c8ff!important;
 }
+
+
+/* DARK-MODE NESTED SURFACE REPAIR — fix light inline cards inside dark pages.
+   Several calculator widgets create white result/schedule panels at runtime.
+   Their text inherited the page's light foreground, making the text disappear. */
+html[data-fc-theme="dark"] body main :where(
+  .panel,.content,.fc-content,.section,.card,.quick,.note,.callout,.formula,
+  .faq details,.calculator-card,.tool-card,.feature-card,.content-card,
+  .result-card,.calc-card,.seo-guide,.example,.fc-review-note,
+  .fc-loan-emi-results,.fc-result-chart,.fc-amortization,
+  .fc-calculation-solution,.result,.rate-sources,.lending-benchmarks,
+  .benchmark-card,.rate-source-card,.bank-rate-card,.official-rate-sources
+){
+  background:#142235!important;
+  color:#e6edf4!important;
+  border-color:#40536a!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+html[data-fc-theme="dark"] body main :where(
+  .panel,.content,.fc-content,.section,.card,.quick,.note,.callout,.formula,
+  .faq details,.calculator-card,.tool-card,.feature-card,.content-card,
+  .result-card,.calc-card,.seo-guide,.example,.fc-review-note,
+  .fc-loan-emi-results,.fc-result-chart,.fc-amortization,
+  .fc-calculation-solution,.result,.rate-sources,.lending-benchmarks,
+  .benchmark-card,.rate-source-card,.bank-rate-card,.official-rate-sources
+) :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,legend,summary,
+         th,td,dt,dd,figcaption,caption,div){
+  color:#e6edf4!important;
+}
+html[data-fc-theme="dark"] body main :where(
+  .panel,.content,.fc-content,.section,.card,.quick,.note,.callout,.formula,
+  .faq details,.calculator-card,.tool-card,.feature-card,.content-card,
+  .result-card,.calc-card,.seo-guide,.example,.fc-review-note,
+  .fc-loan-emi-results,.fc-result-chart,.fc-amortization,
+  .fc-calculation-solution,.result,.rate-sources,.lending-benchmarks,
+  .benchmark-card,.rate-source-card,.bank-rate-card,.official-rate-sources
+) a{
+  color:#91c8ff!important;
+}
+html[data-fc-theme="dark"] body main :where(
+  .fc-loan-emi-results,.fc-result-chart,.fc-amortization,.fc-calculation-solution
+) :where(table,thead,tbody,tr,th,td,caption){
+  background:#142235!important;
+  color:#e6edf4!important;
+  border-color:#40536a!important;
+}
+html[data-fc-theme="dark"] body main :where(.fc-amortization,.fc-calculation-solution)
+  :where(table,thead,tbody,tr,th,td,caption){
+  background:#1b3048!important;
+}
+html[data-fc-theme="dark"] body main :where(input,select,textarea){
+  background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
+}
+
+/* The home intro's general link rule must not recolor gold CTA buttons blue. */
+body .home-intro .home-partnership-cta a,
+body .home-intro a.home-cta,
+body .home-intro a.btn,
+body .home-intro a.button{
+  background:#d8bd82!important;
+  border-color:#d8bd82!important;
+  color:#142235!important;
+}
+body .home-intro .home-partnership-cta a:hover,
+body .home-intro a.home-cta:hover,
+body .home-intro a.btn:hover,
+body .home-intro a.button:hover{
+  background:#ead7aa!important;
+  border-color:#ead7aa!important;
+  color:#142235!important;
+}
+html[data-fc-theme="dark"] body .home-intro .home-partnership-cta a,
+html[data-fc-theme="dark"] body .home-intro a.home-cta,
+html[data-fc-theme="dark"] body .home-intro a.btn,
+html[data-fc-theme="dark"] body .home-intro a.button{
+  background:#d8bd82!important;
+  border-color:#d8bd82!important;
+  color:#142235!important;
+}
