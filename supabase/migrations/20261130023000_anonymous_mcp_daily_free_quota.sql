@@ -26,7 +26,7 @@ as $function$
 declare
   v_row public.anonymous_mcp_usage%rowtype;
   v_today date := (now() at time zone 'utc')::date;
-  v_next_day timestamptz := date_trunc('day', now() at time zone 'utc') + interval '1 day';
+  v_next_day timestamptz := (date_trunc('day', now() at time zone 'utc') + interval '1 day') at time zone 'utc';
   v_retry integer;
 begin
   if p_ip_hash is null or p_ip_hash !~ '^[a-f0-9]{64}$' then
