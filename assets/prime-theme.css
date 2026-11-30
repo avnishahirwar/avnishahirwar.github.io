@@ -261,3 +261,44 @@ body main.wrap details summary{color:#405c78}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Homepage companion styling: keep the existing information architecture and links. */
+body .home-intro{
+  background:linear-gradient(135deg,#e8f3ff 0%,#d8ebff 100%)!important;
+  border:0!important;border-bottom:1px solid #d2e4f4!important;
+  padding:clamp(28px,5vw,58px) 0!important;color:#24364a!important;
+}
+body .home-intro :where(h1,h2,h3,strong,p,li){color:#24364a!important}
+body .home-intro a{color:#286fa9!important}
+body main.home-main{background:transparent!important}
+body main.home-main :where(.search-panel,.home-tool-search,.home-category-directory,.home-learning,.home-note,.home-top20,.fc-home-personal){
+  background:#fff!important;border:1px solid #d7e7f5!important;border-radius:20px!important;
+  box-shadow:0 10px 28px rgba(54,112,164,.08)!important;
+}
+body main.home-main :where(.search-panel,.home-tool-search) input{
+  min-height:50px!important;border:1px solid #c9dced!important;border-radius:13px!important;
+}
+body main.home-main :where(.search-panel,.home-tool-search) button{
+  min-height:48px!important;border-radius:12px!important;background:#397fb8!important;color:#fff!important;
+}
+body main.home-main .home-popular-tools a,
+body main.home-main .home-category-index a,
+body main.home-main .home-search-result,
+body main.home-main .top20-all a{
+  background:#fff!important;border:1px solid #d7e7f5!important;border-radius:14px!important;
+  box-shadow:0 5px 16px rgba(54,112,164,.05);color:#286fa9!important;
+}
+body main.home-main .category{background:#fff!important;border:1px solid #d7e7f5!important;border-radius:18px!important}
+body main.home-main .category h2{background:#f1f7fd!important;color:#24364a!important;border-color:#d7e7f5!important}
+body main.home-main .category-links a{color:#286fa9!important}
+body main.home-main .home-category-index a:hover,
+body main.home-main .home-popular-tools a:hover,
+body main.home-main .top20-all a:hover{border-color:#8bb8dd!important;background:#f8fbff!important}
+body main.home-main .home-note,
+body main.home-main .home-learning-grid article{background:#f8fbff!important;border-color:#d7e7f5!important}
+@media(max-width:760px){
+  body .home-intro{padding:24px 0!important}
+  body main.home-main{width:calc(100% - 28px)!important}
+  body main.home-main :where(.search-panel,.home-tool-search,.home-category-directory,.home-learning,.home-top20){border-radius:17px!important}
+}
