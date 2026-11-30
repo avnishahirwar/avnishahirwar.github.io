@@ -104,3 +104,26 @@ test('EMI Affordability Calculator explains the ratio without an unsupported uni
   assert.deepEqual(faqData(html, 'EMI Affordability Calculator'), visibleFaqs(html));
   assert.equal(visibleFaqs(html).length, 5);
 });
+
+
+test('Homepage prioritizes search and category discovery while preserving Top-20 sections and site navigation', () => {
+  const html = read('index.html');
+  const search = html.indexOf('<section class="home-tool-search"');
+  const categories = html.indexOf('<nav class="home-category-index"');
+  const india = html.indexOf('<section class="home-top20" id="top-20-calculators"');
+  const world = html.indexOf('<section class="home-top20 home-top20-world" id="world-top-20-calculators"');
+  assert.ok(search > 0 && categories > search && india > categories && world > india,
+    'Homepage order should be hero, search, categories, India Top 20 and World Top 20');
+  assert.ok(html.includes('id="fc-home-tool-search"'));
+  assert.ok(html.includes('id="fc-home-autocomplete"'));
+  assert.ok(html.includes('class="home-popular-tools"'));
+  assert.ok(html.includes('id="top-20-calculators"'));
+  assert.ok(html.includes('id="world-top-20-calculators"'));
+  assert.ok(html.includes('aria-label="All top 20 calculators"'));
+  assert.ok(html.includes('aria-label="All top 20 worldwide calculators"'));
+  assert.ok(html.includes('href="/calculator/site-directory.html"'));
+  assert.ok(html.includes('class="fc-global-header"'));
+  assert.ok(html.includes('class="fc-global-footer"'));
+  assert.ok(html.includes('id="fc-home-premium"'));
+  assert.ok(html.includes('prefers-reduced-motion:reduce'));
+});
