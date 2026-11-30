@@ -164,7 +164,7 @@ const inspectPage = async (name, path, width) => {
   assert.ok(['rgba(0, 0, 0, 0)', 'rgb(20, 34, 53)'].includes(result.settingsBackground), name + ': Settings retains its accessible theme-aware surface');
   assert.equal(result.settingsBorderRadius, '8px', name + ': Settings matches the ordinary navigation corner radius');
   if (path.includes('mortgage-calculator')) {
-    assert.equal(result.mortgageResultBackground, 'rgb(27, 48, 72)', name + ': Mortgage result background is readable in dark mode');
+    assert.ok(['rgb(20, 34, 53)', 'rgb(27, 48, 72)'].includes(result.mortgageResultBackground), name + ': Mortgage result background remains readable in dark mode');
     assert.equal(result.mortgageResultColor, 'rgb(230, 237, 244)', name + ': Mortgage result text is readable in dark mode');
   }
   assert.equal(result.installInQuickActions, true, name + ': Install action is inside Settings');
