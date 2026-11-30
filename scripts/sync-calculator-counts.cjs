@@ -67,7 +67,7 @@ function updateAboutFacts(html, stats = {}) {
   const summaryPattern = /<p><strong>Friendly Calculator<\/strong> is an independent online calculator platform[\s\S]*?<\/p>/i;
   if (!summaryPattern.test(html)) throw new Error('Could not locate the About-page platform summary.');
   html = html.replace(summaryPattern, summary);
-  html = html.replace(/("description"\\s*:\\s*"Free multilingual online calculator platform offering )([\\d,]+) public calculators/gi,
+  html = html.replace(/("description"\s*:\s*"Free multilingual online calculator platform offering )([\d,]+) public calculators/gi,
     (_, prefix) => prefix + total + ' available calculator pages');
   const platform = '<p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> ' +
     total + ' available calculator pages in on-site search; ' + indexable +
