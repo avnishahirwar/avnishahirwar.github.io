@@ -1003,7 +1003,7 @@ html[data-fc-theme="dark"] body .home-tool-search input::placeholder{color:#b5c4
 html,body{max-width:100%;min-width:0}
 body{overflow-x:clip}
 body :where(main,header,footer,section,article,aside,figure,form,nav,.wrap,.page-wrap,.fc-shell,.fc-global-nav,.fc-top-row,.home-main,.home-intro){min-width:0;max-width:100%}
-body img,body svg,body video,body canvas{max-width:100%;height:auto}
+body img,body video,body canvas{max-width:100%;height:auto}\nbody svg{max-width:100%}
 .fc-brand-visual{width:min(100%,760px);max-width:100%;margin-inline:auto;overflow:hidden}
 .fc-brand-visual img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
 .fc-global-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
