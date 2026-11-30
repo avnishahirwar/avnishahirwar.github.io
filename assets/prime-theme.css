@@ -702,3 +702,228 @@ html[data-fc-theme="dark"] body .home-intro a.button{
   border-color:#d8bd82!important;
   color:#142235!important;
 }
+
+
+/* Cross-mode contrast guard for nested and inline light surfaces.
+   Some older calculator pages use one-off classes or inline light backgrounds
+   instead of the shared card classes. Normalize those surfaces in both modes. */
+html:not([data-fc-theme="dark"]) body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+){
+  background:#fff!important;color:#34485d!important;border-color:#d7e7f5!important;
+}
+html:not([data-fc-theme="dark"]) body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+) :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd){
+  color:#34485d!important;
+}
+html:not([data-fc-theme="dark"]) body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+) :where(h1,h2,h3,h4,h5,h6){color:#172b40!important}
+
+html[data-fc-theme="dark"] body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+){
+  background:#142235!important;color:#d2deea!important;border-color:#405873!important;
+}
+html[data-fc-theme="dark"] body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+) :where(h1,h2,h3,h4,h5,h6){color:#f3f7fb!important}
+html[data-fc-theme="dark"] body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+) :where(p,li,span,strong,b,small,label,summary,th,td,dt,dd){color:#d2deea!important}
+html[data-fc-theme="dark"] body main :where(
+  .fc-review-note,.fc-rate-source,.rate-source,.rate-sources,.source-card,
+  .source-panel,.source-note,.reference-card,.reference-panel,.benchmark,
+  .benchmark-card,.benchmark-panel,.rate-card,.bank-rate-card,.lender-rate-card,
+  .official-rate-sources,.official-rate-panel,.official-sources,.lender-sources,
+  .rate-comparison,.information-card,.info-card,.notice-card,.trust-card,
+  .data-card,.fc-source-card,.fc-benchmark-card
+) a{color:#91c8ff!important}
+
+/* Inline legacy surfaces: only target elements whose inline declaration explicitly
+   sets a white or near-white background; preserve colored charts and action buttons. */
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background:#fff"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background: #fff"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color:#fff"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color: #fff"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background:white"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background: white"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color:white"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color: white"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background:#f8"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background: #f8"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color:#f8"],
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color: #f8"]{
+  background:#142235!important;color:#d2deea!important;border-color:#405873!important;
+}
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background:#fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background: #fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color:#fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color: #fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background:white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background: white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color:white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color: white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background:#f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background: #f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color:#f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html[data-fc-theme="dark"] body main :where(
+  section,aside,article,div
+)[style*="background-color: #f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd){
+  color:#d2deea!important;
+}
+
+/* In Normal Mode, explicitly darken copy inside legacy light inline surfaces. */
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background:#fff"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background: #fff"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color:#fff"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color: #fff"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background:white"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background: white"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color:white"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color: white"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background:#f8"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background: #f8"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color:#f8"],
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color: #f8"]{
+  color:#34485d!important;
+}
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background:#fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background: #fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color:#fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color: #fff"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background:white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background: white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color:white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color: white"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background:#f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background: #f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dt,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color:#f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dd),
+html:not([data-fc-theme="dark"]) body main :where(
+  section,aside,article,div
+)[style*="background-color: #f8"] :where(h1,h2,h3,h4,h5,h6,p,li,span,strong,b,small,label,summary,th,td,dd){
+  color:#34485d!important;
+}
