@@ -1362,19 +1362,39 @@ test('credit utilization page explains its formula, worked example and limits', 
   assert.ok(Number.isNaN(ratio(25000, 0)));
 });
 
+function parseLocalizedNumber(value) {
+  const formatter = new Intl.NumberFormat();
+  const parts = formatter.formatToParts(-12345.6);
+  const group = parts.find(part => part.type === 'group')?.value;
+  const decimal = parts.find(part => part.type === 'decimal')?.value || '.';
+  const minus = parts.find(part => part.type === 'minusSign')?.value || '-';
+  let normalized = String(value).trim();
+  if (group) normalized = normalized.split(group).join('');
+  if (decimal !== '.') normalized = normalized.split(decimal).join('.');
+  if (minus !== '-') normalized = normalized.split(minus).join('-');
+  const digitFormatter = new Intl.NumberFormat(undefined, { useGrouping: false });
+  for (let digit = 0; digit <= 9; digit++) {
+    const localizedDigit = digitFormatter.format(digit);
+    if (localizedDigit !== String(digit)) {
+      normalized = normalized.split(localizedDigit).join(String(digit));
+    }
+  }
+  return Number(normalized.replace(/[^0-9.eE+-]/g, ''));
+}
+
 test('e^x calculator evaluates the natural exponential and validates floating-point limits', () => {
   const html = fs.readFileSync(new URL('../calculators/e-calculator-ex-e-raised-to-power-of-x.html', 'file://' + __filename), 'utf8');
   const script = inlineScripts(html).find(item => item.includes('Math.exp(x)'));
   assert.ok(script, 'e^x calculator uses the browser exponential function');
   const dom = makeTestDom({ 'x-value': '1' });
   vm.runInNewContext(script, { document: dom.document, Number, Math, Intl });
-  closeTo(Number(dom.get('result-value').textContent), Math.exp(1), 1e-10);
+  closeTo(parseLocalizedNumber(dom.get('result-value').textContent), Math.exp(1), 1e-10);
   dom.get('x-value').value = '0';
   dom.get('x-value').listeners.input();
-  closeTo(Number(dom.get('result-value').textContent), 1, 1e-12);
+  closeTo(parseLocalizedNumber(dom.get('result-value').textContent), 1, 1e-12);
   dom.get('x-value').value = '-1';
   dom.get('x-value').listeners.input();
-  closeTo(Number(dom.get('result-value').textContent), Math.exp(-1), 1e-10);
+  closeTo(parseLocalizedNumber(dom.get('result-value').textContent), Math.exp(-1), 1e-10);
   dom.get('x-value').value = '710';
   dom.get('x-value').listeners.input();
   assert.equal(dom.get('result-value').textContent, '—');
