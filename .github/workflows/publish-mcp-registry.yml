@@ -14,8 +14,10 @@ on:
 permissions:
   contents: read
 
+# Keep PR validation independent so bursts of pull requests cannot replace a
+# pending main-branch publication in the same concurrency group.
 concurrency:
-  group: friendly-calculator-mcp-registry-publish
+  group: ${{ github.event_name == 'pull_request' && format('friendly-calculator-mcp-registry-pr-{0}', github.event.pull_request.number) || 'friendly-calculator-mcp-registry-publish' }}
   cancel-in-progress: false
 
 jobs:
