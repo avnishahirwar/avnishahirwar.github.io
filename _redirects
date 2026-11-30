@@ -6,6 +6,6 @@
 /contact.html /calculator/contact.html 301
 /contact/ /calculator/contact.html 301
 /api/ /calculator/api.html 301
-/calculators/ /calculator/ 301
+/calculators/ / 301
 /portal /calculator/portal.html 301
 /portal/ /calculator/portal.html 301
