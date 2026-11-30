@@ -14,7 +14,7 @@ function collectSitemapUrls(root) {
   const urls = [];
   for (const name of files) {
     const xml = readText(path.join(root, name));
-    if (!xml) continue;
+    if (!xml || !/<urlset\b/i.test(xml)) continue; // Ignore sitemap-index files; their loc values are sitemap files, not pages.
     for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
       const value = match[1].trim();
       if (/^https:\/\/friendlycalculator\.in\//i.test(value)) {
@@ -95,9 +95,13 @@ function auditSite(root) {
       if (seen.has(redirect.from.toLowerCase())) {
         issues.push({ type: 'redirect-source-in-sitemap', from: redirect.from, to: redirect.to });
       }
-      const next = redirectBySource.get(redirect.to);
-      if (next) issues.push({ type: 'redirect-chain', from: redirect.from, to: redirect.to, next: next.to });
     }
+  }
+
+  for (const redirect of redirectBySource.values()) {
+    if (redirect.status !== '301' && redirect.status !== '308') continue;
+    const next = redirectBySource.get(redirect.to);
+    if (next) issues.push({ type: 'redirect-chain', from: redirect.from, to: redirect.to, next: next.to });
   }
 
   const uniqueCalculatorPaths = new Set(calculatorEntries.map(({ url }) => new URL(url).pathname.toLowerCase()));
