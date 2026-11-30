@@ -13,8 +13,16 @@ export async function onRequest(context) {
   const hostname = url.hostname.toLowerCase();
   const isPagesHost = hostname === PREVIEW_ROOT || hostname.endsWith(PREVIEW_SUFFIX);
   const hasPreviewOptIn = url.searchParams.get('fc-preview') === '1';
+  // Browser subresource requests do not inherit the document's preview query.
+  // Serve public static assets from the preview build so QA never mixes preview
+  // HTML with production CSS/JS. All pages.dev URLs remain noindex via _headers.
+  const isStaticAsset = url.pathname !== '/sw.js' && (
+    url.pathname.startsWith('/assets/') ||
+    url.pathname === '/manifest.webmanifest' ||
+    /\.(?:css|js|mjs|json|xml|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf|webmanifest)$/i.test(url.pathname)
+  );
 
-  if (!isPagesHost || hasPreviewOptIn) {
+  if (!isPagesHost || hasPreviewOptIn || isStaticAsset) {
     return context.next();
   }
 

@@ -6,6 +6,14 @@ const { spawn } = require('node:child_process');
 const { setTimeout: sleep } = require('node:timers/promises');
 
 const ORIGIN = process.env.FC_SITE_ORIGIN || 'https://friendlycalculator.in';
+const originUrl = new URL(ORIGIN);
+const IS_CLOUDFLARE_PREVIEW = originUrl.hostname === 'friendly-calculator.pages.dev' ||
+  originUrl.hostname.endsWith('.friendly-calculator.pages.dev');
+function pageUrl(path) {
+  const url = new URL(path, ORIGIN);
+  if (IS_CLOUDFLARE_PREVIEW) url.searchParams.set('fc-preview', '1');
+  return url.href;
+}
 const DEBUG_URL = 'http://127.0.0.1:9222';
 const PAGES = [
   ['homepage', '/'],
@@ -101,7 +109,7 @@ const expression = [
 ].join('\n');
 
 const inspectPage = async (name, path) => {
-  await cdp('Page.navigate', { url: new URL(path, ORIGIN).href });
+  await cdp('Page.navigate', { url: pageUrl(path) });
   let result;
   try {
     result = await waitFor(async () => {
