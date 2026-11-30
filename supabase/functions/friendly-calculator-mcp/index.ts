@@ -61,7 +61,9 @@ mcpApp.all("/mcp", async (c) => {
   const bearer = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || "";
   const apiKey = apiKeyHeader || bearer;
   const anonymousHeaders: Record<string, string> = {};
-  if (!apiKey) {
+  const incomingRpc = await c.req.raw.clone().json().catch(() => null) as { method?: string; params?: { name?: string } } | null;
+  const needsAnonymousCalculation = incomingRpc?.method === "tools/call" && incomingRpc?.params?.name === "calculate";
+  if (!apiKey && needsAnonymousCalculation) {
     // Supabase API Gateway sets cf-connecting-ip. Do not trust client X-Forwarded-For.
     const clientIp = c.req.header("cf-connecting-ip")?.trim() || "";
     const secret = Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "";
