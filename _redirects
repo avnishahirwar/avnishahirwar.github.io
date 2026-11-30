@@ -10,10 +10,5 @@
 /portal /calculator/portal.html 301
 /portal/ /calculator/portal.html 301
 
-# Canonicalize provider preview hosts to the primary site.
-# This file is consumed by Cloudflare Pages and Netlify; GitHub Pages ignores it.
-# Preserve the requested path and query string when forwarding.
-# Netlify: forced redirect for existing files
-/* https://friendlycalculator.in/:splat 301!
-# Cloudflare Pages: numeric status fallback after skipping the Netlify-only force syntax
+# Cloudflare Pages: numeric status required for preview-host canonicalization
 /* https://friendlycalculator.in/:splat 301
