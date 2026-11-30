@@ -897,9 +897,11 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const globalHeader = shell.slice(shell.indexOf('const links=['), shell.indexOf('const languageControl='));
   assert.doesNotMatch(globalHeader, /nav\.search|Search Calculator/);
   assert.match(directory, /id="siteSearch"/);
-  assert.ok(directory.includes('Browse calculator tools, business services and website information from one organized directory.'));
+  assert.ok(directory.includes(`This curated directory lists ${expectedCoreCalculatorCount.toLocaleString('en-US')} canonical, indexable calculator pages across 20 categories.`));
+  assert.ok(directory.includes('The full site search includes'), 'Directory explains the larger on-site search catalogue.');
   assert.match(directory, new RegExp('Search ' + expectedCoreCalculatorCount.toLocaleString('en-US') + ' calculators by name or topic'));
-  assert.ok(directory.includes('Browse calculator tools, business services and website information from one organized directory.'));
+  assert.ok(directory.includes(`This curated directory lists ${expectedCoreCalculatorCount.toLocaleString('en-US')} canonical, indexable calculator pages across 20 categories.`));
+  assert.ok(directory.includes('The full site search includes'), 'Directory explains the larger on-site search catalogue.');
   assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
