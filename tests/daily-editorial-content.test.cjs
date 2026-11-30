@@ -10,12 +10,26 @@ const posts = [
   {
     file: 'blog/daily/2026-11-30-morning.html',
     canonical: 'https://friendlycalculator.in/blog/daily/2026-11-30-morning.html',
+    date: '2026-11-30',
     required: ['MoneyHelper', 'FCA Handbook', '£180,000', '£12,337.95', 'AI-assisted article; not independently reviewed by a human editor']
   },
   {
     file: 'blog/daily/2026-11-30-evening.html',
     canonical: 'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
+    date: '2026-11-30',
     required: ['1.609344', '0.621371192237334', '3.106856', 'NIST Handbook 44 (2026)', 'AI-assisted article; not independently reviewed by a human editor']
+  },
+  {
+    file: 'blog/daily/2026-12-01-morning.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-12-01-morning.html',
+    date: '2026-12-01',
+    required: ['₹30,000', '₹1,200', '₹150', 'working days', 'AI-assisted article; not independently reviewed by a human editor']
+  },
+  {
+    file: 'blog/daily/2026-12-01-evening.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-12-01-evening.html',
+    date: '2026-12-01',
+    required: ['2.7182818285', '0.3678794412', 'NIST Digital Library of Mathematical Functions', 'AI-assisted article; not independently reviewed by a human editor']
   }
 ];
 
@@ -31,14 +45,41 @@ test('daily editorial posts have unique metadata, one H1 and transparent disclos
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, post.file + ' has exactly one H1');
     assert.match(html, /"@type":"Article"/, post.file + ' has Article structured data');
     assert.match(html, /<meta name="twitter:image:alt" content="[^"]+">/i, post.file + ' has descriptive Twitter image alt text');
-    assert.match(html, /"datePublished":"2026-11-30"/, post.file + ' has a publication date');
-    assert.match(html, /"dateModified":"2026-11-30"/, post.file + ' has an update date');
+    assert.ok(html.includes('"datePublished":"' + post.date + '"'), post.file + ' has a publication date');
+    assert.ok(html.includes('"dateModified":"' + post.date + '"'), post.file + ' has an update date');
     assert.match(html, /AI-assisted article; not independently reviewed by a human editor/);
     for (const phrase of post.required) {
       assert.ok(html.includes(phrase), post.file + ' contains required source/example/disclosure text: ' + phrase);
     }
   }
   assert.equal(new Set(titles).size, titles.length, 'the two daily posts have distinct titles');
+});
+
+test('daily guides and e^x calculator use the shared production-host analytics gate', () => {
+  const pages = [
+    'blog/daily/2026-12-01-morning.html',
+    'blog/daily/2026-12-01-evening.html',
+    'calculators/e-calculator-ex-e-raised-to-power-of-x.html'
+  ];
+  for (const file of pages) {
+    const html = read(file);
+    assert.ok(html.includes('/assets/site-shell.js'), file + ' loads the shared site shell');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'), file + ' does not load GA4 outside the shared host gate');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), file + ' does not configure GA4 locally');
+  }
+  const shell = read('assets/site-shell.js');
+  assert.ok(shell.includes("isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes"));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost'));
+});
+
+test('homepage and directory explain their different catalogue scopes', () => {
+  const home = read('index.html');
+  const directory = read('calculator/site-directory.html');
+  assert.ok(home.includes('Total catalogue: ') && home.includes(' entries.'));
+  assert.ok(directory.includes('The search catalogue contains '));
+  assert.ok(directory.includes(' entries; this directory lists '));
+  assert.ok(directory.includes(' canonical English calculator links, alongside business services and website information.'));
+  assert.ok(!directory.includes('Browse the complete Friendly Calculator catalogue by topic.'));
 });
 
 test('distance converter is indexable, validates non-negative input and explains its factor', () => {
@@ -64,6 +105,12 @@ test('calculator pages and blog index discover both daily guides', () => {
   const index = read('blog/index.html');
   assert.match(index, /daily\/2026-11-30-morning\.html/);
   assert.match(index, /daily\/2026-11-30-evening\.html/);
+  assert.match(index, /daily\/2026-12-01-morning\.html/);
+  assert.match(index, /daily\/2026-12-01-evening\.html/);
+  const salary = read('calculators/salary-calculator.html');
+  assert.match(salary, /daily\/2026-12-01-morning\.html/);
+  const exponential = read('calculators/e-calculator-ex-e-raised-to-power-of-x.html');
+  assert.match(exponential, /daily\/2026-12-01-evening\.html/);
   const mortgage = read('international/uk-mortgage-overpayment-calculator.html');
   assert.match(mortgage, /daily\/2026-11-30-morning\.html/);
   const distance = read('calculators/distance-converter.html');
@@ -108,11 +155,27 @@ test('every published mortgage table value matches the calculator model', () => 
     assert.ok(Math.abs(parseMoney(row[4]) - result.interestSaved) < 0.01, scenario.label + ' interest saved matches');
   }
 });
+test('e^x calculator is indexable and uses one fixed base with a real exponent input', () => {
+  const html = read('calculators/e-calculator-ex-e-raised-to-power-of-x.html');
+  assert.match(html, /<meta name="robots" content="index,follow/);
+  assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/e-calculator-ex-e-raised-to-power-of-x\.html">/);
+  assert.match(html, /data-fc-native-calculator/);
+  assert.match(html, /id="x-value"/);
+  assert.match(html, /Math\.exp\(x\)/);
+  assert.doesNotMatch(html, /base\^exponent|Base<input|Exponent<input/);
+  assert.equal((html.match(/<h1\b/gi) || []).length, 1);
+  assert.match(html, /NIST Digital Library of Mathematical Functions/);
+});
+
 test('generated sitemap contains the new indexable editorial and calculator URLs', () => {
   const sitemap = read('sitemap.xml');
   for (const url of [
     'https://friendlycalculator.in/blog/daily/2026-11-30-morning.html',
     'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
+    'https://friendlycalculator.in/blog/daily/2026-12-01-morning.html',
+    'https://friendlycalculator.in/blog/daily/2026-12-01-evening.html',
+    'https://friendlycalculator.in/calculators/e-calculator-ex-e-raised-to-power-of-x.html',
     'https://friendlycalculator.in/calculators/distance-converter.html'
   ]) {
     assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap includes ' + url);

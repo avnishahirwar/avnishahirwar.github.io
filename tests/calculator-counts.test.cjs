@@ -69,3 +69,17 @@ test('all catalog-driven counts are synchronized and repeatable after catalogue 
   assert.ok(updated.includes(`Search all ${total.toLocaleString('en-US')} calculator entries`));
   assert.ok(updated.includes(`Total catalogue: ${total.toLocaleString('en-US')} calculators`));
 });
+
+test('directory catalogue totals update repeatedly after a previous sync', () => {
+  const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
+  const standard = 'The search catalogue contains 4,028 entries; this directory lists 1,723 canonical English calculator links. Search by tool name or topic.';
+  const standardOnce = updateDirectoryCounters(standard, 4029);
+  const standardTwice = updateDirectoryCounters(standardOnce, 4030);
+  assert.ok(standardTwice.includes('The search catalogue contains 4,030 entries; this directory lists 0 canonical English calculator links. Search by tool name or topic.'));
+
+  const resourceDirectory = 'The search catalogue contains 4,028 entries; this directory lists 1,723 canonical English calculator links, alongside business services and website information.';
+  const resourceOnce = updateDirectoryCounters(resourceDirectory, 4029);
+  const resourceTwice = updateDirectoryCounters(resourceOnce, 4030);
+  assert.ok(resourceTwice.includes('The search catalogue contains 4,030 entries; this directory lists 0 canonical English calculator links, alongside business services and website information.'));
+});
+
