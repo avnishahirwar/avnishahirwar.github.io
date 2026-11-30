@@ -424,3 +424,81 @@ html[data-fc-theme="dark"] body footer.fc-global-footer .fc-global-footer-links>
   background:#142235!important;color:#91c8ff!important;border-color:#52657a!important;
   box-shadow:0 3px 12px rgba(0,0,0,.22)!important;
 }
+
+
+/* Contrast repair: support both saved Normal and Dark modes across every
+   nested calculator card, not only the top-level panel containers. */
+html[data-fc-theme="light"] body main.wrap>.hero,
+html:not([data-fc-theme="dark"]) body main.wrap>.hero{
+  color:#172b40!important;
+}
+html[data-fc-theme="light"] body main.wrap>.hero :where(*),
+html:not([data-fc-theme="dark"]) body main.wrap>.hero :where(*){
+  color:#24364a!important;
+}
+html[data-fc-theme="light"] body main.wrap>.hero .eyebrow,
+html:not([data-fc-theme="dark"]) body main.wrap>.hero .eyebrow{
+  color:#8b6b24!important;
+}
+html[data-fc-theme="light"] body main.wrap>.panel,
+html:not([data-fc-theme="dark"]) body main.wrap>.panel,
+html[data-fc-theme="light"] body main.wrap>.content,
+html:not([data-fc-theme="dark"]) body main.wrap>.content{
+  background:#fff!important;color:#24364a!important;
+}
+html[data-fc-theme="light"] body main.wrap>.panel :where(h1,h2,h3,h4,p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,div),
+html:not([data-fc-theme="dark"]) body main.wrap>.panel :where(h1,h2,h3,h4,p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,div),
+html[data-fc-theme="light"] body main.wrap>.content :where(h1,h2,h3,h4,p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,div),
+html:not([data-fc-theme="dark"]) body main.wrap>.content :where(h1,h2,h3,h4,p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,div){
+  color:#34485d!important;
+}
+html[data-fc-theme="light"] body main.wrap>.panel :where(h2,h3,h4),
+html:not([data-fc-theme="dark"]) body main.wrap>.panel :where(h2,h3,h4),
+html[data-fc-theme="light"] body main.wrap>.content :where(h2,h3,h4),
+html:not([data-fc-theme="dark"]) body main.wrap>.content :where(h2,h3,h4){
+  color:#172b40!important;
+}
+html[data-fc-theme="light"] body main.wrap>.panel a,
+html:not([data-fc-theme="dark"]) body main.wrap>.panel a,
+html[data-fc-theme="light"] body main.wrap>.content a,
+html:not([data-fc-theme="dark"]) body main.wrap>.content a{
+  color:#286fa9!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero{
+  background:linear-gradient(135deg,#142235 0%,#1b3048 100%)!important;
+  color:#e6edf4!important;border-color:#34475d!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero :where(*){
+  color:#e6edf4!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.hero .eyebrow{
+  color:#e5c777!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel,
+html[data-fc-theme="dark"] body main.wrap>.content{
+  background:#142235!important;color:#e6edf4!important;border-color:#34475d!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel :where(h1,h2,h3,h4,p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,div),
+html[data-fc-theme="dark"] body main.wrap>.content :where(h1,h2,h3,h4,p,li,span,strong,b,small,label,legend,summary,th,td,dt,dd,div){
+  color:#dce7f1!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel :where(h2,h3,h4),
+html[data-fc-theme="dark"] body main.wrap>.content :where(h2,h3,h4){
+  color:#f0f5fa!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel a,
+html[data-fc-theme="dark"] body main.wrap>.content a{
+  color:#91c8ff!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel :where(.fc-calculation-solution,.fc-result-chart,.fc-chart-item,.fc-result-table),
+html[data-fc-theme="dark"] body main.wrap>.content :where(.fc-calculation-solution,.fc-result-chart,.fc-chart-item,.fc-result-table){
+  background:#1b3048!important;color:#dce7f1!important;border-color:#405873!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel :where(.fc-calculation-solution,.fc-result-chart,.fc-chart-item) *,
+html[data-fc-theme="dark"] body main.wrap>.content :where(.fc-calculation-solution,.fc-result-chart,.fc-chart-item) *{
+  color:#dce7f1!important;
+}
+html[data-fc-theme="dark"] body main.wrap>.panel :where(input,select,textarea),
+html[data-fc-theme="dark"] body main.wrap>.content :where(input,select,textarea){
+  background:#0e1b2b!important;color:#edf3f8!important;border-color:#52657a!important;
+}
