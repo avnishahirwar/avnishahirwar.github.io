@@ -5563,5 +5563,12 @@
     "category": "Finance",
     "keywords": "rd premature closure calculator estimate the payout when a recurring deposit is closed early using a reduced interest rate after the penalty your bank applies",
     "description": "Estimate the payout when a recurring deposit is closed early, using a reduced interest rate after the penalty your bank applies."
+  },
+  {
+    "name": "Old vs New Tax Regime Calculator (80C, 80D, TDS)",
+    "url": "/calculators/old-vs-new-tax-regime-calculator.html",
+    "category": "Finance",
+    "keywords": "old vs new tax regime calculator 80c 80d tds compare income tax under the old and new regime for a salaried resident individual see how much 80c and 80d save and the estimated monthly tds on salary",
+    "description": "Compare income tax under the old and new regime for a salaried resident individual, see how much 80C and 80D save, and the estimated monthly TDS on salary."
   }
 ]
