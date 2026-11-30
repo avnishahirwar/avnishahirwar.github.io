@@ -49,6 +49,22 @@ test('serves a branch preview when the explicit QA flag is present', async () =>
   assert.equal(nextCalls, 1);
 });
 
+test('serves preview CSS and JavaScript assets without requiring the document query flag', async () => {
+  for (const path of [
+    '/assets/site-shell.css',
+    '/assets/lta-exemption-calculator.js',
+    '/manifest.webmanifest',
+    '/sw.js',
+  ]) {
+    const { response, nextCalls } = await invokeMiddleware(
+      'https://feature-branch.friendly-calculator.pages.dev' + path,
+    );
+    assert.equal(response.status, 200, path);
+    assert.equal(await response.text(), 'served by Pages', path);
+    assert.equal(nextCalls, 1, path);
+  }
+});
+
 test('redirects the Cloudflare Pages project root hostname by default', async () => {
   const { response, nextCalls } = await invokeMiddleware(
     'https://friendly-calculator.pages.dev/?campaign=preview',
