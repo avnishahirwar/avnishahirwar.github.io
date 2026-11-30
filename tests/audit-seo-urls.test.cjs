@@ -19,8 +19,7 @@ test('SEO URL audit accepts clean canonical calculator routes and 301 aliases', 
   const url = 'https://friendlycalculator.in/calculators/loan-emi-calculator.html';
   const root = fixture(`<html><head><title>Loan EMI Calculator</title><link rel="canonical" href="${url}"></head><body><h1>Loan EMI Calculator</h1></body></html>`);
   try {
-    fs.writeFileSync(path.join(root, '_redirects'),
-      '/calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301\n');
+    fs.writeFileSync(path.join(root, '_redirects'), '/calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301\n');
     const result = auditSite(root);
     assert.equal(result.totals.rootCalculatorUrls, 1);
     assert.equal(result.totals.issues, 0);
@@ -39,10 +38,8 @@ test('SEO URL audit flags a non-SEO slug and canonical mismatch', () => {
 test('SEO URL audit accepts canonical link attributes in either order', () => {
   const url = 'https://friendlycalculator.in/calculators/loan-emi-calculator.html';
   const root = fixture(`<title>Loan EMI</title><link href="${url}" rel="canonical"><h1>Loan EMI</h1>`);
-  try {
-    const result = auditSite(root);
-    assert.equal(result.totals.issues, 0);
-  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  try { assert.equal(auditSite(root).totals.issues, 0); }
+  finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('SEO URL audit flags empty title and H1 content', () => {
@@ -52,5 +49,28 @@ test('SEO URL audit flags empty title and H1 content', () => {
     const result = auditSite(root);
     assert.ok(result.issues.some(issue => issue.type === 'missing-title'));
     assert.ok(result.issues.some(issue => issue.type === 'missing-h1'));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('same URL in separate sitemap files is coverage overlap, not an in-file duplicate', () => {
+  const url = 'https://friendlycalculator.in/calculators/loan-emi-calculator.html';
+  const root = fixture(`<title>Loan EMI</title><link rel="canonical" href="${url}"><h1>Loan EMI</h1>`);
+  try {
+    fs.writeFileSync(path.join(root, 'sitemap-fr.xml'), `<urlset><url><loc>${url}</loc></url></urlset>`);
+    const result = auditSite(root);
+    assert.equal(result.totals.sitemapUrlEntries, 2);
+    assert.equal(result.totals.rootCalculatorUrlEntries, 2);
+    assert.equal(result.totals.rootCalculatorUrls, 1);
+    assert.equal(result.issues.filter(issue => issue.type === 'duplicate-sitemap-url').length, 0);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('repeated URL inside one sitemap file is flagged', () => {
+  const url = 'https://friendlycalculator.in/calculators/loan-emi-calculator.html';
+  const root = fixture(`<title>Loan EMI</title><link rel="canonical" href="${url}"><h1>Loan EMI</h1>`);
+  try {
+    fs.appendFileSync(path.join(root, 'sitemap-en.xml'), `<url><loc>${url}</loc></url>`);
+    const result = auditSite(root);
+    assert.equal(result.issues.filter(issue => issue.type === 'duplicate-sitemap-url').length, 1);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
