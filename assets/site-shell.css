@@ -1,3 +1,4 @@
+@import url("/assets/prime-theme.css?v=20261130-universal");
 :root{--fc-shell-blue:#d8bd82;--fc-shell-blue-dark:#f0dfb5;--fc-shell-ink:#172638;--fc-shell-muted:#5f6b76;--fc-shell-border:#d9e0e6;--fc-navy:#101c2c;--fc-navy-deep:#0b1928;--fc-paper:#f5f6f8}
 *,*::before,*::after{box-sizing:border-box}
 html{width:100%;max-width:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
