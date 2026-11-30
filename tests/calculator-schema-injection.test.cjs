@@ -313,4 +313,28 @@ function findEntities(value, type, found = []) {
   }
 }
 
+
+{
+  const { scripts, appended } = makeHarness({
+    path: '/international/new-calculator.html',
+    heading: 'International Calculator'
+  });
+  const apps = parsedScripts(scripts).flatMap(data =>
+    findEntities(data, 'WebApplication').concat(findEntities(data, 'SoftwareApplication'))
+  );
+  assert.equal(apps.length, 1, 'new international calculator routes should receive one application entity');
+  assert.equal(apps[0].offers.price, '0');
+  assert.equal(appended.length, 1);
+}
+
+{
+  const { scripts, appended } = makeHarness({
+    path: '/international/uk-calculator.html',
+    robots: ['noindex,follow'],
+    visibleFaq: true
+  });
+  assert.equal(scripts.length, 0, 'noindex international calculators must not receive schema');
+  assert.equal(appended.length, 0);
+}
+
 console.log('Calculator schema normalization: app properties, duplicate guards, canonical/noindex eligibility, and visible FAQ parity passed.');
