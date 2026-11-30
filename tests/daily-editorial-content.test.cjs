@@ -10,12 +10,26 @@ const posts = [
   {
     file: 'blog/daily/2026-11-30-morning.html',
     canonical: 'https://friendlycalculator.in/blog/daily/2026-11-30-morning.html',
+    date: '2026-11-30',
     required: ['MoneyHelper', 'FCA Handbook', '£180,000', '£12,337.95', 'AI-assisted article; not independently reviewed by a human editor']
   },
   {
     file: 'blog/daily/2026-11-30-evening.html',
     canonical: 'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
+    date: '2026-11-30',
     required: ['1.609344', '0.621371192237334', '3.106856', 'NIST Handbook 44 (2026)', 'AI-assisted article; not independently reviewed by a human editor']
+  },
+  {
+    file: 'blog/daily/2026-12-01-morning.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-12-01-morning.html',
+    date: '2026-12-01',
+    required: ['₹30,000', '₹1,200', '₹150', 'working days', 'AI-assisted article; not independently reviewed by a human editor']
+  },
+  {
+    file: 'blog/daily/2026-12-01-evening.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-12-01-evening.html',
+    date: '2026-12-01',
+    required: ['2.7182818285', '0.3678794412', 'NIST Digital Library of Mathematical Functions', 'AI-assisted article; not independently reviewed by a human editor']
   }
 ];
 
@@ -31,8 +45,8 @@ test('daily editorial posts have unique metadata, one H1 and transparent disclos
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, post.file + ' has exactly one H1');
     assert.match(html, /"@type":"Article"/, post.file + ' has Article structured data');
     assert.match(html, /<meta name="twitter:image:alt" content="[^"]+">/i, post.file + ' has descriptive Twitter image alt text');
-    assert.match(html, /"datePublished":"2026-11-30"/, post.file + ' has a publication date');
-    assert.match(html, /"dateModified":"2026-11-30"/, post.file + ' has an update date');
+    assert.ok(html.includes('"datePublished":"' + post.date + '"'), post.file + ' has a publication date');
+    assert.ok(html.includes('"dateModified":"' + post.date + '"'), post.file + ' has an update date');
     assert.match(html, /AI-assisted article; not independently reviewed by a human editor/);
     for (const phrase of post.required) {
       assert.ok(html.includes(phrase), post.file + ' contains required source/example/disclosure text: ' + phrase);
@@ -64,6 +78,12 @@ test('calculator pages and blog index discover both daily guides', () => {
   const index = read('blog/index.html');
   assert.match(index, /daily\/2026-11-30-morning\.html/);
   assert.match(index, /daily\/2026-11-30-evening\.html/);
+  assert.match(index, /daily\/2026-12-01-morning\.html/);
+  assert.match(index, /daily\/2026-12-01-evening\.html/);
+  const salary = read('calculators/salary-calculator.html');
+  assert.match(salary, /daily\/2026-12-01-morning\.html/);
+  const exponential = read('calculators/e-calculator-ex-e-raised-to-power-of-x.html');
+  assert.match(exponential, /daily\/2026-12-01-evening\.html/);
   const mortgage = read('international/uk-mortgage-overpayment-calculator.html');
   assert.match(mortgage, /daily\/2026-11-30-morning\.html/);
   const distance = read('calculators/distance-converter.html');
@@ -113,6 +133,9 @@ test('generated sitemap contains the new indexable editorial and calculator URLs
   for (const url of [
     'https://friendlycalculator.in/blog/daily/2026-11-30-morning.html',
     'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
+    'https://friendlycalculator.in/blog/daily/2026-12-01-morning.html',
+    'https://friendlycalculator.in/blog/daily/2026-12-01-evening.html',
+    'https://friendlycalculator.in/calculators/e-calculator-ex-e-raised-to-power-of-x.html',
     'https://friendlycalculator.in/calculators/distance-converter.html'
   ]) {
     assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap includes ' + url);
