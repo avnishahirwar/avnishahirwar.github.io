@@ -78,7 +78,7 @@ test('repeated URL inside one sitemap file is flagged', () => {
 test('existing redirect chains are reported as warnings, not blocking URL validation', () => {
   const root = fixture('<title>Loan EMI</title><link rel="canonical" href="https://friendlycalculator.in/calculators/loan-emi-calculator.html"><h1>Loan EMI</h1>');
   try {
-    fs.writeFileSync(path.join(root, '_redirects'), '/calculators/ /calculator/ 301\\n/calculator/ / 301\\n');
+    fs.writeFileSync(path.join(root, '_redirects'), '/calculators/ /calculator/ 301\n/calculator/ / 301\n');
     const result = auditSite(root);
     assert.equal(result.issues.length, 0);
     assert.equal(result.warnings.filter(item => item.type === 'redirect-chain').length, 1);
