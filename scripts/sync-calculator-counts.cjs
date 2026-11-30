@@ -55,16 +55,13 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function updateAboutCatalogue(html, entries, stats = {}) {
-  const list = entries.filter(item => item.url.startsWith('/calculators/'))
-    .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
-    .join('\n');
+function updateAboutFacts(html, stats = {}) {
   const total = Number(stats.total || 0).toLocaleString('en-US');
   const core = Number(stats.core || 0).toLocaleString('en-US');
   const international = Number(stats.international || 0).toLocaleString('en-US');
   const indexable = Number(stats.indexable || 0).toLocaleString('en-US');
   const summary = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes ' +
-    core + ' core calculator pages and ' + international + ' international calculator entries (' + total +
+    core + ' available core calculator pages and ' + international + ' international calculator entries (' + total +
     ' available pages in total). The curated directory lists ' + indexable +
     ' canonical, indexable calculator pages. Additional pages remain available through on-site search while they are excluded from the XML sitemap during content-quality review. The platform has an India-first focus and also offers general-purpose tools for visitors in other regions.</p>';
   const summaryPattern = /<p><strong>Friendly Calculator<\/strong> is an independent online calculator platform[\s\S]*?<\/p>/i;
@@ -75,7 +72,14 @@ function updateAboutCatalogue(html, entries, stats = {}) {
     ' canonical, indexable calculators in the curated directory · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p>';
   const platformPattern = /<p><strong>Creator and maintainer:<\/strong>[\s\S]*?<\/p>/i;
   if (!platformPattern.test(html)) throw new Error('Could not locate the About-page platform facts line.');
-  html = html.replace(platformPattern, platform);
+  return html.replace(platformPattern, platform);
+}
+
+function updateAboutCatalogue(html, entries, stats = {}) {
+  const list = entries.filter(item => item.url.startsWith('/calculators/'))
+    .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
+    .join('\n');
+  html = updateAboutFacts(html, stats);
   const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
   return html.replace(pattern, (_, heading) => heading + '<ol>\n' + list + '\n</ol>');
@@ -148,6 +152,9 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
   const homepageStatus = `Search all ${formatted} available calculator pages. Browse ${indexableFormatted} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
   html = html.replace(/Search the full calculator catalogue or choose a category below\.\s*Total catalogue:\s*[\d,]+\s+calculators?\./i, homepageStatus);
   html = html.replace(/Search all [\d,]+ available calculator pages\. Browse [\d,]+ indexable calculators in the categories below\. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review\./gi, homepageStatus);
+  const oldCategoryIntro = 'Choose a category to browse its complete calculator list. Every calculator also has its own indexable page.';
+  const newCategoryIntro = 'Choose a category to browse its canonical, indexable calculators. Additional available pages remain searchable while they undergo content-quality review and are excluded from the XML sitemap.';
+  html = html.split(oldCategoryIntro).join(newCategoryIntro);
   if (categoryCounts) {
     for (const [id, count] of categoryCounts) {
       const re = new RegExp(`(<a\\b[^>]*href="/calculator/site-directory\\.html#${id}"[^>]*>[\\s\\S]*?<span>)[\\d,]+(\\s+calculators?<\\/span>)`, 'i');
@@ -203,6 +210,7 @@ function transformedFiles() {
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
     else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries, {total, core, international, indexable});
+    else if (relative === 'hi/calculator/about.html') html = updateAboutFacts(updateGlobalText(html, total, core, international), {total, core, international, indexable});
     else html = updateGlobalText(html, total, core, international);
     result.set(relative, html);
   }
