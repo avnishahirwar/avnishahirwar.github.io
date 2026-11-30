@@ -45,7 +45,12 @@ function containsMoney(htmlFragment, amount) {
 }
 
 assert.match(html, /<title>Salary Breakup Calculator India – In-Hand Salary &amp; CTC<\/title>/);
-assert.match(html, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/salary-breakup-calculator\.html"/);\nconst structuredData = JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);\nconst faqSchema = structuredData['@graph'].find(item => item['@type'] === 'FAQPage');\nassert.equal(faqSchema.mainEntity.length, 7, 'FAQ schema should include all seven visible FAQs');\nassert.match(html, /Gross salary vs net salary vs CTC/);\nassert.match(html, /How to use this salary breakup calculator/);
+assert.match(html, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/salary-breakup-calculator\.html"/);
+const structuredData = JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+const faqSchema = structuredData['@graph'].find(item => item['@type'] === 'FAQPage');
+assert.equal(faqSchema.mainEntity.length, 7, 'FAQ schema should include all seven visible FAQs');
+assert.match(html, /Gross salary vs net salary vs CTC/);
+assert.match(html, /How to use this salary breakup calculator/);
 for (const id of requiredFields) {
   assert.match(html, new RegExp('id="' + id + '"'), 'required input ' + id + ' should exist');
 }
