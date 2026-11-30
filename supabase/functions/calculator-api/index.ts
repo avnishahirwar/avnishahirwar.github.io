@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { verifyAnonymousIdentity } from "../_shared/anonymous-mcp-auth.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -14,12 +15,6 @@ function reply(body: Record<string, unknown>, status = 200, retryAfter?: number)
   if (retryAfter && retryAfter > 0) headers.set("Retry-After", String(retryAfter));
   return new Response(JSON.stringify(body), { status, headers });
 }
-async function hmacHex(secret: string, message: string) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return [...new Uint8Array(signature)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
 function dbClient() {
   const url = Deno.env.get("SUPABASE_URL") || "";
   const secrets = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
@@ -300,22 +295,17 @@ Deno.serve(async (req: Request) => {
     if (anonymous) {
       const ipHash = req.headers.get("x-mcp-anonymous-ip-hash") || "";
       const anonDate = req.headers.get("x-mcp-anonymous-date") || "";
-      const timestampText = req.headers.get("x-mcp-anonymous-timestamp") || "";
+      const timestamp = req.headers.get("x-mcp-anonymous-timestamp") || "";
       const suppliedSignature = req.headers.get("x-mcp-anonymous-signature") || "";
       const signingSecret = Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "";
-      const timestamp = /^\d{13}$/.test(timestampText) ? Number(timestampText) : NaN;
-      const now = Date.now();
-      const today = new Date(now).toISOString().slice(0, 10);
       if (!signingSecret) return reply({ error: "Anonymous calculations are not enabled on this server.", code: "ANONYMOUS_NOT_CONFIGURED" }, 503);
-      if (!/^[a-f0-9]{64}$/.test(ipHash) || anonDate !== today || !Number.isSafeInteger(timestamp) ||
-          timestamp > now + 5000 || now - timestamp > 60000 || new Date(timestamp).toISOString().slice(0, 10) !== anonDate) {
+      const verifiedIpHash = await verifyAnonymousIdentity({
+        ipHash, date: anonDate, timestamp, signature: suppliedSignature
+      }, signingSecret);
+      if (!verifiedIpHash) {
         return reply({ error: "Invalid or expired anonymous identity.", code: "INVALID_ANONYMOUS_IDENTITY" }, 401);
       }
-      const expectedSignature = await hmacHex(signingSecret, "api-anon:" + ipHash + ":" + anonDate + ":" + timestampText);
-      if (!cryptoSafeEqual(suppliedSignature, expectedSignature)) {
-        return reply({ error: "Invalid or expired anonymous identity.", code: "INVALID_ANONYMOUS_IDENTITY" }, 401);
-      }
-      anonymousIpHash = ipHash;
+      anonymousIpHash = verifiedIpHash;
     } else {
       if (!rawKey.startsWith("avsk_live_") || rawKey.length < 35) return reply({ error: "A valid Friendly Calculator API key is required.", code: "INVALID_API_KEY" }, 401);
       const prefix = rawKey.slice(0, 18);
