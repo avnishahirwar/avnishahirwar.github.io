@@ -2537,3 +2537,15 @@ test('homepage reserves final compact intro typography before the top-20 stylesh
     assert.ok(top20.includes(rule),'deferred stylesheet must match the initial critical rule: '+rule);
   }
 });
+
+test('homepage search form is present before hydration and shared shell reuses it',()=>{
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const header=homepage.slice(homepage.indexOf('<header class="fc-global-header">'),homepage.indexOf('</header>')+9);
+  const search=header.match(/<form class="fc-header-search"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(search,'homepage search form must be in the initial HTML');
+  assert.match(search[1],/<input type="search" name="q"/);
+  assert.match(search[1],/id="fc-header-search-list"/);
+  const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
+  assert.ok(shell.includes("row.querySelector('.fc-header-search') || document.createElement('form')"),'shared shell must reuse the static form instead of inserting a second search row');
+  assert.ok(shell.includes('if (!hasStaticSearch) {'),'legacy pages may still receive a generated search form');
+});
