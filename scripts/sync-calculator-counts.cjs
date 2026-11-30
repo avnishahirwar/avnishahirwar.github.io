@@ -21,8 +21,8 @@ function publishedCalculatorEntries() {
     const html = fs.readFileSync(absolute, 'utf8');
     const noindex = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
       /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
-    // Thin pages set to noindex by scripts/adsense-quality-pass.cjs stay in the public catalogue
-    // (search, directory, About, counts); only the sitemap and robots meta change.
+    // Thin pages set to noindex stay reachable in the full on-site search catalogue and
+    // available-page count. The curated directory and XML sitemap intentionally exclude them.
     if (noindex && !html.includes('data-quality-pass="thin"')) continue;
     const canonicalTag = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i);
     const canonicalHref = canonicalTag && canonicalTag[0].match(/\bhref\s*=\s*["']([^"']+)["']/i);
@@ -81,6 +81,11 @@ function sectionCardCounts(html) {
 function updateDirectoryCounters(html, total) {
   const counts = sectionCardCounts(html);
   const groupedTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const directoryIntro = `This curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator pages across ${counts.size} categories. The full site search includes ${total.toLocaleString('en-US')} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  const oldIntro = '<p>Browse calculator tools, business services and website information from one organized directory.</p>';
+  html = html.split(oldIntro).join('<p>' + directoryIntro + '</p>');
+  html = html.replace(/Explore the full catalogue by topic\\. Each calculator page explains its inputs, formula, assumptions and limitations where applicable\\./gi,
+    'Explore the indexable directory by topic. Each listed calculator page explains its inputs, formula, assumptions and limitations where applicable.');
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
@@ -102,9 +107,9 @@ function updateDirectoryCounters(html, total) {
   html = html.replace(/Showing\s+[\d,]+\s+(?:core calculator pages and selected international tools|calculator tools, including international VAT|core calculator pages|calculator links listed below), plus website resources\./gi,
     `Showing ${groupedTotal.toLocaleString('en-US')} calculator links listed below, plus website resources.`);
   html = html.replace(/The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\./i,
-    `The catalogue contains ${total.toLocaleString('en-US')} verified calculator pages; this directory lists ${groupedTotal.toLocaleString('en-US')} calculator links. Search by tool name or topic.`);
+    `The full site search includes ${total.toLocaleString('en-US')} available calculator pages; this curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator links. Search by tool name or topic.`);
   html = html.replace(/Browse all\s+[\d,]+\s+calculator tools, business services and website information from one organized directory\. Search by tool name or topic\./i,
-    `The catalogue contains ${total.toLocaleString('en-US')} verified calculator pages; this directory lists ${groupedTotal.toLocaleString('en-US')} calculator links, alongside business services and website information.`);
+    `The full site search includes ${total.toLocaleString('en-US')} available calculator pages; this curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator links, alongside business services and website information.`);
   return html;
 }
 
@@ -116,10 +121,16 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
     return html.replace(new RegExp(`\\b${oldCount}\\b`, 'g'), String(total));
   }
   const formatted = total.toLocaleString('en-US');
+  const indexableTotal = categoryCounts
+    ? [...categoryCounts.values()].reduce((sum, count) => sum + count, 0)
+    : core;
+  const indexableFormatted = indexableTotal.toLocaleString('en-US');
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(Search\s+all\s+)[\d,]+(\s+calculator\s+entries)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(All\s+\d+\s+categories\s+·\s+)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${core.toLocaleString('en-US')}${b}`);
   html = html.replace(/(Total\s+catalogue:\s*)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
+  html = html.replace(/Search the full calculator catalogue or choose a category below\.\s*Total catalogue:\s*[\d,]+\s+calculators?\./i,
+    `Search all ${formatted} available calculator pages. Browse ${indexableFormatted} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`);
   if (categoryCounts) {
     for (const [id, count] of categoryCounts) {
       const re = new RegExp(`(<a\\b[^>]*href="/calculator/site-directory\\.html#${id}"[^>]*>[\\s\\S]*?<span>)[\\d,]+(\\s+calculators?<\\/span>)`, 'i');
@@ -135,11 +146,11 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
   const internationalFormatted = international.toLocaleString('en-US');
   html = html.replace(/(brings together\s*(?:<strong>)?)[\d,]+(\s+public calculators in the core (?:sitemap )?catalogue)/i,
     (_, a, b) => a + coreFormatted + b.replace(/ sitemap/, ''));
-  html = html.replace(/([\d,]+)(\s+core catalogue entries are indexed for search)/i,
+  html = html.replace(/([\d,]+)(\s+core catalogue entries are available in on-site search)/i,
     (_, count, suffix) => coreFormatted + suffix);
   html = html.replace(/[\d,]+ public calculator pages, including international tools/gi,
     `${coreFormatted} public calculators in the core catalogue plus ${internationalFormatted} international calculators (${formatted} calculator pages total)`);
-  // The About-page directory count is intentionally distinct from XML-sitemap core routes.
+  // About lists the full available catalogue; the sitemap-backed directory lists indexable routes only.
   html = html.replace(/(\b(?:Available\s+)?calculators\s*\()[\d,]+(\s+tools?\))/gi, (_, a, b) => `${a}${coreFormatted}${b}`);
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/gi, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(contains\s+)[\d,]+(\s+core\s+calculator\s+pages)/gi, (_, a, b) => `${a}${coreFormatted}${b}`);
