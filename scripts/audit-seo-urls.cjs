@@ -48,18 +48,30 @@ function auditSite(root) {
   const entries = collectSitemapUrls(root);
   const redirects = readRedirects(root);
   const issues = [];
-  const seen = new Map();
-  const calculatorEntries = entries.filter(({ url }) =>
+  const seenInSitemap = new Map();
+  const seenPaths = new Map();
+  const rootCalculatorEntries = entries.filter(({ url }) =>
     /^https:\/\/friendlycalculator\.in\/calculators\/[^/]+\.html$/i.test(url)
   );
+  const calculatorEntriesByPath = new Map();
+  for (const entry of rootCalculatorEntries) {
+    const key = new URL(entry.url).pathname.toLowerCase();
+    if (!calculatorEntriesByPath.has(key)) calculatorEntriesByPath.set(key, entry);
+  }
+  const calculatorEntries = [...calculatorEntriesByPath.values()];
 
   for (const entry of entries) {
     let parsed;
     try { parsed = new URL(entry.url); }
     catch { issues.push({ type: 'invalid-url', ...entry }); continue; }
     const key = parsed.pathname.toLowerCase();
-    if (seen.has(key)) issues.push({ type: 'duplicate-sitemap-url', url: entry.url, first: seen.get(key), sitemap: entry.sitemap });
-    else seen.set(key, entry.url);
+    const sitemapKey = entry.sitemap + ':' + key;
+    if (seenInSitemap.has(sitemapKey)) {
+      issues.push({ type: 'duplicate-sitemap-url', url: entry.url, first: seenInSitemap.get(sitemapKey), sitemap: entry.sitemap });
+    } else {
+      seenInSitemap.set(sitemapKey, entry.url);
+    }
+    if (!seenPaths.has(key)) seenPaths.set(key, entry.url);
   }
 
   for (const entry of calculatorEntries) {
@@ -95,7 +107,7 @@ function auditSite(root) {
     }
     if (redirectBySource.has(redirect.from)) issues.push({ type: 'duplicate-redirect-source', from: redirect.from, line: redirect.line });
     redirectBySource.set(redirect.from, redirect);
-    if ((redirect.status === '301' || redirect.status === '308') && seen.has(redirect.from.toLowerCase())) {
+    if ((redirect.status === '301' || redirect.status === '308') && seenPaths.has(redirect.from.toLowerCase())) {
       issues.push({ type: 'redirect-source-in-sitemap', from: redirect.from, to: redirect.to });
     }
   }
@@ -106,15 +118,15 @@ function auditSite(root) {
     if (next) issues.push({ type: 'redirect-chain', from: redirect.from, to: redirect.to, next: next.to });
   }
 
-  const uniqueCalculatorPaths = new Set(calculatorEntries.map(({ url }) => new URL(url).pathname.toLowerCase()));
   return {
     generatedAt: new Date().toISOString(),
-    scope: 'Read-only audit of sitemap URLs, root calculator files, canonical tags, titles, H1s and _redirects rules.',
+    scope: 'Read-only audit of sitemap URLs, unique root calculator files, canonical tags, titles, H1s and _redirects rules.',
     totals: {
       sitemapUrlEntries: entries.length,
-      uniqueSitemapPaths: seen.size,
+      uniqueSitemapPaths: seenPaths.size,
+      rootCalculatorUrlEntries: rootCalculatorEntries.length,
       rootCalculatorUrls: calculatorEntries.length,
-      uniqueRootCalculatorPaths: uniqueCalculatorPaths.size,
+      uniqueRootCalculatorPaths: calculatorEntries.length,
       redirectRules: redirects.length,
       issues: issues.length
     },
