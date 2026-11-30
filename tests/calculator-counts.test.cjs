@@ -81,7 +81,7 @@ test('About page explains available, indexable and international calculator coun
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const {sections} = directoryCategoryLinks(directory);
   const indexable = sitemapCalculatorUrls().length;
-  const expectedSummary = `It includes ${stats.core.toLocaleString('en-US')} core calculator pages and ${stats.international.toLocaleString('en-US')} international calculator entries (${stats.total.toLocaleString('en-US')} available pages in total). The curated directory lists ${indexable.toLocaleString('en-US')} canonical, indexable calculator pages.`;
+  const expectedSummary = `It includes ${stats.core.toLocaleString('en-US')} available core calculator pages and ${stats.international.toLocaleString('en-US')} international calculator entries (${stats.total.toLocaleString('en-US')} available pages in total). The curated directory lists ${indexable.toLocaleString('en-US')} canonical, indexable calculator pages.`;
   assert.ok(about.includes(expectedSummary), 'About summary must distinguish available core, international and indexable counts');
   assert.ok(about.includes(`${stats.total.toLocaleString('en-US')} available calculator pages in on-site search; ${indexable.toLocaleString('en-US')} canonical, indexable calculators in the curated directory`));
   const aboutCoreLinks = [...about.matchAll(/<li><a href="\/calculators\/[^\"]+">/g)];
@@ -132,7 +132,7 @@ test('all catalog-driven counts are synchronized and repeatable after catalogue 
   const aboutBase = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes old counts.</p><p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> old counts · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p><h2>Available calculators (1 tools)</h2><ol><li><a href="/calculators/emi-calculator.html">EMI Calculator</a></li></ol>';
   const firstAbout = updateAboutCatalogue(aboutBase, entries, {total:3,core:2,international:1,indexable:1});
   const secondAbout = updateAboutCatalogue(firstAbout, entries, {total:5,core:3,international:2,indexable:2});
-  assert.ok(secondAbout.includes('It includes 3 core calculator pages and 2 international calculator entries (5 available pages in total). The curated directory lists 2 canonical, indexable calculator pages.'));
+  assert.ok(secondAbout.includes('It includes 3 available core calculator pages and 2 international calculator entries (5 available pages in total). The curated directory lists 2 canonical, indexable calculator pages.'));
   assert.ok(secondAbout.includes('5 available calculator pages in on-site search; 2 canonical, indexable calculators in the curated directory'));
 
   const globalAbout = updateGlobalText('2 core catalogue entries are available in on-site search; (3 calculator pages total); 2 available calculator pages in on-site search', 5, 3, 2);
