@@ -35,8 +35,8 @@ function readRedirects(root) {
 }
 
 function getAttribute(tag, name) {
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return tag.match(new RegExp('\\b' + escaped + '\\s*=\\s*["\\']([^"\\']*)["\\']', 'i'))?.[1];
+  const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')", 'i'));
+  return match ? (match[1] ?? match[2]) : undefined;
 }
 
 function hasVisibleElementText(html, tagName) {
@@ -126,7 +126,7 @@ if (require.main === module) {
   const root = process.argv[2] || process.cwd();
   const result = auditSite(path.resolve(root));
   const output = process.argv[3];
-  const json = JSON.stringify(result, null, 2) + '\\n';
+  const json = JSON.stringify(result, null, 2) + '\n';
   if (output) fs.writeFileSync(path.resolve(output), json);
   process.stdout.write(json);
   if (result.issues.length) process.exitCode = 1;
