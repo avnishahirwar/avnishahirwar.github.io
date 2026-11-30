@@ -118,12 +118,21 @@ mcpApp.all("/mcp", async (c) => {
       }
     },
     async ({ calculator, inputs }) => {
-      if (!apiKey.startsWith("avsk_live_") || apiKey.length < 35) {
+      if (apiKey && (!apiKey.startsWith("avsk_live_") || apiKey.length < 35)) {
         return {
           isError: true,
           content: [{
             type: "text",
-            text: "Authentication required. Configure your own Friendly Calculator API key using the x-api-key HTTP header or Authorization: Bearer header. Create or manage keys in the Friendly Calculator API dashboard. Never paste your key into a public prompt or commit it to a repository."
+            text: "Invalid Friendly Calculator API key format."
+          }]
+        };
+      }
+      if (!apiKey && !anonymousHeaders["x-mcp-anonymous-signature"]) {
+        return {
+          isError: true,
+          content: [{
+            type: "text",
+            text: "Anonymous calculations are unavailable for this request. Configure an API key or retry from a supported connection."
           }]
         };
       }
