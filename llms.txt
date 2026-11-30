@@ -142,16 +142,18 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 
 ## MCP server and AI integration manifest
 
-- Remote MCP Streamable HTTP server endpoint: `https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp` — exposes calculator discovery and calculation tools; calculation calls require the caller's own API key in an x-api-key or Bearer HTTP header.
-- [MCP health endpoint](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health): service status and tool names.
-- [AI integration manifest](https://friendlycalculator.in/.well-known/ai-integration.json): machine-readable integration routes, API scope and support boundaries.
-- [AI integration and compatibility guide](https://friendlycalculator.in/calculator/ai-integration.html): setup guidance and limitations.
-- MCP calculation tools cover exactly 20 API-enabled calculator operations, not the entire public website catalogue. API key validation, quotas and rate limits apply.
-- MCP availability depends on the client supporting Streamable HTTP and the required custom HTTP header or Bearer authentication. No native marketplace listing, vendor partnership or universal recommendation is claimed.
+- Remote MCP Streamable HTTP server endpoint: `https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp` — exposes `list_supported_calculators` and `calculate`.
+- [Glama connector listing](https://glama.ai/mcp/connectors/io.github.avnishahirwar/friendly-calculator): public directory listing; publisher ownership is verified.
+- [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest): `io.github.avnishahirwar/friendly-calculator`, active, latest published version 1.0.1.
+- [MCP health endpoint](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health): live service status, available tools, and anonymous-access readiness.
+- [AI integration manifest](https://friendlycalculator.in/.well-known/ai-integration.json): machine-readable integration routes, per-IP quota, client compatibility and support boundaries.
+- [AI integration and compatibility guide](https://friendlycalculator.in/calculator/ai-integration.html): setup guidance, directory discovery routes, platform limitations and security notes.
+- Tool discovery is public. The anonymous free tier requires no API key and permits 10 calculations per client IP address per UTC day and 5 calculation requests per minute; clients sharing an IP share both limits. API keys are optional for callers who prefer their existing account quota and rate limits; use `x-api-key` or `Authorization: Bearer` only from a trusted secret store.
+- MCP exposes exactly 20 API-enabled calculator operations, not the entire public website catalogue. Compatible clients normally need a one-time initial connector setup per account or workspace; registry listing does not automatically install it into every account. No native vendor marketplace listing, partnership, certification or universal recommendation is claimed.
 
 ## AI and software ecosystem directory
 
 - [Named AI and software ecosystem directory](https://friendlycalculator.in/calculator/ai-integration.html#): grouped examples from the requested AI assistant, model, search, writing, image/video/audio, coding, agent framework, database, CRM, analytics, CMS, commerce and social platform ecosystems.
 - Directory entries are product/vendor/model examples, not a claim of individual integration, marketplace listing, partnership, endorsement or recommendation.
-- The verified integration methods are authenticated REST/OpenAPI for 20 documented calculator operations, remote MCP Streamable HTTP for compatible clients using the caller's own API key securely in an HTTP header, and iframe embeds for supported websites.
+- The verified integration methods are authenticated REST/OpenAPI for 20 documented calculator operations, remote MCP Streamable HTTP for compatible clients with a free anonymous per-IP quota (10 calculations per UTC day and 5 requests per minute) plus optional caller-owned API-key access, and iframe embeds for supported websites.
 - AI products that do not support one of these interfaces do not gain calculator access merely by being named in the directory. Native integrations must be implemented and tested separately.
