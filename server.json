@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.avnishahirwar/friendly-calculator",
   "title": "Friendly Calculator",
-  "description": "Remote MCP server for 20 Friendly Calculator operations covering finance, tax, salary, utilities and everyday calculations. Tool discovery is public. Calculation calls currently require a Friendly Calculator API key; anonymous daily free usage is pending production activation.",
+  "description": "Finance, tax, salary and everyday calculator tools from Friendly Calculator.",
   "repository": {
     "url": "https://github.com/avnishahirwar/avnishahirwar.github.io",
     "source": "github"
@@ -11,7 +11,15 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp"
+      "url": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Friendly Calculator API key",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }
