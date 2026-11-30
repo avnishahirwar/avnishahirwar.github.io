@@ -86,12 +86,11 @@ The Pages middleware is deliberately fail-closed:
    - Supabase Dashboard → project `gtuycqunlihegsbvvsol` → Edge Functions → Secrets → add `MCP_PROXY_IP_HMAC_SECRET`.
 
    Supabase requires Owner or Administrator permission to create production secrets. New Edge Function secrets are available immediately without redeployment.
-4. Deploy the updated `friendly-calculator-mcp` Edge Function. Keep `MCP_PROXY_ENABLED` unset during this step, so the new Pages MCP endpoint stays closed.
-5. In Connected Console, enter `https://friendly-calculator.pages.dev/mcp`. Google then supplies the verification token. Add the exact value as the Cloudflare Pages Production secret `GOOGLE_CONNECTED_APPS_VERIFICATION_TOKEN`.
-6. Verify `https://friendly-calculator.pages.dev/.well-known/google-connected-apps` returns HTTP 200, no redirects, and the exact `verification_tokens` JSON.
-7. Only after the Supabase function verifier and both HMAC secrets are confirmed live, set the Cloudflare Pages Production variable `MCP_PROXY_ENABLED` to the literal string `true`.
-8. Test unauthenticated MCP `initialize`, `tools/list`, and one harmless calculation. Also confirm distinct client IPs receive separate anonymous quota buckets. If any verification fails, remove/disable `MCP_PROXY_ENABLED` before continuing.
-9. Sync tools in Connected Console, test with eligible testers, then submit for Google review. Publish only after Google shows `Ready to publish` and the authorized account owner/admin chooses Publish.
+4. Deploy the updated `friendly-calculator-mcp` Edge Function. The Pages route remains closed because `MCP_PROXY_ENABLED` is still unset.
+5. Before exposing MCP traffic, set `MCP_PROXY_ENABLED=true` in the Cloudflare Pages Production variables. Then test unauthenticated MCP `initialize`, `tools/list`, one harmless calculation, and distinct-client-IP quota separation. Disable the flag immediately if any check fails.
+6. In Connected Console, enter `https://friendly-calculator.pages.dev/mcp`. Google then supplies the verification token. Add the exact value as the Cloudflare Pages Production secret `GOOGLE_CONNECTED_APPS_VERIFICATION_TOKEN`.
+7. Verify `https://friendly-calculator.pages.dev/.well-known/google-connected-apps` returns HTTP 200, no redirects, and the exact `verification_tokens` JSON.
+8. Re-sync tools in Connected Console, test with eligible testers, then submit for Google review. Publish only after Google shows `Ready to publish` and the authorized account owner/admin chooses Publish.
 
 ### Secret rotation and rollback
 
