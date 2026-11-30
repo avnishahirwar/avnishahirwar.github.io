@@ -86,3 +86,21 @@ test('Lumpsum Investment Calculator explains its fixed-rate compounding model an
   assert.deepEqual(faqData(html, 'Lumpsum Investment Calculator'), visibleFaqs(html));
   assert.equal(visibleFaqs(html).length, 5);
 });
+
+test('EMI Affordability Calculator explains the ratio without an unsupported universal threshold', () => {
+  const html = read('calculators/emi-affordability-calculator.html');
+  assert.ok(html.includes('rel="canonical" href="https://friendlycalculator.in/calculators/emi-affordability-calculator.html"'));
+  assert.ok(html.includes('name="robots" content="index,follow,max-image-preview:large"'));
+  assert.ok(html.includes('id="emi-affordability-calculator-i0"'));
+  assert.ok(html.includes('id="emi-affordability-calculator-i1"'));
+  assert.ok(html.includes('EMI-to-income ratio (%) = Monthly EMI ÷ Monthly income × 100'));
+  assert.ok(html.includes('(15,000 ÷ 80,000) × 100 = 18.75%'));
+  assert.ok(html.includes('18.8% of the monthly income entered'));
+  assert.ok(!html.includes('common 35% comfort band'));
+  assert.ok(!html.includes('lenders often prefer under 35-40%'));
+  assert.ok(html.includes('Enter a valid monthly EMI of zero or more.'));
+  assert.ok(html.includes('Enter monthly income greater than zero.'));
+  assert.ok(html.includes('does not determine affordability or loan eligibility'));
+  assert.deepEqual(faqData(html, 'EMI Affordability Calculator'), visibleFaqs(html));
+  assert.equal(visibleFaqs(html).length, 5);
+});
