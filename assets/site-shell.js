@@ -507,12 +507,20 @@ h.innerHTML='<div class="fc-global-nav"><div class="fc-top-row"><a class="fc-glo
 const reservedHeader=document.getElementById('fc-header-reservation');
 const existingHeader=[...document.body.children].find(e=>e.tagName==='HEADER');
 const existingHeaderIsNavigation=!!(existingHeader&&(existingHeader.querySelector('.fc-brand,.fc-global-brand')||existingHeader.querySelector('nav[aria-label="Main navigation"]')));
-const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav #fc-primary-navigation'));
-if(headerIsReady){existingHeader.replaceWith(h);if(reservedHeader)reservedHeader.remove();}
-else if(reservedHeader){reservedHeader.replaceWith(h);if(existingHeaderIsNavigation)existingHeader.remove();}
-else if(existingHeaderIsNavigation){existingHeader.replaceWith(h);}
-else document.body.prepend(h);
-const activeHeader=h;
+const headerIsReady=!!(existingHeader&&existingHeader.classList.contains('fc-global-header')&&existingHeader.querySelector('.fc-global-nav .fc-top-row #fc-primary-navigation'));
+if(headerIsReady){
+  // Reuse the complete static homepage header to prevent a post-paint layout shift.
+  if(reservedHeader)reservedHeader.remove();
+}else if(reservedHeader){
+  reservedHeader.replaceWith(h);
+  if(existingHeaderIsNavigation)existingHeader.remove();
+}else if(existingHeaderIsNavigation){
+  existingHeader.replaceWith(h);
+}else{
+  document.body.prepend(h);
+}
+
+const activeHeader=headerIsReady?existingHeader:h;
 
 const removeDuplicateLegacyHeaders=()=>{
   // Remove legacy navigation bars on every page, while retaining content hero headers.
@@ -609,6 +617,7 @@ if(primaryNav&&!activeHeader.querySelector('.fc-nav-toggle')){
   };
   window.addEventListener('resize',syncNav,{passive:true});
   (activeHeader.querySelector('.fc-top-row')||activeHeader.querySelector('.fc-global-nav'))?.insertBefore(toggle,primaryNav);
+  activeHeader.classList.add('fc-mobile-nav-ready');
 }
 const routeLanguageSelect=document.getElementById('fc-language-select');
 const localeScript=document.createElement('script');localeScript.src='/assets/global-locale.js';localeScript.defer=true;document.head.appendChild(localeScript);
@@ -1882,21 +1891,26 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
     document.head.appendChild(st);
   }
 
-  const form = document.createElement('form');
+  const form = row.querySelector('.fc-header-search') || document.createElement('form');
+  const hasStaticSearch = form.isConnected;
   form.className = 'fc-header-search';
   form.setAttribute('role', 'search');
   form.setAttribute('action', '/');
   form.setAttribute('method', 'get');
-  form.innerHTML =
-    '<label class="fc-header-search-field">' +
-      '<span class="fc-visually-hidden">Search all calculators</span>' +
-      '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en) + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
-      '<button type="submit" class="fc-header-search-submit" aria-label="Search calculators">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.2-4.2"></path></svg>' +
-      '</button></label>' +
-    '<div id="fc-header-search-list" class="fc-header-search-list" role="listbox" hidden></div>' +
-    '<p class="fc-visually-hidden" role="status" aria-live="polite"></p>';
-  if (nav && nav.parentNode === row) row.insertBefore(form, nav); else row.appendChild(form);
+  if (!hasStaticSearch) {
+    form.innerHTML =
+      '<label class="fc-header-search-field">' +
+        '<span class="fc-visually-hidden">Search all calculators</span>' +
+        '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en) + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
+        '<button type="submit" class="fc-header-search-submit" aria-label="Search calculators">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.2-4.2"></path></svg>' +
+        '</button></label>' +
+      '<div id="fc-header-search-list" class="fc-header-search-list" role="listbox" hidden></div>' +
+      '<p class="fc-visually-hidden" role="status" aria-live="polite"></p>';
+    if (nav && nav.parentNode === row) row.insertBefore(form, nav); else row.appendChild(form);
+  }
+  const staticInput = form.querySelector('input[type="search"]');
+  if (staticInput) staticInput.placeholder = PH[LANG] || PH.en;
 
   const input = form.querySelector('input');
   const list = form.querySelector('#fc-header-search-list');
