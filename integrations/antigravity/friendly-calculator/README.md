@@ -24,15 +24,30 @@ The Antigravity plugin must be installed in the Antigravity desktop app, CLI, or
 1. Install the official Antigravity CLI:
    - macOS / Linux: `curl -fsSL https://antigravity.google/cli/install.sh | bash`
    - Windows PowerShell: `irm https://antigravity.google/cli/install.ps1 | iex`
-2. Clone this plugin branch while the pull request is pending:
+2. Clone the current `main` branch (the plugin package is already merged into the repository):
 
+   **Windows PowerShell**
+   ```powershell
+   git clone --depth 1 --branch main https://github.com/avnishahirwar/avnishahirwar.github.io.git
+   Set-Location .\avnishahirwar.github.io
+   ```
+
+   **macOS / Linux**
    ```bash
-   git clone --branch integration/antigravity-plugin-verified-20261130 --single-branch https://github.com/avnishahirwar/avnishahirwar.github.io.git
+   git clone --depth 1 --branch main https://github.com/avnishahirwar/avnishahirwar.github.io.git
    cd avnishahirwar.github.io
    ```
 
-3. Validate and install the plugin:
+3. Validate and install the plugin from the repository folder:
 
+   **Windows PowerShell**
+   ```powershell
+   agy plugin validate --strict .\integrations\antigravity\friendly-calculator
+   agy plugin install .\integrations\antigravity\friendly-calculator
+   agy plugin list
+   ```
+
+   **macOS / Linux**
    ```bash
    agy plugin validate --strict ./integrations/antigravity/friendly-calculator
    agy plugin install ./integrations/antigravity/friendly-calculator
@@ -41,7 +56,7 @@ The Antigravity plugin must be installed in the Antigravity desktop app, CLI, or
 
 4. In Antigravity, open **Customizations → Installed**, enable Friendly Calculator if needed, and test the suggested prompts.
 
-After this PR is merged, use the default `main` branch instead of the feature branch when cloning.
+The GitHub Actions validation workflow has passed strict CLI validation and installed the package in its isolated runner. That does not mean it is already installed on your own device.
 
 Official Antigravity references:
 - [Build plugins](https://antigravity.google/docs/build-plugins)

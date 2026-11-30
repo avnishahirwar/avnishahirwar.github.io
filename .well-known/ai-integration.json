@@ -162,6 +162,18 @@
       "status": "product_identity_unresolved",
       "availability": "The app in the screenshot cannot be identified reliably from its name/icon; multiple unrelated Vibe products exist.",
       "friendly_calculator_tested": false
+    },
+    "cursor": {
+      "status": "github_plugin_package_available;marketplace_listing_not_verified",
+      "availability": "A Friendly Calculator Cursor plugin package and remote MCP configuration are present in the public GitHub repository. Marketplace publication and owner-device installation are separate and not claimed.",
+      "source": "https://cursor.com/docs/plugins",
+      "friendly_calculator_tested": false
+    },
+    "antigravity": {
+      "status": "github_plugin_package_available;marketplace_listing_not_verified",
+      "availability": "The plugin package is merged into main. Official Antigravity CLI strict validation and isolated CI-runner installation passed; owner-device installation and public Marketplace listing are not verified.",
+      "source": "https://antigravity.google/docs/plugins",
+      "friendly_calculator_tested": "cli_strict_validation_and_ci_runner_install_passed;owner_device_test_pending"
     }
   }
 }
