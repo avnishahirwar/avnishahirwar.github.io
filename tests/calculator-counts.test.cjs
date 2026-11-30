@@ -131,9 +131,12 @@ test('all catalog-driven counts are synchronized and repeatable after catalogue 
   assert.equal((secondDirectory.match(/This curated directory lists 2 canonical, indexable calculator pages across 2 categories\. The full site search includes 5 available calculator pages/g) || []).length, 2);
 
   const entries = [{url:'/calculators/emi-calculator.html',name:'EMI Calculator'}];
-  const aboutBase = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes old counts.</p><p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> old counts · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p><h2>Available calculators (1 tools)</h2><ol><li><a href="/calculators/emi-calculator.html">EMI Calculator</a></li></ol>';
+  const aboutBase = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes old counts.</p><p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> old counts · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p><script type="application/ld+json">{"@type":"Organization","description":"Free multilingual online calculator platform offering 2 public calculators for finance, Indian tax, GST and everyday maths."}</script><h2>Available calculators (1 tools)</h2><ol><li><a href="/calculators/emi-calculator.html">EMI Calculator</a></li></ol>';
   const firstAbout = updateAboutCatalogue(aboutBase, entries, {total:3,core:2,international:1,indexable:1});
+  assert.ok(firstAbout.includes('"description":"Free multilingual online calculator platform offering 3 available calculator pages for finance, Indian tax, GST and everyday maths."'));
   const secondAbout = updateAboutCatalogue(firstAbout, entries, {total:5,core:3,international:2,indexable:2});
+  assert.ok(secondAbout.includes('"description":"Free multilingual online calculator platform offering 5 available calculator pages for finance, Indian tax, GST and everyday maths."'));
+  assert.doesNotMatch(secondAbout, /Free multilingual online calculator platform offering [\\d,]+ public calculators/);
   assert.ok(secondAbout.includes('It includes 3 available core calculator pages and 2 international calculator entries (5 available pages in total). The curated directory lists 2 canonical, indexable calculator pages.'));
   assert.ok(secondAbout.includes('5 available calculator pages in on-site search; 2 canonical, indexable calculators in the curated directory'));
 
