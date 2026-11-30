@@ -88,6 +88,8 @@ const expression = [
   ' const mortgageResultStyle = mortgageResult ? getComputedStyle(mortgageResult) : null;',
   ' const shellCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/site-shell.css");',
   ' const shellCssLoaded = !!(shellCssLink && shellCssLink.sheet);',
+  ' const primeCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/prime-theme.css");',
+  ' const primeCssLoaded = !!(primeCssLink && primeCssLink.sheet && primeCssLink.sheet.cssRules.length);',
   ' const stylesheetHrefs = Array.from(document.styleSheets).map(sheet => sheet.href).filter(Boolean);',
   ' return {',
   '  readyState: document.readyState, path: location.pathname,',
@@ -108,7 +110,7 @@ const expression = [
   '  mortgageResultBackground: mortgageResultStyle && mortgageResultStyle.backgroundColor,',
   '  mortgageResultColor: mortgageResultStyle && mortgageResultStyle.color,',
   '  viewportWidth: document.documentElement.clientWidth,',
-  '  documentWidth: document.documentElement.scrollWidth,'
+  '  documentWidth: document.documentElement.scrollWidth,',
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
   '  shellCssLoaded, stylesheetHrefs',
@@ -125,7 +127,7 @@ const inspectPage = async (name, path, width) => {
       const value = await evaluate(expression);
       if (value && value.readyState === 'complete' && value.headerCount === 1 && value.footerCount === 1 &&
           value.settingsInFooter && value.settingsLastInFooter && value.installInQuickActions &&
-          value.assistantOnPage && value.assistantOutsideSettings && value.assistantPosition === 'static' && value.shellCssLoaded) return value;
+          value.assistantOnPage && value.assistantOutsideSettings && value.assistantPosition === 'static' && value.shellCssLoaded && value.primeCssLoaded) return value;
       return null;
     }, 'shared shell on ' + path, 20000);
   } catch (error) {
