@@ -5577,5 +5577,26 @@
     "category": "Finance",
     "keywords": "old vs new tax regime calculator 80c 80d tds compare income tax under the old and new regime for a salaried resident individual see how much 80c and 80d save and the estimated monthly tds on salary",
     "description": "Compare income tax under the old and new regime for a salaried resident individual, see how much 80C and 80D save, and the estimated monthly TDS on salary."
+  },
+  {
+    "name": "Implied Volatility Calculator",
+    "url": "/calculators/implied-volatility-calculator.html",
+    "category": "Finance",
+    "keywords": "implied volatility calculator black scholes option price call put IV annualised volatility premium bisection",
+    "description": "Calculate the annualised implied volatility of a call or put option from its market premium using the Black-Scholes model."
+  },
+  {
+    "name": "Option Greeks Calculator",
+    "url": "/calculators/option-greeks-calculator.html",
+    "category": "Finance",
+    "keywords": "option greeks calculator black scholes delta gamma theta vega rho call put option pricing",
+    "description": "Estimate call and put option prices and the Black-Scholes Greeks from spot price, strike, volatility and time to expiry."
+  },
+  {
+    "name": "Options Profit Calculator",
+    "url": "/calculators/options-profit-calculator.html",
+    "category": "Finance",
+    "keywords": "options profit calculator call put profit loss P&L break even maximum risk long short option payoff expiry exit premium",
+    "description": "Calculate gross profit or loss for long or short call and put positions, including break-even and maximum risk."
   }
 ]

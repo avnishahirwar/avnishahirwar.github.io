@@ -4,6 +4,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
+import { createAnonymousIdentity } from "../_shared/anonymous-mcp-auth.ts";
 
 const CALCULATORS = [
   { id: "gst", name: "GST Calculator" },
@@ -59,6 +60,26 @@ mcpApp.all("/mcp", async (c) => {
   const authorization = c.req.header("authorization") || "";
   const bearer = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || "";
   const apiKey = apiKeyHeader || bearer;
+  const anonymousHeaders: Record<string, string> = {};
+  const incomingRpc = await c.req.raw.clone().json().catch(() => null) as { method?: string; params?: { name?: string } } | null;
+  const needsAnonymousCalculation = incomingRpc?.method === "tools/call" && incomingRpc?.params?.name === "calculate";
+  if (!apiKey && needsAnonymousCalculation) {
+    // Supabase API Gateway sets cf-connecting-ip. Do not trust client X-Forwarded-For.
+    const clientIp = c.req.header("cf-connecting-ip")?.trim() || "";
+    const secret = Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "";
+    if (!clientIp || !secret) {
+      return c.json({ error: "Anonymous free calculations are temporarily unavailable. Please retry later." }, 503);
+    }
+    try {
+      const identity = await createAnonymousIdentity(clientIp, secret);
+      anonymousHeaders["x-mcp-anonymous-ip-hash"] = identity.ipHash;
+      anonymousHeaders["x-mcp-anonymous-date"] = identity.date;
+      anonymousHeaders["x-mcp-anonymous-timestamp"] = identity.timestamp;
+      anonymousHeaders["x-mcp-anonymous-signature"] = identity.signature;
+    } catch {
+      return c.json({ error: "Anonymous free calculations are temporarily unavailable. Please retry later." }, 503);
+    }
+  }
 
   const server = new McpServer({
     name: "friendly-calculator",
@@ -90,19 +111,28 @@ mcpApp.all("/mcp", async (c) => {
     "calculate",
     {
       title: "Run a Friendly Calculator calculation",
-      description: "Runs one of the 20 API-enabled calculators. Requires the user's own Friendly Calculator API key in the x-api-key HTTP header or as a Bearer token. Inputs are validated and quota/rate limits are enforced by the existing API.",
+      description: "Runs one of the 20 API-enabled calculators. Anonymous callers receive up to 10 free calculations per UTC day and 5 per minute per IP; API-key callers use their existing account quota. Inputs are validated server-side.",
       inputSchema: {
         calculator: z.enum(CALCULATORS.map((item) => item.id) as [string, ...string[]]),
         inputs: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
       }
     },
     async ({ calculator, inputs }) => {
-      if (!apiKey.startsWith("avsk_live_") || apiKey.length < 35) {
+      if (apiKey && (!apiKey.startsWith("avsk_live_") || apiKey.length < 35)) {
         return {
           isError: true,
           content: [{
             type: "text",
-            text: "Authentication required. Configure your own Friendly Calculator API key using the x-api-key HTTP header or Authorization: Bearer header. Create or manage keys in the Friendly Calculator API dashboard. Never paste your key into a public prompt or commit it to a repository."
+            text: "Invalid Friendly Calculator API key format."
+          }]
+        };
+      }
+      if (!apiKey && !anonymousHeaders["x-mcp-anonymous-signature"]) {
+        return {
+          isError: true,
+          content: [{
+            type: "text",
+            text: "Anonymous calculations are unavailable for this request. Configure an API key or retry from a supported connection."
           }]
         };
       }
@@ -122,7 +152,7 @@ mcpApp.all("/mcp", async (c) => {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "x-api-key": apiKey
+              ...(apiKey ? { "x-api-key": apiKey } : anonymousHeaders)
             },
             body: JSON.stringify({ calculator, inputs })
           }
