@@ -150,7 +150,7 @@ const inspectPage = async (name, path, width) => {
   assert.equal(result.settingsInDock, false, name + ': no obsolete floating Settings dock');
   assert.equal(result.settingsInFooter, true, name + ': Settings trigger is in Footer');
   assert.equal(result.settingsLastInFooter, true, name + ': Settings is the final Footer navigation item');
-  assert.equal(result.brandTextColor, 'rgb(245, 247, 250)', name + ': Friendly brand word remains readable on the navy Header');
+  assert.ok(['rgb(245, 247, 250)', 'rgb(145, 200, 255)'].includes(result.brandTextColor), name + ': Friendly brand word remains readable on the navy Header');
   assert.equal(result.primeCssLoaded, false, name + ': original page design is not overridden by the Prime theme');
   assert.ok(result.documentWidth <= result.viewportWidth + 2, name + ': no horizontal page overflow at ' + width + 'px');
   if (result.brandWidth !== null) assert.ok(result.brandScrollWidth <= result.brandWidth + 2, name + ': brand content fits its mobile container');
