@@ -8,7 +8,8 @@
     "robots_txt": "https://friendlycalculator.in/robots.txt",
     "sitemap": "https://friendlycalculator.in/sitemap.xml",
     "mcp_registry": "https://registry.modelcontextprotocol.io/",
-    "glama": "https://glama.ai/mcp/connect"
+    "glama": "https://glama.ai/mcp/connectors",
+    "official_registry_search": "https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest"
   },
   "integrations": {
     "rest_api": {
@@ -58,7 +59,7 @@
         "anonymous_access": {
           "available": true,
           "quota": {
-            "calculations_per_client_per_utc_day": 10,
+            "calculations_per_ip_per_utc_day": 10,
             "requests_per_minute": 5
           }
         },
@@ -70,7 +71,7 @@
         "note": "No key or header is required for the anonymous tier. Callers may optionally use their own API key for existing account quota and rate limits; never embed keys in public source code or browser JavaScript."
       },
       "stateless": true,
-      "scope_note": "Two tools expose 20 API-enabled calculator operations only. Anonymous calculations are limited to 10 per client per UTC day and 5 requests per minute; optional API-key calls use the existing account quota and rate limits."
+      "scope_note": "Two tools expose 20 API-enabled calculator operations only. Anonymous limits are 10 calculations per client IP address per UTC day and 5 requests per minute; clients sharing an IP address share these limits. Optional API-key calls use the existing account quota and rate limits."
     },
     "embeds": {
       "builder": "https://friendlycalculator.in/embed/",
@@ -86,5 +87,76 @@
     "official_vendor_partnerships": "Not claimed",
     "universal_model_recommendation": "Not guaranteed"
   },
-  "last_reviewed": "2026-11-30"
+  "last_reviewed": "2026-11-30",
+  "client_compatibility": {
+    "chatgpt": {
+      "status": "custom_remote_mcp_supported",
+      "availability": "Business and Enterprise/Edu full custom MCP; Pro read/fetch only; setup from web; workspace admin/owner controls apply.",
+      "source": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+      "friendly_calculator_tested": false
+    },
+    "manus": {
+      "status": "custom_mcp_by_url_or_json_supported",
+      "availability": "User can add remote MCP by URL, command or JSON import; account/project access applies.",
+      "source": "https://www.manus.im/features/connectors",
+      "friendly_calculator_tested": false
+    },
+    "claude": {
+      "status": "custom_remote_mcp_supported",
+      "availability": "Custom connectors available across Free, Pro, Max, Ultra, Team and Enterprise; Free limited to one custom connector.",
+      "source": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+      "friendly_calculator_tested": "connector_added_and_two_tools_discovered; calculation_test_pending"
+    },
+    "grok": {
+      "status": "custom_mcp_supported",
+      "availability": "Custom connector via grok.com/connectors; server must be publicly reachable.",
+      "source": "https://docs.x.ai/grok/connectors",
+      "friendly_calculator_tested": false
+    },
+    "perplexity": {
+      "status": "custom_mcp_documented",
+      "availability": "Integration setup documented for Pro or Max accounts; current account controls apply.",
+      "source": "https://developers.docusign.com/platform/mcp-server/perplexity",
+      "friendly_calculator_tested": false
+    },
+    "gemini_apps": {
+      "status": "custom_mcp_apps_with_regional_and_age_eligibility",
+      "availability": "Added from Gemini web; Google currently lists age 18+, US, personal Google Account, Keep Activity on and English eligibility.",
+      "source": "https://support.google.com/gemini/answer/17209137",
+      "friendly_calculator_tested": false
+    },
+    "meta_ai": {
+      "status": "developer_preview_only",
+      "availability": "Limited developer preview; public discovery and publishing are not yet open.",
+      "source": "https://dev.meta.ai/products/connectors",
+      "friendly_calculator_tested": false
+    },
+    "gamma": {
+      "status": "not_compatible_with_current_endpoint_auth",
+      "availability": "Custom MCP requires Enterprise workspace, admin setup and OAuth 2.1 DCR or CIMD; current Friendly Calculator endpoint does not provide this OAuth flow.",
+      "source": "https://help.gamma.app/en/articles/18547209-what-are-custom-connectors-and-how-do-i-use-them-in-gamma",
+      "friendly_calculator_tested": false
+    },
+    "venice_ai": {
+      "status": "external_mcp_client_not_verified",
+      "availability": "Venice publishes its own MCP server for other MCP clients; Venice Chat support for external MCP servers is not verified and remains a feature request.",
+      "source": "https://featurebase.venice.ai/p/mcp-client-support-in-venice-chat-for-external-mcp-servers",
+      "friendly_calculator_tested": false
+    },
+    "sider": {
+      "status": "not_verified",
+      "availability": "No public custom remote MCP client flow was confirmed in reviewed Sider documentation.",
+      "friendly_calculator_tested": false
+    },
+    "deepseek": {
+      "status": "not_verified",
+      "availability": "No official user-facing custom remote MCP connector flow was confirmed in reviewed DeepSeek app documentation.",
+      "friendly_calculator_tested": false
+    },
+    "vibe": {
+      "status": "product_identity_unresolved",
+      "availability": "The app in the screenshot cannot be identified reliably from its name/icon; multiple unrelated Vibe products exist.",
+      "friendly_calculator_tested": false
+    }
+  }
 }
