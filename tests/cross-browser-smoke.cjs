@@ -139,9 +139,38 @@ async function checkPage(browser, url, label, viewport) {
   await settings.waitFor({ state: 'visible', timeout: 20000 });
   assert.equal((await settings.innerText()).trim(), 'Settings', label + ': Settings label');
   await settings.scrollIntoViewIfNeeded();
+  await settings.evaluate(element => {
+    window.__fcSettingsClickTrace = [];
+    for (const type of ['pointerdown', 'mousedown', 'mouseup', 'click', 'focus']) {
+      element.addEventListener(type, () => window.__fcSettingsClickTrace.push(type), { capture: true });
+    }
+  });
   await settings.click({ force: true });
   const panel = page.locator('#fc-display-panel');
-  await panel.waitFor({ state: 'visible', timeout: 10000 });
+  try {
+    await panel.waitFor({ state: 'visible', timeout: 10000 });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => {
+      const element = document.getElementById('fc-display-settings');
+      const dialog = document.getElementById('fc-display-panel');
+      if (!element || !dialog) return { settingsExists: !!element, panelExists: !!dialog };
+      const rect = element.getBoundingClientRect();
+      const x = Math.max(0, Math.min(window.innerWidth - 1, rect.left + rect.width / 2));
+      const y = Math.max(0, Math.min(window.innerHeight - 1, rect.top + rect.height / 2));
+      const hit = document.elementFromPoint(x, y);
+      const style = getComputedStyle(element);
+      return {
+        expanded: element.getAttribute('aria-expanded'),
+        panelHidden: dialog.hidden,
+        clickTrace: window.__fcSettingsClickTrace || [],
+        settingsRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+        hitTarget: hit ? { tag: hit.tagName, id: hit.id, className: String(hit.className || '') } : null,
+        settingsStyle: { display: style.display, position: style.position, zIndex: style.zIndex, pointerEvents: style.pointerEvents },
+        bodyOverflow: document.body.style.overflow
+      };
+    });
+    throw new Error(label + ': Settings panel did not open; diagnostic=' + JSON.stringify(diagnostic) + '; original=' + error.message);
+  }
   const regionalControls = panel.locator('.fc-settings-site-controls select:visible');
   assert.ok(await regionalControls.count() >= 4, label + ': language, currency, country/format and units controls');
   const dims = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
