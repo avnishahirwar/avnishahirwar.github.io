@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "friendly-calculator",
+  "version": "1.0.0",
+  "description": "Free online calculators for finance, tax, salary, business, maths and everyday calculations.",
+  "author": {
+    "name": "Friendly Calculator",
+    "url": "https://friendlycalculator.in/"
+  },
+  "homepage": "https://friendlycalculator.in/",
+  "repository": "https://github.com/avnishahirwar/avnishahirwar.github.io",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Friendly Calculator",
+        "shortDescription": "Free calculators for finance, tax, salary, business and everyday maths.",
+        "longDescription": "Calculate estimates with Friendly Calculator's free tools. Discover supported calculators, run calculations from ChatGPT, and review the formulas, assumptions and limitations. The current MCP integration exposes 20 calculator operations. Results are estimates, not professional financial, tax, legal or medical advice.",
+        "websiteURL": "https://friendlycalculator.in/",
+        "privacyPolicyURL": "https://friendlycalculator.in/calculator/privacy.html",
+        "termsOfServiceURL": "https://friendlycalculator.in/calculator/terms.html",
+        "defaultPrompt": [
+          "Use Friendly Calculator to calculate an EMI for a loan amount, annual interest rate and tenure I provide.",
+          "Use Friendly Calculator to calculate GST from a taxable amount and GST rate.",
+          "Show me which calculators Friendly Calculator currently supports."
+        ]
+      }
+    }
+  },
+  "review": {
+    "release_notes": "Initial public ChatGPT app submission draft. Provides calculator discovery and calculation through the Friendly Calculator remote MCP server. Anonymous access is limited to 10 calculations per client IP per UTC day and 5 calculation requests per minute; shared public IPs share these limits. No user content is created, edited or deleted."
+  }
+}
