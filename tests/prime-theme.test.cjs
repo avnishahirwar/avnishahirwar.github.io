@@ -9,9 +9,14 @@ const theme = fs.readFileSync(path.join(root, 'assets/prime-theme.css'), 'utf8')
 const directoryBuilder = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
 const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
 
-test('shared shell loads the unified Prime theme stylesheet', () => {
-  assert.match(shell, /data-fc-prime-theme/);
-  assert.match(shell, /\/assets\/prime-theme\.css/);
+test('shared shell preserves the original page styling and does not force-load the Prime theme', () => {
+  const shellCss = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.doesNotMatch(shell, /data-fc-prime-theme|prime-theme\\.css/);
+  assert.doesNotMatch(shellCss, /@import[^;]*prime-theme\\.css/);
+  assert.doesNotMatch(homepage, /prime-theme\\.css|data-fc-prime-theme/);
+  assert.match(shellCss, /--fc-navy:#101c2c/);
+  assert.match(shellCss, /--fc-shell-blue:#d8bd82/);
 });
 
 test('Prime theme keeps main hero copy readable and nested light cards intact', () => {
