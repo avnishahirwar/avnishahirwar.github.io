@@ -67,6 +67,7 @@ const evaluate = async expression => {
 
 const expression = [
   '(() => {',
+  ' document.documentElement.setAttribute("data-fc-theme", "dark");',
   ' const header = document.querySelector("header.fc-global-header");',
   ' const footer = document.querySelector("footer.fc-global-footer");',
   ' const settings = document.getElementById("fc-display-settings");',
@@ -77,6 +78,10 @@ const expression = [
   ' const footerNav = footer && footer.querySelector(".fc-global-footer-links");',
   ' const allCalculators = header && header.querySelector(".fc-all-calculators-link");',
   ' const assistantStyle = assistant ? getComputedStyle(assistant) : null;',
+  ' const brandText = header && (header.querySelector(".fc-global-brand .fc-brand-copy>span") || header.querySelector(".fc-global-brand>span"));',
+  ' const settingsStyle = settings ? getComputedStyle(settings) : null;',
+  ' const mortgageResult = document.getElementById("mortgage-result");',
+  ' const mortgageResultStyle = mortgageResult ? getComputedStyle(mortgageResult) : null;',
   ' const shellCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/site-shell.css");',
   ' const shellCssLoaded = !!(shellCssLink && shellCssLink.sheet);',
   ' const stylesheetHrefs = Array.from(document.styleSheets).map(sheet => sheet.href).filter(Boolean);',
@@ -93,6 +98,11 @@ const expression = [
   '  assistantOnPage: !!assistant && document.body.contains(assistant) && !(quick && quick.contains(assistant)),',
   '  assistantOutsideSettings: !!assistant && !assistant.closest("#fc-display-panel"),',
   '  assistantPosition: assistantStyle && assistantStyle.position,',
+  '  brandTextColor: brandText ? getComputedStyle(brandText).color : null,',
+  '  settingsBackground: settingsStyle && settingsStyle.backgroundColor,',
+  '  settingsBorderRadius: settingsStyle && settingsStyle.borderRadius,',
+  '  mortgageResultBackground: mortgageResultStyle && mortgageResultStyle.backgroundColor,',
+  '  mortgageResultColor: mortgageResultStyle && mortgageResultStyle.color,',
   '  hasH1: !!document.querySelector("h1"),',
   '  allCalculatorsIsPlainLink: !!allCalculators && !allCalculators.hasAttribute("aria-haspopup") && !header.querySelector(".fc-all-dropdown-menu"),',
   '  shellCssLoaded, stylesheetHrefs',
@@ -125,6 +135,13 @@ const inspectPage = async (name, path) => {
   assert.equal(result.settingsInDock, false, name + ': no obsolete floating Settings dock');
   assert.equal(result.settingsInFooter, true, name + ': Settings trigger is in Footer');
   assert.equal(result.settingsLastInFooter, true, name + ': Settings is the final Footer navigation item');
+  assert.equal(result.brandTextColor, 'rgb(245, 247, 250)', name + ': Friendly brand word remains readable on the navy Header');
+  assert.equal(result.settingsBackground, 'rgba(0, 0, 0, 0)', name + ': Settings uses a normal transparent navigation surface');
+  assert.equal(result.settingsBorderRadius, '8px', name + ': Settings matches the ordinary navigation corner radius');
+  if (path.includes('mortgage-calculator')) {
+    assert.equal(result.mortgageResultBackground, 'rgb(27, 48, 72)', name + ': Mortgage result background is readable in dark mode');
+    assert.equal(result.mortgageResultColor, 'rgb(230, 237, 244)', name + ': Mortgage result text is readable in dark mode');
+  }
   assert.equal(result.installInQuickActions, true, name + ': Install action is inside Settings');
   assert.equal(result.assistantInQuickActions, false, name + ': Assistant remains outside Settings');
   assert.equal(result.assistantOnPage, true, name + ': Open Assistant remains on the page');
