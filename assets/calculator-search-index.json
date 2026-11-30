@@ -28175,5 +28175,12 @@
     "category": "Finance",
     "keywords": "options profit calculator call put profit loss P&L break even maximum risk long short option payoff expiry exit premium",
     "description": "Calculate gross profit or loss for long or short call and put positions, including break-even and maximum risk."
+  },
+  {
+    "name": "Salary Breakup Calculator",
+    "url": "/calculators/salary-breakup-calculator.html",
+    "category": "Tax & Compliance",
+    "keywords": "salary breakup calculator India basic salary HRA special allowance other allowances variable pay employee PF employer PF gratuity professional tax TDS monthly gross take home annual CTC",
+    "description": "Break down monthly basic pay, HRA, allowances, PF, gratuity, deductions, estimated take-home pay and annual CTC."
   }
 ]
