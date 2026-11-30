@@ -1876,8 +1876,11 @@ if (isProductionAnalyticsHost) {
   if (window.__fcFix) return;
   window.__fcFix = true;
 
-  /* ---------- A. AdSense code on every page ---------- */
-  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+  /* ---------- A. AdSense code on the verified production host only ---------- */
+  // Localhost, 127.0.0.1, preview deployments and other aliases are development
+  // environments. Never send their traffic to the AdSense publisher script.
+  const isProductionAdHost = String(window.location.hostname || '').toLowerCase() === 'friendlycalculator.in';
+  if (isProductionAdHost && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const a = document.createElement('script');
     a.async = true;
     a.crossOrigin = 'anonymous';
