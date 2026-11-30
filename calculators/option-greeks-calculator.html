@@ -122,7 +122,11 @@ r value.</p></details>
 <ul>
 <li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — option price only, with more detail on the model.</li>
 <li><a href="/calculators/call-option-calculator.html">Call Option Calculator</a> — payoff and profit at expiry.</li>
+<li><a href="/calculators/options-profit-calculator.html">Options Profit Calculator</a> — P&L scenarios at different expiry prices.</li>
 <li><a href="/calculators/brokerage-calculator.html">Brokerage Calculator</a> — all-in costs per trade.</li>
+<li><a href="/calculators/options-profit-calculator.html">Options Profit Calculator</a> — payoff and break-even at expiry.</li>
+<li><a href="/calculators/implied-volatility-calculator.html">Implied Volatility Calculator</a> — back out σ from a market premium.</li>
+<li><a href="/calculators/implied-volatility-calculator.html">Implied Volatility Calculator</a> — back out σ from a market premium.</li>
 </ul></section>
 
 <p class="foot">Founded by <a href="/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
@@ -130,7 +134,7 @@ r value.</p></details>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const erfApprox=x=>{const t=1/(1+0.3275911*Math.abs(x));const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:1-y;};
+const erfApprox=x=>{const t=1/(1+0.3275911*Math.abs(x));const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y;};
 const N=x=>0.5*(1+erfApprox(x/Math.SQRT2));
 const n=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
 const fmt=(v,d=4)=>Number.isFinite(v)?v.toFixed(d):'—';
