@@ -52,7 +52,8 @@ mcpApp.get("/health", (c) => c.json({
   protocol: "MCP Streamable HTTP",
   tools: ["list_supported_calculators", "calculate"],
   calculator_count: CALCULATORS.length,
-  authentication: "Anonymous calculations are available without an API key (10 per client per UTC day and 5 per minute); API keys use the existing account quota."
+  authentication: "Anonymous calculations are available without an API key (10 per client per UTC day and 5 per minute); API keys use the existing account quota.",
+  anonymous_calculations_available: new TextEncoder().encode(Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "").length >= 32
 }));
 
 mcpApp.all("/mcp", async (c) => {
@@ -67,8 +68,17 @@ mcpApp.all("/mcp", async (c) => {
     // Supabase API Gateway sets cf-connecting-ip. Do not trust client X-Forwarded-For.
     const clientIp = c.req.header("cf-connecting-ip")?.trim() || "";
     const secret = Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "";
-    if (!clientIp || !secret) {
-      return c.json({ error: "Anonymous free calculations are temporarily unavailable. Please retry later." }, 503);
+    if (!clientIp) {
+      return c.json({
+        error: "Anonymous free calculations require a trusted client IP.",
+        code: "ANONYMOUS_IP_UNAVAILABLE"
+      }, 503);
+    }
+    if (new TextEncoder().encode(secret).length < 32) {
+      return c.json({
+        error: "Anonymous free calculations are not configured. Please try later.",
+        code: "ANONYMOUS_NOT_CONFIGURED"
+      }, 503);
     }
     try {
       const identity = await createAnonymousIdentity(clientIp, secret);
@@ -76,8 +86,12 @@ mcpApp.all("/mcp", async (c) => {
       anonymousHeaders["x-mcp-anonymous-date"] = identity.date;
       anonymousHeaders["x-mcp-anonymous-timestamp"] = identity.timestamp;
       anonymousHeaders["x-mcp-anonymous-signature"] = identity.signature;
-    } catch {
-      return c.json({ error: "Anonymous free calculations are temporarily unavailable. Please retry later." }, 503);
+    } catch (error) {
+      console.error("Anonymous identity creation failed.", error instanceof Error ? error.message : "Unknown error");
+      return c.json({
+        error: "Anonymous free calculations are temporarily unavailable. Please retry later.",
+        code: "ANONYMOUS_IDENTITY_ERROR"
+      }, 503);
     }
   }
 
