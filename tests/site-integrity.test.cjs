@@ -267,7 +267,10 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(!header.includes('+currencyControl+'));
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
+  assert.ok(shell.includes("existingHeader.querySelector('.fc-global-nav .fc-top-row #fc-primary-navigation')"));
+  assert.ok(shell.includes('const activeHeader=headerIsReady?existingHeader:h;'));
+  assert.ok(shell.includes("activeHeader.classList.add('fc-mobile-nav-ready')"));
+  assert.ok(!shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
@@ -2503,4 +2506,46 @@ test('Acre to Are converter documents exact factors, regional-unit limits and so
  assert.match(html,/NIST Handbook 133 \(2026\), Appendix E/);
  assert.match(html,/bigha, biswa, katha, guntha, kanal or marla/);
  assert.match(logic,/"acre-to-are-conversion":\{fields:\[\["acres","Area \(acres\)",1\]\],calc:v=>v\.acres<0\?\[\]:\[\["Area in ares",v\.acres\*40\.468564224,"ares"\],\["Area in hectares",v\.acres\*0\.40468564224,"hectares"\],\["Area in square metres",v\.acres\*4046\.8564224,"m²"\]\]\}/);
+});
+
+test('homepage header preserves the complete language fallback and safe mobile navigation fallback',()=>{
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const catalogue=JSON.parse(fs.readFileSync(path.join(root,'config/language-catalogue.json'),'utf8'));
+  const languageSelect=homepage.match(/<select id="fc-language-select"[^>]*>([\s\S]*?)<\/select>/);
+  assert.ok(languageSelect,'Homepage must render a static language selector before JavaScript runs.');
+  const optionCodes=[...languageSelect[1].matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(optionCodes,catalogue.locales.map(locale=>locale.code),'Static fallback must include the complete canonical language catalogue in order.');
+  const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
+  assert.ok(shell.includes("activeHeader.classList.add('fc-mobile-nav-ready')"),'Collapsed mobile navigation is enabled only after the menu toggle is initialized.');
+  const shellCss=fs.readFileSync(path.join(root,'assets/site-shell.css'),'utf8');
+  assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-global-links{display:none;'), 'The compact mobile navigation is hidden only after shell initialization.');
+  assert.ok(shellCss.includes(':where(.fc-global-header.fc-mobile-nav-ready) .fc-top-row>.fc-global-links{'), 'The specific homepage navigation hide rule must also be gated by successful shell initialization.');
+  assert.ok(shellCss.includes('.fc-top-row>.fc-global-links.fc-nav-open{') && shellCss.includes('display:flex!important;'),'The open-state rule must remain able to reveal the navigation.');
+});
+
+test('homepage reserves final compact intro typography before the top-20 stylesheet loads',()=>{
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const top20=fs.readFileSync(path.join(root,'assets/home-top20.css'),'utf8');
+  const compactRules=[
+    'body .home-intro{padding:14px 0 12px!important}',
+    'body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}',
+    'body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}',
+    'body .home-intro .home-partnership-cta span{display:none}'
+  ];
+  for(const rule of compactRules){
+    assert.ok(homepage.includes(rule),'critical inline CSS reserves: '+rule);
+    assert.ok(top20.includes(rule),'deferred stylesheet must match the initial critical rule: '+rule);
+  }
+});
+
+test('homepage search form is present before hydration and shared shell reuses it',()=>{
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const header=homepage.slice(homepage.indexOf('<header class="fc-global-header">'),homepage.indexOf('</header>')+9);
+  const search=header.match(/<form class="fc-header-search"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(search,'homepage search form must be in the initial HTML');
+  assert.match(search[1],/<input type="search" name="q"/);
+  assert.match(search[1],/id="fc-header-search-list"/);
+  const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
+  assert.ok(shell.includes("row.querySelector('.fc-header-search') || document.createElement('form')"),'shared shell must reuse the static form instead of inserting a second search row');
+  assert.ok(shell.includes('if (!hasStaticSearch) {'),'legacy pages may still receive a generated search form');
 });
