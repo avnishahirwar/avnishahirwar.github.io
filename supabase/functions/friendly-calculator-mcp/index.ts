@@ -56,6 +56,13 @@ mcpApp.get("/health", (c) => c.json({
   anonymous_calculations_available: new TextEncoder().encode(Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "").length >= 32
 }));
 
+// Glama ownership proof for this hosted connector. This public, non-personal token
+// is intentionally returned without authentication at Glama's required verification path.
+mcpApp.get("/mcp/.well-known/glama.json", (c) => c.json({
+  "$schema": "https://glama.ai/mcp/schemas/connector.json",
+  "claim": "glama_claim_U2YTijKnvtRZm4Ogq7pyOWBS9yKBDHg8"
+}));
+
 mcpApp.all("/mcp", async (c) => {
   const apiKeyHeader = c.req.header("x-api-key") || "";
   const authorization = c.req.header("authorization") || "";
