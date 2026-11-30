@@ -1891,21 +1891,26 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
     document.head.appendChild(st);
   }
 
-  const form = document.createElement('form');
+  const form = row.querySelector('.fc-header-search') || document.createElement('form');
+  const hasStaticSearch = form.isConnected;
   form.className = 'fc-header-search';
   form.setAttribute('role', 'search');
   form.setAttribute('action', '/');
   form.setAttribute('method', 'get');
-  form.innerHTML =
-    '<label class="fc-header-search-field">' +
-      '<span class="fc-visually-hidden">Search all calculators</span>' +
-      '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en) + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
-      '<button type="submit" class="fc-header-search-submit" aria-label="Search calculators">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.2-4.2"></path></svg>' +
-      '</button></label>' +
-    '<div id="fc-header-search-list" class="fc-header-search-list" role="listbox" hidden></div>' +
-    '<p class="fc-visually-hidden" role="status" aria-live="polite"></p>';
-  if (nav && nav.parentNode === row) row.insertBefore(form, nav); else row.appendChild(form);
+  if (!hasStaticSearch) {
+    form.innerHTML =
+      '<label class="fc-header-search-field">' +
+        '<span class="fc-visually-hidden">Search all calculators</span>' +
+        '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en) + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
+        '<button type="submit" class="fc-header-search-submit" aria-label="Search calculators">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.2-4.2"></path></svg>' +
+        '</button></label>' +
+      '<div id="fc-header-search-list" class="fc-header-search-list" role="listbox" hidden></div>' +
+      '<p class="fc-visually-hidden" role="status" aria-live="polite"></p>';
+    if (nav && nav.parentNode === row) row.insertBefore(form, nav); else row.appendChild(form);
+  }
+  const staticInput = form.querySelector('input[type="search"]');
+  if (staticInput) staticInput.placeholder = PH[LANG] || PH.en;
 
   const input = form.querySelector('input');
   const list = form.querySelector('#fc-header-search-list');
