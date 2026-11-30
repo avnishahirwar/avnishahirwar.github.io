@@ -35,7 +35,7 @@ begin
 
   perform pg_advisory_xact_lock(hashtextextended(p_ip_hash, 20261130));
 
-  -- Bounded opportunistic cleanup; retain no more than 15 days of aggregate quota rows.
+  -- Remove up to 100 rows older than 14 days per successful reservation. This is opportunistic cleanup, not a strict retention guarantee; add scheduled cleanup if strict deletion timing is required.
   with stale_rows as (
     select ctid from public.anonymous_mcp_usage
     where usage_date < v_today - 14
