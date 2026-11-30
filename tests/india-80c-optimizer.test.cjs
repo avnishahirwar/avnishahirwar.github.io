@@ -42,7 +42,7 @@ test('empty or omitted inputs are treated as zero', () => {
 test('negative, non-finite and invalid regime inputs are rejected', () => {
   assert.throws(() => calculate({epf: -1}, 'old'), /non-negative/);
   assert.throws(() => calculate({epf: 'NaN'}, 'old'), /non-negative/);
-  assert.throws(() => calculate({epf: Number.MAX_VALUE}, 'old'), /too large/);
+  assert.throws(() => calculate({epf: Number.MAX_VALUE, ppf: Number.MAX_VALUE}, 'old'), /too large/);
   assert.throws(() => calculate({epf: 1}, 'other'), /tax regime/);
 });
 
