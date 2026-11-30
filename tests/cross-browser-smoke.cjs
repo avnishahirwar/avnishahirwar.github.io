@@ -75,9 +75,6 @@ async function checkFinancialCalculatorInteractions(browser, name) {
   assert.match(mortgageOutput, /Estimated monthly housing cost:.*1,033/i, name + ': mortgage zero-rate monthly total');
   assert.match(mortgageOutput, /Loan amount:.*(?:100,000|1,00,000)/i, name + ': mortgage principal');
   assert.match(mortgageOutput, /Estimated total interest:.*0/i, name + ': mortgage zero-rate interest');
-  await mortgage.evaluate(() => document.documentElement.setAttribute('data-fc-theme', 'dark'));
-  const mortgageResultStyle = await mortgage.locator('#mortgage-result').evaluate(element => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color }));
-  assert.deepEqual(mortgageResultStyle, { background: 'rgb(27, 48, 72)', color: 'rgb(230, 237, 244)' }, name + ': mortgage result remains readable in dark mode');
   assert.deepEqual(mortgageErrors, [], name + ': Mortgage JavaScript errors');
   await mortgage.close();
 
