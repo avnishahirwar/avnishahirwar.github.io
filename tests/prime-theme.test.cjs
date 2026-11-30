@@ -12,11 +12,14 @@ const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.htm
 test('shared shell preserves the original page styling and does not force-load the Prime theme', () => {
   const shellCss = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.doesNotMatch(shell, /data-fc-prime-theme|prime-theme\\.css/);
-  assert.doesNotMatch(shellCss, /@import[^;]*prime-theme\\.css/);
-  assert.doesNotMatch(homepage, /prime-theme\\.css|data-fc-prime-theme/);
+  const hindiHomepage = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
+  assert.doesNotMatch(shell, /data-fc-prime-theme|prime-theme\.css/);
+  assert.doesNotMatch(shellCss, /@import[^;]*prime-theme\.css/);
+  assert.doesNotMatch(homepage, /prime-theme\.css|data-fc-prime-theme/);
   assert.match(shellCss, /--fc-navy:#101c2c/);
   assert.match(shellCss, /--fc-shell-blue:#d8bd82/);
+  assert.match(hindiHomepage, /background:linear-gradient\\(135deg,#101c2c,#174f82\\)/);
+  assert.match(hindiHomepage, /color:#fff;padding:48px 0/);
 });
 
 test('Prime theme keeps main hero copy readable and nested light cards intact', () => {
