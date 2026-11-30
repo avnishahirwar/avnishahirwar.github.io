@@ -103,14 +103,14 @@ mcpApp.all("/mcp", async (c) => {
     if (hasProxyIdentity) {
       const proxySecret = Deno.env.get("MCP_PROXY_IP_HMAC_SECRET") || "";
       const timestampNumber = Number(proxyTimestamp || "");
-      const timestampValid = /^\\d{13}$/.test(proxyTimestamp || "")
+      const timestampValid = /^\d{13}$/.test(proxyTimestamp || "")
         && Number.isSafeInteger(timestampNumber)
         && timestampNumber <= Date.now() + 5_000
         && Date.now() - timestampNumber <= 60_000;
       const proxyIpValid = typeof proxyIp === "string"
         && proxyIp.length > 0
         && proxyIp.length <= 64
-        && !/[\\s\\u0000-\\u001f\\u007f]/.test(proxyIp);
+        && !/[\s\u0000-\u001f\u007f]/.test(proxyIp);
       const signatureValidFormat = /^[a-f0-9]{64}$/.test(proxySignature || "");
 
       if (new TextEncoder().encode(proxySecret).length < 32 || !timestampValid || !proxyIpValid || !signatureValidFormat) {
@@ -128,7 +128,7 @@ mcpApp.all("/mcp", async (c) => {
           false,
           ["sign"]
         );
-        const message = "friendly-calculator-mcp-proxy-v1\\n" + proxyIp + "\\n" + proxyTimestamp;
+        const message = "friendly-calculator-mcp-proxy-v1\n" + proxyIp + "\n" + proxyTimestamp;
         const expectedBytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
         const expectedSignature = [...expectedBytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
         let difference = expectedSignature.length ^ (proxySignature || "").length;

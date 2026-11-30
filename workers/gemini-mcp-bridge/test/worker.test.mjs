@@ -60,7 +60,7 @@ test('signs edge-observed client IP and preserves MCP details while overwriting 
   const timestamp = Number(observed.headers.get('x-fc-client-ip-timestamp'));
   assert.ok(timestamp >= before && timestamp <= after);
   assert.equal(observed.headers.get('x-fc-client-ip-signature'),
-    await expectedHmac(TEST_SECRET, `friendly-calculator-mcp-proxy-v1\\n203.0.113.17\\n${timestamp}`));
+    await expectedHmac(TEST_SECRET, `friendly-calculator-mcp-proxy-v1\n203.0.113.17\n${timestamp}`));
   assert.equal(await observed.text(), '{"jsonrpc":"2.0","method":"tools/list","id":1}');
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');

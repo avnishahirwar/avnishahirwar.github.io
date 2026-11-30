@@ -14,7 +14,7 @@ function upstreamUrl(pathname, search) {
 }
 function isSafeClientIp(value) {
   return typeof value === 'string' && value.length > 0 && value.length <= 64
-    && !/[\\s\\u0000-\\u001f\\u007f]/.test(value);
+    && !/[\s\u0000-\u001f\u007f]/.test(value);
 }
 function toHex(bytes) {
   return [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -42,7 +42,7 @@ async function proxyRequest(request, targetUrl, env) {
         return jsonResponse(503, { ok: false, error: 'Trusted client identity forwarding is not configured.' });
       }
       const timestamp = String(Date.now());
-      const message = `${IP_SIGNING_CONTEXT}\\n${clientIp}\\n${timestamp}`;
+      const message = `${IP_SIGNING_CONTEXT}\n${clientIp}\n${timestamp}`;
       const signature = await hmacHex(secret, message);
       // Always overwrite client-supplied proxy identity headers.
       headers.set('x-fc-client-ip', clientIp);
