@@ -12,7 +12,7 @@ function setup({ saveData = false, withObserver = true, withIdle = true } = {}) 
   const appended = [];
   let observerInstance;
   let idleCallback;
-  let timeoutCallback;
+  const timers = [];
   class FakeObserver {
     constructor(callback, options) {
       this.callback = callback;
@@ -32,7 +32,7 @@ function setup({ saveData = false, withObserver = true, withIdle = true } = {}) 
   const window = {
     document,
     navigator: { connection: { saveData } },
-    setTimeout: callback => { timeoutCallback = callback; },
+    setTimeout: (callback, delay) => { timers.push({ callback, delay }); return timers.length; },
     requestIdleCallback: withIdle ? callback => { idleCallback = callback; } : undefined,
     IntersectionObserver: withObserver ? FakeObserver : undefined
   };
@@ -44,7 +44,8 @@ function setup({ saveData = false, withObserver = true, withIdle = true } = {}) 
   return {
     appended, hosts, observer: observerInstance, finishStyles,
     runIdle: () => idleCallback && idleCallback(),
-    runTimeout: () => timeoutCallback && timeoutCallback()
+    runTimeout: () => { const timer = timers.find(item => item.delay === 1200); if (timer) { timers.splice(timers.indexOf(timer), 1); timer.callback(); } },
+    runTimers: delay => { const pending = timers.filter(item => item.delay === delay); pending.forEach(timer => { timers.splice(timers.indexOf(timer), 1); timer.callback(); }); }
   };
 }
 
@@ -99,4 +100,31 @@ test('homepage references the lazy loader instead of eagerly downloading widget 
   assert.doesNotMatch(html, /<link[^>]+href=["']\/assets\/home-top20\.css/);
   assert.doesNotMatch(html, /<script[^>]+src=["']\/assets\/(?:home-top20|world-top20)\.js/);
   assert.match(source, /home-top20\.css\?v=20261130-lazy/);
+});
+
+test('a missing stylesheet event cannot leave widget scripts queued indefinitely', () => {
+  const state = setup();
+  state.observer.callback([{ target: state.hosts['[data-top20]'], isIntersecting: true }]);
+  assert.equal(state.appended.filter(element => element.tagName === 'SCRIPT').length, 0);
+  state.runTimers(3000);
+  assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src), [
+    '/assets/home-top20.js?v=20261125'
+  ]);
+  const link = state.appended.find(element => element.tagName === 'LINK');
+  link.onload();
+  assert.equal(state.appended.filter(element => element.tagName === 'SCRIPT').length, 1, 'a late stylesheet event must not run callbacks twice');
+});
+
+test('a widget script gets one bounded retry after a transient load failure', () => {
+  const state = setup();
+  state.observer.callback([{ target: state.hosts['[data-top20]'], isIntersecting: true }]);
+  state.finishStyles();
+  const first = state.appended.find(element => element.tagName === 'SCRIPT');
+  first.onerror();
+  state.runTimers(1000);
+  const scripts = state.appended.filter(element => element.tagName === 'SCRIPT');
+  assert.equal(scripts.length, 2, 'one retry is queued');
+  scripts[1].onerror();
+  state.runTimers(1000);
+  assert.equal(state.appended.filter(element => element.tagName === 'SCRIPT').length, 2, 'retries stop after the second failed attempt');
 });
