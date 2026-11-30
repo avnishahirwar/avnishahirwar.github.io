@@ -223,4 +223,117 @@ function findEntities(value, type, found = []) {
   assert.equal(faqs.length, 0, 'empty answers must never be marked up as FAQ answers');
 }
 
+{
+  const internationalApp = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'UK Student Loan Repayment Calculator',
+    url: 'https://friendlycalculator.in/international/uk-student-loan-calculator.html',
+    applicationCategory: 'FinanceApplication'
+  };
+  const { scripts, appended } = makeHarness({
+    path: '/international/uk-student-loan-calculator.html',
+    scripts: [internationalApp]
+  });
+  const apps = parsedScripts(scripts).flatMap(data =>
+    findEntities(data, 'WebApplication').concat(findEntities(data, 'SoftwareApplication'))
+  );
+  assert.equal(apps.length, 1, 'international pages must normalize an existing application entity in place');
+  assert.equal(apps[0].offers.price, '0');
+  assert.equal(apps[0].isAccessibleForFree, true);
+  assert.equal(apps[0].inLanguage, 'en-IN');
+  assert.equal(appended.length, 0, 'an existing international application entity must not be duplicated');
+}
+
+{
+  const internationalFaqApp = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'VAT Calculator',
+    url: 'https://friendlycalculator.in/international/vat-calculator.html',
+    offers: { '@type': 'Offer', price: '0' }
+  };
+  const { scripts, appended } = makeHarness({
+    path: '/international/vat-calculator.html',
+    heading: 'VAT Calculator',
+    scripts: [internationalFaqApp],
+    visibleFaq: true
+  });
+  const apps = parsedScripts(scripts).flatMap(data =>
+    findEntities(data, 'WebApplication').concat(findEntities(data, 'SoftwareApplication'))
+  );
+  const faqs = parsedScripts(scripts).flatMap(data => findEntities(data, 'FAQPage'));
+  assert.equal(apps.length, 1);
+  assert.equal(faqs.length, 1, 'visible FAQ details on international calculators should produce one FAQPage');
+  assert.equal(faqs[0].mainEntity.length, 1);
+  assert.equal(appended.length, 1, 'only the missing FAQ schema should be appended');
+}
+
+{
+  const { scripts, appended } = makeHarness({
+    path: '/international/country-tax-guide.html',
+    visibleFaq: true
+  });
+  assert.equal(scripts.length, 0, 'non-calculator international information pages must not receive calculator schema');
+  assert.equal(appended.length, 0);
+}
+
+{
+  const internationalRoutes = [
+    '/international/vat-calculator.html',
+    '/international/uk-student-loan-calculator.html',
+    '/international/us-home-affordability-calculator.html',
+    '/international/uk-mortgage-calculator.html',
+    '/international/uk-council-tax-calculator.html',
+    '/international/us-student-loan-calculator.html',
+    '/international/us-property-tax-calculator.html'
+  ];
+  for (const route of internationalRoutes) {
+    const html = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
+    assert.ok(html.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'), route + ' should be self-canonical');
+    assert.ok(!/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*\bnoindex\b/i.test(html), route + ' should not be noindex');
+    assert.ok(html.includes('/assets/site-shell.js'), route + ' should load the shared schema normalizer');
+    const rawSchemas = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+      .map(match => {
+        try { return JSON.parse(match[1]); } catch { return null; }
+      }).filter(Boolean);
+    const originalApps = rawSchemas.flatMap(data =>
+      findEntities(data, 'WebApplication').concat(findEntities(data, 'SoftwareApplication'))
+    );
+    assert.equal(originalApps.length, 1, route + ' should contain one static application entity');
+    const { scripts, appended } = makeHarness({ path: route, scripts: rawSchemas });
+    const normalizedApps = parsedScripts(scripts).flatMap(data =>
+      findEntities(data, 'WebApplication').concat(findEntities(data, 'SoftwareApplication'))
+    );
+    assert.equal(normalizedApps.length, 1, route + ' should retain one application entity after normalization');
+    assert.equal(normalizedApps[0].offers.price, '0', route + ' should expose a zero price for its free calculator');
+    assert.equal(normalizedApps[0].isAccessibleForFree, true, route + ' should be marked free from its normalized offer');
+    assert.equal(appended.length, 0, route + ' should normalize in place without adding duplicate application markup');
+  }
+}
+
+
+{
+  const { scripts, appended } = makeHarness({
+    path: '/international/new-calculator.html',
+    heading: 'International Calculator'
+  });
+  const apps = parsedScripts(scripts).flatMap(data =>
+    findEntities(data, 'WebApplication').concat(findEntities(data, 'SoftwareApplication'))
+  );
+  assert.equal(apps.length, 1, 'new international calculator routes should receive one application entity');
+  assert.equal(apps[0].offers.price, '0');
+  assert.equal(appended.length, 1);
+}
+
+{
+  const { scripts, appended } = makeHarness({
+    path: '/international/uk-calculator.html',
+    robots: ['noindex,follow'],
+    visibleFaq: true
+  });
+  assert.equal(scripts.length, 0, 'noindex international calculators must not receive schema');
+  assert.equal(appended.length, 0);
+}
+
 console.log('Calculator schema normalization: app properties, duplicate guards, canonical/noindex eligibility, and visible FAQ parity passed.');
