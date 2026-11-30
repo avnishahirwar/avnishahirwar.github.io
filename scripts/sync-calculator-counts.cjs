@@ -98,11 +98,6 @@ function sectionCardCounts(html) {
 function updateDirectoryCounters(html, total) {
   const counts = sectionCardCounts(html);
   const groupedTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
-  const directoryIntro = `This curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator pages across ${counts.size} categories. The full site search includes ${total.toLocaleString('en-US')} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
-  const oldIntro = '<p>Browse calculator tools, business services and website information from one organized directory.</p>';
-  html = html.split(oldIntro).join('<p>' + directoryIntro + '</p>');
-  const oldTopicCopy = 'Explore the full catalogue by topic. Each calculator page explains its inputs, formula, assumptions and limitations where applicable.';
-  html = html.split(oldTopicCopy).join('Explore the indexable directory by topic. Each listed calculator page explains its inputs, formula, assumptions and limitations where applicable.');
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
