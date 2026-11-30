@@ -49,6 +49,35 @@ test('serves a branch preview when the explicit QA flag is present', async () =>
   assert.equal(nextCalls, 1);
 });
 
+
+test('serves public static assets from a Cloudflare preview without requiring a document query flag', async () => {
+  for (const path of ['/assets/site-shell.css', '/assets/site-shell.js', '/manifest.webmanifest']) {
+    const { response, nextCalls } = await invokeMiddleware('https://feature-branch.friendly-calculator.pages.dev' + path);
+    assert.equal(response.status, 200, path + ' is served by the preview deployment');
+    assert.equal(nextCalls, 1, path + ' does not fall through to production');
+  }
+});
+
+test('does not expose the preview service worker unless QA explicitly opts in', async () => {
+  const blocked = await invokeMiddleware('https://feature-branch.friendly-calculator.pages.dev/sw.js');
+  assert.equal(blocked.response.status, 301);
+  assert.equal(blocked.response.headers.get('location'), 'https://friendlycalculator.in/sw.js');
+  assert.equal(blocked.nextCalls, 0);
+
+  const optedIn = await invokeMiddleware('https://feature-branch.friendly-calculator.pages.dev/sw.js?fc-preview=1');
+  assert.equal(optedIn.response.status, 200);
+  assert.equal(optedIn.nextCalls, 1);
+});
+
+test('keeps unqualified HTML documents redirected while allowing preview assets', async () => {
+  const { response, nextCalls } = await invokeMiddleware(
+    'https://feature-branch.friendly-calculator.pages.dev/calculators/loan-emi-calculator.html',
+  );
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), 'https://friendlycalculator.in/calculators/loan-emi-calculator.html');
+  assert.equal(nextCalls, 0);
+});
+
 test('redirects the Cloudflare Pages project root hostname by default', async () => {
   const { response, nextCalls } = await invokeMiddleware(
     'https://friendly-calculator.pages.dev/?campaign=preview',
@@ -78,6 +107,17 @@ test('keeps both project-root and branch preview hostnames non-indexable', () =>
     headersSource,
     /https:\/\/:version\.friendly-calculator\.pages\.dev\/\*[\s\S]*?X-Robots-Tag: noindex/,
   );
+});
+
+test('Lighthouse and shared-shell preview QA opt in to the actual Cloudflare branch preview', () => {
+  const lighthouse = fs.readFileSync(path.join(__dirname, '..', '.github/workflows/lighthouse.yml'), 'utf8');
+  const runtime = fs.readFileSync(path.join(__dirname, '..', 'scripts/check-site-shell-runtime.cjs'), 'utf8');
+  assert.ok(lighthouse.includes('income-tax-calculator.html?fc-preview=1'));
+  assert.ok(lighthouse.includes('preview_query="?fc-preview=1"'));
+  assert.ok(lighthouse.indexOf('preview_query="?fc-preview=1"') < lighthouse.indexOf("while IFS='|' read -r name url; do"), 'The preview flag must be computed before the Lighthouse URL list is read.');
+  assert.ok(runtime.includes("url.searchParams.set('fc-preview', '1')"));
+  assert.ok(lighthouse.includes('functions/_middleware.js'), 'Changes to preview middleware must rerun Lighthouse against preview assets.');
+  assert.ok(lighthouse.includes('tests/cloudflare-preview-redirect.test.cjs'), 'Preview routing regression changes must rerun Lighthouse QA.');
 });
 
 test('leaves canonical and www production hosts to the normal Pages pipeline', async (t) => {
