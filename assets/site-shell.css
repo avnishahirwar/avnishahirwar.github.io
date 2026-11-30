@@ -1795,3 +1795,9 @@ html[data-fc-theme="dark"] main form#gst-live-form small {
     padding: 12px 1px;
   }
 }
+
+/* Performance: keep the mobile header at its final height before the shared script finishes, so the page does not shift. */
+@media (max-width:760px){
+  header.fc-global-header{min-height:141px}
+  header.fc-global-header .fc-global-links:not(.fc-nav-open){display:none!important}
+}
