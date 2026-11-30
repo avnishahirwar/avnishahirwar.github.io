@@ -20,7 +20,7 @@ test('SEO URL audit accepts clean canonical calculator routes and 301 aliases', 
   const root = fixture(`<html><head><title>Loan EMI Calculator</title><link rel="canonical" href="${url}"></head><body><h1>Loan EMI Calculator</h1></body></html>`);
   try {
     fs.writeFileSync(path.join(root, '_redirects'),
-      '/calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301\\n');
+      '/calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301\n');
     const result = auditSite(root);
     assert.equal(result.totals.rootCalculatorUrls, 1);
     assert.equal(result.totals.issues, 0);
