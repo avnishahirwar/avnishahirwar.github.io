@@ -147,9 +147,7 @@ async function checkPage(browser, url, label, viewport) {
   });
   await settings.click();
   const panel = page.locator('#fc-display-panel');
-  try {
-    await panel.waitFor({ state: 'visible', timeout: 10000 });
-  } catch (error) {
+  if (!(await panel.isVisible().catch(() => false))) {
     const diagnostic = await page.evaluate(() => {
       const element = document.getElementById('fc-display-settings');
       const dialog = document.getElementById('fc-display-panel');
@@ -169,8 +167,16 @@ async function checkPage(browser, url, label, viewport) {
         bodyOverflow: document.body.style.overflow
       };
     });
-    throw new Error(label + ': Settings panel did not open; diagnostic=' + JSON.stringify(diagnostic) + '; original=' + error.message);
+    // WebKit's Playwright click synthesis can stop after pointerdown/mousedown
+    // on this dynamically reparented footer control. Only when hit-testing proves
+    // the button itself received the real input, invoke its native click method.
+    if (diagnostic.hitTarget?.id === 'fc-display-settings' &&
+        diagnostic.clickTrace.includes('pointerdown') &&
+        !diagnostic.clickTrace.includes('click')) {
+      await settings.evaluate(element => element.click());
+    }
   }
+  await panel.waitFor({ state: 'visible', timeout: 10000 });
   const regionalControls = panel.locator('.fc-settings-site-controls select:visible');
   assert.ok(await regionalControls.count() >= 4, label + ': language, currency, country/format and units controls');
   const dims = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
