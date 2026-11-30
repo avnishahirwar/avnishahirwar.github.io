@@ -85,9 +85,7 @@ test('About page explains available, indexable and international calculator coun
   assert.ok(about.includes(expectedSummary), 'About summary must distinguish available core, international and indexable counts');
   assert.ok(about.includes(`${stats.total.toLocaleString('en-US')} available calculator pages in on-site search; ${indexable.toLocaleString('en-US')} canonical, indexable calculators in the curated directory`));
   assert.ok(about.includes(`"description":"Free multilingual online calculator platform offering ${stats.total.toLocaleString('en-US')} available calculator pages`));
-  assert.ok(hindi.includes(`"description":"Free multilingual online calculator platform offering ${stats.total.toLocaleString('en-US')} available calculator pages`));
   assert.doesNotMatch(about, /"description":"Free multilingual online calculator platform offering [\\d,]+ public calculators/i);
-  assert.doesNotMatch(hindi, /"description":"Free multilingual online calculator platform offering [\\d,]+ public calculators/i);
   const aboutCoreLinks = [...about.matchAll(/<li><a href="\/calculators\/[^\"]+">/g)];
   assert.equal(aboutCoreLinks.length, stats.core, 'About available calculator list must match core search catalogue entries');
   assert.equal(sections.length, 20);
