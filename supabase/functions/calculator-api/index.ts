@@ -14,6 +14,12 @@ function reply(body: Record<string, unknown>, status = 200, retryAfter?: number)
   if (retryAfter && retryAfter > 0) headers.set("Retry-After", String(retryAfter));
   return new Response(JSON.stringify(body), { status, headers });
 }
+async function hmacHex(secret: string, message: string) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(signature)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 function dbClient() {
   const url = Deno.env.get("SUPABASE_URL") || "";
   const secrets = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
@@ -285,26 +291,50 @@ Deno.serve(async (req: Request) => {
   if (Number(req.headers.get("content-length") || "0") > 16000) return reply({ error: "Request too large.", code: "REQUEST_TOO_LARGE" }, 413);
   if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) return reply({ error: "Send a JSON request body.", code: "UNSUPPORTED_MEDIA_TYPE" }, 415);
   const started = performance.now();
-  let admin: any = null, usageId = 0;
+  let admin: any = null, usageId = 0, anonymous = false, anonymousIpHash = "";
   try {
     const rawKey = req.headers.get("x-api-key") || "";
-    if (!rawKey.startsWith("avsk_live_") || rawKey.length < 35) return reply({ error: "A valid Friendly Calculator API key is required.", code: "INVALID_API_KEY" }, 401);
+    anonymous = rawKey.length === 0;
     admin = dbClient();
-    const prefix = rawKey.slice(0, 18);
-    const { data: keyRow, error: keyError } = await admin.from("api_keys")
-      .select("id,key_hash,scopes,revoked_at,expires_at")
-      .eq("key_prefix", prefix).maybeSingle();
-    if (keyError) throw keyError;
-    const digest = await (async () => {
-      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawKey));
-      return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-    })();
-    if (!keyRow || keyRow.revoked_at || (keyRow.expires_at && new Date(keyRow.expires_at).getTime() <= Date.now()) ||
-        keyRow.key_hash.length !== digest.length || !cryptoSafeEqual(keyRow.key_hash, digest)) {
-      return reply({ error: "API key is invalid, expired or revoked.", code: "INVALID_API_KEY" }, 401);
-    }
-    if (!Array.isArray(keyRow.scopes) || !keyRow.scopes.includes("calculators:read")) {
-      return reply({ error: "API key does not have the required calculators:read scope.", code: "INSUFFICIENT_SCOPE" }, 403);
+    let keyRow: any = null;
+    if (anonymous) {
+      const ipHash = req.headers.get("x-mcp-anonymous-ip-hash") || "";
+      const anonDate = req.headers.get("x-mcp-anonymous-date") || "";
+      const timestampText = req.headers.get("x-mcp-anonymous-timestamp") || "";
+      const suppliedSignature = req.headers.get("x-mcp-anonymous-signature") || "";
+      const signingSecret = Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "";
+      const timestamp = /^\d{13}$/.test(timestampText) ? Number(timestampText) : NaN;
+      const now = Date.now();
+      const today = new Date(now).toISOString().slice(0, 10);
+      if (!signingSecret) return reply({ error: "Anonymous calculations are not enabled on this server.", code: "ANONYMOUS_NOT_CONFIGURED" }, 503);
+      if (!/^[a-f0-9]{64}$/.test(ipHash) || anonDate !== today || !Number.isSafeInteger(timestamp) ||
+          timestamp > now + 5000 || now - timestamp > 60000 || new Date(timestamp).toISOString().slice(0, 10) !== anonDate) {
+        return reply({ error: "Invalid or expired anonymous identity.", code: "INVALID_ANONYMOUS_IDENTITY" }, 401);
+      }
+      const expectedSignature = await hmacHex(signingSecret, "api-anon:" + ipHash + ":" + anonDate + ":" + timestampText);
+      if (!cryptoSafeEqual(suppliedSignature, expectedSignature)) {
+        return reply({ error: "Invalid or expired anonymous identity.", code: "INVALID_ANONYMOUS_IDENTITY" }, 401);
+      }
+      anonymousIpHash = ipHash;
+    } else {
+      if (!rawKey.startsWith("avsk_live_") || rawKey.length < 35) return reply({ error: "A valid Friendly Calculator API key is required.", code: "INVALID_API_KEY" }, 401);
+      const prefix = rawKey.slice(0, 18);
+      const { data, error: keyError } = await admin.from("api_keys")
+        .select("id,key_hash,scopes,revoked_at,expires_at")
+        .eq("key_prefix", prefix).maybeSingle();
+      if (keyError) throw keyError;
+      keyRow = data;
+      const digest = await (async () => {
+        const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawKey));
+        return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+      })();
+      if (!keyRow || keyRow.revoked_at || (keyRow.expires_at && new Date(keyRow.expires_at).getTime() <= Date.now()) ||
+          keyRow.key_hash.length !== digest.length || !cryptoSafeEqual(keyRow.key_hash, digest)) {
+        return reply({ error: "API key is invalid, expired or revoked.", code: "INVALID_API_KEY" }, 401);
+      }
+      if (!Array.isArray(keyRow.scopes) || !keyRow.scopes.includes("calculators:read")) {
+        return reply({ error: "API key does not have the required calculators:read scope.", code: "INSUFFICIENT_SCOPE" }, 403);
+      }
     }
     const rawBody = await req.text();
     if (rawBody.length > 16000) return reply({ error: "Request too large.", code: "REQUEST_TOO_LARGE" }, 413);
@@ -312,20 +342,30 @@ Deno.serve(async (req: Request) => {
     try { body = JSON.parse(rawBody); }
     catch { body = null; }
     const calculator = typeof body?.calculator === "string" ? body.calculator.toLowerCase().trim() : "invalid-json";
-    const { data: reservation, error: reserveError } = await admin.rpc("reserve_api_request", {
-      p_api_key_id: keyRow.id, p_endpoint: calculator || "unknown"
-    });
+    let reservation: any;
+    let reserveError: any;
+    if (anonymous) {
+      const result = await admin.rpc("reserve_anonymous_mcp_request", { p_ip_hash: anonymousIpHash });
+      reservation = result.data;
+      reserveError = result.error;
+    } else {
+      const result = await admin.rpc("reserve_api_request", {
+        p_api_key_id: keyRow.id, p_endpoint: calculator || "unknown"
+      });
+      reservation = result.data;
+      reserveError = result.error;
+    }
     if (reserveError) throw reserveError;
     if (!reservation?.allowed) {
       const status = Number(reservation?.status) || 403;
       return reply({
         error: reservation?.error || "API request was not allowed.",
-        code: status === 429 ? "QUOTA_OR_RATE_LIMIT_EXCEEDED" : "API_ACCESS_DISABLED",
+        code: status === 429 ? "QUOTA_OR_RATE_LIMIT_EXCEEDED" : (anonymous ? "ANONYMOUS_ACCESS_DENIED" : "API_ACCESS_DISABLED"),
         ...(reservation?.quota !== undefined ? { quota: reservation.quota, used: reservation.used, remaining: reservation.remaining } : {}),
         ...(reservation?.retry_after_seconds ? { retry_after_seconds: reservation.retry_after_seconds } : {})
       }, status, Number(reservation?.retry_after_seconds) || undefined);
     }
-    usageId = Number(reservation.usage_id);
+    if (!anonymous) usageId = Number(reservation.usage_id);
     if (!body || typeof body !== "object" || Array.isArray(body) || !body.inputs || typeof body.inputs !== "object" || Array.isArray(body.inputs)) {
       await finalize(admin, usageId, 400, started);
       return reply({ error: "Request body must contain calculator and an inputs object.", code: "INVALID_REQUEST_BODY" }, 400);
