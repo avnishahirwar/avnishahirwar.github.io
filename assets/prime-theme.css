@@ -1013,22 +1013,22 @@ body svg{max-width:100%}
 .fc-global-footer .fc-footer-intro{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
 .fc-global-footer .fc-footer-intro .fc-footer-mark{margin:0!important}
 .fc-global-footer .fc-footer-intro strong{line-height:1.2}
-body main.wrap :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div){
+body main :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div){
   background:#edf3f8!important;color:#172638!important;border:1px solid #d5e0ea!important;
 }
-body main.wrap :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(*){
+body main :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(*){
   color:#172638!important;
 }
-body main.wrap :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(strong,b){
+body main :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(strong,b){
   color:#174f88!important;font-weight:850!important;
 }
-html[data-fc-theme="dark"] body main.wrap :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div){
+html[data-fc-theme="dark"] body main :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div){
   background:#1b3048!important;color:#e6edf4!important;border-color:#405873!important;
 }
-html[data-fc-theme="dark"] body main.wrap :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(*){
+html[data-fc-theme="dark"] body main :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(*){
   color:#e6edf4!important;
 }
-html[data-fc-theme="dark"] body main.wrap :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(strong,b){
+html[data-fc-theme="dark"] body main :where(.result,.result-card,.calculator-result,.calculation-result,.output,.answer-box,.results>div) :where(strong,b){
   color:#91c8ff!important;
 }
 @media(max-width:760px){
@@ -1043,4 +1043,15 @@ html[data-fc-theme="dark"] body main.wrap :where(.result,.result-card,.calculato
 @media(max-width:380px){
   body main.wrap,body .page-wrap,body .home-main{width:calc(100% - 24px)!important}
   .fc-global-brand .fc-brand-mark{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}
+}
+
+
+/* Mobile brand contrast and calculator-result visibility corrections — 30 Nov 2026. */
+html[data-fc-theme="dark"] body header.fc-global-header .fc-global-brand,
+html[data-fc-theme="dark"] body header.fc-global-header .fc-global-brand>span,
+html[data-fc-theme="dark"] body header.fc-global-header .fc-global-brand .fc-brand-copy>span{
+  color:#f5f7fa!important;
+}
+html[data-fc-theme="dark"] body header.fc-global-header .fc-global-brand b{
+  color:#f3c329!important;
 }
