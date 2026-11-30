@@ -145,7 +145,7 @@ async function checkPage(browser, url, label, viewport) {
       element.addEventListener(type, () => window.__fcSettingsClickTrace.push(type), { capture: true });
     }
   });
-  await settings.click({ force: true });
+  await settings.click();
   const panel = page.locator('#fc-display-panel');
   try {
     await panel.waitFor({ state: 'visible', timeout: 10000 });
