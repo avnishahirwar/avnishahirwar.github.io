@@ -47,6 +47,16 @@ jobs:
           from datetime import datetime, timezone
 
           url = os.environ["MCP_URL"]
+          health_url = url.rsplit("/", 1)[0] + "/health"
+          with urllib.request.urlopen(health_url, timeout=25) as response:
+              health = json.loads(response.read().decode("utf-8"))
+          if not health.get("anonymous_calculations_available"):
+              raise RuntimeError(
+                  "Production MCP anonymous tier is not configured. "
+                  "Check the Supabase Edge Function secret MCP_ANON_IP_HASH_SECRET "
+                  "is set and contains at least 32 bytes; never print or share its value."
+              )
+
           base_headers = {
               "Accept": "application/json, text/event-stream",
               "Content-Type": "application/json",
