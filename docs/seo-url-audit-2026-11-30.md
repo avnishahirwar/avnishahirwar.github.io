@@ -36,15 +36,22 @@ These counts describe the inspected `sitemap-en.xml` snapshot, not a claim that 
 
 ## Added validation
 
-`scripts/audit-seo-urls.cjs` reads sitemap XML files, local root calculator HTML, canonical tags, titles, H1s and `_redirects`. It reports duplicate sitemap paths, non-SEO slugs, missing files/metadata, canonical mismatches, sitemap-listed redirect sources, duplicate redirect sources and simple redirect chains. It is read-only and exits non-zero when it finds issues.
+`scripts/audit-seo-urls.cjs` reads sitemap XML files, local root calculator HTML, canonical tags, visible title/H1 text and `_redirects`. It reports duplicate sitemap paths, non-SEO slugs, missing files/metadata, missing or multiple canonicals, canonical mismatches, sitemap-listed redirect sources, duplicate redirect sources and simple redirect chains. Canonical attribute order is not assumed. It is read-only and exits non-zero when it finds issues.
 
 Run from the repository root:
 
 ```bash
 node scripts/audit-seo-urls.cjs .
 node scripts/audit-seo-urls.cjs . /tmp/friendly-calculator-url-audit.json
+node --check scripts/audit-seo-urls.cjs
 node --test tests/audit-seo-urls.test.cjs
 ```
+
+## Regression coverage and CI
+
+- Four Node.js regression tests cover clean routes and 301 aliases, invalid slugs and canonical mismatches, canonical attributes in either order, and empty title/H1 content.
+- Added `.github/workflows/seo-url-audit.yml` to run syntax validation and the focused tests on relevant pull requests and pushes to `main`.
+- Local Node.js 22 validation: syntax check passed; 4/4 tests passed. GitHub Actions exact-head `SEO URL audit regression` check also passed.
 
 ## Not yet verified / next release gates
 
