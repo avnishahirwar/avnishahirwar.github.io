@@ -11,9 +11,7 @@
       "has": [
         {
           "type": "host",
-          "value": {
-            "suf": ".vercel.app"
-          }
+          "value": "^avnishahirwar-.*-avnis\\.vercel\\.app$"
         }
       ]
     }
