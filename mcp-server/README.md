@@ -12,9 +12,9 @@ Friendly Calculator exposes calculator operations through a remote Model Context
 
 ## Authentication and free usage
 
-Tool discovery is public. The production deployment supports anonymous calculations without an API key, subject to a per-client quota of 10 calculations per UTC day and 5 requests per minute. Clients that have a Friendly Calculator API key may also send it in the `X-API-Key` header or as a Bearer token. Never place a real key in a shared configuration file, source control, prompt, or issue.
+Tool discovery (`list_supported_calculators`) is public. The anonymous calculation quota is designed for 10 calculations per client per UTC day and 5 requests per minute, but **anonymous `calculate` calls are currently not production-ready**: the production health endpoint reports that the required server-side signing secret is not configured or is shorter than 32 bytes. The owner must configure `MCP_ANON_IP_HASH_SECRET` in Supabase Edge Function Secrets before no-key calculations can be enabled and verified. Never share or commit this secret.
 
-The quota enforcement function has passed production SQL smoke tests for both limits. The Edge Functions are deployed and active. A complete external MCP-client test of anonymous `tools/call calculate`, invalid-signature rejection, and API-key regression is still pending; integrations should therefore be treated as available for evaluation, not as fully end-to-end certified.
+API-key authentication is implemented in the server, but its external regression test has not yet passed; do not treat it as independently certified. The production SQL quota checks passed, and the MCP Edge Function is deployed and active, but this does not by itself prove that live calculation calls work.
 
 ## Connect a compatible MCP client
 
