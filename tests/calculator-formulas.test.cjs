@@ -39,6 +39,19 @@ test('native GST calculator skips the generic calculator bundle', () => {
   assert.ok(shell.includes("if(p.startsWith('/calculators/')&&!document.querySelector('[data-fc-native-calculator]')){"));
 });
 
+test('simple interest page includes a numeric worked example and uses shared host-gated analytics', () => {
+  const simple = fs.readFileSync(new URL('../calculators/simple-interest-calculator.html', 'file://' + __filename), 'utf8');
+  const shell = fs.readFileSync(new URL('../assets/site-shell.js', 'file://' + __filename), 'utf8');
+  assert.ok(simple.includes('<h2>Worked example</h2>'));
+  assert.ok(simple.includes('₹50,000 × 8 × 3 ÷ 100 = ₹12,000'));
+  assert.ok(simple.includes('₹50,000 + ₹12,000 = ₹62,000'));
+  assert.ok(simple.includes('/assets/site-shell.js'));
+  assert.ok(!simple.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'));
+  assert.ok(!simple.includes("gtag('config','G-QVWQSEDRGL')"));
+  assert.ok(shell.includes("isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes"));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost'));
+});
+
 test('calculator engine validates input and safely renders result text', () => {
   assert.match(source, /Number\.isFinite/);
   assert.match(source, /Please enter valid non-negative values/);
