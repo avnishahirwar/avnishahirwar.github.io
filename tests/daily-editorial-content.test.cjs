@@ -128,6 +128,19 @@ test('every published mortgage table value matches the calculator model', () => 
     assert.ok(Math.abs(parseMoney(row[4]) - result.interestSaved) < 0.01, scenario.label + ' interest saved matches');
   }
 });
+test('e^x calculator is indexable and uses one fixed base with a real exponent input', () => {
+  const html = read('calculators/e-calculator-ex-e-raised-to-power-of-x.html');
+  assert.match(html, /<meta name="robots" content="index,follow/);
+  assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/e-calculator-ex-e-raised-to-power-of-x\.html">/);
+  assert.match(html, /data-fc-native-calculator/);
+  assert.match(html, /id="x-value"/);
+  assert.match(html, /Math\.exp\(x\)/);
+  assert.doesNotMatch(html, /base\^exponent|Base<input|Exponent<input/);
+  assert.equal((html.match(/<h1\b/gi) || []).length, 1);
+  assert.match(html, /NIST Digital Library of Mathematical Functions/);
+});
+
 test('generated sitemap contains the new indexable editorial and calculator URLs', () => {
   const sitemap = read('sitemap.xml');
   for (const url of [
