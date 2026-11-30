@@ -302,3 +302,24 @@ body main.home-main .home-learning-grid article{background:#f8fbff!important;bor
   body main.home-main{width:calc(100% - 28px)!important}
   body main.home-main :where(.search-panel,.home-tool-search,.home-category-directory,.home-learning,.home-top20){border-radius:17px!important}
 }
+
+
+/* Match real calculator form markup, including pages that use direct form labels
+   instead of the optional .field/.fields wrapper classes. */
+body main.wrap form label{
+  display:block;color:#405c78;font-weight:700;line-height:1.55;
+}
+body main.wrap form input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
+body main.wrap form select,
+body main.wrap form textarea{
+  width:100%;min-width:0;min-height:48px;margin-top:6px;padding:11px 13px!important;
+  border:1px solid #c9dced!important;border-radius:12px!important;
+  background:#fff!important;color:#24364a!important;font:inherit;
+}
+body main.wrap form button[type=submit]{
+  min-height:48px;padding:11px 20px;border:1px solid #397fb8;
+  border-radius:12px;background:#397fb8;color:#fff;font-weight:800;
+}
+body main.wrap form :where(input,select,textarea,button):focus-visible{
+  outline:3px solid rgba(75,145,199,.28);outline-offset:2px;border-color:#397fb8!important;
+}
