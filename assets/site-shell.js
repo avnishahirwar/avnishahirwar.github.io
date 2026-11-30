@@ -1236,11 +1236,6 @@ function normalizeExistingCalculatorApplication(value,context){
         node.applicationCategory=getCalculatorApplicationCategory(context.pathname);changed=true;
       }
       if(!String(node.operatingSystem||'').trim()){node.operatingSystem='Any';changed=true;}
-      if(node.isAccessibleForFree==null){
-        const existingPrice=Array.isArray(node.offers)?node.offers.find(item=>item&&typeof item==='object')?.price:node.offers?.price;
-        node.isAccessibleForFree=existingPrice==null||existingPrice===''?true:Number(existingPrice)===0;
-        changed=true;
-      }
       if(!String(node.inLanguage||'').trim()){node.inLanguage=context.language;changed=true;}
       if(!String(node.description||'').trim()&&context.description){node.description=context.description;changed=true;}
       if(!node.provider&&!node.publisher){
@@ -1267,6 +1262,10 @@ function normalizeExistingCalculatorApplication(value,context){
           // Public calculator pages are free to use; do not invent a currency for a zero price.
           offer.price='0';
         }
+        changed=true;
+      }
+      if(node.isAccessibleForFree==null){
+        node.isAccessibleForFree=Number(offer.price)===0;
         changed=true;
       }
       return true;
