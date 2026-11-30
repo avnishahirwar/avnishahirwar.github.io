@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "friendly-calculator": {
+      "serverUrl": "https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp",
+      "timeoutSeconds": 60
+    }
+  }
+}
