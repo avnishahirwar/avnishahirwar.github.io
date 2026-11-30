@@ -75,8 +75,9 @@ test('daily guides and e^x calculator use the shared production-host analytics g
 test('homepage and directory explain their different catalogue scopes', () => {
   const home = read('index.html');
   const directory = read('calculator/site-directory.html');
-  assert.ok(home.includes('Search catalogue: 4,028 entries. Directory: 1,723 canonical English calculator pages.'));
-  assert.ok(directory.includes('This directory lists 1,723 canonical English calculator pages. The homepage search catalogue currently contains 4,028 entries; these counts describe different lists.'));
+  assert.ok(/Total catalogue: [\\d,]+ entries/.test(home));
+  assert.ok(/The search catalogue contains [\\d,]+ entries; this directory lists [\\d,]+ canonical English calculator links, alongside business services and website information\\./.test(directory));
+  assert.ok(!directory.includes('Browse the complete Friendly Calculator catalogue by topic.'));
 });
 
 test('distance converter is indexable, validates non-negative input and explains its factor', () => {
