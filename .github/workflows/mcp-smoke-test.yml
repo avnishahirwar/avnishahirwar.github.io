@@ -8,6 +8,9 @@ on:
       - "llms.txt"
       - ".well-known/ai-integration.json"
       - ".github/workflows/mcp-smoke-test.yml"
+      - "mcp-server/**"
+      - "server.json"
+      - "supabase/functions/calculator-api/**"
   push:
     branches: [main, friendly-calculator-mcp-smoke-test-20261129]
     paths:
@@ -16,6 +19,9 @@ on:
       - "llms.txt"
       - ".well-known/ai-integration.json"
       - ".github/workflows/mcp-smoke-test.yml"
+      - "mcp-server/**"
+      - "server.json"
+      - "supabase/functions/calculator-api/**"
   workflow_dispatch:
 
 permissions:
@@ -26,15 +32,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Initialize MCP and verify public tools and authentication guard
+      - name: Initialize MCP and verify anonymous calculations and signature rejection
         env:
           MCP_URL: https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp
+          API_URL: https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/calculator-api
+          FRIENDLY_CALCULATOR_TEST_API_KEY: ${{ secrets.FRIENDLY_CALCULATOR_TEST_API_KEY }}
         run: |
           python - <<'PY'
           import json
           import os
           import urllib.error
           import urllib.request
+          import time
+          from datetime import datetime, timezone
 
           url = os.environ["MCP_URL"]
           base_headers = {
@@ -42,10 +52,12 @@ jobs:
               "Content-Type": "application/json",
           }
 
-          def request_rpc(payload, protocol_version=None):
+          def request_rpc(payload, protocol_version=None, extra_headers=None):
               headers = dict(base_headers)
               if protocol_version:
                   headers["MCP-Protocol-Version"] = protocol_version
+              if extra_headers:
+                  headers.update(extra_headers)
               req = urllib.request.Request(
                   url,
                   data=json.dumps(payload).encode("utf-8"),
@@ -140,23 +152,105 @@ jobs:
           if payload.get("calculator_count") != 20:
               raise RuntimeError(f"Expected 20 API calculators; got {payload.get('calculator_count')}")
 
-          status, body, _ = request_rpc({
-              "jsonrpc": "2.0",
-              "id": 4,
-              "method": "tools/call",
-              "params": {
-                  "name": "calculate",
-                  "arguments": {"calculator": "basic", "inputs": {}},
-              },
-          }, protocol)
-          auth_check = parse_rpc(body)
-          result = auth_check.get("result", {})
-          auth_text = " ".join(item.get("text", "") for item in result.get("content", []))
-          if not result.get("isError") or "Authentication required" not in auth_text:
-              raise RuntimeError("Unauthenticated calculate call was not rejected as expected.")
+          if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+              print("Live production anonymous-tier checks are deferred until after deployment.")
+          else:
+              health_url = url.rsplit("/", 1)[0] + "/health"
+              with urllib.request.urlopen(health_url, timeout=25) as response:
+                  health = json.loads(response.read().decode("utf-8"))
+              if not health.get("anonymous_calculations_available"):
+                  raise RuntimeError(
+                      "Production MCP anonymous tier is not configured. "
+                      "Check the Supabase Edge Function secret MCP_ANON_IP_HASH_SECRET "
+                      "is set and contains at least 32 bytes; never print or share its value."
+                  )
+
+              status, body, _ = request_rpc({
+                  "jsonrpc": "2.0",
+                  "id": 4,
+                  "method": "tools/call",
+                  "params": {
+                      "name": "calculate",
+                      "arguments": {
+                          "calculator": "basic",
+                          "inputs": {"a": 7, "b": 5, "operation": "add"},
+                      },
+                  },
+              }, protocol)
+              calculation_rpc = parse_rpc(body)
+              calculation_result = calculation_rpc.get("result", {})
+              if calculation_result.get("isError"):
+                  message = " ".join(item.get("text", "") for item in calculation_result.get("content", []))
+                  raise RuntimeError(f"Anonymous calculate failed: {message}")
+              result_text = next(
+                  (item.get("text", "") for item in calculation_result.get("content", []) if item.get("type") == "text"),
+                  "",
+              )
+              if not result_text:
+                  raise RuntimeError("Anonymous calculate returned no text payload.")
+              result_payload = json.loads(result_text)
+              if result_payload.get("calculator") != "basic" or result_payload.get("result", {}).get("result") != 12:
+                  raise RuntimeError(f"Unexpected anonymous calculator output: {result_payload}")
+              print("Anonymous calculate: PASS (7 + 5 = 12)")
+
+              # Direct API call with a deliberately invalid HMAC identity must be rejected before quota reservation.
+              invalid_headers = {
+                  "Content-Type": "application/json",
+                  "x-mcp-anonymous-ip-hash": "0" * 64,
+                  "x-mcp-anonymous-date": datetime.now(timezone.utc).date().isoformat(),
+                  "x-mcp-anonymous-timestamp": str(int(time.time())),
+                  "x-mcp-anonymous-signature": "0" * 64,
+              }
+              invalid_req = urllib.request.Request(
+                  os.environ["API_URL"],
+                  data=json.dumps({
+                      "calculator": "basic",
+                      "inputs": {"a": 7, "b": 5, "operation": "add"},
+                  }).encode("utf-8"),
+                  headers=invalid_headers,
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(invalid_req, timeout=25) as response:
+                      raise RuntimeError(f"Invalid anonymous signature unexpectedly returned HTTP {response.status}.")
+              except urllib.error.HTTPError as exc:
+                  if exc.code != 401:
+                      raise RuntimeError(f"Invalid anonymous signature returned HTTP {exc.code}, expected 401.")
+                  invalid_payload = json.loads(exc.read().decode("utf-8", errors="replace") or "{}")
+                  if invalid_payload.get("code") != "INVALID_ANONYMOUS_IDENTITY":
+                      raise RuntimeError(f"Unexpected invalid-signature rejection: {invalid_payload}")
+              print("Invalid anonymous signature rejection: PASS")
+
+              # An optional owner-managed CI secret enables a no-secret-disclosure API-key regression test.
+              test_key = os.environ.get("FRIENDLY_CALCULATOR_TEST_API_KEY", "").strip()
+              if test_key:
+                  status, body, _ = request_rpc({
+                      "jsonrpc": "2.0",
+                      "id": 5,
+                      "method": "tools/call",
+                      "params": {
+                          "name": "calculate",
+                          "arguments": {
+                              "calculator": "basic",
+                              "inputs": {"a": 7, "b": 5, "operation": "add"},
+                          },
+                      },
+                  }, protocol, {"X-API-Key": test_key})
+                  keyed_rpc = parse_rpc(body)
+                  keyed_result = keyed_rpc.get("result", {})
+                  if keyed_result.get("isError"):
+                      raise RuntimeError("API-key regression call returned an MCP tool error.")
+                  keyed_text = next(
+                      (item.get("text", "") for item in keyed_result.get("content", []) if item.get("type") == "text"),
+                      "",
+                  )
+                  if json.loads(keyed_text).get("result", {}).get("result") != 12:
+                      raise RuntimeError("API-key regression returned an unexpected result.")
+                  print("API-key regression: PASS")
+              else:
+                  print("API-key regression: SKIPPED (CI test secret not configured)")
 
           print("MCP initialize: PASS")
           print("MCP tools/list: PASS")
           print("Calculator discovery: PASS (20 API-enabled operations)")
-          print("Unauthenticated calculate guard: PASS")
           PY
