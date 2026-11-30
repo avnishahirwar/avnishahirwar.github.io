@@ -51,7 +51,7 @@ Use Friendly Calculator to calculate common financial, business and everyday fig
 3. Inspect the available app categories before choosing. Google says the category cannot be changed later without creating a new app; do not guess or select a category until the console's choices are reviewed.
 4. Create a Connected App named Friendly Calculator and select the MCP server connection type.
 5. Add the public details and legal URLs above. Initially target the Gemini app. Choose only countries/regions and languages actually supported in the Console; start with English unless Hindi copy and tool behavior have been verified.
-6. Complete the domain-ownership and endpoint work below before entering the MCP endpoint and syncing tools.
+6. Deploy the candidate bridge, then enter its exact MCP endpoint URL in Connected Console. Google generates the domain-verification token after the endpoint is entered; configure that token at `/.well-known/google-connected-apps`, verify HTTP 200 without redirects, then continue to credentials and tool sync.
 7. Google's troubleshooting guide says to select **No** under authorization only after unauthenticated `initialize` and `tools/list` calls return HTTP 200 at the exact MCP path. The current MCP function is deployed with `verify_jwt=false` and provides an anonymous tier, so validate this end-to-end before selecting No. Do not expose service-role keys or any API secrets.
 8. Sync the two MCP tools, review schemas and policy annotations, test all example prompts, add authorized testers, and fix every blocking issue.
 9. Submit for Google's review only after successful testing. Publish only after Google's release state changes to Ready to publish and the authorized account owner chooses Publish.
@@ -93,7 +93,7 @@ The custom hostname, DNS record, proxy deployment and verification token are not
 | Description, capabilities and example prompts | Prepared above |
 | Google preview access | Not confirmed |
 | Google-generated domain challenge token | Not available yet |
-| Owned MCP hostname and proxy | Not configured |
+| Cloudflare `workers.dev` bridge | Prepared in PR; not deployed; Google acceptance not confirmed |
 | Console tool sync and Gemini testing | Not done |
 | Google review and publication | Not submitted |
 

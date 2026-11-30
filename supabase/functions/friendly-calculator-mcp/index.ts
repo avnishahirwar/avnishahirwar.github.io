@@ -91,8 +91,66 @@ mcpApp.all("/mcp", async (c) => {
   const incomingRpc = await c.req.raw.clone().json().catch(() => null) as { method?: string; params?: { name?: string } } | null;
   const needsAnonymousCalculation = incomingRpc?.method === "tools/call" && incomingRpc?.params?.name === "calculate";
   if (!apiKey && needsAnonymousCalculation) {
-    // Supabase API Gateway sets cf-connecting-ip. Do not trust client X-Forwarded-For.
-    const clientIp = c.req.header("cf-connecting-ip")?.trim() || "";
+    // Direct calls use the Cloudflare-injected gateway IP. Calls through the
+    // Worker bridge carry a short-lived HMAC-signed IP because cross-zone
+    // subrequests rewrite CF-Connecting-IP to a shared Worker address.
+    const proxyIp = c.req.header("x-fc-client-ip");
+    const proxyTimestamp = c.req.header("x-fc-client-ip-timestamp");
+    const proxySignature = c.req.header("x-fc-client-ip-signature");
+    const hasProxyIdentity = [proxyIp, proxyTimestamp, proxySignature].some((value) => value !== undefined);
+    let clientIp = c.req.header("cf-connecting-ip")?.trim() || "";
+
+    if (hasProxyIdentity) {
+      const proxySecret = Deno.env.get("MCP_PROXY_IP_HMAC_SECRET") || "";
+      const timestampNumber = Number(proxyTimestamp || "");
+      const timestampValid = /^\\d{13}$/.test(proxyTimestamp || "")
+        && Number.isSafeInteger(timestampNumber)
+        && timestampNumber <= Date.now() + 5_000
+        && Date.now() - timestampNumber <= 60_000;
+      const proxyIpValid = typeof proxyIp === "string"
+        && proxyIp.length > 0
+        && proxyIp.length <= 64
+        && !/[\\s\\u0000-\\u001f\\u007f]/.test(proxyIp);
+      const signatureValidFormat = /^[a-f0-9]{64}$/.test(proxySignature || "");
+
+      if (new TextEncoder().encode(proxySecret).length < 32 || !timestampValid || !proxyIpValid || !signatureValidFormat) {
+        return c.json({
+          error: "Trusted proxy identity could not be verified.",
+          code: "ANONYMOUS_PROXY_IDENTITY_INVALID"
+        }, 503);
+      }
+
+      try {
+        const key = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(proxySecret),
+          { name: "HMAC", hash: "SHA-256" },
+          false,
+          ["sign"]
+        );
+        const message = "friendly-calculator-mcp-proxy-v1\\n" + proxyIp + "\\n" + proxyTimestamp;
+        const expectedBytes = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
+        const expectedSignature = [...expectedBytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+        let difference = expectedSignature.length ^ (proxySignature || "").length;
+        for (let i = 0; i < expectedSignature.length && i < (proxySignature || "").length; i++) {
+          difference |= expectedSignature.charCodeAt(i) ^ (proxySignature || "").charCodeAt(i);
+        }
+        if (difference !== 0) {
+          return c.json({
+            error: "Trusted proxy identity could not be verified.",
+            code: "ANONYMOUS_PROXY_IDENTITY_INVALID"
+          }, 503);
+        }
+        clientIp = proxyIp;
+      } catch (error) {
+        console.error("Anonymous proxy identity verification failed.", error instanceof Error ? error.message : "Unknown error");
+        return c.json({
+          error: "Trusted proxy identity is temporarily unavailable.",
+          code: "ANONYMOUS_PROXY_IDENTITY_ERROR"
+        }, 503);
+      }
+    }
+
     const secret = Deno.env.get("MCP_ANON_IP_HASH_SECRET") || "";
     if (!clientIp) {
       return c.json({
