@@ -4,12 +4,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { z } from "zod";
-
-async function hmacHex(secret: string, message: string) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return [...new Uint8Array(signature)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
+import { createAnonymousIdentity } from "../_shared/anonymous-mcp-auth.ts";
 
 const CALCULATORS = [
   { id: "gst", name: "GST Calculator" },
@@ -73,14 +68,15 @@ mcpApp.all("/mcp", async (c) => {
     if (!clientIp || !secret) {
       return c.json({ error: "Anonymous free calculations are temporarily unavailable. Please retry later." }, 503);
     }
-    const ipHash = await hmacHex(secret, "ip:" + clientIp);
-    const utcDate = new Date().toISOString().slice(0, 10);
-    const timestamp = String(Date.now());
-    const signature = await hmacHex(secret, "api-anon:" + ipHash + ":" + utcDate + ":" + timestamp);
-    anonymousHeaders["x-mcp-anonymous-ip-hash"] = ipHash;
-    anonymousHeaders["x-mcp-anonymous-date"] = utcDate;
-    anonymousHeaders["x-mcp-anonymous-timestamp"] = timestamp;
-    anonymousHeaders["x-mcp-anonymous-signature"] = signature;
+    try {
+      const identity = await createAnonymousIdentity(clientIp, secret);
+      anonymousHeaders["x-mcp-anonymous-ip-hash"] = identity.ipHash;
+      anonymousHeaders["x-mcp-anonymous-date"] = identity.date;
+      anonymousHeaders["x-mcp-anonymous-timestamp"] = identity.timestamp;
+      anonymousHeaders["x-mcp-anonymous-signature"] = identity.signature;
+    } catch {
+      return c.json({ error: "Anonymous free calculations are temporarily unavailable. Please retry later." }, 503);
+    }
   }
 
   const server = new McpServer({
