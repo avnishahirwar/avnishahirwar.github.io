@@ -734,14 +734,14 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   const about = fs.readFileSync(new URL('../calculator/about.html', 'file://' + __filename), 'utf8');
   const contact = fs.readFileSync(new URL('../calculator/contact.html', 'file://' + __filename), 'utf8');
   assert.match(about, /Avnish Ahirwar/);
-  assert.ok(about.includes(canonicalCalculatorUrls.length.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(canonicalCalculatorUrls.length.toLocaleString('en-US') + ' available core calculator pages'));
   assert.ok(about.includes('Available calculators (' + canonicalCalculatorUrls.length.toLocaleString('en-US') + ' tools)'));
   const searchIndex = JSON.parse(fs.readFileSync(new URL('../assets/calculator-search-index.json', 'file://' + __filename), 'utf8'));
   const homepage = fs.readFileSync(new URL('../index.html', 'file://' + __filename), 'utf8');
   assert.equal(searchIndex.length, expectedSearchIndexLength);
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(homepage.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
-  assert.ok(homepage.includes('Total catalogue: ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculators'));
+  assert.ok(homepage.includes('Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' available calculator pages.'));
   assert.match(contact, /secure enquiry form is on this Contact page/);
   assert.doesNotMatch(contact, /homepage enquiry form/);
 });

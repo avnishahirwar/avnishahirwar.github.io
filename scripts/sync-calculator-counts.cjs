@@ -21,8 +21,8 @@ function publishedCalculatorEntries() {
     const html = fs.readFileSync(absolute, 'utf8');
     const noindex = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
       /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
-    // Thin pages set to noindex by scripts/adsense-quality-pass.cjs stay in the public catalogue
-    // (search, directory, About, counts); only the sitemap and robots meta change.
+    // Thin pages set to noindex stay reachable in the full on-site search catalogue and
+    // available-page count. The curated directory and XML sitemap intentionally exclude them.
     if (noindex && !html.includes('data-quality-pass="thin"')) continue;
     const canonicalTag = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i);
     const canonicalHref = canonicalTag && canonicalTag[0].match(/\bhref\s*=\s*["']([^"']+)["']/i);
@@ -55,10 +55,33 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function updateAboutCatalogue(html, entries) {
+function updateAboutFacts(html, stats = {}) {
+  const total = Number(stats.total || 0).toLocaleString('en-US');
+  const core = Number(stats.core || 0).toLocaleString('en-US');
+  const international = Number(stats.international || 0).toLocaleString('en-US');
+  const indexable = Number(stats.indexable || 0).toLocaleString('en-US');
+  const summary = '<p><strong>Friendly Calculator</strong> is an independent online calculator platform created by <strong>Avnish Ahirwar</strong>. It includes ' +
+    core + ' available core calculator pages and ' + international + ' international calculator entries (' + total +
+    ' available pages in total). The curated directory lists ' + indexable +
+    ' canonical, indexable calculator pages. Additional pages remain available through on-site search while they are excluded from the XML sitemap during content-quality review. The platform has an India-first focus and also offers general-purpose tools for visitors in other regions.</p>';
+  const summaryPattern = /<p><strong>Friendly Calculator<\/strong> is an independent online calculator platform[\s\S]*?<\/p>/i;
+  if (!summaryPattern.test(html)) throw new Error('Could not locate the About-page platform summary.');
+  html = html.replace(summaryPattern, summary);
+  html = html.replace(/("description"\s*:\s*"Free multilingual online calculator platform offering )([\d,]+) (?:public calculators|available calculator pages)/gi,
+    (_, prefix) => prefix + total + ' available calculator pages');
+  const platform = '<p><strong>Creator and maintainer:</strong> Avnish Ahirwar · <strong>Platform:</strong> ' +
+    total + ' available calculator pages in on-site search; ' + indexable +
+    ' canonical, indexable calculators in the curated directory · <strong>Approach:</strong> browser-based tools with published assumptions, formulas and limitations.</p>';
+  const platformPattern = /<p><strong>Creator and maintainer:<\/strong>[\s\S]*?<\/p>/i;
+  if (!platformPattern.test(html)) throw new Error('Could not locate the About-page platform facts line.');
+  return html.replace(platformPattern, platform);
+}
+
+function updateAboutCatalogue(html, entries, stats = {}) {
   const list = entries.filter(item => item.url.startsWith('/calculators/'))
     .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
     .join('\n');
+  html = updateAboutFacts(html, stats);
   const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
   return html.replace(pattern, (_, heading) => heading + '<ol>\n' + list + '\n</ol>');
@@ -81,6 +104,10 @@ function sectionCardCounts(html) {
 function updateDirectoryCounters(html, total) {
   const counts = sectionCardCounts(html);
   const groupedTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const directoryIntro = `This curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator pages across ${counts.size} categories. The full site search includes ${total.toLocaleString('en-US')} available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  const currentIntroPattern = /This curated directory lists [\d,]+ canonical, indexable calculator pages across [\d,]+ categories\. The full site search includes [\d,]+ available calculator pages; additional available pages remain usable but are excluded from the XML sitemap during content-quality review\./gi;
+  html = html.replace(currentIntroPattern, directoryIntro);
+  html = html.replace(/Browse calculator tools, business services and website information from one organized directory\./gi, directoryIntro);
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
@@ -102,9 +129,9 @@ function updateDirectoryCounters(html, total) {
   html = html.replace(/Showing\s+[\d,]+\s+(?:core calculator pages and selected international tools|calculator tools, including international VAT|core calculator pages|calculator links listed below), plus website resources\./gi,
     `Showing ${groupedTotal.toLocaleString('en-US')} calculator links listed below, plus website resources.`);
   html = html.replace(/The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\./i,
-    `The catalogue contains ${total.toLocaleString('en-US')} verified calculator pages; this directory lists ${groupedTotal.toLocaleString('en-US')} calculator links. Search by tool name or topic.`);
+    `The full site search includes ${total.toLocaleString('en-US')} available calculator pages; this curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator links. Search by tool name or topic.`);
   html = html.replace(/Browse all\s+[\d,]+\s+calculator tools, business services and website information from one organized directory\. Search by tool name or topic\./i,
-    `The catalogue contains ${total.toLocaleString('en-US')} verified calculator pages; this directory lists ${groupedTotal.toLocaleString('en-US')} calculator links, alongside business services and website information.`);
+    `The full site search includes ${total.toLocaleString('en-US')} available calculator pages; this curated directory lists ${groupedTotal.toLocaleString('en-US')} canonical, indexable calculator links, alongside business services and website information.`);
   return html;
 }
 
@@ -116,10 +143,20 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
     return html.replace(new RegExp(`\\b${oldCount}\\b`, 'g'), String(total));
   }
   const formatted = total.toLocaleString('en-US');
+  const indexableTotal = categoryCounts
+    ? [...categoryCounts.values()].reduce((sum, count) => sum + count, 0)
+    : core;
+  const indexableFormatted = indexableTotal.toLocaleString('en-US');
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(Search\s+all\s+)[\d,]+(\s+calculator\s+entries)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(All\s+\d+\s+categories\s+·\s+)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${core.toLocaleString('en-US')}${b}`);
   html = html.replace(/(Total\s+catalogue:\s*)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
+  const homepageStatus = `Search all ${formatted} available calculator pages. Browse ${indexableFormatted} indexable calculators in the categories below. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review.`;
+  html = html.replace(/Search the full calculator catalogue or choose a category below\.\s*Total catalogue:\s*[\d,]+\s+calculators?\./i, homepageStatus);
+  html = html.replace(/Search all [\d,]+ available calculator pages\. Browse [\d,]+ indexable calculators in the categories below\. Additional available pages remain usable but are excluded from the XML sitemap during content-quality review\./gi, homepageStatus);
+  const oldCategoryIntro = 'Choose a category to browse its complete calculator list. Every calculator also has its own indexable page.';
+  const newCategoryIntro = 'Choose a category to browse its canonical, indexable calculators. Additional available pages remain searchable while they undergo content-quality review and are excluded from the XML sitemap.';
+  html = html.split(oldCategoryIntro).join(newCategoryIntro);
   if (categoryCounts) {
     for (const [id, count] of categoryCounts) {
       const re = new RegExp(`(<a\\b[^>]*href="/calculator/site-directory\\.html#${id}"[^>]*>[\\s\\S]*?<span>)[\\d,]+(\\s+calculators?<\\/span>)`, 'i');
@@ -136,10 +173,16 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
   html = html.replace(/(brings together\s*(?:<strong>)?)[\d,]+(\s+public calculators in the core (?:sitemap )?catalogue)/i,
     (_, a, b) => a + coreFormatted + b.replace(/ sitemap/, ''));
   html = html.replace(/([\d,]+)(\s+core catalogue entries are indexed for search)/i,
-    (_, count, suffix) => coreFormatted + suffix);
+    () => coreFormatted + ' core catalogue entries are available in on-site search');
+  html = html.replace(/[\d,]+\s+core catalogue entries are available in on-site search/gi,
+    coreFormatted + ' core catalogue entries are available in on-site search');
+  html = html.replace(/\([\d,]+ calculator pages total\)/gi,
+    `(${formatted} calculator pages total)`);
+  html = html.replace(/[\d,]+ available calculator pages in on-site search/gi,
+    formatted + ' available calculator pages in on-site search');
   html = html.replace(/[\d,]+ public calculator pages, including international tools/gi,
     `${coreFormatted} public calculators in the core catalogue plus ${internationalFormatted} international calculators (${formatted} calculator pages total)`);
-  // The About-page directory count is intentionally distinct from XML-sitemap core routes.
+  // About lists the full available catalogue; the sitemap-backed directory lists indexable routes only.
   html = html.replace(/(\b(?:Available\s+)?calculators\s*\()[\d,]+(\s+tools?\))/gi, (_, a, b) => `${a}${coreFormatted}${b}`);
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/gi, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(contains\s+)[\d,]+(\s+core\s+calculator\s+pages)/gi, (_, a, b) => `${a}${coreFormatted}${b}`);
@@ -151,6 +194,11 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
 
 function transformedFiles() {
   const {total, core, international, entries} = catalogueStats();
+  const directorySource = path.join(ROOT, 'calculator/site-directory.html');
+  const directorySections = fs.existsSync(directorySource)
+    ? sectionCardCounts(fs.readFileSync(directorySource, 'utf8'))
+    : new Map();
+  const indexable = [...directorySections.values()].reduce((sum, count) => sum + count, 0);
   const result = new Map();
   const englishFiles = [
     'index.html', 'calculator/about.html', 'calculator/api.html',
@@ -163,7 +211,8 @@ function transformedFiles() {
     let html = fs.readFileSync(absolute, 'utf8');
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
-    else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
+    else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries, {total, core, international, indexable});
+    else if (relative === 'hi/calculator/about.html') html = updateAboutFacts(updateGlobalText(html, total, core, international), {total, core, international, indexable});
     else html = updateGlobalText(html, total, core, international);
     result.set(relative, html);
   }
@@ -204,4 +253,4 @@ if (require.main === module) {
     ? `Calculator counts are synchronized: ${total.toLocaleString('en-US')} catalog calculators across ${checked} public count surfaces.`
     : `Synchronized ${total.toLocaleString('en-US')} catalog calculators across ${changed.length} updated pages (${checked} checked).`);
 }
-module.exports = {catalogueCount, catalogueStats, sectionCardCounts, transformedFiles, sync, updateDirectoryCounters, updateHomepage};
+module.exports = {catalogueCount, catalogueStats, sectionCardCounts, transformedFiles, sync, updateAboutCatalogue, updateDirectoryCounters, updateGlobalText, updateHomepage};
