@@ -35,9 +35,14 @@ begin
 
   perform pg_advisory_xact_lock(hashtextextended(p_ip_hash, 20261130));
 
-  -- Retain at most 15 days for this pseudonymous identifier.
-  delete from public.anonymous_mcp_usage
-    where ip_hash = p_ip_hash and usage_date < v_today - 14;
+  -- Bounded opportunistic cleanup; retain no more than 15 days of aggregate quota rows.
+  with stale_rows as (
+    select ctid from public.anonymous_mcp_usage
+    where usage_date < v_today - 14
+    order by usage_date
+    limit 100
+  )
+  delete from public.anonymous_mcp_usage u using stale_rows s where u.ctid = s.ctid;
 
   select * into v_row
     from public.anonymous_mcp_usage
