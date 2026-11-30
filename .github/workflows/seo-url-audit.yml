@@ -6,12 +6,18 @@ on:
       - "scripts/audit-seo-urls.cjs"
       - "tests/audit-seo-urls.test.cjs"
       - ".github/workflows/seo-url-audit.yml"
+      - "sitemap*.xml"
+      - "_redirects"
+      - "calculators/*.html"
   push:
     branches: [main]
     paths:
       - "scripts/audit-seo-urls.cjs"
       - "tests/audit-seo-urls.test.cjs"
       - ".github/workflows/seo-url-audit.yml"
+      - "sitemap*.xml"
+      - "_redirects"
+      - "calculators/*.html"
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +27,7 @@ concurrency:
 jobs:
   seo-url-audit-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -33,3 +39,12 @@ jobs:
         run: node --check scripts/audit-seo-urls.cjs
       - name: Run SEO URL audit regression tests
         run: node --test tests/audit-seo-urls.test.cjs
+      - name: Run full repository URL and canonical audit
+        run: node scripts/audit-seo-urls.cjs . /tmp/friendly-calculator-seo-url-audit.json
+      - name: Upload full URL audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-seo-url-audit
+          path: /tmp/friendly-calculator-seo-url-audit.json
+          if-no-files-found: ignore
