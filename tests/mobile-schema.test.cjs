@@ -46,8 +46,8 @@ test('shared shell adds truthful WebApplication schema without fabricated review
   assert.ok(shell.includes("'@type':'WebApplication'"));
   assert.ok(shell.includes('applicationCategory'));
   assert.ok(shell.includes('isAccessibleForFree:true'));
-  assert.ok(shell.includes("priceCurrency:'INR'"));
-  assert.ok(shell.includes('hasApplicationSchema'));
+  assert.ok(shell.includes("offers:{'@type':'Offer',price:'0'}"));
+  assert.ok(shell.includes('normalizeExistingCalculatorApplication'));
   assert.ok(shell.includes("launcher.id='fc-ai-lazy-launch'"));
   assert.ok(shell.includes("assistantScript.src='/assets/friendly-ai-assistant.js'"));
   assert.ok(shell.includes('assistantScript.onload'));

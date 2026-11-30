@@ -1189,40 +1189,127 @@ if(isCalculatorRoute&&main){
 
 // Add a truthful WebApplication entity to calculator pages that do not already define one.
 // WebApplication is a schema.org subtype of SoftwareApplication. Do not invent ratings or reviews.
-function injectCalculatorApplicationSchema(){
+function getCalculatorSchemaPageContext(){
   const pathname=window.location.pathname;
-  if(!pathname.includes('/calculators/')||!pathname.toLowerCase().endsWith('.html'))return;
-  const hasApplicationSchema=[...document.querySelectorAll('script[type="application/ld+json"]')].some(node=>{
-    try{
-      const visit=value=>{
-        if(!value||typeof value!=='object')return false;
-        const types=Array.isArray(value['@type'])?value['@type']:[value['@type']];
-        if(types.some(type=>type==='WebApplication'||type==='SoftwareApplication'))return true;
-        return Object.values(value).some(child=>Array.isArray(child)?child.some(visit):visit(child));
-      };
-      return visit(JSON.parse(node.textContent||'null'));
-    }catch{return false;}
-  });
-  if(hasApplicationSchema)return;
-  const canonical=document.querySelector('link[rel="canonical"]')?.href||window.location.href.split('#')[0];
+  if(!pathname.toLowerCase().includes('/calculators/')||!pathname.toLowerCase().endsWith('.html'))return null;
+  const directives=[...document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')]
+    .map(node=>String(node.content||''));
+  if(directives.some(value=>/\bnoindex\b/i.test(value)))return null;
+  const currentUrl=new URL(window.location.href);
+  const canonicalNode=document.querySelector('link[rel="canonical"]');
+  const canonicalValue=canonicalNode?.href||currentUrl.href.split('#')[0];
+  let canonicalUrl;
+  try{canonicalUrl=new URL(canonicalValue,currentUrl.href);}catch{return null;}
+  // Do not emit calculator entities on aliases that declare a different canonical route.
+  if(canonicalUrl.pathname!==currentUrl.pathname)return null;
   const heading=document.querySelector('main h1,h1')?.textContent?.trim()||document.title.split(' | Friendly Calculator')[0].trim();
   const description=document.querySelector('meta[name="description"]')?.content?.trim();
+  return {
+    pathname,
+    canonical:canonicalUrl.href.split('#')[0],
+    heading,
+    description,
+    language:document.documentElement.lang||'en'
+  };
+}
+
+function getCalculatorApplicationCategory(pathname){
   const key=pathname.toLowerCase();
-  let applicationCategory='UtilitiesApplication';
-  if(['loan','emi','mortgage','gst','tax','salary','fd-','rd-','sip-','ppf','nps','interest','investment','gratuity','tds','hra','finance','credit','savings'].some(token=>key.includes(token)))applicationCategory='FinanceApplication';
-  else if(['gpa','cgpa','grade','education','math','algebra','fraction','percentage'].some(token=>key.includes(token)))applicationCategory='EducationalApplication';
-  else if(['bmi','health','calorie','heart-rate','water-intake','pregnancy'].some(token=>key.includes(token)))applicationCategory='HealthApplication';
+  if(['loan','emi','mortgage','gst','tax','salary','fd-','rd-','sip-','ppf','nps','interest','investment','gratuity','tds','hra','finance','credit','savings'].some(token=>key.includes(token)))return 'FinanceApplication';
+  if(['gpa','cgpa','grade','education','math','algebra','fraction','percentage'].some(token=>key.includes(token)))return 'EducationalApplication';
+  if(['bmi','health','calorie','heart-rate','water-intake','pregnancy'].some(token=>key.includes(token)))return 'HealthApplication';
+  return 'UtilitiesApplication';
+}
+
+function normalizeExistingCalculatorApplication(value,context){
+  let changed=false;
+  const visit=node=>{
+    if(!node||typeof node!=='object')return false;
+    if(Array.isArray(node))return node.some(visit);
+    const rawTypes=Array.isArray(node['@type'])?node['@type']:[node['@type']];
+    const isApplication=rawTypes.some(type=>type==='WebApplication'||type==='SoftwareApplication');
+    if(isApplication){
+      if(!String(node.name||'').trim()){node.name=context.heading;changed=true;}
+      if(!String(node.url||'').trim()){node.url=context.canonical;changed=true;}
+      if(!String(node['@id']||'').trim()){node['@id']=context.canonical+'#softwareapplication';changed=true;}
+      if(!String(node.applicationCategory||'').trim()){
+        node.applicationCategory=getCalculatorApplicationCategory(context.pathname);changed=true;
+      }
+      if(!String(node.operatingSystem||'').trim()){node.operatingSystem='Any';changed=true;}
+      if(!String(node.inLanguage||'').trim()){node.inLanguage=context.language;changed=true;}
+      if(!String(node.description||'').trim()&&context.description){node.description=context.description;changed=true;}
+      if(!node.provider&&!node.publisher){
+        node.provider={'@type':'Organization',name:'Friendly Calculator',url:'https://friendlycalculator.in/'};
+        changed=true;
+      }
+      let offer;
+      if(Array.isArray(node.offers)){
+        offer=node.offers.find(item=>item&&typeof item==='object');
+        if(!offer){offer={'@type':'Offer'};node.offers.push(offer);changed=true;}
+      }else if(node.offers&&typeof node.offers==='object'){
+        offer=node.offers;
+      }else{
+        offer={'@type':'Offer'};
+        node.offers=offer;
+        changed=true;
+      }
+      if(offer.price==null||String(offer.price).trim()===''){
+        const specificationPrice=offer.priceSpecification&&offer.priceSpecification.price;
+        if(specificationPrice!=null&&String(specificationPrice).trim()!==''){
+          offer.price=specificationPrice;
+          if(!offer.priceCurrency&&offer.priceSpecification.priceCurrency)offer.priceCurrency=offer.priceSpecification.priceCurrency;
+        }else{
+          // Public calculator pages are free to use; do not invent a currency for a zero price.
+          offer.price='0';
+        }
+        changed=true;
+      }
+      if(node.isAccessibleForFree==null){
+        node.isAccessibleForFree=Number(offer.price)===0;
+        changed=true;
+      }
+      return true;
+    }
+    let found=false;
+    for(const child of Object.values(node)){
+      if(Array.isArray(child)){if(child.some(visit))found=true;}
+      else if(child&&typeof child==='object'&&visit(child))found=true;
+    }
+    return found;
+  };
+  const found=visit(value);
+  return {found,changed};
+}
+
+// Normalize incomplete static application data in place; inject only when no app entity exists.
+function injectCalculatorApplicationSchema(){
+  const context=getCalculatorSchemaPageContext();
+  if(!context)return;
+  const scripts=[...document.querySelectorAll('script[type="application/ld+json"]')];
+  let existingApplicationFound=false;
+  for(const script of scripts){
+    try{
+      const data=JSON.parse(script.textContent||'null');
+      const result=normalizeExistingCalculatorApplication(data,context);
+      if(result.found){
+        existingApplicationFound=true;
+        if(result.changed)script.textContent=JSON.stringify(data);
+      }
+    }catch(_){}
+  }
+  if(existingApplicationFound)return;
   const application={
     '@context':'https://schema.org',
     '@type':'WebApplication',
-    name:heading,
-    url:canonical,
-    applicationCategory,
+    '@id':context.canonical+'#softwareapplication',
+    name:context.heading,
+    url:context.canonical,
+    applicationCategory:getCalculatorApplicationCategory(context.pathname),
     operatingSystem:'Any',
     isAccessibleForFree:true,
-    offers:{'@type':'Offer',price:'0',priceCurrency:'INR'},
-    inLanguage:document.documentElement.lang||'en',
-    ...(description?{description}:{}),
+    offers:{'@type':'Offer',price:'0'},
+    inLanguage:context.language,
+    ...(context.description?{description:context.description}:{}),
     provider:{'@type':'Organization',name:'Friendly Calculator',url:'https://friendlycalculator.in/'}
   };
   const script=document.createElement('script');
@@ -1235,12 +1322,13 @@ injectCalculatorApplicationSchema();
 
 /* Add FAQPage JSON-LD only when matching questions and answers are visibly present. */
 function injectVisibleCalculatorFaqSchema(){
-  const pathname=window.location.pathname.toLowerCase();
-  if(!pathname.includes('/calculators/')||!pathname.endsWith('.html'))return;
+  const context=getCalculatorSchemaPageContext();
+  if(!context)return;
   const hasFaqSchema=[...document.querySelectorAll('script[type="application/ld+json"]')].some(node=>{
     try{
       const visit=value=>{
         if(!value||typeof value!=='object')return false;
+        if(Array.isArray(value))return value.some(visit);
         const types=Array.isArray(value['@type'])?value['@type']:[value['@type']];
         if(types.includes('FAQPage'))return true;
         return Object.values(value).some(child=>Array.isArray(child)?child.some(visit):visit(child));
