@@ -59,3 +59,16 @@ node --test tests/audit-seo-urls.test.cjs
 - Check live HTTP status and redirect behavior for every sitemap URL, then reconcile against Search Console URL Inspection and backlinks.
 - Do not rename, bulk-redirect, remove, or noindex any existing page without a separate reviewed mapping and explicit approval.
 - Merge/deploy only after exact-head CI, review, preview verification, and production smoke tests pass.
+
+
+## Full repository audit result — 30 Nov 2026
+
+The exact PR checkout was audited in GitHub Actions using the repository's complete sitemap and local calculator files:
+
+- 6,829 sitemap URL entries across the sitemap files; 3,408 unique URL paths.
+- 3,450 sitemap entries refer to root calculator routes; these resolve to 1,722 unique root calculator files.
+- 0 blocking audit issues: no malformed root calculator slugs, missing local root calculator files, missing/multiple canonical tags, canonical mismatches, missing visible titles/H1s, duplicate URLs within an individual sitemap, sitemap-listed redirect sources, duplicate redirect sources or invalid redirect rules were found.
+- 1 non-blocking warning: the existing `/calculators/` → `/calculator/` → `/` redirect chain. It was not changed because this PR is read-only; a direct 301 to `/` can be reviewed separately.
+- Seven regression tests pass, including cross-sitemap overlap, true in-file duplicates and warning-only legacy redirect chains.
+
+This is repository-snapshot verification, not a live HTTP status/redirect crawl, Search Console URL Inspection, or proof of Google indexing.
