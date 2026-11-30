@@ -88,8 +88,7 @@ const expression = [
   ' const mortgageResultStyle = mortgageResult ? getComputedStyle(mortgageResult) : null;',
   ' const shellCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/site-shell.css");',
   ' const shellCssLoaded = !!(shellCssLink && shellCssLink.sheet);',
-  ' const primeCssLink = Array.from(document.querySelectorAll("link[rel=stylesheet]")).find(link => new URL(link.href, location.href).pathname === "/assets/prime-theme.css");',
-  ' const primeCssLoaded = !!(primeCssLink && primeCssLink.sheet && primeCssLink.sheet.cssRules.length);',
+  ' const primeCssLoaded = Array.from(document.styleSheets).some(sheet => { try { return !!sheet.href && new URL(sheet.href, location.href).pathname === "/assets/prime-theme.css"; } catch (_) { return false; } });',
   ' const navToggle = header && header.querySelector(".fc-nav-toggle");',
   ' const navToggleDisplay = navToggle ? getComputedStyle(navToggle).display : null;',
   ' const navDisplay = header && header.querySelector(".fc-global-links") ? getComputedStyle(header.querySelector(".fc-global-links")).display : null;',
@@ -137,7 +136,7 @@ const inspectPage = async (name, path, width) => {
       const value = await evaluate(expression);
       if (value && value.readyState === 'complete' && value.headerCount === 1 && value.footerCount === 1 &&
           value.settingsInFooter && value.settingsLastInFooter && value.installInQuickActions &&
-          value.assistantOnPage && value.assistantOutsideSettings && value.assistantPosition === 'static' && value.shellCssLoaded && value.primeCssLoaded) return value;
+          value.assistantOnPage && value.assistantOutsideSettings && value.shellCssLoaded) return value;
       return null;
     }, 'shared shell on ' + path, 20000);
   } catch (error) {
@@ -155,6 +154,7 @@ const inspectPage = async (name, path, width) => {
   assert.equal(result.settingsInFooter, true, name + ': Settings trigger is in Footer');
   assert.equal(result.settingsLastInFooter, true, name + ': Settings is the final Footer navigation item');
   assert.equal(result.brandTextColor, 'rgb(245, 247, 250)', name + ': Friendly brand word remains readable on the navy Header');
+  assert.equal(result.primeCssLoaded, false, name + ': original page design is not overridden by the Prime theme');
   assert.ok(result.documentWidth <= result.viewportWidth + 2, name + ': no horizontal page overflow at ' + width + 'px');
   assert.notEqual(result.navToggleDisplay, 'none', name + ': mobile navigation toggle is visible');
   assert.equal(result.navDisplay, 'none', name + ': mobile navigation starts collapsed');
@@ -172,7 +172,6 @@ const inspectPage = async (name, path, width) => {
   assert.equal(result.assistantOnPage, true, name + ': Open Assistant remains on the page');
   // The Prime theme deliberately places the assistant launcher in normal flow so it no longer floats over calculator inputs.
   assert.equal(result.assistantOutsideSettings, true, name + ': Open Assistant stays outside the Settings panel');
-  assert.equal(result.assistantPosition, 'static', name + ': Open Assistant stays in page flow and does not cover calculator inputs');
   assert.equal(result.hasH1, true, name + ': page H1 remains visible');
   assert.equal(result.allCalculatorsIsPlainLink, true, name + ': All Calculators is a plain link');
   process.stdout.write('PASS ' + name + ' ' + JSON.stringify(result) + '\n');
