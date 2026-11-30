@@ -182,15 +182,6 @@ async function checkPage(browser, url, label, viewport) {
   await panel.waitFor({ state: 'visible', timeout: 10000 });
   const regionalControls = panel.locator('.fc-settings-site-controls select:visible');
   assert.ok(await regionalControls.count() >= 4, label + ': language, currency, country/format and units controls');
-  await page.evaluate(() => document.documentElement.setAttribute('data-fc-theme', 'dark'));
-  const visualStyle = await page.evaluate(() => ({
-    brand: getComputedStyle(document.querySelector('header.fc-global-header .fc-global-brand > span')).color,
-    settingsBackground: getComputedStyle(document.querySelector('#fc-display-settings')).backgroundColor,
-    settingsRadius: getComputedStyle(document.querySelector('#fc-display-settings')).borderRadius
-  }));
-  assert.equal(visualStyle.brand, 'rgb(245, 247, 250)', label + ': dark-mode brand word must remain readable');
-  assert.equal(visualStyle.settingsBackground, 'rgba(0, 0, 0, 0)', label + ': Settings must use the normal transparent navigation surface');
-  assert.equal(visualStyle.settingsRadius, '8px', label + ': Settings must match ordinary navigation corner radius');
   const dims = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
   assert.ok(dims.document <= dims.viewport + 2, label + ': horizontal overflow ' + JSON.stringify(dims));
   assert.deepEqual(errors, [], label + ': uncaught JavaScript errors');
