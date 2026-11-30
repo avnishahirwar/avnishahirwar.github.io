@@ -11,6 +11,7 @@ on:
       - "assets/site-shell.js"
       - "assets/site-shell.css"
       - "scripts/check-site-shell-runtime.cjs"
+      - "functions/_middleware.js"
       - "assets/page-calculators.js"
       - "assets/loan-emi-calculator.js"
       - "calculators/loan-emi-calculator.html"
@@ -49,6 +50,8 @@ on:
       - "tests/cross-browser-smoke.cjs"
       - "tests/safari-smoke.cjs"
       - "scripts/check-site-shell-runtime.cjs"
+      - "functions/_middleware.js"
+      - "tests/cloudflare-preview-redirect.test.cjs"
       - "_headers"
 
 permissions:
@@ -123,8 +126,8 @@ jobs:
               candidate="$(grep -Eo "https://deploy-preview-$PR_NUMBER--[a-z0-9-]+\\.netlify\\.app" <<<"$comments" | tail -n1 || true)"
             fi
             if [ -n "$candidate" ]; then
-              preview_root_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/" || true)"
-              preview_calculator_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/calculators/income-tax-calculator.html" || true)"
+              preview_root_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/?fc-preview=1" || true)"
+              preview_calculator_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/calculators/income-tax-calculator.html?fc-preview=1" || true)"
               case "$preview_root_final" in
                 "$candidate/"*) ;;
                 *)
@@ -139,8 +142,8 @@ jobs:
                   break
                   ;;
               esac
-              html="$(curl -fsSL "$candidate/calculators/income-tax-calculator.html" || true)"
-              service_worker="$(curl -fsSL "$candidate/sw.js" || true)"
+              html="$(curl -fsSL "$candidate/calculators/income-tax-calculator.html?fc-preview=1" || true)"
+              service_worker="$(curl -fsSL "$candidate/sw.js?fc-preview=1" || true)"
               if grep -q 'fc-calculator-reserved' <<<"$html" && grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" <<<"$service_worker" && grep -q "__fc_home_refresh" <<<"$service_worker"; then
                 base_url="$candidate"
                 echo "Using published pull-request preview: $base_url"
@@ -206,6 +209,10 @@ jobs:
           mkdir -p lighthouse-results
           printf '| Page | Performance | Accessibility | Best Practices | SEO | LCP (s) | CLS | TBT (ms) |\n' >> "$GITHUB_STEP_SUMMARY"
           printf '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n' >> "$GITHUB_STEP_SUMMARY"
+          preview_query=""
+          if [[ "$BASE_URL" == "https://friendly-calculator.pages.dev" || "$BASE_URL" == https://*.friendly-calculator.pages.dev ]]; then
+            preview_query="?fc-preview=1"
+          fi
           while IFS='|' read -r name url; do
             echo "Auditing $url"
             npx --yes lighthouse@12 "$url" \
@@ -238,14 +245,14 @@ jobs:
             echo "CLS audit diagnostics ($name):"
             jq -r '{layout_shift_elements: .audits["layout-shift-elements"].details.items[:8], layout_shift_culprits: .audits["layout-shift-culprits"].details.items[:8], layout_shifts: .audits["layout-shifts"].details.items[:8]} | to_entries[] | .key as $key | (.value // [])[]? | "- " + $key + ": " + ((.node.selector // .node.snippet // .url // .reason // .summary // "diagnostic detail unavailable") | tostring)' "lighthouse-results/$name.json"
           done <<URLS
-          homepage|${BASE_URL}/
-          directory|${BASE_URL}/calculator/site-directory.html
-          gst-calculator|${BASE_URL}/calculators/gst-calculator.html
-          income-tax|${BASE_URL}/calculators/income-tax-calculator.html
-          mortgage-calculator|${BASE_URL}/calculators/mortgage-calculator.html
-          hindi-home|${BASE_URL}/hi/index.html
-          international-home|${BASE_URL}/international/
-          legal-compliance|${BASE_URL}/calculator/legal-compliance.html
+          homepage|${BASE_URL}/${preview_query}
+          directory|${BASE_URL}/calculator/site-directory.html${preview_query}
+          gst-calculator|${BASE_URL}/calculators/gst-calculator.html${preview_query}
+          income-tax|${BASE_URL}/calculators/income-tax-calculator.html${preview_query}
+          mortgage-calculator|${BASE_URL}/calculators/mortgage-calculator.html${preview_query}
+          hindi-home|${BASE_URL}/hi/index.html${preview_query}
+          international-home|${BASE_URL}/international/${preview_query}
+          legal-compliance|${BASE_URL}/calculator/legal-compliance.html${preview_query}
           URLS
 
           echo "" >> "$GITHUB_STEP_SUMMARY"
