@@ -13,4 +13,5 @@
 # Canonicalize provider preview hosts to the primary site.
 # This file is consumed by Cloudflare Pages and Netlify; GitHub Pages ignores it.
 # Preserve the requested path and query string when forwarding.
-/* https://friendlycalculator.in/:splat 301!
+/* https://friendlycalculator.in/:splat 301! # Netlify: force redirect even when a matching file exists
+/* https://friendlycalculator.in/:splat 301 # Cloudflare Pages: numeric status fallback; invalid Netlify force syntax is skipped
