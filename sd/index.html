@@ -254,7 +254,7 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 <a href="/calculator/site-directory.html#business-operations"><strong>Business, Sales &amp; Operations</strong><span>33 calculators</span></a>
 <a href="/calculator/site-directory.html#math-statistics"><strong>Mathematics, Numbers &amp; Statistics</strong><span>128 calculators</span></a>
 <a href="/calculator/site-directory.html#astronomy-space"><strong>Astronomy &amp; Space</strong><span>1 calculator</span></a>
-<a href="/calculator/site-directory.html#astrology-numerology"><strong>Astrology &amp; Numerology</strong><span>8 calculators</span></a>
+<a href="/calculator/site-directory.html#astrology-numerology"><strong>Astrology &amp; Numerology</strong><span>9 calculators</span></a>
 <a href="/calculator/site-directory.html#geometry-construction"><strong>Geometry, Measurement &amp; Construction</strong><span>41 calculators</span></a>
 <a href="/calculator/site-directory.html#date-time-work"><strong>Date, Time &amp; Work</strong><span>14 calculators</span></a>
 <a href="/calculator/site-directory.html#converters-technology"><strong>Converters, Data &amp; Technology</strong><span>37 calculators</span></a>
@@ -302,7 +302,7 @@ function loadCatalogue(){
  if(!cataloguePromise){
   cataloguePromise=fetch('/assets/calculator-search-index.json',{credentials:'same-origin',cache:'force-cache'})
    .then(response=>{if(!response.ok)throw new Error('Search index unavailable');return response.json();})
-   .then(items=>{if(!Array.isArray(items)||items.length!==4046)throw new Error('Search index validation failed');return items;})
+   .then(items=>{if(!Array.isArray(items)||items.length!==4047)throw new Error('Search index validation failed');return items;})
    .catch(error=>{cataloguePromise=null;throw error;});
  }
  return cataloguePromise;

@@ -15,3 +15,4 @@
 - [x] Arabic calculator metadata parity: corrected 26 pages in `ar/calculators/` so the localized meta description matches Open Graph and Twitter text; added a Site Health regression test that scans the full Arabic calculator directory.
 - [ ] About 45 older tests still fail (chemistry batch pages, reproducible directory pages, hreflang clusters); triage separately.
 - [ ] Human review of translations and final live CDN/cache propagation remains outside this static code change.
+- [ ] Add an astrology chart element-balance calculator in English and Hindi, with accessible browser-side counts for traditional Western astrology elements and modalities, clear educational/entertainment limitations, paired canonical/hreflang metadata, discoverability links, sitemap inclusion, and regression coverage.
