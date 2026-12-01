@@ -42,7 +42,7 @@ function calculate(){
  }
  case 'solar-subsidy':{
   if(v.kw<=0){out.hidden=false;out.textContent=messages[lang].invalid;return;}
-  const eligible=Math.min(v.kw,3),first=Math.min(eligible,1),additional=Math.max(0,eligible-1),subsidy=first*v.first+additional*v.next;
+  const eligible=Math.min(v.kw,3),first=Math.min(eligible,2),additional=Math.max(0,eligible-2),subsidy=first*v.first+additional*v.next;
   html=line('System capacity',fmt(v.kw,2)+' kW')+line('Capacity considered for central assistance',fmt(eligible,2)+' kW')+line('Estimated central subsidy','₹'+fmt(subsidy))+line('Capacity above 3 kW','No additional central CFA under the standard residential cap');
   break;
  }
