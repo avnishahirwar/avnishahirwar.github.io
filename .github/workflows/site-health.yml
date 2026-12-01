@@ -25,7 +25,7 @@ jobs:
       - name: Validate Cloudflare preview host redirects
         run: node --test tests/cloudflare-preview-redirect.test.cjs
       - name: Build the current published calculator catalogue
-        run: node scripts/noindex-unreleased-locales.cjs && node scripts/noindex-incomplete-calculators.cjs && node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-locale-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs && node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-locale-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
       - name: Test unpublished-language noindex policy
         run: node --test tests/noindex-unreleased-locales.test.cjs
       - name: Test incomplete-calculator noindex policy
