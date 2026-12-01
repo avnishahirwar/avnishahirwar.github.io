@@ -23,16 +23,24 @@ const urls = entries.map(item => item.url);
 if (entries.length !== 3129 || new Set(urls).size !== 3129) {
   throw new Error('Expected exactly 3,129 unique curated calculator routes; found ' + entries.length);
 }
-const next = entries.map(item => ({
+const curated = entries.map(item => ({
   name: item.name,
   url: item.url,
   category: item.category || 'Everyday Life',
   keywords: item.keywords || item.name.toLowerCase(),
   description: item.description || item.name + ' calculator'
 }));
+const internationalPaths = [
+  '/international/vat-calculator.html',
+  '/international/uk-student-loan-calculator.html',
+  '/international/us-home-affordability-calculator.html'
+];
+const preservedInternational = internationalPaths.map(url => current.find(item => item && item.url === url)).filter(Boolean);
+const next = [...curated, ...preservedInternational].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const same = JSON.stringify(current) === JSON.stringify(next);
 console.log('calculator-search-index: ' + current.length + ' -> ' + next.length +
-  ' curated calculator entries (' + (same ? 'already current' : 'rebuild required') + ')');
+  ' entries (' + curated.length + ' curated calculators plus ' + preservedInternational.length + ' selected international tools; ' +
+  (same ? 'already current' : 'rebuild required') + ')');
 if (CHECK) {
   if (!same) process.exitCode = 1;
 } else if (!same) {
