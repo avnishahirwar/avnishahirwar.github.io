@@ -78,3 +78,11 @@ test('Lighthouse uses the explicit QA query when testing hosted preview deployme
   assert.match(workflow, /url="\$\{BASE_URL\}\$\{path\}\$\{preview_query\}"/);
 });
 
+
+test('Lighthouse probes critical hosted-preview assets at their actual unqueried paths', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.match(workflow, /preview_shell_css_final=.*assets\/site-shell\.css"/);
+  assert.match(workflow, /preview_brand_image_final=.*friendly-calculator-brand-illustration\.svg"/);
+  assert.match(workflow, /Hosted preview stylesheet redirected away from its branch host/);
+  assert.match(workflow, /Hosted preview LCP image redirected away from its branch host/);
+});
