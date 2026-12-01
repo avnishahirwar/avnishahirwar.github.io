@@ -91,7 +91,7 @@ function updateAboutCatalogue(html, entries) {
   const list = entries
     .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
     .join('\n');
-  const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
+  const pattern = /(<h2>(?:Available calculators \\([\\d,]+ tools\\)|3,129 Curated Calculators · 34 Categories)<\\/h2>\\s*)<ol>[\\s\\S]*?<\\/ol>/i
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
   const heading = '<h2>3,129 Curated Calculators · 34 Categories</h2>\n';
   html = html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
