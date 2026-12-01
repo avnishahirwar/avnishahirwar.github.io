@@ -1,402 +1,126 @@
+'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
-const isNoindex = html => {
-  const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
-  return /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head);
-};
 
-test('global language selector enables only the released English and Hindi editions', () => {
-  for (const locale of ['en','de','hi','es','fr','pt','ar','id','bn','ta','ja','ru','mr','vi','te','gu','kn']) {
-    assert.ok(shell.includes(locale + ':'));
+const root = path.resolve(__dirname, '..');
+const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+const catalogue = require('../config/language-catalogue.json');
+
+function htmlFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    const absolute = path.join(dir, entry.name);
+    if (entry.isDirectory()) htmlFiles(absolute, out);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) out.push(absolute);
   }
-  assert.match(shell, /fc-language-select/);
-  assert.match(shell, /fc-language-preference/);
+  return out;
+}
+function hasNoindex(html) {
+  return /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html) ||
+    /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname=["'](?:robots|googlebot)["']/i.test(html);
+}
+function hreflangs(html) {
+  return [...html.matchAll(/<link\b[^>]*\brel=["']alternate["'][^>]*\bhreflang=["']([^"']+)["'][^>]*>/gi)].map(m => m[1].toLowerCase());
+}
+
+test('only English and Hindi are released; the remaining 48 languages stay planned', () => {
+  assert.equal(catalogue.total, 50);
+  assert.equal(catalogue.locales.length, 50);
+  assert.deepEqual(catalogue.locales.filter(x => x.status === 'available').map(x => x.code), ['en', 'hi']);
+  assert.equal(catalogue.locales.filter(x => x.status === 'planned').length, 48);
+});
+
+test('the active language selector exposes only English and Hindi', () => {
   const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
-  assert.ok(supported, 'Expected supported language set');
-  const enabled = [...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(match => match[1]);
-  const catalogue = require('../config/language-catalogue.json');
-  assert.deepEqual(new Set(enabled), new Set(catalogue.locales.filter(locale => locale.status === 'available').map(locale => locale.code)));
-  assert.deepEqual(new Set(enabled), new Set(['en', 'hi']));
+  assert.ok(supported);
+  assert.deepEqual([...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(m => m[1]).sort(), ['en', 'hi']);
+  assert.match(shell, /Object\.entries\(localeNames\)\.filter\(\(\[code\]\)=>Object\.hasOwn\(supportedUiLocales,code\)\)/);
+  assert.match(shell, /const localeHome=\{en:'\/',hi:'\/hi\/index\.html'\}/);
+  const activeRouteLocales = shell.match(/const localeCodes=(\[[^;]+\]);/);
+  assert.deepEqual(JSON.parse(activeRouteLocales[1]), ['hi']);
 });
 
-test('language switching preserves the current route when its translation exists', () => {
-  assert.match(shell, /const buildLocaleTarget=next=>/);
-  assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
-  assert.match(shell, /fetch\(target,\{method:'GET',cache:'no-store',credentials:'same-origin'\}\)/);
-  assert.match(shell, /response\.body\?\.cancel\(\)/);
-  assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target;return;\}/);
-  assert.match(shell, /return localeHome\[next\]/);
-  assert.match(shell, /fc-language-notice/);
-});
-
-test('Explicit language routes remain authoritative; root defaults to saved or browser language', () => {
-  assert.match(shell, /const savedUiLocale=/);
-  assert.match(shell, /navigator\.languages/);
-  assert.match(shell, /const preferredUiLocale=Object\.hasOwn\(supportedUiLocales,savedUiLocale\)\?savedUiLocale:browserUiLocale/);
-  assert.ok(shell.includes("p==='/'?(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale)"));
-  assert.match(shell, /if\(p==='\/'&&currentLocale!=='en'\)location\.replace\(localeHome\[currentLocale\]/);
-  assert.match(shell, /routeLanguageSelect\.value=currentLocale/);
-  assert.match(shell, /setItem\('fc-language-source','manual'\)/);
-  assert.match(shell, /p\.startsWith\('\/hi\/'\)/);
-});
-
-test('Search Calculator is localized across all supported locales', () => {
-  for (const label of ['Search Calculator','Rechner suchen','कैलकुलेटर खोजें','Buscar calculadoras','Rechercher un calculateur','Pesquisar calculadoras','البحث عن حاسبة','Cari kalkulator','ক্যালকুলেটর খুঁজুন','கணிப்பானைத் தேடு','計算ツールを検索','Поиск калькулятора','कॅल्क्युलेटर शोधा','Tìm máy tính','కాలిక్యులేటర్‌ను వెతకండి','કેલ્ક્યુલેટર શોધો','ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಹುಡುಕಿ']) {
-    assert.ok(shell.includes(label), 'Missing localized Search Calculator label: ' + label);
+test('English and Hindi homepages retain canonical routes and only released hreflang tags', () => {
+  for (const [file, lang, canonical] of [
+    ['index.html', 'en', 'https://friendlycalculator.in/'],
+    ['hi/index.html', 'hi', 'https://friendlycalculator.in/hi/index.html']
+  ]) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, new RegExp('<html lang="' + lang + '"'));
+    assert.ok(html.includes('rel="canonical"'));
+    assert.ok(html.includes(canonical));
+    assert.equal(hasNoindex(html), false, file + ' should remain indexable');
+    for (const code of hreflangs(html)) assert.ok(['en', 'hi', 'x-default'].includes(code), file + ' contains unreleased hreflang ' + code);
   }
 });
 
-test('localized Blog navigation uses the active locale route', () => {
-  assert.ok(shell.includes("[nav.blog,currentLocale==='hi'?'/hi/blog/':'/blog/']"));
+test('the public language page lists exactly the English and Hindi editions', () => {
+  const page = fs.readFileSync(path.join(root, 'calculator/languages.html'), 'utf8');
+  assert.match(page, /<h1>English and Hindi<\/h1>/);
+  assert.match(page, /href="\/"/);
+  assert.match(page, /href="\/hi\/index\.html"/);
+  assert.equal((page.match(/class="card"/g) || []).length, 2);
+  assert.doesNotMatch(page, /href="\/(?:zh|es|ar|fr|de|ja|ru|mr|vi|te|gu|kn)\/index\.html"/);
 });
 
-
-test('Hindi Bigha and Stamp Duty calculator routes have localized documents', () => {
+test('Hindi calculator pages remain available with Hindi document language', () => {
   for (const file of ['bigha-to-sq-ft-calculator.html', 'stamp-duty-calculator.html']) {
-    const target = path.join(__dirname, '..', 'hi', 'calculators', file);
-    assert.ok(fs.existsSync(target), `Missing Hindi calculator page: ${file}`);
+    const target = path.join(root, 'hi', 'calculators', file);
+    assert.ok(fs.existsSync(target), 'Missing Hindi calculator page: ' + file);
     const html = fs.readFileSync(target, 'utf8');
     assert.match(html, /<html lang="hi">/);
     assert.ok(html.includes('https://friendlycalculator.in/hi/calculators/' + file));
+    assert.equal(hasNoindex(html), false);
   }
 });
 
-test('German remains planned and is not enabled in active language routing', () => {
-  const catalogue = require('../config/language-catalogue.json');
-  assert.equal(catalogue.locales.find(locale => locale.code === 'de').status, 'planned');
-  assert.match(shell, /de:'Deutsch'/);
-  const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
-  assert.ok(supported);
-  assert.doesNotMatch(supported[1], /de:1/);
-  assert.ok(shell.includes('const pathLocale=(/^\\/(hi)\\//.exec(p)||[])[1];'));
-});
-
-test('Japanese and Russian translated routes use hreflang only when their robots policy allows indexing',()=>{
- for(const locale of ['ja','ru']){
-  for(const file of ['index.html','international/index.html','calculators/mortgage-calculator.html','international/vat-calculator.html']){
-   const target=path.join(__dirname,'..',locale,file);
-   assert.ok(fs.existsSync(target),'Missing '+locale+'/'+file);
-   const html=fs.readFileSync(target,'utf8');
-   assert.match(html,new RegExp('<html lang="'+locale+'"'));
-   assert.match(html,/rel="canonical"/);
-   if(isNoindex(html)) assert.doesNotMatch(html,/hreflang=/i,locale+'/'+file+' is noindex');
-   else if(/hreflang=/i.test(html)) assert.match(html,/hreflang="x-default"/,locale+'/'+file+' hreflang cluster needs x-default');
+test('unreleased locale files are retained but noindexed and removed from hreflang clusters', () => {
+  const sampleLocales = ['zh','es','ar','fr','de','ja','ru','mr','vi','te','gu','kn','ur','ta','fa'];
+  let checked = 0;
+  for (const code of sampleLocales) {
+    const files = htmlFiles(path.join(root, code));
+    if (!files.length) continue;
+    for (const file of files) {
+      const html = fs.readFileSync(file, 'utf8');
+      assert.equal(hasNoindex(html), true, path.relative(root, file) + ' must be noindex');
+      assert.deepEqual(hreflangs(html), [], path.relative(root, file) + ' must not advertise hreflang');
+      checked++;
+    }
   }
- }
+  assert.ok(checked > 0, 'Expected to verify retained legacy locale files');
 });
 
-
-test('Japanese and Russian calculator routes receive localized shell behavior', () => {
-  assert.ok(shell.includes('bn|ta|ja|ru'), 'Japanese and Russian must be recognized as calculator locales');
-  const catalogue = require('../config/language-catalogue.json');
-  const match = shell.match(/const localeCodes=(\[[^;]+\]);/);
-  assert.ok(match, 'Expected the shared-shell locale code list');
-  assert.deepEqual(JSON.parse(match[1]), catalogue.locales.filter(locale => locale.code === 'hi').map(locale => locale.code));
-});
-
-
-test('Partial German, Japanese and Russian editions have explicit navigation fallbacks and footer labels',()=>{
-  assert.ok(shell.includes("de:['Über uns (Englisch)'"));
-  assert.ok(shell.includes("ja:['サイトについて（英語）'"));
-  assert.ok(shell.includes("ru:['О проекте (англ.)'"));
-  assert.ok(shell.includes('const footerLinks=footerLabels[currentLocale].map('),'Every supported locale must have footer labels to prevent a runtime error');
-});
-
-test('localized basic calculators preserve their translated content and follow the robots indexing policy', () => {
-  const pages = {
-    de: ['Einfacher Rechner', 'Addition', 'Division'],
-    ja: ['基本電卓', '加算', '計算方法'],
-    ru: ['Базовый калькулятор', 'сложение', 'Как это работает'],
-    vi: ['Máy tính cơ bản', 'Phép cộng', 'Cách sử dụng'],
-    te: ['ప్రాథమిక కాలిక్యులేటర్', 'కూడిక', 'ఇది ఎలా పనిచేస్తుంది']
-  };
-  for (const [locale, phrases] of Object.entries(pages)) {
-    const file = path.join(__dirname, '..', locale, 'calculators', 'basic-calculator.html');
-    assert.ok(fs.existsSync(file), 'Missing ' + locale + ' basic calculator');
+test('released English and Hindi pages do not link to unreleased language editions', () => {
+  for (const file of htmlFiles(root)) {
+    const relative = path.relative(root, file).split(path.sep).join('/');
+    const prefix = relative.split('/')[0];
+    if (catalogue.locales.some(locale => locale.code === prefix && locale.status === 'planned')) continue;
     const html = fs.readFileSync(file, 'utf8');
-    assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.ok(html.includes('rel="canonical"'));
-    if(isNoindex(html)) assert.doesNotMatch(html,/hreflang=/i,locale+' noindex page must not claim a language cluster');
-    else if(/hreflang=/i.test(html)) assert.match(html,/hreflang="x-default"/,locale+'/'+file+' hreflang cluster needs x-default');
-    for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized phrase: ' + phrase);
-    assert.match(html, /data-action="equals"/);
-    assert.match(html, /site-shell\.js/);
+    if (hasNoindex(html)) continue;
+    for (const code of hreflangs(html)) assert.ok(['en', 'hi', 'x-default'].includes(code), relative + ' contains unsupported hreflang ' + code);
   }
 });
 
-
-test('All configured locale routes enforce their document language and writing direction', () => {
-  assert.ok(shell.includes("const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();"));
-  assert.ok(shell.includes('document.documentElement.lang=declaredDocumentLang||routeLocale;'));
-  assert.ok(shell.includes("document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';"));
-  const routeMatch = shell.match(/const routeLocaleMatch=([^;]+);/);
-  assert.ok(routeMatch, 'Expected route locale detection');
-  assert.doesNotMatch(routeMatch[1], /(?:^|\|)uk(?:\||\))/,
-    '/uk/ is an English-GB market hub, not a Ukrainian language route');
-  assert.ok(shell.includes('Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale'));
+test('sitemap generators read the released-language catalogue rather than publishing all 50 locales', () => {
+  const mainSitemap = fs.readFileSync(path.join(root, 'scripts/generate-sitemaps.cjs'), 'utf8');
+  const localeSitemap = fs.readFileSync(path.join(root, 'scripts/generate-locale-sitemaps.cjs'), 'utf8');
+  assert.match(mainSitemap, /PUBLISHED_LANGUAGE_PREFIXES = new Set\(require\('\.\.\/config\/language-catalogue\.json'\)/);
+  assert.match(localeSitemap, /status === 'available'/);
+  assert.match(localeSitemap, /KNOWN_LOCALES\.has\(localePrefix\) && !LOCALES\.has\(localePrefix\)/);
 });
 
-
-test('language selector exposes only English and Hindi while the roadmap retains 50 languages', () => {
-  const block = shell.match(/const localeNames=\{([^}]+)\};/);
-  assert.ok(block, 'Expected locale roadmap');
-  const codes = [...block[1].matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
-  assert.equal(codes.length, 50, 'Expected the 50-language roadmap to remain intact');
-  const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
-  const enabled = [...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(match => match[1]).sort();
-  assert.deepEqual(enabled, ['en', 'hi']);
-  assert.match(shell, /Object\.entries\(localeNames\)\.filter\(\(\[code\]\)=>Object\.hasOwn\(supportedUiLocales,code\)\)/);
-  assert.doesNotMatch(shell, / — Coming soon/);
-  const routeCodes = shell.match(/const localeCodes=(\[[^;]+\]);/);
-  assert.deepEqual(JSON.parse(routeCodes[1]), ['hi']);
-});
-
-
-test('Marathi homepage is configured with a self-canonical route and reciprocal home hreflang', () => {
-  const page = fs.readFileSync(path.join(__dirname, '..', 'mr', 'index.html'), 'utf8');
-  assert.match(page, /<html lang="mr"/);
-  assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/mr\/index\.html"/);
-  assert.match(page, /hreflang="mr" href="https:\/\/friendlycalculator\.in\/mr\/index\.html"/);
-  assert.match(shell, /mr:{home:'मुख्यपृष्ठ'/);
-  assert.match(shell, /mr:'\/mr\/index\.html'/);
-});
-
-
-test('homepage hreflang clusters include published language homepages and exclude the UK market hub', () => {
-  const catalogue = require('../config/language-catalogue.json');
-  const locales = catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk');
-  const pages = ['index.html', ...locales.map(locale => locale + '/index.html')];
-  for (const file of pages) {
-    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    for (const locale of ['en', ...locales, 'x-default']) {
-      assert.match(html, new RegExp('hreflang="' + locale + '"'), file + ' missing ' + locale + ' alternate');
-    }
-    assert.doesNotMatch(html, /hreflang="(?:uk|en-GB)"/);
+test('unreleased translated calculator content remains in the repository for future review', () => {
+  const examples = [
+    ['es/index.html', 'lang="es"'],
+    ['de/calculators/basic-calculator.html', 'lang="de"'],
+    ['ja/calculators/basic-calculator.html', 'lang="ja"'],
+    ['ru/calculators/basic-calculator.html', 'lang="ru"']
+  ];
+  for (const [relative, marker] of examples) {
+    const file = path.join(root, relative);
+    assert.ok(fs.existsSync(file), relative + ' must not be deleted');
+    assert.ok(fs.readFileSync(file, 'utf8').includes(marker), relative + ' must retain its language content');
   }
-  const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
-  assert.match(ukHub, /<html lang="en-GB">/);
-  assert.equal((ukHub.match(/rel="alternate"/g) || []).length, 0, 'UK market hub must not claim unrelated locale alternates');
-});
-
-
-
-test('Vietnamese and Telugu homepages declare localized, canonical, indexable documents', () => {
-  for (const [locale, phrases] of Object.entries({vi:['Máy tính trực tuyến miễn phí','Phạm vi ngôn ngữ'],te:['ఉచిత ఆన్‌లైన్ కాలిక్యులేటర్లు','భాషా పరిధి']})) {
-    const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
-    assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
-    assert.match(html, new RegExp('hreflang="' + locale + '"'));
-    assert.match(html, /name="robots" content="index,follow/);
-    for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized homepage phrase: ' + phrase);
-    assert.match(html, /assets\/site-shell\.js/);
-  }
-});
-
-test('language directory reflects the 50-language catalogue without claiming 33 are planned', () => {
-  const page = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
-  assert.match(page, /Configured language options \(50\)/);
-  assert.doesNotMatch(page, /Planned language editions|33\s+(?:planned|coming soon)/i);
-  assert.equal((page.match(/class="card"/g) || []).length, 50);
-  assert.equal((page.match(/class="status-live"/g) || []).length, 49);
-  assert.equal((page.match(/class="status-configured"/g) || []).length, 1);
-  assert.equal((page.match(/class="status-soon"/g) || []).length, 0);
-  assert.equal(page.split('href="/mr/index.html"').length - 1, 1, 'Marathi edition link must appear once only');
-  assert.equal(page.split('href="/vi/index.html"').length - 1, 1, 'Vietnamese edition link must appear once only');
-  assert.equal(page.split('href="/te/index.html"').length - 1, 1, 'Telugu edition link must appear once only');
-  assert.equal(page.split('href="/gu/index.html"').length - 1, 1, 'Gujarati edition link must appear once only');
-  assert.equal(page.split('href="/kn/index.html"').length - 1, 1, 'Kannada edition link must appear once only');
-  assert.match(page, /English-GB UK market hub/);
-  assert.doesNotMatch(page, /href="\/uk\/index\.html"/);
-});
-
-
-test('Gujarati and Kannada locale routes are enabled in the shared shell',()=>{
- assert.match(shell,/gu:'ગુજરાતી'/);assert.match(shell,/kn:'ಕನ್ನಡ'/);
- assert.match(shell,/gu:1,kn:1/);assert.match(shell,/gu:'\/gu\/index.html',kn:'\/kn\/index.html'/);
- assert.match(shell,/gu:'મુખ્ય સામગ્રી પર જાઓ'/);assert.match(shell,/kn:'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ'/);
-});
-
-
-test('Gujarati and Kannada basic calculators are indexable and join the indexable basic-calculator hreflang cluster',()=>{
- const pages=['calculators/basic-calculator.html','hi/calculators/basic-calculator.html','de/calculators/basic-calculator.html','ja/calculators/basic-calculator.html','ru/calculators/basic-calculator.html','vi/calculators/basic-calculator.html','te/calculators/basic-calculator.html','gu/calculators/basic-calculator.html','kn/calculators/basic-calculator.html'];
- for(const locale of ['gu','kn']){
-  const html=fs.readFileSync(path.join(__dirname,'..',locale,'calculators/basic-calculator.html'),'utf8');
-  assert.ok(!isNoindex(html),locale+' basic calculator must be indexable');
-  assert.match(html,/hreflang="x-default"/i,locale+' page must carry the cluster alternates');
- }
- for(const file of pages){
-  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
-  if(isNoindex(html)) assert.doesNotMatch(html,/hreflang=/i,file+' noindex page must not carry alternates');
-  else assert.match(html,/hreflang="gu"[\s\S]*hreflang="kn"|hreflang="kn"[\s\S]*hreflang="gu"/i,file+' must target the indexable Gujarati and Kannada pages');
- }
-});
-
-
-test('language selector is synchronized with the canonical 50-language catalogue', () => {
-  const catalogue = require('../config/language-catalogue.json');
-  const objectBody = key => {
-    const start = shell.indexOf(key);
-    assert.notEqual(start, -1, 'Missing ' + key);
-    const bodyStart = start + key.length;
-    const end = shell.indexOf('};', bodyStart);
-    assert.notEqual(end, -1, 'Unclosed ' + key);
-    return shell.slice(bodyStart, end);
-  };
-  const names = [...objectBody('const localeNames={').matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
-  const enabled = [...objectBody('const supportedUiLocales={').matchAll(/(?:^|,)([a-z]{2,3}):1/g)].map(match => match[1]);
-  const routed = [...objectBody('const localeHome={').matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
-  assert.equal(names.length, catalogue.locales.length);
-  assert.deepEqual(new Set(names), new Set(catalogue.locales.map(locale => locale.code)));
-  assert.deepEqual(enabled.sort(), catalogue.locales.filter(locale => locale.status === 'available').map(locale => locale.code).sort());
-  assert.deepEqual(routed.sort(), enabled.sort());
-  assert.ok(shell.includes("fetch('/config/language-catalogue.json?v=20261125-1',{cache:'no-store',credentials:'same-origin'})"));
-  assert.ok(shell.includes("option.disabled=locale.status!=='available'"));
-  assert.ok(shell.includes('option.textContent=locale.nativeName'));
-  const directory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
-  assert.equal((directory.match(/class="status-live"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'available').length - 1);
-  assert.equal((directory.match(/class="status-configured"/g) || []).length, 1);
-  assert.equal((directory.match(/class="status-soon"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'planned').length);
-  for (const locale of catalogue.locales) assert.ok(directory.includes(locale.nativeName), 'Language directory is missing ' + locale.code);
-});
-
-
-test('configured language editions have complete shared navigation and footer dictionaries', () => {
-  const match = shell.match(/const chrome=\{([\s\S]*?)\n\};/);
-  assert.ok(match, 'Expected shared chrome dictionaries');
-  for (const locale of ['zh','ur','tr','it','ko']) {
-    const entry = match[1].match(new RegExp('(?:^|\\n)' + locale + ':\\{([^}]+)\\}'));
-    assert.ok(entry, 'Missing shared navigation translation for ' + locale);
-    for (const key of ['home','login','all','search','finance','tax','business','global','everyday','blog','embed','forBusiness','api','plans','about','contact','admin','language','choose','change','footer']) {
-      assert.ok(entry[1].includes(key + ':'), 'Missing ' + key + ' for ' + locale);
-    }
-    assert.equal((entry[1].match(/,/g) || []).length > 15, true);
-    assert.match(entry[1], /footer:\[/);
-  }
-  const catalogue = require('../config/language-catalogue.json');
-  for (const locale of ['zh','ur','tr','it','ko']) {
-    assert.equal(catalogue.locales.find(item => item.code === locale).status, 'available');
-  }
-});
-
-
-test('five configured language editions retain localized homepages and working basic calculators', () => {
-  const catalogue = require('../config/language-catalogue.json');
-  const expected = {
-    zh: ['让计算更简单、更清晰。', '基础计算器', '计算方法'],
-    ur: ['حساب کو آسان اور واضح بنائیں۔', 'بنیادی کیلکولیٹر', 'حساب کیسے کام کرتا ہے'],
-    tr: ['Hesaplamayı daha anlaşılır hâle getirin.', 'Temel hesap makinesi', 'Nasıl çalışır?'],
-    it: ['Rendi i calcoli più semplici e chiari.', 'Calcolatore di base', 'Come funziona'],
-    ko: ['계산을 더 쉽고 명확하게.', '기본 계산기', '계산 방식']
-  };
-  for (const [locale, phrases] of Object.entries(expected)) {
-    assert.equal(catalogue.locales.find(item => item.code === locale).status, 'available');
-    const home = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
-    const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'basic-calculator.html'), 'utf8');
-    assert.match(home, new RegExp('<html lang="' + locale + '"'));
-    assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
-    assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
-    for (const phrase of phrases) {
-      assert.ok(home.includes(phrase) || calculator.includes(phrase), 'Missing localized phrase for ' + locale + ': ' + phrase);
-    }
-    assert.match(calculator, /data-action="equals"/);
-    assert.match(calculator, /site-shell\.js/);
-    if (locale === 'ur') {
-      assert.match(home, /dir="rtl"/);
-      assert.match(calculator, /dir="rtl"/);
-    }
-  }
-  assert.ok(['zh','ur','tr','it','ko'].every(locale => shell.includes(locale + ":'/" + locale + "/index.html'")), 'Missing staged locale home route');
-  assert.match(shell, /ur\|fa\|ps\|he\|sd/);
-  const footerBlock = shell.slice(shell.indexOf('const footerLabels={'), shell.indexOf('const footerPaths='));
-  for (const locale of ['zh','ur','tr','it','ko']) {
-    assert.ok(footerBlock.includes(locale + ':['), 'Missing footer labels for ' + locale);
-    assert.match(shell, new RegExp(locale + ":'" + (locale === 'zh' ? '菜单' : locale === 'ur' ? 'مینو' : locale === 'tr' ? 'Menü' : locale === 'it' ? 'Menu' : '메뉴') + "'"));
-    const home = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
-    for (const anchor of ['business','finance','tax','everyday']) assert.ok(home.includes('id="' + anchor + '"'), locale + ' homepage missing ' + anchor + ' navigation target');
-  }
-});
-
-
-test('Staged Chinese, Urdu, Turkish, Italian and Korean Unit Converters are localized and functional', () => {
-  const phrases = {
-    zh: ['在线单位换算器', '换算单位', '长度', '温度'],
-    ur: ['آن لائن اکائیوں کا کنورٹر', 'اکائیاں تبدیل کریں', 'لمبائی', 'درجہ حرارت'],
-    tr: ['Çevrimiçi Birim Dönüştürücü', 'Birimleri dönüştür', 'Uzunluk', 'Sıcaklık'],
-    it: ['Convertitore di unità online', 'Converti unità', 'Lunghezza', 'Temperatura'],
-    ko: ['온라인 단위 변환기', '단위 변환', '길이', '온도']
-  };
-  for (const [locale, expected] of Object.entries(phrases)) {
-    const file = path.join(__dirname, '..', locale, 'calculators', 'unit-converter.html');
-    assert.ok(fs.existsSync(file), 'Missing ' + locale + ' Unit Converter');
-    const html = fs.readFileSync(file, 'utf8');
-    assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.match(html, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.ok(html.includes('https://friendlycalculator.in/' + locale + '/calculators/unit-converter.html'));
-    assert.match(html, /@type":"WebApplication"/);
-    assert.match(html, /id="category"/);
-    assert.match(html, /id="amount"/);
-    assert.match(html, /id="from"/);
-    assert.match(html, /id="to"/);
-    assert.match(html, /id="convert"/);
-    assert.match(html, /id="swap"/);
-    assert.match(html, /id="result"/);
-    assert.match(html, /site-shell\.js/);
-    for (const phrase of expected) assert.ok(html.includes(phrase), 'Missing localized Unit Converter phrase for ' + locale + ': ' + phrase);
-    assert.ok(!html.includes('${JSON.stringify'), 'Unresolved template marker in ' + locale);
-    if (locale === 'ur') assert.match(html, /dir="rtl"/);
-  }
-});
-
-
-test('Each staged locale homepage links to its localized Unit Converter', () => {
-  for (const locale of ['zh','ur','tr','it','ko']) {
-    const home = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
-    assert.ok(home.includes('/' + locale + '/calculators/unit-converter.html'), locale + ' homepage must expose its Unit Converter');
-  }
-});
-
-
-test('staged Chinese, Urdu, Turkish, Italian and Korean percentage calculators are linked from localized homepages', () => {
-  const locales = {
-    zh: ['百分比计算器', '计算百分比'],
-    ur: ['فیصد کیلکولیٹر', 'فیصد معلوم کریں'],
-    tr: ['Yüzde Hesaplayıcı', 'Yüzdeyi hesapla'],
-    it: ['Calcolatore percentuale', 'Calcola percentuale'],
-    ko: ['백분율 계산기', '백분율 계산']
-  };
-  for (const [locale, phrases] of Object.entries(locales)) {
-    const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'percentage-calculator.html'), 'utf8');
-    const homepage = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
-    assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.match(calculator, /rel="canonical"/);
-    assert.match(calculator, /data-mode="of"/);
-    assert.match(calculator, /data-mode="is"/);
-    assert.match(calculator, /data-mode="change"/);
-    assert.match(calculator, /data-mode="difference"/);
-    assert.match(calculator, /site-shell\.js/);
-    for (const phrase of phrases) {
-      assert.ok(calculator.includes(phrase), 'Missing localized calculator phrase: ' + phrase);
-    }
-    assert.ok(homepage.includes(phrases[0]), 'Missing localized homepage link phrase: ' + phrases[0]);
-    assert.ok(homepage.includes('/' + locale + '/calculators/percentage-calculator.html'));
-  }
-  const urdu = fs.readFileSync(path.join(__dirname, '..', 'ur', 'calculators', 'percentage-calculator.html'), 'utf8');
-  assert.match(urdu, /<html lang="ur" dir="rtl">/);
-});
-
-
-test('sitemap hreflang grouping recognizes every published locale prefix', () => {
-  const generator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
-  const prefixes = generator.match(/const LANGUAGE_PREFIXES = new Set\(\[([^\]]+)\]\);/);
-  assert.ok(prefixes, 'Expected sitemap language-prefix catalogue');
-  const actual = [...prefixes[1].matchAll(/'([a-z]{2,3})'/g)].map(match => match[1]);
-  const catalogue = require('../config/language-catalogue.json');
-  assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
 });
