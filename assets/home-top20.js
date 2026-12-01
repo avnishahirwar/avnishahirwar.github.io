@@ -226,7 +226,7 @@
     var host = doc.querySelector('[data-top20]');
     if (!host || host.getAttribute('data-ready')) return;
     host.setAttribute('data-ready', '1');
-    var tabs = el('div', {'class': 'top20-tabs', role: 'tablist', 'aria-label': 'Top 20 calculators in India'});
+    var tabs = el('div', {'class': 'top20-tabs', role: 'tablist', 'aria-label': 'Top 20 VIP calculators'});
     var panel = el('div', {'class': 'top20-panel', role: 'tabpanel', id: 'top20-panel'});
     host.appendChild(tabs); host.appendChild(panel);
     var current = null, buttons = {};
