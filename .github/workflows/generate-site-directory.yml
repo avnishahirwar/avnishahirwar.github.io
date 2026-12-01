@@ -63,7 +63,7 @@ jobs:
       - name: Test incomplete-calculator noindex policy
         run: node --test tests/noindex-incomplete-calculators.test.cjs
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/noindex-unreleased-locales.cjs && node scripts/noindex-incomplete-calculators.cjs && node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs && node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
@@ -79,7 +79,7 @@ jobs:
         with:
           node-version: 20
       - name: Apply English-Hindi release policy and hide incomplete calculator pages
-        run: node scripts/noindex-unreleased-locales.cjs && node scripts/noindex-incomplete-calculators.cjs
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs
       - name: Merge current search-index additions
         run: node scripts/merge-search-index.cjs
       - name: Generate the current canonical XML sitemap before building the directory
