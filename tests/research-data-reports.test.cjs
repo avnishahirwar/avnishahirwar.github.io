@@ -47,7 +47,7 @@ test('each report has unique canonical metadata, social preview and shared site 
     assert.match(html, /<meta name="twitter:card" content="summary_large_image"/i);
     assert.match(html, /<link rel="stylesheet" href="\/assets\/site-shell\.css"/i);
     assert.match(html, /<link rel="stylesheet" href="\/research\/research\.css"/i);
-    assert.match(html, /<script defer src="\/assets\/site-shell\.js"><\/script>/i);
+    assert.match(html, /<script defer src="\/assets\/site-shell\.js(?:\?[^"]*)?"><\/script>/i);
     assert.match(html, /<a href="https?:\/\//i, relative + ' needs an external source citation');
     assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/i);
   }
