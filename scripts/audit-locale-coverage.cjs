@@ -6,8 +6,8 @@ const path = require('node:path');
 const languageCatalogue = require('../config/language-catalogue.json');
 
 const DEFAULT_LOCALES = languageCatalogue.locales
-  .map(locale => locale.code)
-  .filter(code => code !== languageCatalogue.defaultLocale);
+  .filter(locale => locale.status === 'available' && locale.code !== languageCatalogue.defaultLocale)
+  .map(locale => locale.code);
 const SKIP_DIRS = new Set([
   '.git', '.github', 'node_modules', 'vendor', 'dist', 'coverage',
   'artifacts', 'admin', 'avnish-ai', 'tests'
