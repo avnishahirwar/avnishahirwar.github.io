@@ -86,6 +86,16 @@ test('directory catalogue totals update repeatedly while preserving real categor
   assert.match(twice, /<strong>2 tools<\/strong>/);
 });
 
+test('English and Hindi directory SEO metadata reports the full searchable catalog total', () => {
+  const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
+  const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 4030, []);
+  const hindi = updateDirectoryCounters('<html lang="hi"><head><title>पुराना अंक</title><meta name="description" content="पुराना विवरण"></head><main></main></html>', 4030, []);
+  assert.match(english, /<title>4,030 Calculator Pages \| Friendly Calculator<\/title>/);
+  assert.match(english, /content="Search all 4,030 verified calculators:/);
+  assert.match(hindi, /<title>सभी 4,030 कैटलॉग कैलकुलेटर \| Friendly Calculator<\/title>/);
+  assert.match(hindi, /content="Friendly Calculator के पूरे 4,030 सत्यापित कैटलॉग कैलकुलेटर खोजें/);
+});
+
 test('English and Hindi directories expose every unique catalog route as a searchable calculator card', () => {
   const expected = new Set(publishedCalculatorEntries().map(entry => entry.url));
   assert.equal(expected.size, catalogueCount());
