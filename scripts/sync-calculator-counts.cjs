@@ -187,8 +187,8 @@ function updateDirectoryCounters(html, total, entries = publishedCalculatorEntri
   const hindi = /<html\b[^>]*\blang="hi"/i.test(html);
   const categoryLinkedCount = Math.max(0, total - additionalCount);
   const status = hindi
-    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज), साथ में वेबसाइट संसाधन।`
-    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages), plus website resources.`;
+    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज), साथ में वेबसाइट संसाधन। प्रत्येक कैलकुलेटर मार्ग एक अलग कैटलॉग कैलकुलेटर के रूप में केवल एक बार सूचीबद्ध है।`
+    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages), plus website resources. Each canonical route is listed once as a unique catalog calculator.`;
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
