@@ -47,6 +47,15 @@ test('all catalog-driven counts are synchronized and repeatable', () => {
   assert.equal(sync({check:true}).changed.length, 0);
 });
 
+test('About lists the same unified catalogue total, including international routes', () => {
+  const {total, entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  assert.match(about, new RegExp(`Available calculators \\(${total.toLocaleString('en-US')} tools\\)`));
+  const listed = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(match => match[1]);
+  const expected = new Set(entries.map(entry => entry.url));
+  assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
+});
+
 test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');

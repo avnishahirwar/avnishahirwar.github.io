@@ -86,12 +86,15 @@ function addUnlistedCatalogPages(html, entries) {
 }
 
 function updateAboutCatalogue(html, entries) {
-  const list = entries.filter(item => item.url.startsWith('/calculators/'))
+  // About is the human-facing catalogue summary, so include every canonical
+  // calculator route, including the international directory routes.
+  const list = entries
     .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
     .join('\n');
   const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
-  return html.replace(pattern, (_, heading) => heading + '<ol>\n' + list + '\n</ol>');
+  const heading = '<h2>Available calculators (' + entries.length.toLocaleString('en-US') + ' tools)</h2>\n';
+  return html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
 }
 
 function sectionCardCounts(html) {
