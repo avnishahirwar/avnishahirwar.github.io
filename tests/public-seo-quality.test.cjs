@@ -29,8 +29,8 @@ test('priority public pages expose descriptive social preview image alternative 
   ];
   for (const page of pages) {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
-    assert.match(html, /<meta\\s+property="og:image:alt"\\s+content="Friendly Calculator — online calculators and practical tools"/i, page + ' has Open Graph image alt text');
-    assert.match(html, /<meta\\s+name="twitter:image:alt"\\s+content="Friendly Calculator — online calculators and practical tools"/i, page + ' has Twitter image alt text');
+    assert.match(html, /<meta\s+property="og:image:alt"\s+content="Friendly Calculator — online calculators and practical tools"/i, page + ' has Open Graph image alt text');
+    assert.match(html, /<meta\s+name="twitter:image:alt"\s+content="Friendly Calculator — online calculators and practical tools"/i, page + ' has Twitter image alt text');
   }
 });
 
