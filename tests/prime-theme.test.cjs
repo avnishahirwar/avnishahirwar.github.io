@@ -61,6 +61,15 @@ test('directory defers offscreen category rendering while retaining crawlable ca
 });
 
 
+
+test('Lighthouse rejects hosted previews whose critical assets redirect to production', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.match(workflow, /preview_shell_css_final=.*assets\/site-shell\.css\?fc-preview=1/);
+  assert.match(workflow, /preview_brand_image_final=.*friendly-calculator-brand-illustration\.svg\?fc-preview=1/);
+  assert.match(workflow, /Hosted preview stylesheet redirected away from its branch host/);
+  assert.match(workflow, /Hosted preview LCP image redirected away from its branch host/);
+});
+
 test('Lighthouse uses the explicit QA query when testing hosted preview deployments', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
   assert.match(workflow, /candidate\/\?fc-preview=1/);
