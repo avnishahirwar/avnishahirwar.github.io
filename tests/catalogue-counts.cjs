@@ -11,7 +11,12 @@ module.exports = function getCatalogueCounts(root) {
   const assignments = require('../config/site-directory-category-assignments.json');
   const canonicalCalculatorUrls = [...new Set(assignments.categories.flatMap(category => category.urls || []))].sort();
   const qualityPassUrls = [];
-  const expectedSearchIndexUrls = canonicalCalculatorUrls;
+  const searchableInternationalPaths = [
+    '/international/vat-calculator.html',
+    '/international/uk-student-loan-calculator.html',
+    '/international/us-home-affordability-calculator.html'
+  ];
+  const expectedSearchIndexUrls = [...new Set([...canonicalCalculatorUrls, ...searchableInternationalPaths])].sort();
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
   const coreCalculatorUrls = [...new Set(sections.flatMap(s => [...s[2].matchAll(/<a class="card" href="(\/calculators\/[^"]+)"/g)].map(m => m[1])))].sort();
