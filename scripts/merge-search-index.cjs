@@ -16,7 +16,9 @@ const CHECK = process.argv.includes('--check');
 const {publishedCalculatorEntries} = require('./sync-calculator-counts.cjs');
 
 const current = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
-if (!Array.isArray(current)) throw new Error('Expected calculator-search-index.json to be a JSON array');
+const additionsPath = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
+const additions = fs.existsSync(additionsPath) ? JSON.parse(fs.readFileSync(additionsPath, 'utf8')) : [];
+if (!Array.isArray(current) || !Array.isArray(additions)) throw new Error('Expected calculator search-index files to be JSON arrays');
 
 const entries = publishedCalculatorEntries();
 const urls = entries.map(item => item.url);
@@ -35,7 +37,7 @@ const internationalPaths = [
   '/international/uk-student-loan-calculator.html',
   '/international/us-home-affordability-calculator.html'
 ];
-const preservedInternational = internationalPaths.map(url => current.find(item => item && item.url === url)).filter(Boolean);
+const preservedInternational = internationalPaths.map(url => [...current, ...additions].find(item => item && item.url === url)).filter(Boolean);
 const salaryBreakup = {
   name: 'Salary Breakup Calculator India',
   url: '/calculators/salary-breakup-calculator.html',
