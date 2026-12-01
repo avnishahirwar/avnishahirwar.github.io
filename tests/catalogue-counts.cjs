@@ -9,16 +9,12 @@ module.exports = function getCatalogueCounts(root) {
   const qualityPassUrls = fs.readdirSync(path.join(root, 'calculators')).filter(name => name.endsWith('.html') &&
     fs.readFileSync(path.join(root, 'calculators', name), 'utf8').includes('data-quality-pass="thin"')).map(name => '/calculators/' + name);
   const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls])].sort();
-  const searchableInternationalPaths = [
-    '/international/vat-calculator.html',
-    '/international/uk-student-loan-calculator.html',
-    '/international/us-home-affordability-calculator.html'
-  ];
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const searchIndexAdditions = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index-additions.json'), 'utf8'));
   const expectedSearchIndexUrls = [...new Set([
-    ...canonicalCalculatorUrls,
-    ...searchableInternationalPaths.filter(pathname =>
-      sitemapUrls.some(url => new URL(url).pathname === pathname))
-  ])].sort();
+    ...searchIndex,
+    ...searchIndexAdditions
+  ].map(item => item.url).filter(url => typeof url === 'string' && url.startsWith('/')))].sort();
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
   const coreCalculatorUrls = [...new Set(sections.flatMap(s => [...s[2].matchAll(/<a class="card" href="(\/calculators\/[^"]+)"/g)].map(m => m[1])))].sort();
