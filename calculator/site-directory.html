@@ -4062,7 +4062,7 @@ if(!input||!categoryFilter||!status)return;
 const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/,'')}catch{return card.getAttribute('href')||''}};
 const groupLabels=new Map();
-groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading?.textContent||group.id||'Other calculators').replace(/\s+/g,' ').trim();groupLabels.set(group.id,label);if(!categoryFilter.querySelector('option[value="'+group.id+'"])){const option=document.createElement('option');option.value=group.id;option.textContent=label;categoryFilter.appendChild(option);}});
+groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading?.textContent||group.id||'Other calculators').replace(/s+/g,' ').trim();groupLabels.set(group.id,label);if(![...categoryFilter.options].some(option=>option.value===group.id)){const option=document.createElement('option');option.value=group.id;option.textContent=label;categoryFilter.appendChild(option);}});
 cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-catalog-calculators');card.dataset.directoryCategory=group?.id||'resources';});
 function filter(){
  const query=normalize(input.value),category=categoryFilter.value,calculatorRoutes=new Set(),resourceRoutes=new Set();
