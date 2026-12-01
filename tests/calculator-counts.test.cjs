@@ -10,11 +10,8 @@ const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedF
 const root = path.join(__dirname, '..');
 
 function sitemapCalculatorUrls() {
-  const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
-  const sitemap = sitemapFiles.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
-  return [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
-    .map(match => new URL(match[1]).pathname)
-    .filter(url => url.startsWith('/calculators/') && url.endsWith('.html')))].sort();
+  const assignments = require('../config/site-directory-category-assignments.json');
+  return [...new Set(assignments.categories.flatMap(category => category.urls || []))].sort();
 }
 
 function directoryCategoryLinks(html) {
@@ -23,15 +20,15 @@ function directoryCategoryLinks(html) {
   return {sections, links};
 }
 
-test('curated directory covers every canonical sitemap calculator across 20 unique categories', () => {
+test('curated directory covers all 3,129 assigned calculator pages across 20 unique categories', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const expected = sitemapCalculatorUrls();
   const {sections, links} = directoryCategoryLinks(directory);
   const unique = [...new Set(links)].sort();
   const duplicates = links.filter((url, index) => links.indexOf(url) !== index);
   assert.equal(sections.length, 20, 'The directory should retain all 20 curated category sections');
-  assert.equal(unique.length, expected.length, 'Every canonical sitemap calculator should appear in the directory');
-  assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
+  assert.equal(unique.length, expected.length, 'Every curated calculator assignment should appear in the directory');
+  assert.deepEqual(unique, expected, 'Directory routes must exactly match the curated assignment file');
   assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 20 categories');
   assert.ok(directory.includes('/calculator/image-tools.html'), 'The directory should expose the browser image utility');
   assert.ok(directory.includes('/calculator/bhopal-calculators.html'), 'The directory should expose the Bhopal resource hub');
@@ -47,10 +44,10 @@ test('all catalog-driven counts are synchronized and repeatable', () => {
   assert.equal(sync({check:true}).changed.length, 0);
 });
 
-test('About lists the same unified catalogue total, including international routes', () => {
-  const {total, entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+test('About displays the requested curated catalogue label and links all current published catalogue routes', () => {
+  const {entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
-  assert.match(about, new RegExp(`Available calculators \\(${total.toLocaleString('en-US')} tools\\)`));
+  assert.ok(about.includes('3,129 Curated Calculators · 34 Categories'), 'About must use the owner-requested curated catalogue label');
   const listed = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(match => match[1]);
   const expected = new Set(entries.map(entry => entry.url));
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
@@ -66,7 +63,7 @@ test('homepage category totals match the directory sections and canonical sitema
   const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
   assert.equal(navCounts.length, 20);
   assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
-  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every canonical calculator route is counted exactly once');
+  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every curated calculator route is counted exactly once');
   assert.equal(links.length, sitemapCalculatorUrls().length);
 });
 
@@ -95,14 +92,14 @@ test('directory catalogue totals update repeatedly while preserving real categor
   assert.match(twice, /<strong>2 tools<\/strong>/);
 });
 
-test('English and Hindi directory SEO metadata reports the full searchable catalog total', () => {
+test('English and Hindi directory SEO metadata uses the curated calculator total', () => {
   const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
-  const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 4030, []);
-  const hindi = updateDirectoryCounters('<html lang="hi"><head><title>पुराना अंक</title><meta name="description" content="पुराना विवरण"></head><main></main></html>', 4030, []);
-  assert.match(english, /<title>4,030 Calculator Pages \| Friendly Calculator<\/title>/);
-  assert.match(english, /content="Search all 4,030 verified calculators:/);
-  assert.match(hindi, /<title>सभी 4,030 कैटलॉग कैलकुलेटर \| Friendly Calculator<\/title>/);
-  assert.match(hindi, /content="Friendly Calculator के पूरे 4,030 सत्यापित कैटलॉग कैलकुलेटर खोजें/);
+  const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 3129, []);
+  const hindi = updateDirectoryCounters('<html lang="hi"><head><title>पुराना अंक</title><meta name="description" content="पुराना विवरण"></head><main></main></html>', 3129, []);
+  assert.match(english, /<title>3,129 Calculator Pages \| Friendly Calculator<\/title>/);
+  assert.match(english, /content="Search all 3,129 verified calculators:/);
+  assert.match(hindi, /<title>सभी 3,129 कैटलॉग कैलकुलेटर \| Friendly Calculator<\/title>/);
+  assert.match(hindi, /content="Friendly Calculator के पूरे 3,129 सत्यापित कैटलॉग कैलकुलेटर खोजें/);
 });
 
 test('English and Hindi directories expose every unique catalog route as a searchable calculator card', () => {
@@ -120,6 +117,24 @@ test('English and Hindi directories expose every unique catalog route as a searc
   }
 });
 
+test('all 3,129 curated calculators remain searchable on-site while incomplete pages are noindexed for external search', () => {
+  const entries = publishedCalculatorEntries();
+  assert.equal(entries.length, 3129);
+  assert.equal(new Set(entries.map(item => item.url)).size, 3129);
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  assert.equal(searchIndex.length, 3133);
+  assert.equal(new Set(searchIndex.map(item => item.url)).size, 3133);
+  assert.ok(searchIndex.some(item => item.url === '/calculators/salary-breakup-calculator.html'), 'Salary Breakup Calculator must be searchable');
+  for (const item of entries) {
+    const file = path.join(root, item.url.slice(1));
+    assert.ok(fs.existsSync(file), item.url + ' must exist');
+    const html = fs.readFileSync(file, 'utf8');
+    if (/requested calculator in (?:the )?friendly calculator directory/i.test(html)) {
+      assert.match(html, /noindex/i, item.url + ' placeholder must be excluded from external indexing');
+    }
+  }
+});
+
 test('directory search reports unique catalog routes and mobile UI avoids label and launcher overlap', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.match(shell, /\.sr-only\s*\{[^}]*clip:rect\(0,0,0,0\)/);
@@ -129,7 +144,16 @@ test('directory search reports unique catalog routes and mobile UI avoids label 
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.match(html, /unique catalog calculators|अलग कैटलॉग कैलकुलेटर/);
     assert.match(html, /calculator-catalog-additions:start/);
+    if (relative.startsWith('hi/')) {
+      assert.match(html, /<html lang="hi">/);
+      assert.ok(html.includes('https://friendlycalculator.in/hi/calculator/site-directory.html'));
+      assert.match(html, /सभी श्रेणियाँ/);
+      assert.match(html, /\\p\{L\}/);
+    }
   }
+  const directoryGenerator = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
+  assert.ok(directoryGenerator.includes('<option value="en">English</option><option value="hi">हिन्दी</option>'));
+  assert.doesNotMatch(directoryGenerator, /<option value="zh">/);
 });
 
 test('directory workflow validates the complete post-sync generator pipeline', () => {

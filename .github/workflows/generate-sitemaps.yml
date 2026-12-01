@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: node scripts/noindex-incomplete-calculators.cjs
+      - run: node scripts/noindex-unreleased-locales.cjs
+      - run: node --test tests/noindex-unreleased-locales.test.cjs
       - run: node --check scripts/generate-sitemaps.cjs
       - run: node scripts/generate-sitemaps.cjs
       - run: node scripts/generate-sitemaps.cjs --check
@@ -42,6 +45,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Apply English-Hindi locale release policy
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs
       - name: Generate the existing all-pages sitemap
         run: node scripts/generate-sitemaps.cjs
       - name: Generate additive locale sitemap segments and index
@@ -50,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- 'sitemap*.xml'
+          git add -A -- '*.html' 'sitemap*.xml'
           if ! git diff --cached --quiet; then
             git commit -m "chore(seo): regenerate XML sitemaps"
             git push

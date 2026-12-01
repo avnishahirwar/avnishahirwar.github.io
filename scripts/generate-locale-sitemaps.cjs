@@ -11,7 +11,9 @@ const ROOT = process.cwd();
 const ORIGIN = 'https://friendlycalculator.in';
 const MAX_URLS = 50000;
 const MAX_BYTES = 50 * 1024 * 1024;
-const LOCALES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
+const LANGUAGE_CATALOGUE = require('../config/language-catalogue.json');
+const LOCALES = new Set(LANGUAGE_CATALOGUE.locales.filter(locale => locale.status === 'available' && locale.code !== LANGUAGE_CATALOGUE.defaultLocale).map(locale => locale.code));
+const KNOWN_LOCALES = new Set(LANGUAGE_CATALOGUE.locales.map(locale => locale.code));
 const EXCLUDED_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts']);
 const EXCLUDED_FILES = new Set(['404.html', 'offline.html']);
 const EXCLUDED_PATHS = new Set([
@@ -33,6 +35,8 @@ function walk(dir, files = []) {
     if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') &&
         !EXCLUDED_FILES.has(entry.name.toLowerCase())) {
       const relative = path.relative(ROOT, path.join(dir, entry.name)).split(path.sep).join('/');
+      const localePrefix = relative.split('/')[0];
+      if (KNOWN_LOCALES.has(localePrefix) && !LOCALES.has(localePrefix)) continue;
       if (!EXCLUDED_PATHS.has(relative)) files.push(relative);
     }
   }

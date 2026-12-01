@@ -41,7 +41,7 @@ try {
     if (!document.querySelector('header.fc-global-header')) {
       const header = document.createElement('header');
       header.className = 'fc-global-header fc-shell-failsafe';
-      header.innerHTML = '<div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/calculator/industry-calculators.html">Industry</a><a href="/calculator/manufacturing-calculators.html">Manufacturing</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Language"><option value="en">English</option><option value="zh">中文（普通话）</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="bn">বাংলা</option><option value="pt">Português</option><option value="id">Bahasa Indonesia</option><option value="ur">اردو</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="pcm">Naijá</option><option value="arz">مصري</option><option value="mr">मराठी</option><option value="vi">Tiếng Việt</option><option value="te">తెలుగు</option><option value="sw">Kiswahili</option><option value="ha">Harshen Hausa</option><option value="tr">Türkçe</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fil">Filipino</option><option value="ta">தமிழ்</option><option value="yue">粵語</option><option value="wuu">吴语</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="am">አማርኛ</option><option value="th">ไทย</option><option value="jv">Basa Jawa</option><option value="it">Italiano</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="yo">Yorùbá</option><option value="bho">भोजपुरी</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ml">മലയാളം</option><option value="or">ଓଡ଼ିଆ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="uk">Українська</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="so">Soomaali</option><option value="he">עברית</option><option value="my">မြန်မာ</option><option value="ro">Română</option><option value="sd">سنڌي</option></select></label></nav></div>';
+      header.innerHTML = '<div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/calculator/industry-calculators.html">Industry</a><a href="/calculator/manufacturing-calculators.html">Manufacturing</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></label></nav></div>';
       document.body.prepend(header);
     }
     // Normalize legacy page footers instead of appending a second footer.
@@ -69,7 +69,7 @@ try {
     inner.className='fc-global-footer-inner';
     const intro=document.createElement('div');
     intro.className='fc-footer-intro';
-    intro.innerHTML='<img class="fc-footer-mark" src="/assets/friendly-calculator-logo.svg" width="30" height="30" alt="Friendly Calculator logo"><strong>FRIENDLY CALCULATOR</strong><br><small>Practical tools for everyday calculations.</small>';
+    intro.innerHTML='<img class="fc-footer-mark" src="/assets/friendly-calculator-logo.svg" width="30" height="30" alt="Friendly Calculator logo"><strong>FRIENDLY CALCULATOR</strong><br><small>3,129 curated calculators · 34 categories.</small>';
     const nav=document.createElement('nav');
     nav.className='fc-global-footer-links';
     nav.setAttribute('aria-label','Footer navigation');
@@ -293,6 +293,7 @@ if(typeof window.gtag!=='function'){
 
 
 }
+if(['avnishahirwar.github.io','avnishahirwar.netlify.app'].includes(String(location.hostname||'').toLowerCase())){location.replace('https://friendlycalculator.in'+location.pathname+location.search+location.hash);}
 const p=location.pathname;
 // The locale prefix is authoritative for document language and writing direction.
 // This also repairs older localized templates that omitted or misstated lang/dir metadata.
@@ -308,7 +309,7 @@ const hi=p.startsWith('/hi/');
 // Keep category navigation inside the selected locale. A localized category card
 // links to its own anchor; on other localized pages it returns to that locale's hub.
 const locale=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
-const localeCodes=["zh", "hi", "es", "ar", "fr", "bn", "pt", "id", "ur", "ru", "de", "ja", "pcm", "arz", "mr", "vi", "te", "sw", "ha", "tr", "pa", "fil", "ta", "yue", "wuu", "fa", "ko", "am", "th", "jv", "it", "gu", "kn", "yo", "bho", "nl", "pl", "ml", "or", "ne", "si", "uk", "uz", "ps", "so", "he", "my", "ro", "sd"];
+const localeCodes=["hi"];
 if(localeCodes.includes(locale)){
   const categoryMap={
     '/calculator/finance-calculators.html':'finance',
@@ -413,16 +414,16 @@ if(main&&!document.querySelector('.fc-skip-link')){
   const skip=document.createElement('a');skip.className='fc-skip-link';skip.href='#fc-main-content';skip.textContent=shellSkipLabels[shellLocaleForSkip]||'Skip to main content';document.body.prepend(skip);
 }
 const h=document.createElement('header');h.className='fc-global-header';
-const localeNames={en:'English',zh:'中文（普通话）',hi:'हिन्दी',es:'Español',ar:'العربية',fr:'Français',bn:'বাংলা',pt:'Português',id:'Bahasa Indonesia',ur:'اردو',ru:'Русский',de:'Deutsch',ja:'日本語',pcm:'Naijá',arz:'مصري',mr:'मराठी',vi:'Tiếng Việt',te:'తెలుగు',sw:'Kiswahili',ha:'Harshen Hausa',tr:'Türkçe',pa:'ਪੰਜਾਬੀ',fil:'Filipino',ta:'தமிழ்',yue:'粵語',wuu:'吴语',fa:'فارسی',ko:'한국어',am:'አማርኛ',th:'ไทย',jv:'Basa Jawa',it:'Italiano',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',yo:'Yorùbá',bho:'भोजपुरी',nl:'Nederlands',pl:'Polski',ml:'മലയാളം',or:'ଓଡ଼ିଆ',ne:'नेपाली',si:'සිංහල',uk:'Українська',uz:'Oʻzbekcha',ps:'پښتو',so:'Soomaali',he:'עברית',my:'မြန်မာ',ro:'Română',sd:'سنڌي'};
+const localeNames={en:'English',hi:'हिन्दी'};
 const requestedUiLocale=new URLSearchParams(location.search).get('lang');
-const supportedUiLocales={en:1,zh:1,hi:1,es:1,ar:1,fr:1,bn:1,pt:1,id:1,ur:1,ru:1,de:1,ja:1,pcm:1,arz:1,mr:1,vi:1,te:1,sw:1,ha:1,tr:1,pa:1,fil:1,ta:1,yue:1,wuu:1,fa:1,ko:1,am:1,th:1,jv:1,it:1,gu:1,kn:1,yo:1,bho:1,nl:1,pl:1,ml:1,or:1,ne:1,si:1,uk:1,uz:1,ps:1,so:1,he:1,my:1,ro:1,sd:1};
+const supportedUiLocales={en:1,hi:1};
 const savedUiLocale=(()=>{try{return localStorage.getItem('fc-language-preference')||'';}catch(_){return '';}})();
 const browserUiLocale=(()=>{try{return (navigator.languages||[navigator.language||'']).map(value=>String(value).split('-')[0].toLowerCase()).find(value=>Object.hasOwn(supportedUiLocales,value))||'en';}catch(_){return 'en';}})();
 const preferredUiLocale=Object.hasOwn(supportedUiLocales,savedUiLocale)?savedUiLocale:browserUiLocale;
-const pathLocale=(/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\//.exec(p)||[])[1];
+const pathLocale=(/^\/(hi)\//.exec(p)||[])[1];
 const currentDocumentLocale=(document.documentElement.lang||'').toLowerCase().split('-')[0];
 const currentLocale=p==='/'?(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale):(Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale:(pathLocale||(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:'en')));
-const localeHome={en:'/',zh:'/zh/index.html',hi:'/hi/index.html',es:'/es/index.html',ar:'/ar/index.html',fr:'/fr/index.html',bn:'/bn/index.html',pt:'/pt/index.html',id:'/id/index.html',ur:'/ur/index.html',ru:'/ru/index.html',de:'/de/index.html',ja:'/ja/index.html',pcm:'/pcm/index.html',arz:'/arz/index.html',mr:'/mr/index.html',vi:'/vi/index.html',te:'/te/index.html',sw:'/sw/index.html',ha:'/ha/index.html',tr:'/tr/index.html',pa:'/pa/index.html',fil:'/fil/index.html',ta:'/ta/index.html',yue:'/yue/index.html',wuu:'/wuu/index.html',fa:'/fa/index.html',ko:'/ko/index.html',am:'/am/index.html',th:'/th/index.html',jv:'/jv/index.html',it:'/it/index.html',gu:'/gu/index.html',kn:'/kn/index.html',yo:'/yo/index.html',bho:'/bho/index.html',nl:'/nl/index.html',pl:'/pl/index.html',ml:'/ml/index.html',or:'/or/index.html',ne:'/ne/index.html',si:'/si/index.html',uk:'/uk/index.html',uz:'/uz/index.html',ps:'/ps/index.html',so:'/so/index.html',he:'/he/index.html',my:'/my/index.html',ro:'/ro/index.html',sd:'/sd/index.html'};
+const localeHome={en:'/',hi:'/hi/index.html'};
 // A saved visitor choice wins; otherwise use the browser's supported language.
 // Only the root entry point auto-selects a language; explicit page routes remain authoritative.
 if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash);
@@ -465,7 +466,7 @@ const links=[
   [nav.login,r+'dashboard.html']
 ];
 const globalCalculatorsUrl=currentLocale==='ja'||currentLocale==='ru'?'/'+currentLocale+'/international/':'/international/';
-const languageControl='<label class="fc-language-control"><span class="fc-language-label">'+nav.language+'</span><select id="fc-language-select" aria-label="'+nav.choose+'">'+Object.entries(localeNames).map(([code,name])=>'<option value="'+code+'"'+(Object.hasOwn(supportedUiLocales,code)?'':' disabled')+'>'+name+(Object.hasOwn(supportedUiLocales,code)?'':' — Coming soon')+'</option>').join('')+'</select></label>';
+const languageControl='<label class="fc-language-control"><span class="fc-language-label">'+nav.language+'</span><select id="fc-language-select" aria-label="'+nav.choose+'">'+Object.entries(localeNames).filter(([code])=>Object.hasOwn(supportedUiLocales,code)).map(([code,name])=>'<option value="'+code+'">'+name+'</option>').join('')+'</select></label>';
 const currencyNames={INR:'INR · Indian Rupee',USD:'USD · US Dollar',EUR:'EUR · Euro',GBP:'GBP · British Pound',AED:'AED · UAE Dirham',CAD:'CAD · Canadian Dollar',AUD:'AUD · Australian Dollar',JPY:'JPY · Japanese Yen',SGD:'SGD · Singapore Dollar',CHF:'CHF · Swiss Franc',CNY:'CNY · Chinese Yuan',NZD:'NZD · New Zealand Dollar',SAR:'SAR · Saudi Riyal',BRL:'BRL · Brazilian Real',MXN:'MXN · Mexican Peso',ZAR:'ZAR · South African Rand',BDT:'BDT · Bangladeshi Taka',PKR:'PKR · Pakistani Rupee',IDR:'IDR · Indonesian Rupiah',THB:'THB · Thai Baht',RUB:'RUB · Russian Ruble',TRY:'TRY · Turkish Lira',KRW:'KRW · South Korean Won',VND:'VND · Vietnamese Dong',PHP:'PHP · Philippine Peso',MYR:'MYR · Malaysian Ringgit',PLN:'PLN · Polish Zloty',SEK:'SEK · Swedish Krona',NOK:'NOK · Norwegian Krone',DKK:'DKK · Danish Krone',CZK:'CZK · Czech Koruna',HUF:'HUF · Hungarian Forint',ILS:'ILS · Israeli New Shekel',NGN:'NGN · Nigerian Naira',KES:'KES · Kenyan Shilling',EGP:'EGP · Egyptian Pound',QAR:'QAR · Qatari Riyal',KWD:'KWD · Kuwaiti Dinar',OMR:'OMR · Omani Rial',LKR:'LKR · Sri Lankan Rupee',NPR:'NPR · Nepalese Rupee',BHD:'BHD · Bahraini Dinar',CLP:'CLP · Chilean Peso',COP:'COP · Colombian Peso',ARS:'ARS · Argentine Peso',UAH:'UAH · Ukrainian Hryvnia',MAD:'MAD · Moroccan Dirham',RON:'RON · Romanian Leu',BGN:'BGN · Bulgarian Lev'};
 const currencyControl='<label class="fc-currency-control"><span class="fc-language-label">'+(currentLocale==='vi'?'Tiền tệ hiển thị':currentLocale==='te'?'ప్రదర్శన కరెన్సీ':currentLocale==='gu'?'પ્રદર્શિત ચલણ':currentLocale==='kn'?'ಪ್ರದರ್ಶನದ ಕರೆನ್ಸಿ':'Display currency')+'</span><select id="fc-currency-select" aria-label="'+(currentLocale==='vi'?'Tiền tệ hiển thị':currentLocale==='te'?'ప్రదర్శన కరెన్సీ':currentLocale==='gu'?'પ્રદર્શિત ચલણ':currentLocale==='kn'?'ಪ್ರದರ್ಶನದ ಕರೆನ್ಸಿ':'Display currency')+'">'+Object.entries(currencyNames).map(([code,name])=>'<option value="'+code+'">'+name+'</option>').join('')+'</select></label>';
 const formatLocales={'en-IN':'India · English (IN)','hi-IN':'India · हिन्दी','en-US':'United States · English','en-GB':'United Kingdom · English','en-CA':'Canada · English','en-AU':'Australia · English','de-DE':'Germany · Deutsch','fr-FR':'France · Français','es-ES':'Spain · Español','pt-BR':'Brazil · Português','ar-AE':'UAE · العربية','ar-SA':'Saudi Arabia · العربية','ja-JP':'Japan · 日本語','ru-RU':'Russia · Русский','id-ID':'Indonesia · Bahasa','bn-BD':'Bangladesh · বাংলা','ta-IN':'India · தமிழ்','zh-CN':'China · 中文','en-ZA':'South Africa · English','tr-TR':'Türkiye · Türkçe','ko-KR':'South Korea · 한국어','vi-VN':'Vietnam · Tiếng Việt','fil-PH':'Philippines · Filipino','ms-MY':'Malaysia · Bahasa Melayu','pl-PL':'Poland · Polski','sv-SE':'Sweden · Svenska','nb-NO':'Norway · Norsk','da-DK':'Denmark · Dansk','cs-CZ':'Czechia · Čeština','hu-HU':'Hungary · Magyar','he-IL':'Israel · עברית','en-NG':'Nigeria · English','en-KE':'Kenya · English','ar-EG':'Egypt · العربية','ar-QA':'Qatar · العربية','ar-KW':'Kuwait · العربية','ar-OM':'Oman · العربية','si-LK':'Sri Lanka · සිංහල','ne-NP':'Nepal · नेपाली','es-CL':'Chile · Español','es-CO':'Colombia · Español','es-AR':'Argentina · Español','uk-UA':'Ukraine · Українська','ro-RO':'Romania · Română','ar-BH':'Bahrain · العربية','ar-MA':'Morocco · العربية','es-MX':'Mexico · Español','en-PK':'Pakistan · English','en-SG':'Singapore · English','de-CH':'Switzerland · Deutsch','it-IT':'Italy · Italiano','nl-NL':'Netherlands · Nederlands','pt-PT':'Portugal · Português','en-IE':'Ireland · English','ur-PK':'Pakistan · اردو','pa-IN':'India · ਪੰਜਾਬੀ','gu-IN':'India · ગુજરાતી','mr-IN':'India · मराठी','te-IN':'India · తెలుగు','kn-IN':'India · ಕನ್ನಡ','ml-IN':'India · മലയാളം','or-IN':'India · ଓଡ଼ିଆ','as-IN':'India · অসমীয়া','sw-KE':'Kenya · Kiswahili','sw-TZ':'Tanzania · Kiswahili','ha-NG':'Nigeria · Hausa','yo-NG':'Nigeria · Yorùbá','ig-NG':'Nigeria · Igbo','am-ET':'Ethiopia · አማርኛ','om-ET':'Ethiopia · Afaan Oromoo','zu-ZA':'South Africa · isiZulu','af-ZA':'South Africa · Afrikaans','xh-ZA':'South Africa · isiXhosa','st-ZA':'South Africa · Sesotho','rw-RW':'Rwanda · Ikinyarwanda','so-SO':'Somalia · Soomaali','ku-TR':'Türkiye · Kurdî','fa-IR':'Iran · فارسی','ps-AF':'Afghanistan · پښتو','uz-UZ':'Uzbekistan · Oʻzbekcha','kk-KZ':'Kazakhstan · Қазақша','az-AZ':'Azerbaijan · Azərbaycanca','ka-GE':'Georgia · ქართული','hy-AM':'Armenia · Հայերեն','el-GR':'Greece · Ελληνικά','hr-HR':'Croatia · Hrvatski','sr-RS':'Serbia · Српски','sk-SK':'Slovakia · Slovenčina','sl-SI':'Slovenia · Slovenščina','fi-FI':'Finland · Suomi','is-IS':'Iceland · Íslenska','th-TH':'Thailand · ไทย','lo-LA':'Laos · ລາວ','km-KH':'Cambodia · ខ្មែរ','my-MM':'Myanmar · မြန်မာ','mn-MN':'Mongolia · Монгол','zh-TW':'Taiwan · 中文','zh-HK':'Hong Kong · 中文','fr-CA':'Canada · Français'};
@@ -746,7 +747,7 @@ const buildLocaleTarget=next=>{
   // Preserve the current page path when an equivalent translation exists.
   // Special English/Hindi pages use their established route aliases.
   // Locale-specific route aliases are not assumed; test the equivalent URL below.
-  const normalizedPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+  const normalizedPath=p.replace(/^\/(?:zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)(?=\/)/,'');
   if(next==='en')return normalizedPath==='/index.html'?'/':normalizedPath;
   if(normalizedPath==='/'||normalizedPath==='/index.html')return localeHome[next];
   return '/'+next+(normalizedPath.startsWith('/')?normalizedPath:'/'+normalizedPath);
@@ -759,7 +760,7 @@ if(languageSelect){
     try{localStorage.setItem('fc-language-preference',next);localStorage.setItem('fc-language-source','manual')}catch(_){}
     if(next===currentLocale)return;
     const target=buildLocaleTarget(next);
-    const englishPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+    const englishPath=p.replace(/^\/(?:zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)(?=\/)/,'');
     // Use GET for static hosts/CDNs that do not implement HEAD consistently.
     // Cancel the body as soon as headers arrive to avoid downloading the full page twice.
     const fallbackToEnglishPage=()=>{
@@ -785,16 +786,16 @@ fetch('/config/language-catalogue.json?v=20261125-1',{cache:'no-store',credentia
     if(!select)return;
     const fragment=document.createDocumentFragment();
     catalogue.locales.forEach(locale=>{
-      if(!locale||typeof locale.code!=='string'||typeof locale.nativeName!=='string')return;
+      if(!locale||!['en','hi'].includes(locale.code)||typeof locale.nativeName!=='string')return;
       const option=document.createElement('option');
       option.value=locale.code;
       option.textContent=locale.nativeName+(locale.status==='available'?'':' — Coming soon');
       option.disabled=locale.status!=='available';
       fragment.appendChild(option);
     });
-    if(fragment.childNodes.length!==catalogue.total)return;
+    if(!fragment.childNodes.length)return;
     select.replaceChildren(fragment);
-    select.value=currentLocale;
+    select.value=currentLocale==='hi'?'hi':'en';
   }).catch(()=>{});
 try{
   const notice=sessionStorage.getItem('fc-language-notice');

@@ -1,4 +1,4 @@
-name: Launch top calculators across all 50 languages
+name: Launch top calculators across released languages
 
 on:
   push:
@@ -29,14 +29,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Apply English-Hindi language release policy
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs && node --test tests/noindex-unreleased-locales.test.cjs
 
-      - name: Generate top 14 calculators across all 50 languages
+      - name: Generate top calculators across released languages
         run: python3 scripts/launch-top-calculators-all-locales.py --write
 
       - name: Ensure public social metadata is complete
         run: node scripts/repair-public-social-metadata.cjs --write
 
-      - name: Regenerate sitemaps for all locales
+      - name: Regenerate English and Hindi sitemaps
         run: |
           if [ -f scripts/generate-sitemaps.cjs ]; then node scripts/generate-sitemaps.cjs; fi
           if [ -f scripts/generate-locale-sitemaps.cjs ]; then node scripts/generate-locale-sitemaps.cjs; fi
@@ -50,8 +52,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- '*.html' 'sitemap*.xml'
           if ! git diff --cached --quiet; then
-            git commit -m "i18n: launch top 14 calculators across all 50 languages and update sitemaps"
+            git commit -m "i18n: update released English and Hindi calculators and sitemaps"
             git push
           else
-            echo "All 50 languages already have the top 14 calculators."
+            echo "All released languages already have the configured calculators."
           fi

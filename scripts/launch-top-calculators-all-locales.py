@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch the full core set of calculators (96+ calculators) across all 50 locales."""
+"""Launch the core calculator set across currently released locales only."""
 import html as html_mod
 import json
 import os
@@ -144,7 +144,7 @@ def main():
     write = "--write" in sys.argv
     with open(CATALOGUE_PATH, "r", encoding="utf-8") as fh:
         cat = json.load(fh)
-    locales = cat["locales"]
+    locales = [x for x in cat["locales"] if x.get("status") == "available"]
     all_codes = [x["code"] for x in locales]
     core_slugs = get_core_calculators()
 

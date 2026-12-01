@@ -10,38 +10,45 @@ const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions
 const DIRECTORY_FILES = ['calculator/site-directory.html', 'hi/calculator/site-directory.html'];
 
 function publishedCalculatorEntries() {
+  const assignments = require('../config/site-directory-category-assignments.json');
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
   const additions = fs.existsSync(ADDITIONS_FILE) ? JSON.parse(fs.readFileSync(ADDITIONS_FILE, 'utf8')) : [];
-  const entries = new Map();
-  for (const item of [...index, ...additions]) {
-    const url = String(item.url || '');
-    if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
-    const absolute = path.resolve(ROOT, url.slice(1));
-    if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
-    const html = fs.readFileSync(absolute, 'utf8');
-    const noindex = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
-      /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
-    // Thin pages set to noindex by scripts/adsense-quality-pass.cjs stay in the public catalogue
-    // (search, directory, About, counts); only the sitemap and robots meta change.
-    if (noindex && !html.includes('data-quality-pass="thin"')) continue;
-    const canonicalTag = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i);
-    const canonicalHref = canonicalTag && canonicalTag[0].match(/\bhref\s*=\s*["']([^"']+)["']/i);
-    let canonicalPath = url;
-    if (canonicalHref) {
-      try {
-        const canonical = new URL(canonicalHref[1], 'https://friendlycalculator.in');
-        if (canonical.origin !== 'https://friendlycalculator.in' || canonical.search || canonical.hash) continue;
-        canonicalPath = canonical.pathname;
-      } catch {
-        continue;
+  const metadata = new Map([...index, ...additions].map(item => [item.url, item]));
+  const entries = [];
+  const seen = new Set();
+  for (const category of assignments.categories) {
+    for (const url of category.urls || []) {
+      if (seen.has(url)) throw new Error('Duplicate curated calculator route: ' + url);
+      seen.add(url);
+      if (!url.startsWith('/calculators/') || !url.endsWith('.html') ||
+          url.includes('?') || url.includes('#') || url.split('/').includes('..')) {
+        throw new Error('Invalid curated calculator route: ' + url);
       }
+      const absolute = path.resolve(ROOT, url.slice(1));
+      if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) {
+        throw new Error('Curated calculator page is missing: ' + url);
+      }
+      const html = fs.readFileSync(absolute, 'utf8');
+      const source = metadata.get(url) || {};
+      const titleTag = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
+      const name = String(source.name || titleTag.split('|')[0].replace(/\s+/g, ' ').trim() ||
+        path.basename(url, '.html').replace(/-/g, ' ')).replace(/&amp;/g, '&').trim();
+      const descriptionTag = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [])[0] || '';
+      const descriptionValue = descriptionTag.match(/\bcontent=["']([^"']*)["']/i);
+      const description = String(source.description || (descriptionValue && descriptionValue[1]) || name + ' calculator').replace(/\s+/g, ' ').trim();
+      const keywordsTag = (html.match(/<meta\b[^>]*\bname=["']keywords["'][^>]*>/i) || [])[0] || '';
+      const keywordsValue = keywordsTag.match(/\bcontent=["']([^"']*)["']/i);
+      entries.push({
+        name,
+        url,
+        category: String(category.title).replace(/&amp;/g, '&'),
+        keywords: String(source.keywords || (keywordsValue && keywordsValue[1]) || name.toLowerCase()),
+        description
+      });
     }
-    if (canonicalPath !== url) continue;
-    if (!entries.has(url)) entries.set(url, item);
   }
-  return [...entries.values()].sort((a, b) => String(a.name).localeCompare(String(b.name), 'en'));
+  return entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }
-
 function catalogueStats() {
   const entries = publishedCalculatorEntries();
   const urls = new Set(entries.map(item => item.url));
@@ -70,8 +77,8 @@ function addUnlistedCatalogPages(html, entries) {
   const hindi = /<html\b[^>]*\blang="hi"/i.test(base);
   const heading = hindi ? 'अन्य कैटलॉग कैलकुलेटर' : 'Additional catalog calculators';
   const intro = hindi
-    ? 'कैटलॉग के ये सत्यापित कैलकुलेटर ऊपर की विषय-श्रेणियों में शामिल नहीं हैं।'
-    : 'These verified catalog calculators are not listed in the category sections above.';
+    ? 'कैटलॉग के ये सत्यापित कैलकुलेटर ऊपर की विषय-श्रेणियों में शामिल नहीं हैं। प्रत्येक मार्ग एक अलग कैटलॉग कैलकुलेटर है और केवल एक बार सूचीबद्ध है।'
+    : 'These verified catalog calculators are not listed in the category sections above. Each canonical route is listed once as a unique catalog calculator.';
   const cards = missing.map(item => {
     const name = escapeHtml(item.name || item.url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' '));
     const description = escapeHtml(item.description || item.keywords || 'Open this verified calculator page.');
@@ -91,14 +98,14 @@ function updateAboutCatalogue(html, entries) {
   const list = entries
     .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
     .join('\n');
-  const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
+  const pattern = /(<h2>(?:Available calculators \([\d,]+ tools\)|3,129 Curated Calculators · 34 Categories)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
-  const heading = '<h2>Available calculators (' + entries.length.toLocaleString('en-US') + ' tools)</h2>\n';
+  const heading = '<h2>3,129 Curated Calculators · 34 Categories</h2>\n';
   html = html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
   const total = entries.length.toLocaleString('en-US');
   const core = entries.filter(item => String(item.url).startsWith('/calculators/')).length.toLocaleString('en-US');
   const international = (entries.length - entries.filter(item => String(item.url).startsWith('/calculators/')).length).toLocaleString('en-US');
-  const summary = `${core} public calculators in the core catalogue plus ${international} international calculator entries (${total} catalogue pages total)`;
+  const summary = '3,129 curated calculators across 34 categories';
   html = html.replace(/[\d,]+ public calculators in the core catalogue, including [\d,]+ distinct calculator routes in the curated directory, plus [\d,]+ international calculator entries/i, summary);
   html = html.replace(/[\d,]+ public calculators across the unified core and international catalogue/gi, summary);
   html = html.replace(/[\d,]+ public calculators across the unified catalogue/gi, summary);
@@ -153,7 +160,7 @@ const groups=[...document.querySelectorAll('.calculator-category,#additional-cat
 const index=document.getElementById('calculator-category-index');
 const no=document.getElementById('noResults');
 if(!input||!categoryFilter||!status)return;
-const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
 const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
 const groupLabels=new Map();
 groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\\s+/g,' ').trim();groupLabels.set(group.id,label);});
@@ -187,8 +194,8 @@ function updateDirectoryCounters(html, total, entries = publishedCalculatorEntri
   const hindi = /<html\b[^>]*\blang="hi"/i.test(html);
   const categoryLinkedCount = Math.max(0, total - additionalCount);
   const status = hindi
-    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज), साथ में वेबसाइट संसाधन।`
-    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages), plus website resources.`;
+    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज), साथ में वेबसाइट संसाधन। प्रत्येक कैलकुलेटर मार्ग एक अलग कैटलॉग कैलकुलेटर के रूप में केवल एक बार सूचीबद्ध है।`
+    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages), plus website resources. Each canonical route is listed once as a unique catalog calculator.`;
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
@@ -278,6 +285,84 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
   return html;
 }
 
+
+function buildHindiDirectory(englishHtml) {
+  let html = String(englishHtml || '');
+  if (!html.includes('<main') || !html.includes('calculator-category')) {
+    throw new Error('Cannot generate Hindi directory: English source directory is missing.');
+  }
+  html = html.replace('<html lang="en">', '<html lang="hi">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>कैलकुलेटर डायरेक्टरी | Friendly Calculator</title>');
+  html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="Friendly Calculator की हिंदी कैलकुलेटर डायरेक्टरी। वित्त, टैक्स, गणित, शिक्षा और रोज़मर्रा के कामों के कैलकुलेटर खोजें।">');
+  html = html.replace('<link rel="canonical" href="https://friendlycalculator.in/calculator/site-directory.html">', '<link rel="canonical" href="https://friendlycalculator.in/hi/calculator/site-directory.html">');
+  html = html.replace('<meta property="og:title" content="Calculator Directory | Friendly Calculator">', '<meta property="og:title" content="कैलकुलेटर डायरेक्टरी | Friendly Calculator">');
+  html = html.replace('<meta property="og:description" content="Browse the canonical English calculator pages listed in this directory.">', '<meta property="og:description" content="Friendly Calculator की हिंदी डायरेक्टरी में विषय के अनुसार कैलकुलेटर खोजें।">');
+  html = html.replace('<meta property="og:url" content="https://friendlycalculator.in/calculator/site-directory.html">', '<meta property="og:url" content="https://friendlycalculator.in/hi/calculator/site-directory.html">');
+  html = html.replace('<meta name="twitter:title" content="Calculator Directory | Friendly Calculator">', '<meta name="twitter:title" content="कैलकुलेटर डायरेक्टरी | Friendly Calculator">');
+  html = html.replace('<meta name="twitter:description" content="Browse the canonical English calculator pages listed in this directory.">', '<meta name="twitter:description" content="विषय के अनुसार कैलकुलेटर खोजें और सही टूल चुनें।">');
+  html = html.replaceAll('href="/calculator/site-directory.html"', 'href="/hi/calculator/site-directory.html"');
+  const labels = [
+    ['Savings, Investment &amp; Retirement','बचत, निवेश और रिटायरमेंट'],
+    ['Loans, EMI &amp; Credit','लोन, EMI और क्रेडिट'],
+    ['Insurance &amp; Protection','बीमा और सुरक्षा'],
+    ['Tax, Salary &amp; Payroll','टैक्स, सैलरी और पेरोल'],
+    ['Business, Sales &amp; Operations','व्यवसाय, बिक्री और संचालन'],
+    ['Mathematics, Numbers &amp; Statistics','गणित, संख्याएँ और सांख्यिकी'],
+    ['Astronomy &amp; Space','खगोल विज्ञान और अंतरिक्ष'],
+    ['Astrology &amp; Numerology','ज्योतिष और अंक ज्योतिष'],
+    ['Geometry, Measurement &amp; Construction','ज्यामिति, मापन और निर्माण'],
+    ['Date, Time &amp; Work','तारीख, समय और काम'],
+    ['Converters, Data &amp; Technology','कन्वर्टर, डेटा और टेक्नोलॉजी'],
+    ['Home, Travel &amp; Everyday Costs','घर, यात्रा और रोज़मर्रा के खर्च'],
+    ['Energy &amp; Sustainability','ऊर्जा और स्थिरता'],
+    ['Food &amp; Cooking','भोजन और कुकिंग'],
+    ['Education &amp; Academic Tools','शिक्षा और अकादमिक टूल'],
+    ['Health, Fitness &amp; Family','स्वास्थ्य, फिटनेस और परिवार'],
+    ['Agriculture &amp; Rural Finance','कृषि और ग्रामीण वित्त'],
+    ['Government Schemes &amp; Eligibility','सरकारी योजनाएँ और पात्रता'],
+    ['Career &amp; Salary Planning','करियर और सैलरी प्लानिंग'],
+    ['Biology &amp; Chemistry Calculators','जीवविज्ञान और रसायन विज्ञान के कैलकुलेटर']
+  ];
+  for (const [from, to] of labels) html = html.replaceAll(from, to);
+  const phrases = [
+    ['Friendly Calculator · Calculator directory','Friendly Calculator · कैलकुलेटर डायरेक्टरी'],
+    ['Browse by category','श्रेणी के अनुसार खोजें'],
+    ['Choose a category to jump directly to its calculators.','अपनी ज़रूरत के कैलकुलेटर देखने के लिए नीचे दी गई श्रेणी चुनें।'],
+    ['Explore the directory by topic. Each calculator page explains its inputs, formula, assumptions and limitations where applicable.','विषय के अनुसार कैलकुलेटर चुनें। हर टूल के पेज पर उसके इनपुट, फ़ॉर्मूला और ज़रूरी सीमाएँ पढ़ें।'],
+    ['Business &amp; developer services','व्यवसाय और डेवलपर सेवाएँ'],
+    ['About, trust &amp; policies','परिचय, भरोसा और नीतियाँ'],
+    ['Use the search box above to filter calculator links by name or topic.','ऊपर दिए गए सर्च बॉक्स में नाम या विषय लिखकर कैलकुलेटर खोजें।'],
+    ['Home</a>','होम</a>'],
+    ['About</a>','परिचय</a>'],
+    ['All Calculators</a>','सभी कैलकुलेटर</a>'],
+    ['Language</span>','भाषा</span>'],
+    ['Choose website language','वेबसाइट की भाषा चुनें']
+  ];
+  for (const [from, to] of phrases) html = html.replaceAll(from, to);
+  html = html.replace(/<h1>[\s\S]*?<\/h1>/i, '<h1>कैलकुलेटर डायरेक्टरी</h1>');
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  if (schemaMatch) {
+    const schema = JSON.parse(schemaMatch[1]);
+    const graph = schema['@graph'] || [];
+    const page = graph.find(item => item['@type'] === 'CollectionPage');
+    if (page) {
+      page.name = 'कैलकुलेटर डायरेक्टरी';
+      page.url = 'https://friendlycalculator.in/hi/calculator/site-directory.html';
+      page.inLanguage = 'hi';
+    }
+    const breadcrumbs = graph.find(item => item['@type'] === 'BreadcrumbList');
+    if (breadcrumbs && Array.isArray(breadcrumbs.itemListElement)) {
+      const last = breadcrumbs.itemListElement[breadcrumbs.itemListElement.length - 1];
+      if (last) {
+        last.name = 'कैलकुलेटर डायरेक्टरी';
+        last.item = 'https://friendlycalculator.in/hi/calculator/site-directory.html';
+      }
+    }
+    html = html.replace(schemaMatch[0], '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+  }
+  return html;
+}
+
 function transformedFiles() {
   const {total, core, international, entries} = catalogueStats();
   const result = new Map();
@@ -290,6 +375,11 @@ function transformedFiles() {
     const absolute = path.join(ROOT, relative);
     if (!fs.existsSync(absolute)) continue;
     let html = fs.readFileSync(absolute, 'utf8');
+    if (relative === 'hi/calculator/site-directory.html' && !html.trim()) {
+      const englishDirectory = result.get('calculator/site-directory.html');
+      if (!englishDirectory) throw new Error('English directory must be generated before the Hindi directory.');
+      html = buildHindiDirectory(englishDirectory);
+    }
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
     else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);

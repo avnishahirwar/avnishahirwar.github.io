@@ -1,79 +1,75 @@
 #!/usr/bin/env node
 'use strict';
+
 /**
- * Merge pending additions into assets/calculator-search-index.json.
- * The committed additions file is retained as source history; this script is
- * deterministic and idempotent, and only indexes calculator pages that exist.
+ * Build the browser's internal search index from the approved 3,129-route
+ * curated catalogue. A page-level noindex directive controls external search
+ * engines; it does not remove an otherwise curated tool from site navigation.
+ * Incomplete shells are separately noindexed by noindex-incomplete-calculators.cjs.
  * Usage: node scripts/merge-search-index.cjs [--check]
  */
 const fs = require('node:fs');
 const path = require('node:path');
-
 const ROOT = path.resolve(__dirname, '..');
 const INDEX = path.join(ROOT, 'assets', 'calculator-search-index.json');
-const ADDITIONS = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
 const CHECK = process.argv.includes('--check');
+const {publishedCalculatorEntries} = require('./sync-calculator-counts.cjs');
 
-const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
-const additions = JSON.parse(fs.readFileSync(ADDITIONS, 'utf8'));
+const current = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+const additionsPath = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
+const additions = fs.existsSync(additionsPath) ? JSON.parse(fs.readFileSync(additionsPath, 'utf8')) : [];
+if (!Array.isArray(current) || !Array.isArray(additions)) throw new Error('Expected calculator search-index files to be JSON arrays');
 
-if (!Array.isArray(index) || !Array.isArray(additions)) {
-  throw new Error('Expected both files to be JSON arrays');
+const entries = publishedCalculatorEntries();
+const urls = entries.map(item => item.url);
+if (entries.length !== 3129 || new Set(urls).size !== 3129) {
+  throw new Error('Expected exactly 3,129 unique curated calculator routes; found ' + entries.length);
 }
-
-const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean));
-const missingPages = [];
-let added = 0;
-let duplicateEntries = 0;
-
-for (const entry of additions) {
-  if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
-      typeof entry.url !== 'string' || !entry.url.startsWith('/calculators/') ||
-      !entry.url.endsWith('.html') || entry.url.includes('?') ||
-      entry.url.includes('#') || entry.url.split('/').includes('..')) {
-    throw new Error('Addition must have a valid calculator name and local /calculators/*.html URL');
-  }
-
-  if (existing.has(entry.url)) {
-    duplicateEntries += 1;
-    continue;
-  }
-
-  const page = path.resolve(ROOT, entry.url.slice(1));
-  const calculatorRoot = path.join(ROOT, 'calculators') + path.sep;
-  if (!page.startsWith(calculatorRoot) || !fs.existsSync(page) || !fs.statSync(page).isFile()) {
-    missingPages.push(entry.url);
-    continue;
-  }
-
-  index.push({
-    name: entry.name.trim(),
-    url: entry.url,
-    category: entry.category || 'Everyday Life',
-    keywords: entry.keywords || entry.name.toLowerCase(),
-    description: entry.description || ''
-  });
-  existing.add(entry.url);
-  added += 1;
-}
-
-if (missingPages.length) {
-  console.warn('Skipped ' + missingPages.length + ' addition(s) without a published HTML page: ' + missingPages.join(', '));
-}
-
-console.log(
-  'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
-  ' entries (added ' + added + ', already indexed ' + duplicateEntries +
-  ', missing page ' + missingPages.length + ')'
-);
-
+const curated = entries.map(item => ({
+  name: item.name,
+  url: item.url,
+  category: item.category || 'Everyday Life',
+  keywords: item.keywords || item.name.toLowerCase(),
+  description: item.description || item.name + ' calculator'
+}));
+const internationalDefinitions = [
+  {url: '/international/vat-calculator.html', name: 'VAT Calculator'},
+  {url: '/international/uk-student-loan-calculator.html', name: 'UK Student Loan Calculator'},
+  {url: '/international/us-home-affordability-calculator.html', name: 'US Home Affordability Calculator'}
+];
+const preservedInternational = internationalDefinitions.map(definition => {
+  const existing = [...current, ...additions].find(item => item && item.url === definition.url) || {};
+  const file = path.join(ROOT, definition.url.slice(1));
+  if (!fs.existsSync(file)) throw new Error('Missing supplementary international calculator: ' + definition.url);
+  const html = fs.readFileSync(file, 'utf8');
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || definition.name;
+  const descriptionTag = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [])[0] || '';
+  const description = descriptionTag.match(/\bcontent=["']([^"']*)["']/i);
+  const keywordsTag = (html.match(/<meta\b[^>]*\bname=["']keywords["'][^>]*>/i) || [])[0] || '';
+  const keywords = keywordsTag.match(/\bcontent=["']([^"']*)["']/i);
+  return {
+    name: definition.name,
+    url: definition.url,
+    category: existing.category || 'International Calculators',
+    keywords: existing.keywords || (keywords && keywords[1]) || definition.name.toLowerCase(),
+    description: existing.description || (description && description[1]) || title
+  };
+});
+const salaryBreakup = {
+  name: 'Salary Breakup Calculator India',
+  url: '/calculators/salary-breakup-calculator.html',
+  category: 'Tax, Salary & Payroll',
+  keywords: 'salary breakup calculator india in hand salary CTC basic HRA allowances PF gratuity deductions take home',
+  description: 'Calculate monthly salary breakup in India: basic pay, HRA, allowances, PF, gratuity, deductions, take-home salary and annual CTC with this free calculator.'
+};
+const supplementary = [...preservedInternational, salaryBreakup];
+const next = [...curated, ...supplementary].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const same = JSON.stringify(current) === JSON.stringify(next);
+console.log('calculator-search-index: ' + current.length + ' -> ' + next.length +
+  ' entries (' + curated.length + ' curated calculators plus ' + preservedInternational.length + ' selected international tools and one supplementary salary-breakup tool; ' +
+  (same ? 'already current' : 'rebuild required') + ')');
 if (CHECK) {
-  if (added === 0 && missingPages.length === 0) {
-    console.log('Search index is already up to date.');
-  }
-  process.exit(0);
-}
-
-if (added > 0) {
-  fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
+  if (!same) process.exitCode = 1;
+} else if (!same) {
+  fs.writeFileSync(INDEX, JSON.stringify(next, null, 2) + '\n');
 }
