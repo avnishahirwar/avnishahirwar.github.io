@@ -152,3 +152,16 @@ test('priority calculator pages expose valid breadcrumb structured-data trails',
     assert.equal(breadcrumb.itemListElement[2].name, label);
   }
 });
+
+
+test('calculator directory skips offscreen category layout while keeping links searchable and crawlable', () => {
+  const builder = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
+  assert.match(builder, /\.calculator-category\{content-visibility:auto;contain-intrinsic-size:auto var\(--fc-directory-section-size,1200px\)\}/);
+  assert.match(builder, /--fc-directory-section-size-mobile/);
+  assert.match(directory, /style="--fc-directory-section-size:/);
+  assert.ok(directory.includes('href="/calculators/basic-calculator.html"'));
+  assert.ok(directory.includes('id="siteSearch"'));
+  assert.ok(directory.includes('data-search="'));
+  assert.match(directory, /<section class="section calculator-category"/);
+});
+

@@ -37,6 +37,18 @@ test('Prime theme preserves responsive and reduced-motion behavior', () => {
   assert.match(theme, /prefers-reduced-motion:reduce/);
 });
 
+
+test('directory defers offscreen category rendering while retaining crawlable calculator links', () => {
+  const style = (directoryBuilder.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  assert.match(style, /\.calculator-category\{content-visibility:auto;contain-intrinsic-size:auto var\(--fc-directory-section-size,1200px\)\}/);
+  assert.match(style, /--fc-directory-section-size-mobile/);
+  assert.match(directoryBuilder, /style="--fc-directory-section-size:/);
+  assert.match(directory, /content-visibility:auto/);
+  assert.match(directory, /href="\/calculators\/basic-calculator\.html"/);
+  assert.match(directory, /id="siteSearch"/);
+  assert.match(directory, /data-search="/);
+});
+
 test('directory builder and published HTML include the measured LCP hero image preload', () => {
   const preload = '<link rel="preload" as="image" href="/assets/friendly-calculator-brand-illustration.svg" type="image/svg+xml" fetchpriority="high">';
   const head = directory.slice(0, directory.indexOf('</head>'));
@@ -48,3 +60,13 @@ test('directory builder and published HTML include the measured LCP hero image p
   assert.match(imageTag[0], /loading="eager"/);
   assert.match(imageTag[0], /decoding="async"/);
 });
+
+
+test('Lighthouse uses the explicit QA query when testing hosted preview deployments', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.match(workflow, /candidate\/\?fc-preview=1/);
+  assert.match(workflow, /candidate\/calculators\/income-tax-calculator\.html\?fc-preview=1/);
+  assert.match(workflow, /preview_query='\?fc-preview=1'/);
+  assert.match(workflow, /url="\$\{BASE_URL\}\$\{path\}\$\{preview_query\}"/);
+});
+
