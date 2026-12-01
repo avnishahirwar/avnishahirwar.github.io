@@ -10,38 +10,45 @@ const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions
 const DIRECTORY_FILES = ['calculator/site-directory.html', 'hi/calculator/site-directory.html'];
 
 function publishedCalculatorEntries() {
+  const assignments = require('../config/site-directory-category-assignments.json');
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
   const additions = fs.existsSync(ADDITIONS_FILE) ? JSON.parse(fs.readFileSync(ADDITIONS_FILE, 'utf8')) : [];
-  const entries = new Map();
-  for (const item of [...index, ...additions]) {
-    const url = String(item.url || '');
-    if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
-    const absolute = path.resolve(ROOT, url.slice(1));
-    if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
-    const html = fs.readFileSync(absolute, 'utf8');
-    const noindex = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
-      /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
-    // Every noindex page is excluded from the public catalogue, search directory and counts.
-    // Pages remain online and can be restored after their content is completed and reviewed.
-    if (noindex) continue;
-    const canonicalTag = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i);
-    const canonicalHref = canonicalTag && canonicalTag[0].match(/\bhref\s*=\s*["']([^"']+)["']/i);
-    let canonicalPath = url;
-    if (canonicalHref) {
-      try {
-        const canonical = new URL(canonicalHref[1], 'https://friendlycalculator.in');
-        if (canonical.origin !== 'https://friendlycalculator.in' || canonical.search || canonical.hash) continue;
-        canonicalPath = canonical.pathname;
-      } catch {
-        continue;
+  const metadata = new Map([...index, ...additions].map(item => [item.url, item]));
+  const entries = [];
+  const seen = new Set();
+  for (const category of assignments.categories) {
+    for (const url of category.urls || []) {
+      if (seen.has(url)) throw new Error('Duplicate curated calculator route: ' + url);
+      seen.add(url);
+      if (!url.startsWith('/calculators/') || !url.endsWith('.html') ||
+          url.includes('?') || url.includes('#') || url.split('/').includes('..')) {
+        throw new Error('Invalid curated calculator route: ' + url);
       }
+      const absolute = path.resolve(ROOT, url.slice(1));
+      if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) {
+        throw new Error('Curated calculator page is missing: ' + url);
+      }
+      const html = fs.readFileSync(absolute, 'utf8');
+      const source = metadata.get(url) || {};
+      const titleTag = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
+      const name = String(source.name || titleTag.split('|')[0].replace(/\s+/g, ' ').trim() ||
+        path.basename(url, '.html').replace(/-/g, ' ')).trim();
+      const descriptionTag = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [])[0] || '';
+      const descriptionValue = descriptionTag.match(/\bcontent=["']([^"']*)["']/i);
+      const description = String(source.description || (descriptionValue && descriptionValue[1]) || name + ' calculator').replace(/\s+/g, ' ').trim();
+      const keywordsTag = (html.match(/<meta\b[^>]*\bname=["']keywords["'][^>]*>/i) || [])[0] || '';
+      const keywordsValue = keywordsTag.match(/\bcontent=["']([^"']*)["']/i);
+      entries.push({
+        name,
+        url,
+        category: category.title,
+        keywords: String(source.keywords || (keywordsValue && keywordsValue[1]) || name.toLowerCase()),
+        description
+      });
     }
-    if (canonicalPath !== url) continue;
-    if (!entries.has(url)) entries.set(url, item);
   }
-  return [...entries.values()].sort((a, b) => String(a.name).localeCompare(String(b.name), 'en'));
+  return entries.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }
-
 function catalogueStats() {
   const entries = publishedCalculatorEntries();
   const urls = new Set(entries.map(item => item.url));
