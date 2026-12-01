@@ -14,7 +14,7 @@ module.exports = function getCatalogueCounts(root) {
   const internationalCalculatorUrls = [...new Set(sitemapUrls.map(url => new URL(url).pathname)
     .filter(url => url.startsWith('/international/') && url.endsWith('.html')))];
   const expectedSearchIndexUrls = [...new Set([...canonicalCalculatorUrls, ...internationalCalculatorUrls])].sort();
-  const expectedSearchIndexLength = searchIndex.length;
+  const expectedSearchIndexLength = searchIndex.length + searchIndexAdditions.length;
   const expectedSearchIndexUniqueUrlCount = new Set([...searchIndex, ...searchIndexAdditions]
     .map(item => item.url).filter(url => typeof url === 'string' && url.startsWith('/'))).size;
   const expectedCatalogueCount = expectedSearchIndexUrls.length;
