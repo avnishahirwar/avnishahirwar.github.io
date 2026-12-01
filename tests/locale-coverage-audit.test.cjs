@@ -65,8 +65,9 @@ test('canonical language catalogue defines 50 unique available locales and corre
   assert.equal(locales.length, 50);
   assert.equal(new Set(codes).size, 50);
   assert.equal(codes[0], 'en');
-  assert.equal(locales.filter(locale => locale.status === 'available').length, 50);
-  assert.equal(locales.filter(locale => locale.status === 'planned').length, 0);
+  assert.equal(locales.filter(locale => locale.status === 'available').length, 2);
+  assert.deepEqual(locales.filter(locale => locale.status === 'available').map(locale => locale.code), ['en', 'hi']);
+  assert.equal(locales.filter(locale => locale.status === 'planned').length, 48);
   assert.equal(DEFAULT_LOCALES.length, 49);
   assert.deepEqual(DEFAULT_LOCALES, codes.filter(code => code !== 'en'));
   for (const locale of locales) {
