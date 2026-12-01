@@ -10,11 +10,12 @@ test('load translator module', async () => {
   assert.equal(typeof api.tokenizeHtml, 'function');
 });
 
-test('catalogue keeps all 50 configured locales available and does not queue them for translation', async () => {
+test('catalogue releases English and Hindi while keeping 48 other locales in the review queue', async () => {
   const catalogue = require('../config/language-catalogue.json').locales;
   assert.equal(catalogue.length, 50);
-  assert.ok(catalogue.every(x => x.status === 'available'));
-  assert.deepEqual(await api.loadPlannedLocales(), []);
+  assert.deepEqual(catalogue.filter(x => x.status === 'available').map(x => x.code), ['en', 'hi']);
+  assert.equal(catalogue.filter(x => x.status === 'planned').length, 48);
+  assert.equal((await api.loadPlannedLocales()).length, 48);
   assert.ok(catalogue.some(x => x.direction === 'rtl'));
 });
 
