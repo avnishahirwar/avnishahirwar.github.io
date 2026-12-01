@@ -20734,6 +20734,13 @@
     "description": "Estimate residential SDLT with progressive bands and common surcharges."
   },
   {
+    "name": "UK Student Loan Calculator",
+    "url": "/international/uk-student-loan-calculator.html",
+    "category": "International Calculators",
+    "keywords": "uk student loan calculator",
+    "description": "Estimate UK Plan 1, Plan 2, Plan 4, Plan 5 and postgraduate student-loan repayments using HMRC 2026–27 thresholds."
+  },
+  {
     "name": "UK to US Shoe Size Converter",
     "url": "/calculators/uk-to-us-shoe-size-converter.html",
     "category": "Home, Travel & Everyday Costs",
@@ -20902,6 +20909,13 @@
     "description": "Estimate a simplified 401(k) balance with employee contributions and employer matching."
   },
   {
+    "name": "US Home Affordability Calculator",
+    "url": "/international/us-home-affordability-calculator.html",
+    "category": "International Calculators",
+    "keywords": "us home affordability calculator",
+    "description": "Estimate a US home price budget using monthly income, debts, down payment, mortgage rate, property tax, insurance and a debt-to-income assumption."
+  },
+  {
     "name": "US to EU Shoe Size Converter",
     "url": "/calculators/us-to-eu-shoe-size-converter.html",
     "category": "Home, Travel & Everyday Costs",
@@ -20977,6 +20991,13 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "variance calculator",
     "description": "Calculate variance calculator locally from values you provide. Results are educational estimates; review the stated assumptions."
+  },
+  {
+    "name": "VAT Calculator",
+    "url": "/international/vat-calculator.html",
+    "category": "International Calculators",
+    "keywords": "vat calculator",
+    "description": "Calculate VAT for international purchases. Add VAT to a net price or remove VAT from a VAT-inclusive total using your local tax rate and currency."
   },
   {
     "name": "Vector Magnitude Calculator",
