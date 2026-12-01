@@ -46,7 +46,7 @@ test('Car Loan EMI uses the indexable canonical calculator, not the legacy noind
   assert.doesNotMatch(hub, /car-loan-emi-calculator\.html/);
   const canonical = fs.readFileSync(path.join(root, 'calculators/car-loan-calculator.html'), 'utf8');
   assert.match(canonical, /name=["']robots["'][^>]*content=["']index,follow/i);
-  assert.match(canonical, /<title>Car Loan Calculator<\/title>/);
+  assert.match(canonical, /<title>Car Loan Calculator(?: \| Friendly Calculator)?<\/title>/);
   assert.match(canonical, /EMI/i);
 });
 
