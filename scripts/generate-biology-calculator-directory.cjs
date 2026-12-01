@@ -28,7 +28,7 @@ function isBiologyEntry(item) {
   const category = String(item.category || '').trim().toLowerCase();
   if (category === 'biology') return true;
   if (category !== 'biology & chemistry') return false;
-  const text = `${item.name || ''} ${item.keywords || ''} ${item.description || ''}`;
+  const text = `${item.name || ''} ${item.keywords || ''} ${item.description || ''}`.replace(/\bbiology\s*&\s*chemistry\b/gi, ' ');
   return MIXED_BIOLOGY_TERMS.test(text) || MIXED_BIOLOGY_EXCEPTIONS.has(item.name);
 }
 
@@ -112,7 +112,7 @@ function build() {
 </main><footer class="bio-wrap bio-footer"><a href="/calculator/site-directory.html">All calculators</a><a href="/calculator/methodology.html">Methodology</a><a href="/calculator/disclaimer.html">Disclaimer</a><a href="/calculator/contact.html">Contact</a><p>© Friendly Calculator</p></footer>
 <script>
 (()=>{'use strict';const input=document.getElementById('bio-search-input'),clear=document.getElementById('bio-search-clear'),status=document.getElementById('bio-search-status'),empty=document.getElementById('bio-search-empty'),groups=[...document.querySelectorAll('.bio-section')],items=[...document.querySelectorAll('.bio-tool')];function filter(){const q=input.value.trim().toLocaleLowerCase();let visible=0;for(const item of items){const match=!q||(item.dataset.search||'').includes(q);item.hidden=!match;if(match)visible++;}for(const group of groups){const has=[...group.querySelectorAll('.bio-tool')].some(item=>!item.hidden);group.hidden=!has;if(q&&has)group.open=true;}empty.style.display=q&&visible===0?'block':'none';const groupCount=groups.filter(group=>!group.hidden).length;status.textContent=q?(visible+' matching calculators across '+groupCount+' topic groups.'):'Browse by topic or search all '+items.length+' listed calculators.';}input.addEventListener('input',filter);clear.addEventListener('click',()=>{input.value='';filter();input.focus();});})();
-</script><script src="/assets/site-shell.js" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
+</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
 </body></html>\n`;
 }
 
