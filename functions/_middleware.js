@@ -148,8 +148,8 @@ export async function onRequest(context) {
     // enters the production GA4 property, without changing production HTML.
     const html = await response.text();
     const previewHtml = html
-      .replace(/<script\\s+async\\s+src=["']https:\\/\\/www\\.googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL["'][^>]*>\\s*<\\/script>/gi, '')
-      .replace(/<script\\b[^>]*>[\\s\\S]*?gtag\\(\\s*["']config["']\\s*,\\s*["']G-QVWQSEDRGL["']\\s*\\)\\s*;?[\\s\\S]*?<\\/script>/gi, '');
+      .replace(/<script\s+async\s+src=["']https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL["'][^>]*>\s*<\/script>/gi, '')
+      .replace(/<script\b[^>]*>[\s\S]*?gtag\(\s*["']config["']\s*,\s*["']G-QVWQSEDRGL["']\s*\)\s*;?[\s\S]*?<\/script>/gi, '');
     if (previewHtml === html) return response;
 
     const headers = new Headers(response.headers);
