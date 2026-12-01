@@ -94,7 +94,13 @@ function updateAboutCatalogue(html, entries) {
   const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
   const heading = '<h2>Available calculators (' + entries.length.toLocaleString('en-US') + ' tools)</h2>\n';
-  return html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
+  html = html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
+  const total = entries.length.toLocaleString('en-US');
+  html = html.replace(/[\d,]+ public calculators in the core catalogue, including [\d,]+ distinct calculator routes in the curated directory, plus [\d,]+ international calculator entries/i,
+    `${total} public calculators across the unified core and international catalogue`);
+  html = html.replace(/[\d,]+ public calculators in the curated directory; [\d,]+ core catalogue entries are indexed for search/i,
+    `${total} public calculators across the unified catalogue`);
+  return html;
 }
 
 function sectionCardCounts(html) {
