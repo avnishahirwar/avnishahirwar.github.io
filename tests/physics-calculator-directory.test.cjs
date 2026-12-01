@@ -49,9 +49,9 @@ test('supplemental routes are physics-related and unrelated general-math pages a
     const robots = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i)?.[0] || '';
     const manualNoindex = /\bnoindex\b/i.test(robots) && !html.includes('data-quality-pass="thin"');
     if (manualNoindex) {
-      assert.ok(!allDirectory.includes(\`href="\${url}"\`), \`\${url} remains excluded from the unified catalog while manually noindexed\`);
+      assert.ok(!allDirectory.includes(`href="${url}"`), `${url} remains excluded from the unified catalog while manually noindexed`);
     } else {
-      assert.ok(allDirectory.includes(\`href="\${url}"\`), \`\${url} should be linked from the unified catalog when indexable\`);
+      assert.ok(allDirectory.includes(`href="${url}"`), `${url} should be linked from the unified catalog when indexable`);
     }
   }
   for (const url of [
