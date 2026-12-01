@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const root = require('node:path').resolve(__dirname, '..');
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
-const { expectedSearchIndexLength } = catalogueCounts;
+const { expectedSearchIndexLength, expectedCatalogueCount } = catalogueCounts;
 
-test('Study Calculator is indexed, discoverable and uses the published catalogue count', () => {
+test('Study Calculator stays searchable while excluded from the indexable directory', () => {
   const index = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index.json', 'utf8'));
   const additions = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index-additions.json', 'utf8'));
   const combinedIndex = [...index, ...additions.filter(item => !index.some(existing => existing.url === item.url))];
@@ -15,10 +15,10 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   const home = fs.readFileSync(root + '/index.html', 'utf8');
   assert.equal(combinedIndex.length, expectedSearchIndexLength);
   assert.ok(combinedIndex.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
-  assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
-  assert.ok(home.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
-  assert.ok(home.includes('Total catalogue: ' + expectedSearchIndexLength.toLocaleString('en-US') + ' entries'));
-  assert.match(page, /name="robots" content="index,follow/);
+  assert.doesNotMatch(directory, /href="\/calculators\/study-calculator\.html"/);
+  assert.ok(home.includes('aria-label="Search all ' + expectedCatalogueCount.toLocaleString('en-US') + ' calculator entries by name or topic"'));
+  assert.ok(home.includes('Total catalogue: ' + expectedCatalogueCount.toLocaleString('en-US') + ' entries'));
+  assert.match(page, /name="robots" content="noindex,follow/);
   assert.match(page, /rel="canonical"/);
   assert.match(page, /EducationalApplication/);
 });

@@ -38,6 +38,13 @@ test('curated directory covers every canonical sitemap calculator across 20 uniq
   assert.ok(directory.includes('/calculator/insurance-calculators.html'), 'The directory should link the insurance category hub');
 });
 
+test('directory completeness guard adapts to sitemap curation while retaining a safety floor', () => {
+  const generator = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
+  assert.match(generator, /const minimumMathRoutes = Math\.max\(100, Math\.ceil\(routes\.length \* 0\.05\)\)/);
+  assert.match(generator, /math\.urls\.length < minimumMathRoutes/);
+  assert.match(generator, /thin noindex pages remain[\s\S]*?additional catalogue section/);
+});
+
 test('all catalog-driven counts are synchronized and repeatable', () => {
   const {total, files} = transformedFiles();
   assert.equal(total, catalogueCount());
@@ -139,7 +146,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validateStart >= 0 && generateStart > validateStart, 'workflow should define validate before generate');
   const validate = workflow.slice(validateStart, generateStart);
   assert.match(validate, /needs: generate/);
-  assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
+  assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-physics-calculator-directory.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
 });

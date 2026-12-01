@@ -43,6 +43,17 @@ test('physics directory covers Physics-tagged catalogue tools plus verified dire
 
 test('supplemental routes are physics-related and unrelated general-math pages are excluded', () => {
   for (const url of supplementalRoutes) assert.ok(urls.has(url), `missing verified physics route ${url}`);
+  const allDirectory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  for (const url of supplementalRoutes) {
+    const html = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
+    const robots = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i)?.[0] || '';
+    const manualNoindex = /\bnoindex\b/i.test(robots) && !html.includes('data-quality-pass="thin"');
+    if (manualNoindex) {
+      assert.ok(!allDirectory.includes(`href="${url}"`), `${url} remains excluded from the unified catalog while manually noindexed`);
+    } else {
+      assert.ok(allDirectory.includes(`href="${url}"`), `${url} should be linked from the unified catalog when indexable`);
+    }
+  }
   for (const url of [
     '/calculators/simplify-cube-root-calculator.html',
     '/calculators/compound-interest-calculator.html',

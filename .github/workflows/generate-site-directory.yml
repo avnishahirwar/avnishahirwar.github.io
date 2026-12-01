@@ -54,7 +54,7 @@ jobs:
         with:
           node-version: 20
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-physics-calculator-directory.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
@@ -77,10 +77,10 @@ jobs:
         run: node scripts/generate-human-sitemap.cjs
       - name: Rebuild the curated calculator directory from the canonical sitemap
         run: node scripts/build-site-directory.cjs
-      - name: Regenerate the physics subject directory from the curated catalogue
-        run: node scripts/generate-physics-calculator-directory.cjs
-      - name: Synchronize homepage and catalogue counters
+      - name: Synchronize homepage and catalogue counters and add unlisted catalogue routes
         run: node scripts/sync-calculator-counts.cjs
+      - name: Regenerate the physics subject directory after the unified directory is complete
+        run: node scripts/generate-physics-calculator-directory.cjs
       - name: Commit the regenerated directory when changed
         run: |
           git config user.name "github-actions[bot]"

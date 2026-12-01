@@ -9,16 +9,20 @@ module.exports = function getCatalogueCounts(root) {
   const qualityPassUrls = fs.readdirSync(path.join(root, 'calculators')).filter(name => name.endsWith('.html') &&
     fs.readFileSync(path.join(root, 'calculators', name), 'utf8').includes('data-quality-pass="thin"')).map(name => '/calculators/' + name);
   const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls])].sort();
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const searchIndexAdditions = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index-additions.json'), 'utf8'));
   const searchableInternationalPaths = [
     '/international/vat-calculator.html',
     '/international/uk-student-loan-calculator.html',
     '/international/us-home-affordability-calculator.html'
   ];
-  const expectedSearchIndexUrls = [...new Set([
-    ...canonicalCalculatorUrls,
-    ...searchableInternationalPaths.filter(pathname =>
-      sitemapUrls.some(url => new URL(url).pathname === pathname))
-  ])].sort();
+  const internationalCalculatorUrls = searchableInternationalPaths.filter(pathname =>
+    sitemapUrls.some(url => new URL(url).pathname === pathname));
+  const expectedSearchIndexUrls = [...new Set([...canonicalCalculatorUrls, ...internationalCalculatorUrls])].sort();
+  const expectedSearchIndexLength = searchIndex.length + searchIndexAdditions.length;
+  const expectedSearchIndexUniqueUrlCount = new Set([...searchIndex, ...searchIndexAdditions]
+    .map(item => item.url).filter(url => typeof url === 'string' && url.startsWith('/'))).size;
+  const expectedCatalogueCount = expectedSearchIndexUrls.length;
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
   const coreCalculatorUrls = [...new Set(sections.flatMap(s => [...s[2].matchAll(/<a class="card" href="(\/calculators\/[^"]+)"/g)].map(m => m[1])))].sort();
@@ -28,5 +32,5 @@ module.exports = function getCatalogueCounts(root) {
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
   const homepageCoreCalculatorCount = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0);
-  return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength: expectedSearchIndexUrls.length, coreCalculatorUrls, expectedCoreCalculatorCount: sitemapCalculatorUrls.length, biologyChemistryCount, homepageCoreCalculatorCount };
+  return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, expectedSearchIndexUniqueUrlCount, expectedCatalogueCount, coreCalculatorUrls, expectedCoreCalculatorCount: sitemapCalculatorUrls.length, biologyChemistryCount, homepageCoreCalculatorCount };
 };

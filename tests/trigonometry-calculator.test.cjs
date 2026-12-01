@@ -32,8 +32,8 @@ test('right-triangle solver validates acute angles and calculates both legs', ()
   assert.match(page, /a<=0\|\|a>=90/);
 });
 
-test('trigonometry calculator is discoverable in directory and search index', () => {
-  assert.match(directory, /href="\/calculators\/trig-calculator\.html"[^>]*><strong>Trigonometry Calculator<\/strong>/);
+test('trigonometry calculator remains searchable without being listed as indexable', () => {
+  assert.doesNotMatch(directory, /href="\/calculators\/trig-calculator\.html"/);
   const entry = searchIndex.find(item => item.url === '/calculators/trig-calculator.html');
   assert.ok(entry);
   assert.equal(entry.name, 'Trigonometry Calculator');
