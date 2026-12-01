@@ -70,6 +70,8 @@ jobs:
         run: node --test tests/mortgage-tools.test.cjs
       - name: Validate loan prepayment formula, example and RBI references
         run: node --test tests/loan-prepayment-content.test.cjs
+      - name: Validate loan and credit hub routes and duplicate policy
+        run: node --test tests/loan-credit-hub.test.cjs
       - name: Validate insurance premium calculator
         run: node --test tests/insurance-premium-calculator.test.cjs
       - name: Validate graphing calculator
