@@ -124,8 +124,8 @@ jobs:
               candidate="$(grep -Eo "https://deploy-preview-$PR_NUMBER--[a-z0-9-]+\\.netlify\\.app" <<<"$comments" | tail -n1 || true)"
             fi
             if [ -n "$candidate" ]; then
-              preview_root_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/" || true)"
-              preview_calculator_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/calculators/income-tax-calculator.html" || true)"
+              preview_root_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/?fc-preview=1" || true)"
+              preview_calculator_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/calculators/income-tax-calculator.html?fc-preview=1" || true)"
               case "$preview_root_final" in
                 "$candidate/"*) ;;
                 *)
@@ -140,8 +140,24 @@ jobs:
                   break
                   ;;
               esac
+              preview_shell_css_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/site-shell.css" || true)"
+              preview_brand_image_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/friendly-calculator-brand-illustration.svg" || true)"
+              case "$preview_shell_css_final" in
+                "$candidate/"*) ;;
+                *)
+                  echo "::warning::Hosted preview stylesheet redirected away from its branch host ($preview_shell_css_final); using the local PR checkout instead."
+                  break
+                  ;;
+              esac
+              case "$preview_brand_image_final" in
+                "$candidate/"*) ;;
+                *)
+                  echo "::warning::Hosted preview LCP image redirected away from its branch host ($preview_brand_image_final); using the local PR checkout instead."
+                  break
+                  ;;
+              esac
               html="$(curl -fsSL "$candidate/calculators/income-tax-calculator.html" || true)"
-              service_worker="$(curl -fsSL "$candidate/sw.js" || true)"
+              service_worker="$(curl -fsSL "$candidate/sw.js?fc-preview=1" || true)"
               if grep -q 'fc-calculator-reserved' <<<"$html" && grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" <<<"$service_worker" && grep -q "__fc_home_refresh" <<<"$service_worker"; then
                 base_url="$candidate"
                 echo "Using published pull-request preview: $base_url"
@@ -155,6 +171,7 @@ jobs:
           if [ -z "$base_url" ]; then
             echo "No hosted preview was published; starting a zero-cost local static preview of this PR checkout."
             python3 - <<'PY' >/tmp/fc-local-preview.log 2>&1 &
+          import gzip
           from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
           from pathlib import Path
           from urllib.parse import urlsplit, unquote
@@ -170,6 +187,24 @@ jobs:
                           self.send_response(301)
                           self.send_header("Location", location)
                           self.end_headers()
+                          return
+                  target = Path(self.translate_path(parsed.path))
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if target.is_file():
+                      content_type = self.guess_type(str(target))
+                      payload = target.read_bytes()
+                      accepts_gzip = "gzip" in self.headers.get("Accept-Encoding", "")
+                      compressible = content_type.startswith("text/") or content_type in ("application/javascript", "application/json", "image/svg+xml")
+                      if accepts_gzip and compressible:
+                          payload = gzip.compress(payload, compresslevel=6, mtime=0)
+                          self.send_response(200)
+                          self.send_header("Content-Type", content_type)
+                          self.send_header("Content-Encoding", "gzip")
+                          self.send_header("Vary", "Accept-Encoding")
+                          self.send_header("Content-Length", str(len(payload)))
+                          self.end_headers()
+                          self.wfile.write(payload)
                           return
                   super().do_GET()
 
@@ -207,7 +242,12 @@ jobs:
           mkdir -p lighthouse-results
           printf '| Page | Performance | Accessibility | Best Practices | SEO | LCP (s) | CLS | TBT (ms) |\n' >> "$GITHUB_STEP_SUMMARY"
           printf '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n' >> "$GITHUB_STEP_SUMMARY"
-          while IFS='|' read -r name url; do
+          preview_query=''
+          if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" && "$BASE_URL" != "http://127.0.0.1:4173" ]]; then
+            preview_query='?fc-preview=1'
+          fi
+          while IFS='|' read -r name path; do
+            url="${BASE_URL}${path}${preview_query}"
             echo "Auditing $url"
             npx --yes lighthouse@12 "$url" \
               --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
@@ -239,15 +279,15 @@ jobs:
             echo "CLS audit diagnostics ($name):"
             jq -r '{layout_shift_elements: .audits["layout-shift-elements"].details.items[:8], layout_shift_culprits: .audits["layout-shift-culprits"].details.items[:8], layout_shifts: .audits["layout-shifts"].details.items[:8]} | to_entries[] | .key as $key | (.value // [])[]? | "- " + $key + ": " + ((.node.selector // .node.snippet // .url // .reason // .summary // "diagnostic detail unavailable") | tostring)' "lighthouse-results/$name.json"
           done <<URLS
-          homepage|${BASE_URL}/
-          directory|${BASE_URL}/calculator/site-directory.html
-          gst-calculator|${BASE_URL}/calculators/gst-calculator.html
-          income-tax|${BASE_URL}/calculators/income-tax-calculator.html
-          salary-breakup|${BASE_URL}/calculators/salary-breakup-calculator.html
-          mortgage-calculator|${BASE_URL}/calculators/mortgage-calculator.html
-          hindi-home|${BASE_URL}/hi/index.html
-          international-home|${BASE_URL}/international/
-          legal-compliance|${BASE_URL}/calculator/legal-compliance.html
+          homepage|/
+          directory|/calculator/site-directory.html
+          gst-calculator|/calculators/gst-calculator.html
+          income-tax|/calculators/income-tax-calculator.html
+          salary-breakup|/calculators/salary-breakup-calculator.html
+          mortgage-calculator|/calculators/mortgage-calculator.html
+          hindi-home|/hi/index.html
+          international-home|/international/
+          legal-compliance|/calculator/legal-compliance.html
           URLS
 
           echo "" >> "$GITHUB_STEP_SUMMARY"
