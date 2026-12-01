@@ -100,3 +100,11 @@ test('Lighthouse rejects critical preview assets when their HTTP requests fail',
   assert.ok(workflow.includes("2>/dev/null)\" || preview_shell_css_final=''"));
   assert.ok(workflow.includes("2>/dev/null)\" || preview_brand_image_final=''"));
 });
+
+
+test('local Lighthouse preview removes production GA4 snippets before serving HTML', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.match(workflow, /if target\.suffix\.lower\(\) == "\.html":/);
+  assert.match(workflow, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL/);
+  assert.match(workflow, /gtag\(.*config.*G-QVWQSEDRGL/);
+});
