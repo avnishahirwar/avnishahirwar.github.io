@@ -96,7 +96,7 @@ function physicsEntries() {
   }
   for (const url of SUPPLEMENTAL_ROUTES) {
     const file = path.join(ROOT, url.slice(1));
-    if (!fs.existsSync(file)) throw new Error(\`Missing supplemental Physics destination: \${url}\`);
+    if (!fs.existsSync(file)) throw new Error(`Missing supplemental Physics destination: ${url}`);
     const html = fs.readFileSync(file, 'utf8');
     const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
     const robotsTag = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0])
@@ -108,12 +108,12 @@ function physicsEntries() {
     // They can still be listed in this focused subject directory, but cannot be
     // required to appear in the indexable all-calculator directory.
     if (!manualNoindex && (!anchor || !/\bphysics\b/i.test(anchor['data-search'] || ''))) {
-      throw new Error(\`Verified supplemental Physics entry is missing from the all-calculator directory: \${url}\`);
+      throw new Error(`Verified supplemental Physics entry is missing from the all-calculator directory: ${url}`);
     }
     if (byUrl.has(url)) continue;
     const metadata = pageMetadata(url);
     const name = metadata.name || url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' ');
-    const keywords = anchor?.['data-search'] || \`physics \${name} \${url}\`;
+    const keywords = anchor?.['data-search'] || `physics ${name} ${url}`;
     byUrl.set(url, {...metadata, name, url, category: 'Physics', keywords,
       section: classify({name, url, keywords, description: metadata.description})});
   }
