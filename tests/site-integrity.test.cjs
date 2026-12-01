@@ -1881,7 +1881,11 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -1914,7 +1918,11 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -1947,7 +1955,11 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -1980,7 +1992,11 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -2013,7 +2029,11 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -2046,7 +2066,11 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -2079,7 +2103,11 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -2109,7 +2137,11 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of the indexable directory: ' + route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'), 'indexable page appears in the directory: ' + route);
+    }
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
@@ -2124,7 +2156,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);if(/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)){assert.ok(!directory.includes('href="'+route+'"'),'noindex page stays out of the indexable directory: '+route);}else{assert.ok(directory.includes('href="'+route+'"'),'indexable page appears in the directory: '+route);}assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
  assert.equal(index.length, expectedSearchIndexLength);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
@@ -2156,8 +2188,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
