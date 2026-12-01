@@ -71,7 +71,7 @@ test('German remains planned and is not enabled in active language routing', () 
   const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
   assert.ok(supported);
   assert.doesNotMatch(supported[1], /de:1/);
-  assert.match(shell, /const pathLocale=\(\^\\\/\(hi\)\\\//);
+  assert.ok(shell.includes('const pathLocale=(/^\\/(hi)\\//.exec(p)||[])[1];'));
 });
 
 test('Japanese and Russian translated routes use hreflang only when their robots policy allows indexing',()=>{
