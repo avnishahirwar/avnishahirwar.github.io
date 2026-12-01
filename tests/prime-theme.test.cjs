@@ -86,3 +86,11 @@ test('Lighthouse probes critical hosted-preview assets at their actual unqueried
   assert.match(workflow, /Hosted preview stylesheet redirected away from its branch host/);
   assert.match(workflow, /Hosted preview LCP image redirected away from its branch host/);
 });
+
+test('local Lighthouse preview mirrors production text compression for fair LCP measurements', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.ok(workflow.includes('import gzip'));
+  assert.ok(workflow.includes('gzip.compress(payload, compresslevel=6, mtime=0)'));
+  assert.ok(workflow.includes('self.send_header("Content-Encoding", "gzip")'));
+  assert.ok(workflow.includes('self.send_header("Vary", "Accept-Encoding")'));
+});
