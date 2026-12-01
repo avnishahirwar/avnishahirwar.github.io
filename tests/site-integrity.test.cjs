@@ -2518,7 +2518,7 @@ test('calculator directory workflow validates search-index additions on pull req
   assert.match(pullRequestPaths,/assets\/calculator-search-index-additions\.json/,'PRs must validate additions-only directory changes before merge');
 });
 
-test('AI search crawlers remain discoverable while model-training crawlers stay disallowed', () => {
+test('AI search and model-training crawlers can access public pages while restricted paths stay blocked', () => {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
   const group = agent => {
     const start = robots.indexOf('User-agent: ' + agent + '\n');
@@ -2526,12 +2526,16 @@ test('AI search crawlers remain discoverable while model-training crawlers stay 
     const next = robots.indexOf('\nUser-agent:', start + 1);
     return robots.slice(start, next >= 0 ? next : robots.length);
   };
-  assert.match(group('OAI-SearchBot'), /Allow: \//);
-  assert.match(group('ChatGPT-User'), /Allow: \//);
-  assert.match(group('GPTBot'), /Disallow: \//);
-  assert.match(group('Google-Extended'), /Disallow: \//);
-  assert.doesNotMatch(group('GPTBot'), /Allow: \//);
-  assert.doesNotMatch(group('Google-Extended'), /Allow: \//);
+  for (const agent of ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Google-Extended']) {
+    assert.match(group(agent), /Allow: \//, agent + ' must be allowed on public pages');
+  }
+  for (const agent of ['GPTBot', 'Google-Extended']) {
+    const rules = group(agent);
+    assert.match(rules, /Disallow: \/calculator\/admin\.html/);
+    assert.match(rules, /Disallow: \/tests\//);
+    assert.match(rules, /Disallow: \/avnish-ai\//);
+    assert.match(rules, /Disallow: \/admin\//);
+  }
 });
 
 test('llms.txt accurately distinguishes salary conversion, salary breakup and UK SDLT scope', () => {
