@@ -140,8 +140,8 @@ jobs:
                   break
                   ;;
               esac
-              preview_shell_css_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/site-shell.css" || true)"
-              preview_brand_image_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/friendly-calculator-brand-illustration.svg" || true)"
+              preview_shell_css_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/site-shell.css" 2>/dev/null)" || preview_shell_css_final=''
+              preview_brand_image_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/friendly-calculator-brand-illustration.svg" 2>/dev/null)" || preview_brand_image_final=''
               case "$preview_shell_css_final" in
                 "$candidate/"*) ;;
                 *)
