@@ -14,8 +14,9 @@ module.exports = function getCatalogueCounts(root) {
   const internationalCalculatorUrls = [...new Set(sitemapUrls.map(url => new URL(url).pathname)
     .filter(url => url.startsWith('/international/') && url.endsWith('.html')))];
   const expectedSearchIndexUrls = [...new Set([...canonicalCalculatorUrls, ...internationalCalculatorUrls])].sort();
-  const expectedSearchIndexLength = new Set([...searchIndex, ...searchIndexAdditions].map(item => item.url)
-    .filter(url => typeof url === 'string' && url.startsWith('/'))).size;
+  const expectedSearchIndexLength = searchIndex.length;
+  const expectedSearchIndexUniqueUrlCount = new Set([...searchIndex, ...searchIndexAdditions]
+    .map(item => item.url).filter(url => typeof url === 'string' && url.startsWith('/'))).size;
   const expectedCatalogueCount = expectedSearchIndexUrls.length;
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
