@@ -10,7 +10,9 @@ const catalogue = require('../config/language-catalogue.json');
 
 function htmlFiles(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
+  const skipped = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts']);
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    if (entry.isDirectory() && (entry.name.startsWith('.') || skipped.has(entry.name))) continue;
     const absolute = path.join(dir, entry.name);
     if (entry.isDirectory()) htmlFiles(absolute, out);
     else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) out.push(absolute);
