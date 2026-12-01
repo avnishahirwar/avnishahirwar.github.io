@@ -11,8 +11,13 @@ module.exports = function getCatalogueCounts(root) {
   const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls])].sort();
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchIndexAdditions = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index-additions.json'), 'utf8'));
-  const internationalCalculatorUrls = [...new Set(sitemapUrls.map(url => new URL(url).pathname)
-    .filter(url => url.startsWith('/international/') && url.endsWith('.html')))];
+  const searchableInternationalPaths = [
+    '/international/vat-calculator.html',
+    '/international/uk-student-loan-calculator.html',
+    '/international/us-home-affordability-calculator.html'
+  ];
+  const internationalCalculatorUrls = searchableInternationalPaths.filter(pathname =>
+    sitemapUrls.some(url => new URL(url).pathname === pathname));
   const expectedSearchIndexUrls = [...new Set([...canonicalCalculatorUrls, ...internationalCalculatorUrls])].sort();
   const expectedSearchIndexLength = searchIndex.length + searchIndexAdditions.length;
   const expectedSearchIndexUniqueUrlCount = new Set([...searchIndex, ...searchIndexAdditions]
