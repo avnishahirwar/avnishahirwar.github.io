@@ -139,44 +139,38 @@ function updateDirectorySearch(html, statusText, hindi) {
   const script = `(function(){
 'use strict';
 const input=document.getElementById('siteSearch');
+const categoryFilter=document.getElementById('categoryFilter');
 const status=document.getElementById('searchStatus');
 const cards=[...document.querySelectorAll('a[data-search][href]')];
 const groups=[...document.querySelectorAll('.calculator-category,#additional-catalog-calculators')];
 const index=document.getElementById('calculator-category-index');
 const no=document.getElementById('noResults');
-if(!input||!status)return;
+if(!input||!categoryFilter||!status)return;
 const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
+const groupLabels=new Map();
+groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading?.textContent||group.id||'Other calculators').replace(/\\s+/g,' ').trim();groupLabels.set(group.id,label);if(!categoryFilter.querySelector('option[value="'+group.id+'"])){const option=document.createElement('option');option.value=group.id;option.textContent=label;categoryFilter.appendChild(option);}});
+cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-catalog-calculators');card.dataset.directoryCategory=group?.id||'resources';});
 function filter(){
- const query=normalize(input.value),calculatorRoutes=new Set(),resourceRoutes=new Set();
+ const query=normalize(input.value),category=categoryFilter.value,calculatorRoutes=new Set(),resourceRoutes=new Set();
  for(const card of cards){
-  const matches=!query||normalize((card.textContent||'')+' '+(card.dataset.search||'')).includes(query);
-  card.hidden=!matches;
-  if(matches&&query){
-   const path=routeFor(card);
-   if(card.dataset.type==='calculator'||/^\\/(?:calculators|international)\\//.test(path))calculatorRoutes.add(path);
-   else resourceRoutes.add(path);
-  }
+  const matchesText=!query||normalize((card.textContent||'')+' '+(card.dataset.search||'')).includes(query);
+  const matchesCategory=!category||card.dataset.directoryCategory===category;
+  const matches=matchesText&&matchesCategory; card.hidden=!matches;
+  if(matches&&(query||category)){const path=routeFor(card);if(card.dataset.type==='calculator'||/^\\/(?:calculators|international)\\//.test(path))calculatorRoutes.add(path);else resourceRoutes.add(path);}
  }
- for(const group of groups){
-  const visible=[...group.querySelectorAll('a.card[data-search]')].some(card=>!card.hidden);
-  group.hidden=!!query&&!visible;
- }
- if(index)index.hidden=!!query;
- const calculatorMatches=calculatorRoutes.size,resourceMatches=resourceRoutes.size;
- if(no)no.style.display=query&&calculatorMatches+resourceMatches===0?'block':'none';
- status.textContent=query
-  ? '${hindi ? "मिले" : "Found"} '+calculatorMatches+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "unique catalog calculators"}'+(resourceMatches?' · '+resourceMatches+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.'
-  : ${JSON.stringify(statusText)};
+ for(const group of groups){const visible=[...group.querySelectorAll('a.card[data-search]')].some(card=>!card.hidden);group.hidden=!!(query||category)&&!visible;}
+ if(index)index.hidden=!!(query||category);
+ const total=calculatorRoutes.size+resourceRoutes.size;
+ if(no)no.style.display=(query||category)&&total===0?'block':'none';
+ if(!query&&!category){status.textContent=${JSON.stringify(statusText)};return;}
+ const categoryText=category?(groupLabels.get(category)||'selected category'):'all categories';
+ status.textContent='${hindi ? "मिले" : "Found"} '+calculatorRoutes.size+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "calculators"} in '+categoryText+(resourceRoutes.size?' · '+resourceRoutes.size+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.';
 }
-input.addEventListener('input',filter);
-input.addEventListener('search',filter);
-input.addEventListener('change',filter);
-filter();
+input.addEventListener('input',filter);input.addEventListener('search',filter);input.addEventListener('change',filter);categoryFilter.addEventListener('change',filter);filter();
 })();`;
   return html.slice(0, start) + '<script>' + script + '</script>' + html.slice(end + '</script>'.length);
 }
-
 function updateDirectoryCounters(html, total, entries = publishedCalculatorEntries()) {
   html = addUnlistedCatalogPages(html, entries);
   const counts = sectionCardCounts(html);
