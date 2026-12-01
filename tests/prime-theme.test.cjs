@@ -39,12 +39,12 @@ test('Prime theme preserves responsive and reduced-motion behavior', () => {
 
 
 test('directory defers offscreen category rendering while retaining crawlable calculator links', () => {
-  const style = (directoryBuilder.match(/<style>([\\s\\S]*?)<\\/style>/) || [])[1] || '';
-  assert.match(style, /\\.calculator-category\\{content-visibility:auto;contain-intrinsic-size:auto var\\(--fc-directory-section-size,1200px\\)\\}/);
+  const style = (directoryBuilder.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  assert.match(style, /\.calculator-category\{content-visibility:auto;contain-intrinsic-size:auto var\(--fc-directory-section-size,1200px\)\}/);
   assert.match(style, /--fc-directory-section-size-mobile/);
   assert.match(directoryBuilder, /style="--fc-directory-section-size:/);
   assert.match(directory, /content-visibility:auto/);
-  assert.match(directory, /href="\\/calculators\\/basic-calculator\\.html"/);
+  assert.match(directory, /href="\/calculators\/basic-calculator\.html"/);
   assert.match(directory, /id="siteSearch"/);
   assert.match(directory, /data-search="/);
 });
