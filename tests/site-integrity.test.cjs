@@ -2589,6 +2589,6 @@ test('all repaired Hindi calculator documents begin with a valid HTML doctype', 
   ];
   for (const relative of pages) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(html, /^<!doctype html>\\s*<html\\b/i, relative + ' must start with a valid HTML document prefix');
+    assert.match(html, /^<!doctype html>\s*<html\b/i, relative + ' must start with a valid HTML document prefix');
   }
 });
