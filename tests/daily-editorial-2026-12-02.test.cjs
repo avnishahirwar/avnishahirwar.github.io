@@ -53,7 +53,7 @@ test('credit utilization calculator is indexable, sourced, and validates non-neg
   assert.doesNotMatch(credit, /name="robots" content="noindex/i);
   assert.match(credit, /"@type":"WebApplication"/);
   assert.match(credit, /"@type":"FAQPage"/);
-  assert.match(credit, /current balance/);
+  assert.match(credit, /current outstanding balance/);
   assert.match(credit, /credit limit/);
   assert.match(credit, /cibil-score-products-brochure26\.pdf/);
   assert.match(credit, /2026-12-02-morning\.html/);
