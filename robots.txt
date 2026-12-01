@@ -57,7 +57,11 @@ Disallow: /admin/
 # allowed below. Public content is available to AI discovery and retrieval crawlers;
 # private, administrative, test, and internal AI paths remain restricted.
 User-agent: GPTBot
-Disallow: /
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
 
 User-agent: ClaudeBot
 Allow: /
@@ -88,7 +92,11 @@ Disallow: /avnish-ai/
 Disallow: /admin/
 
 User-agent: Google-Extended
-Disallow: /
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
 
 User-agent: Amazonbot
 Allow: /
