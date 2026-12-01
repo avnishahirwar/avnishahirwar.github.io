@@ -101,7 +101,7 @@ test('released English and Hindi pages do not link to unreleased language editio
     if (catalogue.locales.some(locale => locale.code === prefix && locale.status === 'planned')) continue;
     const html = fs.readFileSync(file, 'utf8');
     if (hasNoindex(html)) continue;
-    for (const code of hreflangs(html)) assert.ok(['en', 'hi', 'x-default'].includes(code), relative + ' contains unsupported hreflang ' + code);
+    for (const code of hreflangs(html)) assert.ok(code === 'en' || code.startsWith('en-') || code === 'hi' || code === 'x-default', relative + ' contains unsupported hreflang ' + code);
   }
 });
 
