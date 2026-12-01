@@ -228,6 +228,7 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
   }
   const formatted = total.toLocaleString('en-US');
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
+  html = html.replace(/(Browse\s+)[\d,]+(\s+free(?:\s+online)?\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(Search\s+all\s+)[\d,]+(\s+calculator\s+entries)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(All\s+\d+\s+categories\s+·\s+)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${core.toLocaleString('en-US')}${b}`);
   html = html.replace(/(Total\s+catalogue:\s*)[\d,]+(\s+(?:calculators|entries))/i, (_, a, b) => `${a}${formatted}${b}`);
