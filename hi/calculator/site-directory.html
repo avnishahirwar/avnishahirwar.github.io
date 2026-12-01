@@ -3945,7 +3945,7 @@ const groups=[...document.querySelectorAll('.calculator-category,#additional-cat
 const index=document.getElementById('calculator-category-index');
 const no=document.getElementById('noResults');
 if(!input||!categoryFilter||!status)return;
-const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/,'')}catch{return card.getAttribute('href')||''}};
 const groupLabels=new Map();
 groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\s+/g,' ').trim();groupLabels.set(group.id,label);});
