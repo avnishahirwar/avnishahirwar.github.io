@@ -39,6 +39,19 @@ test('native GST calculator skips the generic calculator bundle', () => {
   assert.ok(shell.includes("if(p.startsWith('/calculators/')&&!document.querySelector('[data-fc-native-calculator]')){"));
 });
 
+test('simple interest page includes a numeric worked example and uses shared host-gated analytics', () => {
+  const simple = fs.readFileSync(new URL('../calculators/simple-interest-calculator.html', 'file://' + __filename), 'utf8');
+  const shell = fs.readFileSync(new URL('../assets/site-shell.js', 'file://' + __filename), 'utf8');
+  assert.ok(simple.includes('<h2>Worked example</h2>'));
+  assert.ok(simple.includes('₹50,000 × 8 × 3 ÷ 100 = ₹12,000'));
+  assert.ok(simple.includes('₹50,000 + ₹12,000 = ₹62,000'));
+  assert.ok(simple.includes('/assets/site-shell.js'));
+  assert.ok(!simple.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'));
+  assert.ok(!simple.includes("gtag('config','G-QVWQSEDRGL')"));
+  assert.ok(shell.includes("isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes"));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost'));
+});
+
 test('calculator engine validates input and safely renders result text', () => {
   assert.match(source, /Number\.isFinite/);
   assert.match(source, /Please enter valid non-negative values/);
@@ -741,7 +754,7 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   assert.equal(searchIndex.length, expectedSearchIndexLength);
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(homepage.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
-  assert.ok(homepage.includes('Total catalogue: ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculators'));
+  assert.ok(homepage.includes('Total catalogue: ' + expectedSearchIndexLength.toLocaleString('en-US') + ' entries'));
   assert.match(contact, /secure enquiry form is on this Contact page/);
   assert.doesNotMatch(contact, /homepage enquiry form/);
 });
@@ -1360,4 +1373,51 @@ test('credit utilization page explains its formula, worked example and limits', 
   assert.equal(ratio(0, 100000), 0);
   assert.ok(ratio(125000, 100000) > 100);
   assert.ok(Number.isNaN(ratio(25000, 0)));
+});
+
+function parseLocalizedNumber(value) {
+  const formatter = new Intl.NumberFormat();
+  const parts = formatter.formatToParts(-12345.6);
+  const group = parts.find(part => part.type === 'group')?.value;
+  const decimal = parts.find(part => part.type === 'decimal')?.value || '.';
+  const minus = parts.find(part => part.type === 'minusSign')?.value || '-';
+  let normalized = String(value).trim();
+  if (group) normalized = normalized.split(group).join('');
+  if (decimal !== '.') normalized = normalized.split(decimal).join('.');
+  if (minus !== '-') normalized = normalized.split(minus).join('-');
+  const digitFormatter = new Intl.NumberFormat(undefined, { useGrouping: false });
+  for (let digit = 0; digit <= 9; digit++) {
+    const localizedDigit = digitFormatter.format(digit);
+    if (localizedDigit !== String(digit)) {
+      normalized = normalized.split(localizedDigit).join(String(digit));
+    }
+  }
+  return Number(normalized.replace(/[^0-9.eE+-]/g, ''));
+}
+
+test('e^x calculator evaluates the natural exponential and validates floating-point limits', () => {
+  const html = fs.readFileSync(new URL('../calculators/e-calculator-ex-e-raised-to-power-of-x.html', 'file://' + __filename), 'utf8');
+  const script = inlineScripts(html).find(item => item.includes('Math.exp(x)'));
+  assert.ok(script, 'e^x calculator uses the browser exponential function');
+  const dom = makeTestDom({ 'x-value': '1' });
+  vm.runInNewContext(script, { document: dom.document, Number, Math, Intl });
+  closeTo(parseLocalizedNumber(dom.get('result-value').textContent), Math.exp(1), 1e-10);
+  dom.get('x-value').value = '0';
+  dom.get('x-value').listeners.input();
+  closeTo(parseLocalizedNumber(dom.get('result-value').textContent), 1, 1e-12);
+  dom.get('x-value').value = '-1';
+  dom.get('x-value').listeners.input();
+  closeTo(parseLocalizedNumber(dom.get('result-value').textContent), Math.exp(-1), 1e-10);
+  dom.get('x-value').value = '710';
+  dom.get('x-value').listeners.input();
+  assert.equal(dom.get('result-value').textContent, '—');
+  assert.match(dom.get('result-status').textContent, /exceeds the supported floating-point range/i);
+  dom.get('x-value').value = '-746';
+  dom.get('x-value').listeners.input();
+  assert.equal(dom.get('result-value').textContent, '—');
+  assert.match(dom.get('result-status').textContent, /too small to represent/i);
+  dom.get('x-value').value = '';
+  dom.get('x-value').listeners.input();
+  assert.equal(dom.get('result-value').textContent, '—');
+  assert.match(dom.get('result-status').textContent, /enter a real number/i);
 });
