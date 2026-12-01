@@ -120,6 +120,18 @@ function sectionCardCounts(html) {
   return counts;
 }
 
+function ensureDirectoryControls(html, total, hindi) {
+  if (!/<section\b[^>]*class=["'][^"']*search-panel[^"']*["'][^>]*>[\s\S]*?<\/section>/i.test(html)) return html;
+  const searchLabel = hindi ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर नाम या विषय से खोजें` : `Search all ${total.toLocaleString('en-US')} catalog calculators by name or topic`;
+  const placeholder = hindi ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें…` : `Search all ${total.toLocaleString('en-US')} catalog calculators…`;
+  const filterLabel = hindi ? 'श्रेणी से फ़िल्टर करें' : 'Filter by category';
+  const status = hindi
+    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर और वेबसाइट संसाधन दिखाए जा रहे हैं।`
+    : 'Showing the complete calculator catalogue, plus website resources.';
+  const panel = `<section class="search-panel"><div class="directory-controls"><label for="siteSearch">${searchLabel}<input id="siteSearch" type="search" placeholder="${placeholder}" autocomplete="off"></label><label for="categoryFilter">${filterLabel}<select id="categoryFilter"><option value="">${hindi ? 'सभी श्रेणियाँ' : 'All categories'}</option></select></label></div><p id="searchStatus" role="status" aria-live="polite">${status}</p></section>`;
+  return html.replace(/<section\b[^>]*class=["'][^"']*search-panel[^"']*["'][^>]*>[\s\S]*?<\/section>/i, panel);
+}
+
 function updateDirectorySearch(html, statusText, hindi) {
   const start = html.lastIndexOf('<script>');
   const end = start < 0 ? -1 : html.indexOf('</script>', start);
@@ -198,6 +210,7 @@ function updateDirectoryCounters(html, total, entries = publishedCalculatorEntri
   html = html.replace(/<strong>Search\s+[\d,]+\s+calculators?\s+by\s+name[^<]*<\/strong>/i,
     `<strong>Search all ${total.toLocaleString('en-US')} catalog calculators by name or topic</strong>`);
   html = html.replace(/(<p\b[^>]*\bid="searchStatus"[^>]*>)[\s\S]*?(<\/p>)/i, `$1${status}$2`);
+  html = ensureDirectoryControls(html, total, hindi);
   html = updateDirectorySearch(html, status, hindi);
   html = html.replace(/(?:The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links\. Search by tool name or topic\.)/i,
     `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links. Search by tool name or topic.`);
