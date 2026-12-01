@@ -23,7 +23,7 @@ jobs:
       - name: Run locale release policy test
         run: node --test tests/noindex-unreleased-locales.test.cjs
       - name: Apply English-Hindi release policy before coverage reporting
-        run: node scripts/noindex-unreleased-locales.cjs
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs
       - name: Run locale coverage tests
         run: node --test tests/locale-coverage-audit.test.cjs
       - name: Generate public locale coverage report
