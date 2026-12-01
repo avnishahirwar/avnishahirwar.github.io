@@ -93,8 +93,7 @@ function processLocalePages(root = ROOT, locales = LANGUAGE_CATALOGUE.locales) {
     const prefix = relative.split('/')[0];
     if (unpublished.has(prefix)) continue;
     const original = fs.readFileSync(file, 'utf8');
-    if (hasNoindex(original)) continue;
-    const output = stripUnsupportedHreflang(original, root, false);
+    const output = stripUnsupportedHreflang(original, root, hasNoindex(original));
     if (output !== original) {
       fs.writeFileSync(file, output);
       stats.hreflangUpdated++;
