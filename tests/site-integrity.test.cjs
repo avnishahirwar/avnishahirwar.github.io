@@ -2563,3 +2563,21 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(shell, /isProductionAnalyticsHost/);
 });
 
+
+
+test('legacy calculator GA4 bootstraps only load on the Friendly Calculator production hostname', () => {
+  const pages = [
+    'calculators/income-tax-calculator.html',
+    'calculators/mortgage-calculator.html',
+    'calculators/gst-calculator.html',
+    'calculators/loan-emi-calculator.html',
+    'calculators/compound-interest-calculator.html',
+    'calculators/minutes-to-hours-calculator.html'
+  ];
+  for (const relative of pages) {
+    const html = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.ok(html.includes("['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())"), relative + ' must gate GA4 to the production host');
+    assert.ok(html.includes("fcGaScript.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'"), relative + ' must retain the GA4 tag on production');
+    assert.doesNotMatch(html, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"/i, relative + ' must not load GA4 unconditionally');
+  }
+});
