@@ -32,6 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <script>
+if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 gtag('js',new Date());
@@ -55,6 +56,8 @@ gtag('config','G-QVWQSEDRGL');
   if(document.readyState==='complete')schedule();
   else window.addEventListener('load',schedule,{once:true});
 })();
+
+}
 </script>
 <!-- AdSense auto ads are intentionally not loaded on this navigation/form/interactive-tool page. -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
