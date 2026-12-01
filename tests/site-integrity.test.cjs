@@ -325,7 +325,8 @@ test('GA4 records calculator actions and privacy-safe search metadata', () => {
 // The directory is the canonical, duplicate-free index of all sitemap calculator routes.
 test('calculator directory exposes its curated core catalogue and keeps business services separate', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
-  const links = [...directory.matchAll(/href="(\/calculators\/[^"]+)"/g)].map(m => m[1]);
+  const categorySections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
+  const links = categorySections.flatMap(section => [...section[2].matchAll(/href="(\/calculators\/[^"]+)"/g)].map(m => m[1]));
   const duplicateLinks = links.filter((url, index) => links.indexOf(url) !== index);
   assert.deepEqual(duplicateLinks, [], 'The directory must not repeat calculator routes across categories.');
   assert.equal(new Set(links).size, expectedCoreCalculatorCount);
@@ -872,7 +873,10 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchUrls = [...new Set(searchIndex.map(item => item.url))].sort();
   const sitemapCalc = [...new Set(urls.filter(url => /^https:\/\/friendlycalculator\.in\/calculators\//.test(url)).map(url => url.replace('https://friendlycalculator.in', '')))].sort();
-  const directoryLinks = new Set([...directory.matchAll(/href=["'](\/calculators\/[^"'#]+)["']/g)].map(m => m[1]));
+  const directoryLinks = new Set([...directory.matchAll(/href=["\'](\/calculators\/[^"\'#]+)["\']/g)].map(m => m[1]));
+  const searchableCards = [...directory.matchAll(/<a\b[^>]*>/g)].map(match => match[0])
+    .filter(anchor => /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
+  const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
   const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
@@ -881,6 +885,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
   assert.equal(searchIndex.length, expectedSearchIndexLength);
   assert.deepEqual(searchUrls, expectedSearchIndexUrls);
+  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
   // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
@@ -897,9 +902,9 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const globalHeader = shell.slice(shell.indexOf('const links=['), shell.indexOf('const languageControl='));
   assert.doesNotMatch(globalHeader, /nav\.search|Search Calculator/);
   assert.match(directory, /id="siteSearch"/);
-  assert.ok(directory.includes('The search catalogue contains ' + expectedSearchIndexLength.toLocaleString('en-US') + ' entries; this directory lists ' + sitemapCalc.length.toLocaleString('en-US') + ' canonical English calculator links, alongside business services and website information.'));
-  assert.match(directory, new RegExp('Search ' + expectedCoreCalculatorCount.toLocaleString('en-US') + ' calculators by name or topic'));
-  assert.ok(directory.includes('The search catalogue contains ' + expectedSearchIndexLength.toLocaleString('en-US') + ' entries; this directory lists ' + sitemapCalc.length.toLocaleString('en-US') + ' canonical English calculator links, alongside business services and website information.'));
+  assert.ok(directory.includes('This searchable directory includes all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
+  assert.match(directory, new RegExp('Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' catalog calculators'));
+  assert.ok(directory.includes('Showing all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' catalog calculators'));
   assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);

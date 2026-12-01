@@ -1911,3 +1911,14 @@ html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.f
   background:var(--fc-chrome-hover-bg,#d8bd82)!important;border-color:var(--fc-chrome-hover-border,#d8bd82)!important;color:var(--fc-chrome-link-hover,#101c2c)!important;
 }
 @media(max-width:760px){html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link{min-height:42px!important}}
+
+
+/* Keep assistive-only labels available to screen readers without taking up search-field space. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* Prevent the search icon and input from exceeding the available width on narrow screens. */
+.searchbar{width:100%;min-width:0}
+.searchbar input{flex:1 1 0%;width:0;min-width:0}
+/* On phones the help control follows the page content instead of covering calculator cards. */
+@media(max-width:600px){
+  #fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;max-width:calc(100% - 24px);min-height:38px;margin:12px 12px 14px auto;padding:7px 10px;font-size:12px;box-shadow:none;z-index:auto}
+}

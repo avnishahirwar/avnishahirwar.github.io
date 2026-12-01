@@ -75,10 +75,11 @@ test('daily guides and e^x calculator use the shared production-host analytics g
 test('homepage and directory explain their different catalogue scopes', () => {
   const home = read('index.html');
   const directory = read('calculator/site-directory.html');
+  const total = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
   assert.ok(home.includes('Total catalogue: ') && home.includes(' entries.'));
-  assert.ok(directory.includes('The search catalogue contains '));
-  assert.ok(directory.includes(' entries; this directory lists '));
-  assert.ok(directory.includes(' canonical English calculator links, alongside business services and website information.'));
+  assert.ok(directory.includes(`This searchable directory includes all ${total.toLocaleString('en-US')} verified calculator pages in the catalog:`));
+  assert.ok(directory.includes(`Showing all ${total.toLocaleString('en-US')} catalog calculators`));
+  assert.ok(directory.includes('category-listed pages plus'));
   assert.ok(!directory.includes('Browse the complete Friendly Calculator catalogue by topic.'));
 });
 

@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {catalogueCount, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
+const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
 const root = path.join(__dirname, '..');
 
 function sitemapCalculatorUrls() {
@@ -86,3 +86,29 @@ test('directory catalogue totals update repeatedly while preserving real categor
   assert.match(twice, /<strong>2 tools<\/strong>/);
 });
 
+test('English and Hindi directories expose every unique catalog route as a searchable calculator card', () => {
+  const expected = new Set(publishedCalculatorEntries().map(entry => entry.url));
+  assert.equal(expected.size, catalogueCount());
+  for (const relative of ['calculator/site-directory.html', 'hi/calculator/site-directory.html']) {
+    const html = fs.readFileSync(path.join(root, relative), 'utf8');
+    const linked = directoryRoutes(html);
+    const missing = [...expected].filter(url => !linked.has(url));
+    assert.deepEqual(missing, [], `${relative} is missing catalog routes`);
+    const searchableHtml = [...html.matchAll(/<a\b[^>]*>/g)].map(match => match[0])
+      .filter(anchor => /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor)).join('\n');
+    const searchable = directoryRoutes(searchableHtml);
+    assert.deepEqual([...expected].filter(url => !searchable.has(url)), [], `${relative} catalog routes must be searchable`);
+  }
+});
+
+test('directory search reports unique catalog routes and mobile UI avoids label and launcher overlap', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
+  assert.match(shell, /\.sr-only\s*\{[^}]*clip:rect\(0,0,0,0\)/);
+  assert.match(shell, /\.searchbar input\s*\{[^}]*flex:1 1 0%;[^}]*min-width:0/);
+  assert.match(shell, /@media\s*\(max-width:\s*600px\)\s*\{\s*#fc-ai-lazy-launch\s*\{[^}]*position:static!important/s);
+  for (const relative of ['calculator/site-directory.html', 'hi/calculator/site-directory.html']) {
+    const html = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.match(html, /unique catalog calculators|अलग कैटलॉग कैलकुलेटर/);
+    assert.match(html, /calculator-catalog-additions:start/);
+  }
+});

@@ -50,9 +50,39 @@ function catalogueStats() {
 }
 function catalogueCount() { return catalogueStats().total; }
 
+function directoryRoutes(html) {
+  return new Set([...html.matchAll(/href="((?:\/[a-z]{2,3})?\/(?:calculators|international)\/[^"#?]+\.html)"/g)]
+    .map(match => match[1].replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/, '')));
+}
+
 function escapeHtml(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function addUnlistedCatalogPages(html, entries) {
+  const startMarker = '<!-- calculator-catalog-additions:start -->';
+  const endMarker = '<!-- calculator-catalog-additions:end -->';
+  const base = html.replace(new RegExp(`\\s*${startMarker}[\\s\\S]*?${endMarker}\\s*`, 'g'), '');
+  const existing = directoryRoutes(base);
+  const missing = entries.filter(item => !existing.has(item.url));
+  if (!missing.length) return base;
+  const hindi = /<html\b[^>]*\blang="hi"/i.test(base);
+  const heading = hindi ? 'अन्य कैटलॉग कैलकुलेटर' : 'Additional catalog calculators';
+  const intro = hindi
+    ? 'कैटलॉग के ये सत्यापित कैलकुलेटर ऊपर की विषय-श्रेणियों में शामिल नहीं हैं।'
+    : 'These verified catalog calculators are not listed in the category sections above.';
+  const cards = missing.map(item => {
+    const name = escapeHtml(item.name || item.url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' '));
+    const description = escapeHtml(item.description || item.keywords || 'Open this verified calculator page.');
+    const search = escapeHtml([item.name, item.keywords, item.description].filter(Boolean).join(' '));
+    return `<a class="card" href="${escapeHtml(item.url)}" data-search="${search}" data-type="calculator"><strong>${name}</strong><span>${description}</span></a>`;
+  }).join('\n');
+  const count = missing.length.toLocaleString('en-US');
+  const countLabel = hindi ? `${count} अतिरिक्त पेज` : `${count} additional ${missing.length === 1 ? 'page' : 'pages'}`;
+  const section = `${startMarker}\n<section class="section" id="additional-catalog-calculators"><div class="section-head"><div><h2>${heading}</h2><p>${intro} <strong>${countLabel}</strong></p></div></div><div class="grid">${cards}</div></section>\n${endMarker}`;
+  if (!base.includes('</main>')) return base;
+  return base.replace('</main>', `\n${section}\n</main>`);
 }
 
 function updateAboutCatalogue(html, entries) {
@@ -69,8 +99,8 @@ function sectionCardCounts(html) {
   const markers = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = 0; i < markers.length; i++) {
     const start = markers[i].index;
-    const nextSectionStart = markers[i + 1]?.index ?? html.length;
-    const end = nextSectionStart;
+    const sectionEnd = html.indexOf('</section>', start);
+    const end = sectionEnd >= 0 ? sectionEnd + '</section>'.length : html.length;
     const section = html.slice(start, end);
     const routes = new Set([...section.matchAll(/href="((?:\/[a-z]{2,3})?\/calculators\/[^\"]+)"/g)].map(match => match[1]));
     counts.set(markers[i][1], routes.size);
@@ -78,14 +108,67 @@ function sectionCardCounts(html) {
   return counts;
 }
 
-function updateDirectoryCounters(html, total) {
+function updateDirectorySearch(html, statusText, hindi) {
+  const start = html.lastIndexOf('<script>');
+  const end = start < 0 ? -1 : html.indexOf('</script>', start);
+  if (end < 0 || !html.slice(start, end).includes('siteSearch')) return html;
+  const script = `(function(){
+'use strict';
+const input=document.getElementById('siteSearch');
+const status=document.getElementById('searchStatus');
+const cards=[...document.querySelectorAll('a[data-search][href]')];
+const groups=[...document.querySelectorAll('.calculator-category,#additional-catalog-calculators')];
+const index=document.getElementById('calculator-category-index');
+const no=document.getElementById('noResults');
+if(!input||!status)return;
+const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
+function filter(){
+ const query=normalize(input.value),calculatorRoutes=new Set(),resourceRoutes=new Set();
+ for(const card of cards){
+  const matches=!query||normalize((card.textContent||'')+' '+(card.dataset.search||'')).includes(query);
+  card.hidden=!matches;
+  if(matches&&query){
+   const path=routeFor(card);
+   if(card.dataset.type==='calculator'||/^\\/(?:calculators|international)\\//.test(path))calculatorRoutes.add(path);
+   else resourceRoutes.add(path);
+  }
+ }
+ for(const group of groups){
+  const visible=[...group.querySelectorAll('a.card[data-search]')].some(card=>!card.hidden);
+  group.hidden=!!query&&!visible;
+ }
+ if(index)index.hidden=!!query;
+ const calculatorMatches=calculatorRoutes.size,resourceMatches=resourceRoutes.size;
+ if(no)no.style.display=query&&calculatorMatches+resourceMatches===0?'block':'none';
+ status.textContent=query
+  ? '${hindi ? "मिले" : "Found"} '+calculatorMatches+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "unique catalog calculators"}'+(resourceMatches?' · '+resourceMatches+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.'
+  : ${JSON.stringify(statusText)};
+}
+input.addEventListener('input',filter);
+input.addEventListener('search',filter);
+input.addEventListener('change',filter);
+filter();
+})();`;
+  return html.slice(0, start) + '<script>' + script + '</script>' + html.slice(end + '</script>'.length);
+}
+
+function updateDirectoryCounters(html, total, entries = publishedCalculatorEntries()) {
+  html = addUnlistedCatalogPages(html, entries);
   const counts = sectionCardCounts(html);
   const groupedTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const extraSection = html.match(/<section\b[^>]*\bid="additional-catalog-calculators"[^>]*>[\s\S]*?<\/section>/i);
+  const additionalCount = extraSection ? directoryRoutes(extraSection[0]).size : 0;
+  const hindi = /<html\b[^>]*\blang="hi"/i.test(html);
+  const categoryLinkedCount = Math.max(0, total - additionalCount);
+  const status = hindi
+    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज), साथ में वेबसाइट संसाधन।`
+    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages), plus website resources.`;
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
-    const nextSectionStart = starts[i + 1]?.index ?? html.length;
-    const end = nextSectionStart;
+    const sectionEnd = html.indexOf('</section>', start);
+    const end = sectionEnd >= 0 ? sectionEnd + '</section>'.length : html.length;
     let section = html.slice(start, end);
     const count = counts.get(starts[i][1]) || 0;
     section = section.replace(/<strong>[\d,]+\s+tools?<\/strong>/i,
@@ -98,13 +181,23 @@ function updateDirectoryCounters(html, total) {
   }
   html = html.replace(/(Browse\s+)[\d,]+(\s+calculators?\s+across\s+\d+\s+categories)/i, (_, a, b) => `${a}${groupedTotal.toLocaleString('en-US')}${b}`);
   html = html.replace(/(Browse\s+all\s+)[\d,]+(\s+calculator\s+tools)/i, (_, a, b) => `${a}${total.toLocaleString('en-US')}${b}`);
-  html = html.replace(/(Search\s+)[\d,]+(\s+calculators?\s+by\s+name)/i, (_, a, b) => `${a}${groupedTotal.toLocaleString('en-US')}${b}`);
-  html = html.replace(/Showing\s+[\d,]+\s+(?:core calculator pages and selected international tools|calculator tools, including international VAT|core calculator pages|calculator links listed below), plus website resources\./gi,
-    `Showing ${groupedTotal.toLocaleString('en-US')} calculator links listed below, plus website resources.`);
+  html = html.replace(/<input\b[^>]*\bid="siteSearch"[^>]*>/i, tag => tag.replace(/placeholder="[^"]*"/i,
+    `placeholder="${hindi ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें…` : `Search all ${total.toLocaleString('en-US')} catalog calculators…`}"`));
+  html = html.replace(/<strong>Search\s+[\d,]+\s+calculators?\s+by\s+name[^<]*<\/strong>/i,
+    `<strong>Search all ${total.toLocaleString('en-US')} catalog calculators by name or topic</strong>`);
+  html = html.replace(/(<p\b[^>]*\bid="searchStatus"[^>]*>)[\s\S]*?(<\/p>)/i, `$1${status}$2`);
+  html = updateDirectorySearch(html, status, hindi);
   html = html.replace(/(?:The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links\. Search by tool name or topic\.)/i,
     `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links. Search by tool name or topic.`);
   html = html.replace(/(?:Browse all\s+[\d,]+\s+calculator tools, business services and website information from one organized directory\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links,\s+alongside business services and website information\.)/i,
     `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links, alongside business services and website information.`);
+  html = html.replace(/(<h1>)[^<]*(<\/h1>)/i, hindi
+    ? `$1${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें$2`
+    : `$1${total.toLocaleString('en-US')} catalog calculators$2`);
+  const heroCopy = hindi
+    ? `यह खोज योग्य निर्देशिका कैटलॉग के सभी ${total.toLocaleString('en-US')} सत्यापित कैलकुलेटर पेज शामिल करती है। इनमें ${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज हैं। नाम या विषय से खोजें।`
+    : `This searchable directory includes all ${total.toLocaleString('en-US')} verified calculator pages in the catalog: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages. Search by tool name or topic.`;
+  html = html.replace(/(<(?:header|section)\b[^>]*class="hero"[^>]*>[\s\S]*?<h1>[^<]*<\/h1>\s*<p>)[\s\S]*?(<\/p>)/i, `$1${heroCopy}$2`);
   return html;
 }
 
@@ -204,4 +297,4 @@ if (require.main === module) {
     ? `Calculator counts are synchronized: ${total.toLocaleString('en-US')} catalog calculators across ${checked} public count surfaces.`
     : `Synchronized ${total.toLocaleString('en-US')} catalog calculators across ${changed.length} updated pages (${checked} checked).`);
 }
-module.exports = {catalogueCount, catalogueStats, sectionCardCounts, transformedFiles, sync, updateDirectoryCounters, updateHomepage};
+module.exports = {catalogueCount, catalogueStats, publishedCalculatorEntries, directoryRoutes, sectionCardCounts, transformedFiles, sync, updateDirectoryCounters, updateHomepage};
