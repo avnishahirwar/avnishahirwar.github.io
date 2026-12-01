@@ -420,7 +420,7 @@ const supportedUiLocales={en:1,hi:1};
 const savedUiLocale=(()=>{try{return localStorage.getItem('fc-language-preference')||'';}catch(_){return '';}})();
 const browserUiLocale=(()=>{try{return (navigator.languages||[navigator.language||'']).map(value=>String(value).split('-')[0].toLowerCase()).find(value=>Object.hasOwn(supportedUiLocales,value))||'en';}catch(_){return 'en';}})();
 const preferredUiLocale=Object.hasOwn(supportedUiLocales,savedUiLocale)?savedUiLocale:browserUiLocale;
-const pathLocale=(/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\//.exec(p)||[])[1];
+const pathLocale=(/^\/(hi)\//.exec(p)||[])[1];
 const currentDocumentLocale=(document.documentElement.lang||'').toLowerCase().split('-')[0];
 const currentLocale=p==='/'?(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale):(Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale:(pathLocale||(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:'en')));
 const localeHome={en:'/',hi:'/hi/index.html'};
