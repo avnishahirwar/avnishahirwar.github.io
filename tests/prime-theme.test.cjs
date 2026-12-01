@@ -37,6 +37,18 @@ test('Prime theme preserves responsive and reduced-motion behavior', () => {
   assert.match(theme, /prefers-reduced-motion:reduce/);
 });
 
+
+test('directory defers offscreen category rendering while retaining crawlable calculator links', () => {
+  const style = (directoryBuilder.match(/<style>([\\s\\S]*?)<\\/style>/) || [])[1] || '';
+  assert.match(style, /\\.calculator-category\\{content-visibility:auto;contain-intrinsic-size:auto var\\(--fc-directory-section-size,1200px\\)\\}/);
+  assert.match(style, /--fc-directory-section-size-mobile/);
+  assert.match(directoryBuilder, /style="--fc-directory-section-size:/);
+  assert.match(directory, /content-visibility:auto/);
+  assert.match(directory, /href="\\/calculators\\/basic-calculator\\.html"/);
+  assert.match(directory, /id="siteSearch"/);
+  assert.match(directory, /data-search="/);
+});
+
 test('directory builder and published HTML include the measured LCP hero image preload', () => {
   const preload = '<link rel="preload" as="image" href="/assets/friendly-calculator-brand-illustration.svg" type="image/svg+xml" fetchpriority="high">';
   const head = directory.slice(0, directory.indexOf('</head>'));
