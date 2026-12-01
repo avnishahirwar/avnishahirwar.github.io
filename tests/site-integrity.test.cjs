@@ -964,7 +964,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
-  assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
+  assert.match(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains available from the shared footer as well as Privacy.');
   
 });
 
