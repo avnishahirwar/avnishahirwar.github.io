@@ -141,7 +141,9 @@ export async function onRequest(context) {
   if (isPagesHost && hasPreviewOptIn) {
     const response = await context.next();
     const contentType = response.headers.get('content-type') || '';
-    if (!contentType.toLowerCase().includes('text/html')) return response;
+    if (!contentType.toLowerCase().includes('text/html') || !response.body || response.status === 204 || response.status === 304) {
+      return response;
+    }
 
     // Legacy localized and calculator HTML still contains direct GA4 snippets.
     // Strip those tags from every Pages preview response so QA traffic never
