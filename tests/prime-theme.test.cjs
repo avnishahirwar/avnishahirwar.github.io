@@ -48,3 +48,55 @@ test('directory builder and published HTML include the measured LCP hero image p
   assert.match(imageTag[0], /loading="eager"/);
   assert.match(imageTag[0], /decoding="async"/);
 });
+
+test('directory defers offscreen category rendering while retaining crawlable calculator links', () => {
+  const style = (directoryBuilder.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  assert.match(style, /\.calculator-category\{content-visibility:auto;contain-intrinsic-size:auto var\(--fc-directory-section-size,1200px\)\}/);
+  assert.match(style, /--fc-directory-section-size-mobile/);
+  assert.match(directoryBuilder, /style="--fc-directory-section-size:/);
+  assert.match(directory, /content-visibility:auto/);
+  assert.match(directory, /href="\/calculators\/basic-calculator\.html"/);
+  assert.match(directory, /id="siteSearch"/);
+  assert.match(directory, /data-search="/);
+});
+
+
+
+test('Lighthouse rejects hosted previews whose critical assets redirect to production', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.ok(workflow.includes('preview_shell_css_final=') && workflow.includes('$candidate/assets/site-shell.css'));
+  assert.ok(workflow.includes('preview_brand_image_final=') && workflow.includes('$candidate/assets/friendly-calculator-brand-illustration.svg'));
+  assert.match(workflow, /Hosted preview stylesheet redirected away from its branch host/);
+  assert.match(workflow, /Hosted preview LCP image redirected away from its branch host/);
+});
+
+test('Lighthouse uses the explicit QA query when testing hosted preview deployments', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.match(workflow, /candidate\/\?fc-preview=1/);
+  assert.match(workflow, /candidate\/calculators\/income-tax-calculator\.html\?fc-preview=1/);
+  assert.match(workflow, /preview_query='\?fc-preview=1'/);
+  assert.match(workflow, /url="\$\{BASE_URL\}\$\{path\}\$\{preview_query\}"/);
+});
+
+
+test('Lighthouse probes critical hosted-preview assets at their actual unqueried paths', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.match(workflow, /preview_shell_css_final=.*assets\/site-shell\.css"/);
+  assert.match(workflow, /preview_brand_image_final=.*friendly-calculator-brand-illustration\.svg"/);
+  assert.match(workflow, /Hosted preview stylesheet redirected away from its branch host/);
+  assert.match(workflow, /Hosted preview LCP image redirected away from its branch host/);
+});
+
+test('local Lighthouse preview mirrors production text compression for fair LCP measurements', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.ok(workflow.includes('import gzip'));
+  assert.ok(workflow.includes('gzip.compress(payload, compresslevel=6, mtime=0)'));
+  assert.ok(workflow.includes('self.send_header("Content-Encoding", "gzip")'));
+  assert.ok(workflow.includes('self.send_header("Vary", "Accept-Encoding")'));
+});
+
+test('Lighthouse rejects critical preview assets when their HTTP requests fail', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
+  assert.ok(workflow.includes("2>/dev/null)\" || preview_shell_css_final=''"));
+  assert.ok(workflow.includes("2>/dev/null)\" || preview_brand_image_final=''"));
+});
