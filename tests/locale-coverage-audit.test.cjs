@@ -57,7 +57,7 @@ test('audit report distinguishes route coverage from translation quality', () =>
 });
 
 
-test('canonical language catalogue defines 50 unique available locales and correct writing directions', () => {
+test('canonical language catalogue retains 50 locale definitions but releases only English and Hindi', () => {
   const { DEFAULT_LOCALES } = require('../scripts/audit-locale-coverage.cjs');
   const locales = languageCatalogue.locales;
   const codes = locales.map(locale => locale.code);
@@ -68,8 +68,7 @@ test('canonical language catalogue defines 50 unique available locales and corre
   assert.equal(locales.filter(locale => locale.status === 'available').length, 2);
   assert.deepEqual(locales.filter(locale => locale.status === 'available').map(locale => locale.code), ['en', 'hi']);
   assert.equal(locales.filter(locale => locale.status === 'planned').length, 48);
-  assert.equal(DEFAULT_LOCALES.length, 49);
-  assert.deepEqual(DEFAULT_LOCALES, codes.filter(code => code !== 'en'));
+  assert.deepEqual(DEFAULT_LOCALES, ['hi']);
   for (const locale of locales) {
     assert.ok(locale.name && locale.nativeName, 'Missing language label: ' + locale.code);
     assert.ok(['ltr', 'rtl'].includes(locale.direction), 'Invalid writing direction: ' + locale.code);
