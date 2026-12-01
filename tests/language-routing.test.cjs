@@ -94,7 +94,7 @@ test('Japanese and Russian calculator routes receive localized shell behavior', 
   const catalogue = require('../config/language-catalogue.json');
   const match = shell.match(/const localeCodes=(\[[^;]+\]);/);
   assert.ok(match, 'Expected the shared-shell locale code list');
-  assert.deepEqual(JSON.parse(match[1]), catalogue.locales.filter(locale => locale.code !== 'en').map(locale => locale.code));
+  assert.deepEqual(JSON.parse(match[1]), catalogue.locales.filter(locale => locale.code === 'hi').map(locale => locale.code));
 });
 
 
@@ -140,19 +140,18 @@ test('All configured locale routes enforce their document language and writing d
 });
 
 
-test('language selector lists the 50-language roadmap but enables only released languages', () => {
+test('language selector exposes only English and Hindi while the roadmap retains 50 languages', () => {
   const block = shell.match(/const localeNames=\{([^}]+)\};/);
-  assert.ok(block, 'Expected locale catalogue');
+  assert.ok(block, 'Expected locale roadmap');
   const codes = [...block[1].matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
-  assert.equal(codes.length, 50, 'Expected exactly 50 language choices');
-  for (const code of ['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uk','uz','ps','so','he','my','ro','sd']) assert.ok(codes.includes(code), 'Missing language code: '+code);
+  assert.equal(codes.length, 50, 'Expected the 50-language roadmap to remain intact');
   const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
-  const enabled = [...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(match => match[1]);
-  assert.deepEqual(new Set(enabled), new Set(['en', 'hi']));
-  assert.equal(codes.length - enabled.length, 48);
-  assert.match(shell, /Object\.hasOwn\(supportedUiLocales,code\)\?'':' disabled'/);
-  assert.match(shell, / — Coming soon/);
-  assert.equal((shell.match(/<option value="[a-z]{2,3}"/g)||[]).length >= 50, true, 'Fallback selector should expose the language catalogue');
+  const enabled = [...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(match => match[1]).sort();
+  assert.deepEqual(enabled, ['en', 'hi']);
+  assert.match(shell, /Object\.entries\(localeNames\)\.filter\(\(\[code\]\)=>Object\.hasOwn\(supportedUiLocales,code\)\)/);
+  assert.doesNotMatch(shell, / — Coming soon/);
+  const routeCodes = shell.match(/const localeCodes=(\[[^;]+\]);/);
+  assert.deepEqual(JSON.parse(routeCodes[1]), ['hi']);
 });
 
 
