@@ -22,8 +22,10 @@ function hasNoindex(html) {
 
 function applyNoindex(html) {
   const robots = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i;
-  if (robots.test(html)) return html.replace(robots, TAG);
-  return html.replace(/<\/head>/i, TAG + '</head>');
+  let output = robots.test(html) ? html.replace(robots, TAG) : html.replace(/<\/head>/i, TAG + '</head>');
+  // Unreleased locale pages must not advertise reciprocal hreflang clusters.
+  output = output.replace(/<link\b(?=[^>]*\brel\s*=\s*["']alternate["'])(?=[^>]*\bhreflang\s*=\s*["'][^"']+["'])[^>]*>/gi, '');
+  return output;
 }
 
 function walkHtml(dir, out = []) {
