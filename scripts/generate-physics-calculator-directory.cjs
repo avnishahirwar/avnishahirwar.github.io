@@ -98,17 +98,17 @@ function physicsEntries() {
     const pagePath = path.join(ROOT, url.slice(1));
     if (!fs.existsSync(pagePath)) throw new Error(`Missing supplemental Physics destination: ${url}`);
     const pageHtml = fs.readFileSync(pagePath, 'utf8');
-    const isNoindex = /<meta\\b(?=[^>]*\\bname=["']robots["'])(?=[^>]*\\bcontent=["'][^"']*\\bnoindex\\b)/i.test(pageHtml);
+    const isNoindex = /<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)/i.test(pageHtml);
     const anchor = anchors.get(url);
     // Noindex tools are intentionally excluded from the canonical all-calculator sitemap.
     // They can still be linked from this subject-specific Physics directory without
     // being reintroduced into the indexable, sitemap-backed catalogue.
-    if (!isNoindex && (!anchor || !/\\bphysics\\b/i.test(anchor['data-search'] || ''))) {
+    if (!isNoindex && (!anchor || !/\bphysics\b/i.test(anchor['data-search'] || ''))) {
       throw new Error(`Verified indexable supplemental Physics entry is missing from the all-calculator directory: ${url}`);
     }
     if (byUrl.has(url)) continue;
     const metadata = pageMetadata(url);
-    const name = metadata.name || url.split('/').pop().replace(/\\.html$/i, '').replace(/-/g, ' ');
+    const name = metadata.name || url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' ');
     const keywords = anchor?.['data-search'] || `physics ${name} ${metadata.description}`;
     byUrl.set(url, {...metadata, name, url, category: 'Physics', keywords, section: classify({name, url, keywords, description: metadata.description})});
   }
