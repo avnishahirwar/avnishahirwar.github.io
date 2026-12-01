@@ -2229,6 +2229,9 @@ test('English homepage always renders the shared footer and Sitemap link', () =>
   assert.ok(script.includes("const f=document.createElement('footer')"));
   assert.ok(script.includes("f.className='fc-global-footer'"));
   assert.ok(script.includes("['Sitemap','/sitemap.html']"));
+  assert.ok(script.includes("['Editorial Policy','/calculator/editorial-policy.html']"), 'Fallback footer must link to the existing Editorial Policy page.');
+  assert.ok(script.includes("['Developer Guide','/developers/']"), 'Fallback footer must link to the existing Developer Guide.');
+  assert.ok(script.includes("footerLabelSet.push('Editorial Policy','Developer Guide')") && script.includes("footerPaths.push('/calculator/editorial-policy.html','/developers/')"), 'Canonical shared footer must include both editorial and developer resources.');
   assert.ok(script.includes("document.body.appendChild(f)"));
   assert.ok(script.includes('footerNavigation.appendChild(trigger)'), 'Shared Settings trigger must be the final Footer navigation item.');
   assert.match(sitemap, /src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?"/);
