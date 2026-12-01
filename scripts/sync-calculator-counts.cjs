@@ -172,7 +172,7 @@ function filter(){
  if(no)no.style.display=(query||category)&&total===0?'block':'none';
  if(!query&&!category){status.textContent=${JSON.stringify(statusText)};return;}
  const categoryText=category?(groupLabels.get(category)||'selected category'):'all categories';
- status.textContent='${hindi ? "मिले" : "Found"} '+calculatorRoutes.size+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "calculators"} in '+categoryText+(resourceRoutes.size?' · '+resourceRoutes.size+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.';
+ status.textContent='${hindi ? "मिले" : "Found"} '+calculatorRoutes.size+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "unique catalog calculators"} in '+categoryText+(resourceRoutes.size?' · '+resourceRoutes.size+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.';
 }
 input.addEventListener('input',filter);input.addEventListener('search',filter);input.addEventListener('change',filter);categoryFilter.addEventListener('change',filter);filter();
 })();`;
