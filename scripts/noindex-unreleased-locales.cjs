@@ -28,23 +28,46 @@ function applyNoindex(html) {
   return output;
 }
 
-function walkHtml(dir, out = []) {
+function walkHtml(dir, out = [], rootWalk = false) {
   if (!fs.existsSync(dir)) return out;
+  const skipped = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts']);
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    if (rootWalk && entry.isDirectory() && (entry.name.startsWith('.') || skipped.has(entry.name))) continue;
     const absolute = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkHtml(absolute, out);
+    if (entry.isDirectory()) walkHtml(absolute, out, false);
     else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) out.push(absolute);
   }
   return out;
 }
 
+function stripUnsupportedHreflang(html, root, removeAll = false) {
+  const allowed = new Set(['en', 'hi', 'x-default']);
+  return html.replace(/<link\b[^>]*\brel\s*=\s*["']alternate["'][^>]*>/gi, tag => {
+    const lang = (tag.match(/\bhreflang\s*=\s*["']([^"']+)["']/i) || [])[1]?.toLowerCase();
+    if (removeAll || !allowed.has(lang)) return '';
+    const href = (tag.match(/\bhref\s*=\s*["']([^"']+)["']/i) || [])[1];
+    if (!href) return '';
+    try {
+      const url = new URL(href, 'https://friendlycalculator.in');
+      if (url.origin !== 'https://friendlycalculator.in' || url.search || url.hash) return '';
+      let target = path.join(root, url.pathname.replace(/^\/+/, ''));
+      if (url.pathname.endsWith('/')) target = path.join(target, 'index.html');
+      return fs.existsSync(target) ? tag : '';
+    } catch {
+      return '';
+    }
+  });
+}
+
 function processLocalePages(root = ROOT, locales = LANGUAGE_CATALOGUE.locales) {
-  const stats = {scanned: 0, updated: 0, alreadyNoindex: 0, skippedAvailable: 0, missingFolders: 0};
+  const stats = {scanned: 0, updated: 0, alreadyNoindex: 0, hreflangUpdated: 0, skippedAvailable: 0, missingFolders: 0};
+  const unpublished = new Set();
   for (const locale of locales) {
     if (AVAILABLE.has(locale.code)) {
       stats.skippedAvailable++;
       continue;
     }
+    unpublished.add(locale.code);
     const folder = path.join(root, locale.code);
     if (!fs.existsSync(folder) || !fs.statSync(folder).isDirectory()) {
       stats.missingFolders++;
@@ -52,13 +75,28 @@ function processLocalePages(root = ROOT, locales = LANGUAGE_CATALOGUE.locales) {
     }
     for (const file of walkHtml(folder)) {
       stats.scanned++;
-      const html = fs.readFileSync(file, 'utf8');
-      if (hasNoindex(html)) {
-        stats.alreadyNoindex++;
-        continue;
-      }
-      fs.writeFileSync(file, applyNoindex(html));
-      stats.updated++;
+      const original = fs.readFileSync(file, 'utf8');
+      const noindexed = hasNoindex(original) ? original : applyNoindex(original);
+      if (hasNoindex(original)) stats.alreadyNoindex++;
+      else stats.updated++;
+      const output = stripUnsupportedHreflang(noindexed, root, true);
+      if (output !== noindexed) stats.hreflangUpdated++;
+      if (output !== original) fs.writeFileSync(file, output);
+    }
+  }
+
+  // On released English/Hindi pages, retain only real reciprocal English/Hindi
+  // alternates and x-default. This avoids stale links to unreleased translations.
+  for (const file of walkHtml(root, [], true)) {
+    const relative = path.relative(root, file).split(path.sep).join('/');
+    const prefix = relative.split('/')[0];
+    if (unpublished.has(prefix)) continue;
+    const original = fs.readFileSync(file, 'utf8');
+    if (hasNoindex(original)) continue;
+    const output = stripUnsupportedHreflang(original, root, false);
+    if (output !== original) {
+      fs.writeFileSync(file, output);
+      stats.hreflangUpdated++;
     }
   }
   return stats;
