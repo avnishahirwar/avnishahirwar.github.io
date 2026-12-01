@@ -24,7 +24,8 @@ function hasNoindex(html) {
     /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname=["'](?:robots|googlebot)["']/i.test(html);
 }
 function hreflangs(html) {
-  return [...html.matchAll(/<link\b[^>]*\brel=["']alternate["'][^>]*\bhreflang=["']([^"']+)["'][^>]*>/gi)].map(m => m[1].toLowerCase());
+  const tags = html.match(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'][^"']+["'])[^>]*>/gi) || [];
+  return tags.map(tag => (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1].toLowerCase());
 }
 
 test('only English and Hindi are released; the remaining 48 languages stay planned', () => {
