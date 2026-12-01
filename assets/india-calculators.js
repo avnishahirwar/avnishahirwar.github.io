@@ -47,8 +47,8 @@ function calculate(){
   break;
  }
  case 'rooftop-solar':{
-  if(v.use<=0||v.sun<=0||v.performance<=0||v.cost<=0){out.hidden=false;out.textContent=messages[lang].invalid;return;}
-  const kw=v.use/(v.sun*30*(v.performance/100)),roofKw=v.roof/100,capacity=Math.min(kw,roofKw),daily=capacity*v.sun*v.performance/100,monthly=daily*30,savings=monthly*v.tariff,investment=capacity*v.cost,sub=Math.max(0,Math.min(capacity,1)*v.first+Math.max(0,Math.min(capacity-1,2))*v.next),payback=(investment-sub)/Math.max(1,savings);
+  if(v.use<=0||v.sun<=0||v.performance<=0||v.cost<=0||v.roof<=0){out.hidden=false;out.textContent=messages[lang].invalid;return;}
+  const kw=v.use/(v.sun*30*(v.performance/100)),roofKw=v.roof/10,capacity=Math.min(kw,roofKw),daily=capacity*v.sun*v.performance/100,monthly=daily*30,savings=monthly*v.tariff,investment=capacity*v.cost,sub=Math.max(0,Math.min(capacity,1)*v.first+Math.max(0,Math.min(capacity-1,2))*v.next),payback=(investment-sub)/Math.max(1,savings);
   html=line('Estimated required capacity',fmt(kw,2)+' kW')+line('Roof-area capacity estimate',fmt(roofKw,2)+' kW')+line('Suggested capacity within roof area',fmt(capacity,2)+' kW')+line('Estimated monthly generation',fmt(monthly,0)+' kWh')+line('Estimated monthly bill offset','₹'+fmt(savings))+line('Estimated system cost','₹'+fmt(investment))+line('Entered subsidy estimate','₹'+fmt(sub))+line('Simple payback estimate',fmt(payback,1)+' months');
   break;
  }
