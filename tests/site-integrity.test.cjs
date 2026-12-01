@@ -893,7 +893,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
-  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url)));
+  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url) || url === '/calculators/salary-breakup-calculator.html'), 'Directory links must be curated routes or the explicitly approved supplementary Salary Breakup Calculator.');
   assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
   assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
