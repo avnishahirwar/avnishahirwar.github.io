@@ -34,6 +34,8 @@ jobs:
         run: node --test tests/world-top20.test.cjs
       - name: Validate India 80C optimizer and Tax Year 2026-27 rules
         run: node --test tests/india-80c-optimizer.test.cjs
+      - name: Validate India hub calculator discoverability
+        run: node --test tests/india-hub-discoverability.test.cjs
       - name: Run Salary Breakup Calculator regression tests
         run: node --test tests/salary-breakup-calculator.test.cjs
       - name: Run calculator regression tests
