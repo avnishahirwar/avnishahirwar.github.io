@@ -50,9 +50,9 @@ const structuredData = JSON.parse(html.match(/<script type="application\/ld\+jso
 const faqSchema = structuredData['@graph'].find(item => item['@type'] === 'FAQPage');
 assert.equal(faqSchema.mainEntity.length, 7, 'FAQ schema should include all seven visible FAQs');
 assert.match(html, /Gross salary vs net salary vs CTC/);
-assert.match(html, /href="\\/calculators\\/salary-calculator\\.html"/, 'salary breakup page should link to the salary conversion calculator');
+assert.ok(html.includes('href="/calculators/salary-calculator.html"'), 'salary breakup page should link to the salary conversion calculator');
 const salaryConversionPage = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'salary-calculator.html'), 'utf8');
-assert.match(salaryConversionPage, /href="\\/calculators\\/salary-breakup-calculator\\.html"/, 'salary conversion page should link to the salary breakup calculator');
+assert.ok(salaryConversionPage.includes('href="/calculators/salary-breakup-calculator.html"'), 'salary conversion page should link to the salary breakup calculator');
 assert.match(html, /How to use this salary breakup calculator/);
 for (const id of requiredFields) {
   assert.match(html, new RegExp('id="' + id + '"'), 'required input ' + id + ' should exist');
