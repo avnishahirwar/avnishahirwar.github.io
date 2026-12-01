@@ -32,12 +32,29 @@ const curated = entries.map(item => ({
   keywords: item.keywords || item.name.toLowerCase(),
   description: item.description || item.name + ' calculator'
 }));
-const internationalPaths = [
-  '/international/vat-calculator.html',
-  '/international/uk-student-loan-calculator.html',
-  '/international/us-home-affordability-calculator.html'
+const internationalDefinitions = [
+  {url: '/international/vat-calculator.html', name: 'VAT Calculator'},
+  {url: '/international/uk-student-loan-calculator.html', name: 'UK Student Loan Calculator'},
+  {url: '/international/us-home-affordability-calculator.html', name: 'US Home Affordability Calculator'}
 ];
-const preservedInternational = internationalPaths.map(url => [...current, ...additions].find(item => item && item.url === url)).filter(Boolean);
+const preservedInternational = internationalDefinitions.map(definition => {
+  const existing = [...current, ...additions].find(item => item && item.url === definition.url) || {};
+  const file = path.join(ROOT, definition.url.slice(1));
+  if (!fs.existsSync(file)) throw new Error('Missing supplementary international calculator: ' + definition.url);
+  const html = fs.readFileSync(file, 'utf8');
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || definition.name;
+  const descriptionTag = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [])[0] || '';
+  const description = descriptionTag.match(/\bcontent=["']([^"']*)["']/i);
+  const keywordsTag = (html.match(/<meta\b[^>]*\bname=["']keywords["'][^>]*>/i) || [])[0] || '';
+  const keywords = keywordsTag.match(/\bcontent=["']([^"']*)["']/i);
+  return {
+    name: definition.name,
+    url: definition.url,
+    category: existing.category || 'International Calculators',
+    keywords: existing.keywords || (keywords && keywords[1]) || definition.name.toLowerCase(),
+    description: existing.description || (description && description[1]) || title
+  };
+});
 const salaryBreakup = {
   name: 'Salary Breakup Calculator India',
   url: '/calculators/salary-breakup-calculator.html',
