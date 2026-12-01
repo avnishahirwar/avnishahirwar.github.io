@@ -95,13 +95,27 @@ function physicsEntries() {
     if (attrs.href) anchors.set(attrs.href, attrs);
   }
   for (const url of SUPPLEMENTAL_ROUTES) {
+    const file = path.join(ROOT, url.slice(1));
+    if (!fs.existsSync(file)) throw new Error(\`Missing supplemental Physics destination: \${url}\`);
+    const html = fs.readFileSync(file, 'utf8');
+    const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+    const robotsTag = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0])
+      .find(tag => (readAttributes(tag).name || '').toLowerCase() === 'robots');
+    const manualNoindex = Boolean(robotsTag && /\bnoindex\b/i.test(readAttributes(robotsTag).content || '') &&
+      !html.includes('data-quality-pass="thin"'));
     const anchor = anchors.get(url);
-    if (!anchor || !/\bphysics\b/i.test(anchor['data-search'] || '')) throw new Error(`Verified supplemental Physics entry is missing from the all-calculator directory: ${url}`);
-    if (!fs.existsSync(path.join(ROOT, url.slice(1)))) throw new Error(`Missing supplemental Physics destination: ${url}`);
+    // Manual noindex pages remain excluded from the unified calculator catalogue.
+    // They can still be listed in this focused subject directory, but cannot be
+    // required to appear in the indexable all-calculator directory.
+    if (!manualNoindex && (!anchor || !/\bphysics\b/i.test(anchor['data-search'] || ''))) {
+      throw new Error(\`Verified supplemental Physics entry is missing from the all-calculator directory: \${url}\`);
+    }
     if (byUrl.has(url)) continue;
     const metadata = pageMetadata(url);
     const name = metadata.name || url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' ');
-    byUrl.set(url, {...metadata, name, url, category: 'Physics', keywords: anchor['data-search'], section: classify({name, url, keywords: anchor['data-search'], description: metadata.description})});
+    const keywords = anchor?.['data-search'] || \`physics \${name} \${url}\`;
+    byUrl.set(url, {...metadata, name, url, category: 'Physics', keywords,
+      section: classify({name, url, keywords, description: metadata.description})});
   }
 
   return [...byUrl.values()].sort((a, b) => SECTION_ORDER.get(a.section) - SECTION_ORDER.get(b.section) ||
