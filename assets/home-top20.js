@@ -73,62 +73,56 @@
 
   var F = function (k, label, v, extra) { var o = {k: k, label: label, v: v}; for (var x in (extra || {})) o[x] = extra[x]; return o; };
 
+  function loanRows(v) {
+    if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a loan amount and tenure above zero.');
+    var n = Math.round(v.years * 12), e = emi(v.P, v.rate, v.years);
+    return {rows: [['Monthly EMI', INR(e), 1], ['Total interest', INR(e * n - v.P)], ['Total repayment', INR(e * n)]]};
+  }
+
+  function epfEstimate(basic, employeePct, employerPct, rate, years) {
+    var monthly = basic * (employeePct + employerPct) / 100;
+    var balance = 0, months = Math.round(years * 12), i = rate / 1200;
+    for (var m = 0; m < months; m++) balance = balance * (1 + i) + monthly;
+    return {balance: balance, contributions: monthly * months};
+  }
+
   var CALCS = [
-    {id: 'emi', name: 'EMI', url: '/calculators/loan-emi-calculator.html', fields: [F('P', 'Loan amount (₹)', 2500000), F('rate', 'Interest rate (% per year)', 8.5, {step: 0.01}), F('years', 'Tenure (years)', 20)],
-      calc: function (v) {
-        if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a loan amount and tenure above zero.');
-        var e = emi(v.P, v.rate, v.years), n = Math.round(v.years * 12);
-        return {rows: [['Monthly EMI', INR(e), 1], ['Total interest', INR(e * n - v.P)], ['Total payment', INR(e * n)]]};
-      }},
-    {id: 'sip', name: 'SIP', url: '/calculators/sip-calculator.html', fields: [F('m', 'Monthly investment (₹)', 10000), F('rate', 'Expected return (% per year)', 12, {step: 0.1}), F('years', 'Period (years)', 10)],
-      note: 'Returns are not guaranteed. Instalments are assumed at the start of each month.',
+    {id: 'emi', name: 'EMI', url: '/calculators/loan-emi-calculator.html', fields: [F('P', 'Loan amount (₹)', 1000000), F('rate', 'Interest rate (% per year)', 9, {step: 0.01}), F('years', 'Tenure (years)', 20)],
+      calc: loanRows},
+    {id: 'sip', name: 'SIP', url: '/calculators/sip-calculator.html', fields: [F('m', 'Monthly investment (₹)', 5000), F('rate', 'Expected return (% per year)', 12, {step: 0.1}), F('years', 'Period (years)', 10)],
+      note: 'Illustrative compounding only. Mutual fund returns are market-linked and not guaranteed.',
       calc: function (v) {
         if (!(v.m > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a monthly amount and period above zero.');
         var fv = sipFV(v.m, v.rate, v.years), inv = v.m * Math.round(v.years * 12);
-        return {rows: [['Future value', INR(fv), 1], ['Amount invested', INR(inv)], ['Estimated gain', INR(fv - inv)]]};
-      }},
-    {id: 'lumpsum', name: 'Lumpsum', url: '/calculators/lumpsum-calculator.html', fields: [F('P', 'Investment (₹)', 500000), F('rate', 'Expected return (% per year)', 12, {step: 0.1}), F('years', 'Period (years)', 10)],
-      note: 'Annual compounding. Returns are not guaranteed.',
-      calc: function (v) {
-        if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter an amount and period above zero.');
-        var fv = v.P * Math.pow(1 + v.rate / 100, v.years);
-        return {rows: [['Future value', INR(fv), 1], ['Amount invested', INR(v.P)], ['Estimated gain', INR(fv - v.P)]]};
+        return {rows: [['Estimated future value', INR(fv), 1], ['Amount invested', INR(inv)], ['Estimated growth', INR(fv - inv)]]};
       }},
     {id: 'fd', name: 'FD', url: '/calculators/fd-calculator.html', fields: [F('P', 'Deposit (₹)', 500000), F('rate', 'Interest rate (% per year)', 7, {step: 0.01}), F('years', 'Tenure (years)', 5)],
-      note: 'Quarterly compounding, as most banks use. Your bank’s figure may differ slightly.',
+      note: 'Quarterly compounding. Confirm the applicable rate and compounding method with your bank.',
       calc: function (v) {
         if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a deposit and tenure above zero.');
         var a = v.P * Math.pow(1 + v.rate / 400, 4 * v.years);
         return {rows: [['Maturity amount', INR(a), 1], ['Interest earned', INR(a - v.P)], ['Deposit', INR(v.P)]]};
       }},
     {id: 'rd', name: 'RD', url: '/calculators/rd-calculator.html', fields: [F('m', 'Monthly deposit (₹)', 5000), F('rate', 'Interest rate (% per year)', 6.5, {step: 0.01}), F('months', 'Tenure (months)', 60)],
-      note: 'Quarterly compounding with deposits at the start of each month. Bank quotes may differ slightly.',
+      note: 'Quarterly compounding with monthly deposits. Bank maturity values may differ slightly.',
       calc: function (v) {
         if (!(v.m > 0 && v.rate >= 0 && v.months >= 1)) return bad('Enter a monthly deposit and tenure above zero.');
         var months = Math.round(v.months), a = rdMaturity(v.m, v.rate, months);
         return {rows: [['Maturity amount', INR(a), 1], ['Total deposited', INR(v.m * months)], ['Interest earned', INR(a - v.m * months)]]};
       }},
-    {id: 'ppf', name: 'PPF', url: '/calculators/ppf-calculator.html', fields: [F('dep', 'Yearly deposit (₹, max 1,50,000)', 150000), F('rate', 'Interest rate (% per year)', 7.1, {step: 0.01}), F('years', 'Years (minimum 15)', 15)],
-      note: 'The government revises the PPF rate every quarter; check the current rate. Deposit assumed at the start of each year.',
+    {id: 'tax', name: 'Income Tax', url: '/calculators/income-tax-calculator.html', fields: [F('gross', 'Annual salary income (₹)', 1500000)],
+      note: 'Illustrative new-regime estimate for Tax Year 2026–27, resident individual, salary income and standard deduction. Other income and special cases need the full calculator.',
       calc: function (v) {
-        if (!(v.dep > 0 && v.dep <= 150000)) return bad('The yearly PPF deposit must be between ₹1 and ₹1,50,000.');
-        if (!(v.years >= 15 && v.rate >= 0)) return bad('PPF runs for at least 15 years.');
-        var a = ppfMaturity(v.dep, v.rate, Math.round(v.years));
-        return {rows: [['Maturity amount', INR(a), 1], ['Total deposited', INR(v.dep * Math.round(v.years))], ['Interest earned', INR(a - v.dep * Math.round(v.years))]]};
+        if (!(v.gross >= 0)) return bad('Enter your annual salary income.');
+        if (v.gross - 75000 > 5000000) return bad('Surcharge may apply. Please use the full income tax calculator.');
+        var t = newRegimeTax(v.gross);
+        return {rows: [['Estimated tax payable', INR(t.total), 1], ['Taxable income', INR(t.taxable)], ['Tax before rebate', INR(t.before)], ['Section 87A rebate', INR(t.rebate)], ['Health & education cess', INR(t.cess)]]};
       }},
     {id: 'gst', name: 'GST', url: '/calculators/gst-calculator.html', fields: [F('amt', 'Amount (₹)', 10000), F('rate', 'GST rate (%)', 18, {step: 0.01}), F('mode', 'Amount is', 'excl', {type: 'select', options: [['excl', 'Without GST (add GST)'], ['incl', 'With GST (remove GST)']]})],
       calc: function (v) {
         if (!(v.amt > 0 && v.rate >= 0)) return bad('Enter an amount above zero.');
         var base = v.mode === 'incl' ? v.amt / (1 + v.rate / 100) : v.amt, gst = base * v.rate / 100;
         return {rows: [['GST amount', INR(gst), 1], ['Amount without GST', INR(base)], ['Amount with GST', INR(base + gst)], ['CGST + SGST (each)', INR(gst / 2)]]};
-      }},
-    {id: 'tax', name: 'Income Tax', url: '/calculators/income-tax-calculator.html', fields: [F('gross', 'Annual salary income (₹)', 1500000)],
-      note: 'New regime, Tax Year 2026–27, resident individual, salary income, ₹75,000 standard deduction. For the old regime, other income or surcharge, use the full calculator.',
-      calc: function (v) {
-        if (!(v.gross >= 0)) return bad('Enter your annual salary income.');
-        if (v.gross - 75000 > 5000000) return bad('Surcharge applies above ₹50 lakh taxable income. Please use the full income tax calculator.');
-        var t = newRegimeTax(v.gross);
-        return {rows: [['Total tax payable', INR(t.total), 1], ['Taxable income', INR(t.taxable)], ['Tax before rebate', INR(t.before)], ['Section 87A rebate', INR(t.rebate)], ['Health & education cess (4%)', INR(t.cess)], ['Monthly tax', INR(t.total / 12)], ['Effective rate on gross', PCT(v.gross ? t.total / v.gross * 100 : 0)]]};
       }},
     {id: 'hra', name: 'HRA', url: '/calculators/hra-calculator.html', fields: [F('basic', 'Monthly basic + DA (₹)', 50000), F('hra', 'Monthly HRA received (₹)', 20000), F('rent', 'Monthly rent paid (₹)', 18000), F('metro', 'City', 'yes', {type: 'select', options: [['yes', 'Delhi, Mumbai, Kolkata, Chennai (50%)'], ['no', 'Other city (40%)']]})],
       note: 'Old tax regime only. Exemption is the least of HRA received, rent minus 10% of basic, and 50%/40% of basic.',
@@ -137,12 +131,43 @@
         var e = hraExemption(v.basic, v.hra, v.rent, v.metro === 'yes');
         return {rows: [['Monthly HRA exemption', INR(e), 1], ['Yearly HRA exemption', INR(e * 12)], ['Taxable HRA per year', INR((v.hra - e) * 12)]]};
       }},
-    {id: 'gratuity', name: 'Gratuity', url: '/calculators/gratuity-calculator.html', fields: [F('salary', 'Last drawn monthly basic + DA (₹)', 60000), F('years', 'Years of service (completed)', 10)],
-      note: 'Formula: wages × 15 ÷ 26 × completed years, for employees covered by the Payment of Gratuity Act. Five years is normally required.',
+    {id: 'ppf', name: 'PPF', url: '/calculators/ppf-calculator.html', fields: [F('dep', 'Yearly deposit (₹, max 1,50,000)', 150000), F('rate', 'Interest rate (% per year)', 7.1, {step: 0.01}), F('years', 'Years (minimum 15)', 15)],
+      note: 'Government-notified rates can change. Deposit assumed at the start of each year.',
       calc: function (v) {
-        if (!(v.salary > 0 && v.years >= 5)) return bad('Enter wages and at least 5 completed years of service.');
-        var g = v.salary * 15 / 26 * Math.floor(v.years);
-        return {rows: [['Gratuity', INR(g), 1], ['Tax-exempt up to', INR(2000000)], ['Taxable portion', INR(Math.max(0, g - 2000000))]]};
+        if (!(v.dep > 0 && v.dep <= 150000)) return bad('The yearly PPF deposit must be between ₹1 and ₹1,50,000.');
+        if (!(v.years >= 15 && v.rate >= 0)) return bad('PPF runs for at least 15 years.');
+        var a = ppfMaturity(v.dep, v.rate, Math.round(v.years));
+        return {rows: [['Maturity amount', INR(a), 1], ['Total deposited', INR(v.dep * Math.round(v.years))], ['Interest earned', INR(a - v.dep * Math.round(v.years))]]};
+      }},
+    {id: 'home-loan', name: 'Home Loan', url: '/calculators/home-loan-emi-calculator.html', fields: [F('P', 'Home loan amount (₹)', 5000000), F('rate', 'Interest rate (% per year)', 8.5, {step: 0.01}), F('years', 'Tenure (years)', 20)],
+      note: 'Estimate only. The lender’s sanctioned rate, fees and repayment terms control the actual schedule.',
+      calc: loanRows},
+    {id: 'personal-loan', name: 'Personal Loan', url: '/calculators/personal-loan-emi-calculator.html', fields: [F('P', 'Loan amount (₹)', 500000), F('rate', 'Interest rate (% per year)', 12, {step: 0.01}), F('years', 'Tenure (years)', 5)],
+      note: 'Estimate only. Check lender fees, reducing-balance method and prepayment terms.',
+      calc: loanRows},
+    {id: 'car-loan', name: 'Car Loan', url: '/calculators/car-loan-emi-calculator.html', fields: [F('P', 'Car loan amount (₹)', 1000000), F('rate', 'Interest rate (% per year)', 9.5, {step: 0.01}), F('years', 'Tenure (years)', 5)],
+      note: 'Estimate only. The final repayment schedule depends on lender terms and fees.',
+      calc: loanRows},
+    {id: 'salary', name: 'Salary', url: '/calculators/salary-calculator.html', fields: [F('gross', 'Monthly gross salary (₹)', 75000), F('pf', 'Monthly PF deduction (₹)', 9000), F('tds', 'Monthly TDS (₹)', 3000), F('pt', 'Monthly professional tax (₹)', 200)],
+      note: 'A simple take-home estimate. Actual payslips may include additional allowances, deductions and tax adjustments.',
+      calc: function (v) {
+        if (!(v.gross > 0 && v.pf >= 0 && v.tds >= 0 && v.pt >= 0 && v.pf + v.tds + v.pt <= v.gross)) return bad('Check gross salary and deductions.');
+        var net = v.gross - v.pf - v.tds - v.pt;
+        return {rows: [['Estimated monthly take-home', INR(net), 1], ['Annual gross salary', INR(v.gross * 12)], ['Annual deductions', INR((v.pf + v.tds + v.pt) * 12)], ['Estimated annual take-home', INR(net * 12)]]};
+      }},
+    {id: 'age', name: 'Age', url: '/calculators/age-calculator.html', fields: [F('dob', 'Date of birth', '1995-06-15', {type: 'date'}), F('asof', 'Age as on', '', {type: 'date', today: true})],
+      calc: function (v) {
+        var dob = new Date(v.dob + 'T00:00:00'), asOf = new Date((v.asof || '') + 'T00:00:00');
+        if (isNaN(dob) || isNaN(asOf) || dob > asOf) return bad('Enter a valid date of birth that is not after the “age as on” date.');
+        var p = ageParts(dob, asOf), days = Math.round((asOf - dob) / 86400000);
+        return {rows: [['Age', p.years + ' years, ' + p.months + ' months, ' + p.days + ' days', 1], ['Total days lived', NUM(days, 0)]]};
+      }},
+    {id: 'bmi', name: 'BMI', url: '/calculators/bmi-calculator.html', fields: [F('w', 'Weight (kg)', 70, {step: 0.1}), F('h', 'Height (cm)', 170, {step: 0.1})],
+      note: 'Adult screening estimate only, not a diagnosis. BMI categories are not suitable for children or teenagers; use an age-appropriate clinical assessment.',
+      calc: function (v) {
+        if (!(v.w > 0 && v.h > 0)) return bad('Enter weight and height above zero.');
+        var b = v.w / Math.pow(v.h / 100, 2), category = b < 18.5 ? 'Below adult reference range' : b < 25 ? 'Within adult reference range' : b < 30 ? 'Above adult reference range' : 'Higher adult reference range';
+        return {rows: [['BMI', NUM(b, 1), 1], ['Adult screening category', category, 1]]};
       }},
     {id: 'percentage', name: 'Percentage', url: '/calculators/percentage-calculator.html', fields: [F('a', 'Value A', 20), F('b', 'Value B', 500)],
       calc: function (v) {
@@ -152,67 +177,43 @@
         if (v.a !== 0) rows.push(['Change from A to B', PCT((v.b - v.a) / Math.abs(v.a) * 100)]);
         return {rows: rows};
       }},
-    {id: 'si', name: 'Simple Interest', url: '/calculators/simple-interest-calculator.html', fields: [F('P', 'Principal (₹)', 100000), F('rate', 'Rate (% per year)', 8, {step: 0.01}), F('years', 'Time (years)', 3, {step: 0.01})],
-      calc: function (v) {
-        if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a principal and time above zero.');
-        var si = v.P * v.rate * v.years / 100;
-        return {rows: [['Simple interest', INR(si), 1], ['Total amount', INR(v.P + si)]]};
-      }},
-    {id: 'ci', name: 'Compound Interest', url: '/calculators/compound-interest-calculator.html', fields: [F('P', 'Principal (₹)', 100000), F('rate', 'Rate (% per year)', 8, {step: 0.01}), F('years', 'Time (years)', 5, {step: 0.01}), F('n', 'Compounding', 4, {type: 'select', options: [[1, 'Yearly'], [2, 'Half-yearly'], [4, 'Quarterly'], [12, 'Monthly']]})],
-      calc: function (v) {
-        if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a principal and time above zero.');
-        var a = v.P * Math.pow(1 + v.rate / 100 / v.n, v.n * v.years);
-        return {rows: [['Compound interest', INR(a - v.P), 1], ['Total amount', INR(a)]]};
-      }},
-    {id: 'cagr', name: 'CAGR', url: '/calculators/cagr-calculator.html', fields: [F('start', 'Starting value (₹)', 100000), F('end', 'Ending value (₹)', 250000), F('years', 'Years', 5, {step: 0.01})],
-      calc: function (v) {
-        if (!(v.start > 0 && v.end > 0 && v.years > 0)) return bad('Enter positive values and years above zero.');
-        var c = Math.pow(v.end / v.start, 1 / v.years) - 1;
-        return {rows: [['CAGR', PCT(c * 100), 1], ['Absolute return', PCT((v.end / v.start - 1) * 100)]]};
-      }},
-    {id: 'bmi', name: 'BMI', url: '/calculators/bmi-calculator.html', fields: [F('w', 'Weight (kg)', 70, {step: 0.1}), F('h', 'Height (cm)', 170, {step: 0.1})],
-      note: 'WHO adult categories. BMI is a screening measure, not a diagnosis. Asian-specific cut-offs are lower.',
-      calc: function (v) {
-        if (!(v.w > 0 && v.h > 0)) return bad('Enter weight and height above zero.');
-        var b = v.w / Math.pow(v.h / 100, 2), c = b < 18.5 ? 'Underweight' : b < 25 ? 'Normal weight' : b < 30 ? 'Overweight' : 'Obese';
-        return {rows: [['BMI', NUM(b, 1), 1], ['Category', c], ['Healthy weight range', NUM(18.5 * Math.pow(v.h / 100, 2), 1) + ' – ' + NUM(24.9 * Math.pow(v.h / 100, 2), 1) + ' kg']]};
-      }},
-    {id: 'age', name: 'Age', url: '/calculators/age-calculator.html', fields: [F('dob', 'Date of birth', '1995-06-15', {type: 'date'}), F('asof', 'Age as on', '', {type: 'date', today: true})],
-      calc: function (v) {
-        var dob = new Date(v.dob + 'T00:00:00'), asOf = new Date((v.asof || '') + 'T00:00:00');
-        if (isNaN(dob) || isNaN(asOf) || dob > asOf) return bad('Enter a valid date of birth that is not after the “age as on” date.');
-        var p = ageParts(dob, asOf), days = Math.round((asOf - dob) / 86400000);
-        return {rows: [['Age', p.years + ' years, ' + p.months + ' months, ' + p.days + ' days', 1], ['Total days lived', NUM(days, 0)]]};
-      }},
-    {id: 'discount', name: 'Discount', url: '/calculators/discount-calculator.html', fields: [F('price', 'Original price (₹)', 2999), F('off', 'Discount (%)', 30, {step: 0.01})],
-      calc: function (v) {
-        if (!(v.price > 0 && v.off >= 0 && v.off <= 100)) return bad('Enter a price above zero and a discount between 0 and 100%.');
-        var s = v.price * v.off / 100;
-        return {rows: [['Final price', INR(v.price - s), 1], ['You save', INR(s)]]};
-      }},
-    {id: 'hike', name: 'Salary Hike', url: '/calculators/salary-hike-calculator.html', fields: [F('cur', 'Current salary (₹ per month)', 50000), F('pct', 'Hike (%)', 12, {step: 0.01})],
-      calc: function (v) {
-        if (!(v.cur > 0 && v.pct >= 0)) return bad('Enter a current salary above zero.');
-        var n = v.cur * (1 + v.pct / 100);
-        return {rows: [['New monthly salary', INR(n), 1], ['Increase per month', INR(n - v.cur)], ['New yearly salary', INR(n * 12)]]};
-      }},
-    {id: 'swp', name: 'SWP', url: '/calculators/swp-calculator.html', fields: [F('corpus', 'Investment (₹)', 3000000), F('w', 'Monthly withdrawal (₹)', 20000), F('rate', 'Expected return (% per year)', 8, {step: 0.1}), F('years', 'Period (years)', 15)],
-      note: 'Withdrawals at month end. Returns are not guaranteed; taxes are ignored.',
-      calc: function (v) {
-        if (!(v.corpus > 0 && v.w > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter an investment, withdrawal and period above zero.');
-        var s = swp(v.corpus, v.w, v.rate, v.years), rows = [['Balance at end', INR(s.balance), 1], ['Total withdrawn', INR(s.withdrawn)]];
-        if (s.balance === 0) rows.push(['Corpus lasts', 'About ' + s.months + ' months']);
-        return {rows: rows};
-      }},
     {id: 'elig', name: 'Loan Eligibility', url: '/calculators/home-loan-eligibility-calculator.html', fields: [F('inc', 'Monthly income (₹)', 100000), F('ex', 'Existing monthly EMIs (₹)', 10000), F('rate', 'Interest rate (% per year)', 8.5, {step: 0.01}), F('years', 'Tenure (years)', 20), F('foir', 'Share of income for EMIs (%)', 50)],
       note: 'An estimate only. Banks apply their own income, credit-score and obligation rules.',
       calc: function (v) {
         if (!(v.inc > 0 && v.years > 0 && v.foir > 0 && v.foir <= 100 && v.rate >= 0 && v.ex >= 0)) return bad('Enter income, tenure and a share between 1 and 100%.');
         var e = eligibility(v.inc, v.ex, v.rate, v.years, v.foir);
         return {rows: [['Estimated eligible loan', INR(e.loan), 1], ['Maximum affordable EMI', INR(e.maxEmi)]]};
+      }},
+    {id: 'mutual-fund', name: 'Mutual Fund', url: '/calculators/mutual-fund-return-calculator.html', fields: [F('P', 'Lump-sum investment (₹)', 100000), F('rate', 'Assumed annual return (%)', 12, {step: 0.1}), F('years', 'Holding period (years)', 10)],
+      note: 'Illustrative lump-sum compounding. Market-linked returns are not guaranteed and actual fund expenses and taxes are not included.',
+      calc: function (v) {
+        if (!(v.P > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter an investment and holding period above zero.');
+        var fv = v.P * Math.pow(1 + v.rate / 100, v.years);
+        return {rows: [['Estimated future value', INR(fv), 1], ['Amount invested', INR(v.P)], ['Estimated growth', INR(fv - v.P)]]};
+      }},
+    {id: 'retirement', name: 'Retirement', url: '/calculators/retirement-corpus-calculator.html', fields: [F('corpus', 'Current retirement savings (₹)', 1000000), F('m', 'Monthly contribution (₹)', 10000), F('rate', 'Assumed annual return (%)', 10, {step: 0.1}), F('years', 'Years to retirement', 20)],
+      note: 'Illustrative projection, not a guaranteed return or pension entitlement.',
+      calc: function (v) {
+        if (!(v.corpus >= 0 && v.m >= 0 && (v.corpus + v.m) > 0 && v.rate >= 0 && v.years > 0)) return bad('Enter a current corpus or monthly contribution and a positive period.');
+        var n = Math.round(v.years * 12), currentFV = v.corpus * Math.pow(1 + v.rate / 1200, n);
+        var contributionsFV = sipFV(v.m, v.rate, v.years), invested = v.corpus + v.m * n, fv = currentFV + contributionsFV;
+        return {rows: [['Projected retirement corpus', INR(fv), 1], ['Total contributions', INR(invested)], ['Estimated growth', INR(fv - invested)]]};
+      }},
+    {id: 'gratuity', name: 'Gratuity', url: '/calculators/gratuity-calculator.html', fields: [F('salary', 'Last drawn monthly basic + DA (₹)', 60000), F('years', 'Completed years of service', 10)],
+      note: 'For employees covered by the Payment of Gratuity Act. Eligibility and tax treatment depend on the applicable rules.',
+      calc: function (v) {
+        if (!(v.salary > 0 && v.years >= 5)) return bad('Enter wages and at least 5 completed years of service.');
+        var g = v.salary * 15 / 26 * Math.floor(v.years);
+        return {rows: [['Estimated gratuity', INR(g), 1], ['Illustrative tax-exempt ceiling', INR(2000000)], ['Amount above ceiling', INR(Math.max(0, g - 2000000))]]};
+      }},
+    {id: 'pf', name: 'PF', url: '/calculators/epf-calculator.html', fields: [F('basic', 'Monthly basic + DA (₹)', 40000), F('employee', 'Employee contribution (%)', 12, {step: 0.01}), F('employer', 'Employer EPF share (%)', 3.67, {step: 0.01}), F('rate', 'Assumed annual interest (%)', 8.25, {step: 0.01}), F('years', 'Years', 20)],
+      note: 'Illustrative EPF projection. Employer contributions may be split between EPF and EPS; verify current EPFO rates and your payslip.',
+      calc: function (v) {
+        if (!(v.basic > 0 && v.employee >= 0 && v.employer >= 0 && v.rate >= 0 && v.years > 0)) return bad('Check salary, contribution rates and years.');
+        var estimate = epfEstimate(v.basic, v.employee, v.employer, v.rate, v.years);
+        return {rows: [['Estimated PF balance', INR(estimate.balance), 1], ['Total employee + employer contributions', INR(estimate.contributions)], ['Estimated interest', INR(estimate.balance - estimate.contributions)]]};
       }}
   ];
-
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
     for (var k in (attrs || {})) { if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
