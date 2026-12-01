@@ -172,6 +172,7 @@ jobs:
             echo "No hosted preview was published; starting a zero-cost local static preview of this PR checkout."
             python3 - <<'PY' >/tmp/fc-local-preview.log 2>&1 &
           import gzip
+          import re
           from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
           from pathlib import Path
           from urllib.parse import urlsplit, unquote
@@ -194,6 +195,21 @@ jobs:
                   if target.is_file():
                       content_type = self.guess_type(str(target))
                       payload = target.read_bytes()
+                      if target.suffix.lower() == ".html":
+                          html = payload.decode("utf-8", errors="replace")
+                          html = re.sub(
+                              r'''<script\s+async\s+src=["']https://www\.googletagmanager\.com/gtag/js\?id=G-QVWQSEDRGL["'][^>]*>\s*</script>''',
+                              "",
+                              html,
+                              flags=re.IGNORECASE,
+                          )
+                          html = re.sub(
+                              r'''<script\b[^>]*>[\s\S]*?gtag\(\s*["']config["']\s*,\s*["']G-QVWQSEDRGL["']\s*\)\s*;?[\s\S]*?</script>''',
+                              "",
+                              html,
+                              flags=re.IGNORECASE,
+                          )
+                          payload = html.encode("utf-8")
                       accepts_gzip = "gzip" in self.headers.get("Accept-Encoding", "")
                       compressible = content_type.startswith("text/") or content_type in ("application/javascript", "application/json", "image/svg+xml")
                       if accepts_gzip and compressible:

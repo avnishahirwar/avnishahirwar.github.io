@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en"><head>
 <!-- Google Analytics 4: Friendly Calculator -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QVWQSEDRGL');
+if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());
+  window.gtag('config','G-QVWQSEDRGL');
+  var fcGaScript=document.createElement('script');
+  fcGaScript.async=true;
+  fcGaScript.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';
+  document.head.appendChild(fcGaScript);
+}
 </script>
 
     <!-- AdSense auto ads are intentionally not loaded on this navigation/form/interactive-tool page. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

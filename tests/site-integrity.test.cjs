@@ -2563,3 +2563,49 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(shell, /isProductionAnalyticsHost/);
 });
 
+
+
+test('legacy calculator GA4 bootstraps only run on the Friendly Calculator production hostname', () => {
+  const pages = [
+    'calculators/income-tax-calculator.html',
+    'calculators/mortgage-calculator.html',
+    'calculators/gst-calculator.html',
+    'calculators/loan-emi-calculator.html',
+    'calculators/compound-interest-calculator.html',
+    'calculators/minutes-to-hours-calculator.html'
+  ];
+  for (const relative of pages) {
+    const html = fs.readFileSync(path.join(root, relative), 'utf8');
+    const script = html.match(/<script>\s*if\(\['friendlycalculator\.in','www\.friendlycalculator\.in'\][\s\S]*?<\/script>/i);
+    assert.ok(script, relative + ' must include a hostname-gated GA4 bootstrap');
+
+    const run = hostname => {
+      const scripts = [];
+      const window = { dataLayer: [] };
+      const document = {
+        createElement: () => ({}),
+        head: { appendChild: element => scripts.push(element) }
+      };
+      vm.runInNewContext(script[0].replace(/^<script>|<\/script>$/gi, ''), {
+        window,
+        document,
+        location: { hostname },
+        Date
+      });
+      return { window, scripts };
+    };
+
+    for (const hostname of ['friendlycalculator.in', 'www.friendlycalculator.in']) {
+      const result = run(hostname);
+      assert.equal(result.scripts.length, 1, relative + ' should load GA4 on ' + hostname);
+      assert.equal(result.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL');
+      assert.equal(result.window.dataLayer.length, 2);
+    }
+
+    for (const hostname of ['localhost', '127.0.0.1', 'feature.friendly-calculator.pages.dev', 'preview.netlify.app']) {
+      const result = run(hostname);
+      assert.equal(result.scripts.length, 0, relative + ' must not load GA4 on ' + hostname);
+      assert.equal(result.window.dataLayer.length, 0);
+    }
+  }
+});

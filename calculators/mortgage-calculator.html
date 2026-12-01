@@ -16,8 +16,18 @@
 <meta property="og:url" content="https://friendlycalculator.in/calculators/mortgage-calculator.html">
 <meta property="og:image" content="https://friendlycalculator.in/assets/og-friendly-calculator.png">
 <meta name="twitter:card" content="summary_large_image">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QVWQSEDRGL');</script>
+<script>
+if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());
+  window.gtag('config','G-QVWQSEDRGL');
+  var fcGaScript=document.createElement('script');
+  fcGaScript.async=true;
+  fcGaScript.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';
+  document.head.appendChild(fcGaScript);
+}
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/mortgage-calculator.html","description":"Estimate monthly home-loan payments including principal, interest, property tax, insurance and maintenance."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"All Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},{"@type":"ListItem","position":3,"name":"Mortgage Calculator","item":"https://friendlycalculator.in/calculators/mortgage-calculator.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this mortgage calculator include?","acceptedAnswer":{"@type":"Answer","text":"It estimates principal and interest, then adds the monthly share of annual property tax and home insurance plus any monthly maintenance entered."}},{"@type":"Question","name":"Is the estimate a lender quote?","acceptedAnswer":{"@type":"Answer","text":"No. It is an illustration based on the inputs supplied. Lender fees, registration charges, stamp duty, insurance conditions and changing rates are not included unless entered separately."}},{"@type":"Question","name":"Can I use it for an Indian home loan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter amounts in rupees and the annual rate and term quoted to you. The estimate assumes a fixed rate and equal monthly instalments."}}]}</script>
