@@ -88,7 +88,11 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes('footerNavigation.appendChild(trigger)'), 'Settings must be the final item in shared Footer navigation.');
   assert.ok(shell.includes('fc-settings-site-controls') && shell.includes('mirrorSiteControl'), 'Settings must provide mirrors for language, currency, country/format and units.');
   assert.ok(!shell.includes('dock.appendChild(trigger)'), 'Settings must not be mounted in a floating dock.');
-  assert.ok(shell.includes("['Embed','/embed/'],['Sitemap','/sitemap.html'],['Contact','/calculator/contact.html']"), 'Legacy footer fallback must also put Sitemap before Contact.');
+  const embedIndex = shell.indexOf("['Embed','/embed/']");
+  const developerGuideIndex = shell.indexOf("['Developer Guide','/developers/']");
+  const sitemapIndex = shell.indexOf("['Sitemap','/sitemap.html']");
+  const contactIndex = shell.indexOf("['Contact','/calculator/contact.html']");
+  assert.ok(embedIndex >= 0 && developerGuideIndex > embedIndex && sitemapIndex > developerGuideIndex && contactIndex > sitemapIndex, 'Legacy footer fallback must keep Embed, Developer Guide, Sitemap and Contact in order.');
   assert.ok(shell.includes("footerLinks.map(([n,u])=>") && shell.includes("'/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html'"), 'Footer order must place Sitemap before Contact.');
   assert.ok(shell.includes("'fc-footer-settings-link'"), 'Settings must use the Footer navigation link styling.');
   assert.ok(shell.includes("document.querySelectorAll('footer').forEach(oldFooter=>oldFooter.remove());"), 'Nested and duplicate footers must be consolidated into one shared footer.');
