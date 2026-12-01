@@ -844,7 +844,7 @@ test('agriculture, scheme and career calculator pages follow robots policy and u
     const file = path.join(root, 'calculators', slug + '.html');
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
     const html = fs.readFileSync(file, 'utf8');
-    const noindex = /<meta\\b(?=[^>]*\\bname=["'](?:robots|googlebot)["'])(?=[^>]*\\bcontent=["'][^"']*\\bnoindex\\b)[^>]*>/i.test(html);
+    const noindex = /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(html);
     assertSitemapIndexPolicy(url, slug);
     if (noindex) assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex page must stay out of directory: ' + slug);
     else assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
