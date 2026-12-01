@@ -140,6 +140,22 @@ jobs:
                   break
                   ;;
               esac
+              preview_shell_css_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/site-shell.css?fc-preview=1" || true)"
+              preview_brand_image_final="$(curl -fsSL -o /dev/null -w '%{url_effective}' "$candidate/assets/friendly-calculator-brand-illustration.svg?fc-preview=1" || true)"
+              case "$preview_shell_css_final" in
+                "$candidate/"*) ;;
+                *)
+                  echo "::warning::Hosted preview stylesheet redirected away from its branch host ($preview_shell_css_final); using the local PR checkout instead."
+                  break
+                  ;;
+              esac
+              case "$preview_brand_image_final" in
+                "$candidate/"*) ;;
+                *)
+                  echo "::warning::Hosted preview LCP image redirected away from its branch host ($preview_brand_image_final); using the local PR checkout instead."
+                  break
+                  ;;
+              esac
               html="$(curl -fsSL "$candidate/calculators/income-tax-calculator.html" || true)"
               service_worker="$(curl -fsSL "$candidate/sw.js?fc-preview=1" || true)"
               if grep -q 'fc-calculator-reserved' <<<"$html" && grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" <<<"$service_worker" && grep -q "__fc_home_refresh" <<<"$service_worker"; then
