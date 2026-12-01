@@ -15,7 +15,7 @@ test('unreleased language folders are noindexed without deleting page content', 
       fs.writeFileSync(file, html);
       return file;
     };
-    const spanish = write('es/index.html', '<!doctype html><html lang="es"><head><title>Inicio</title></head><body><main>Contenido de prueba</main></body></html>');
+    const spanish = write('es/index.html', '<!doctype html><html lang="es"><head><title>Inicio</title><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/"></head><body><main>Contenido de prueba</main></body></html>');
     const hindi = write('hi/index.html', '<!doctype html><html lang="hi"><head><title>होम</title></head><body><main>परीक्षण सामग्री</main></body></html>');
     const report = processLocalePages(root, [
       {code: 'en', status: 'available'},
@@ -28,6 +28,7 @@ test('unreleased language folders are noindexed without deleting page content', 
     assert.equal(report.updated, 1);
     assert.equal(hasNoindex(esHtml), true);
     assert.match(esHtml, /Contenido de prueba/);
+    assert.doesNotMatch(esHtml, /hreflang=/i);
     assert.equal(hasNoindex(hiHtml), false);
     assert.match(hiHtml, /परीक्षण सामग्री/);
   } finally {
