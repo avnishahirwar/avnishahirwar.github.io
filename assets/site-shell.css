@@ -6,6 +6,7 @@ img,svg,video,canvas,iframe{max-width:100%}img,video{height:auto}pre,code{max-wi
 .fc-skip-link{position:absolute;left:12px;top:-60px;z-index:2000;padding:10px 14px;border-radius:6px;background:#fff;color:#101c2c;border:2px solid #d8bd82;font-weight:800;text-decoration:none;box-shadow:0 4px 16px #07132130}
 .fc-skip-link:focus{top:10px;outline:3px solid #d8bd82;outline-offset:3px}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #b58b3d;outline-offset:3px}
+/* Reserve the shared header's rendered footprint before shell hydration; mobile navigation wraps to a taller two-row header. */
 .fc-header-reservation{display:block;height:83px;min-height:83px;flex:0 0 83px;visibility:hidden;pointer-events:none}
 @media(max-width:640px){.fc-header-reservation{height:98px;min-height:98px;flex-basis:98px}}
 .fc-global-header{position:relative;top:0;z-index:1000;background:var(--fc-navy);color:#fff;border-bottom:1px solid #26384b;box-shadow:0 3px 14px #07132130}
