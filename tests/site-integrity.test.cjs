@@ -2576,7 +2576,7 @@ test('legacy calculator GA4 bootstraps only run on the Friendly Calculator produ
   ];
   for (const relative of pages) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    const script = html.match(/<script>\\s*if\\(\\['friendlycalculator\\.in','www\\.friendlycalculator\\.in'\\][\\s\\S]*?<\\/script>/i);
+    const script = html.match(/<script>\s*if\(\['friendlycalculator\.in','www\.friendlycalculator\.in'\][\s\S]*?<\/script>/i);
     assert.ok(script, relative + ' must include a hostname-gated GA4 bootstrap');
 
     const run = hostname => {
@@ -2586,7 +2586,7 @@ test('legacy calculator GA4 bootstraps only run on the Friendly Calculator produ
         createElement: () => ({}),
         head: { appendChild: element => scripts.push(element) }
       };
-      vm.runInNewContext(script[0].replace(/^<script>|<\\/script>$/gi, ''), {
+      vm.runInNewContext(script[0].replace(/^<script>|<\/script>$/gi, ''), {
         window,
         document,
         location: { hostname },
