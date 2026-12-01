@@ -13,6 +13,10 @@ const SITEMAP_FILES = [path.join(ROOT, 'sitemap.xml'), path.join(ROOT, 'sitemap-
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
 const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const TARGET = path.join(ROOT, 'calculator', 'site-directory.html');
+// The directory is built from indexable canonical sitemap routes only. Since thin/noindex
+// calculator pages are intentionally excluded, use a conservative live-catalogue floor
+// rather than the old pre-quality-pass raw-page threshold.
+const MIN_INDEXABLE_MATH_CALCULATORS = 100;
 
 const HUBS = [
   ['/calculator/finance-calculators.html', 'Finance'],
@@ -130,7 +134,7 @@ function build() {
   if (unique.size !== routes.length) throw new Error('Directory assignment mismatch: expected ' + routes.length + ' unique sitemap calculators, got ' + unique.size);
   if (categories.length !== 20) throw new Error('Expected 20 directory categories, found ' + categories.length);
   const math = categories.find(category => category.id === 'math-statistics');
-  if (!math || math.urls.length < 300) throw new Error('Mathematics category unexpectedly incomplete: ' + (math?.urls.length || 0));
+  if (!math || math.urls.length < MIN_INDEXABLE_MATH_CALCULATORS) throw new Error('Indexable Mathematics category unexpectedly incomplete: ' + (math?.urls.length || 0) + ' (minimum ' + MIN_INDEXABLE_MATH_CALCULATORS + ')');
   const allLinks = categories.reduce((sum, category) => sum + category.urls.length, 0);
   const expectedDuplicate = allLinks - unique.size;
   if (expectedDuplicate !== 0) throw new Error('Directory routes must be unique; found ' + expectedDuplicate + ' duplicate links');
