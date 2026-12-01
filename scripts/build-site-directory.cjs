@@ -9,7 +9,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const ASSIGNMENTS = require('../config/site-directory-category-assignments.json');
-const SITEMAP_FILES = [path.join(ROOT, 'sitemap.xml'), path.join(ROOT, 'sitemap-architecture.xml')];
+const SITEMAP_FILES = [
+  path.join(ROOT, 'sitemap.xml'),
+  path.join(ROOT, 'sitemap-architecture.xml'),
+  ...fs.readdirSync(ROOT)
+    .filter(file => /^sitemap-daily-\\d{4}-\\d{2}-\\d{2}\\.xml$/.test(file))
+    .map(file => path.join(ROOT, file))
+];
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
 const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const TARGET = path.join(ROOT, 'calculator', 'site-directory.html');
