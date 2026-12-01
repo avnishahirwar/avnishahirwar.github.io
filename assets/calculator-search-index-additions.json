@@ -5682,5 +5682,19 @@
     "category": "Astrology & Numerology",
     "keywords": "astrology chart element balance calculator Western astrology placements zodiac signs fire earth air water cardinal fixed mutable",
     "description": "Count the traditional elements and modalities represented in chart sign placements you already know."
+  },
+  {
+    "name": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
+    "url": "/calculators/car-loan-eligibility-calculator.html",
+    "category": "Finance",
+    "keywords": "car loan eligibility calculator maximum loan and car price estimate the car loan a lender may offer from your income existing emis interest rate and tenure and the car price your down payment can support",
+    "description": "Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support."
+  },
+  {
+    "name": "Credit Card Eligibility Checker (Indicative Limit and Readiness)",
+    "url": "/calculators/credit-card-eligibility-checker.html",
+    "category": "Finance",
+    "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
+    "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
   }
 ]
