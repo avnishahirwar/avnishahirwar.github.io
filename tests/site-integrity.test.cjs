@@ -405,7 +405,7 @@ test('SIP and BMI calls to action point to on-page calculator targets', () => {
 
 test('GST calculator links to the current core catalogue count', () => {
   const gst = fs.readFileSync(path.join(root, 'calculators/gst-calculator.html'), 'utf8');
-  assert.ok(gst.includes('Explore all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculators on Friendly Calculator.'));
+  assert.ok(gst.includes('Explore all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' calculators on Friendly Calculator.'));
   assert.doesNotMatch(gst, /Explore all 303 calculators/);
 });
 
@@ -475,24 +475,24 @@ test('home-loan prepayment page explains both lump-sum and recurring extra payme
 });
 
 
-test('Investment Calculator is present, linked, indexed in sitemap and backed by a unique formula',()=>{
- const extra=fs.readFileSync(path.join(root,'assets/extra-calculators.js'),'utf8');
- const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
- const finance=fs.readFileSync(path.join(root,'calculator/finance-calculators.html'),'utf8');
- const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
- const page=fs.readFileSync(path.join(root,'calculators/investment-calculator.html'),'utf8');
- assert.ok(page.includes('data-calc="investment-calculator">'));
- assert.ok(page.includes('<title>Investment Calculator | Friendly Calculator</title>'));
- assert.ok(page.includes('rel="canonical"'));
- assert.ok(extra.includes('"slug":"investment-calculator"'));
- assert.ok(directory.includes('/calculators/investment-calculator.html'));
- assert.ok(finance.includes('/calculators/investment-calculator.html'));
- assert.ok(about.includes('/calculators/investment-calculator.html'));
- assertSitemapIndexPolicy('https://friendlycalculator.in/calculators/investment-calculator.html');
- assert.match(extra,/case'investment':/);
+test('Investment Calculator keeps its canonical calculation page while respecting its noindex policy', () => {
+  const extra = fs.readFileSync(path.join(root, 'assets/extra-calculators.js'), 'utf8');
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const finance = fs.readFileSync(path.join(root, 'calculator/finance-calculators.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const page = fs.readFileSync(path.join(root, 'calculators/investment-calculator.html'), 'utf8');
+  const url = '/calculators/investment-calculator.html';
+  assert.ok(page.includes('data-calc="investment-calculator">'));
+  assert.ok(page.includes('<title>Investment Calculator | Friendly Calculator</title>'));
+  assert.ok(page.includes('rel="canonical"'));
+  assert.match(page, /name="robots" content="noindex,follow/);
+  assert.ok(extra.includes('"slug":"investment-calculator"'));
+  assert.ok(finance.includes(url), 'The finance hub can link to this user-facing calculator.');
+  assert.ok(!directory.includes(url), 'Noindex page must stay out of the directory.');
+  assert.ok(!about.includes(url), 'Noindex page must stay out of the About indexable catalogue.');
+  assertSitemapIndexPolicy('https://friendlycalculator.in' + url);
+  assert.match(extra, /case'investment':/);
 });
-
-
 test('language switcher dynamically checks existing locale calculator pages without a stale slug allowlist', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes("fetch(target,{method:'GET',cache:'no-store',credentials:'same-origin'})"));
@@ -901,8 +901,8 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const navCalculatorTotal = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0);
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
   assert.equal(searchIndex.length, expectedSearchIndexLength);
-  assert.deepEqual(searchUrls, expectedSearchIndexUrls);
-  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
+  assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every verified published calculator route must be present in the search index.');
+  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every verified published calculator route must have a searchable directory card.');
   // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
@@ -919,9 +919,9 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const globalHeader = shell.slice(shell.indexOf('const links=['), shell.indexOf('const languageControl='));
   assert.doesNotMatch(globalHeader, /nav\.search|Search Calculator/);
   assert.match(directory, /id="siteSearch"/);
-  assert.ok(directory.includes('This searchable directory includes all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
-  assert.match(directory, new RegExp('Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' catalog calculators'));
-  assert.ok(directory.includes('Showing all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' catalog calculators'));
+  assert.ok(directory.includes('This searchable directory includes all ' + expectedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
+  assert.match(directory, new RegExp('Search all ' + expectedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
+  assert.ok(directory.includes('Showing all ' + expectedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
@@ -962,7 +962,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
   assert.ok(shell.includes('(?:privacy|cookies)'));
-  assert.match(cookies, /Last updated: 14 November 2026/);
+  assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
   assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
@@ -1809,7 +1809,7 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    const noindex = /name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1818,8 +1818,15 @@ test('five new informational calculators are indexed, discoverable and use bound
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
     assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+    if (noindex) {
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' noindex page must stay out of directory');
+      assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' noindex page must stay out of About catalogue');
+      assertSitemapIndexPolicy('https://friendlycalculator.in/calculators/' + slug + '.html', slug);
+    } else {
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
+      assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+      assertSitemapIndexPolicy('https://friendlycalculator.in/calculators/' + slug + '.html', slug);
+    }
   }
   assert.equal(searchIndex.length, expectedSearchIndexLength);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -1865,8 +1872,15 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) {
+      assert.ok(!directory.includes('href="' + route + '"'), 'noindex page stays out of directory: ' + route);
+      assert.ok(!about.includes('href="' + route + '"'), 'noindex page stays out of About catalogue: ' + route);
+      assertSitemapIndexPolicy('https://friendlycalculator.in' + route, route);
+    } else {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+      assertSitemapIndexPolicy('https://friendlycalculator.in' + route, route);
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assert.equal(index.length, expectedSearchIndexLength);
