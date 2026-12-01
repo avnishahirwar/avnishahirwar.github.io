@@ -27,15 +27,14 @@ function assertSitemapIndexPolicy(url, label = url) {
   const file = localFile(absoluteUrl);
   assert.ok(file && fs.existsSync(file), 'Sitemap policy target is missing: ' + label);
   const html = fs.readFileSync(file, 'utf8');
-  const robotsTags = [...html.matchAll(/<meta\\b[^>]*>/gi)].map(match => match[0]);
+  const robotsTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
   const noindex = robotsTags.some(tag =>
-    /\\bname=["'](?:robots|googlebot)["']/i.test(tag) &&
-    /\\bcontent=["'][^"']*\\bnoindex\\b/i.test(tag)
+    /\bname=["'](?:robots|googlebot)["']/i.test(tag) &&
+    /\bcontent=["'][^"']*\bnoindex\b/i.test(tag)
   );
   if (noindex) assert.ok(!sitemap.includes(absoluteUrl), label + ' is noindex and must stay out of the XML sitemap');
-  else assertSitemapIndexPolicy(absoluteUrl, label + ' is indexable and must appear in the XML sitemap');
+  else assert.ok(sitemap.includes(absoluteUrl), label + ' is indexable and must appear in the XML sitemap');
 }
-
 
 test('international hub hero links meet the dark-header contrast style', () => {
   const html = fs.readFileSync(path.join(root, 'international/index.html'), 'utf8');
@@ -1583,7 +1582,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose a concise set of 17 popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
