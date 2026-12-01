@@ -198,13 +198,13 @@ jobs:
                       if target.suffix.lower() == ".html":
                           html = payload.decode("utf-8", errors="replace")
                           html = re.sub(
-                              r"<script\\s+async\\s+src=[\\"']https://www\\.googletagmanager\\.com/gtag/js\\?id=G-QVWQSEDRGL[\\"'][^>]*>\\s*</script>",
+                              r'''<script\s+async\s+src=["']https://www\.googletagmanager\.com/gtag/js\?id=G-QVWQSEDRGL["'][^>]*>\s*</script>''',
                               "",
                               html,
                               flags=re.IGNORECASE,
                           )
                           html = re.sub(
-                              r"<script\\b[^>]*>[\\s\\S]*?gtag\\(\\s*[\\"']config[\\"']\\s*,\\s*[\\"']G-QVWQSEDRGL[\\"']\\s*\\)\\s*;?[\\s\\S]*?</script>",
+                              r'''<script\b[^>]*>[\s\S]*?gtag\(\s*["']config["']\s*,\s*["']G-QVWQSEDRGL["']\s*\)\s*;?[\s\S]*?</script>''',
                               "",
                               html,
                               flags=re.IGNORECASE,
