@@ -122,8 +122,9 @@ test('all 3,129 curated calculators remain searchable on-site while incomplete p
   assert.equal(entries.length, 3129);
   assert.equal(new Set(entries.map(item => item.url)).size, 3129);
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
-  assert.equal(searchIndex.length, 3129);
-  assert.equal(new Set(searchIndex.map(item => item.url)).size, 3129);
+  assert.equal(searchIndex.length, 3133);
+  assert.equal(new Set(searchIndex.map(item => item.url)).size, 3133);
+  assert.ok(searchIndex.some(item => item.url === '/calculators/salary-breakup-calculator.html'), 'Salary Breakup Calculator must be searchable');
   for (const item of entries) {
     const file = path.join(root, item.url.slice(1));
     assert.ok(fs.existsSync(file), item.url + ' must exist');
