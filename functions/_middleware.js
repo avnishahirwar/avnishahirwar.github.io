@@ -138,6 +138,32 @@ export async function onRequest(context) {
 
   // Preserve the site's existing canonical-domain redirect for every normal page.
   const hasPreviewOptIn = url.searchParams.get('fc-preview') === '1';
+  if (isPagesHost && hasPreviewOptIn) {
+    const response = await context.next();
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.toLowerCase().includes('text/html')) return response;
+
+    // Legacy localized and calculator HTML still contains direct GA4 snippets.
+    // Strip those tags from every Pages preview response so QA traffic never
+    // enters the production GA4 property, without changing production HTML.
+    const html = await response.text();
+    const previewHtml = html
+      .replace(/<script\\s+async\\s+src=["']https:\\/\\/www\\.googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL["'][^>]*>\\s*<\\/script>/gi, '')
+      .replace(/<script\\b[^>]*>[\\s\\S]*?gtag\\(\\s*["']config["']\\s*,\\s*["']G-QVWQSEDRGL["']\\s*\\)\\s*;?[\\s\\S]*?<\\/script>/gi, '');
+    if (previewHtml === html) return response;
+
+    const headers = new Headers(response.headers);
+    headers.delete('content-length');
+    headers.delete('content-encoding');
+    headers.delete('etag');
+    headers.set('cache-control', 'no-store');
+    return new Response(previewHtml, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+
   if (!isPagesHost || hasPreviewOptIn) {
     return context.next();
   }
