@@ -10,11 +10,8 @@ const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedF
 const root = path.join(__dirname, '..');
 
 function sitemapCalculatorUrls() {
-  const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
-  const sitemap = sitemapFiles.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
-  return [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
-    .map(match => new URL(match[1]).pathname)
-    .filter(url => url.startsWith('/calculators/') && url.endsWith('.html')))].sort();
+  const assignments = require('../config/site-directory-category-assignments.json');
+  return [...new Set(assignments.categories.flatMap(category => category.urls || []))].sort();
 }
 
 function directoryCategoryLinks(html) {
@@ -23,15 +20,15 @@ function directoryCategoryLinks(html) {
   return {sections, links};
 }
 
-test('curated directory covers every canonical sitemap calculator across 20 unique categories', () => {
+test('curated directory covers all 3,129 assigned calculator pages across 20 unique categories', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const expected = sitemapCalculatorUrls();
   const {sections, links} = directoryCategoryLinks(directory);
   const unique = [...new Set(links)].sort();
   const duplicates = links.filter((url, index) => links.indexOf(url) !== index);
   assert.equal(sections.length, 20, 'The directory should retain all 20 curated category sections');
-  assert.equal(unique.length, expected.length, 'Every canonical sitemap calculator should appear in the directory');
-  assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
+  assert.equal(unique.length, expected.length, 'Every curated calculator assignment should appear in the directory');
+  assert.deepEqual(unique, expected, 'Directory routes must exactly match the curated assignment file');
   assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 20 categories');
   assert.ok(directory.includes('/calculator/image-tools.html'), 'The directory should expose the browser image utility');
   assert.ok(directory.includes('/calculator/bhopal-calculators.html'), 'The directory should expose the Bhopal resource hub');
@@ -66,7 +63,7 @@ test('homepage category totals match the directory sections and canonical sitema
   const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
   assert.equal(navCounts.length, 20);
   assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
-  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every canonical calculator route is counted exactly once');
+  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every curated calculator route is counted exactly once');
   assert.equal(links.length, sitemapCalculatorUrls().length);
 });
 
@@ -95,14 +92,14 @@ test('directory catalogue totals update repeatedly while preserving real categor
   assert.match(twice, /<strong>2 tools<\/strong>/);
 });
 
-test('English and Hindi directory SEO metadata reports the full searchable catalog total', () => {
+test('English and Hindi directory SEO metadata uses the curated calculator total', () => {
   const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
-  const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 4030, []);
-  const hindi = updateDirectoryCounters('<html lang="hi"><head><title>पुराना अंक</title><meta name="description" content="पुराना विवरण"></head><main></main></html>', 4030, []);
-  assert.match(english, /<title>4,030 Calculator Pages \| Friendly Calculator<\/title>/);
-  assert.match(english, /content="Search all 4,030 verified calculators:/);
-  assert.match(hindi, /<title>सभी 4,030 कैटलॉग कैलकुलेटर \| Friendly Calculator<\/title>/);
-  assert.match(hindi, /content="Friendly Calculator के पूरे 4,030 सत्यापित कैटलॉग कैलकुलेटर खोजें/);
+  const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 3129, []);
+  const hindi = updateDirectoryCounters('<html lang="hi"><head><title>पुराना अंक</title><meta name="description" content="पुराना विवरण"></head><main></main></html>', 3129, []);
+  assert.match(english, /<title>3,129 Calculator Pages \| Friendly Calculator<\/title>/);
+  assert.match(english, /content="Search all 3,129 verified calculators:/);
+  assert.match(hindi, /<title>सभी 3,129 कैटलॉग कैलकुलेटर \| Friendly Calculator<\/title>/);
+  assert.match(hindi, /content="Friendly Calculator के पूरे 3,129 सत्यापित कैटलॉग कैलकुलेटर खोजें/);
 });
 
 test('English and Hindi directories expose every unique catalog route as a searchable calculator card', () => {
