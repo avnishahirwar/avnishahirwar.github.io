@@ -32,29 +32,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());
-gtag('config','G-QVWQSEDRGL');
-// Keep GA4 commands queued immediately, but load its large runtime after the
-// initial render so analytics parsing does not compete with the homepage.
-(()=>{
-  let loaded=false;
-  const load=()=>{
-    if(loaded)return;
-    loaded=true;
-    const script=document.createElement('script');
-    script.async=true;
-    script.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';
-    document.head.appendChild(script);
-  };
-  const schedule=()=>window.setTimeout(()=>{
-    if('requestIdleCallback' in window)window.requestIdleCallback(load,{timeout:6000});
-    else load();
-  },4000);
-  if(document.readyState==='complete')schedule();
-  else window.addEventListener('load',schedule,{once:true});
-})();
+// Production analytics only: preview and local hosts must not send traffic to GA4.
+if(String(location.hostname||'').toLowerCase()==='friendlycalculator.in'){
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js',new Date());
+  gtag('config','G-QVWQSEDRGL');
+  // Defer the analytics runtime until after the initial render.
+  (()=>{
+    let loaded=false;
+    const load=()=>{
+      if(loaded)return;
+      loaded=true;
+      const script=document.createElement('script');
+      script.async=true;
+      script.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';
+      document.head.appendChild(script);
+    };
+    const schedule=()=>window.setTimeout(()=>{
+      if('requestIdleCallback' in window)window.requestIdleCallback(load,{timeout:6000});
+      else load();
+    },4000);
+    if(document.readyState==='complete')schedule();
+    else window.addEventListener('load',schedule,{once:true});
+  })();
+}
 </script>
 <!-- AdSense auto ads are intentionally not loaded on this navigation/form/interactive-tool page. -->
 <link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
