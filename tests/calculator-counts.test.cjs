@@ -10,8 +10,9 @@ const {catalogueCount, transformedFiles, sync} = require('../scripts/sync-calcul
 const root = path.join(__dirname, '..');
 
 function sitemapCalculatorUrls() {
-  const sitemap = ['sitemap.xml', 'sitemap-architecture.xml'].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
-  return [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
+  const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\\d{4}-\\d{2}-\\d{2}\\.xml$/.test(file))];
+  const sitemap = sitemapFiles.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\\n');
+  return [...new Set([...sitemap.matchAll(/<loc>(https:\\/\\/friendlycalculator\\.in[^<]*)<\\/loc>/g)]
     .map(match => new URL(match[1]).pathname)
     .filter(url => url.startsWith('/calculators/') && url.endsWith('.html')))].sort();
 }
@@ -73,7 +74,7 @@ test('all catalog-driven counts are synchronized and repeatable after catalogue 
 test('directory catalogue totals update repeatedly while preserving real category counts', () => {
   const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
   const directory = [
-    '<section class="calculator-category" id="math-statistics">',
+    '<section class="calculator-category" id="math-statistics"><div class="section-head"><div><h2>Mathematics</h2><p><strong>2 tools</strong></p></div></div>',
     '<a href="/calculators/mean-calculator.html">Mean</a>',
     '<a href="/calculators/median-calculator.html">Median</a>',
     '</section>',
