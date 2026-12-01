@@ -28245,5 +28245,12 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "election vote share and margin calculator calculate a candidate s vote share the winning margin in votes and percent and voter turnout from the vote counts",
     "description": "Calculate a candidate's vote share, the winning margin in votes and percent, and voter turnout from the vote counts."
+  },
+  {
+    "name": "Packing Tape Length Estimator",
+    "url": "/calculators/packing-tape-length-estimator.html",
+    "category": "Logistics & Supply Chain",
+    "keywords": "packing tape length estimator carton tape box sealing packaging shipping warehouse complete perimeter wrap lap overlap",
+    "description": "Estimate tape length for full perimeter loops around rectangular shipping boxes, including an entered lap overlap."
   }
 ]
