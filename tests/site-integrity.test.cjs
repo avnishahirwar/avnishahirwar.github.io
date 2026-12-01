@@ -2533,3 +2533,10 @@ test('AI search crawlers remain discoverable while model-training crawlers stay 
   assert.doesNotMatch(group('GPTBot'), /Allow: \//);
   assert.doesNotMatch(group('Google-Extended'), /Allow: \//);
 });
+
+test('llms.txt accurately distinguishes salary conversion, salary breakup and UK SDLT scope', () => {
+  const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+  assert.match(llms, /Salary calculator.*gross pay into annual, daily and hourly rates; tax and payroll deductions are not included/);
+  assert.match(llms, /Salary breakup calculator.*gross earnings, employee deductions, in-hand pay and annual CTC/);
+  assert.match(llms, /UK Stamp Duty Land Tax calculator.*England and Northern Ireland.*Scotland and Wales/);
+});

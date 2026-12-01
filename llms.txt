@@ -42,7 +42,9 @@ Friendly Calculator provides tools and educational information. Calculator resul
 - [Income tax calculator](https://friendlycalculator.in/calculators/income-tax-calculator.html): Estimate tax from the selected financial-year and regime assumptions.
 - [GST calculator](https://friendlycalculator.in/calculators/gst-calculator.html): Calculate GST-inclusive and GST-exclusive amounts.
 - [TDS calculator](https://friendlycalculator.in/calculators/tds-calculator.html): Estimate tax deducted at source from entered values and applicable assumptions.
-- [Salary calculator](https://friendlycalculator.in/calculators/salary-calculator.html): Explore salary components and estimated take-home pay.
+- [Salary calculator](https://friendlycalculator.in/calculators/salary-calculator.html): Convert monthly gross pay into annual, daily and hourly rates; tax and payroll deductions are not included.
+- [Salary breakup calculator](https://friendlycalculator.in/calculators/salary-breakup-calculator.html): Estimate monthly gross earnings, employee deductions, in-hand pay and annual CTC from editable salary components; entered rates are assumptions, not statutory determinations.
+- [UK Stamp Duty Land Tax calculator](https://friendlycalculator.in/calculators/uk-stamp-duty-calculator.html): Estimate residential SDLT in England and Northern Ireland; Scotland and Wales use different property transaction taxes.
 - [CTC salary calculator](https://friendlycalculator.in/calculators/ctc-salary-calculator.html): Compare CTC and estimated in-hand salary.
 - [HRA calculator](https://friendlycalculator.in/calculators/hra-calculator.html): Estimate HRA exemption from salary, rent, and city inputs.
 - [Profit and loss calculator](https://friendlycalculator.in/calculators/profit-loss-calculator.html): Calculate cost, selling price, profit, and loss.
