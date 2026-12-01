@@ -86,6 +86,13 @@ test('UK SDLT search snippet states jurisdiction, purpose and review date', () =
   assert.match(page, /Rates checked 1 December 2026/);
 });
 
+test('UK SDLT social titles and descriptions match the calculator search intent', () => {
+  assert.match(page, /<meta property="og:title" content="UK Stamp Duty Calculator: SDLT Rates &amp; Examples">/);
+  assert.match(page, /<meta name="twitter:title" content="UK Stamp Duty Calculator: SDLT Rates &amp; Examples">/);
+  assert.match(page, /<meta property="og:description" content="Estimate residential SDLT in England and Northern Ireland with progressive rates, common surcharges and worked examples.">/);
+  assert.match(page, /<meta name="twitter:description" content="Estimate residential SDLT in England and Northern Ireland. Compare standard, first-time buyer and surcharge rates with worked examples.">/);
+});
+
 test('canonical and indexability signals are preserved', () => {
   assert.ok(page.includes('<link rel="canonical" href="https://friendlycalculator.in/calculators/uk-stamp-duty-calculator.html">'));
   assert.ok(page.includes('<meta name="robots" content="index,follow">'));
