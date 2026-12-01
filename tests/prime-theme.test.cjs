@@ -66,7 +66,7 @@ test('Lighthouse uses the explicit QA query when testing hosted preview deployme
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
   assert.match(workflow, /candidate\/\?fc-preview=1/);
   assert.match(workflow, /candidate\/calculators\/income-tax-calculator\.html\?fc-preview=1/);
-  assert.match(workflow, /preview_query='\\?fc-preview=1'/);
+  assert.match(workflow, /preview_query='\?fc-preview=1'/);
   assert.match(workflow, /url="\$\{BASE_URL\}\$\{path\}\$\{preview_query\}"/);
 });
 
