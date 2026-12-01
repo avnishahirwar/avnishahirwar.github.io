@@ -133,3 +133,18 @@ test('does not strip GA4 scripts from canonical production HTML', async () => {
   const { response } = await invokeMiddleware('https://friendlycalculator.in/calculators/mortgage-calculator.html', nextResponse);
   assert.equal(await response.text(), html);
 });
+
+
+test('preserves preview HTML pages that do not contain legacy GA4 snippets', async () => {
+  const html = '<!doctype html><html><body><main>Non-analytics preview page remains intact.</main></body></html>';
+  const nextResponse = new Response(html, {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8' }
+  });
+  const { response } = await invokeMiddleware(
+    'https://feature-branch.friendly-calculator.pages.dev/about.html?fc-preview=1',
+    nextResponse
+  );
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), html);
+});
