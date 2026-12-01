@@ -30,8 +30,11 @@ jobs:
       - name: Build and validate the merged catalogue and count surfaces
         run: |
           node scripts/merge-search-index.cjs
-          node scripts/sync-calculator-counts.cjs
+          node scripts/generate-sitemaps.cjs
           node scripts/generate-human-sitemap.cjs
+          node scripts/build-site-directory.cjs
+          node scripts/generate-physics-calculator-directory.cjs
+          node scripts/sync-calculator-counts.cjs
           node scripts/sync-calculator-counts.cjs --check
           node scripts/generate-human-sitemap.cjs --check
           node --test tests/calculator-counts.test.cjs
