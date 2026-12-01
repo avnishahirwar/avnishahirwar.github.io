@@ -29,3 +29,10 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
 });
+
+test('generated all-pages sitemap is a non-empty URL set', () => {
+  const allPages = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.match(allPages, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(allPages, /<urlset\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.ok([...allPages.matchAll(/<url>/g)].length > 0, 'sitemap.xml must contain at least one URL');
+});
