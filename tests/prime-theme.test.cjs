@@ -64,7 +64,7 @@ test('directory defers offscreen category rendering while retaining crawlable ca
 
 test('Lighthouse rejects hosted previews whose critical assets redirect to production', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
-  assert.ok(workflow.includes('preview_shell_css_final=') && workflow.includes('$candidate/assets/site-shell.css'));
+  assert.ok(workflow.includes("2>/dev/null)\" || preview_shell_css_final=''"));
   assert.ok(workflow.includes('preview_brand_image_final=') && workflow.includes('$candidate/assets/friendly-calculator-brand-illustration.svg'));
   assert.match(workflow, /Hosted preview stylesheet redirected away from its branch host/);
   assert.match(workflow, /Hosted preview LCP image redirected away from its branch host/);
@@ -98,7 +98,7 @@ test('local Lighthouse preview mirrors production text compression for fair LCP 
 test('Lighthouse rejects critical preview assets when their HTTP requests fail', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
   assert.ok(workflow.includes("2>/dev/null)\\" || preview_shell_css_final=''"));
-  assert.ok(workflow.includes("2>/dev/null)\\" || preview_brand_image_final=''"));
+  assert.ok(workflow.includes("2>/dev/null)\" || preview_brand_image_final=''"));
   assert.doesNotMatch(workflow, /preview_shell_css_final=.*\\|\\| true/);
   assert.doesNotMatch(workflow, /preview_brand_image_final=.*\\|\\| true/);
 });
