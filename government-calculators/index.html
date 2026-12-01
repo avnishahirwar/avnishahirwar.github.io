@@ -61,5 +61,5 @@
 <script>
 (()=>{const input=document.getElementById('govSearch');const cards=[...document.querySelectorAll('.card[data-search]')];const empty=document.getElementById('noResults');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const show=!q||card.dataset.search.includes(q);card.hidden=!show;if(show)visible++;});document.querySelectorAll('.section').forEach(section=>{section.hidden=!section.querySelector('.card:not([hidden])');});empty.style.display=visible?'none':'block';});})();
 </script>
-<script src="/assets/site-shell.js" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
+<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
 </body></html>

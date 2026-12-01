@@ -43,6 +43,6 @@ html
 </main>
 <script>
 (()=>{const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);function calculate(){const p=Number($("monthly").value),annual=Number($("rate").value),years=Number($("years").value);$("error").textContent="";if(!Number.isFinite(p)||p<=0||!Number.isFinite(annual)||annual<0||annual>50||!Number.isInteger(years)||years<1||years>50){$("error").textContent="कृपया मासिक राशि 0 से अधिक, रिटर्न 0–50% और अवधि 1–50 वर्ष दर्ज करें।";return;}const n=years*12,i=annual/1200,invested=p*n,future=i===0?invested:p*(Math.pow(1+i,n)-1)/i,gain=future-invested;$("invested").textContent=money(invested);$("future").textContent=money(future);$("gain").textContent=money(gain);$("summary").textContent="अवधि: "+n+" महीने। अनुमान महीने के अंत में समान निवेश और मासिक compounding मानता है।";} $("calculate").addEventListener("click",calculate);$("reset").addEventListener("click",()=>{$("monthly").value="2000";$("rate").value="12";$("years").value="10";calculate();});calculate();})();
-</script><script defer="" src="/assets/site-shell.js"></script>
+</script><script defer="" src="/assets/site-shell.js?v=20261201-dynamic-count-v1"></script>
 <script defer="" src="/assets/hi-top10-visuals.js"></script>
 </body></html>

@@ -76,5 +76,5 @@ document.addEventListener('click',function(event){
  box.appendChild(chart);
  const solution=document.createElement('section');solution.className='fc-calculation-solution';solution.innerHTML='<h3>How the SIP estimate is calculated</h3><ol><li>Total contributions = monthly investment × number of months = '+fmt(invested)+'.</li><li>Monthly rate = assumed annual rate ÷ 12.</li><li>For end-of-month contributions, future value = P × [((1 + i)^n − 1) ÷ i]. For beginning-of-month contributions, multiply that result by (1 + i).</li><li>Illustrative gain = estimated value − total contributions = '+fmt(gain)+'.</li></ol><p>Contributions are assumed at the '+(timing==='beginning'?'beginning':'end')+' of each month. This is a mathematical illustration, not a promised mutual-fund return.</p>';box.appendChild(solution);}$('sipCalculate').addEventListener('click',calculate);['sipMonthly','sipRate','sipYears'].forEach(id=>$(id).addEventListener('input',calculate));$('sipTiming').addEventListener('change',calculate);calculate()})();
 </script>
-<script src="/assets/site-shell.js" defer></script>
+<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
 </body></html>

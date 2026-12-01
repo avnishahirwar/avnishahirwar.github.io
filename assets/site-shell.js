@@ -1926,10 +1926,10 @@ if (isProductionAnalyticsHost) {
   if (!row) return;
   const nav = document.getElementById('fc-primary-navigation');
   const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-  const PH = { en:'Search 3,971 calculators…', hi:'3,971 कैलकुलेटर खोजें…', ar:'ابحث في 3,971 حاسبة…',
-    ur:'3,971 کیلکولیٹر تلاش کریں…', fa:'جست‌وجوی ۳٬۹۷۱ ماشین‌حساب…', es:'Buscar 3.971 calculadoras…',
-    fr:'Rechercher 3 971 calculatrices…', pt:'Pesquisar 3.971 calculadoras…', de:'3.971 Rechner durchsuchen…',
-    ja:'3,971件の計算機を検索…', ru:'Поиск среди 3 971 калькулятора…', bn:'৩,৯৭১ ক্যালকুলেটর খুঁজুন…' };
+  const PH = { en:'Search {count} calculators…', hi:'{count} कैलकुलेटर खोजें…', ar:'ابحث في {count} حاسبة…',
+    ur:'{count} کیلکولیٹر تلاش کریں…', fa:'جست‌وجوی {count} ماشین‌حساب…', es:'Buscar {count} calculadoras…',
+    fr:'Rechercher {count} calculatrices…', pt:'Pesquisar {count} calculadoras…', de:'{count} Rechner durchsuchen…',
+    ja:'{count}件の計算機を検索…', ru:'Поиск среди {count} калькулятора…', bn:'{count} ক্যালকুলেটর খুঁজুন…' };
 
   if (!document.getElementById('fc-hs-style')) {
     const st = document.createElement('style');
@@ -2083,7 +2083,7 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   form.innerHTML =
     '<label class="fc-header-search-field">' +
       '<span class="fc-visually-hidden">Search all calculators</span>' +
-      '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en) + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
+      '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en).replace('{count}', 'calculators') + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
       '<button type="submit" class="fc-header-search-submit" aria-label="Search calculators">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.2-4.2"></path></svg>' +
       '</button></label>' +
@@ -2092,6 +2092,16 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   if (nav && nav.parentNode === row) row.insertBefore(form, nav); else row.appendChild(form);
 
   const input = form.querySelector('input');
+  // Use the same canonical catalogue as the directory so newly published tools
+  // are reflected in the mobile header without another hardcoded number.
+  fetch('/assets/calculator-search-index.json?v=20261201-count', { credentials: 'same-origin', cache: 'no-store' })
+    .then(response => response.ok ? response.json() : Promise.reject(new Error('catalogue unavailable')))
+    .then(items => {
+      if (!Array.isArray(items)) return;
+      const count = new Set(items.filter(item => item && typeof item.url === 'string').map(item => item.url)).size;
+      if (count) input.placeholder = (PH[LANG] || PH.en).replace('{count}', count.toLocaleString(LANG === 'hi' ? 'en-IN' : LANG));
+    })
+    .catch(() => {});
   const list = form.querySelector('#fc-header-search-list');
   const status = form.querySelector('[role="status"]');
   const STOP = new Set(['calculator','calculators','calculate','online','free','the','for','a','an','of','and','tool','tools']);

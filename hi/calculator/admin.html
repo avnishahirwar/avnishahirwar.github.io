@@ -105,5 +105,5 @@ $('keyForm').addEventListener('submit',async e=>{e.preventDefault();$('createKey
 $('copyKey').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rawKey').textContent);$('copyKey').textContent='Copied'}catch(_){$('copyKey').textContent='Select and copy the key'}});
 (async()=>{const token=sessionStorage.getItem('avnish_admin_access');if(token){try{await enter(token)}catch(err){sessionStorage.removeItem('avnish_admin_access');status('loginStatus',err.message,true)}}})();
 </script>
-<script src="/assets/site-shell.js" defer></script>
+<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
 </body></html>
