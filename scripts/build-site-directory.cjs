@@ -56,8 +56,8 @@ function readCanonicalCalculatorUrls() {
     const file = path.join(ROOT, url.slice(1));
     if (!fs.existsSync(file)) throw new Error('Missing supplemental Physics destination: ' + url);
     const html = fs.readFileSync(file, 'utf8');
-    const canonicalTag = html.match(/<link\\b[^>]*\\brel=[\"']canonical[\"'][^>]*>/i);
-    const canonical = canonicalTag && canonicalTag[0].match(/\\bhref=[\"']([^\"']+)[\"']/i);
+    const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i);
+    const canonical = canonicalTag && canonicalTag[0].match(/\bhref=["']([^"']+)["']/i);
     if (!canonical || canonical[1] !== 'https://friendlycalculator.in' + url) {
       throw new Error('Supplemental Physics route must keep its self-canonical URL: ' + url);
     }
@@ -144,7 +144,7 @@ function build() {
   const assigned = new Set(categories.flatMap(category => category.urls));
   const missing = routes.filter(url => !assigned.has(url));
   for (const url of missing) {
-    const categoryId = classify(entries.get(url));
+    const categoryId = SUPPLEMENTAL_PHYSICS_ROUTES.has(url) ? 'biology-chemistry' : classify(entries.get(url));
     const category = categories.find(item => item.id === categoryId) || categories.find(item => item.id === 'converters-technology');
     category.urls.push(url);
     assigned.add(url);
