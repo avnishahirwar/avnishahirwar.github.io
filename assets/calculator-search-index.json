@@ -28210,5 +28210,40 @@
     "category": "Finance",
     "keywords": "lta exemption calculator leave travel allowance check how much of your leave travel allowance is exempt from tax under the old regime how much is taxable and what tax that adds",
     "description": "Check how much of your leave travel allowance is exempt from tax under the old regime, how much is taxable and what tax that adds."
+  },
+  {
+    "name": "Kisan Credit Card (KCC) Interest Calculator",
+    "url": "/calculators/kisan-credit-card-interest-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "kisan credit card kcc interest calculator estimate the simple interest on a kisan credit card withdrawal for the days it stays outstanding with an optional interest subvention",
+    "description": "Estimate the simple interest on a Kisan Credit Card withdrawal for the days it stays outstanding, with an optional interest subvention."
+  },
+  {
+    "name": "Gold Value Calculator (Weight, Karat, Making Charges, GST)",
+    "url": "/calculators/gold-value-calculator.html",
+    "category": "Finance",
+    "keywords": "gold value calculator weight karat making charges gst estimate the price of a gold item from its weight karat the rate per gram of 24k gold making charges and gst",
+    "description": "Estimate the price of a gold item from its weight, karat, the rate per gram of 24K gold, making charges and GST."
+  },
+  {
+    "name": "NEET UG Score Calculator (Marks, Accuracy, Unattempted)",
+    "url": "/calculators/neet-score-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "neet ug score calculator marks accuracy unattempted work out your neet ug score from correct and wrong answers using 4 and 1 marking with accuracy and unattempted questions",
+    "description": "Work out your NEET UG score from correct and wrong answers using +4 and -1 marking, with accuracy and unattempted questions."
+  },
+  {
+    "name": "UPSC Prelims Score Calculator (GS Paper I and CSAT)",
+    "url": "/calculators/upsc-prelims-score-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "upsc prelims score calculator gs paper i and csat estimate your upsc civil services prelims gs paper i score with negative marking and check the 33 csat qualifying mark",
+    "description": "Estimate your UPSC Civil Services Prelims GS Paper I score with negative marking and check the 33% CSAT qualifying mark."
+  },
+  {
+    "name": "Election Vote Share and Margin Calculator",
+    "url": "/calculators/election-vote-share-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "election vote share and margin calculator calculate a candidate s vote share the winning margin in votes and percent and voter turnout from the vote counts",
+    "description": "Calculate a candidate's vote share, the winning margin in votes and percent, and voter turnout from the vote counts."
   }
 ]
