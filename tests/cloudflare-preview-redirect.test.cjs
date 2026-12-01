@@ -118,8 +118,8 @@ test('strips legacy GA4 scripts from every Cloudflare QA preview HTML response',
   assert.equal(response.status, 200);
   assert.equal(nextCalls, 1);
   assert.match(body, /Preview content stays available/);
-  assert.doesNotMatch(body, /googletagmanager\\.com\\/gtag\\/js/);
-  assert.doesNotMatch(body, /gtag\\(["']config["']/);
+  assert.ok(!body.includes('googletagmanager.com/gtag/js'));
+  assert.ok(!body.includes('gtag("config"') && !body.includes("gtag('config'"));
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(response.headers.get('content-length'), null);
 });
