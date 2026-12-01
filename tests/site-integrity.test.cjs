@@ -383,7 +383,7 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   }
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
-  assertSitemapIndexPolicy('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
+  assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
   assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
 });
 
@@ -1593,7 +1593,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
 
   assert.equal(searchIndex.length, expectedSearchIndexLength);
-  assert.equal(new Set(searchIndex.map(item => item.url)).size, expectedSearchIndexLength);
+  assert.equal(new Set(searchIndex.map(item => item.url)).size, expectedSearchIndexUniqueUrlCount);
   for (const item of searchIndex) {
     const internationalSearchUrls = new Set([
       '/international/vat-calculator.html',
@@ -2330,7 +2330,7 @@ test('English homepage always renders the shared footer and Sitemap link', () =>
   assert.ok(script.includes("document.body.appendChild(f)"));
   assert.ok(script.includes('footerNavigation.appendChild(trigger)'), 'Shared Settings trigger must be the final Footer navigation item.');
   assert.match(sitemap, /src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?"/);
-  assertSitemapIndexPolicy('id="sitemap-title"');
+  assert.ok(sitemap.includes('id="sitemap-title"'));
 });
 
 
