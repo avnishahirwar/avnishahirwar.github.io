@@ -59,7 +59,7 @@ test('About lists the same unified catalogue total, including international rout
 test('homepage hero and social snippets all use the canonical catalogue total', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const total = catalogueCount().toLocaleString('en-US');
-  const displayedCounts = [...homepage.matchAll(/Browse\\s+([\\d,]+)\\s+free(?:\\s+online)?\\s+calculators/gi)]
+  const displayedCounts = [...homepage.matchAll(/Browse\s+([\d,]+)\s+free(?:\s+online)?\s+calculators/gi)]
     .map(match => match[1]);
   assert.equal(displayedCounts.length, 4, 'homepage meta, social and hero copy should share four count references');
   assert.deepEqual(displayedCounts, [total, total, total, total]);
