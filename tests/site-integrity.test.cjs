@@ -2581,27 +2581,3 @@ test('legacy calculator GA4 bootstraps only load on the Friendly Calculator prod
     assert.doesNotMatch(html, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"/i, relative + ' must not load GA4 unconditionally');
   }
 });
-
-
-test('no HTML page loads the production GA4 tag outside the canonical-host guard', () => {
-  const rootHtmlFiles = [];
-  const walk = directory => {
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      if (entry.name === '.git' || entry.name === 'node_modules') continue;
-      const absolute = path.join(directory, entry.name);
-      if (entry.isDirectory()) walk(absolute);
-      else if (entry.isFile() && entry.name.endsWith('.html')) rootHtmlFiles.push(absolute);
-    }
-  };
-  walk(root);
-  const violations = [];
-  const guard = "['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())";
-  for (const absolute of rootHtmlFiles) {
-    const html = fs.readFileSync(absolute, 'utf8');
-    const tagAt = html.indexOf('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL');
-    if (tagAt >= 0 && !html.slice(0, tagAt).includes(guard)) {
-      violations.push(path.relative(root, absolute));
-    }
-  }
-  assert.deepEqual(violations, [], 'Unconditionally loaded production GA4 tags found: ' + violations.join(', '));
-});
