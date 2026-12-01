@@ -122,3 +122,15 @@ test('directory search reports unique catalog routes and mobile UI avoids label 
     assert.match(html, /calculator-catalog-additions:start/);
   }
 });
+
+test('directory workflow validates the complete post-sync generator pipeline', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/generate-site-directory.yml'), 'utf8');
+  const validateStart = workflow.indexOf('  validate:');
+  const generateStart = workflow.indexOf('  generate:', validateStart);
+  assert.ok(validateStart >= 0 && generateStart > validateStart, 'workflow should define validate before generate');
+  const validate = workflow.slice(validateStart, generateStart);
+  assert.match(validate, /needs: generate/);
+  assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
+  assert.ok(validate.includes('git diff --exit-code'));
+  assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
+});
