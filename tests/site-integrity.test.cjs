@@ -2563,3 +2563,32 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(shell, /isProductionAnalyticsHost/);
 });
 
+
+
+test('all repaired Hindi calculator documents begin with a valid HTML doctype', () => {
+  const pages = [
+    'hi/calculators/age-calculator.html',
+    'hi/calculators/basic-calculator.html',
+    'hi/calculators/bmi-calculator.html',
+    'hi/calculators/car-loan-calculator.html',
+    'hi/calculators/compound-interest-calculator.html',
+    'hi/calculators/electricity-bill-calculator.html',
+    'hi/calculators/fd-calculator.html',
+    'hi/calculators/gst-calculator.html',
+    'hi/calculators/home-loan-emi-calculator.html',
+    'hi/calculators/hra-calculator.html',
+    'hi/calculators/income-tax-calculator.html',
+    'hi/calculators/insurance-premium-calculator.html',
+    'hi/calculators/loan-emi-calculator.html',
+    'hi/calculators/mortgage-calculator.html',
+    'hi/calculators/percentage-calculator.html',
+    'hi/calculators/ppf-calculator.html',
+    'hi/calculators/rd-calculator.html',
+    'hi/calculators/salary-calculator.html',
+    'hi/calculators/sip-calculator.html'
+  ];
+  for (const relative of pages) {
+    const html = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.match(html, /^<!doctype html>\\s*<html\\b/i, relative + ' must start with a valid HTML document prefix');
+  }
+});
