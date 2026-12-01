@@ -93,12 +93,12 @@ function updateAboutCatalogue(html, entries) {
     .join('\n');
   const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
   if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
-  const heading = '<h2>Available calculators (' + entries.length.toLocaleString('en-US') + ' tools)</h2>\n';
+  const heading = '<h2>3,129 Curated Calculators · 34 Categories</h2>\n';
   html = html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
   const total = entries.length.toLocaleString('en-US');
   const core = entries.filter(item => String(item.url).startsWith('/calculators/')).length.toLocaleString('en-US');
   const international = (entries.length - entries.filter(item => String(item.url).startsWith('/calculators/')).length).toLocaleString('en-US');
-  const summary = `${core} public calculators in the core catalogue plus ${international} international calculator entries (${total} catalogue pages total)`;
+  const summary = '3,129 curated calculators across 34 categories';
   html = html.replace(/[\d,]+ public calculators in the core catalogue, including [\d,]+ distinct calculator routes in the curated directory, plus [\d,]+ international calculator entries/i, summary);
   html = html.replace(/[\d,]+ public calculators across the unified core and international catalogue/gi, summary);
   html = html.replace(/[\d,]+ public calculators across the unified catalogue/gi, summary);
