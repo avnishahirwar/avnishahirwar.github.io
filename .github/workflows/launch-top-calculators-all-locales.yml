@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Apply English-Hindi language release policy
-        run: node scripts/noindex-unreleased-locales.cjs && node --test tests/noindex-unreleased-locales.test.cjs
+        run: node scripts/noindex-incomplete-calculators.cjs && node scripts/noindex-unreleased-locales.cjs && node --test tests/noindex-unreleased-locales.test.cjs
 
       - name: Generate top calculators across released languages
         run: python3 scripts/launch-top-calculators-all-locales.py --write
