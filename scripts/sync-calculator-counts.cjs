@@ -153,7 +153,7 @@ const groups=[...document.querySelectorAll('.calculator-category,#additional-cat
 const index=document.getElementById('calculator-category-index');
 const no=document.getElementById('noResults');
 if(!input||!categoryFilter||!status)return;
-const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
 const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
 const groupLabels=new Map();
 groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\\s+/g,' ').trim();groupLabels.set(group.id,label);});
@@ -278,6 +278,84 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
   return html;
 }
 
+
+function buildHindiDirectory(englishHtml) {
+  let html = String(englishHtml || '');
+  if (!html.includes('<main') || !html.includes('calculator-category')) {
+    throw new Error('Cannot generate Hindi directory: English source directory is missing.');
+  }
+  html = html.replace('<html lang="en">', '<html lang="hi">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>कैलकुलेटर डायरेक्टरी | Friendly Calculator</title>');
+  html = html.replace(/<meta name="description" content="[^"]*">/i, '<meta name="description" content="Friendly Calculator की हिंदी कैलकुलेटर डायरेक्टरी। वित्त, टैक्स, गणित, शिक्षा और रोज़मर्रा के कामों के कैलकुलेटर खोजें।">');
+  html = html.replace('<link rel="canonical" href="https://friendlycalculator.in/calculator/site-directory.html">', '<link rel="canonical" href="https://friendlycalculator.in/hi/calculator/site-directory.html">');
+  html = html.replace('<meta property="og:title" content="Calculator Directory | Friendly Calculator">', '<meta property="og:title" content="कैलकुलेटर डायरेक्टरी | Friendly Calculator">');
+  html = html.replace('<meta property="og:description" content="Browse the canonical English calculator pages listed in this directory.">', '<meta property="og:description" content="Friendly Calculator की हिंदी डायरेक्टरी में विषय के अनुसार कैलकुलेटर खोजें।">');
+  html = html.replace('<meta property="og:url" content="https://friendlycalculator.in/calculator/site-directory.html">', '<meta property="og:url" content="https://friendlycalculator.in/hi/calculator/site-directory.html">');
+  html = html.replace('<meta name="twitter:title" content="Calculator Directory | Friendly Calculator">', '<meta name="twitter:title" content="कैलकुलेटर डायरेक्टरी | Friendly Calculator">');
+  html = html.replace('<meta name="twitter:description" content="Browse the canonical English calculator pages listed in this directory.">', '<meta name="twitter:description" content="विषय के अनुसार कैलकुलेटर खोजें और सही टूल चुनें।">');
+  html = html.replaceAll('href="/calculator/site-directory.html"', 'href="/hi/calculator/site-directory.html"');
+  const labels = [
+    ['Savings, Investment &amp; Retirement','बचत, निवेश और रिटायरमेंट'],
+    ['Loans, EMI &amp; Credit','लोन, EMI और क्रेडिट'],
+    ['Insurance &amp; Protection','बीमा और सुरक्षा'],
+    ['Tax, Salary &amp; Payroll','टैक्स, सैलरी और पेरोल'],
+    ['Business, Sales &amp; Operations','व्यवसाय, बिक्री और संचालन'],
+    ['Mathematics, Numbers &amp; Statistics','गणित, संख्याएँ और सांख्यिकी'],
+    ['Astronomy &amp; Space','खगोल विज्ञान और अंतरिक्ष'],
+    ['Astrology &amp; Numerology','ज्योतिष और अंक ज्योतिष'],
+    ['Geometry, Measurement &amp; Construction','ज्यामिति, मापन और निर्माण'],
+    ['Date, Time &amp; Work','तारीख, समय और काम'],
+    ['Converters, Data &amp; Technology','कन्वर्टर, डेटा और टेक्नोलॉजी'],
+    ['Home, Travel &amp; Everyday Costs','घर, यात्रा और रोज़मर्रा के खर्च'],
+    ['Energy &amp; Sustainability','ऊर्जा और स्थिरता'],
+    ['Food &amp; Cooking','भोजन और कुकिंग'],
+    ['Education &amp; Academic Tools','शिक्षा और अकादमिक टूल'],
+    ['Health, Fitness &amp; Family','स्वास्थ्य, फिटनेस और परिवार'],
+    ['Agriculture &amp; Rural Finance','कृषि और ग्रामीण वित्त'],
+    ['Government Schemes &amp; Eligibility','सरकारी योजनाएँ और पात्रता'],
+    ['Career &amp; Salary Planning','करियर और सैलरी प्लानिंग'],
+    ['Biology &amp; Chemistry Calculators','जीवविज्ञान और रसायन विज्ञान के कैलकुलेटर']
+  ];
+  for (const [from, to] of labels) html = html.replaceAll(from, to);
+  const phrases = [
+    ['Friendly Calculator · Calculator directory','Friendly Calculator · कैलकुलेटर डायरेक्टरी'],
+    ['Browse by category','श्रेणी के अनुसार खोजें'],
+    ['Choose a category to jump directly to its calculators.','अपनी ज़रूरत के कैलकुलेटर देखने के लिए नीचे दी गई श्रेणी चुनें।'],
+    ['Explore the directory by topic. Each calculator page explains its inputs, formula, assumptions and limitations where applicable.','विषय के अनुसार कैलकुलेटर चुनें। हर टूल के पेज पर उसके इनपुट, फ़ॉर्मूला और ज़रूरी सीमाएँ पढ़ें।'],
+    ['Business &amp; developer services','व्यवसाय और डेवलपर सेवाएँ'],
+    ['About, trust &amp; policies','परिचय, भरोसा और नीतियाँ'],
+    ['Use the search box above to filter calculator links by name or topic.','ऊपर दिए गए सर्च बॉक्स में नाम या विषय लिखकर कैलकुलेटर खोजें।'],
+    ['Home</a>','होम</a>'],
+    ['About</a>','परिचय</a>'],
+    ['All Calculators</a>','सभी कैलकुलेटर</a>'],
+    ['Language</span>','भाषा</span>'],
+    ['Choose website language','वेबसाइट की भाषा चुनें']
+  ];
+  for (const [from, to] of phrases) html = html.replaceAll(from, to);
+  html = html.replace(/<h1>[\s\S]*?<\/h1>/i, '<h1>कैलकुलेटर डायरेक्टरी</h1>');
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  if (schemaMatch) {
+    const schema = JSON.parse(schemaMatch[1]);
+    const graph = schema['@graph'] || [];
+    const page = graph.find(item => item['@type'] === 'CollectionPage');
+    if (page) {
+      page.name = 'कैलकुलेटर डायरेक्टरी';
+      page.url = 'https://friendlycalculator.in/hi/calculator/site-directory.html';
+      page.inLanguage = 'hi';
+    }
+    const breadcrumbs = graph.find(item => item['@type'] === 'BreadcrumbList');
+    if (breadcrumbs && Array.isArray(breadcrumbs.itemListElement)) {
+      const last = breadcrumbs.itemListElement[breadcrumbs.itemListElement.length - 1];
+      if (last) {
+        last.name = 'कैलकुलेटर डायरेक्टरी';
+        last.item = 'https://friendlycalculator.in/hi/calculator/site-directory.html';
+      }
+    }
+    html = html.replace(schemaMatch[0], '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+  }
+  return html;
+}
+
 function transformedFiles() {
   const {total, core, international, entries} = catalogueStats();
   const result = new Map();
@@ -290,6 +368,11 @@ function transformedFiles() {
     const absolute = path.join(ROOT, relative);
     if (!fs.existsSync(absolute)) continue;
     let html = fs.readFileSync(absolute, 'utf8');
+    if (relative === 'hi/calculator/site-directory.html' && !html.trim()) {
+      const englishDirectory = result.get('calculator/site-directory.html');
+      if (!englishDirectory) throw new Error('English directory must be generated before the Hindi directory.');
+      html = buildHindiDirectory(englishDirectory);
+    }
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
     else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
