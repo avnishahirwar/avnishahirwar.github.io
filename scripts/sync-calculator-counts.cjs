@@ -125,10 +125,17 @@ function ensureDirectoryControls(html, total, hindi) {
   const searchLabel = hindi ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर नाम या विषय से खोजें` : `Search all ${total.toLocaleString('en-US')} catalog calculators by name or topic`;
   const placeholder = hindi ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें…` : `Search all ${total.toLocaleString('en-US')} catalog calculators…`;
   const filterLabel = hindi ? 'श्रेणी से फ़िल्टर करें' : 'Filter by category';
+  const categories = [];
+  for (const match of html.matchAll(/<section\b[^>]*class=[\"'][^\"']*calculator-category[^\"']*[\"'][^>]*\bid=[\"']([^\"']+)[\"'][^>]*>[\s\S]*?<h2>([^<]+)<\/h2>/gi)) {
+    categories.push({id: match[1], label: match[2].replace(/\s+/g, ' ').trim()});
+  }
+  const additional = html.match(/<section\b[^>]*\bid=[\"']additional-catalog-calculators[\"'][^>]*>[\s\S]*?<h2>([^<]+)<\/h2>/i);
+  if (additional) categories.push({id: 'additional-catalog-calculators', label: additional[1].replace(/\s+/g, ' ').trim()});
+  const categoryOptions = categories.map(category => `<option value=\"${escapeHtml(category.id)}\">${escapeHtml(category.label)}</option>`).join('');
   const status = hindi
     ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर और वेबसाइट संसाधन दिखाए जा रहे हैं।`
     : 'Showing the complete calculator catalogue, plus website resources.';
-  const panel = `<section class="search-panel"><div class="directory-controls"><label for="siteSearch">${searchLabel}<input id="siteSearch" type="search" placeholder="${placeholder}" autocomplete="off"></label><label for="categoryFilter">${filterLabel}<select id="categoryFilter"><option value="">${hindi ? 'सभी श्रेणियाँ' : 'All categories'}</option></select></label></div><p id="searchStatus" role="status" aria-live="polite">${status}</p></section>`;
+  const panel = `<section class="search-panel"><div class="directory-controls"><label for="siteSearch">${searchLabel}<input id="siteSearch" type="search" placeholder="${placeholder}" autocomplete="off"></label><label for="categoryFilter">${filterLabel}<select id="categoryFilter"><option value="">${hindi ? 'सभी श्रेणियाँ' : 'All categories'}</option>${categoryOptions}</select></label></div><p id="searchStatus" role="status" aria-live="polite">${status}</p></section>`;
   return html.replace(/<section\b[^>]*class=["'][^"']*search-panel[^"']*["'][^>]*>[\s\S]*?<\/section>/i, panel);
 }
 
@@ -149,7 +156,7 @@ if(!input||!categoryFilter||!status)return;
 const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
 const groupLabels=new Map();
-groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading?.textContent||group.id||'Other calculators').replace(/\s+/g,' ').trim();groupLabels.set(group.id,label);if(![...categoryFilter.options].some(option=>option.value===group.id)){const option=document.createElement('option');option.value=group.id;option.textContent=label;categoryFilter.appendChild(option);}});
+groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\\s+/g,' ').trim();groupLabels.set(group.id,label);});
 cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-catalog-calculators');card.dataset.directoryCategory=group?.id||'resources';});
 function filter(){
  const query=normalize(input.value),category=categoryFilter.value,calculatorRoutes=new Set(),resourceRoutes=new Set();
