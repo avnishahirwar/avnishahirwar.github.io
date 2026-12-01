@@ -70,8 +70,8 @@ function addUnlistedCatalogPages(html, entries) {
   const hindi = /<html\b[^>]*\blang="hi"/i.test(base);
   const heading = hindi ? 'अन्य कैटलॉग कैलकुलेटर' : 'Additional catalog calculators';
   const intro = hindi
-    ? 'कैटलॉग के ये सत्यापित कैलकुलेटर ऊपर की विषय-श्रेणियों में शामिल नहीं हैं।'
-    : 'These verified catalog calculators are not listed in the category sections above.';
+    ? 'कैटलॉग के ये सत्यापित कैलकुलेटर ऊपर की विषय-श्रेणियों में शामिल नहीं हैं। प्रत्येक मार्ग एक अलग कैटलॉग कैलकुलेटर है और केवल एक बार सूचीबद्ध है।'
+    : 'These verified catalog calculators are not listed in the category sections above. Each canonical route is listed once as a unique catalog calculator.';
   const cards = missing.map(item => {
     const name = escapeHtml(item.name || item.url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' '));
     const description = escapeHtml(item.description || item.keywords || 'Open this verified calculator page.');
