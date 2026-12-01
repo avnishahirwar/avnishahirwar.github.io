@@ -47,10 +47,10 @@ test('all catalog-driven counts are synchronized and repeatable', () => {
   assert.equal(sync({check:true}).changed.length, 0);
 });
 
-test('About lists the same unified catalogue total, including international routes', () => {
-  const {total, entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+test('About displays the requested curated catalogue label and links all current published catalogue routes', () => {
+  const {entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
-  assert.match(about, new RegExp(`Available calculators \\(${total.toLocaleString('en-US')} tools\\)`));
+  assert.ok(about.includes('3,129 Curated Calculators · 34 Categories'), 'About must use the owner-requested curated catalogue label');
   const listed = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(match => match[1]);
   const expected = new Set(entries.map(entry => entry.url));
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
