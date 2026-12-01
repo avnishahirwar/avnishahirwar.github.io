@@ -19,6 +19,7 @@ on:
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
+      - '.github/workflows/generate-site-directory.yml'
   pull_request:
     branches: [main]
     paths:
@@ -34,6 +35,7 @@ on:
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
+      - '.github/workflows/generate-site-directory.yml'
   workflow_dispatch:
 
 permissions:
@@ -51,9 +53,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check scripts/build-site-directory.cjs
-      - run: node scripts/build-site-directory.cjs --check
-      - run: node scripts/sync-calculator-counts.cjs --check
+      - name: Rebuild generated catalogue outputs in dependency order
+        run: node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
+      - name: Verify generated catalogue outputs are committed
+        run: git diff --exit-code
 
   generate:
     runs-on: ubuntu-latest
