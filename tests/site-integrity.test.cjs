@@ -2517,3 +2517,19 @@ test('calculator directory workflow validates search-index additions on pull req
   assert.match(pushPaths,/assets\/calculator-search-index-additions\.json/,'main updates must regenerate the directory when search additions change');
   assert.match(pullRequestPaths,/assets\/calculator-search-index-additions\.json/,'PRs must validate additions-only directory changes before merge');
 });
+
+test('AI search crawlers remain discoverable while model-training crawlers stay disallowed', () => {
+  const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+  const group = agent => {
+    const start = robots.indexOf('User-agent: ' + agent + '\n');
+    assert.ok(start >= 0, 'robots.txt must declare ' + agent);
+    const next = robots.indexOf('\nUser-agent:', start + 1);
+    return robots.slice(start, next >= 0 ? next : robots.length);
+  };
+  assert.match(group('OAI-SearchBot'), /Allow: \//);
+  assert.match(group('ChatGPT-User'), /Allow: \//);
+  assert.match(group('GPTBot'), /Disallow: \//);
+  assert.match(group('Google-Extended'), /Disallow: \//);
+  assert.doesNotMatch(group('GPTBot'), /Allow: \//);
+  assert.doesNotMatch(group('Google-Extended'), /Allow: \//);
+});
