@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: '17 2 * * 1'
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily official bank-rate refresh"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -28,13 +33,14 @@ jobs:
       - run: node scripts/generate-sitemaps.cjs --check
       - run: node --check scripts/generate-locale-sitemaps.cjs
       - run: node scripts/generate-locale-sitemaps.cjs --check
-      - run: node --test tests/sitemap-index.test.cjs
+      - run: node --test tests/sitemap-index.test.cjs tests/daily-editorial-2026-12-02.test.cjs
 
   generate:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +53,7 @@ jobs:
       - name: Generate additive locale sitemap segments and index
         run: node scripts/generate-locale-sitemaps.cjs
       - name: Commit generated sitemap files when changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,6 +61,13 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(seo): regenerate XML sitemaps"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Sitemaps are already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Request a GitHub Pages build for regenerated sitemaps
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
