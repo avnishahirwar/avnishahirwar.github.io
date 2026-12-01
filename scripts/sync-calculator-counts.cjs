@@ -101,10 +101,10 @@ function updateDirectoryCounters(html, total) {
   html = html.replace(/(Search\s+)[\d,]+(\s+calculators?\s+by\s+name)/i, (_, a, b) => `${a}${groupedTotal.toLocaleString('en-US')}${b}`);
   html = html.replace(/Showing\s+[\d,]+\s+(?:core calculator pages and selected international tools|calculator tools, including international VAT|core calculator pages|calculator links listed below), plus website resources\./gi,
     `Showing ${groupedTotal.toLocaleString('en-US')} calculator links listed below, plus website resources.`);
-  html = html.replace(/The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\./i,
-    `The catalogue contains ${total.toLocaleString('en-US')} verified calculator pages; this directory lists ${groupedTotal.toLocaleString('en-US')} calculator links. Search by tool name or topic.`);
-  html = html.replace(/Browse all\s+[\d,]+\s+calculator tools, business services and website information from one organized directory\. Search by tool name or topic\./i,
-    `The catalogue contains ${total.toLocaleString('en-US')} verified calculator pages; this directory lists ${groupedTotal.toLocaleString('en-US')} calculator links, alongside business services and website information.`);
+  html = html.replace(/(?:The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links\. Search by tool name or topic\.)/i,
+    `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links. Search by tool name or topic.`);
+  html = html.replace(/(?:Browse all\s+[\d,]+\s+calculator tools, business services and website information from one organized directory\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links,\s+alongside business services and website information\.)/i,
+    `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links, alongside business services and website information.`);
   return html;
 }
 
@@ -119,7 +119,7 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(Search\s+all\s+)[\d,]+(\s+calculator\s+entries)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(All\s+\d+\s+categories\s+·\s+)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${core.toLocaleString('en-US')}${b}`);
-  html = html.replace(/(Total\s+catalogue:\s*)[\d,]+(\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
+  html = html.replace(/(Total\s+catalogue:\s*)[\d,]+(\s+(?:calculators|entries))/i, (_, a, b) => `${a}${formatted}${b}`);
   if (categoryCounts) {
     for (const [id, count] of categoryCounts) {
       const re = new RegExp(`(<a\\b[^>]*href="/calculator/site-directory\\.html#${id}"[^>]*>[\\s\\S]*?<span>)[\\d,]+(\\s+calculators?<\\/span>)`, 'i');
