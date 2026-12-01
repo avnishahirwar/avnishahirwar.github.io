@@ -97,7 +97,8 @@ test('local Lighthouse preview mirrors production text compression for fair LCP 
 
 test('Lighthouse rejects critical preview assets when their HTTP requests fail', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/lighthouse.yml'), 'utf8');
-  assert.match(workflow, /preview_shell_css_final=.*2>\\/dev\\/null\\)" \\|\\| preview_shell_css_final=''/);
-  assert.match(workflow, /preview_brand_image_final=.*2>\\/dev\\/null\\)" \\|\\| preview_brand_image_final=''/);
-  assert.doesNotMatch(workflow, /preview_(?:shell_css|brand_image)_final=.*\\|\\| true/);
+  assert.ok(workflow.includes("2>/dev/null)\\" || preview_shell_css_final=''"));
+  assert.ok(workflow.includes("2>/dev/null)\\" || preview_brand_image_final=''"));
+  assert.doesNotMatch(workflow, /preview_shell_css_final=.*\\|\\| true/);
+  assert.doesNotMatch(workflow, /preview_brand_image_final=.*\\|\\| true/);
 });
