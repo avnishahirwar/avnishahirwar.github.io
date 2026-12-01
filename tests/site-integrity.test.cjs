@@ -2521,15 +2521,15 @@ test('calculator directory workflow validates search-index additions on pull req
 test('AI search crawlers remain discoverable while model-training crawlers stay disallowed', () => {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
   const group = agent => {
-    const start = robots.indexOf('User-agent: ' + agent + '\\n');
+    const start = robots.indexOf('User-agent: ' + agent + '\n');
     assert.ok(start >= 0, 'robots.txt must declare ' + agent);
-    const next = robots.indexOf('\\nUser-agent:', start + 1);
+    const next = robots.indexOf('\nUser-agent:', start + 1);
     return robots.slice(start, next >= 0 ? next : robots.length);
   };
-  assert.match(group('OAI-SearchBot'), /Allow: \\//);
-  assert.match(group('ChatGPT-User'), /Allow: \\//);
-  assert.match(group('GPTBot'), /Disallow: \\//);
-  assert.match(group('Google-Extended'), /Disallow: \\//);
-  assert.doesNotMatch(group('GPTBot'), /Allow: \\//);
-  assert.doesNotMatch(group('Google-Extended'), /Allow: \\//);
+  assert.match(group('OAI-SearchBot'), /Allow: \//);
+  assert.match(group('ChatGPT-User'), /Allow: \//);
+  assert.match(group('GPTBot'), /Disallow: \//);
+  assert.match(group('Google-Extended'), /Disallow: \//);
+  assert.doesNotMatch(group('GPTBot'), /Allow: \//);
+  assert.doesNotMatch(group('Google-Extended'), /Allow: \//);
 });
