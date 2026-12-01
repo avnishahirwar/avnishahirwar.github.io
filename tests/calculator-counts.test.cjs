@@ -129,7 +129,16 @@ test('directory search reports unique catalog routes and mobile UI avoids label 
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.match(html, /unique catalog calculators|अलग कैटलॉग कैलकुलेटर/);
     assert.match(html, /calculator-catalog-additions:start/);
+    if (relative.startsWith('hi/')) {
+      assert.match(html, /<html lang="hi">/);
+      assert.ok(html.includes('https://friendlycalculator.in/hi/calculator/site-directory.html'));
+      assert.match(html, /सभी श्रेणियाँ/);
+      assert.match(html, /\\p\{L\}/);
+    }
   }
+  const directoryGenerator = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
+  assert.ok(directoryGenerator.includes('<option value="en">English</option><option value="hi">हिन्दी</option>'));
+  assert.doesNotMatch(directoryGenerator, /<option value="zh">/);
 });
 
 test('directory workflow validates the complete post-sync generator pipeline', () => {
