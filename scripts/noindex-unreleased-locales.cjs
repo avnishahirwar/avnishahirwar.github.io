@@ -44,7 +44,8 @@ function stripUnsupportedHreflang(html, root, removeAll = false) {
   const allowed = new Set(['en', 'hi', 'x-default']);
   return html.replace(/<link\b[^>]*\brel\s*=\s*["']alternate["'][^>]*>/gi, tag => {
     const lang = (tag.match(/\bhreflang\s*=\s*["']([^"']+)["']/i) || [])[1]?.toLowerCase();
-    if (removeAll || !allowed.has(lang)) return '';
+    const releasedEnglishVariant = lang === 'en' || /^en-[a-z0-9-]+$/i.test(lang || '');
+    if (removeAll || (!releasedEnglishVariant && lang !== 'hi' && lang !== 'x-default')) return '';
     const href = (tag.match(/\bhref\s*=\s*["']([^"']+)["']/i) || [])[1];
     if (!href) return '';
     try {
