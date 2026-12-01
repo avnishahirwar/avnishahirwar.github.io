@@ -8,7 +8,7 @@ const isNoindex = html => {
   return /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head);
 };
 
-test('global language selector supports all configured locales', () => {
+test('global language selector enables only the released English and Hindi editions', () => {
   for (const locale of ['en','de','hi','es','fr','pt','ar','id','bn','ta','ja','ru','mr','vi','te','gu','kn']) {
     assert.ok(shell.includes(locale + ':'));
   }
@@ -18,7 +18,8 @@ test('global language selector supports all configured locales', () => {
   assert.ok(supported, 'Expected supported language set');
   const enabled = [...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(match => match[1]);
   const catalogue = require('../config/language-catalogue.json');
-  assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
+  assert.deepEqual(new Set(enabled), new Set(catalogue.locales.filter(locale => locale.status === 'available').map(locale => locale.code)));
+  assert.deepEqual(new Set(enabled), new Set(['en', 'hi']));
 });
 
 test('language switching preserves the current route when its translation exists', () => {
@@ -63,11 +64,14 @@ test('Hindi Bigha and Stamp Duty calculator routes have localized documents', ()
   }
 });
 
-test('German locale is available in the global selector and routing', () => {
+test('German remains planned and is not enabled in active language routing', () => {
+  const catalogue = require('../config/language-catalogue.json');
+  assert.equal(catalogue.locales.find(locale => locale.code === 'de').status, 'planned');
   assert.match(shell, /de:'Deutsch'/);
-  assert.match(shell, /de:'\/de\/index.html'/);
-  assert.match(shell, /de:'Zum Hauptinhalt springen'/);
-  assert.match(shell, /(de|es|fr|pt|ar|id|bn|ta|ja|ru)/);
+  const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
+  assert.ok(supported);
+  assert.doesNotMatch(supported[1], /de:1/);
+  assert.match(shell, /const pathLocale=\(\^\\\/\(hi\)\\\//);
 });
 
 test('Japanese and Russian translated routes use hreflang only when their robots policy allows indexing',()=>{
@@ -136,12 +140,16 @@ test('All configured locale routes enforce their document language and writing d
 });
 
 
-test('language selector lists 50 high-reach languages and only enables configured locales', () => {
+test('language selector lists the 50-language roadmap but enables only released languages', () => {
   const block = shell.match(/const localeNames=\{([^}]+)\};/);
   assert.ok(block, 'Expected locale catalogue');
   const codes = [...block[1].matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
   assert.equal(codes.length, 50, 'Expected exactly 50 language choices');
   for (const code of ['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uk','uz','ps','so','he','my','ro','sd']) assert.ok(codes.includes(code), 'Missing language code: '+code);
+  const supported = shell.match(/const supportedUiLocales=\{([^}]+)\}/);
+  const enabled = [...supported[1].matchAll(/([a-z]{2,3}):1/g)].map(match => match[1]);
+  assert.deepEqual(new Set(enabled), new Set(['en', 'hi']));
+  assert.equal(codes.length - enabled.length, 48);
   assert.match(shell, /Object\.hasOwn\(supportedUiLocales,code\)\?'':' disabled'/);
   assert.match(shell, / — Coming soon/);
   assert.equal((shell.match(/<option value="[a-z]{2,3}"/g)||[]).length >= 50, true, 'Fallback selector should expose the language catalogue');
