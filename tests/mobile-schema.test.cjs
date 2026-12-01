@@ -164,3 +164,11 @@ test('calculator directory skips offscreen category layout while keeping links s
   assert.match(directory, /<section class="section calculator-category"/);
 });
 
+
+test('directory search hides empty categories and restores all sections when the query clears', () => {
+  const builder = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
+  assert.match(builder, /categories=Array\.prototype\.slice\.call\(document\.querySelectorAll\("\.calculator-category"\)\)/);
+  assert.ok(builder.includes('section.querySelector(".card:not([hidden])")'));
+  assert.ok(builder.includes('section.hidden=!!q&&!hasVisible'));
+  assert.ok(builder.includes('card.hidden=!match'));
+});
