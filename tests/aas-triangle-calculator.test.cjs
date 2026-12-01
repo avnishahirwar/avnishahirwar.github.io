@@ -16,7 +16,7 @@ function close(actual, expected, tolerance = 1e-9) {
 function config() {
   const match = html.match(/FC_EQUATION_CONFIG="((?:\\.|[^"])*)"/);
   assert.ok(match, 'AAS equation configuration must be present');
-  return JSON.parse('"' + match[1] + '"');
+  return JSON.parse(JSON.parse('"' + match[1] + '"'));
 }
 
 test('AAS page explains its inputs, degree convention, assumptions and worked example', () => {
