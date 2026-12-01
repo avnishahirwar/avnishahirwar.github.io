@@ -628,8 +628,32 @@ const footerLabels={
   it:['Chi siamo','Metodo','Privacy','Termini','Esclusione di responsabilità','Note legali e conformità','Incorpora','Mappa del sito','Contatti','Pubblicità'],
   ko:['소개','산정 방법','개인정보 처리방침','이용약관','면책 조항','법률 및 규정 준수','퍼가기','사이트맵','문의','광고'],
 };
-const footerPaths=[currentLocale==='hi'?'/hi/about.html':r+'about.html',currentLocale==='hi'?'/hi/methodology.html':r+'methodology.html',r+'privacy.html',r+'terms.html',r+'disclaimer.html','/calculator/legal-compliance.html','/embed/','/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html','/calculator/advertise.html'];
-const footerLinks=footerLabels[currentLocale].map((label,index)=>[label,footerPaths[index]]);
+// Some locale homepages exist even when their policy pages remain English. Never let a
+// missing translation map abort the shared footer; use the complete English label set
+// and keep every legal/trust destination visible instead of falling back to legacy markup.
+const footerLabelSet=(footerLabels[currentLocale]||footerLabels.en).slice();
+const footerExtras={
+  hi:['कुकी नीति','एफिलिएट प्रकटीकरण','DMCA / कॉपीराइट'],
+  bn:['কুকি নীতি','অ্যাফিলিয়েট প্রকাশ','DMCA / কপিরাইট'],
+  ta:['குக்கீ கொள்கை','இணைப்பு வெளிப்படுத்தல்','DMCA / பதிப்புரிமை'],
+  te:['కుకీ విధానం','అఫిలియేట్ ప్రకటన','DMCA / కాపీరైట్'],
+  mr:['कुकी धोरण','अॅफिलिएट प्रकटीकरण','DMCA / कॉपीराइट'],
+  gu:['કૂકી નીતિ','એફિલિએટ જાહેરખબર','DMCA / કૉપિરાઇટ'],
+  kn:['ಕುಕಿ ನೀತಿ','ಅಫಿಲಿಯೇಟ್ ಬಹಿರಂಗಪಡಿಸುವಿಕೆ','DMCA / ಕೃತಿಸ್ವಾಮ್ಯ'],
+  ar:['سياسة ملفات الارتباط','إفصاح الشراكة','DMCA / حقوق الطبع'],
+  es:['Política de cookies','Divulgación de afiliados','DMCA / derechos de autor'],
+  fr:['Politique des cookies','Divulgation des affiliations','DMCA / droit d’auteur'],
+  de:['Cookie-Richtlinie','Affiliate-Hinweis','DMCA / Urheberrecht'],
+  pt:['Política de cookies','Divulgação de afiliados','DMCA / direitos autorais'],
+  id:['Kebijakan Cookie','Pengungkapan Afiliasi','DMCA / Hak Cipta'],
+  ru:['Политика файлов cookie','Раскрытие партнёрских ссылок','DMCA / авторские права'],
+  ja:['Cookieポリシー','アフィリエイト開示','DMCA / 著作権'],
+  zh:['Cookie 政策','联盟披露','DMCA / 版权'],
+  ur:['کوکی پالیسی','افیلی ایٹ انکشاف','DMCA / کاپی رائٹ']
+};
+footerLabelSet.push(...(footerExtras[currentLocale]||['Cookie Policy','Affiliate Disclosure','DMCA / Copyright']));
+const footerPaths=[currentLocale==='hi'?'/hi/about.html':r+'about.html',currentLocale==='hi'?'/hi/methodology.html':r+'methodology.html',r+'privacy.html',r+'terms.html',r+'disclaimer.html','/calculator/legal-compliance.html','/embed/','/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html','/calculator/advertise.html','/calculator/cookies.html','/calculator/affiliate-disclosure.html','/dmca.html'];
+const footerLinks=footerLabelSet.map((label,index)=>[label,footerPaths[index]]);
 if(footerLinks.length!==footerPaths.length)throw new Error('Footer labels and destinations must stay aligned.');
 const f=document.createElement('footer');f.className='fc-global-footer';
 f.innerHTML=`<div class="fc-global-footer-inner"><div class="fc-footer-top"><div class="fc-footer-intro"><img class="fc-footer-mark" src="/assets/friendly-calculator-logo.svg" width="42" height="42" alt="Friendly Calculator logo" loading="lazy" decoding="async"><div><strong>FRIENDLY <b>CALCULATOR</b><sup>®</sup></strong><small>${({en:'Practical tools for everyday calculations.',hi:'रोज़मर्रा की गणनाओं के लिए उपयोगी टूल।',es:'Herramientas prácticas para cálculos cotidianos.',fr:'Des outils pratiques pour les calculs quotidiens.',pt:'Ferramentas práticas para cálculos do dia a dia.',ar:'أدوات عملية للحسابات اليومية.',id:'Alat praktis untuk perhitungan sehari-hari.',bn:'দৈনন্দিন হিসাবের জন্য ব্যবহারিক টুল।',ta:'அன்றாடக் கணக்குகளுக்கான பயனுள்ள கருவிகள்.',mr:'दैनंदिन गणनांसाठी उपयुक्त साधने.',vi:'Công cụ hữu ích cho các phép tính hằng ngày.',te:'రోజువారీ లెక్కల కోసం ఉపయోగకరమైన సాధనాలు.',zh:'日常计算的实用工具。',ur:'روزمرہ حساب کے لیے مفید ٹولز۔',tr:'Günlük hesaplamalar için pratik araçlar.',it:'Strumenti pratici per i calcoli quotidiani.',ko:'일상 계산을 위한 실용적인 도구.'}[currentLocale]||'Practical tools for everyday calculations.')}</small></div></div><nav class="fc-global-footer-links" aria-label="Footer navigation">${footerLinks.map(([n,u])=>'<a href="'+u+'"'+(p===u?' aria-current="page"':'')+'>'+n+'</a>').join('')}</nav><nav class="fc-social-links" aria-label="Social media and contact"><a class="fc-social-link" href="https://www.instagram.com/avnish_ahirwar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="fc-social-link" href="https://www.linkedin.com/in/avnishahirwar415" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M5.2 3.5a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.4 9h3.6v11.5H3.4zM9.1 9h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.5 0 4.2 2.3 4.2 5.2v6.5h-3.6v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v5.9H9.1z"/></svg></a><a class="fc-social-link" href="mailto:avnishahirwar415@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a></nav></div><div class="fc-footer-bottom"><small>© 2026 Friendly Calculator. All rights reserved.</small><div><span>Built by Avnish Ahirwar</span><span>Free Online Calculators for Everyone</span></div></div></div>`
