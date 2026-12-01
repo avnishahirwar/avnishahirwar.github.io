@@ -150,8 +150,6 @@ export async function onRequest(context) {
     const previewHtml = html
       .replace(/<script\s+async\s+src=["']https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL["'][^>]*>\s*<\/script>/gi, '')
       .replace(/<script\b[^>]*>[\s\S]*?gtag\(\s*["']config["']\s*,\s*["']G-QVWQSEDRGL["']\s*\)\s*;?[\s\S]*?<\/script>/gi, '');
-    if (previewHtml === html) return response;
-
     const headers = new Headers(response.headers);
     headers.delete('content-length');
     headers.delete('content-encoding');
