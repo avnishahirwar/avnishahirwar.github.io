@@ -32,7 +32,7 @@ function publishedCalculatorEntries() {
       const source = metadata.get(url) || {};
       const titleTag = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
       const name = String(source.name || titleTag.split('|')[0].replace(/\s+/g, ' ').trim() ||
-        path.basename(url, '.html').replace(/-/g, ' ')).trim();
+        path.basename(url, '.html').replace(/-/g, ' ')).replace(/&amp;/g, '&').trim();
       const descriptionTag = (html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i) || [])[0] || '';
       const descriptionValue = descriptionTag.match(/\bcontent=["']([^"']*)["']/i);
       const description = String(source.description || (descriptionValue && descriptionValue[1]) || name + ' calculator').replace(/\s+/g, ' ').trim();
@@ -41,7 +41,7 @@ function publishedCalculatorEntries() {
       entries.push({
         name,
         url,
-        category: category.title,
+        category: String(category.title).replace(/&amp;/g, '&'),
         keywords: String(source.keywords || (keywordsValue && keywordsValue[1]) || name.toLowerCase()),
         description
       });
