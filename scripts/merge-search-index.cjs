@@ -36,10 +36,18 @@ const internationalPaths = [
   '/international/us-home-affordability-calculator.html'
 ];
 const preservedInternational = internationalPaths.map(url => current.find(item => item && item.url === url)).filter(Boolean);
-const next = [...curated, ...preservedInternational].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const salaryBreakup = {
+  name: 'Salary Breakup Calculator India',
+  url: '/calculators/salary-breakup-calculator.html',
+  category: 'Tax, Salary & Payroll',
+  keywords: 'salary breakup calculator india in hand salary CTC basic HRA allowances PF gratuity deductions take home',
+  description: 'Calculate monthly salary breakup in India: basic pay, HRA, allowances, PF, gratuity, deductions, take-home salary and annual CTC with this free calculator.'
+};
+const supplementary = [...preservedInternational, salaryBreakup];
+const next = [...curated, ...supplementary].sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const same = JSON.stringify(current) === JSON.stringify(next);
 console.log('calculator-search-index: ' + current.length + ' -> ' + next.length +
-  ' entries (' + curated.length + ' curated calculators plus ' + preservedInternational.length + ' selected international tools; ' +
+  ' entries (' + curated.length + ' curated calculators plus ' + preservedInternational.length + ' selected international tools and one supplementary salary-breakup tool; ' +
   (same ? 'already current' : 'rebuild required') + ')');
 if (CHECK) {
   if (!same) process.exitCode = 1;
