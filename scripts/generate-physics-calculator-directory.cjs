@@ -95,13 +95,23 @@ function physicsEntries() {
     if (attrs.href) anchors.set(attrs.href, attrs);
   }
   for (const url of SUPPLEMENTAL_ROUTES) {
+    const file = path.join(ROOT, url.slice(1));
+    if (!fs.existsSync(file)) throw new Error(`Missing supplemental Physics destination: ${url}`);
+    const pageHtml = fs.readFileSync(file, 'utf8');
+    const head = pageHtml.slice(0, pageHtml.toLowerCase().indexOf('</head>'));
+    const noindex = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(head);
     const anchor = anchors.get(url);
-    if (!anchor || !/\bphysics\b/i.test(anchor['data-search'] || '')) throw new Error(`Verified supplemental Physics entry is missing from the all-calculator directory: ${url}`);
-    if (!fs.existsSync(path.join(ROOT, url.slice(1)))) throw new Error(`Missing supplemental Physics destination: ${url}`);
+    // Indexable supplemental pages must also appear in the all-calculator directory.
+    // Noindex pages are intentionally excluded from that sitemap-driven directory, but
+    // remain discoverable from this subject directory for visitors who already need them.
+    if (!noindex && (!anchor || !/\bphysics\b/i.test(anchor['data-search'] || ''))) {
+      throw new Error(`Verified indexable supplemental Physics entry is missing from the all-calculator directory: ${url}`);
+    }
     if (byUrl.has(url)) continue;
     const metadata = pageMetadata(url);
     const name = metadata.name || url.split('/').pop().replace(/\.html$/i, '').replace(/-/g, ' ');
-    byUrl.set(url, {...metadata, name, url, category: 'Physics', keywords: anchor['data-search'], section: classify({name, url, keywords: anchor['data-search'], description: metadata.description})});
+    const keywords = anchor?.['data-search'] || `physics ${name} ${metadata.description || ''}`.toLowerCase();
+    byUrl.set(url, {...metadata, name, url, category: 'Physics', keywords, section: classify({name, url, keywords, description: metadata.description})});
   }
 
   return [...byUrl.values()].sort((a, b) => SECTION_ORDER.get(a.section) - SECTION_ORDER.get(b.section) ||
