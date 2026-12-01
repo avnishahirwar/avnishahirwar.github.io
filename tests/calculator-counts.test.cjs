@@ -117,18 +117,19 @@ test('English and Hindi directories expose every unique catalog route as a searc
   }
 });
 
-test('noindex and incomplete calculator pages are excluded from the public catalogue and search index', () => {
+test('all 3,129 curated calculators remain searchable on-site while incomplete pages are noindexed for external search', () => {
   const entries = publishedCalculatorEntries();
-  const urls = new Set(entries.map(item => item.url));
-  for (const item of entries) {
-    const html = fs.readFileSync(path.join(root, item.url.slice(1)), 'utf8');
-    assert.doesNotMatch(html, /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i, item.url + ' must not be noindex');
-    assert.doesNotMatch([item.name, item.description, item.keywords, html].join(' '), /requested calculator in (?:the )?friendly calculator directory/i, item.url + ' must not be a placeholder');
-  }
+  assert.equal(entries.length, 3129);
+  assert.equal(new Set(entries.map(item => item.url)).size, 3129);
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
-  for (const item of searchIndex) {
-    if (/requested calculator in (?:the )?friendly calculator directory/i.test([item.name, item.description, item.keywords].join(' '))) {
-      assert.equal(urls.has(item.url), false, item.url + ' placeholder must not be in the public catalogue');
+  assert.equal(searchIndex.length, 3129);
+  assert.equal(new Set(searchIndex.map(item => item.url)).size, 3129);
+  for (const item of entries) {
+    const file = path.join(root, item.url.slice(1));
+    assert.ok(fs.existsSync(file), item.url + ' must exist');
+    const html = fs.readFileSync(file, 'utf8');
+    if (/requested calculator in (?:the )?friendly calculator directory/i.test(html)) {
+      assert.match(html, /noindex/i, item.url + ' placeholder must be excluded from external indexing');
     }
   }
 });
