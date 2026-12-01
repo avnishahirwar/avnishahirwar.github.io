@@ -130,7 +130,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validateStart >= 0 && generateStart > validateStart, 'workflow should define validate before generate');
   const validate = workflow.slice(validateStart, generateStart);
   assert.match(validate, /needs: generate/);
-  assert.match(validate, /node scripts\\/merge-search-index\\.cjs && node scripts\\/generate-sitemaps\\.cjs && node scripts\\/generate-human-sitemap\\.cjs && node scripts\\/build-site-directory\\.cjs && node scripts\\/generate-physics-calculator-directory\\.cjs && node scripts\\/sync-calculator-counts\\.cjs/);
-  assert.match(validate, /git diff --exit-code/);
-  assert.match(workflow, /'\\.github\\/workflows\\/generate-site-directory\\.yml'/);
+  assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
+  assert.ok(validate.includes('git diff --exit-code'));
+  assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
 });
