@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGPV CGPA Calculator Bhopal – Official Formula | Friendly Calculator</title>
+<meta name="description" content="RGPV CGPA calculator for Bhopal, Madhya Pradesh. Calculate credit-weighted CGPA and convert it to percentage using the applicable official RGPV ordinance formula.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/calculators/rgpv-cgpa-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="RGPV CGPA Calculator Bhopal – Official Formula">
+<meta property="og:description" content="Calculate RGPV credit-weighted CGPA and percentage for Bhopal, Madhya Pradesh using official ordinance references.">
+<meta property="og:url" content="https://friendlycalculator.in/calculators/rgpv-cgpa-calculator.html">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RGPV CGPA Calculator Bhopal">
+<meta name="twitter:description" content="RGPV CGPA and percentage calculator using official ordinance formulas.">
+<link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<style>
+:root{--ink:#172638;--muted:#607080;--line:#dfe5eb;--navy:#101c2c;--paper:#f5f7f9}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+.wrap{width:min(920px,92%);margin:auto}.hero{padding:30px 0 14px}.eyebrow{font-size:.78rem;font-weight:800;color:#8a6b35;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin:10px 0}
+label{display:block;font-weight:700}input{width:100%;padding:11px;border:1px solid #b9c5cf;border-radius:7px;font:inherit;margin-top:5px}
+button{border:0;border-radius:7px;background:var(--navy);color:#fff;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}
+button.secondary{background:#e9edf1;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.result{padding:14px;background:#edf3f7;border-radius:9px;margin-top:14px}.result strong{font-size:1.25rem}
+.error{color:#a11b1b;font-weight:700;min-height:1.4em}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr}.row button{grid-column:1/-1}.panel{padding:15px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"RGPV CGPA Calculator Bhopal","description":"Calculate RGPV credit-weighted CGPA and percentage using official ordinance formulas.","url":"https://friendlycalculator.in/calculators/rgpv-cgpa-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the RGPV CGPA to percentage formula?","acceptedAnswer":{"@type":"Answer","text":"RGPV Ordinance 4(D) for B.Tech under NEP states percentage = CGPA × 10. Earlier Ordinance No. 30 states percentage = (CGPA / maximum CGPA) × 100; on a 10-point scale this is equivalent."}},
+{"@type":"Question","name":"How is RGPV CGPA calculated from semester SGPAs?","acceptedAnswer":{"@type":"Answer","text":"Use the credit-weighted average: CGPA = sum of each semester SGPA multiplied by its semester credits, divided by the total semester credits."}},
+{"@type":"Question","name":"Does one formula apply to every RGPV programme and batch?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Check the ordinance and scheme applicable to your programme and admission batch. The university-issued marksheet or conversion certificate takes precedence."}}
+]}
+</script>
+</head>
+<body>
+<main class="wrap">
+<nav class="muted" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / RGPV CGPA Calculator</nav>
+<header class="hero"><div class="eyebrow">Education · Bhopal, Madhya Pradesh</div>
+<h1>RGPV CGPA Calculator Bhopal – Official Formula</h1>
+<p>Calculate a credit-weighted CGPA from semester SGPAs and estimate the equivalent percentage using the RGPV ordinance applicable to your course.</p></header>
+<section class="panel" aria-labelledby="calculator-title">
+<h2 id="calculator-title">Enter semester SGPA and credits</h2>
+<p class="muted">Add each completed semester. Use the semester credit total shown in your RGPV scheme or marksheet.</p>
+<div id="semesterRows">
+<div class="row">
+<label>Semester SGPA (0–10)<input type="number" class="sgpa" min="0" max="10" step="0.01" placeholder="e.g. 8.25"></label>
+<label>Semester credits<input type="number" class="credits" min="0.01" step="0.01" placeholder="e.g. 22"></label>
+<button type="button" class="secondary remove-row" aria-label="Remove semester">Remove</button>
+</div>
+</div>
+<div class="actions"><button type="button" id="addSemester" class="secondary">Add semester</button><button type="button" id="calculate">Calculate CGPA &amp; percentage</button></div>
+<p id="error" class="error" role="alert"></p>
+<div id="result" class="result" aria-live="polite" hidden>
+<p>Credit-weighted CGPA: <strong id="cgpaResult">—</strong></p>
+<p>Equivalent percentage (RGPV Ordinance 4(D)): <strong id="percentageResult">—</strong></p>
+<p class="muted">Percentage estimate uses CGPA × 10 on the 10-point scale.</p>
+</div>
+</section>
+<section class="panel">
+<h2>Official RGPV formula</h2>
+<p><strong>CGPA = Σ(SGPA × semester credits) ÷ Σ(semester credits)</strong></p>
+<p>RGPV Ordinance 4(D), under NEP 2020, states: <strong>Percentage marks scored = CGPA obtained × 10</strong>. Earlier RGPV Ordinance No. 30 describes conversion as (CGPA ÷ maximum CGPA) × 100. For a maximum CGPA of 10, both expressions produce the same percentage.</p>
+<p><strong>Official references:</strong> <a href="https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN%2FPubContent%2FOrdinance%2FOrdinance+No++04+D+Under+NEP130223021658.pdf" target="_blank" rel="noopener noreferrer">RGPV Ordinance 4(D) – NEP 2020</a> · <a href="https://www.rgpv.ac.in/UC/frm_download_file.aspx?Filepath=CDN%2FPubContent%2FOrdinance%2FOrdinance+No.+30270713124450.pdf" target="_blank" rel="noopener noreferrer">RGPV Ordinance No. 30 – Credit Based Grading System</a>.</p>
+<p><strong>Last updated: 01 Dec 2026.</strong> This independent calculator is not affiliated with RGPV. Confirm your programme, admission batch and applicable ordinance. An official marksheet or conversion certificate takes precedence.</p>
+</section>
+<section class="panel">
+<h2>RGPV CGPA Calculator Bhopal – how it works</h2>
+<h3>Kya Hai?</h3><p>RGPV CGPA Calculator semester ke SGPA aur credits ko mila kar overall CGPA nikalta hai. Isse aap apne academic result ka percentage estimate bhi dekh sakte hain.</p>
+<h3>Formula Kya Hai?</h3><p>Har semester ke SGPA ko us semester ke credits se multiply karein. Sabhi weighted values ko jodkar total credits se divide karein. NEP Ordinance 4(D) ke liye percentage = CGPA × 10.</p>
+<h3>Example</h3><p>Agar do semesters ka SGPA 8.0 aur 9.0 hai, aur dono ke credits 20 hain, to weighted CGPA 8.50 hoga aur estimated percentage 85.00% hoga. Unequal credits hone par weighted result badal sakta hai.</p>
+<h3>Kaise Check Karein?</h3><p>Apni marksheet se semester SGPA aur credits copy karein. Admission batch aur course ke liye RGPV ka sahi ordinance confirm karein. Rounding rules aur official conversion certificate ko zaroor check karein.</p>
+<h3>Calculator Use Karo</h3><p>Upar har semester ka SGPA aur credit total enter karein, zarurat ho to semester row add karein, phir Calculate button dabayein. Result browser mein calculate hota hai.</p>
+</section>
+<section class="panel">
+<h2>Frequently asked questions</h2>
+<details><summary>Can I enter only one CGPA?</summary><p>Yes. Add one row, enter your CGPA as the SGPA value and enter 1 as credits. The calculator will return the same weighted CGPA.</p></details>
+<details><summary>Is CGPA × 9.5 the RGPV formula?</summary><p>This page uses the formulas published in the cited RGPV ordinances. Do not substitute a generic conversion factor; follow the ordinance for your course and batch.</p></details>
+<details><summary>Is this an official RGPV calculator?</summary><p>No. It is an independent educational estimate. RGPV's marksheet, ordinance and conversion certificate are authoritative.</p></details>
+</section>
+<section class="panel"><h2>Related calculators</h2><p><a href="/calculators/cgpa-to-percentage-calculator.html">CGPA to Percentage Calculator</a> · <a href="/calculators/percentage-calculator.html">Percentage Calculator</a> · <a href="/calculators/sgpa-calculator.html">SGPA Calculator</a></p></section>
+</main>
+<script>
+(()=>{'use strict';
+const rows=document.getElementById('semesterRows');
+const add=document.getElementById('addSemester');
+const error=document.getElementById('error');
+const result=document.getElementById('result');
+const money=n=>n.toFixed(2);
+function makeRow(){
+ const row=document.createElement('div');row.className='row';
+ row.innerHTML='<label>Semester SGPA (0–10)<input type="number" class="sgpa" min="0" max="10" step="0.01" placeholder="e.g. 8.25"></label><label>Semester credits<input type="number" class="credits" min="0.01" step="0.01" placeholder="e.g. 22"></label><button type="button" class="secondary remove-row" aria-label="Remove semester">Remove</button>';
+ return row;
+}
+add.addEventListener('click',()=>rows.appendChild(makeRow()));
+rows.addEventListener('click',event=>{const button=event.target.closest('.remove-row');if(!button)return;const all=rows.querySelectorAll('.row');if(all.length>1)button.closest('.row').remove();});
+document.getElementById('calculate').addEventListener('click',()=>{
+ error.textContent='';result.hidden=true;
+ const sgpas=[...rows.querySelectorAll('.row')];
+ let weighted=0,totalCredits=0;
+ for(let i=0;i<sgpas.length;i++){
+  const sgpa=Number(sgpas[i].querySelector('.sgpa').value);
+  const credits=Number(sgpas[i].querySelector('.credits').value);
+  if(!Number.isFinite(sgpa)||sgpa<0||sgpa>10||!Number.isFinite(credits)||credits<=0){error.textContent='Enter an SGPA from 0 to 10 and a positive credit total for every semester row.';return;}
+  weighted+=sgpa*credits;totalCredits+=credits;
+ }
+ if(!totalCredits){error.textContent='Enter at least one semester.';return;}
+ const cgpa=weighted/totalCredits,percentage=cgpa*10;
+ document.getElementById('cgpaResult').textContent=money(cgpa);
+ document.getElementById('percentageResult').textContent=money(percentage)+'%';
+ result.hidden=false;
+});
+})();
+</script>
+<script src="/assets/site-shell.js?v=20261201-vip-bhopal" defer></script>
+</body></html>
