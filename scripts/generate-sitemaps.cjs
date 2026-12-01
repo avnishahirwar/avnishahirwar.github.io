@@ -9,6 +9,7 @@ const ROOT = process.cwd();
 const SITE_ORIGIN = 'https://friendlycalculator.in';
 const MAX_URLS = 50000;
 const LANGUAGE_PREFIXES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
+const PUBLISHED_LANGUAGE_PREFIXES = new Set(require('../config/language-catalogue.json').locales.filter(locale => locale.status === 'available' && locale.code !== 'en').map(locale => locale.code));
 const MAX_BYTES = 50 * 1024 * 1024;
 const EXCLUDED_DIRS = new Set([
   '.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts'
@@ -41,8 +42,10 @@ function walk(dir, files = []) {
         !EXCLUDED_FILES.has(entry.name.toLowerCase())) {
       const relative = path.relative(ROOT, path.join(dir, entry.name)).split(path.sep).join('/');
       const pathWithoutLocale = relative.replace(/^[a-z]{2,3}\//, '');
+      const localePrefix = relative.split('/')[0];
+      const unpublishedLocale = LANGUAGE_PREFIXES.has(localePrefix) && !PUBLISHED_LANGUAGE_PREFIXES.has(localePrefix);
       const excludedLocalized = /^(?:google09d3278d6d57b1a4\.html|schema\/_homepage\.html|calculator\/admin\.html)$/.test(pathWithoutLocale);
-      if (!EXCLUDED_PATHS.has(relative) && !excludedLocalized) files.push(relative);
+      if (!EXCLUDED_PATHS.has(relative) && !unpublishedLocale && !excludedLocalized) files.push(relative);
     }
   }
   return files;
@@ -143,7 +146,7 @@ function build() {
   const languageGroups = new Map();
   for (const entry of entries) {
     const parts = entry.file.split('/');
-    const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? parts[0] : 'en';
+    const locale = parts.length > 1 && PUBLISHED_LANGUAGE_PREFIXES.has(parts[0]) ? parts[0] : 'en';
     const key = locale === 'en' ? entry.file : parts.slice(1).join('/');
     if (!languageGroups.has(key)) languageGroups.set(key, new Map());
     languageGroups.get(key).set(locale, entry.loc);
