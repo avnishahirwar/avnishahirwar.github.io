@@ -652,3 +652,4 @@ Sitemap: https://friendlycalculator.in/sitemap.xml
 Sitemap: https://friendlycalculator.in/sitemap-locales.xml
 Sitemap: https://friendlycalculator.in/sitemap-uk-us.xml
 Sitemap: https://friendlycalculator.in/sitemap-architecture.xml
+Sitemap: https://friendlycalculator.in/sitemap-daily-2026-12-01.xml

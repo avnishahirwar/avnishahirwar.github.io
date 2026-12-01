@@ -69,3 +69,19 @@ test('all catalog-driven counts are synchronized and repeatable after catalogue 
   assert.ok(updated.includes(`Search all ${total.toLocaleString('en-US')} calculator entries`));
   assert.ok(updated.includes(`Total catalogue: ${total.toLocaleString('en-US')} calculators`));
 });
+
+test('directory catalogue totals update repeatedly while preserving real category counts', () => {
+  const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
+  const directory = [
+    '<section class="calculator-category" id="math-statistics">',
+    '<a href="/calculators/mean-calculator.html">Mean</a>',
+    '<a href="/calculators/median-calculator.html">Median</a>',
+    '</section>',
+    '<p>The search catalogue contains 4,028 entries; this directory lists 2 canonical English calculator links. Search by tool name or topic.</p>'
+  ].join('');
+  const once = updateDirectoryCounters(directory, 4029);
+  const twice = updateDirectoryCounters(once, 4030);
+  assert.ok(twice.includes('The search catalogue contains 4,030 entries; this directory lists 2 canonical English calculator links. Search by tool name or topic.'));
+  assert.match(twice, /<strong>2 tools<\/strong>/);
+});
+
