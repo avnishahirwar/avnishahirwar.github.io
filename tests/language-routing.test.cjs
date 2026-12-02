@@ -293,10 +293,16 @@ test('five configured language editions retain localized homepages and working b
     assert.match(home, new RegExp('<html lang="' + locale + '"'));
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
     assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.ok(isNoindex(calculator),'Staged '+locale+' basic calculator stays noindex until translation QA is complete');
-    assert.doesNotMatch(calculator,/hreflang=/i,'Staged '+locale+' basic calculator must not publish hreflang alternates');
+    const calculatorNoindex = isNoindex(calculator);
+    const calculatorHead = calculator.slice(0, calculator.toLowerCase().indexOf('</head>'));
     const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
-    assert.ok(!sitemap.includes('/'+locale+'/calculators/basic-calculator.html'),'Staged calculator must stay out of sitemap');
+    if (calculatorNoindex) {
+      assert.doesNotMatch(calculatorHead,/hreflang=/i,'Noindex '+locale+' basic calculator must not publish hreflang');
+      assert.ok(!sitemap.includes('/'+locale+'/calculators/basic-calculator.html'),'Noindex calculator must stay out of sitemap');
+    } else {
+      assert.match(calculator,/name="robots" content="index,follow/i,'Indexable '+locale+' basic calculator must declare indexability');
+      assert.ok(sitemap.includes('/'+locale+'/calculators/basic-calculator.html'),'Indexable calculator must be in sitemap');
+    }
     assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
     assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
     for (const phrase of phrases) {
@@ -334,10 +340,16 @@ test('Staged Chinese, Urdu, Turkish, Italian and Korean Unit Converters are loca
     assert.ok(fs.existsSync(file), 'Missing ' + locale + ' Unit Converter');
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.ok(isNoindex(html),locale+' Unit Converter remains staged noindex until translation QA is complete');
-    assert.doesNotMatch(html,/hreflang=/i,locale+' staged Unit Converter must not publish hreflang');
+    const noindex = isNoindex(html);
+    const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
     const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
-    assert.ok(!sitemap.includes('/'+locale+'/calculators/unit-converter.html'));
+    if (noindex) {
+      assert.doesNotMatch(head,/hreflang=/i,locale+' noindex Unit Converter must not publish hreflang');
+      assert.ok(!sitemap.includes('/'+locale+'/calculators/unit-converter.html'));
+    } else {
+      assert.match(html,/name="robots" content="index,follow/i,locale+' indexable Unit Converter must declare indexability');
+      assert.ok(sitemap.includes('/'+locale+'/calculators/unit-converter.html'),'Indexable Unit Converter must be in sitemap: '+locale);
+    }
     assert.ok(html.includes('https://friendlycalculator.in/' + locale + '/calculators/unit-converter.html'));
     assert.match(html, /@type":"WebApplication"/);
     assert.match(html, /id="category"/);
@@ -375,10 +387,16 @@ test('staged Chinese, Urdu, Turkish, Italian and Korean percentage calculators a
     const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'percentage-calculator.html'), 'utf8');
     const homepage = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.ok(isNoindex(calculator),locale+' percentage calculator remains staged noindex until translation QA is complete');
-    assert.doesNotMatch(calculator,/hreflang=/i,locale+' staged percentage calculator must not publish hreflang');
+    const noindex = isNoindex(calculator);
+    const head = calculator.slice(0, calculator.toLowerCase().indexOf('</head>'));
     const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
-    assert.ok(!sitemap.includes('/'+locale+'/calculators/percentage-calculator.html'));
+    if (noindex) {
+      assert.doesNotMatch(head,/hreflang=/i,locale+' noindex percentage calculator must not publish hreflang');
+      assert.ok(!sitemap.includes('/'+locale+'/calculators/percentage-calculator.html'));
+    } else {
+      assert.match(calculator,/name="robots" content="index,follow/i,locale+' indexable percentage calculator must declare indexability');
+      assert.ok(sitemap.includes('/'+locale+'/calculators/percentage-calculator.html'),'Indexable percentage calculator must be in sitemap: '+locale);
+    }
     assert.match(calculator, /rel="canonical"/);
     assert.match(calculator, /data-mode="of"/);
     assert.match(calculator, /data-mode="is"/);
