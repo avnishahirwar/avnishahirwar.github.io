@@ -73,3 +73,8 @@ test('reference panel outbound links use safe new-tab attributes', () => {
     }
   }
 });
+
+test('reference hub is discoverable in the generated canonical sitemap', () => {
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemap.includes('<loc>https://friendlycalculator.in/calculator-library/</loc>'));
+});
