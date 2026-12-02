@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Apply reviewed, additive SEO fixes without removing existing page content."""
+# Version 1: reviewed schema fixes and unambiguous reciprocal hreflang additions.
 from __future__ import annotations
 import collections, html, json, re
 from html.parser import HTMLParser
