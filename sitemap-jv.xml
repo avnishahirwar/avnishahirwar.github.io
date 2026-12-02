@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://friendlycalculator.in/jv/calculators/age-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/ai-inference-cost-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/api-rate-limit-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/basic-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/cidr-subnet-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/cpu-performance-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/ctc-salary-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/currency-converter-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/electricity-bill-calculator.html</loc></url>
@@ -10,12 +14,18 @@
   <url><loc>https://friendlycalculator.in/jv/calculators/fuel-cost-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/gst-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/hra-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/ip-address-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/latency-bandwidth-product-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/loan-emi-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/neural-network-parameter-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/ppf-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/professional-tax-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/profit-loss-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/rd-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/robot-battery-runtime-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/robot-gear-ratio-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/scientific-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/calculators/sip-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/jv/calculators/uptime-sla-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/jv/index.html</loc></url>
 </urlset>

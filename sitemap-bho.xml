@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://friendlycalculator.in/bho/calculators/age-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/ai-inference-cost-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/api-rate-limit-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/basic-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/cidr-subnet-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/cpu-performance-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/ctc-salary-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/currency-converter-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/electricity-bill-calculator.html</loc></url>
@@ -10,12 +14,18 @@
   <url><loc>https://friendlycalculator.in/bho/calculators/fuel-cost-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/gst-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/hra-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/ip-address-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/latency-bandwidth-product-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/loan-emi-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/neural-network-parameter-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/ppf-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/professional-tax-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/profit-loss-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/rd-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/robot-battery-runtime-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/robot-gear-ratio-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/scientific-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/calculators/sip-calculator.html</loc></url>
+  <url><loc>https://friendlycalculator.in/bho/calculators/uptime-sla-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/bho/index.html</loc></url>
 </urlset>
