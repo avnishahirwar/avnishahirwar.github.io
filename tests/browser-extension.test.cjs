@@ -6,7 +6,8 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ext = path.join(root, 'extension');
 const chrome = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.json'), 'utf8'));
-const opera = chrome; // Opera uses the Chromium Manifest V3 package; package output is browser-labelled.\nconst firefox = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.firefox.json'), 'utf8'));
+const opera = chrome; // Opera uses the Chromium Manifest V3 package; package output is browser-labelled.
+const firefox = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.firefox.json'), 'utf8'));
 
 test('Chrome/Edge package uses a Manifest V3 service worker only', () => {
   assert.equal(chrome.manifest_version, 3);
@@ -16,7 +17,13 @@ test('Chrome/Edge package uses a Manifest V3 service worker only', () => {
   assert.deepEqual(chrome.host_permissions, ['https://friendlycalculator.in/*']);
 });
 
-test('Opera package targets the Chromium Manifest V3 service-worker build', () => {\n  assert.equal(opera.manifest_version, 3);\n  assert.equal(opera.background.service_worker, 'background.js');\n  assert.deepEqual(opera.host_permissions, ['https://friendlycalculator.in/*']);\n});\n\ntest('Opera build target uses the Chromium Manifest V3 manifest', () => {
+test('Opera package targets the Chromium Manifest V3 service-worker build', () => {
+  assert.equal(opera.manifest_version, 3);
+  assert.equal(opera.background.service_worker, 'background.js');
+  assert.deepEqual(opera.host_permissions, ['https://friendlycalculator.in/*']);
+});
+
+test('Opera build target uses the Chromium Manifest V3 manifest', () => {
   const builder = fs.readFileSync(path.join(ext, 'build.py'), 'utf8');
   assert.match(builder, /\(\"opera\", \"manifest.json\"\)/);
   assert.match(builder, /browser in \(\"chrome\", \"opera\"\)/);
