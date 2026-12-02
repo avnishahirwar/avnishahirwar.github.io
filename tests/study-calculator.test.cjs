@@ -7,7 +7,7 @@ const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { expectedSearchIndexUrls } = catalogueCounts;
 const catalogueTotal = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
 
-test('Study Calculator is indexed, discoverable and uses the published catalogue count', () => {
+test('Study Calculator stays searchable but noindexed until its content-quality review is complete', () => {
   const index = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index.json', 'utf8'));
   const additions = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index-additions.json', 'utf8'));
   const combinedIndex = [...index, ...additions.filter(item => !index.some(existing => existing.url === item.url))];
@@ -18,11 +18,12 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   assert.equal(new Set(combinedRoutes).size, combinedRoutes.length, 'Combined search routes must be unique');
   assert.ok(expectedSearchIndexUrls.every(url => combinedRoutes.includes(url)), 'Every published route must remain searchable');
   assert.ok(combinedIndex.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
-  assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
+  assert.doesNotMatch(directory, /href="\/calculators\/study-calculator\.html"/);
   assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
-  assert.match(page, /name="robots" content="index,follow/);
+  assert.match(page, /name="robots" content="noindex/);
   assert.match(page, /rel="canonical"/);
+  assert.ok(!/https:\/\/friendlycalculator\.in\/calculators\/study-calculator\.html/.test(fs.readFileSync(root + '/sitemap.xml', 'utf8')), 'noindex Study Calculator must stay out of sitemap');
   assert.match(page, /EducationalApplication/);
 });
 
