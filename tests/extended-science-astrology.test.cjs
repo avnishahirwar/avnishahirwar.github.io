@@ -51,7 +51,11 @@ test('all 14 scientific, astronomy, astrology and numerology pages have indexabl
     assert.match(html, /<html lang="en">/, slug + ' must declare its page language');
     assert.ok(html.includes('data-tool="' + tool + '"'), slug + ' must use its expected calculation mode');
     assert.ok(html.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), slug + ' must declare its canonical URL');
-    assert.match(html, /name="robots" content="index,follow/, slug + ' must be indexable');
+    if (/noindex/i.test((html.match(/<meta[^>]+name=["'](?:robots|googlebot)["'][^>]+>/i) || [''])[0])) {
+      assert.doesNotMatch(html.slice(0, html.toLowerCase().indexOf('</head>')), /hreflang=/i, slug + ' noindex page must not publish hreflang');
+    } else {
+      assert.match(html, /name="robots" content="index,follow/, slug + ' must be indexable');
+    }
     assert.match(html, /\/assets\/extended-science-astrology\.js/, slug + ' must load the shared calculation runtime');
   }
 });

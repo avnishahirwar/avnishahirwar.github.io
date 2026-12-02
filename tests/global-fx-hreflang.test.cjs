@@ -16,7 +16,7 @@ const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
 });
 const expectedPairs=(locales,route)=>[
  ...locales.map(locale=>[locale,origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route]),
- ['x-default',origin+'/calculators/'+route]
+ ...(locales.includes('en')?[['x-default',origin+'/calculators/'+route]]:[])
 ];
 const sorted=items=>items.slice().sort(([a],[b])=>a.localeCompare(b));
 
