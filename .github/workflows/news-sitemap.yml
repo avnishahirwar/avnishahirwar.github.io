@@ -1,0 +1,64 @@
+name: Generate Google News sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news/**/*.html'
+      - 'scripts/generate-news-sitemap.cjs'
+      - 'tests/news-section.test.cjs'
+      - '.github/workflows/news-sitemap.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'news/**/*.html'
+      - 'scripts/generate-news-sitemap.cjs'
+      - 'tests/news-section.test.cjs'
+      - '.github/workflows/news-sitemap.yml'
+  schedule:
+    - cron: '35 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check scripts/generate-news-sitemap.cjs
+      - run: node scripts/generate-news-sitemap.cjs --check
+      - run: node --test tests/news-section.test.cjs
+
+  generate:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate the rolling 48-hour News sitemap
+        run: node scripts/generate-news-sitemap.cjs
+      - name: Commit sitemap changes when the recent article set changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap-news.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(news): refresh rolling Google News sitemap"
+            git push
+          else
+            echo "Google News sitemap is already current."
+          fi
