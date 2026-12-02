@@ -15,7 +15,8 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
     `${origin}/sitemap.xml`,
     `${origin}/sitemap-locales.xml`,
     `${origin}/sitemap-uk-us.xml`,
-    `${origin}/sitemap-architecture.xml`
+    `${origin}/sitemap-architecture.xml`,
+    `${origin}/sitemap-news.xml`
   ]);
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);

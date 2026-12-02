@@ -1,0 +1,143 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { buildNewsSitemap, MAX_AGE_MS } = require('../scripts/generate-news-sitemap.cjs');
+
+const ROOT = path.resolve(__dirname, '..');
+const NEWS = path.join(ROOT, 'news');
+
+function readArticle(name) {
+  return fs.readFileSync(path.join(NEWS, name), 'utf8');
+}
+
+function getNewsArticle(html) {
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const item of scripts) {
+    try {
+      const value = JSON.parse(item[1]);
+      if (value && value['@type'] === 'NewsArticle') return value;
+    } catch {
+      // Ignore unrelated or invalid JSON-LD blocks; the target article is checked below.
+    }
+  }
+  return null;
+}
+
+const ARTICLES = [
+  'rbi-daily-crr-maintenance-90-percent-december-2026.html',
+  'upi-merchant-fee-framework-explained.html',
+  'income-tax-act-2025-what-changed.html',
+  'india-q2-gdp-growth-7-9-percent-fy27.html',
+  'global-factory-activity-ai-demand-november-2026.html',
+  'central-banks-payment-system-resilience-december-2026.html',
+];
+
+test('News hub keeps Friendly Calculator calculator-first and exposes requested categories', () => {
+  const hub = readArticle('index.html');
+  assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
+  assert.ok(hub.includes('<h1>National, India &amp; Global News</h1>'));
+  for (const category of ['National', 'India', 'International', 'Global', 'Calculator &amp; Tools']) {
+    assert.ok(hub.includes(category), 'News hub should expose the ' + category + ' category');
+  }
+  assert.ok(hub.includes('Friendly Calculator remains a calculator-first website.'));
+  assert.ok(hub.includes('id="national-india"'));
+  assert.ok(hub.includes('id="international-global"'));
+  assert.ok(hub.includes('id="calculator-tools"'));
+  for (const slug of ARTICLES) {
+    assert.ok(hub.includes('href="/news/' + slug + '"'), 'News hub should link to ' + slug);
+  }
+});
+
+test('News articles expose matching visible headlines, bylines, timestamps and NewsArticle metadata', () => {
+  for (const file of ARTICLES) {
+    const html = readArticle(file);
+    const article = getNewsArticle(html);
+    assert.ok(article, file + ' must have NewsArticle JSON-LD');
+    assert.ok(html.includes('<meta name="robots" content="index,follow,max-image-preview:large">'));
+    assert.ok(article.mainEntityOfPage?.['@id']?.endsWith('/news/' + file));
+    assert.ok(article.headline && article.headline.length <= 110, file + ' headline must be within the 110-character target');
+    assert.ok(article.datePublished && Number.isFinite(Date.parse(article.datePublished)));
+    assert.equal(article.datePublished, article.dateModified, 'Initial publication and modification timestamps should match');
+    assert.equal(article.author?.name, 'Avnish Ahirwar');
+    assert.ok(article.author?.url);
+    assert.equal(article.publisher?.name, 'Friendly Calculator');
+    assert.ok(article.articleSection, file + ' must identify its editorial category');
+    assert.ok(html.includes('By Avnish Ahirwar'));
+    assert.ok(html.includes('datetime="' + article.datePublished + '"'));
+    assert.ok(html.includes(article.headline), file + ' visible headline should match structured data');
+    const hasPrimarySource = html.includes('https://rbi.org.in/')
+      || html.includes('https://www.pib.gov.in/')
+      || html.includes('https://www.incometaxindia.gov.in/')
+      || html.includes('https://www.reuters.com/')
+      || html.includes('https://www.omfif.org/');
+    assert.ok(hasPrimarySource, file + ' must cite a primary or original reporting source');
+  }
+});
+
+test('News sitemap includes only valid NewsArticle URLs published within the last 48 hours', () => {
+  const now = new Date('2026-12-02T01:00:00Z');
+  const { xml, entries } = buildNewsSitemap({ root: ROOT, now });
+  assert.equal(entries.length, 6);
+  assert.ok(xml.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'));
+  assert.ok(xml.includes('<news:name>Friendly Calculator</news:name>'));
+  assert.ok(xml.includes('<news:language>en</news:language>'));
+  assert.ok(xml.includes('<news:publication_date>2026-12-02T06:06:00+05:30</news:publication_date>'));
+  assert.ok(xml.includes('<news:publication_date>2026-12-02T06:18:03+05:30</news:publication_date>'));
+  assert.ok(xml.includes('<news:publication_date>2026-12-02T06:27:20+05:30</news:publication_date>'));
+  for (const slug of ARTICLES) {
+    assert.ok(xml.includes('<loc>https://friendlycalculator.in/news/' + slug + '</loc>'), 'News sitemap should contain ' + slug);
+  }
+  assert.ok(xml.includes('<news:title>India Q2 GDP Grows 7.9%: Real vs Nominal Growth Explained</news:title>'));
+  assert.ok(xml.includes('<news:title>AI Demand Supports Global Factory Activity in November</news:title>'));
+  assert.ok(xml.includes('<news:title>Central Banks Highlight Global Payment Resilience Risks</news:title>'));
+  assert.ok(!xml.includes('/news/index.html'));
+
+  const expired = buildNewsSitemap({ root: ROOT, now: now.getTime() + MAX_AGE_MS + 1 });
+  assert.equal(expired.entries.length, 0, 'Articles older than 48 hours must leave the News sitemap');
+  assert.ok(expired.xml.includes('<urlset'));
+  assert.ok(expired.xml.includes('</urlset>'));
+});
+
+test('Committed News sitemap is current and robots plus sitemap index expose it', () => {
+  const result = spawnSync(process.execPath, [
+    path.join(ROOT, 'scripts', 'generate-news-sitemap.cjs'), '--check',
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 15000 });
+  assert.equal(result.error, undefined, result.error && result.error.message);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+  const index = fs.readFileSync(path.join(ROOT, 'sitemap-index.xml'), 'utf8');
+  assert.ok(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-news.xml'));
+  assert.ok(/User-agent:\s*Googlebot-News[\s\S]*?Allow:\s*\//i.test(robots));
+  assert.ok(index.includes('<loc>https://friendlycalculator.in/sitemap-news.xml</loc>'));
+});
+
+test('News is discoverable from the homepage and generated shared navigation/footer', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const shell = fs.readFileSync(path.join(ROOT, 'assets', 'site-shell.js'), 'utf8');
+  assert.ok(home.includes('href="/news/">News</a>'));
+  assert.ok(shell.includes("['News','/news/']"), 'News must appear in shared primary navigation');
+  assert.ok(shell.includes("footerLabelSet.push('News')"), 'News must appear in shared footer');
+  assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
+});
+
+test('News pages load the shared dark-mode overrides without changing Light Mode defaults', () => {
+  const theme = fs.readFileSync(path.join(NEWS, 'news-theme.css'), 'utf8');
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .story'));
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .note'));
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .panel'));
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .story a'));
+  for (const file of ['index.html', ...ARTICLES]) {
+    const html = readArticle(file);
+    assert.ok(html.includes('/news-theme.css?v=20261202-news-theme'), file + ' must load the News theme overrides');
+  }
+});
+
+test('News sitemap refresh workflow runs every six hours', () => {
+  const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'news-sitemap.yml'), 'utf8');
+  assert.ok(workflow.includes("cron: '15 */6 * * *'"), 'The rolling News sitemap needs a frequent enough scheduled refresh');
+  assert.ok(workflow.includes("'sitemap-news.xml'"), 'Direct News sitemap edits must also trigger validation');
+});
