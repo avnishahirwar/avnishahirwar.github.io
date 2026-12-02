@@ -28338,13 +28338,6 @@
     "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
   },
   {
-    "name": "Atom Calculator",
-    "url": "/calculators/atom-calculator.html",
-    "category": "Education",
-    "keywords": "atom calculator protons neutrons electrons atomic number mass number chemistry",
-    "description": "Calculate the number of protons, neutrons and electrons from an element's atomic number and mass number."
-  },
-  {
     "name": "Chemical Equation Balancer",
     "url": "/calculators/chemical-equation-balancer.html",
     "category": "Education",
