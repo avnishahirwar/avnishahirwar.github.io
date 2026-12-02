@@ -117,3 +117,25 @@ test('News is discoverable from the homepage and generated shared navigation/foo
   assert.ok(shell.includes("footerLabelSet.push('News')"), 'News must appear in shared footer');
   assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
 });
+
+test('News pages load the shared dark-mode overrides without changing Light Mode defaults', () => {
+  const theme = fs.readFileSync(path.join(NEWS, 'news-theme.css'), 'utf8');
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .story'));
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .note'));
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .panel'));
+  assert.ok(theme.includes('html[data-fc-theme="dark"] .story a'));
+  for (const file of [
+    'index.html',
+    'rbi-daily-crr-maintenance-90-percent-december-2026.html',
+    'upi-merchant-fee-framework-explained.html',
+    'income-tax-act-2025-what-changed.html',
+  ]) {
+    const html = readArticle(file);
+    assert.ok(html.includes('/news-theme.css?v=20261202-news-theme'), file + ' must load the News theme overrides');
+  }
+});
+
+test('News sitemap refresh workflow runs every six hours', () => {
+  const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'news-sitemap.yml'), 'utf8');
+  assert.ok(workflow.includes("cron: '15 */6 * * *'"), 'The rolling News sitemap needs a frequent enough scheduled refresh');
+});
