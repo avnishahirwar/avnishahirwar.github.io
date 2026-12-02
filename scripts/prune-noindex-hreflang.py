@@ -8,9 +8,9 @@ files = []
 for d, ds, fs in os.walk(ROOT):
     ds[:] = [x for x in ds if x not in skip]
     files += [os.path.join(d, f) for f in fs if f.endswith('.html')]
-nx = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
-link = re.compile(r'[ \t]*<link\b[^>]*\brel="alternate"[^>]*\bhreflang="[^"]*"[^>]*>[ \t]*\n?|[ \t]*<link\b[^>]*\bhreflang="[^"]*"[^>]*\brel="alternate"[^>]*>[ \t]*\n?', re.I)
-hre = re.compile(r'href="([^"]*)"')
+nx = re.compile(r'<meta\\b(?=[^>]*\\bname=[\"\'](?:robots|googlebot)[\"\'])(?=[^>]*\\bcontent=[\"\'][^\"\']*\\bnoindex\\b)[^>]*>', re.I)
+link = re.compile(r'[ \\t]*<link\\b(?=[^>]*\\brel=[\"\\']alternate[\"\\'])(?=[^>]*\\bhreflang=[\"\\'][^\"\\']+[\"\\'])(?=[^>]*\\bhref=[\"\\'][^\"\\']+[\"\\'])[^>]*>[ \\t]*\\n?', re.I)
+hre = re.compile(r'\\bhref=[\"\\']([^\"\\']*)[\"\\']', re.I)
 def url_to_file(u):
     u = re.sub(r'^https://friendlycalculator\.in', '', u).split('#')[0].split('?')[0]
     return os.path.join(ROOT, u.lstrip('/') or 'index.html') if not u.endswith('/') else os.path.join(ROOT, u.lstrip('/'), 'index.html')
@@ -25,7 +25,9 @@ for f in files:
     def sub(m):
         h = hre.search(m.group(0))
         if self_noindex: return ''
-        if h and os.path.normpath(url_to_file(h.group(1))) in noidx: return ''
+        if h:
+            target = url_to_file(h.group(1))
+            if target and os.path.normpath(target) in noidx: return ''
         return m.group(0)
     t = link.sub(sub, s)
     if t != s:
