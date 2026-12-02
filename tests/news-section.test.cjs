@@ -132,6 +132,10 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     const html = readArticle(file);
     const article = getNewsArticle(html);
     assert.ok(article, file + ' must have NewsArticle JSON-LD');
+    assert.equal((html.match(/https:\/\/news\.google\.com\/swg\/js\/v1\/swg-basic\.js/g) || []).length, 1, file + ' must load SWG Basic exactly once');
+    assert.ok(html.includes('type: "NewsArticle"'), file + ' must initialise SWG Basic as NewsArticle');
+    assert.ok(html.includes('isPartOfProductId: "CAowj73IDA:openaccess"'), file + ' must use the configured Reader Revenue Manager product ID');
+    assert.ok(html.includes('lang: "en-GB"'), file + ' must retain the configured language');
     assert.ok(html.includes('<meta name="robots" content="index,follow,max-image-preview:large">'));
     assert.ok(article.mainEntityOfPage?.['@id']?.endsWith('/news/' + file));
     assert.ok(article.headline && article.headline.length <= 110, file + ' headline must be within the 110-character target');
