@@ -39,6 +39,13 @@ The extension is a search shortcut. It does not calculate offline; selected calc
 - Upload `friendly-calculator-edge-1.1.0.zip`, screenshots, description and privacy link.
 - Submit for certification and wait for the dashboard's published status.
 
+### Opera Add-ons
+- Use `friendly-calculator-opera-1.1.0.zip`, built from the Chromium Manifest V3 service-worker manifest.
+- First sideload and test the package in the current stable Opera desktop release, including popup search and the `fc` address-bar keyword.
+- Sign in to an eligible Opera Add-ons developer account, upload the ZIP and listing assets, complete the publisher form, and submit for moderation: https://help.opera.com/en/extensions/publishing-guidelines/.
+- Opera review and public publication are separate from package generation. Do not claim the extension is searchable or installable from Opera Add-ons until the public listing is live.
+- Before submitting, explicitly review Opera's licence/EULA selection. Opera's publishing guidance states that if no separate EULA is supplied, its default terms license the submitted content under CC BY-NC-ND 4.0; do not accept that by default without confirming it is compatible with the project's intended MIT licence scope.
+
 ### Firefox Add-ons
 - Submit `friendly-calculator-firefox-1.1.0.zip` through Mozilla Add-ons Developer Hub.
 - Complete source/permission disclosures and automated/manual review.
