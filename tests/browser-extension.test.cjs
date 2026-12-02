@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const ext = path.join(root, 'extension');
 const chrome = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.json'), 'utf8'));
-const firefox = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.firefox.json'), 'utf8'));
+const opera = chrome; // Opera uses the Chromium Manifest V3 package; package output is browser-labelled.\nconst firefox = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.firefox.json'), 'utf8'));
 
 test('Chrome/Edge package uses a Manifest V3 service worker only', () => {
   assert.equal(chrome.manifest_version, 3);
@@ -16,7 +16,7 @@ test('Chrome/Edge package uses a Manifest V3 service worker only', () => {
   assert.deepEqual(chrome.host_permissions, ['https://friendlycalculator.in/*']);
 });
 
-test('Firefox package uses background scripts and a stable add-on ID', () => {
+test('Opera package targets the Chromium Manifest V3 service-worker build', () => {\n  assert.equal(opera.manifest_version, 3);\n  assert.equal(opera.background.service_worker, 'background.js');\n  assert.deepEqual(opera.host_permissions, ['https://friendlycalculator.in/*']);\n});\n\ntest('Firefox package uses background scripts and a stable add-on ID', () => {
   assert.equal(firefox.manifest_version, 3);
   assert.deepEqual(firefox.background.scripts, ['background.js']);
   assert.equal(firefox.background.service_worker, undefined);
@@ -26,7 +26,7 @@ test('Firefox package uses background scripts and a stable add-on ID', () => {
 });
 
 test('extension requests no unnecessary browser permissions', () => {
-  for (const manifest of [chrome, firefox]) {
+  for (const manifest of [chrome, opera, firefox]) {
     assert.equal(manifest.permissions, undefined);
     assert.deepEqual(manifest.host_permissions, ['https://friendlycalculator.in/*']);
     assert.equal(manifest.action.default_popup, 'popup.html');
