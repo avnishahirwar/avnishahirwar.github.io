@@ -7,6 +7,13 @@
     "description": "Find the per-kilometre pace needed for your 10K goal time."
   },
   {
+    "name": "7th Pay Commission Salary Calculator (Basic, DA, HRA)",
+    "url": "/calculators/seventh-pay-commission-salary-calculator.html",
+    "category": "Finance",
+    "keywords": "7th pay commission salary calculator basic da hra estimate monthly gross and take home before tax for a central government employee from the basic pay da rate hra rate transport allowance and nps",
+    "description": "Estimate monthly gross and take-home before tax for a central government employee from the basic pay, DA rate, HRA rate, transport allowance and NPS."
+  },
+  {
     "name": "80C Deduction Optimizer Calculator",
     "url": "/calculators/deduction-optimizer-inr.html",
     "category": "Tax & Compliance",
@@ -42,11 +49,32 @@
     "description": "Quarterly advance-tax amounts on other income."
   },
   {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "ai inference cost calculator llm token cost api pricing input output tokens",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
+    "name": "AI Token Cost Calculator",
+    "url": "/calculators/ai-token-cost-calculator.html",
+    "category": "Business",
+    "keywords": "ai token cost calculator estimate the cost of using an ai or llm api from tokens per request request volume and the per million token prices you enter",
+    "description": "Estimate the cost of using an AI or LLM API from tokens per request, request volume and the per-million-token prices you enter."
+  },
+  {
     "name": "Airport Lounge Pass Value Calculator",
     "url": "/calculators/priority-pass-lounge-value.html",
     "category": "Travel",
     "keywords": "airport lounge pass value calculator",
     "description": "Free Airport Lounge Pass Value with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "All-in-One Converter",
+    "url": "/calculators/all-in-one-converter.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
+    "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
   },
   {
     "name": "Annuity Due Future Value Calculator",
@@ -61,6 +89,13 @@
     "category": "Everyday Life",
     "keywords": "apartment rent percentage calculator",
     "description": "Free apartment rent percentage calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "api rate limit calculator requests per second throughput daily quota batch processing",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
   },
   {
     "name": "Aquarium Filter Size Calculator",
@@ -117,6 +152,13 @@
     "category": "Everyday Life",
     "keywords": "assignment grade weighted calculator",
     "description": "Free assignment grade weighted calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Astrology Chart Element Balance Calculator",
+    "url": "/calculators/astrology-chart-element-calculator.html",
+    "category": "Astrology & Numerology",
+    "keywords": "astrology chart element balance calculator Western astrology placements zodiac signs fire earth air water cardinal fixed mutable",
+    "description": "Count the traditional elements and modalities represented in chart sign placements you already know."
   },
   {
     "name": "Baby Formula Amount Calculator",
@@ -238,6 +280,13 @@
     "description": "Find the share price and number of shares after a bonus issue and see that total holding value is unchanged before market moves."
   },
   {
+    "name": "Book Value per Share Calculator",
+    "url": "/calculators/book-value-per-share-calculator.html",
+    "category": "Finance",
+    "keywords": "book value per share calculator calculate book value per share and the price to book ratio from assets liabilities preference capital and shares outstanding",
+    "description": "Calculate book value per share and the price-to-book ratio from assets, liabilities, preference capital and shares outstanding."
+  },
+  {
     "name": "Box Volume Calculator",
     "url": "/calculators/box-volume-calculator.html",
     "category": "Everyday Life",
@@ -313,6 +362,13 @@
     "category": "Everyday Life",
     "keywords": "candle burn time calculator",
     "description": "Estimate total burn time from candle weight and burn rate."
+  },
+  {
+    "name": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
+    "url": "/calculators/car-loan-eligibility-calculator.html",
+    "category": "Finance",
+    "keywords": "car loan eligibility calculator maximum loan and car price estimate the car loan a lender may offer from your income existing emis interest rate and tenure and the car price your down payment can support",
+    "description": "Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support."
   },
   {
     "name": "CASA Ratio Calculator",
@@ -427,6 +483,13 @@
     "description": "Total light strand length for a house gable outline."
   },
   {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "cidr subnet calculator ipv4 network subnet mask hosts subnetting",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+  },
+  {
     "name": "Cinder Block Wall Calculator",
     "url": "/calculators/cinder-block-wall.html",
     "category": "Construction & DIY",
@@ -439,6 +502,13 @@
     "category": "Everyday Life",
     "keywords": "circle sector area calculator",
     "description": "Area of a circle sector from radius and angle."
+  },
+  {
+    "name": "Claim Settlement Ratio Calculator",
+    "url": "/calculators/claim-settlement-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "claim settlement ratio calculator calculate an insurer s claim settlement ratio and rejection percentage from claims received and settled",
+    "description": "Calculate an insurer’s claim settlement ratio and rejection percentage from claims received and settled."
   },
   {
     "name": "Closet Layout Planner Calculator",
@@ -588,6 +658,13 @@
     "description": "Yield per hectare from ear count and kernels."
   },
   {
+    "name": "Cost Averaging Calculator",
+    "url": "/calculators/cost-averaging-calculator.html",
+    "category": "Finance",
+    "keywords": "cost averaging calculator see the average cost per unit when you invest the same amount at three different prices compared with the simple average of those prices",
+    "description": "See the average cost per unit when you invest the same amount at three different prices, compared with the simple average of those prices."
+  },
+  {
     "name": "Cost to Income Ratio Calculator",
     "url": "/calculators/cost-to-income-ratio-calculator.html",
     "category": "Finance",
@@ -644,11 +721,25 @@
     "description": "Compute cost per thousand ad impressions and budget needs."
   },
   {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "cpu performance calculator processor cores clock speed utilization benchmark comparison",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
     "name": "Crate Size Calculator",
     "url": "/calculators/crate-size-calculator.html",
     "category": "Everyday Life",
     "keywords": "crate size calculator",
     "description": "Free crate size calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Credit Card Eligibility Checker (Indicative Limit and Readiness)",
+    "url": "/calculators/credit-card-eligibility-checker.html",
+    "category": "Finance",
+    "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
+    "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
   },
   {
     "name": "Credit Deposit Ratio Calculator",
@@ -670,6 +761,20 @@
     "category": "Everyday Life",
     "keywords": "crochet shell width calculator",
     "description": "Free crochet shell width calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Crop Plant Count by Spacing Calculator",
+    "url": "/calculators/crop-plant-count-by-spacing-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "crop plant count by spacing calculator calculate how many plants fit in a field from the row spacing and plant spacing and the plant population per hectare",
+    "description": "Calculate how many plants fit in a field from the row spacing and plant spacing, and the plant population per hectare."
+  },
+  {
+    "name": "Crop Profit per Acre Calculator",
+    "url": "/calculators/crop-profit-per-acre-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "crop profit per acre calculator work out profit per acre profit margin and the minimum selling price per quintal from yield price and the main cultivation costs",
+    "description": "Work out profit per acre, profit margin and the minimum selling price per quintal from yield, price and the main cultivation costs."
   },
   {
     "name": "Crop Rotation Interval Calculator",
@@ -1176,6 +1281,13 @@
     "description": "Cut elastic length for a comfy waistband."
   },
   {
+    "name": "Election Vote Share and Margin Calculator",
+    "url": "/calculators/election-vote-share-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "election vote share and margin calculator calculate a candidate s vote share the winning margin in votes and percent and voter turnout from the vote counts",
+    "description": "Calculate a candidate's vote share, the winning margin in votes and percent, and voter turnout from the vote counts."
+  },
+  {
     "name": "Electric Heater Cost Calculator",
     "url": "/calculators/heater-electricity-cost-calculator.html",
     "category": "Everyday Life",
@@ -1463,6 +1575,13 @@
     "description": "Stack volume in cords and cubic metres."
   },
   {
+    "name": "Fiscal Deficit Calculator",
+    "url": "/calculators/fiscal-deficit-calculator.html",
+    "category": "Finance",
+    "keywords": "fiscal deficit calculator calculate a government s fiscal deficit primary deficit and deficit as a percentage of gdp from expenditure receipts interest payments and gdp",
+    "description": "Calculate a government’s fiscal deficit, primary deficit and deficit as a percentage of GDP from expenditure, receipts, interest payments and GDP."
+  },
+  {
     "name": "Fish Tank Water Change Calculator",
     "url": "/calculators/fish-tank-water-change.html",
     "category": "Pets",
@@ -1517,6 +1636,13 @@
     "category": "Home & Garden",
     "keywords": "flower bed planting density calculator",
     "description": "Plants for a bed from spacing."
+  },
+  {
+    "name": "FOIR (Fixed Obligation to Income Ratio) Calculator",
+    "url": "/calculators/foir-calculator.html",
+    "category": "Finance",
+    "keywords": "foir fixed obligation to income ratio calculator calculate foir from monthly income and emis and see how much room is left under the limit a lender may use",
+    "description": "Calculate FOIR from monthly income and EMIs, and see how much room is left under the limit a lender may use."
   },
   {
     "name": "Food Expiry Planner Calculator",
@@ -1778,6 +1904,13 @@
     "description": "Rupees per gram from per-10g quotes."
   },
   {
+    "name": "Gold Value Calculator (Weight, Karat, Making Charges, GST)",
+    "url": "/calculators/gold-value-calculator.html",
+    "category": "Finance",
+    "keywords": "gold value calculator weight karat making charges gst estimate the price of a gold item from its weight karat the rate per gram of 24k gold making charges and gst",
+    "description": "Estimate the price of a gold item from its weight, karat, the rate per gram of 24K gold, making charges and GST."
+  },
+  {
     "name": "Golden Hour Time Calculator",
     "url": "/calculators/golden-hour-time-calculator.html",
     "category": "Everyday Life",
@@ -1881,6 +2014,13 @@
     "category": "Everyday Life",
     "keywords": "grommet spacing calculator",
     "description": "Grommet count and spacing for a curtain or tarp."
+  },
+  {
+    "name": "Gross NPA Ratio Calculator",
+    "url": "/calculators/gross-npa-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "gross npa ratio calculator calculate a bank s gross non performing assets ratio from gross npas and gross advances",
+    "description": "Calculate a bank’s gross non-performing assets ratio from gross NPAs and gross advances."
   },
   {
     "name": "Gross Rent Multiplier Calculator",
@@ -2030,6 +2170,13 @@
     "description": "Compare buy-one-get-one, percent-off and bundle offers."
   },
   {
+    "name": "High Net Worth (HNI) Calculator",
+    "url": "/calculators/high-net-worth-calculator.html",
+    "category": "Finance",
+    "keywords": "high net worth hni calculator check how your investable assets compare with the common us 1 million high net worth us 5 million very high net worth and us 30 million ultra high net worth thresholds",
+    "description": "Check how your investable assets compare with the common US$1 million high-net-worth, US$5 million very-high-net-worth and US$30 million ultra-high-net-worth thresholds."
+  },
+  {
     "name": "Hiking Trail Time Calculator",
     "url": "/calculators/hiking-trail-time.html",
     "category": "Travel",
@@ -2149,6 +2296,13 @@
     "description": "Free HRA Rent Receipt with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Human Life Value Calculator",
+    "url": "/calculators/human-life-value-calculator.html",
+    "category": "Finance",
+    "keywords": "human life value calculator estimate the life cover suggested by the income replacement method the present value of your future income after personal expenses until retirement",
+    "description": "Estimate the life cover suggested by the income-replacement method: the present value of your future income after personal expenses until retirement."
+  },
+  {
     "name": "Humidity Comfort Dew Point Calculator",
     "url": "/calculators/humidity-dew-point-comfort.html",
     "category": "Health",
@@ -2240,6 +2394,13 @@
     "description": "Date the next vaccine dose falls due."
   },
   {
+    "name": "Implied Volatility Calculator",
+    "url": "/calculators/implied-volatility-calculator.html",
+    "category": "Finance",
+    "keywords": "implied volatility calculator black scholes option price call put IV annualised volatility premium bisection",
+    "description": "Calculate the annualised implied volatility of a call or put option from its market premium using the Black-Scholes model."
+  },
+  {
     "name": "Infant Paracetamol Dose Calculator",
     "url": "/calculators/infant-paracetamol-dose-calculator.html",
     "category": "Everyday Life",
@@ -2282,6 +2443,13 @@
     "description": "Depreciated claim value by item age."
   },
   {
+    "name": "Insurance Premium to Income Ratio Calculator",
+    "url": "/calculators/premium-to-income-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "insurance premium to income ratio calculator check what share of your income goes to insurance premiums and how it compares with a limit you choose",
+    "description": "Check what share of your income goes to insurance premiums and how it compares with a limit you choose."
+  },
+  {
     "name": "Interior Doors Quantity Calculator",
     "url": "/calculators/interior-doors-quantity.html",
     "category": "Construction & DIY",
@@ -2315,6 +2483,13 @@
     "category": "Everyday Life",
     "keywords": "invoice late fee calculator",
     "description": "Free invoice late fee calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "ipv4 address calculator usable hosts subnet prefix ip address capacity",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
   },
   {
     "name": "Jacuzzi Heater Time Calculator",
@@ -2499,6 +2674,13 @@
     "description": "Convert kilometres to international miles using the exact 1 mile = 1.609344 km relationship."
   },
   {
+    "name": "Kisan Credit Card (KCC) Interest Calculator",
+    "url": "/calculators/kisan-credit-card-interest-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "kisan credit card kcc interest calculator estimate the simple interest on a kisan credit card withdrawal for the days it stays outstanding with an optional interest subvention",
+    "description": "Estimate the simple interest on a Kisan Credit Card withdrawal for the days it stays outstanding, with an optional interest subvention."
+  },
+  {
     "name": "Kitchen Chimney Suction Calculator",
     "url": "/calculators/kitchen-chimney-suction.html",
     "category": "Home & Garden",
@@ -2595,6 +2777,13 @@
     "category": "Home & Garden",
     "keywords": "lamp shade fabric calculator",
     "description": "Free Lamp Shade Fabric with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Land Record Calculator (Land Value, Circle Rate and Mutation Cost)",
+    "url": "/calculators/land-record-circle-rate-value-calculator.html",
+    "category": "Finance",
+    "keywords": "land record calculator land value circle rate and mutation cost estimate the record value of a plot or farm land from its area and circle rate and the cost of registration and mutation dakhil kharij in india",
+    "description": "Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India."
   },
   {
     "name": "Landline vs Mobile Cost Calculator",
@@ -2882,6 +3071,13 @@
     "category": "Everyday Life",
     "keywords": "lpg cylinder days left calculator",
     "description": "How long a cooking gas cylinder lasts."
+  },
+  {
+    "name": "LTA Exemption Calculator (Leave Travel Allowance)",
+    "url": "/calculators/lta-exemption-calculator.html",
+    "category": "Finance",
+    "keywords": "lta exemption calculator leave travel allowance check how much of your leave travel allowance is exempt from tax under the old regime how much is taxable and what tax that adds",
+    "description": "Check how much of your leave travel allowance is exempt from tax under the old regime, how much is taxable and what tax that adds."
   },
   {
     "name": "Luggage Weight Allowance Calculator",
@@ -3353,6 +3549,20 @@
     "description": "Free Neem Oil Spray Dilution with formula, worked example and instant in-browser results."
   },
   {
+    "name": "NEET UG Score Calculator (Marks, Accuracy, Unattempted)",
+    "url": "/calculators/neet-score-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "neet ug score calculator marks accuracy unattempted work out your neet ug score from correct and wrong answers using 4 and 1 marking with accuracy and unattempted questions",
+    "description": "Work out your NEET UG score from correct and wrong answers using +4 and -1 marking, with accuracy and unattempted questions."
+  },
+  {
+    "name": "Negative Marking Exam Score Calculator",
+    "url": "/calculators/negative-marking-exam-score-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "negative marking exam score calculator calculate your exam score accuracy and attempts when each wrong answer carries a negative mark",
+    "description": "Calculate your exam score, accuracy and attempts when each wrong answer carries a negative mark."
+  },
+  {
     "name": "Negative Split Calculator",
     "url": "/calculators/negative-split-calculator.html",
     "category": "Sports",
@@ -3374,11 +3584,32 @@
     "description": "Free Nest Box Height with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Net NPA Ratio Calculator",
+    "url": "/calculators/net-npa-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "net npa ratio calculator calculate a bank s net npa ratio after deducting provisions from gross npas and gross advances",
+    "description": "Calculate a bank’s net NPA ratio after deducting provisions from gross NPAs and gross advances."
+  },
+  {
     "name": "Net Profit Margin Shop Calculator",
     "url": "/calculators/net-profit-margin-shop.html",
     "category": "Finance",
     "keywords": "net profit margin shop calculator",
     "description": "Free Net Profit Margin Shop with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "network latency bandwidth product calculator bandwidth delay product data in flight",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "neural network parameter calculator trainable parameters dense layer weights biases",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
   },
   {
     "name": "Newborn Feed Amount Calculator",
@@ -3507,6 +3738,13 @@
     "description": "Free Okra Harvest Window with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Old vs New Tax Regime Calculator (80C, 80D, TDS)",
+    "url": "/calculators/old-vs-new-tax-regime-calculator.html",
+    "category": "Finance",
+    "keywords": "old vs new tax regime calculator 80c 80d tds compare income tax under the old and new regime for a salaried resident individual see how much 80c and 80d save and the estimated monthly tds on salary",
+    "description": "Compare income tax under the old and new regime for a salaried resident individual, see how much 80C and 80D save, and the estimated monthly TDS on salary."
+  },
+  {
     "name": "Olive Oil Substitution Calculator",
     "url": "/calculators/olive-oil-substitution-calculator.html",
     "category": "Everyday Life",
@@ -3535,11 +3773,25 @@
     "description": "Free Open Window Ventilation Time with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Option Greeks Calculator",
+    "url": "/calculators/option-greeks-calculator.html",
+    "category": "Finance",
+    "keywords": "option greeks calculator black scholes delta gamma theta vega rho call put option pricing",
+    "description": "Estimate call and put option prices and the Black-Scholes Greeks from spot price, strike, volatility and time to expiry."
+  },
+  {
     "name": "Option Payoff at Expiry Calculator",
     "url": "/calculators/option-payoff-at-expiry-calculator.html",
     "category": "Finance",
     "keywords": "option payoff at expiry calculator compute the profit or loss break even price and maximum loss of a bought call or put option at expiry for a given underlying price",
     "description": "Compute the profit or loss, break-even price and maximum loss of a bought call or put option at expiry for a given underlying price."
+  },
+  {
+    "name": "Options Profit Calculator",
+    "url": "/calculators/options-profit-calculator.html",
+    "category": "Finance",
+    "keywords": "options profit calculator call put profit loss P&L break even maximum risk long short option payoff expiry exit premium",
+    "description": "Calculate gross profit or loss for long or short call and put positions, including break-even and maximum risk."
   },
   {
     "name": "Orange Juice Per Kg Calculator",
@@ -3589,6 +3841,13 @@
     "category": "Finance",
     "keywords": "overtime pay hourly calculator",
     "description": "Free Overtime Pay Hourly with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Packing Tape Length Estimator",
+    "url": "/calculators/packing-tape-length-estimator.html",
+    "category": "Logistics & Supply Chain",
+    "keywords": "packing tape length estimator carton tape box sealing packaging shipping warehouse complete perimeter wrap lap overlap",
+    "description": "Estimate tape length for full perimeter loops around rectangular shipping boxes, including an entered lap overlap."
   },
   {
     "name": "Paddy Transplanting Days Calculator",
@@ -4214,6 +4473,20 @@
     "description": "Estimate how long a propane tank lasts by appliance load."
   },
   {
+    "name": "Property Capital Appreciation Calculator",
+    "url": "/calculators/property-capital-appreciation-calculator.html",
+    "category": "Finance",
+    "keywords": "property capital appreciation calculator calculate the gain on a property from purchase price current value and years held including the average yearly appreciation rate",
+    "description": "Calculate the gain on a property from purchase price, current value and years held, including the average yearly appreciation rate."
+  },
+  {
+    "name": "Property Tax Calculator India (Annual Rental Value Method)",
+    "url": "/calculators/india-property-tax-annual-value-calculator.html",
+    "category": "Finance",
+    "keywords": "property tax calculator india annual rental value method estimate yearly municipal property tax in india from area rate per square foot building age usage factor and the tax rate your city applies",
+    "description": "Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies."
+  },
+  {
     "name": "Protein Per Meal Calculator",
     "url": "/calculators/protein-per-meal-calculator.html",
     "category": "Sports",
@@ -4564,6 +4837,13 @@
     "description": "Calculate the time constant, settling time and cut-off frequency of a resistor-capacitor circuit."
   },
   {
+    "name": "RD Premature Closure Calculator",
+    "url": "/calculators/rd-premature-closure-calculator.html",
+    "category": "Finance",
+    "keywords": "rd premature closure calculator estimate the payout when a recurring deposit is closed early using a reduced interest rate after the penalty your bank applies",
+    "description": "Estimate the payout when a recurring deposit is closed early, using a reduced interest rate after the penalty your bank applies."
+  },
+  {
     "name": "Reading Glasses Strength Calculator",
     "url": "/calculators/reading-glasses-strength-step.html",
     "category": "Health",
@@ -4781,6 +5061,13 @@
     "description": "Free Retirement Corpus Adjusted with formula, worked example and instant in-browser results."
   },
   {
+    "name": "RGPV CGPA to Percentage Calculator",
+    "url": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "rgpv cgpa to percentage calculator convert rgpv cgpa to percentage with an editable formula and find the cgpa you need for a target percentage for rajiv gandhi proudyogiki vishwavidyalaya students",
+    "description": "Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students."
+  },
+  {
     "name": "Rice Cooker Conversion Calculator",
     "url": "/calculators/rice-cooker-conversion-calculator.html",
     "category": "Everyday Life",
@@ -4802,11 +5089,32 @@
     "description": "Compare the potential loss and potential gain of a trade and see the win rate needed just to break even."
   },
   {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "robot battery runtime calculator mobile robot battery capacity average load autonomy",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "robot gear ratio calculator drivetrain output speed torque multiplication",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
     "name": "Rodent Bait Points Calculator",
     "url": "/calculators/rat-poison-bait-points.html",
     "category": "Home & Garden",
     "keywords": "rodent bait points calculator",
     "description": "Free Rodent Bait Points with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Rooftop Solar Calculator (System Size, Area, Generation and Payback)",
+    "url": "/calculators/rooftop-solar-system-size-calculator.html",
+    "category": "Finance",
+    "keywords": "rooftop solar calculator system size area generation and payback estimate the rooftop solar size you need from your monthly electricity units the roof area it takes yearly generation bill savings and simple payback in years",
+    "description": "Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years."
   },
   {
     "name": "Room Dimensions Planner",
@@ -4851,6 +5159,20 @@
     "description": "Free RSI Break Schedule with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Rule of 114 and Rule of 144 Calculator",
+    "url": "/calculators/rule-of-114-and-144-calculator.html",
+    "category": "Finance",
+    "keywords": "rule of 114 and rule of 144 calculator estimate how many years it takes to triple or quadruple money at a given annual return with the exact compound figure alongside the rule of thumb",
+    "description": "Estimate how many years it takes to triple or quadruple money at a given annual return, with the exact compound figure alongside the rule of thumb."
+  },
+  {
+    "name": "Salary Breakup Calculator",
+    "url": "/calculators/salary-breakup-calculator.html",
+    "category": "Tax & Compliance",
+    "keywords": "salary breakup calculator India basic salary HRA special allowance other allowances variable pay employee PF employer PF gratuity professional tax TDS monthly gross take home annual CTC",
+    "description": "Break down monthly basic pay, HRA, allowances, PF, gratuity, deductions, estimated take-home pay and annual CTC."
+  },
+  {
     "name": "Salary Hike Percent Calculator",
     "url": "/calculators/salary-hike-percent-calculator.html",
     "category": "Everyday Life",
@@ -4877,6 +5199,20 @@
     "category": "Everyday Life",
     "keywords": "seam allowance calculator",
     "description": "Free seam allowance calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Section 80C Deduction Calculator (Tax Saved, Unused Limit)",
+    "url": "/calculators/section-80c-deduction-calculator.html",
+    "category": "Finance",
+    "keywords": "section 80c deduction calculator tax saved unused limit add up your 80c investments see how much of the 1 50 000 limit you use the tax it saves under the old regime and how much limit is still unused",
+    "description": "Add up your 80C investments, see how much of the ₹1,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused."
+  },
+  {
+    "name": "Section 80D Health Insurance Deduction Calculator",
+    "url": "/calculators/section-80d-health-insurance-calculator.html",
+    "category": "Finance",
+    "keywords": "section 80d health insurance deduction calculator work out how much of your health insurance premium is deductible under 80d for self family and parents and the tax it saves under the old regime",
+    "description": "Work out how much of your health insurance premium is deductible under 80D for self, family and parents, and the tax it saves under the old regime."
   },
   {
     "name": "Seed Rate Calculator",
@@ -4984,6 +5320,13 @@
     "description": "Free solar panel output calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)",
+    "url": "/calculators/pm-surya-ghar-solar-subsidy-calculator.html",
+    "category": "Finance",
+    "keywords": "solar subsidy calculator pm surya ghar rooftop subsidy estimate the central subsidy for a home rooftop solar system under pm surya ghar from system size and the net cost you pay after subsidy and any state top up",
+    "description": "Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up."
+  },
+  {
     "name": "Sound Level and Decibel Difference Calculator",
     "url": "/calculators/sound-level-decibel-difference-calculator.html",
     "category": "Physics",
@@ -5045,6 +5388,13 @@
     "category": "Sports",
     "keywords": "stairs climbing calculator",
     "description": "Estimate calories and vertical metres gained climbing stairs."
+  },
+  {
+    "name": "Stamp Duty and Registration Charges Calculator (India)",
+    "url": "/calculators/stamp-duty-registration-charges-india-calculator.html",
+    "category": "Finance",
+    "keywords": "stamp duty and registration charges calculator india estimate stamp duty registration fee and total cost of registering a property in india using the higher of the sale price or the circle rate value",
+    "description": "Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value."
   },
   {
     "name": "Star Trail Length Calculator",
@@ -5201,6 +5551,13 @@
     "description": "Estimate how many months it takes to reach a savings target from a starting balance, monthly deposits and an assumed return."
   },
   {
+    "name": "Trade Balance Calculator",
+    "url": "/calculators/trade-balance-calculator.html",
+    "category": "Finance",
+    "keywords": "trade balance calculator calculate a country s trade balance its size relative to gdp and the export to import cover ratio",
+    "description": "Calculate a country’s trade balance, its size relative to GDP and the export-to-import cover ratio."
+  },
+  {
     "name": "Train Journey Time Calculator",
     "url": "/calculators/eticket-seat-distance.html",
     "category": "Travel",
@@ -5262,6 +5619,20 @@
     "category": "Everyday Life",
     "keywords": "ups runtime calculator",
     "description": "Estimate UPS backup time from battery capacity and load."
+  },
+  {
+    "name": "UPSC Prelims Score Calculator (GS Paper I and CSAT)",
+    "url": "/calculators/upsc-prelims-score-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "upsc prelims score calculator gs paper i and csat estimate your upsc civil services prelims gs paper i score with negative marking and check the 33 csat qualifying mark",
+    "description": "Estimate your UPSC Civil Services Prelims GS Paper I score with negative marking and check the 33% CSAT qualifying mark."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "uptime sla downtime calculator service availability outage budget monthly annual downtime",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
   },
   {
     "name": "Utilities Split Calculator",
@@ -5444,306 +5815,5 @@
     "category": "Everyday Life",
     "keywords": "youtube thumbnail size checker calculator",
     "description": "Free youtube thumbnail size checker calculator with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Crop Plant Count by Spacing Calculator",
-    "url": "/calculators/crop-plant-count-by-spacing-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "crop plant count by spacing calculator calculate how many plants fit in a field from the row spacing and plant spacing and the plant population per hectare",
-    "description": "Calculate how many plants fit in a field from the row spacing and plant spacing, and the plant population per hectare."
-  },
-  {
-    "name": "Crop Profit per Acre Calculator",
-    "url": "/calculators/crop-profit-per-acre-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "crop profit per acre calculator work out profit per acre profit margin and the minimum selling price per quintal from yield price and the main cultivation costs",
-    "description": "Work out profit per acre, profit margin and the minimum selling price per quintal from yield, price and the main cultivation costs."
-  },
-  {
-    "name": "Property Capital Appreciation Calculator",
-    "url": "/calculators/property-capital-appreciation-calculator.html",
-    "category": "Finance",
-    "keywords": "property capital appreciation calculator calculate the gain on a property from purchase price current value and years held including the average yearly appreciation rate",
-    "description": "Calculate the gain on a property from purchase price, current value and years held, including the average yearly appreciation rate."
-  },
-  {
-    "name": "Fiscal Deficit Calculator",
-    "url": "/calculators/fiscal-deficit-calculator.html",
-    "category": "Finance",
-    "keywords": "fiscal deficit calculator calculate a government s fiscal deficit primary deficit and deficit as a percentage of gdp from expenditure receipts interest payments and gdp",
-    "description": "Calculate a government’s fiscal deficit, primary deficit and deficit as a percentage of GDP from expenditure, receipts, interest payments and GDP."
-  },
-  {
-    "name": "Trade Balance Calculator",
-    "url": "/calculators/trade-balance-calculator.html",
-    "category": "Finance",
-    "keywords": "trade balance calculator calculate a country s trade balance its size relative to gdp and the export to import cover ratio",
-    "description": "Calculate a country’s trade balance, its size relative to GDP and the export-to-import cover ratio."
-  },
-  {
-    "name": "Negative Marking Exam Score Calculator",
-    "url": "/calculators/negative-marking-exam-score-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "negative marking exam score calculator calculate your exam score accuracy and attempts when each wrong answer carries a negative mark",
-    "description": "Calculate your exam score, accuracy and attempts when each wrong answer carries a negative mark."
-  },
-  {
-    "name": "Human Life Value Calculator",
-    "url": "/calculators/human-life-value-calculator.html",
-    "category": "Finance",
-    "keywords": "human life value calculator estimate the life cover suggested by the income replacement method the present value of your future income after personal expenses until retirement",
-    "description": "Estimate the life cover suggested by the income-replacement method: the present value of your future income after personal expenses until retirement."
-  },
-  {
-    "name": "Claim Settlement Ratio Calculator",
-    "url": "/calculators/claim-settlement-ratio-calculator.html",
-    "category": "Finance",
-    "keywords": "claim settlement ratio calculator calculate an insurer s claim settlement ratio and rejection percentage from claims received and settled",
-    "description": "Calculate an insurer’s claim settlement ratio and rejection percentage from claims received and settled."
-  },
-  {
-    "name": "Insurance Premium to Income Ratio Calculator",
-    "url": "/calculators/premium-to-income-ratio-calculator.html",
-    "category": "Finance",
-    "keywords": "insurance premium to income ratio calculator check what share of your income goes to insurance premiums and how it compares with a limit you choose",
-    "description": "Check what share of your income goes to insurance premiums and how it compares with a limit you choose."
-  },
-  {
-    "name": "High Net Worth (HNI) Calculator",
-    "url": "/calculators/high-net-worth-calculator.html",
-    "category": "Finance",
-    "keywords": "high net worth hni calculator check how your investable assets compare with the common us 1 million high net worth us 5 million very high net worth and us 30 million ultra high net worth thresholds",
-    "description": "Check how your investable assets compare with the common US$1 million high-net-worth, US$5 million very-high-net-worth and US$30 million ultra-high-net-worth thresholds."
-  },
-  {
-    "name": "AI Token Cost Calculator",
-    "url": "/calculators/ai-token-cost-calculator.html",
-    "category": "Business",
-    "keywords": "ai token cost calculator estimate the cost of using an ai or llm api from tokens per request request volume and the per million token prices you enter",
-    "description": "Estimate the cost of using an AI or LLM API from tokens per request, request volume and the per-million-token prices you enter."
-  },
-  {
-    "name": "Gross NPA Ratio Calculator",
-    "url": "/calculators/gross-npa-ratio-calculator.html",
-    "category": "Finance",
-    "keywords": "gross npa ratio calculator calculate a bank s gross non performing assets ratio from gross npas and gross advances",
-    "description": "Calculate a bank’s gross non-performing assets ratio from gross NPAs and gross advances."
-  },
-  {
-    "name": "Net NPA Ratio Calculator",
-    "url": "/calculators/net-npa-ratio-calculator.html",
-    "category": "Finance",
-    "keywords": "net npa ratio calculator calculate a bank s net npa ratio after deducting provisions from gross npas and gross advances",
-    "description": "Calculate a bank’s net NPA ratio after deducting provisions from gross NPAs and gross advances."
-  },
-  {
-    "name": "FOIR (Fixed Obligation to Income Ratio) Calculator",
-    "url": "/calculators/foir-calculator.html",
-    "category": "Finance",
-    "keywords": "foir fixed obligation to income ratio calculator calculate foir from monthly income and emis and see how much room is left under the limit a lender may use",
-    "description": "Calculate FOIR from monthly income and EMIs, and see how much room is left under the limit a lender may use."
-  },
-  {
-    "name": "Book Value per Share Calculator",
-    "url": "/calculators/book-value-per-share-calculator.html",
-    "category": "Finance",
-    "keywords": "book value per share calculator calculate book value per share and the price to book ratio from assets liabilities preference capital and shares outstanding",
-    "description": "Calculate book value per share and the price-to-book ratio from assets, liabilities, preference capital and shares outstanding."
-  },
-  {
-    "name": "Rule of 114 and Rule of 144 Calculator",
-    "url": "/calculators/rule-of-114-and-144-calculator.html",
-    "category": "Finance",
-    "keywords": "rule of 114 and rule of 144 calculator estimate how many years it takes to triple or quadruple money at a given annual return with the exact compound figure alongside the rule of thumb",
-    "description": "Estimate how many years it takes to triple or quadruple money at a given annual return, with the exact compound figure alongside the rule of thumb."
-  },
-  {
-    "name": "Cost Averaging Calculator",
-    "url": "/calculators/cost-averaging-calculator.html",
-    "category": "Finance",
-    "keywords": "cost averaging calculator see the average cost per unit when you invest the same amount at three different prices compared with the simple average of those prices",
-    "description": "See the average cost per unit when you invest the same amount at three different prices, compared with the simple average of those prices."
-  },
-  {
-    "name": "RD Premature Closure Calculator",
-    "url": "/calculators/rd-premature-closure-calculator.html",
-    "category": "Finance",
-    "keywords": "rd premature closure calculator estimate the payout when a recurring deposit is closed early using a reduced interest rate after the penalty your bank applies",
-    "description": "Estimate the payout when a recurring deposit is closed early, using a reduced interest rate after the penalty your bank applies."
-  },
-  {
-    "name": "Old vs New Tax Regime Calculator (80C, 80D, TDS)",
-    "url": "/calculators/old-vs-new-tax-regime-calculator.html",
-    "category": "Finance",
-    "keywords": "old vs new tax regime calculator 80c 80d tds compare income tax under the old and new regime for a salaried resident individual see how much 80c and 80d save and the estimated monthly tds on salary",
-    "description": "Compare income tax under the old and new regime for a salaried resident individual, see how much 80C and 80D save, and the estimated monthly TDS on salary."
-  },
-  {
-    "name": "Implied Volatility Calculator",
-    "url": "/calculators/implied-volatility-calculator.html",
-    "category": "Finance",
-    "keywords": "implied volatility calculator black scholes option price call put IV annualised volatility premium bisection",
-    "description": "Calculate the annualised implied volatility of a call or put option from its market premium using the Black-Scholes model."
-  },
-  {
-    "name": "Option Greeks Calculator",
-    "url": "/calculators/option-greeks-calculator.html",
-    "category": "Finance",
-    "keywords": "option greeks calculator black scholes delta gamma theta vega rho call put option pricing",
-    "description": "Estimate call and put option prices and the Black-Scholes Greeks from spot price, strike, volatility and time to expiry."
-  },
-  {
-    "name": "Options Profit Calculator",
-    "url": "/calculators/options-profit-calculator.html",
-    "category": "Finance",
-    "keywords": "options profit calculator call put profit loss P&L break even maximum risk long short option payoff expiry exit premium",
-    "description": "Calculate gross profit or loss for long or short call and put positions, including break-even and maximum risk."
-  },
-  {
-    "name": "Salary Breakup Calculator",
-    "url": "/calculators/salary-breakup-calculator.html",
-    "category": "Tax & Compliance",
-    "keywords": "salary breakup calculator India basic salary HRA special allowance other allowances variable pay employee PF employer PF gratuity professional tax TDS monthly gross take home annual CTC",
-    "description": "Break down monthly basic pay, HRA, allowances, PF, gratuity, deductions, estimated take-home pay and annual CTC."
-  },
-  {
-    "name": "Section 80C Deduction Calculator (Tax Saved, Unused Limit)",
-    "url": "/calculators/section-80c-deduction-calculator.html",
-    "category": "Finance",
-    "keywords": "section 80c deduction calculator tax saved unused limit add up your 80c investments see how much of the 1 50 000 limit you use the tax it saves under the old regime and how much limit is still unused",
-    "description": "Add up your 80C investments, see how much of the ₹1,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused."
-  },
-  {
-    "name": "Section 80D Health Insurance Deduction Calculator",
-    "url": "/calculators/section-80d-health-insurance-calculator.html",
-    "category": "Finance",
-    "keywords": "section 80d health insurance deduction calculator work out how much of your health insurance premium is deductible under 80d for self family and parents and the tax it saves under the old regime",
-    "description": "Work out how much of your health insurance premium is deductible under 80D for self, family and parents, and the tax it saves under the old regime."
-  },
-  {
-    "name": "7th Pay Commission Salary Calculator (Basic, DA, HRA)",
-    "url": "/calculators/seventh-pay-commission-salary-calculator.html",
-    "category": "Finance",
-    "keywords": "7th pay commission salary calculator basic da hra estimate monthly gross and take home before tax for a central government employee from the basic pay da rate hra rate transport allowance and nps",
-    "description": "Estimate monthly gross and take-home before tax for a central government employee from the basic pay, DA rate, HRA rate, transport allowance and NPS."
-  },
-  {
-    "name": "LTA Exemption Calculator (Leave Travel Allowance)",
-    "url": "/calculators/lta-exemption-calculator.html",
-    "category": "Finance",
-    "keywords": "lta exemption calculator leave travel allowance check how much of your leave travel allowance is exempt from tax under the old regime how much is taxable and what tax that adds",
-    "description": "Check how much of your leave travel allowance is exempt from tax under the old regime, how much is taxable and what tax that adds."
-  },
-  {
-    "name": "Kisan Credit Card (KCC) Interest Calculator",
-    "url": "/calculators/kisan-credit-card-interest-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "kisan credit card kcc interest calculator estimate the simple interest on a kisan credit card withdrawal for the days it stays outstanding with an optional interest subvention",
-    "description": "Estimate the simple interest on a Kisan Credit Card withdrawal for the days it stays outstanding, with an optional interest subvention."
-  },
-  {
-    "name": "Gold Value Calculator (Weight, Karat, Making Charges, GST)",
-    "url": "/calculators/gold-value-calculator.html",
-    "category": "Finance",
-    "keywords": "gold value calculator weight karat making charges gst estimate the price of a gold item from its weight karat the rate per gram of 24k gold making charges and gst",
-    "description": "Estimate the price of a gold item from its weight, karat, the rate per gram of 24K gold, making charges and GST."
-  },
-  {
-    "name": "NEET UG Score Calculator (Marks, Accuracy, Unattempted)",
-    "url": "/calculators/neet-score-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "neet ug score calculator marks accuracy unattempted work out your neet ug score from correct and wrong answers using 4 and 1 marking with accuracy and unattempted questions",
-    "description": "Work out your NEET UG score from correct and wrong answers using +4 and -1 marking, with accuracy and unattempted questions."
-  },
-  {
-    "name": "UPSC Prelims Score Calculator (GS Paper I and CSAT)",
-    "url": "/calculators/upsc-prelims-score-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "upsc prelims score calculator gs paper i and csat estimate your upsc civil services prelims gs paper i score with negative marking and check the 33 csat qualifying mark",
-    "description": "Estimate your UPSC Civil Services Prelims GS Paper I score with negative marking and check the 33% CSAT qualifying mark."
-  },
-  {
-    "name": "Election Vote Share and Margin Calculator",
-    "url": "/calculators/election-vote-share-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "election vote share and margin calculator calculate a candidate s vote share the winning margin in votes and percent and voter turnout from the vote counts",
-    "description": "Calculate a candidate's vote share, the winning margin in votes and percent, and voter turnout from the vote counts."
-  },
-  {
-    "name": "Packing Tape Length Estimator",
-    "url": "/calculators/packing-tape-length-estimator.html",
-    "category": "Logistics & Supply Chain",
-    "keywords": "packing tape length estimator carton tape box sealing packaging shipping warehouse complete perimeter wrap lap overlap",
-    "description": "Estimate tape length for full perimeter loops around rectangular shipping boxes, including an entered lap overlap."
-  },
-  {
-    "name": "Astrology Chart Element Balance Calculator",
-    "url": "/calculators/astrology-chart-element-calculator.html",
-    "category": "Astrology & Numerology",
-    "keywords": "astrology chart element balance calculator Western astrology placements zodiac signs fire earth air water cardinal fixed mutable",
-    "description": "Count the traditional elements and modalities represented in chart sign placements you already know."
-  },
-  {
-    "name": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
-    "url": "/calculators/car-loan-eligibility-calculator.html",
-    "category": "Finance",
-    "keywords": "car loan eligibility calculator maximum loan and car price estimate the car loan a lender may offer from your income existing emis interest rate and tenure and the car price your down payment can support",
-    "description": "Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support."
-  },
-  {
-    "name": "Credit Card Eligibility Checker (Indicative Limit and Readiness)",
-    "url": "/calculators/credit-card-eligibility-checker.html",
-    "category": "Finance",
-    "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
-    "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
-  },
-  {
-    "name": "Property Tax Calculator India (Annual Rental Value Method)",
-    "url": "/calculators/india-property-tax-annual-value-calculator.html",
-    "category": "Finance",
-    "keywords": "property tax calculator india annual rental value method estimate yearly municipal property tax in india from area rate per square foot building age usage factor and the tax rate your city applies",
-    "description": "Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies."
-  },
-  {
-    "name": "Stamp Duty and Registration Charges Calculator (India)",
-    "url": "/calculators/stamp-duty-registration-charges-india-calculator.html",
-    "category": "Finance",
-    "keywords": "stamp duty and registration charges calculator india estimate stamp duty registration fee and total cost of registering a property in india using the higher of the sale price or the circle rate value",
-    "description": "Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value."
-  },
-  {
-    "name": "Land Record Calculator (Land Value, Circle Rate and Mutation Cost)",
-    "url": "/calculators/land-record-circle-rate-value-calculator.html",
-    "category": "Finance",
-    "keywords": "land record calculator land value circle rate and mutation cost estimate the record value of a plot or farm land from its area and circle rate and the cost of registration and mutation dakhil kharij in india",
-    "description": "Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India."
-  },
-  {
-    "name": "RGPV CGPA to Percentage Calculator",
-    "url": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "rgpv cgpa to percentage calculator convert rgpv cgpa to percentage with an editable formula and find the cgpa you need for a target percentage for rajiv gandhi proudyogiki vishwavidyalaya students",
-    "description": "Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students."
-  },
-  {
-    "name": "Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)",
-    "url": "/calculators/pm-surya-ghar-solar-subsidy-calculator.html",
-    "category": "Finance",
-    "keywords": "solar subsidy calculator pm surya ghar rooftop subsidy estimate the central subsidy for a home rooftop solar system under pm surya ghar from system size and the net cost you pay after subsidy and any state top up",
-    "description": "Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up."
-  },
-  {
-    "name": "Rooftop Solar Calculator (System Size, Area, Generation and Payback)",
-    "url": "/calculators/rooftop-solar-system-size-calculator.html",
-    "category": "Finance",
-    "keywords": "rooftop solar calculator system size area generation and payback estimate the rooftop solar size you need from your monthly electricity units the roof area it takes yearly generation bill savings and simple payback in years",
-    "description": "Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years."
-  },
-  {
-    "name": "All-in-One Converter",
-    "url": "/calculators/all-in-one-converter.html",
-    "category": "Converters, Data & Technology",
-    "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
-    "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
   }
 ]
