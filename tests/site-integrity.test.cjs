@@ -500,7 +500,7 @@ test('home-loan prepayment page explains both lump-sum and recurring extra payme
 });
 
 
-test('Investment Calculator remains searchable while its noindex quality policy excludes sitemap and curated directories',()=>{
+test('Investment Calculator remains noindex and excluded from search, sitemap and curated directories until quality review',()=>{
  const extra=fs.readFileSync(path.join(root,'assets/extra-calculators.js'),'utf8');
  const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
  const finance=fs.readFileSync(path.join(root,'calculator/finance-calculators.html'),'utf8');
