@@ -5635,13 +5635,6 @@
     "description": "Convert treadmill speed and time into pace, distance and calories."
   },
   {
-    "name": "Trigonometry Calculator",
-    "url": "/calculators/trig-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "trigonometry calculator sine cosine tangent cotangent secant cosecant degrees radians right triangle",
-    "description": "Calculate six trigonometric functions in degrees or radians and solve right-triangle sides."
-  },
-  {
     "name": "Typing Speed Words Calculator",
     "url": "/calculators/typing-speed-words-calculator.html",
     "category": "Everyday Life",
