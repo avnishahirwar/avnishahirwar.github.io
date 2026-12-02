@@ -98,7 +98,7 @@ test('Partial German, Japanese and Russian editions have explicit navigation fal
   assert.ok(shell.includes("de:['Über uns (Englisch)'"));
   assert.ok(shell.includes("ja:['サイトについて（英語）'"));
   assert.ok(shell.includes("ru:['О проекте (англ.)'"));
-  assert.ok(shell.includes('const footerLinks=footerLabels[currentLocale].map('),'Every supported locale must have footer labels to prevent a runtime error');
+  assert.ok(shell.includes('const footerLabelSet=(footerLabels[currentLocale]||footerLabels.en).slice();'),'Every supported locale must have a safe footer label fallback');
 });
 
 test('localized basic calculators preserve their translated content and follow the robots indexing policy', () => {
