@@ -19,6 +19,20 @@ for f, t in first.items():
     if not m or not d: continue
     title = re.sub(r'\s*\|\s*Friendly Calculator\s*$', '', re.sub(r'\s+', ' ', html.unescape(m.group(1))).strip())
     items.append((t, title, re.sub(r'\s+', ' ', html.unescape(d.group(1))).strip(), 'https://friendlycalculator.in/' + f))
+import json
+for p in sorted((root/'news').glob('*.html')):
+    if p.name == 'index.html': continue
+    h = p.read_text(encoding='utf-8', errors='ignore')
+    if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', h[:12000], re.I): continue
+    o = None
+    for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+        try: c = json.loads(blk)
+        except ValueError: continue
+        if isinstance(c, dict) and c.get('@type') == 'NewsArticle': o = c; break
+    if not o: continue
+    dt = datetime.datetime.fromisoformat(o['datePublished'])
+    if dt.tzinfo is None: dt = dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    items.append((int(dt.timestamp()), o['headline'], o['description'], 'https://friendlycalculator.in/news/' + p.name))
 items.sort(key=lambda x: -x[0]); items = items[:N]
 rfc = lambda t: email.utils.formatdate(t, usegmt=True)
 x = ['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">','<channel>',
