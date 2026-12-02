@@ -46,4 +46,5 @@ test('daily workflow schedules for 05:00 IST and uses existing repository genera
   assert.ok(workflow.includes('scripts/generate-rss.py'));
   assert.ok(workflow.includes('scripts/daily-site-report.cjs'));
   assert.ok(!workflow.includes('scripts/generate.mjs'));
+  assert.ok(!workflow.includes('upload-artifact@v4'), 'daily reports are committed to the repository without duplicate artifact storage');
 });

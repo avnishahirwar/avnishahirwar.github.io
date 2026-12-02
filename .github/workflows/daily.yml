@@ -78,13 +78,6 @@ jobs:
           python -c "import xml.etree.ElementTree as ET; ET.parse('rss.xml'); print('RSS XML is well-formed.')"
       - name: Write dated JSON and Markdown execution report
         run: node scripts/daily-site-report.cjs
-      - name: Upload the daily report bundle
-        uses: actions/upload-artifact@v4
-        with:
-          name: friendly-calculator-daily-report-${{ steps.date.outputs.date }}
-          path: reports/daily-site/
-          if-no-files-found: error
-          retention-days: 30
       - name: Commit refreshed public feeds, sitemaps and report
         run: |
           git config user.name "github-actions[bot]"
