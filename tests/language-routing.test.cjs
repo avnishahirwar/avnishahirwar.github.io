@@ -98,7 +98,8 @@ test('Partial German, Japanese and Russian editions have explicit navigation fal
   assert.ok(shell.includes("de:['Über uns (Englisch)'"));
   assert.ok(shell.includes("ja:['サイトについて（英語）'"));
   assert.ok(shell.includes("ru:['О проекте (англ.)'"));
-  assert.ok(shell.includes('const footerLinks=footerLabels[currentLocale].map('),'Every supported locale must have footer labels to prevent a runtime error');
+  assert.ok(shell.includes('const footerLabelSet=(footerLabels[currentLocale]||footerLabels.en).slice();'),'Every supported locale must have a complete English fallback');
+  assert.ok(shell.includes('const footerLinks=footerLabelSet.map('),'Footer links must use the resolved locale labels');
 });
 
 test('localized basic calculators preserve their translated content and follow the robots indexing policy', () => {
@@ -213,20 +214,21 @@ test('Gujarati and Kannada locale routes are enabled in the shared shell',()=>{
 });
 
 
-test('Gujarati and Kannada basic calculators are indexable and join the indexable basic-calculator hreflang cluster',()=>{
+test('Gujarati and Kannada basic calculators remain staged until localization review',()=>{
  const pages=['calculators/basic-calculator.html','hi/calculators/basic-calculator.html','de/calculators/basic-calculator.html','ja/calculators/basic-calculator.html','ru/calculators/basic-calculator.html','vi/calculators/basic-calculator.html','te/calculators/basic-calculator.html','gu/calculators/basic-calculator.html','kn/calculators/basic-calculator.html'];
+ const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
  for(const locale of ['gu','kn']){
   const html=fs.readFileSync(path.join(__dirname,'..',locale,'calculators/basic-calculator.html'),'utf8');
-  assert.ok(!isNoindex(html),locale+' basic calculator must be indexable');
-  assert.match(html,/hreflang="x-default"/i,locale+' page must carry the cluster alternates');
+  assert.ok(isNoindex(html),locale+' basic calculator remains noindex until translation review is complete');
+  assert.doesNotMatch(html,/hreflang=/i,locale+' staged page must not publish hreflang');
+  assert.ok(!sitemap.includes('/'+locale+'/calculators/basic-calculator.html'));
  }
  for(const file of pages){
   const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
   if(isNoindex(html)) assert.doesNotMatch(html,/hreflang=/i,file+' noindex page must not carry alternates');
-  else assert.match(html,/hreflang="gu"[\s\S]*hreflang="kn"|hreflang="kn"[\s\S]*hreflang="gu"/i,file+' must target the indexable Gujarati and Kannada pages');
+  else assert.doesNotMatch(html,/hreflang="gu"|hreflang="kn"/i,file+' must not target staged noindex translations');
  }
 });
-
 
 test('language selector is synchronized with the canonical 50-language catalogue', () => {
   const catalogue = require('../config/language-catalogue.json');
@@ -291,7 +293,10 @@ test('five configured language editions retain localized homepages and working b
     assert.match(home, new RegExp('<html lang="' + locale + '"'));
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
     assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.ok(isNoindex(calculator),'Staged '+locale+' basic calculator stays noindex until translation QA is complete');
+    assert.doesNotMatch(calculator,/hreflang=/i,'Staged '+locale+' basic calculator must not publish hreflang alternates');
+    const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
+    assert.ok(!sitemap.includes('/'+locale+'/calculators/basic-calculator.html'),'Staged calculator must stay out of sitemap');
     assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
     assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
     for (const phrase of phrases) {
@@ -329,7 +334,10 @@ test('Staged Chinese, Urdu, Turkish, Italian and Korean Unit Converters are loca
     assert.ok(fs.existsSync(file), 'Missing ' + locale + ' Unit Converter');
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.match(html, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.ok(isNoindex(html),locale+' Unit Converter remains staged noindex until translation QA is complete');
+    assert.doesNotMatch(html,/hreflang=/i,locale+' staged Unit Converter must not publish hreflang');
+    const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
+    assert.ok(!sitemap.includes('/'+locale+'/calculators/unit-converter.html'));
     assert.ok(html.includes('https://friendlycalculator.in/' + locale + '/calculators/unit-converter.html'));
     assert.match(html, /@type":"WebApplication"/);
     assert.match(html, /id="category"/);
@@ -367,7 +375,10 @@ test('staged Chinese, Urdu, Turkish, Italian and Korean percentage calculators a
     const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'percentage-calculator.html'), 'utf8');
     const homepage = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.ok(isNoindex(calculator),locale+' percentage calculator remains staged noindex until translation QA is complete');
+    assert.doesNotMatch(calculator,/hreflang=/i,locale+' staged percentage calculator must not publish hreflang');
+    const sitemap=fs.readFileSync(path.join(__dirname,'..','sitemap.xml'),'utf8');
+    assert.ok(!sitemap.includes('/'+locale+'/calculators/percentage-calculator.html'));
     assert.match(calculator, /rel="canonical"/);
     assert.match(calculator, /data-mode="of"/);
     assert.match(calculator, /data-mode="is"/);
