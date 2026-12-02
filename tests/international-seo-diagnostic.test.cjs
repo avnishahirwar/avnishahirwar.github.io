@@ -18,6 +18,31 @@ test('additive hreflang repair has no remaining unambiguous reciprocal additions
   assert.match(output, /Dry run only\. No files were changed\./);
 });
 
+test('noindex hreflang cleanup removes only invalid alternate metadata', () => {
+  const os = require('node:os');
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-prune-noindex-hreflang-'));
+  const write = (file, html) => {
+    const target = path.join(temp, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, html);
+  };
+  try {
+    const indexable = '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/"><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/"><link rel="alternate" type="application/rss+xml" href="/rss.xml"></head></html>';
+    const noindex = '<html lang="hi"><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://friendlycalculator.in/hi/"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/"></head></html>';
+    write('index.html', indexable);
+    write('hi/index.html', noindex);
+    execFileSync(process.execPath, [path.join(root, 'scripts/prune-noindex-hreflang.cjs'), '--write'], { cwd: temp, encoding: 'utf8' });
+    const cleanEnglish = fs.readFileSync(path.join(temp, 'index.html'), 'utf8');
+    const cleanHindi = fs.readFileSync(path.join(temp, 'hi/index.html'), 'utf8');
+    assert.doesNotMatch(cleanEnglish, /hreflang="hi"/);
+    assert.doesNotMatch(cleanHindi, /hreflang=/);
+    assert.match(cleanEnglish, /application\/rss\+xml/, 'Non-hreflang alternate links must be preserved');
+    assert.match(cleanHindi, /rel="canonical"/, 'Canonical metadata must be preserved');
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
+
 test('additive hreflang repair never adds alternates to noindex pages', () => {
   const os = require('node:os');
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-hreflang-noindex-'));
