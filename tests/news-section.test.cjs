@@ -265,3 +265,13 @@ test('News hub ethics page is transparent and linked from the newsroom', () => {
   }
   assert.ok(ethics.includes('/calculator/contact.html'));
 });
+
+test('Global factory activity article links to the regional Reuters reports behind its summary', () => {
+  const article = readArticle('global-factory-activity-ai-demand-november-2026.html');
+  assert.ok(article.includes('https://www.reuters.com/world/china/global-economy-asias-factory-activity-expands-outlook-clouded-by-ai-uncertainty-2026-12-01/'));
+  assert.ok(article.includes('https://www.reuters.com/world/europe/euro-zone-manufacturing-growth-4-12-year-high-november-supply-strains-push-up-2026-12-01/'));
+  assert.ok(article.includes('https://www.reuters.com/business/strong-demand-keeps-us-manufacturing-pmi-near-four-year-high-november-2026-12-01/'));
+  assert.ok(article.includes('Read the Asia report'));
+  assert.ok(article.includes('Read the euro-area report'));
+  assert.ok(article.includes('Read the US report'));
+});
