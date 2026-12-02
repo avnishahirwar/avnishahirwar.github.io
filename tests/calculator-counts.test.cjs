@@ -56,6 +56,15 @@ test('About lists the same unified catalogue total, including international rout
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
 });
 
+test('homepage hero and social snippets all use the canonical catalogue total', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const total = catalogueCount().toLocaleString('en-US');
+  const displayedCounts = [...homepage.matchAll(/Browse\s+([\d,]+)\s+free(?:\s+online)?\s+calculators/gi)]
+    .map(match => match[1]);
+  assert.equal(displayedCounts.length, 4, 'homepage meta, social and hero copy should share four count references');
+  assert.deepEqual(displayedCounts, [total, total, total, total]);
+});
+
 test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
