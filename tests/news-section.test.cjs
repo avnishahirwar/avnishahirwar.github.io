@@ -29,7 +29,7 @@ function getNewsArticle(html) {
 
 
 function getArticleStructuredData(html) {
-  const scripts = [...html.matchAll(/<script\\b[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   for (const item of scripts) {
     try {
       const value = JSON.parse(item[1]);
@@ -181,13 +181,13 @@ test('All article and guide hero images declare and ship at least 1200px width',
     assert.ok(imageObject, file + ' must reference its matching ImageObject');
 
     const svg = fs.readFileSync(path.join(NEWS, 'images', slug + '.svg'), 'utf8');
-    const svgRoot = svg.match(/<svg\\b[^>]*>/i)?.[0] || '';
-    const intrinsicWidth = Number(svgRoot.match(/\\bwidth="(\\d+)"/)?.[1] || 0);
-    const intrinsicHeight = Number(svgRoot.match(/\\bheight="(\\d+)"/)?.[1] || 0);
+    const svgRoot = svg.match(/<svg\b[^>]*>/i)?.[0] || '';
+    const intrinsicWidth = Number(svgRoot.match(/\bwidth="(\d+)"/)?.[1] || 0);
+    const intrinsicHeight = Number(svgRoot.match(/\bheight="(\d+)"/)?.[1] || 0);
     assert.ok(intrinsicWidth >= 1200, file + ' source image must be at least 1200px wide');
     assert.equal(intrinsicHeight, 630, file + ' source image must keep the 1200x630 16:9 canvas');
 
-    const heroImages = [...html.matchAll(/<figure class="article-hero"><img\\b[^>]*>/g)];
+    const heroImages = [...html.matchAll(/<figure class="article-hero"><img\b[^>]*>/g)];
     assert.equal(heroImages.length, 1, file + ' must show exactly one hero image');
     assert.ok(heroImages[0][0].includes('width="1200"') && heroImages[0][0].includes('height="630"'), file + ' visible image must declare intrinsic dimensions');
     assert.ok(html.includes('property="og:image:type" content="image/svg+xml"'));
