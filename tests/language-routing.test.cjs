@@ -399,7 +399,10 @@ test('Hindi basic calculator is indexable, localized, reciprocal and included in
   const page = fs.readFileSync(path.join(__dirname, '..', 'hi/calculators/basic-calculator.html'), 'utf8');
   const english = fs.readFileSync(path.join(__dirname, '..', 'calculators/basic-calculator.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
+  assert.match(page, /^<!doctype html>\\s*<html lang="hi"/i, 'HTML doctype must precede the document element');
   assert.match(page, /<html lang="hi"/);
+  assert.match(page, /100000000 × 0\\.0000001 ÷ 100 = 0\\.1/);
+  assert.doesNotMatch(page, /प्रतिशत को 100 से भाग दें और फिर संबंधित राशि से गुणा करें/);
   assert.match(page, /name="robots" content="index,follow,max-image-preview:large"/);
   assert.match(page, /<link[^>]*href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"[^>]*rel="canonical"/);
   assert.match(page, /hreflang="en" href="https:\/\/friendlycalculator\.in\/calculators\/basic-calculator\.html"/);
