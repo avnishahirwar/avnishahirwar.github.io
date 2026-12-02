@@ -31,7 +31,16 @@ test('shared rural calculator runtime translates field and result labels for Hin
   }
 });
 
-test('sitemap includes every newly localized Hindi calculator', () => {
+test('newly localized Hindi rural calculators follow their page-level indexing policy', () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  for (const slug of slugs) assert.ok(sitemap.includes('/hi/calculators/' + slug + '.html'));
+  for (const slug of slugs) {
+    const file = path.join(root, 'hi', 'calculators', slug + '.html');
+    const html = fs.readFileSync(file, 'utf8');
+    const noindex = /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html.slice(0, html.toLowerCase().indexOf('</head>')));
+    if (noindex) {
+      assert.ok(!sitemap.includes('/hi/calculators/' + slug + '.html'), 'Noindex Hindi page must stay out of sitemap: ' + slug);
+    } else {
+      assert.ok(sitemap.includes('/hi/calculators/' + slug + '.html'), 'Indexable Hindi page must be in sitemap: ' + slug);
+    }
+  }
 });

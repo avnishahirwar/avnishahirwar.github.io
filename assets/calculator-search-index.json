@@ -1616,13 +1616,6 @@
     "description": "Look up prescribed APY contributions from the official PFRDA table."
   },
   {
-    "name": "Atal Pension Yojana Planner",
-    "url": "/calculators/apy-eligibility-pension-planner.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "Atal Pension Yojana APY eligibility pension planner",
-    "description": ""
-  },
-  {
     "name": "ATM Conversion",
     "url": "/calculators/atm-conversion.html",
     "category": "CONVERSION",
@@ -1642,13 +1635,6 @@
     "category": "Banking & Financial Institutions",
     "keywords": "atm transaction cost calculator banking bank finance deposits loans risk liquidity payments branch operations",
     "description": "Estimate average ATM transaction cost from fixed operating costs, maintenance and transaction volume."
-  },
-  {
-    "name": "Atom Calculator",
-    "url": "/calculators/atom-calculator.html",
-    "category": "Biology & Chemistry",
-    "keywords": "atom calculator atomic number protons neutrons electrons isotope charge chemistry",
-    "description": "Calculate protons, neutrons and electrons from an atom's atomic number, mass number and charge."
   },
   {
     "name": "Atom Economy Calculator",
@@ -1781,13 +1767,6 @@
     "category": "Calculator",
     "keywords": "avogadro&#39;s number calculator",
     "description": "Convert amount in moles to a count of particles using the exact Avogadro constant."
-  },
-  {
-    "name": "Ayushman Bharat Eligibility Checker",
-    "url": "/calculators/ayushman-bharat-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "Ayushman Bharat PM-JAY eligibility senior citizen health cover checker",
-    "description": ""
   },
   {
     "name": "Baby Age Calculator",
@@ -4176,13 +4155,6 @@
     "description": "Edible yield from whole wheel weight and rind share."
   },
   {
-    "name": "Chemical Equation Balancer",
-    "url": "/calculators/chemical-equation-balancer.html",
-    "category": "Biology & Chemistry",
-    "keywords": "chemical equation balancer stoichiometry balance reaction coefficients conservation atoms",
-    "description": "Balance a chemical equation by solving elemental conservation equations for the smallest whole-number coefficients."
-  },
-  {
     "name": "Chemical Name Calculator",
     "url": "/calculators/chemical-name-calculator.html",
     "category": "CHEMISTRY",
@@ -5750,13 +5722,6 @@
     "description": "Free crochet shell width calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Crop Cost & Profit Calculator",
-    "url": "/calculators/crop-cost-profit-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "crop cost profit calculator farming agriculture seed fertilizer labour irrigation machinery revenue profit per acre",
-    "description": ""
-  },
-  {
     "name": "Crop Plant Count by Spacing Calculator",
     "url": "/calculators/crop-plant-count-by-spacing-calculator.html",
     "category": "Agriculture & Rural Finance",
@@ -5776,13 +5741,6 @@
     "category": "Home & Garden",
     "keywords": "crop rotation interval calculator",
     "description": "Years before replanting the same crop family in a bed."
-  },
-  {
-    "name": "Crop Yield & Sale Value Calculator",
-    "url": "/calculators/crop-yield-sale-value-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "crop yield harvest sale price quintal agriculture calculator",
-    "description": ""
   },
   {
     "name": "Crop Yield per Hectare Calculator",
@@ -9639,13 +9597,6 @@
     "description": "Stack volume in cords and cubic metres."
   },
   {
-    "name": "First Job Salary Calculator",
-    "url": "/calculators/first-job-salary-calculator.html",
-    "category": "Career & Salary Planning",
-    "keywords": "first job fresher salary in hand take home salary calculator",
-    "description": ""
-  },
-  {
     "name": "Fiscal Deficit Calculator",
     "url": "/calculators/fiscal-deficit-calculator.html",
     "category": "Finance",
@@ -13269,13 +13220,6 @@
     "description": "Inverting Buck-Boost Converter Calculator — requested calculator in the Friendly Calculator directory."
   },
   {
-    "name": "Investment Calculator",
-    "url": "/calculators/investment-calculator.html",
-    "category": "Savings, Investment & Retirement",
-    "keywords": "investment calculator future value monthly contributions assumed return",
-    "description": "Project an initial amount plus monthly contributions using an assumed return."
-  },
-  {
     "name": "Investment Fee Calculator",
     "url": "/calculators/investment-fee-calculator.html",
     "category": "Finance",
@@ -13540,13 +13484,6 @@
     "category": "Business",
     "keywords": "jewellery making material cost calculator",
     "description": "Free Jewellery Making Material Cost with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Job Change Take-home Salary Calculator",
-    "url": "/calculators/job-change-take-home-salary-calculator.html",
-    "category": "Career & Salary Planning",
-    "keywords": "job change new offer salary take home in hand CTC calculator",
-    "description": ""
   },
   {
     "name": "Job Offer Compare Calculator",
@@ -13841,13 +13778,6 @@
     "category": "Agriculture & Rural Finance",
     "keywords": "kisan credit card kcc interest calculator estimate the simple interest on a kisan credit card withdrawal for the days it stays outstanding with an optional interest subvention",
     "description": "Estimate the simple interest on a Kisan Credit Card withdrawal for the days it stays outstanding, with an optional interest subvention."
-  },
-  {
-    "name": "Kisan Credit Card Interest Calculator",
-    "url": "/calculators/kcc-interest-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "kisan credit card KCC interest calculator farmer loan interest",
-    "description": ""
   },
   {
     "name": "Kisan Vikas Patra Calculator",
@@ -14695,13 +14625,6 @@
     "category": "CONVERSION",
     "keywords": "liters to pounds calculator",
     "description": "Liters to Pounds Calculator — requested calculator in the Friendly Calculator directory."
-  },
-  {
-    "name": "Livestock Cost & Profit Calculator",
-    "url": "/calculators/livestock-cost-profit-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "livestock dairy animal husbandry cost profit milk feed veterinary calculator",
-    "description": ""
   },
   {
     "name": "Livestock Feed Ration Calculator",
@@ -16986,13 +16909,6 @@
     "description": "Free Mowing Fuel Use with formula, worked example and instant in-browser results."
   },
   {
-    "name": "MP Ladli Behna Eligibility Checker",
-    "url": "/calculators/mp-ladli-behna-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "Madhya Pradesh MP Ladli Behna scheme eligibility checker",
-    "description": ""
-  },
-  {
     "name": "MPa Conversion",
     "url": "/calculators/mpa-conversion.html",
     "category": "CONVERSION",
@@ -17054,13 +16970,6 @@
     "category": "Construction & DIY",
     "keywords": "mud plaster area calculator",
     "description": "Free Mud Plaster Area with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "MUDRA Loan Category & EMI Calculator",
-    "url": "/calculators/mudra-loan-category-emi-calculator.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "MUDRA PMMY loan category EMI calculator Shishu Kishore Tarun",
-    "description": ""
   },
   {
     "name": "Mulch Bags Needed Calculator",
@@ -18981,13 +18890,6 @@
     "description": "Measure progress toward a numeric target and calculate the amount remaining."
   },
   {
-    "name": "Percent Yield Calculator",
-    "url": "/calculators/percent-yield-calculator.html",
-    "category": "Biology & Chemistry",
-    "keywords": "percent yield calculator actual yield theoretical yield reaction efficiency chemistry",
-    "description": "Calculate reaction percent yield from actual product yield and theoretical product yield."
-  },
-  {
     "name": "Percentage Calculator",
     "url": "/calculators/percentage-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -19685,20 +19587,6 @@
     "category": "CONSTRUCTION",
     "keywords": "plywood calculator",
     "description": "Plywood Calculator — requested calculator in the Friendly Calculator directory."
-  },
-  {
-    "name": "PM-KISAN Eligibility Checker",
-    "url": "/calculators/pm-kisan-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "PM Kisan eligibility beneficiary checker farmer scheme",
-    "description": ""
-  },
-  {
-    "name": "PMAY Eligibility Checker",
-    "url": "/calculators/pmay-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "PMAY urban rural housing eligibility checker",
-    "description": ""
   },
   {
     "name": "PMAY Income Eligibility Check Calculator",
@@ -28378,5 +28266,96 @@
     "category": "Converters, Data & Technology",
     "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
     "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
+  },
+  {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "ai inference cost calculator llm token cost api pricing input output tokens",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "api rate limit calculator requests per second throughput daily quota batch processing",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "cidr subnet calculator ipv4 network subnet mask hosts subnetting",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "cpu performance calculator processor cores clock speed utilization benchmark comparison",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "ipv4 address calculator usable hosts subnet prefix ip address capacity",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "network latency bandwidth product calculator bandwidth delay product data in flight",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "neural network parameter calculator trainable parameters dense layer weights biases",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "robot battery runtime calculator mobile robot battery capacity average load autonomy",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "robot gear ratio calculator drivetrain output speed torque multiplication",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "uptime sla downtime calculator service availability outage budget monthly annual downtime",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
+  },
+  {
+    "name": "Atom Calculator",
+    "url": "/calculators/atom-calculator.html",
+    "category": "Education",
+    "keywords": "atom calculator protons neutrons electrons atomic number mass number chemistry",
+    "description": "Calculate the number of protons, neutrons and electrons from an element's atomic number and mass number."
+  },
+  {
+    "name": "Chemical Equation Balancer",
+    "url": "/calculators/chemical-equation-balancer.html",
+    "category": "Education",
+    "keywords": "chemical equation balancer balance chemical reactions stoichiometry chemistry",
+    "description": "Balance a chemical reaction by conserving the number of atoms of each element."
+  },
+  {
+    "name": "Percent Yield Calculator",
+    "url": "/calculators/percent-yield-calculator.html",
+    "category": "Education",
+    "keywords": "percent yield calculator actual yield theoretical yield chemistry reaction",
+    "description": "Calculate percentage yield from actual yield and theoretical yield in a chemical reaction."
   }
 ]

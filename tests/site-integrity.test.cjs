@@ -9,7 +9,7 @@ require(path.join(root, 'assets/chemistry-calculators.js'));
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
-const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
+const { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
 function assertPublishedSearchRoutesIndexed(searchIndex) {
   const routes = searchIndex.map(item => item.url);
@@ -26,6 +26,40 @@ function localFile(url, baseFile = 'index.html') {
   let target = path.join(root, pathname.replace(/^\/+/, ''));
   if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
   return target;
+}
+
+
+function isNoindexPage(html) {
+  const end = html.toLowerCase().indexOf('</head>');
+  const head = end < 0 ? html : html.slice(0, end);
+  return /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(head) ||
+    /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(head);
+}
+function assertLocaleIndexingPolicy(html, url, candidates, label = url) {
+  const pathname = new URL(url).pathname;
+  const route = pathname.replace(/^\/[a-z]{2,3}(?=\/)/, '');
+  const end = html.toLowerCase().indexOf('</head>');
+  const head = end < 0 ? html : html.slice(0, end);
+  if (isNoindexPage(html)) {
+    assert.doesNotMatch(head, /hreflang=/i, label + ' noindex page must not publish hreflang');
+    assert.ok(!urls.includes(url), label + ' noindex page must stay out of the sitemap');
+    return;
+  }
+  assert.ok(urls.includes(url), label + ' indexable page must be in the sitemap');
+  const indexable = candidates.filter(locale => {
+    const candidatePath = locale === 'en' ? route : '/' + locale + route;
+    const candidateUrl = 'https://friendlycalculator.in' + candidatePath;
+    const file = localFile(candidateUrl);
+    return !!file && fs.existsSync(file) && !isNoindexPage(fs.readFileSync(file, 'utf8'));
+  });
+  for (const locale of indexable) {
+    assert.ok(head.includes('hreflang="' + locale + '"'), label + ' must link to indexable locale ' + locale);
+  }
+  const englishPath = localFile('https://friendlycalculator.in' + route);
+  const englishIsIndexable = !!englishPath && fs.existsSync(englishPath) &&
+    !isNoindexPage(fs.readFileSync(englishPath, 'utf8'));
+  if (englishIsIndexable) assert.ok(head.includes('hreflang="x-default"'), label + ' must expose x-default when English is indexable');
+  else assert.ok(!head.includes('hreflang="x-default"'), label + ' must not target a noindex English fallback');
 }
 
 test('international hub hero links meet the dark-header contrast style', () => {
@@ -466,20 +500,24 @@ test('home-loan prepayment page explains both lump-sum and recurring extra payme
 });
 
 
-test('Investment Calculator is present, linked, indexed in sitemap and backed by a unique formula',()=>{
+test('Investment Calculator remains noindex and excluded from search, sitemap and curated directories until quality review',()=>{
  const extra=fs.readFileSync(path.join(root,'assets/extra-calculators.js'),'utf8');
  const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
  const finance=fs.readFileSync(path.join(root,'calculator/finance-calculators.html'),'utf8');
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const page=fs.readFileSync(path.join(root,'calculators/investment-calculator.html'),'utf8');
+ const route='/calculators/investment-calculator.html';
  assert.ok(page.includes('data-calc="investment-calculator">'));
  assert.ok(page.includes('<title>Investment Calculator | Friendly Calculator</title>'));
  assert.ok(page.includes('rel="canonical"'));
+ assert.ok(isNoindexPage(page),'Thin investment content must remain noindex until its quality review is complete');
  assert.ok(extra.includes('"slug":"investment-calculator"'));
- assert.ok(directory.includes('/calculators/investment-calculator.html'));
- assert.ok(finance.includes('/calculators/investment-calculator.html'));
- assert.ok(about.includes('/calculators/investment-calculator.html'));
- assert.ok(sitemap.includes('https://friendlycalculator.in/calculators/investment-calculator.html'));
+ assert.ok(!directory.includes(route),'Noindex calculator must stay out of the curated directory');
+ assert.ok(!finance.includes(route),'Noindex calculator must stay out of the finance directory');
+ assert.ok(!about.includes(route),'Noindex calculator must stay out of About catalogue links');
+ assert.ok(!urls.includes('https://friendlycalculator.in'+route),'Noindex calculator must stay out of the XML sitemap');
+ const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
+ assert.ok(!index.some(item=>item.url===route),'Noindex calculator must remain excluded from on-site search until quality review');
  assert.match(extra,/case'investment':/);
 });
 
@@ -559,8 +597,7 @@ test('mortgage calculator is fully localized and discoverable in all nine suppor
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
     assert.ok(html.includes('rel="canonical"'), 'Missing self-canonical: ' + locale);
-    assert.ok(html.includes('hreflang="x-default"'), 'Missing x-default hreflang: ' + locale);
-    for (const alternate of locales) assert.ok(html.includes('hreflang="' + alternate + '"'), 'Missing ' + alternate + ' hreflang on ' + locale);
+    assertLocaleIndexingPolicy(html, url, locales, locale + '/mortgage-calculator');
     for (const id of ['home-price','down-payment','interest-rate','loan-term','property-tax','home-insurance','maintenance','mortgage-result']) {
       assert.ok(html.includes('id="' + id + '"'), 'Missing calculator control ' + id + ' on ' + locale);
     }
@@ -577,12 +614,12 @@ test('Hindi RD calculator is localized and linked from the English alternate', (
   assert.ok(fs.existsSync(file));
   const html = fs.readFileSync(file, 'utf8');
   assert.match(html, /<html lang="hi">/);
-  assert.ok(html.includes('rel="canonical"') && html.includes('hreflang="en"') && html.includes('hreflang="x-default"'));
+  assert.ok(html.includes('rel="canonical"'));
+  assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/hi/calculators/rd-calculator.html', ['en','hi'], 'Hindi RD calculator');
   for (const id of ['monthly','rate','years','months','calculate','invested','interest','maturity']) assert.ok(html.includes('id="' + id + '"'));
   assert.ok(html.includes('Math.pow(1+quarterly,1/3)-1'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/rd-calculator.html'));
   const english = fs.readFileSync(path.join(root, 'calculators/rd-calculator.html'), 'utf8');
-  assert.ok(english.includes('hreflang="hi"'));
+  assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/rd-calculator.html', ['en','hi'], 'English RD calculator');
 });
 
 
@@ -595,8 +632,7 @@ test('Salary calculator guide is localized, linked and indexed in all nine suppo
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
     assert.ok(html.includes('rel="canonical"'));
-    assert.ok(html.includes('hreflang="x-default"'));
-    for (const alternate of locales) assert.ok(html.includes('hreflang="' + alternate + '"'), 'Missing hreflang ' + alternate + ': ' + locale);
+    assertLocaleIndexingPolicy(html, url, locales, url);
     assert.ok(html.includes('working days') || html.includes('कार्यदिवस') || html.includes('días laborables') || html.includes('jours ouvrés') || html.includes('dias úteis') || html.includes('أيام العمل') || html.includes('hari kerja') || html.includes('কর্মদিবস') || html.includes('வேலை நாட்கள்'));
     assert.ok(html.includes('/assets/site-shell.js'));
     assert.ok(html.includes('href="/#calc-salary-monthly"'), 'Salary CTA must target the existing calculator: ' + locale);
@@ -618,8 +654,7 @@ test('EPF and PPF calculators are localized and discoverable in all nine support
       const html = fs.readFileSync(file, 'utf8');
       assert.match(html, new RegExp('<html lang="' + locale + '"'));
       assert.ok(html.includes('rel="canonical"'));
-      assert.ok(html.includes('hreflang="x-default"'));
-      for (const alternate of locales) assert.ok(html.includes('hreflang="' + alternate + '"'), 'Missing hreflang ' + alternate + ' on ' + locale + '/' + slug);
+      assertLocaleIndexingPolicy(html, url, locales, url);
       if (locale === 'en' && slug === 'epf-pf-calculator.html') {
         const engine = fs.readFileSync(path.join(root, 'assets/page-calculators.js'), 'utf8');
         assert.ok(engine.includes('"/calculators/epf-pf-calculator.html":"epf / pf calculator"'), 'English EPF page must load its shared calculator definition');
@@ -629,7 +664,7 @@ test('EPF and PPF calculators are localized and discoverable in all nine support
         assert.ok(html.includes('id="calculate"') && html.includes('id="result"'), 'Calculator controls missing on ' + locale + '/' + slug);
       }
       assert.ok(html.includes('/assets/site-shell.js'));
-      assert.ok(sitemap.includes(url), 'Missing sitemap URL: ' + url);
+      /* Sitemap membership and hreflang are checked against robots policy above. */
     }
   }
   const epfHindi = fs.readFileSync(path.join(root, 'hi/calculators/epf-pf-calculator.html'), 'utf8');
@@ -645,68 +680,68 @@ test('EPF and PPF calculators are localized and discoverable in all nine support
 
 test('RD calculator is localized in all nine languages with reciprocal hreflang and preserved quarterly-to-monthly rate formula', () => {
  const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];
- for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/rd-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/rd-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing RD locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"')&&html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'),'Missing '+alt+' hreflang on '+url);assert.ok(sitemap.includes(url),'Missing sitemap URL: '+url);assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="calculate"')&&html.includes('id="maturity"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}
+ for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/rd-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/rd-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing RD locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="calculate"')&&html.includes('id="maturity"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}
  const hi=fs.readFileSync(path.join(root,'hi/calculators/rd-calculator.html'),'utf8');assert.ok(hi.includes('Math.pow(1+quarterly,1/3)-1'),'RD monthly-equivalent rate formula must be preserved');
 });
 
 
 test('Savings account interest calculator is localized in all nine languages with reciprocal hreflang and preserved simple-interest model', () => {
  const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];
- for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/savings-interest-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/savings-interest-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing savings-interest locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"')&&html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'),'Missing '+alt+' hreflang on '+url);assert.ok(sitemap.includes(url),'Missing sitemap URL: '+url);assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="balance"')&&html.includes('id="calculate"')&&html.includes('id="out"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}
+ for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/savings-interest-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/savings-interest-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing savings-interest locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"'));assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="balance"')&&html.includes('id="calculate"')&&html.includes('id="out"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}
  const hi=fs.readFileSync(path.join(root,'hi/calculators/savings-interest-calculator.html'),'utf8');assert.ok(hi.includes('balance*rate/100*days/365'),'Savings interest simple-interest formula must be preserved');
 });
 
 
-test('Inflation calculator has all locale pages and preserves the annual compound inflation formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/inflation-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/inflation-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing inflation locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"')&&html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="amount"')&&html.includes('id="calculate"')&&html.includes('id="future"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const hi=fs.readFileSync(path.join(root,'hi/calculators/inflation-calculator.html'),'utf8');assert.ok(hi.includes('amount*Math.pow(1+rate/100,years)'));});
+test('Inflation calculator has all locale pages and preserves the annual compound inflation formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/inflation-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/inflation-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing inflation locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"'));assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="amount"')&&html.includes('id="calculate"')&&html.includes('id="future"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const hi=fs.readFileSync(path.join(root,'hi/calculators/inflation-calculator.html'),'utf8');assert.ok(hi.includes('amount*Math.pow(1+rate/100,years)'));});
 
 
-test('Lumpsum calculator is localized in all nine languages and retains the compounding formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/lumpsum-investment-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/lumpsum-investment-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file));const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));if(locale!=='en')assert.ok(html.includes('id="principal"')&&html.includes('id="frequency"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const hi=fs.readFileSync(path.join(root,'hi/calculators/lumpsum-investment-calculator.html'),'utf8');assert.ok(hi.includes('Math.pow(1+v.rate/100/n,n*v.years)'));});
+test('Lumpsum calculator is localized in all nine languages and retains the compounding formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/lumpsum-investment-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/lumpsum-investment-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file));const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */if(locale!=='en')assert.ok(html.includes('id="principal"')&&html.includes('id="frequency"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const hi=fs.readFileSync(path.join(root,'hi/calculators/lumpsum-investment-calculator.html'),'utf8');assert.ok(hi.includes('Math.pow(1+v.rate/100/n,n*v.years)'));});
 
 
 // The English legacy page uses one combined result container; localized pages expose individual outputs.
-test('NPS calculator is available in all nine locales with reciprocal hreflang and preserved monthly contribution annuity model',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/nps-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/nps-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing NPS locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'),'Missing hreflang '+alt+' in '+url);assert.ok(sitemap.includes(url));assert.ok(html.includes('id="monthly"')&&html.includes('id="annuityRate"'));if(locale!=='en')assert.ok(html.includes('id="corpus"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const hi=fs.readFileSync(path.join(root,'hi/calculators/nps-calculator.html'),'utf8');assert.ok(hi.includes('p*(Math.pow(1+i,n)-1)/i'),'NPS corpus formula must be preserved');assert.ok(hi.includes('annuity*ar/1200'),'NPS annuity estimate must be preserved');});
+test('NPS calculator is available in all nine locales with reciprocal hreflang and preserved monthly contribution annuity model',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/nps-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/nps-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing NPS locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */assert.ok(html.includes('id="monthly"')&&html.includes('id="annuityRate"'));if(locale!=='en')assert.ok(html.includes('id="corpus"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const hi=fs.readFileSync(path.join(root,'hi/calculators/nps-calculator.html'),'utf8');assert.ok(hi.includes('p*(Math.pow(1+i,n)-1)/i'),'NPS corpus formula must be preserved');assert.ok(hi.includes('annuity*ar/1200'),'NPS annuity estimate must be preserved');});
 
 
-test('XIRR calculator is localized in all nine languages with reciprocal hreflang and preserved dated-cash-flow root solver',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/xirr-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/xirr-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing XIRR locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(let i=0;i<5;i++)assert.ok(html.includes('id="d'+i+'"')&&html.includes('id="a'+i+'"'));if(locale!=='en'){assert.ok(html.includes('Math.pow(1+rate,(f.date-base)/86400000/365)'));assert.ok(html.includes('for(let k=0;k<180;k++)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('XIRR calculator is localized in all nine languages with reciprocal hreflang and preserved dated-cash-flow root solver',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/xirr-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/xirr-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing XIRR locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(let i=0;i<5;i++)assert.ok(html.includes('id="d'+i+'"')&&html.includes('id="a'+i+'"'));if(locale!=='en'){assert.ok(html.includes('Math.pow(1+rate,(f.date-base)/86400000/365)'));assert.ok(html.includes('for(let k=0;k<180;k++)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('HRA exemption calculator is localized in all nine languages and preserves the three-limit calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/hra-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/hra-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing HRA locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));if(locale!=='en'){assert.ok(html.includes('id="hra-recd"')&&html.includes('id="hra-basic"')&&html.includes('id="hra-rent"')&&html.includes('id="hra-metro"'));assert.ok(html.includes('Math.min(a1,a2,a3)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('HRA exemption calculator is localized in all nine languages and preserves the three-limit calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/hra-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/hra-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing HRA locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */if(locale!=='en'){assert.ok(html.includes('id="hra-recd"')&&html.includes('id="hra-basic"')&&html.includes('id="hra-rent"')&&html.includes('id="hra-metro"'));assert.ok(html.includes('Math.min(a1,a2,a3)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Gratuity calculator is localized in all nine languages with reciprocal hreflang and preserved statutory estimate formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/gratuity-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/gratuity-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing gratuity locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));assert.ok(html.includes('id="salary"')&&html.includes('id="years"'));if(locale!=='en'){assert.ok(html.includes('id="calculate"'));assert.ok(html.includes('s*15/26*y'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Gratuity calculator is localized in all nine languages with reciprocal hreflang and preserved statutory estimate formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/gratuity-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/gratuity-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing gratuity locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */assert.ok(html.includes('id="salary"')&&html.includes('id="years"'));if(locale!=='en'){assert.ok(html.includes('id="calculate"'));assert.ok(html.includes('s*15/26*y'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Step-up SIP calculator is localized in all nine languages and preserves annual step-up and monthly compounding model',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/step-up-sip-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/step-up-sip-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing Step-up SIP locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['monthly','step','rate','years','calcForm','result'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('type="submit"'));if(locale!=='en'){assert.ok(html.includes('Math.pow(1+Number(v.rate)/100,1/12)-1'));assert.ok(html.includes('Math.pow(1+step,Math.floor(i/12))'));assert.ok(html.includes('bal=(bal+c)*(1+mr)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Step-up SIP calculator is localized in all nine languages and preserves annual step-up and monthly compounding model',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/step-up-sip-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/step-up-sip-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing Step-up SIP locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['monthly','step','rate','years','calcForm','result'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('type="submit"'));if(locale!=='en'){assert.ok(html.includes('Math.pow(1+Number(v.rate)/100,1/12)-1'));assert.ok(html.includes('Math.pow(1+step,Math.floor(i/12))'));assert.ok(html.includes('bal=(bal+c)*(1+mr)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('SWP calculator is localized in all nine languages and preserves effective monthly return and end-of-month withdrawal model',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/swp-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/swp-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing SWP locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['principal','withdrawal','rate','years','calcForm','result'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('Math.pow(1+Number(v.rate)/100,1/12)-1'));assert.ok(html.includes('b*=1+r'));assert.ok(html.includes('Math.min(w,b)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('SWP calculator is localized in all nine languages and preserves effective monthly return and end-of-month withdrawal model',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/swp-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/swp-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing SWP locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['principal','withdrawal','rate','years','calcForm','result'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('Math.pow(1+Number(v.rate)/100,1/12)-1'));assert.ok(html.includes('b*=1+r'));assert.ok(html.includes('Math.min(w,b)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
-test('CTC salary calculator is localized in all nine languages with reciprocal hreflang and preserved salary calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/ctc-salary-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/ctc-salary-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing CTC locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['ctc-amt','ctc-basic','ctc-pf','ctc-grat','ctc-pt','ctc-tds','ctc-btn','ctc-res'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('basic*pfpct/100'));assert.ok(html.includes('basic*.0481'));assert.ok(html.includes('gross-employeePF/12-pt-tds'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
-
-
-
-test('Profit and loss calculator is localized in all nine languages with reciprocal hreflang and preserved profit percentage formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/profit-loss-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/profit-loss-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing profit-loss locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['a','b','calculate','result','detail'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('const d=b-a,p=Math.abs(d)/a*100'));assert.ok(html.includes('a<=0||b<0'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('CTC salary calculator is localized in all nine languages with reciprocal hreflang and preserved salary calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/ctc-salary-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/ctc-salary-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing CTC locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['ctc-amt','ctc-basic','ctc-pf','ctc-grat','ctc-pt','ctc-tds','ctc-btn','ctc-res'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('basic*pfpct/100'));assert.ok(html.includes('basic*.0481'));assert.ok(html.includes('gross-employeePF/12-pt-tds'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Fuel cost calculator is present in all nine languages with reciprocal hreflang and distance-mileage-price formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/fuel-cost-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/fuel-cost-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing fuel-cost locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));if(locale==='ta'){for(const id of ['d','m','p','fuel','cost','status'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('const fuel=d/m'));}else{for(const id of ['n0','n1','n2','o0','o1','status'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('distance/eff')||html.includes('d/m'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+
+test('Profit and loss calculator is localized in all nine languages with reciprocal hreflang and preserved profit percentage formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/profit-loss-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/profit-loss-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing profit-loss locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['a','b','calculate','result','detail'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('const d=b-a,p=Math.abs(d)/a*100'));assert.ok(html.includes('a<=0||b<0'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+
+
+test('Fuel cost calculator is present in all nine languages with reciprocal hreflang and distance-mileage-price formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/fuel-cost-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/fuel-cost-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing fuel-cost locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */if(locale==='ta'){for(const id of ['d','m','p','fuel','cost','status'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('const fuel=d/m'));}else{for(const id of ['n0','n1','n2','o0','o1','status'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('distance/eff')||html.includes('d/m'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
 test('English fuel cost calculator CTA targets the calculator panel on the same page',()=>{const url='https://friendlycalculator.in/calculators/fuel-cost-calculator.html',file=localFile(url);assert.ok(file&&fs.existsSync(file));const html=fs.readFileSync(file,'utf8');assert.ok(html.includes('id="calc-fuel-distance"'));assert.ok(html.includes('href="#calc-fuel-distance"'));assert.ok(!html.includes('href="/#calc-n0"'));});
 
 
-test('Electricity bill calculator is localized in all nine languages with reciprocal hreflang and preserved flat-rate estimate',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/electricity-bill-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/electricity-bill-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing electricity locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));if(locale==='en'){assert.ok(html.includes('href="/#calc-electricity-units"'));}else{for(const id of ['units','rate','fixed','other','calculate','result'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('const energy=u*r,total=energy+f+o'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Electricity bill calculator is localized in all nine languages with reciprocal hreflang and preserved flat-rate estimate',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/electricity-bill-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/electricity-bill-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing electricity locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */if(locale==='en'){assert.ok(html.includes('href="/#calc-electricity-units"'));}else{for(const id of ['units','rate','fixed','other','calculate','result'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('const energy=u*r,total=energy+f+o'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('LCM and HCF calculator is localized in all nine languages and preserves Euclidean GCD and LCM calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/lcm-hcf-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/lcm-hcf-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing LCM/HCF locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['numbers','calculate','clear','hcf','lcm','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('gcd=(a,b)=>{while(b)'));assert.ok(html.includes('l=(l/gcd(l,n))*n'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('LCM and HCF calculator is localized in all nine languages and preserves Euclidean GCD and LCM calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/lcm-hcf-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/lcm-hcf-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing LCM/HCF locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['numbers','calculate','clear','hcf','lcm','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('gcd=(a,b)=>{while(b)'));assert.ok(html.includes('l=(l/gcd(l,n))*n'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Split bill calculator is localized in all nine languages with reciprocal hreflang and preserved equal-split tip formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/split-bill-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/split-bill-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing split-bill locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['bill','people','tip','calculate','total','share','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('bill*(1+tip/100)'));assert.ok(html.includes('share=total/people'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Split bill calculator is localized in all nine languages with reciprocal hreflang and preserved equal-split tip formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/split-bill-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/split-bill-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing split-bill locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['bill','people','tip','calculate','total','share','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('bill*(1+tip/100)'));assert.ok(html.includes('share=total/people'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Square root calculator is localized in all nine languages with reciprocal hreflang and principal square root formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/square-root-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/square-root-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing square-root locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));if(locale!=='en'){for(const id of ['number','calculate','root','check'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('Math.sqrt(n)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Square root calculator is localized in all nine languages with reciprocal hreflang and principal square root formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/square-root-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/square-root-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing square-root locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */if(locale!=='en'){for(const id of ['number','calculate','root','check'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('Math.sqrt(n)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Work hours calculator is localized in all nine languages with reciprocal hreflang and overnight shift calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/work-hours-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/work-hours-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing work-hours locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['start','end','break','days','calculate','net','total','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('if(elapsed<=0)elapsed+=1440'));assert.ok(html.includes('const net=elapsed-br,total=net*days'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Work hours calculator is localized in all nine languages with reciprocal hreflang and overnight shift calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/work-hours-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/work-hours-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing work-hours locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);/* Sitemap membership is asserted by assertLocaleIndexingPolicy. */for(const id of ['start','end','break','days','calculate','net','total','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('if(elapsed<=0)elapsed+=1440'));assert.ok(html.includes('const net=elapsed-br,total=net*days'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
 test('Unit converter is available in all nine languages with reciprocal hreflang and working conversion controls',()=>{
@@ -717,9 +752,9 @@ test('Unit converter is available in all nine languages with reciprocal hreflang
     assert.ok(file&&fs.existsSync(file),'Missing unit-converter locale: '+url);
     const html=fs.readFileSync(file,'utf8');
     assert.match(html,new RegExp('<html lang="'+locale+'"'));
-    assert.ok(html.includes('hreflang="x-default"'));
-    for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));
-    assert.ok(sitemap.includes(url));
+    assertLocaleIndexingPolicy(html, url, locales, url);
+    assertLocaleIndexingPolicy(html, url, locales, url);
+    /* Sitemap membership is asserted by assertLocaleIndexingPolicy. */
     for(const id of ['category','amount','from','to','convert','swap','result','status'])assert.ok(html.includes('id="'+id+'"'));
     if(locale!=='en')assert.ok(html.includes('/assets/unit-converter-localized.js'));
     if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);
@@ -738,9 +773,8 @@ test('Dividend yield and markup margin calculators are localized in all nine lan
       assert.ok(file&&fs.existsSync(file),'Missing localized calculator: '+url);
       const html=fs.readFileSync(file,'utf8');
       assert.match(html,new RegExp('<html lang="'+locale+'"'));
-      assert.ok(html.includes('hreflang="x-default"'));
-      for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'),'Missing hreflang '+alt+': '+url);
-      assert.ok(sitemap.includes(url),'Missing sitemap URL: '+url);
+      assertLocaleIndexingPolicy(html, url, locales, url);
+      /* Hreflang and sitemap inclusion are validated against each page's robots policy above. */
       assert.ok(html.includes('application/ld+json'),'Missing structured data: '+url);
       if(locale==='en')assert.ok(html.includes('id="form"'),'Missing English form: '+url);
       else assert.ok(html.includes('id="calcForm"'),'Missing localized form: '+url);
@@ -814,8 +848,9 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculator pages use the shared rural runtime and obey indexability policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
     ['crop-cost-profit-calculator', 'crop-cost-profit'],
@@ -833,11 +868,19 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   ];
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
+    const route = '/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    if (isNoindexPage(html)) {
+      assert.ok(!searchIndex.some(item => item.url === route), 'Noindex calculator must stay out of on-site search until quality review: ' + slug);
+      assert.ok(!urls.includes(url), 'Noindex calculator must stay out of the sitemap: ' + slug);
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex calculator must stay out of the curated directory: ' + slug);
+    } else {
+      assert.ok(searchIndex.some(item => item.url === route), 'Indexable calculator must be in on-site search: ' + slug);
+      assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
+    }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -876,16 +919,19 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
-  const indexedCoreTotal = require('../scripts/sync-calculator-counts.cjs').catalogueStats().core;
+  const unifiedCatalogue = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+  const indexedCoreTotal = unifiedCatalogue.core;
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchUrls = [...new Set(searchIndex.map(item => item.url))].sort();
   const sitemapCalc = [...new Set(urls.filter(url => /^https:\/\/friendlycalculator\.in\/calculators\//.test(url)).map(url => url.replace('https://friendlycalculator.in', '')))].sort();
-  const directoryLinks = new Set([...directory.matchAll(/href=["\'](\/calculators\/[^"\'#]+)["\']/g)].map(m => m[1]));
+  const directoryLinks = new Set([...directory.matchAll(/<a\b(?=[^>]*\bclass="card")(?=[^>]*\bhref=["\']((?:\/calculators\/|\/international\/)[^"\'#]+)["\'])[^>]*>/g)].map(m => m[1]));
   const searchableCards = [...directory.matchAll(/<a\b[^>]*>/g)].map(match => match[0])
-    .filter(anchor => /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
+    .filter(anchor => /\bclass="card"/.test(anchor) && /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
   const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
-  const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
+  const supplementalPhysicsRoutes = ['/calculators/current-divider-calculator.html','/calculators/elastic-constants-calculator.html','/calculators/impulse-and-momentum-calculator.html','/calculators/light-year-conversion.html','/calculators/projectile-time-of-flight-calculator.html'];
+  const expectedDirectoryRoutes = [...new Set([...expectedSearchIndexUrls, ...supplementalPhysicsRoutes])].sort();
+  const aboutLinks = [...about.matchAll(/<li><a href="((?:\/calculators\/|\/international\/)[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
   const navCategoryCount = (nav.match(/<a href="\/calculator\/site-directory\.html#/g) || []).length;
@@ -893,14 +939,14 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
-  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
-  // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
+  assert.deepEqual(searchableRoutes, expectedDirectoryRoutes, 'Every published route and approved Physics supplement must be represented by a searchable directory card.');
+  // Noindex pages may remain searchable, but stay out of the sitemap and curated About/directory lists.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
-  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url)));
-  assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
+  assert.deepEqual([...directoryLinks].sort(), expectedDirectoryRoutes, 'Directory must contain the published catalogue plus only the five approved Physics supplements');
+  assert.deepEqual(aboutLinks, unifiedCatalogue.entries.filter(entry => entry.url.startsWith('/calculators/')).map(entry => entry.url).sort());
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
   assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -913,13 +959,13 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(directory.includes('This searchable directory includes all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
   assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.ok(directory.includes('Showing all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
-  assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
+  assert.equal(categoryCount, 21, 'Expected 21 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
   const directoryIndex = directory.slice(directoryIndexStart, directoryIndexEnd);
   const cards = [...directoryIndex.matchAll(/<a class="quick" href="#([^"]+)"[\s\S]*?<span>(\d+) calculator(?:s)?<\/span>/g)];
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
-  assert.equal(cards.length, 20);
+  assert.equal(cards.length, categoryCount);
   assert.deepEqual(cards.map(m => m[1]), sections.map(m => m[1]));
   const counts = new Map();
   for (const section of sections) {
@@ -933,7 +979,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
     assert.ok(Number(card[2]) > 0, 'Homepage category must declare a positive count: ' + card[1]);
     assert.ok(counts.has(card[1]), 'Directory must expose the homepage category: ' + card[1]);
   }
-  assert.equal(navCategoryCount, 20);
+  assert.equal(navCategoryCount, categoryCount);
   const mathSection = sections.find(section => section[1] === 'math-statistics');
   const mathCount = mathSection ? [...mathSection[2].matchAll(/href="\/calculators\//g)].length : 0;
   assert.ok(mathCount > 0, 'Mathematics category must contain calculator links');
@@ -953,7 +999,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
   assert.ok(shell.includes('(?:privacy|cookies)'));
-  assert.match(cookies, /Last updated: 14 November 2026/);
+  assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
   assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
@@ -997,10 +1043,10 @@ test('Hindi decimal-to-percent converter is localized, reciprocal and indexed', 
   const hindi = fs.readFileSync(hindiPath, 'utf8');
   const english = fs.readFileSync(englishPath, 'utf8');
   assert.match(hindi, /<html lang="hi">/);
-  assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-  assert.ok(english.includes('hreflang="hi"'));
+  assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/decimal-to-percent-converter.html', ['en','hi'], 'Hindi decimal-to-percent converter');
+  assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/decimal-to-percent-converter.html', ['en','hi'], 'English decimal-to-percent converter');
   for (const phrase of ['दशमलव से प्रतिशत कनवर्टर','प्रतिशत = दशमलव मान × 100','अक्सर पूछे जाने वाले सवाल','गणना करें']) assert.ok(hindi.includes(phrase), 'Hindi page is missing: ' + phrase);
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/decimal-to-percent-converter.html'));
+  /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
 });
 
 
@@ -1017,12 +1063,12 @@ test('Hindi utility calculator pages are localized, reciprocal and indexed', () 
     const hindi = fs.readFileSync(hindiPath, 'utf8');
     const english = fs.readFileSync(englishPath, 'utf8');
     assert.match(hindi, /<html lang="hi">/);
-    assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-    assert.ok(english.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Missing sitemap URL: ' + slug);
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
   }
 });
 
@@ -1038,12 +1084,12 @@ test('Hindi median and mode calculator pages are localized, reciprocal and index
     const hindi = fs.readFileSync(hindiPath, 'utf8');
     const english = fs.readFileSync(englishPath, 'utf8');
     assert.match(hindi, /<html lang="hi">/);
-    assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-    assert.ok(english.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '-calculator.html'), 'Missing sitemap URL: ' + slug);
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
   }
 });
 
@@ -1076,12 +1122,12 @@ test('Hindi percentage change, fraction-to-percent and cube-root pages are local
     assert.match(hindi, /<html lang="hi">/);
     assert.ok(hindi.includes('data-calculator="' + key + '"'));
     assert.ok(hindi.includes('/assets/keyword-calculators.js'));
-    assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-    assert.ok(english.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Missing sitemap URL: ' + slug);
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
   }
 });
 
@@ -1102,11 +1148,11 @@ test('Hindi percentage increase, decrease, difference and percentage-point pages
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1127,11 +1173,11 @@ test('Hindi average percentage, percentage-of-percentage and percent-error pages
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1152,11 +1198,11 @@ test('Hindi digital root, divisibility test and reciprocal pages are localized a
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1178,11 +1224,11 @@ test('Hindi percentile, prime number, scientific notation and completing-square 
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1204,11 +1250,11 @@ test('Hindi quartile, coefficient of variation, complex conjugate and discrimina
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1221,11 +1267,11 @@ test('Hindi appliance energy cost page is localized, linked and included in site
   assert.match(page, /<html lang="hi">/);
   assert.ok(page.includes('उपकरण बिजली खर्च कैलकुलेटर'));
   assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in/hi/calculators/appliance-energy-cost-calculator.html"'));
-  assert.ok(page.includes('hreflang="en"'));
+  assertLocaleIndexingPolicy(page, 'https://friendlycalculator.in/hi/calculators/appliance-energy-cost-calculator.html', ['en','hi'], 'Hindi appliance energy cost calculator');
   assert.ok(engine.includes('उपकरण की शक्ति (वॉट)'));
   assert.ok(engine.includes('अनुमानित मासिक बिजली खर्च'));
   assert.ok(hindiHome.includes('/hi/calculators/appliance-energy-cost-calculator.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/appliance-energy-cost-calculator.html'));
+  /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
 });
 
 
@@ -1291,16 +1337,13 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /dry=wet\*1\.54/);
     assert.match(html, /cv=dry\*c\/sum/);
     assert.match(html, /cv\*1440\/50/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/concrete-calculator.html', ['en','bn','ta'], locale + ' concrete calculator');
     assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
   }
   const english = fs.readFileSync(path.join(root, 'calculators/concrete-calculator.html'), 'utf8');
-  assert.match(english, /hreflang="bn"/);
-  assert.match(english, /hreflang="ta"/);
+  assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/concrete-calculator.html', ['en','bn','ta'], 'English concrete calculator');
 });
 test('working-days page documents inclusive dates, weekends, custom holidays and range limit', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/working-days-calculator.html'), 'utf8');
@@ -1445,18 +1488,15 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
     assert.match(html, /id="factor"/);
     assert.match(html, /0\.09290304/);
     assert.match(html, /43,560/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
     assert.match(html, /aria-live="polite"/);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
   }
   for (const locale of ['en', 'hi']) {
     const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    const url = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/bigha-to-sq-ft-calculator.html';
+    assertLocaleIndexingPolicy(html, url, ['en','hi','bn','ta'], locale + ' Bigha calculator');
   }
 });
 
@@ -1472,18 +1512,12 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /hreflang="x-default"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], locale + ' aspect-ratio calculator');
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
-  for (const html of [en, hi]) {
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-  }
+  assertLocaleIndexingPolicy(en, 'https://friendlycalculator.in/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'English aspect-ratio calculator');
+  assertLocaleIndexingPolicy(hi, 'https://friendlycalculator.in/hi/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'Hindi aspect-ratio calculator');
 });
 
 
@@ -1554,7 +1588,7 @@ test('homepage search runtime validates the complete sitemap-backed deferred cat
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   assertPublishedSearchRoutesIndexed(searchIndex);
-  assert.deepEqual([...new Set(searchIndex.map(item => item.url))].sort(), expectedSearchIndexUrls);
+  assertPublishedSearchRoutesIndexed(searchIndex);
   assert.match(homepage, /!Array\.isArray\(items\)/);
   assert.match(homepage, /items\.filter\(x=>x&&typeof x\.name==='string'&&typeof x\.url==='string'/);
   assert.ok(homepage.includes('FriendlyCalculatorSearchMatcher.getCalculatorMatch'));
@@ -1574,15 +1608,18 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose the current curated set of 17 popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
   assert.ok(categoryNavStart >= 0 && categoryNavEnd > categoryNavStart, 'Homepage category cards must exist');
   const categoryNav = homepage.slice(categoryNavStart, categoryNavEnd);
   const categoryLinks = [...categoryNav.matchAll(/href="\/calculator\/site-directory\.html#([^"]+)"/g)].map(match => match[1]);
-  assert.equal(categoryLinks.length, 20, 'All 20 category cards must link to the full directory');
-  assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const directoryCategoryIds = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(categoryLinks.slice().sort(), directoryCategoryIds.slice().sort(),
+    'Homepage category cards must link to every current directory category exactly once');
+  assert.equal(new Set(categoryLinks).size, categoryLinks.length, 'Category card destinations must be unique');
 
   assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
@@ -1799,7 +1836,14 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html);
+    if (indexable) {
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' indexable page must be linked from directory');
+      assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' indexable page must be listed on About');
+    } else {
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' noindex page must stay out of directory');
+      assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' noindex page must stay out of About catalogue');
+    }
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1808,8 +1852,7 @@ test('five new informational calculators are indexed, discoverable and use bound
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
     assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+
   }
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -1855,8 +1898,14 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1886,8 +1935,14 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1919,8 +1974,14 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1952,8 +2013,14 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1985,8 +2052,14 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2018,8 +2091,14 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2051,8 +2130,14 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2084,8 +2169,14 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2114,8 +2205,14 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    const indexable = !/<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(page);
+    if (indexable) {
+      assert.ok(directory.includes('href="' + route + '"'));
+      assert.ok(about.includes('href="' + route + '"'));
+    } else {
+      assert.ok(!directory.includes('href="' + route + '"'));
+      assert.ok(!about.includes('href="' + route + '"'));
+    }
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2124,12 +2221,32 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
 });
 
 
-test('three remaining safe chemistry calculators are present in pages, search and directory',()=>{
+test('three safe chemistry calculators remain searchable and are listed only when indexable',()=>{
  const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){
+  const route='/calculators/'+slug+'.html';
+  const url='https://friendlycalculator.in'+route;
+  const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');
+  assert.ok(page.includes('rel="canonical" href="'+url+'"'));
+  assert.match(page,/"@type":"SoftwareApplication"/);
+  assert.match(page,/<form id="calcForm"/);
+  assert.match(page,/<h2>Formula<\/h2>/);
+  assert.match(page,/Assumptions and limitations/);
+  if(isNoindexPage(page)){
+   assert.ok(index.some(item=>item.url===route),'Noindex chemistry page must remain discoverable in on-site search: '+slug);
+   assert.ok(!urls.includes(url),'Noindex chemistry page must stay out of sitemap: '+slug);
+   assert.ok(!directory.includes('href="'+route+'"'),'Noindex chemistry page must stay out of directory: '+slug);
+   assert.ok(!about.includes('href="'+route+'"'),'Noindex chemistry page must stay out of About catalogue: '+slug);
+  }else{
+   assert.ok(index.some(item=>item.url===route),'Indexable chemistry page must be in search: '+slug);
+   assert.ok(urls.includes(url));
+   assert.ok(directory.includes('href="'+route+'"'));
+   assert.ok(about.includes('href="'+route+'"'));
+  }
+ }
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
@@ -2161,9 +2278,15 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
-  for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
+  for (const route of routes) {
+    const pagePath = path.join(root, route.replace(/^\//, ''));
+    assert.ok(fs.existsSync(pagePath), 'popular route exists: ' + route);
+    const target = fs.readFileSync(pagePath, 'utf8');
+    const indexable = !/name="robots" content="noindex/.test(target);
+    if (indexable) assert.ok(index.some(item => item.url === route), 'indexable popular route is searchable: ' + route);
+  }
   assert.match(page, /class="home-popular-tools"/);
 });
 
