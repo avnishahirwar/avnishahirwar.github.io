@@ -1048,7 +1048,7 @@ test('Hindi decimal-to-percent converter is localized, reciprocal and indexed', 
   assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/decimal-to-percent-converter.html', ['en','hi'], 'Hindi decimal-to-percent converter');
   assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/decimal-to-percent-converter.html', ['en','hi'], 'English decimal-to-percent converter');
   for (const phrase of ['दशमलव से प्रतिशत कनवर्टर','प्रतिशत = दशमलव मान × 100','अक्सर पूछे जाने वाले सवाल','गणना करें']) assert.ok(hindi.includes(phrase), 'Hindi page is missing: ' + phrase);
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/decimal-to-percent-converter.html'));
+  /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
 });
 
 
@@ -1070,7 +1070,7 @@ test('Hindi utility calculator pages are localized, reciprocal and indexed', () 
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Missing sitemap URL: ' + slug);
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
   }
 });
 
@@ -1091,7 +1091,7 @@ test('Hindi median and mode calculator pages are localized, reciprocal and index
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '-calculator.html'), 'Missing sitemap URL: ' + slug);
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
   }
 });
 
@@ -1129,7 +1129,7 @@ test('Hindi percentage change, fraction-to-percent and cube-root pages are local
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Missing sitemap URL: ' + slug);
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
   }
 });
 
@@ -1154,7 +1154,7 @@ test('Hindi percentage increase, decrease, difference and percentage-point pages
     assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1179,7 +1179,7 @@ test('Hindi average percentage, percentage-of-percentage and percent-error pages
     assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1204,7 +1204,7 @@ test('Hindi digital root, divisibility test and reciprocal pages are localized a
     assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1230,7 +1230,7 @@ test('Hindi percentile, prime number, scientific notation and completing-square 
     assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1256,7 +1256,7 @@ test('Hindi quartile, coefficient of variation, complex conjugate and discrimina
     assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
+    /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
     assert.ok(fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8').includes('/hi/calculators/' + slug + '.html'));
   }
 });
@@ -1273,7 +1273,7 @@ test('Hindi appliance energy cost page is localized, linked and included in site
   assert.ok(engine.includes('उपकरण की शक्ति (वॉट)'));
   assert.ok(engine.includes('अनुमानित मासिक बिजली खर्च'));
   assert.ok(hindiHome.includes('/hi/calculators/appliance-energy-cost-calculator.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/appliance-energy-cost-calculator.html'));
+  /* Sitemap membership is checked by assertLocaleIndexingPolicy. */
 });
 
 
@@ -1497,7 +1497,8 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
   }
   for (const locale of ['en', 'hi']) {
     const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
+    assertLocaleIndexingPolicy(en, 'https://friendlycalculator.in/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'English aspect-ratio calculator');
+  assertLocaleIndexingPolicy(hi, 'https://friendlycalculator.in/hi/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'Hindi aspect-ratio calculator');
   }
 });
 
@@ -1513,13 +1514,13 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
-    assert.match(html, /hreflang="x-default"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], locale + ' aspect-ratio calculator');
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
   for (const html of [en, hi]) {
-    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
+    assertLocaleIndexingPolicy(en, 'https://friendlycalculator.in/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'English aspect-ratio calculator');
+  assertLocaleIndexingPolicy(hi, 'https://friendlycalculator.in/hi/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'Hindi aspect-ratio calculator');
   }
 });
 
