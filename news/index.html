@@ -31,6 +31,12 @@
 h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;margin:.5rem 0 .8rem}h2{font-size:1.45rem;line-height:1.25;margin:0 0 .6rem}
 p{color:#354658}.lede{max-width:850px;font-size:1.08rem}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8b6500}
 .topics{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}.topics a{display:inline-block;border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:999px;font-size:.9rem;color:#26394c;text-decoration:none;font-weight:650}.topics a:hover{border-color:var(--gold);text-decoration:underline}
+.headline-ticker{display:flex;align-items:center;gap:14px;overflow:hidden;background:#13283e;color:#fff;border-radius:12px;padding:12px 16px;margin:20px 0 18px}
+.ticker-label{flex:0 0 auto;color:#f1d99e;font-size:.76rem;letter-spacing:.08em}
+.ticker-track{display:flex;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.ticker-track a{color:#fff;text-decoration:none;font-weight:650;font-size:.92rem}
+.ticker-track a:hover{text-decoration:underline;color:#f1d99e}
+@media(prefers-reduced-motion:reduce){.story-image img{transition:none}}
 .filter-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0 28px;display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(190px,1fr);gap:12px;align-items:end}
 .field{display:grid;gap:6px}.field label{font-size:.9rem;font-weight:750;color:#26394c}.field input,.field select{width:100%;min-height:46px;border:1px solid #cbd5df;border-radius:9px;padding:10px 12px;background:#fff;color:#172638;font:inherit}
 .filter-status{grid-column:1/-1;margin:0;font-size:.9rem;color:var(--muted)}.no-results{padding:18px;border:1px dashed #b9c5d0;border-radius:12px;background:#fff;color:#47596b}
@@ -45,6 +51,7 @@ p{color:#354658}.lede{max-width:850px;font-size:1.08rem}.eyebrow{font-size:.78re
 [hidden]{display:none!important}
 @media(max-width:620px){main{padding-top:20px}.filter-panel{grid-template-columns:1fr}.filter-status{grid-column:auto}.story{padding:18px}.story-image{margin:-18px -18px 14px}.section-head{display:block}.section-head p{margin-top:4px}}
 
+html[data-fc-theme="dark"] .headline-ticker{background:#0b1928;border:1px solid #34485f}html[data-fc-theme="dark"] .ticker-track a{color:#f4f7fb}
 html[data-fc-theme="dark"] .filter-panel{background:#142235;border-color:#34475d}
 html[data-fc-theme="dark"] .filter-panel .field label,html[data-fc-theme="dark"] .filter-status{color:#d4deea}
 html[data-fc-theme="dark"] .filter-panel input,html[data-fc-theme="dark"] .filter-panel select{background:#0f1b2b;color:#e8eef5;border-color:#40536a}
@@ -172,13 +179,14 @@ html[data-fc-theme="dark"] .no-results{background:#142235;border-color:#516579;c
 <p class="eyebrow">Friendly Calculator · News &amp; Explainers</p>
 <h1>Friendly Calculator News</h1>
 <p class="lede">Friendly Calculator remains a calculator-first website. Friendly Calculator News publishes verified national, India, international and global updates that help readers understand calculations, education, tax, savings, household costs and everyday financial choices. We focus on what changed, who may be affected, how the numbers work and which free calculator can help—not general viral-news roundups.</p>
+<section class="headline-ticker" aria-label="Latest headlines"><strong class="ticker-label">LATEST HEADLINES</strong><div class="ticker-track"><a href="/news/central-banks-payment-system-resilience-december-2026.html">Central banks highlight global payment resilience risks</a><span aria-hidden="true">•</span><a href="/news/global-factory-activity-ai-demand-november-2026.html">AI demand supports global factory activity</a><span aria-hidden="true">•</span><a href="/news/india-q2-gdp-growth-7-9-percent-fy27.html">India Q2 GDP growth explained</a><span aria-hidden="true">•</span><a href="/news/rbi-daily-crr-maintenance-90-percent-december-2026.html">RBI daily CRR maintenance update</a></div></section>
 <nav class="topics" aria-label="News categories">
 <a href="#news-search" data-filter="finance">Finance</a><a href="#news-search" data-filter="tax">Tax</a><a href="#news-search" data-filter="mp-news">MP News</a><a href="#news-search" data-filter="salary">Salary &amp; Jobs</a><a href="#news-search" data-filter="commodities">Gold &amp; Petrol</a>
 </nav>
 <section class="filter-panel" id="news-search" aria-label="Search and filter Friendly Calculator News">
 <div class="field"><label for="newsSearch">Search articles and guides</label><input id="newsSearch" type="search" placeholder="Search tax, EMI, GST, marks, electricity…" autocomplete="off"></div>
 <div class="field"><label for="newsCategory">Filter by topic</label><select id="newsCategory">
-<option value="all">All topics</option><option value="national">National &amp; India</option><option value="international">International &amp; Global</option><option value="finance-tax">Finance &amp; Tax</option><option value="calculator">Calculator &amp; Tools</option><option value="education">Education &amp; Results</option><option value="everyday">Everyday Utilities</option><option value="technology-business">Technology &amp; Business</option>
+<option value="all">All topics</option><option value="finance">Finance</option><option value="tax">Tax</option><option value="mp-news">MP News</option><option value="salary">Salary &amp; Jobs</option><option value="commodities">Gold &amp; Petrol</option><option value="education">Education &amp; Results</option><option value="everyday">Everyday Utilities</option><option value="international">International &amp; Global</option>
 </select></div>
 <p class="filter-status" id="newsFilterStatus" aria-live="polite">Showing all 10 articles and guides.</p>
 </section>
@@ -213,10 +221,10 @@ html[data-fc-theme="dark"] .no-results{background:#142235;border-color:#516579;c
 <p>Friendly Calculator is independently published by its founder, <a href="/calculator/founder.html"><strong>Avnish Ahirwar</strong></a>. Articles identify their author and publication date, link to official or original sources where possible, distinguish published facts from explanation, and state when a calculation is only an illustration. No professional qualification or independent specialist review is implied unless a specific reviewer and credentials are disclosed on that article.</p>
 <p>Tax, finance, loan and savings articles are general educational information, not personalised tax, legal or investment advice. We do not change publication dates simply to make older content appear fresh. Report factual or calculation errors through the contact page so that material corrections can be reviewed and explained.</p>
 <div class="editorial-links">
-<a href="/calculator/founder.html">Author profile</a><a href="/calculator/editorial-policy.html">Editorial policy &amp; corrections</a><a href="/calculator/methodology.html">Calculation methodology</a><a href="/calculator/contact.html">Contact &amp; report an error</a>
+<a href="/calculator/about.html">About Friendly Calculator</a><a href="/calculator/founder.html">Author profile</a><a href="/calculator/editorial-policy.html">Editorial policy &amp; corrections</a><a href="/calculator/ethics-policy.html">Editorial ethics</a><a href="/calculator/methodology.html">Calculation methodology</a><a href="/calculator/contact.html">Contact &amp; report an error</a>
 </div>
 </section>
-<p class="meta">Coverage is India-first with international and global context. Calculator tools remain the core product; News and evergreen explainers are additional sections on the same canonical domain.</p>
+<p class="meta">Coverage is India-first with international and global context. Finance and tax are active desks. MP News, Salary &amp; Jobs, and Gold &amp; Petrol are coverage desks; we publish only when a verifiable, relevant update and original explanation are available. Calculator tools remain the core product; News and evergreen explainers are additional sections on the same canonical domain.</p>
 </main>
 <script>
 (()=> {
@@ -245,6 +253,12 @@ html[data-fc-theme="dark"] .no-results{background:#142235;border-color:#516579;c
     });
     empty.hidden=count!==0;
     status.textContent=count+' '+(count===1?'result':'results')+' found.';
+    const deskLabels={'mp-news':'MP News','salary':'Salary & Jobs','commodities':'Gold & Petrol'};
+    if(count===0&&deskLabels[selected]){
+      empty.textContent='No verified '+deskLabels[selected]+' story is published yet. This desk will publish only when a reliable source and useful reader context are available.';
+    } else {
+      empty.textContent='No matching articles found. Try another keyword or choose “All topics”.';
+    }
   }
   search.addEventListener('input',applyFilters);
   category.addEventListener('change',applyFilters);
