@@ -163,3 +163,6 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 - Directory entries are product/vendor/model examples, not a claim of individual integration, marketplace listing, partnership, endorsement or recommendation.
 - The verified integration methods are authenticated REST/OpenAPI for 20 documented calculator operations, remote MCP Streamable HTTP for compatible clients with a free anonymous per-IP quota (10 calculations per UTC day and 5 requests per minute) plus optional caller-owned API-key access, and iframe embeds for supported websites.
 - AI products that do not support one of these interfaces do not gain calculator access merely by being named in the directory. Native integrations must be implemented and tested separately.
+
+## Feeds
+- [RSS feed of new calculators](https://friendlycalculator.in/rss.xml)

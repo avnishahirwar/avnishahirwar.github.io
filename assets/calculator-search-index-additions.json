@@ -5696,5 +5696,47 @@
     "category": "Finance",
     "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
     "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
+  },
+  {
+    "name": "Property Tax Calculator India (Annual Rental Value Method)",
+    "url": "/calculators/india-property-tax-annual-value-calculator.html",
+    "category": "Finance",
+    "keywords": "property tax calculator india annual rental value method estimate yearly municipal property tax in india from area rate per square foot building age usage factor and the tax rate your city applies",
+    "description": "Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies."
+  },
+  {
+    "name": "Stamp Duty and Registration Charges Calculator (India)",
+    "url": "/calculators/stamp-duty-registration-charges-india-calculator.html",
+    "category": "Finance",
+    "keywords": "stamp duty and registration charges calculator india estimate stamp duty registration fee and total cost of registering a property in india using the higher of the sale price or the circle rate value",
+    "description": "Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value."
+  },
+  {
+    "name": "Land Record Calculator (Land Value, Circle Rate and Mutation Cost)",
+    "url": "/calculators/land-record-circle-rate-value-calculator.html",
+    "category": "Finance",
+    "keywords": "land record calculator land value circle rate and mutation cost estimate the record value of a plot or farm land from its area and circle rate and the cost of registration and mutation dakhil kharij in india",
+    "description": "Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India."
+  },
+  {
+    "name": "RGPV CGPA to Percentage Calculator",
+    "url": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "rgpv cgpa to percentage calculator convert rgpv cgpa to percentage with an editable formula and find the cgpa you need for a target percentage for rajiv gandhi proudyogiki vishwavidyalaya students",
+    "description": "Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students."
+  },
+  {
+    "name": "Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)",
+    "url": "/calculators/pm-surya-ghar-solar-subsidy-calculator.html",
+    "category": "Finance",
+    "keywords": "solar subsidy calculator pm surya ghar rooftop subsidy estimate the central subsidy for a home rooftop solar system under pm surya ghar from system size and the net cost you pay after subsidy and any state top up",
+    "description": "Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up."
+  },
+  {
+    "name": "Rooftop Solar Calculator (System Size, Area, Generation and Payback)",
+    "url": "/calculators/rooftop-solar-system-size-calculator.html",
+    "category": "Finance",
+    "keywords": "rooftop solar calculator system size area generation and payback estimate the rooftop solar size you need from your monthly electricity units the roof area it takes yearly generation bill savings and simple payback in years",
+    "description": "Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years."
   }
 ]
