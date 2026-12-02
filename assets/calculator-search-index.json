@@ -28336,5 +28336,26 @@
     "category": "Converters, Data & Technology",
     "keywords": "uptime sla downtime calculator service availability outage budget monthly annual downtime",
     "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
+  },
+  {
+    "name": "Atom Calculator",
+    "url": "/calculators/atom-calculator.html",
+    "category": "Education",
+    "keywords": "atom calculator protons neutrons electrons atomic number mass number chemistry",
+    "description": "Calculate the number of protons, neutrons and electrons from an element's atomic number and mass number."
+  },
+  {
+    "name": "Chemical Equation Balancer",
+    "url": "/calculators/chemical-equation-balancer.html",
+    "category": "Education",
+    "keywords": "chemical equation balancer balance chemical reactions stoichiometry chemistry",
+    "description": "Balance a chemical reaction by conserving the number of atoms of each element."
+  },
+  {
+    "name": "Percent Yield Calculator",
+    "url": "/calculators/percent-yield-calculator.html",
+    "category": "Education",
+    "keywords": "percent yield calculator actual yield theoretical yield chemistry reaction",
+    "description": "Calculate percentage yield from actual yield and theoretical yield in a chemical reaction."
   }
 ]
