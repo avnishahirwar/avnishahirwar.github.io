@@ -43,6 +43,12 @@ def main() -> None:
     require("eval(" not in popup_js and "new Function(" not in popup_js,
             "Dynamic code execution is not allowed")
 
+    for page in ("index.html", "privacy.html"):
+        html = (ROOT / page).read_text(encoding="utf-8")
+        require('rel="canonical"' in html, f"{page} needs a canonical URL")
+        require('property="og:image:alt"' in html and 'name="twitter:image:alt"' in html,
+                f"{page} needs accessible social-image alt metadata")
+
     for name in ("icon16.png", "icon32.png", "icon48.png", "icon128.png"):
         require((ROOT / "icons" / name).is_file(), f"Missing {name}")
 
