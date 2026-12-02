@@ -25,8 +25,8 @@ function headOf(html) {
 }
 function isNoindex(html) {
   const head = headOf(html);
-  return /<meta\\b[^>]*\\bname\\s*=\\s*["'](?:robots|googlebot)["'][^>]*\\bcontent\\s*=\\s*["'][^"']*\\bnoindex\\b/i.test(head) ||
-    /<meta\\b[^>]*\\bcontent\\s*=\\s*["'][^"']*\\bnoindex\\b[^"']*["'][^>]*\\bname\\s*=\\s*["'](?:robots|googlebot)["']/i.test(head);
+  return /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(head) ||
+    /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(head);
 }
 function targetFile(href) {
   try {
@@ -52,10 +52,10 @@ function main() {
     if (end < 0) continue;
     const head = html.slice(0, end);
     let localRemoved = 0;
-    const nextHead = head.replace(/<link\\b[^>]*>/gi, tag => {
-      if (!/\\brel=["']alternate["']/i.test(tag) || !/\\bhreflang=["'][^"']+["']/i.test(tag)) return tag;
+    const nextHead = head.replace(/<link\b[^>]*>/gi, tag => {
+      if (!/\brel=["']alternate["']/i.test(tag) || !/\bhreflang=["'][^"']+["']/i.test(tag)) return tag;
       if (noindex.has(file)) { localRemoved++; removedFromNoindexPages++; return ''; }
-      const href = (tag.match(/\\bhref=["']([^"']+)["']/i) || [])[1];
+      const href = (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1];
       const target = href ? targetFile(href) : null;
       if (target && noindex.has(target)) { localRemoved++; removedNoindexTargets++; return ''; }
       return tag;
