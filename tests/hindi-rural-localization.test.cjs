@@ -3,6 +3,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
+function hasNoindexDirective(html) {
+  const end = html.toLowerCase().indexOf('</head>');
+  const head = end < 0 ? html : html.slice(0, end);
+  const tags = [...head.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+  return tags.some(tag => {
+    const name = (tag.match(/\bname\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+    const content = (tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i) || [])[1] || '';
+    return /^(?:robots|googlebot)$/i.test(name) && /\bnoindex\b/i.test(content);
+  });
+}
+
+
 const slugs = [
   'crop-cost-profit-calculator','kcc-interest-calculator','livestock-cost-profit-calculator',
   'crop-yield-sale-value-calculator','pm-kisan-eligibility-checker','ayushman-bharat-eligibility-checker',
@@ -36,7 +48,7 @@ test('newly localized Hindi rural calculators follow their page-level indexing p
   for (const slug of slugs) {
     const file = path.join(root, 'hi', 'calculators', slug + '.html');
     const html = fs.readFileSync(file, 'utf8');
-    const noindex = /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html.slice(0, html.toLowerCase().indexOf('</head>')));
+    const noindex = hasNoindexDirective(html);
     if (noindex) {
       assert.ok(!sitemap.includes('/hi/calculators/' + slug + '.html'), 'Noindex Hindi page must stay out of sitemap: ' + slug);
     } else {
