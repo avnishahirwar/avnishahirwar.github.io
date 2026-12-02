@@ -52,8 +52,8 @@ test('all 14 scientific, astronomy, astrology and numerology pages have indexabl
     assert.ok(html.includes('data-tool="' + tool + '"'), slug + ' must use its expected calculation mode');
     assert.ok(html.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), slug + ' must declare its canonical URL');
     const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
-    const noindex = /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(head) ||
-      /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(head);
+    const noindex = /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(head) ||
+      /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^>]*\bname=["'](?:robots|googlebot)["']/i.test(head);
     if (noindex) {
       assert.doesNotMatch(head, /hreflang=/i, slug + ' noindex page must not publish hreflang');
     } else {
