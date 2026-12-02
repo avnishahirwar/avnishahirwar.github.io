@@ -30,12 +30,30 @@ CANON_RE = re.compile(
     re.I | re.S,
 )
 LANG_RE = re.compile(r'<html\b[^>]*\blang=["\']([^"\']+)["\']', re.I)
-NOINDEX_RE = re.compile(r'<meta\b[^>]*\bname=["\']robots["\'][^>]*\bcontent=["\'][^"\']*noindex', re.I)
+META_TAG_RE = re.compile(r'<meta\b[^>]*>', re.I | re.S)
 REFRESH_RE = re.compile(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', re.I)
 TW_CARD_RE = re.compile(r'<meta\b[^>]*\bname=["\']twitter:card["\']', re.I)
 JSONLD_RE = re.compile(r'<script\b[^>]*\btype=["\']application/ld\+json["\']', re.I)
 HEAD_CLOSE_RE = re.compile(r"</head>", re.I)
 LOCK_RE = re.compile(r'<meta\b[^>]*\bname=["\']fc-seo-lock["\']', re.I)
+
+
+def has_noindex_directive(document: str) -> bool:
+    """Return True for robots/googlebot meta tags containing noindex or none.
+
+    Attribute order is irrelevant; every applicable robots directive is checked.
+    """
+    head_match = re.search(r'<head\b[^>]*>(.*?)</head>', document, re.I | re.S)
+    if not head_match:
+        return False
+    for tag in META_TAG_RE.findall(head_match.group(1)):
+        name_match = re.search(r'\bname\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+        content_match = re.search(r'\bcontent\s*=\s*["\']([^"\']*)["\']', tag, re.I)
+        name = name_match.group(1).strip().lower() if name_match else ""
+        content = content_match.group(1) if content_match else ""
+        if name in {"robots", "googlebot"} and re.search(r'\b(?:noindex|none)\b', content, re.I):
+            return True
+    return False
 
 
 def trim_at_word(text: str, max_len: int) -> str:
@@ -49,54 +67,24 @@ def trim_at_word(text: str, max_len: int) -> str:
 
 
 def build_jsonld(title: str, desc: str, canonical: str, lang: str, rel_path: str) -> str:
+    """Add conservative WebPage JSON-LD only; do not invent breadcrumb URLs."""
     clean_title = html_mod.unescape(re.sub(r"\s+", " ", title).strip())
     clean_desc = html_mod.unescape(re.sub(r"\s+", " ", desc).strip())
-
-    # Build breadcrumb items from URL path
-    path_part = canonical.replace("https://friendlycalculator.in", "").strip("/")
-    crumbs = [
-        {
-            "@type": "ListItem",
-            "position": 1,
+    page = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": clean_title,
+        "description": clean_desc,
+        "url": canonical,
+        "inLanguage": lang or "en",
+        "isPartOf": {
+            "@type": "WebSite",
             "name": "Friendly Calculator",
-            "item": "https://friendlycalculator.in/",
-        }
-    ]
-    if path_part:
-        parts = [p for p in path_part.split("/") if p]
-        acc = ""
-        for idx, seg in enumerate(parts, start=2):
-            acc = f"{acc}/{seg}"
-            is_last = idx == len(parts) + 1
-            label = clean_title.split("|")[0].split("—")[0].strip() if is_last else seg.replace(".html", "").replace("-", " ").title()
-            item_url = canonical if is_last else f"https://friendlycalculator.in{acc}/"
-            crumbs.append({
-                "@type": "ListItem",
-                "position": idx,
-                "name": label[:80],
-                "item": item_url,
-            })
-
-    graph = [
-        {
-            "@type": "WebPage",
-            "name": clean_title,
-            "description": clean_desc,
-            "url": canonical,
-            "inLanguage": lang or "en",
-            "isPartOf": {
-                "@type": "WebSite",
-                "name": "Friendly Calculator",
-                "url": "https://friendlycalculator.in/",
-            },
+            "url": "https://friendlycalculator.in/",
         },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": crumbs,
-        },
-    ]
-    payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
-    # Prevent closing script tag injection
+    }
+    payload = json.dumps(page, ensure_ascii=False, separators=(",", ":"))
+    # Prevent closing script tag injection.
     payload = payload.replace("</", "<\\/")
     return f'  <script type="application/ld+json">{payload}</script>\n'
 
@@ -105,7 +93,7 @@ def process_file(abs_path: str, rel_path: str, write: bool) -> dict:
     with open(abs_path, "r", encoding="utf-8", errors="replace") as fh:
         orig = fh.read()
 
-    if REFRESH_RE.search(orig) or NOINDEX_RE.search(orig):
+    if REFRESH_RE.search(orig) or has_noindex_directive(orig):
         return {}
     # Pages with hand-written SEO copy opt out of automatic title/description rewrites.
     if LOCK_RE.search(orig):
