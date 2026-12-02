@@ -75,7 +75,7 @@ try {
     nav.setAttribute('aria-label','Footer navigation');
     const requiredLinks=[
       ['All Calculators','/calculator/site-directory.html'],['News','/news/'],['About','/calculator/about.html'],
-      ['Methodology','/calculator/methodology.html'],['Editorial Policy','/calculator/editorial-policy.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy','/calculator/cookies.html'],
+      ['Methodology','/calculator/methodology.html'],['Editorial Policy','/calculator/editorial-policy.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy'],
       ['Terms','/calculator/terms.html'],['Disclaimer','/calculator/disclaimer.html'],['Affiliate Disclosure','/affiliate-disclosure.html'],['DMCA / Copyright','/dmca.html'],
       ['Legal & Compliance','/calculator/legal-compliance.html'],['Integrations Directory','/integrations/'],['Embed','/embed/'],['Developer Guide','/developers/'],['Sitemap','/sitemap.html'],['Contact','/calculator/contact.html']
     ];
@@ -633,25 +633,25 @@ const footerLabels={
 // and keep every legal/trust destination visible instead of falling back to legacy markup.
 const footerLabelSet=(footerLabels[currentLocale]||footerLabels.en).slice();
 const footerExtras={
-  hi:['कुकी नीति','एफिलिएट प्रकटीकरण','DMCA / कॉपीराइट'],
-  bn:['কুকি নীতি','অ্যাফিলিয়েট প্রকাশ','DMCA / কপিরাইট'],
-  ta:['குக்கீ கொள்கை','இணைப்பு வெளிப்படுத்தல்','DMCA / பதிப்புரிமை'],
-  te:['కుకీ విధానం','అఫిలియేట్ ప్రకటన','DMCA / కాపీరైట్'],
-  mr:['कुकी धोरण','अॅफिलिएट प्रकटीकरण','DMCA / कॉपीराइट'],
-  gu:['કૂકી નીતિ','એફિલિએટ જાહેરખબર','DMCA / કૉપિરાઇટ'],
-  kn:['ಕುಕಿ ನೀತಿ','ಅಫಿಲಿಯೇಟ್ ಬಹಿರಂಗಪಡಿಸುವಿಕೆ','DMCA / ಕೃತಿಸ್ವಾಮ್ಯ'],
-  ar:['سياسة ملفات الارتباط','إفصاح الشراكة','DMCA / حقوق الطبع'],
-  es:['Política de cookies','Divulgación de afiliados','DMCA / derechos de autor'],
-  fr:['Politique des cookies','Divulgation des affiliations','DMCA / droit d’auteur'],
-  de:['Cookie-Richtlinie','Affiliate-Hinweis','DMCA / Urheberrecht'],
-  pt:['Política de cookies','Divulgação de afiliados','DMCA / direitos autorais'],
-  id:['Kebijakan Cookie','Pengungkapan Afiliasi','DMCA / Hak Cipta'],
-  ru:['Политика файлов cookie','Раскрытие партнёрских ссылок','DMCA / авторские права'],
-  ja:['Cookieポリシー','アフィリエイト開示','DMCA / 著作権'],
-  zh:['Cookie 政策','联盟披露','DMCA / 版权'],
-  ur:['کوکی پالیسی','افیلی ایٹ انکشاف','DMCA / کاپی رائٹ']
+  hi:['एफिलिएट प्रकटीकरण','DMCA / कॉपीराइट'],
+  bn:['অ্যাফিলিয়েট প্রকাশ','DMCA / কপিরাইট'],
+  ta:['இணைப்பு வெளிப்படுத்தல்','DMCA / பதிப்புரிமை'],
+  te:['అఫిలియేట్ ప్రకటన','DMCA / కాపీరైట్'],
+  mr:['अॅफिलिएट प्रकटीकरण','DMCA / कॉपीराइट'],
+  gu:['એફિલિએટ જાહેરખબર','DMCA / કૉપિરાઇટ'],
+  kn:['ಅಫಿಲಿಯೇಟ್ ಬಹಿರಂಗಪಡಿಸುವಿಕೆ','DMCA / ಕೃತಿಸ್ವಾಮ್ಯ'],
+  ar:['إفصاح الشراكة','DMCA / حقوق الطبع'],
+  es:['Divulgación de afiliados','DMCA / derechos de autor'],
+  fr:['Divulgation des affiliations','DMCA / droit d’auteur'],
+  de:['Affiliate-Hinweis','DMCA / Urheberrecht'],
+  pt:['Divulgação de afiliados','DMCA / direitos autorais'],
+  id:['Pengungkapan Afiliasi','DMCA / Hak Cipta'],
+  ru:['Раскрытие партнёрских ссылок','DMCA / авторские права'],
+  ja:['アフィリエイト開示','DMCA / 著作権'],
+  zh:['联盟披露','DMCA / 版权'],
+  ur:['افیلی ایٹ انکشاف','DMCA / کاپی رائٹ']
 };
-footerLabelSet.push(...(footerExtras[currentLocale]||['Cookie Policy','Affiliate Disclosure','DMCA / Copyright']));
+footerLabelSet.push(...(footerExtras[currentLocale]||['Affiliate Disclosure','DMCA / Copyright']));
 footerLabelSet.splice(2,0,'Editorial Policy');
 footerLabelSet.splice(8,0,'Developer Guide');
 const footerPaths=[currentLocale==='hi'?'/hi/about.html':r+'about.html',currentLocale==='hi'?'/hi/methodology.html':r+'methodology.html',r+'privacy.html',r+'terms.html',r+'disclaimer.html','/calculator/legal-compliance.html','/embed/','/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html','/calculator/advertise.html','/calculator/cookies.html','/calculator/affiliate-disclosure.html','/dmca.html'];
