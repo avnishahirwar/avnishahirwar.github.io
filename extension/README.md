@@ -16,6 +16,7 @@ It creates four separate packages in `extension/dist/`:
 
 - `friendly-calculator-chrome-1.1.0.zip` — Chrome and Chromium-based browsers
 - `friendly-calculator-edge-1.1.0.zip` — Microsoft Edge
+- `friendly-calculator-opera-1.1.0.zip` — Opera desktop (Chromium Manifest V3; test in Opera before store submission)
 - `friendly-calculator-firefox-1.1.0.zip` — Firefox desktop and Firefox for Android (Firefox 128 or later)
 
 Chrome, Edge and Opera use the Chromium Manifest V3 service-worker package. Opera is Chromium-based, but its browser APIs and store review requirements must still be checked independently. Firefox uses the Manifest V3 background scripts format. Do not submit one browser's manifest package to another store without checking its compatibility.
@@ -26,7 +27,7 @@ Chrome, Edge and Opera use the Chromium Manifest V3 service-worker package. Oper
 
 **Microsoft Edge:** open `edge://extensions`, enable Developer mode, choose “Load unpacked”, and select the extracted extension folder.
 
-**Opera desktop:** open `opera://extensions`, enable Developer Mode, choose “Load unpacked”, and select the extracted Opera/Chromium package folder. Test popup search and address-bar `fc` suggestions in the current stable Opera release before submitting it to Opera Add-ons.\n\n**Firefox desktop:** open `about:debugging#/runtime/this-firefox`, choose “Load Temporary Add-on”, and select the Firefox package's `manifest.json` (or load the unpacked Firefox build folder).
+**Opera desktop:** open `opera://extensions`, enable Developer Mode, choose “Load unpacked”, and select the extracted Opera/Chromium package folder. Test popup search and address-bar `fc` suggestions in the current stable Opera release before submitting it to Opera Add-ons.\n**Firefox desktop:** open `about:debugging#/runtime/this-firefox`, choose “Load Temporary Add-on”, and select the Firefox package's `manifest.json` (or load the unpacked Firefox build folder).
 
 **Firefox for Android:** install from the official Firefox Add-ons listing after it has been approved and published. Temporary desktop installation instructions do not apply to Android.
 
