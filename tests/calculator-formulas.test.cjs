@@ -747,7 +747,8 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   const about = fs.readFileSync(new URL('../calculator/about.html', 'file://' + __filename), 'utf8');
   const contact = fs.readFileSync(new URL('../calculator/contact.html', 'file://' + __filename), 'utf8');
   assert.match(about, /Avnish Ahirwar/);
-  assert.ok(about.includes(canonicalCalculatorUrls.length.toLocaleString('en-US') + ' catalogue pages total'), 'About summary must report the unified core and international catalogue total');
+  const unifiedCatalogueTotal = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
+  assert.ok(about.includes(unifiedCatalogueTotal.toLocaleString('en-US') + ' catalogue pages total'), 'About summary must report the generated core and international catalogue total');
   assert.ok(about.includes('Available calculators (' + expectedSearchIndexLength.toLocaleString('en-US') + ' tools)'));
   const searchIndex = JSON.parse(fs.readFileSync(new URL('../assets/calculator-search-index.json', 'file://' + __filename), 'utf8'));
   const homepage = fs.readFileSync(new URL('../index.html', 'file://' + __filename), 'utf8');
