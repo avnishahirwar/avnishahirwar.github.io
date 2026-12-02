@@ -44,7 +44,7 @@ def package(browser: str, manifest_name: str) -> pathlib.Path:
         parsed = json.loads(archive.read("manifest.json"))
         if parsed["manifest_version"] != 3 or parsed["version"] != "1.1.0":
             raise RuntimeError("Unexpected manifest version")
-        if browser == "chrome" and "service_worker" not in parsed.get("background", {}):
+        if browser in ("chrome", "opera") and "service_worker" not in parsed.get("background", {}):
             raise RuntimeError("Chrome package must use a service worker")
         if browser == "firefox" and "scripts" not in parsed.get("background", {}):
             raise RuntimeError("Firefox package must use background scripts")
@@ -53,7 +53,7 @@ def package(browser: str, manifest_name: str) -> pathlib.Path:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    for browser, manifest in (("chrome", "manifest.json"), ("edge", "manifest.json"), ("firefox", "manifest.firefox.json")):
+    for browser, manifest in (("chrome", "manifest.json"), ("edge", "manifest.json"), ("opera", "manifest.json"), ("firefox", "manifest.firefox.json")):
         target = package(browser, manifest)
         print(f"Built {target} ({target.stat().st_size} bytes)")
 
