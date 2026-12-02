@@ -12,7 +12,7 @@ const ORIGIN = 'https://friendlycalculator.in';
 const MAX_URLS = 50000;
 const MAX_BYTES = 50 * 1024 * 1024;
 const LOCALES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
-const EXCLUDED_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts']);
+const EXCLUDED_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts', 'extension']);
 const EXCLUDED_FILES = new Set(['404.html', 'offline.html']);
 const EXCLUDED_PATHS = new Set([
   'calculator/admin.html',
@@ -162,9 +162,9 @@ function build() {
   if (Buffer.byteLength(index, 'utf8') > MAX_BYTES) throw new Error('Locale sitemap index exceeds 50 MB.');
   outputs.set('sitemap-locales.xml', index);
   // Publish the standard top-level index requested by search engines. The
-  // locale index fans out to its individual locale segments, while the
-  // regional additive sitemap remains directly discoverable from robots.txt.
-  const topLevelFiles = ['sitemap.xml', 'sitemap-locales.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml'];
+  // locale index fans out to its individual locale segments; the rolling News
+  // sitemap is included here and is also declared directly in robots.txt.
+  const topLevelFiles = ['sitemap.xml', 'sitemap-locales.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml', 'sitemap-news.xml', 'sitemap-newsroom.xml'];
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
   outputs.set('sitemap-index.xml', '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n' + topLevelEntries + '\n</sitemapindex>\n');
   return { outputs, groups, fileCount: files.length };
@@ -179,13 +179,13 @@ function main() {
       }
     }
     const topIndex = outputs.get('sitemap-index.xml');
-    for (const file of ['sitemap.xml', 'sitemap-locales.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml']) {
+    for (const file of ['sitemap.xml', 'sitemap-locales.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml', 'sitemap-news.xml', 'sitemap-newsroom.xml']) {
       if (!topIndex.includes('<loc>' + ORIGIN + '/' + file + '</loc>')) {
         throw new Error('Top-level sitemap index is missing ' + file);
       }
     }
-    if ((topIndex.match(/<sitemap>/g) || []).length !== 4) {
-      throw new Error('Top-level sitemap index must contain exactly four sitemap entries.');
+    if ((topIndex.match(/<sitemap>/g) || []).length !== 6) {
+      throw new Error('Top-level sitemap index must contain exactly six sitemap entries.');
     }
     const counts = [...groups.entries()].map(([locale, entries]) => locale + '=' + entries.length).join(', ');
     console.log('Locale sitemap check passed: ' + [...groups.values()].reduce((n, items) => n + items.length, 0) +

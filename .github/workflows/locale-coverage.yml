@@ -22,6 +22,8 @@ jobs:
         run: node --check scripts/audit-locale-coverage.cjs
       - name: Run locale coverage tests
         run: node --test tests/locale-coverage-audit.test.cjs
+      - name: Run Hindi and Spanish calculator content-depth tests
+        run: node --test tests/multilingual-content-depth.test.cjs
       - name: Generate public locale coverage report
         run: node scripts/audit-locale-coverage.cjs > locale-coverage-report.md
       - name: Upload locale coverage report

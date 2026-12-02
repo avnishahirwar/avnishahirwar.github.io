@@ -1,0 +1,103 @@
+name: Daily Sitemap, RSS & SEO Report
+
+on:
+  schedule:
+    - cron: '30 23 * * *' # 05:00 Asia/Kolkata every day
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily.yml'
+      - 'scripts/generate-sitemaps.cjs'
+      - 'scripts/generate-locale-sitemaps.cjs'
+      - 'scripts/generate-news-sitemap.cjs'
+      - 'scripts/generate-rss.py'
+      - 'scripts/daily-site-report.cjs'
+      - 'scripts/audit-locale-coverage.cjs'
+      - 'scripts/audit-seo-urls.cjs'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/daily.yml'
+      - 'scripts/daily-site-report.cjs'
+      - 'tests/daily-site-report.test.cjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: friendly-calculator-daily-sitemap-rss-report
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check daily report script syntax
+        run: node --check scripts/daily-site-report.cjs
+      - name: Test report metrics and workflow safety
+        run: node --test tests/daily-site-report.test.cjs
+
+  generate:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set report date in India time
+        id: date
+        run: |
+          REPORT_DATE=$(date +%F)
+          echo "REPORT_DATE=$REPORT_DATE" >> "$GITHUB_ENV"
+          echo "date=$REPORT_DATE" >> "$GITHUB_OUTPUT"
+      - name: Generate canonical all-page sitemap
+        run: node scripts/generate-sitemaps.cjs
+      - name: Generate locale sitemap files and locale index
+        run: node scripts/generate-locale-sitemaps.cjs
+      - name: Refresh rolling 48-hour Google News sitemap
+        run: node scripts/generate-news-sitemap.cjs
+      - name: Generate RSS feed from calculator additions and NewsArticle data
+        run: python scripts/generate-rss.py
+      - name: Create dated report directory
+        run: mkdir -p reports/daily-site
+      - name: Run locale route-coverage audit
+        run: node scripts/audit-locale-coverage.cjs > "reports/daily-site/locale-coverage-${REPORT_DATE}.md"
+      - name: Run read-only SEO URL audit
+        continue-on-error: true
+        run: node scripts/audit-seo-urls.cjs . "reports/daily-site/seo-url-audit-${REPORT_DATE}.json" > /dev/null
+      - name: Validate generated sitemap outputs and RSS XML
+        run: |
+          node scripts/generate-sitemaps.cjs --check
+          node scripts/generate-locale-sitemaps.cjs --check
+          node scripts/generate-news-sitemap.cjs --check
+          python -c "import xml.etree.ElementTree as ET; ET.parse('rss.xml'); print('RSS XML is well-formed.')"
+      - name: Write dated JSON and Markdown execution report
+        run: node scripts/daily-site-report.cjs
+      - name: Commit refreshed public feeds, sitemaps and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml sitemap-index.xml sitemap-locales.xml sitemap-*.xml rss.xml reports/daily-site/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(automation): daily sitemaps, RSS and SEO report ${REPORT_DATE}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "Sitemaps, feeds and daily report are already up to date."
+          fi

@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const root = require('node:path').resolve(__dirname, '..');
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
-const { expectedSearchIndexLength } = catalogueCounts;
+const { expectedSearchIndexUrls } = catalogueCounts;
+const catalogueTotal = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
 
 test('Study Calculator is indexed, discoverable and uses the published catalogue count', () => {
   const index = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index.json', 'utf8'));
@@ -13,11 +14,13 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   const page = fs.readFileSync(root + '/calculators/study-calculator.html', 'utf8');
   const directory = fs.readFileSync(root + '/calculator/site-directory.html', 'utf8');
   const home = fs.readFileSync(root + '/index.html', 'utf8');
-  assert.equal(combinedIndex.length, expectedSearchIndexLength);
+  const combinedRoutes = combinedIndex.map(item => item.url);
+  assert.equal(new Set(combinedRoutes).size, combinedRoutes.length, 'Combined search routes must be unique');
+  assert.ok(expectedSearchIndexUrls.every(url => combinedRoutes.includes(url)), 'Every published route must remain searchable');
   assert.ok(combinedIndex.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
   assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
-  assert.ok(home.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
-  assert.ok(home.includes('Total catalogue: ' + expectedSearchIndexLength.toLocaleString('en-US') + ' entries'));
+  assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
+  assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
   assert.match(page, /name="robots" content="index,follow/);
   assert.match(page, /rel="canonical"/);
   assert.match(page, /EducationalApplication/);

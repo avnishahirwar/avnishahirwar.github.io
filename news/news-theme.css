@@ -1,0 +1,59 @@
+/*
+ * Friendly Calculator News theme overrides.
+ * Light Mode inherits the page-specific colors. These rules only apply when
+ * the shared site theme explicitly sets data-fc-theme="dark".
+ */
+html[data-fc-theme="dark"] body {
+  background: #0b1220;
+  color: #e5edf6;
+}
+html[data-fc-theme="dark"] p,
+html[data-fc-theme="dark"] li,
+html[data-fc-theme="dark"] .crumb,
+html[data-fc-theme="dark"] .meta {
+  color: #c3cfde;
+}
+html[data-fc-theme="dark"] .standfirst {
+  color: #d7e1ed;
+}
+html[data-fc-theme="dark"] .story,
+html[data-fc-theme="dark"] .note,
+html[data-fc-theme="dark"] .panel {
+  background: #132235;
+  border-color: #34485f;
+  color: #e5edf6;
+  box-shadow: none;
+}
+html[data-fc-theme="dark"] .story h2,
+html[data-fc-theme="dark"] .note strong,
+html[data-fc-theme="dark"] .panel strong,
+html[data-fc-theme="dark"] .byline strong {
+  color: #f4f7fb;
+}
+html[data-fc-theme="dark"] .story p,
+html[data-fc-theme="dark"] .story .meta,
+html[data-fc-theme="dark"] .note,
+html[data-fc-theme="dark"] .panel p,
+html[data-fc-theme="dark"] .panel li,
+html[data-fc-theme="dark"] .source,
+html[data-fc-theme="dark"] .byline {
+  color: #c3cfde;
+}
+html[data-fc-theme="dark"] .story a,
+html[data-fc-theme="dark"] .note a,
+html[data-fc-theme="dark"] .panel a,
+html[data-fc-theme="dark"] .crumb a {
+  color: #8cc8ff;
+}
+html[data-fc-theme="dark"] .tag {
+  background: #263a50;
+  color: #f4d69a;
+}
+html[data-fc-theme="dark"] .topics span {
+  background: #132235;
+  border-color: #34485f;
+  color: #d7e1ed;
+}
+html[data-fc-theme="dark"] .byline {
+  border-color: #34485f;
+}

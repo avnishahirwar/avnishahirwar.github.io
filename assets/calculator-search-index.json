@@ -28317,87 +28317,66 @@
     "description": "Zulu Time Converter — requested calculator in the Friendly Calculator directory."
   },
   {
-    "name": "AI Inference Cost Calculator",
-    "url": "/calculators/ai-inference-cost-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "AI API inference token cost LLM language model input output tokens calculator",
-    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+    "name": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
+    "url": "/calculators/car-loan-eligibility-calculator.html",
+    "category": "Finance",
+    "keywords": "car loan eligibility calculator maximum loan and car price estimate the car loan a lender may offer from your income existing emis interest rate and tenure and the car price your down payment can support",
+    "description": "Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support."
   },
   {
-    "name": "API Rate Limit Calculator",
-    "url": "/calculators/api-rate-limit-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "API rate limit requests per second quota batch internet software developer calculator",
-    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
+    "name": "Credit Card Eligibility Checker (Indicative Limit and Readiness)",
+    "url": "/calculators/credit-card-eligibility-checker.html",
+    "category": "Finance",
+    "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
+    "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
   },
   {
-    "name": "CIDR Subnet Calculator",
-    "url": "/calculators/cidr-subnet-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "CIDR subnetting IPv4 network prefix subnet count hosts network engineering calculator",
-    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+    "name": "Property Tax Calculator India (Annual Rental Value Method)",
+    "url": "/calculators/india-property-tax-annual-value-calculator.html",
+    "category": "Finance",
+    "keywords": "property tax calculator india annual rental value method estimate yearly municipal property tax in india from area rate per square foot building age usage factor and the tax rate your city applies",
+    "description": "Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies."
   },
   {
-    "name": "CPU Performance Calculator",
-    "url": "/calculators/cpu-performance-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "cpu performance processor cores clock speed utilization computer calculator",
-    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+    "name": "Stamp Duty and Registration Charges Calculator (India)",
+    "url": "/calculators/stamp-duty-registration-charges-india-calculator.html",
+    "category": "Finance",
+    "keywords": "stamp duty and registration charges calculator india estimate stamp duty registration fee and total cost of registering a property in india using the higher of the sale price or the circle rate value",
+    "description": "Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value."
   },
   {
-    "name": "IPv4 Address and Host Calculator",
-    "url": "/calculators/ip-address-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "IPv4 IP address subnet hosts CIDR network calculator computer network",
-    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+    "name": "Land Record Calculator (Land Value, Circle Rate and Mutation Cost)",
+    "url": "/calculators/land-record-circle-rate-value-calculator.html",
+    "category": "Finance",
+    "keywords": "land record calculator land value circle rate and mutation cost estimate the record value of a plot or farm land from its area and circle rate and the cost of registration and mutation dakhil kharij in india",
+    "description": "Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India."
   },
   {
-    "name": "Network Latency Bandwidth Product Calculator",
-    "url": "/calculators/latency-bandwidth-product-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "network latency bandwidth delay product data in flight TCP computer internet calculator",
-    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+    "name": "RGPV CGPA to Percentage Calculator",
+    "url": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "rgpv cgpa to percentage calculator convert rgpv cgpa to percentage with an editable formula and find the cgpa you need for a target percentage for rajiv gandhi proudyogiki vishwavidyalaya students",
+    "description": "Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students."
   },
   {
-    "name": "Neural Network Parameter Calculator",
-    "url": "/calculators/neural-network-parameter-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "neural network parameter count machine learning AI dense layer weights bias calculator",
-    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+    "name": "Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)",
+    "url": "/calculators/pm-surya-ghar-solar-subsidy-calculator.html",
+    "category": "Finance",
+    "keywords": "solar subsidy calculator pm surya ghar rooftop subsidy estimate the central subsidy for a home rooftop solar system under pm surya ghar from system size and the net cost you pay after subsidy and any state top up",
+    "description": "Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up."
   },
   {
-    "name": "Robot Battery Runtime Calculator",
-    "url": "/calculators/robot-battery-runtime-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "robot battery runtime autonomous robot voltage amp hour power consumption calculator",
-    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
-  },
-  {
-    "name": "Robot Gear Ratio Calculator",
-    "url": "/calculators/robot-gear-ratio-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "robotics gear ratio motor RPM wheel speed torque drivetrain calculator",
-    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
-  },
-  {
-    "name": "Uptime and SLA Downtime Calculator",
-    "url": "/calculators/uptime-sla-calculator.html",
-    "category": "Technology, Computing & AI",
-    "keywords": "uptime SLA downtime service level agreement availability internet hosting calculator",
-    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
-  },
-  {
-    "name": "Advanced Math Calculator",
-    "url": "/calculators/advanced-math-calculator.html",
-    "category": "Mathematics",
-    "keywords": "advanced math graphing derivative integral quadratic matrix calculator",
-    "description": "Graph functions and explore numerical derivatives, integrals, quadratic roots and 2×2 matrix calculations."
+    "name": "Rooftop Solar Calculator (System Size, Area, Generation and Payback)",
+    "url": "/calculators/rooftop-solar-system-size-calculator.html",
+    "category": "Finance",
+    "keywords": "rooftop solar calculator system size area generation and payback estimate the rooftop solar size you need from your monthly electricity units the roof area it takes yearly generation bill savings and simple payback in years",
+    "description": "Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years."
   },
   {
     "name": "All-in-One Converter",
     "url": "/calculators/all-in-one-converter.html",
-    "category": "Converters & Technology",
-    "keywords": "all in one unit currency angle pressure energy power force frequency cgpa percentage converter",
-    "description": "Convert common units, currencies, angles, pressure, energy, power, force, frequency and CGPA to percentage."
+    "category": "Converters, Data & Technology",
+    "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
+    "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
   }
 ]

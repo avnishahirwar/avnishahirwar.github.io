@@ -56,6 +56,26 @@ test('About lists the same unified catalogue total, including international rout
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
 });
 
+test('homepage hero and social snippets all use the canonical catalogue total', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const total = catalogueCount().toLocaleString('en-US');
+  const displayedCounts = [...homepage.matchAll(/Browse\s+([\d,]+)\s+free(?:\s+online)?\s+calculators/gi)]
+    .map(match => match[1]);
+  assert.equal(displayedCounts.length, 4, 'homepage meta, social and hero copy should share four count references');
+  assert.deepEqual(displayedCounts, [total, total, total, total]);
+});
+
+test('homepage header search count uses the canonical published catalogue total', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const total = catalogueCount().toLocaleString('en-US');
+  const countMeta = homepage.match(/<meta name="fc-catalogue-count" content="([\d,]+)">/);
+  assert.ok(countMeta, 'homepage should expose the generated canonical catalogue total');
+  assert.equal(countMeta[1], total);
+  assert.ok(shell.includes('meta[name="fc-catalogue-count"]'), 'shared header search should read canonical catalogue metadata');
+  assert.equal(shell.includes('const count = new Set(items.filter'), false, 'raw search-index rows must not determine the public calculator total');
+});
+
 test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
@@ -142,4 +162,16 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
+});
+
+
+test('About-page repeated catalogue summaries use the same current core and international totals', () => {
+  const {entries, total} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+  const core = entries.filter(entry => String(entry.url).startsWith('/calculators/')).length;
+  const international = entries.length - core;
+  const expected = core.toLocaleString('en-US') + ' public calculators in the core catalogue plus ' + international.toLocaleString('en-US') + ' international calculator entries (' + total.toLocaleString('en-US') + ' catalogue pages total)';
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const summaries = [...about.matchAll(/[\d,]+ public calculators in the core catalogue plus [\d,]+ international calculator entries \([\d,]+ catalogue pages total\)/gi)].map(match => match[0]);
+  assert.ok(summaries.length >= 1, 'About page should include its core/international catalogue summary');
+  assert.deepEqual(summaries, summaries.map(() => expected), 'Every repeated About summary must use the same generated totals');
 });
