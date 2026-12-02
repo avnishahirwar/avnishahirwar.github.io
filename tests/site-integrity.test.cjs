@@ -1585,7 +1585,6 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
 
   assertPublishedSearchRoutesIndexed(searchIndex);
-  assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
     const internationalSearchUrls = new Set([
       '/international/vat-calculator.html',
