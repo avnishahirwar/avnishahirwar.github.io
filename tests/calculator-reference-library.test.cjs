@@ -23,7 +23,14 @@ const pages = [
   ['calculators/weight-converter.html', ['www.bipm.org/en/si-brochure-9', 'www.nist.gov/pml/owm/metric-si/unit-conversion']],
   ['calculators/electricity-bill-calculator.html', ['www.eia.gov/energyexplained/electricity/measuring-electricity.php', 'www.nist.gov/pml/owm/metric-si/unit-conversion']],
   ['calculators/income-tax-calculator.html', ['www.incometax.gov.in/iec/foportal/income-tax-calculator', 'friendlycalculator.in/international/government-calculators.html']],
-  ['calculators/gst-calculator.html', ['cbic-gst.gov.in/hindi/gst-goods-services-rates.html', 'www.gst.gov.in']]
+  ['calculators/gst-calculator.html', ['cbic-gst.gov.in/hindi/gst-goods-services-rates.html', 'www.gst.gov.in']],
+  ['calculators/area-of-a-circle-calculator.html', ['openstax.org/books/contemporary-mathematics/pages/10-6-area', 'www.bipm.org/en/si-brochure-9']],
+  ['calculators/cylinder-volume-calculator.html', ['openstax.org/books/college-physics-2e', 'www.bipm.org/en/si-brochure-9']],
+  ['calculators/density-calculator.html', ['openstax.org/books/college-physics-2e/pages/11-2-density', 'www.nist.gov/pml/owm/metric-si/unit-conversion']],
+  ['calculators/acceleration-using-force-and-mass-calculator.html', ['openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system']],
+  ['calculators/correlation-coefficient-calculator.html', ['openstax.org/books/introductory-statistics-2e/pages/12-3-the-regression-equation']],
+  ['calculators/combination-calculator.html', ['openstax.org/books/algebra-and-trigonometry-2e/pages/13-5-counting-principles']],
+  ['calculators/conditional-probability-calculator.html', ['openstax.org/books/introductory-statistics-2e/pages/3-1-terminology', 'openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability']]
 ];
 
 test('global calculator reference hub is canonical, indexable and grouped by subject', () => {
@@ -31,7 +38,7 @@ test('global calculator reference hub is canonical, indexable and grouped by sub
   assert.match(html, /<title>Calculator Knowledge Library/);
   assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculator-library\/">/);
   assert.match(html, /name="robots" content="index,follow/);
-  for (const section of ['measurement-units', 'mathematics-statistics', 'finance-interest', 'tax-government', 'health-methods', 'energy-engineering']) {
+  for (const section of ['measurement-units', 'mathematics-statistics', 'finance-interest', 'tax-government', 'health-methods', 'energy-engineering', 'geometry-mensuration', 'physics-engineering', 'probability-combinatorics']) {
     assert.match(html, new RegExp('id="' + section + '"'));
   }
   for (const label of ['BIPM', 'NIST', 'OpenStax', 'Income Tax Department', 'CBIC', 'CDC', 'EIA']) {
