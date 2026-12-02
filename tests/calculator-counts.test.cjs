@@ -163,3 +163,15 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
 });
+
+
+test('About-page repeated catalogue summaries use the same current core and international totals', () => {
+  const {entries, total} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+  const core = entries.filter(entry => String(entry.url).startsWith('/calculators/')).length;
+  const international = entries.length - core;
+  const expected = core.toLocaleString('en-US') + ' public calculators in the core catalogue plus ' + international.toLocaleString('en-US') + ' international calculator entries (' + total.toLocaleString('en-US') + ' catalogue pages total)';
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const summaries = [...about.matchAll(/[\\d,]+ public calculators in the core catalogue plus [\\d,]+ international calculator entries \\([\\d,]+ catalogue pages total\\)/gi)].map(match => match[0]);
+  assert.ok(summaries.length >= 1, 'About page should include its core/international catalogue summary');
+  assert.deepEqual(summaries, summaries.map(() => expected), 'Every repeated About summary must use the same generated totals');
+});
