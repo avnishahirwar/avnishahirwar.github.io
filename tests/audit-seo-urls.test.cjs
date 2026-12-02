@@ -94,12 +94,21 @@ test('all-page audit flags non-production hosts in a sitemap', () => {
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('redirect chains remain warnings and duplicate sources remain errors', () => {
+test('redirect chains are reported as warnings without blocking canonical URL validation', () => {
   const root = fixture({ 'index.html': cleanPage('https://friendlycalculator.in/', 'Homepage') });
   try {
-    fs.writeFileSync(path.join(root, '_redirects'), '/old-one /old-two 301\n/old-two / 301\n/old-one / 301\n');
+    fs.writeFileSync(path.join(root, '_redirects'), '/old-one /old-two 301\n/old-two / 301\n');
     const result = auditSite(root);
     assert.ok(result.warnings.some(item => item.type === 'redirect-chain'));
+    assert.equal(result.issues.filter(item => item.type === 'duplicate-redirect-source').length, 0);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('duplicate redirect sources are reported as issues', () => {
+  const root = fixture({ 'index.html': cleanPage('https://friendlycalculator.in/', 'Homepage') });
+  try {
+    fs.writeFileSync(path.join(root, '_redirects'), '/old-one / 301\n/old-one /old-two 301\n');
+    const result = auditSite(root);
     assert.ok(result.issues.some(item => item.type === 'duplicate-redirect-source'));
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
