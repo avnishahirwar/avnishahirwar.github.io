@@ -55,6 +55,12 @@ def inferred_lang(rel, html_lang):
     first=rel.replace(os.sep,"/").split("/")[0].lower()
     return first if first in LANG_PREFIXES else "en"
 
+def normalize_url(url):
+    parsed=urlparse(urljoin(ORIGIN,url))
+    path=parsed.path
+    if path.endswith("/index.html"): path=path[:-len("index.html")]
+    return parsed._replace(path=path.rstrip("/") or "/",query="",fragment="").geturl().rstrip("/")
+
 def parse_page(path):
     parser=PageParser()
     try: parser.feed(path.read_text(encoding="utf-8",errors="replace")); parser.close()
@@ -121,11 +127,11 @@ def audit(root):
     for value,rels in desc_map.items():
         if len(rels)>1:
             for rel in rels: add(rel,"description_uniqueness","warning",f"Duplicate description shared by {len(rels)} pages.")
-    url_to_rel={v["url"].rstrip("/"):k for k,v in pages.items()}
+    url_to_rel={normalize_url(v["url"]):k for k,v in pages.items()}
     for rel,item in pages.items():
         source_lang=inferred_lang(rel,item["parsed"].html_lang)
         for code,href in item["parsed"].hreflang:
-            target=urljoin(ORIGIN,href); target_rel=url_to_rel.get(target.rstrip("/"))
+            target=urljoin(ORIGIN,href); target_rel=url_to_rel.get(normalize_url(target))
             if not target_rel:
                 add(rel,"hreflang","error",f"Alternate target absent from public indexable HTML inventory: {target}")
                 continue
