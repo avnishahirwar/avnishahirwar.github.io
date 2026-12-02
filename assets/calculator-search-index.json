@@ -1616,13 +1616,6 @@
     "description": "Look up prescribed APY contributions from the official PFRDA table."
   },
   {
-    "name": "Atal Pension Yojana Planner",
-    "url": "/calculators/apy-eligibility-pension-planner.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "Atal Pension Yojana APY eligibility pension planner",
-    "description": ""
-  },
-  {
     "name": "ATM Conversion",
     "url": "/calculators/atm-conversion.html",
     "category": "CONVERSION",
@@ -1642,13 +1635,6 @@
     "category": "Banking & Financial Institutions",
     "keywords": "atm transaction cost calculator banking bank finance deposits loans risk liquidity payments branch operations",
     "description": "Estimate average ATM transaction cost from fixed operating costs, maintenance and transaction volume."
-  },
-  {
-    "name": "Atom Calculator",
-    "url": "/calculators/atom-calculator.html",
-    "category": "Biology & Chemistry",
-    "keywords": "atom calculator atomic number protons neutrons electrons isotope charge chemistry",
-    "description": "Calculate protons, neutrons and electrons from an atom's atomic number, mass number and charge."
   },
   {
     "name": "Atom Economy Calculator",
@@ -1781,13 +1767,6 @@
     "category": "Calculator",
     "keywords": "avogadro&#39;s number calculator",
     "description": "Convert amount in moles to a count of particles using the exact Avogadro constant."
-  },
-  {
-    "name": "Ayushman Bharat Eligibility Checker",
-    "url": "/calculators/ayushman-bharat-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "Ayushman Bharat PM-JAY eligibility senior citizen health cover checker",
-    "description": ""
   },
   {
     "name": "Baby Age Calculator",
@@ -4176,13 +4155,6 @@
     "description": "Edible yield from whole wheel weight and rind share."
   },
   {
-    "name": "Chemical Equation Balancer",
-    "url": "/calculators/chemical-equation-balancer.html",
-    "category": "Biology & Chemistry",
-    "keywords": "chemical equation balancer stoichiometry balance reaction coefficients conservation atoms",
-    "description": "Balance a chemical equation by solving elemental conservation equations for the smallest whole-number coefficients."
-  },
-  {
     "name": "Chemical Name Calculator",
     "url": "/calculators/chemical-name-calculator.html",
     "category": "CHEMISTRY",
@@ -5750,13 +5722,6 @@
     "description": "Free crochet shell width calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Crop Cost & Profit Calculator",
-    "url": "/calculators/crop-cost-profit-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "crop cost profit calculator farming agriculture seed fertilizer labour irrigation machinery revenue profit per acre",
-    "description": ""
-  },
-  {
     "name": "Crop Plant Count by Spacing Calculator",
     "url": "/calculators/crop-plant-count-by-spacing-calculator.html",
     "category": "Agriculture & Rural Finance",
@@ -5776,13 +5741,6 @@
     "category": "Home & Garden",
     "keywords": "crop rotation interval calculator",
     "description": "Years before replanting the same crop family in a bed."
-  },
-  {
-    "name": "Crop Yield & Sale Value Calculator",
-    "url": "/calculators/crop-yield-sale-value-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "crop yield harvest sale price quintal agriculture calculator",
-    "description": ""
   },
   {
     "name": "Crop Yield per Hectare Calculator",
@@ -9637,13 +9595,6 @@
     "category": "Home & Garden",
     "keywords": "firewood cord volume calculator",
     "description": "Stack volume in cords and cubic metres."
-  },
-  {
-    "name": "First Job Salary Calculator",
-    "url": "/calculators/first-job-salary-calculator.html",
-    "category": "Career & Salary Planning",
-    "keywords": "first job fresher salary in hand take home salary calculator",
-    "description": ""
   },
   {
     "name": "Fiscal Deficit Calculator",
@@ -13542,13 +13493,6 @@
     "description": "Free Jewellery Making Material Cost with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Job Change Take-home Salary Calculator",
-    "url": "/calculators/job-change-take-home-salary-calculator.html",
-    "category": "Career & Salary Planning",
-    "keywords": "job change new offer salary take home in hand CTC calculator",
-    "description": ""
-  },
-  {
     "name": "Job Offer Compare Calculator",
     "url": "/calculators/job-offer-compare-inr.html",
     "category": "Business",
@@ -13841,13 +13785,6 @@
     "category": "Agriculture & Rural Finance",
     "keywords": "kisan credit card kcc interest calculator estimate the simple interest on a kisan credit card withdrawal for the days it stays outstanding with an optional interest subvention",
     "description": "Estimate the simple interest on a Kisan Credit Card withdrawal for the days it stays outstanding, with an optional interest subvention."
-  },
-  {
-    "name": "Kisan Credit Card Interest Calculator",
-    "url": "/calculators/kcc-interest-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "kisan credit card KCC interest calculator farmer loan interest",
-    "description": ""
   },
   {
     "name": "Kisan Vikas Patra Calculator",
@@ -14695,13 +14632,6 @@
     "category": "CONVERSION",
     "keywords": "liters to pounds calculator",
     "description": "Liters to Pounds Calculator — requested calculator in the Friendly Calculator directory."
-  },
-  {
-    "name": "Livestock Cost & Profit Calculator",
-    "url": "/calculators/livestock-cost-profit-calculator.html",
-    "category": "Agriculture & Rural Finance",
-    "keywords": "livestock dairy animal husbandry cost profit milk feed veterinary calculator",
-    "description": ""
   },
   {
     "name": "Livestock Feed Ration Calculator",
@@ -16986,13 +16916,6 @@
     "description": "Free Mowing Fuel Use with formula, worked example and instant in-browser results."
   },
   {
-    "name": "MP Ladli Behna Eligibility Checker",
-    "url": "/calculators/mp-ladli-behna-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "Madhya Pradesh MP Ladli Behna scheme eligibility checker",
-    "description": ""
-  },
-  {
     "name": "MPa Conversion",
     "url": "/calculators/mpa-conversion.html",
     "category": "CONVERSION",
@@ -17054,13 +16977,6 @@
     "category": "Construction & DIY",
     "keywords": "mud plaster area calculator",
     "description": "Free Mud Plaster Area with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "MUDRA Loan Category & EMI Calculator",
-    "url": "/calculators/mudra-loan-category-emi-calculator.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "MUDRA PMMY loan category EMI calculator Shishu Kishore Tarun",
-    "description": ""
   },
   {
     "name": "Mulch Bags Needed Calculator",
@@ -18981,13 +18897,6 @@
     "description": "Measure progress toward a numeric target and calculate the amount remaining."
   },
   {
-    "name": "Percent Yield Calculator",
-    "url": "/calculators/percent-yield-calculator.html",
-    "category": "Biology & Chemistry",
-    "keywords": "percent yield calculator actual yield theoretical yield reaction efficiency chemistry",
-    "description": "Calculate reaction percent yield from actual product yield and theoretical product yield."
-  },
-  {
     "name": "Percentage Calculator",
     "url": "/calculators/percentage-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -19685,20 +19594,6 @@
     "category": "CONSTRUCTION",
     "keywords": "plywood calculator",
     "description": "Plywood Calculator — requested calculator in the Friendly Calculator directory."
-  },
-  {
-    "name": "PM-KISAN Eligibility Checker",
-    "url": "/calculators/pm-kisan-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "PM Kisan eligibility beneficiary checker farmer scheme",
-    "description": ""
-  },
-  {
-    "name": "PMAY Eligibility Checker",
-    "url": "/calculators/pmay-eligibility-checker.html",
-    "category": "Government Schemes & Eligibility",
-    "keywords": "PMAY urban rural housing eligibility checker",
-    "description": ""
   },
   {
     "name": "PMAY Income Eligibility Check Calculator",
