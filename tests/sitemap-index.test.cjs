@@ -38,3 +38,11 @@ test('locale sitemap generator preserves the newsroom sitemap in the top-level i
   assert.ok(generator.includes("length !== 6"), 'Generator must validate all six top-level sitemap entries');
   assert.ok(generator.includes("exactly six sitemap entries"), 'Generator error message must match the six-entry contract');
 });
+
+test('sitemap lastmod history parsers split actual Git log line endings', () => {
+  const allPagesGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  const localeGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
+  const expectedParser = 'history.split(/\\\\r?\\\\n/)';
+  assert.ok(allPagesGenerator.includes(expectedParser), 'All-pages sitemap must split Git history into real lines');
+  assert.ok(localeGenerator.includes(expectedParser), 'Locale sitemap must split Git history into real lines');
+});
