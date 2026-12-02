@@ -41,6 +41,9 @@ function targetFile(href) {
   } catch { return null; }
 }
 function main() {
+  const write = process.argv.includes('--write');
+  const check = process.argv.includes('--check');
+  if (write && check) throw new Error('Use either --write or --check, not both.');
   const files = walk(ROOT);
   const cache = new Map(files.map(file => [file, fs.readFileSync(file, 'utf8')]));
   const noindex = new Set(files.filter(file => isNoindex(cache.get(file))));
@@ -62,7 +65,7 @@ function main() {
     });
     if (nextHead !== head) {
       changed.push(file);
-      if (process.argv.includes('--write')) fs.writeFileSync(file, nextHead + html.slice(end));
+      if (write) fs.writeFileSync(file, nextHead + html.slice(end));
     }
   }
   console.log('Noindex hreflang cleanup: ' + JSON.stringify({
@@ -72,7 +75,14 @@ function main() {
     removedFromNoindexPages,
     removedNoindexTargets
   }));
-  if (!process.argv.includes('--write')) console.log('Dry run only. No files were changed.');
+  if (check) {
+    if (changed.length) {
+      console.error('Noindex hreflang check failed: ' + changed.length + ' HTML pages still contain invalid alternate metadata.');
+      process.exitCode = 1;
+    } else {
+      console.log('Noindex hreflang check passed; no invalid alternate metadata remains.');
+    }
+  } else if (!write) console.log('Dry run only. No files were changed.');
   else if (changed.length) console.log('Updated pages: ' + changed.map(file => path.relative(ROOT, file).split(path.sep).join('/')).join(', '));
 }
 main();
