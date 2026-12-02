@@ -393,3 +393,22 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const catalogue = require('../config/language-catalogue.json');
   assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
 });
+
+
+test('Hindi basic calculator is indexable, localized, reciprocal and included in its locale sitemap', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'hi/calculators/basic-calculator.html'), 'utf8');
+  const english = fs.readFileSync(path.join(__dirname, '..', 'calculators/basic-calculator.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
+  assert.match(page, /<html lang="hi"/);
+  assert.match(page, /name="robots" content="index,follow,max-image-preview:large"/);
+  assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"/);
+  assert.match(page, /hreflang="en" href="https:\/\/friendlycalculator\.in\/calculators\/basic-calculator\.html"/);
+  assert.match(page, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"/);
+  assert.match(page, /<h1>बेसिक कैलकुलेटर<\/h1>/);
+  assert.ok(page.includes('id="f"') && page.includes('id="out"'), 'Working two-number calculator form must remain');
+  assert.ok(page.includes('हल किए गए उदाहरण') && page.includes('सूत्र और गणना की विधि'));
+  assert.ok(page.includes('अक्सर पूछे जाने वाले प्रश्न') && page.includes('"@type":"FAQPage"'));
+  assert.ok(page.includes('/hi/calculator/site-directory.html'), 'Hindi directory link must remain');
+  assert.ok(english.includes('hreflang="hi" href="https://friendlycalculator.in/hi/calculators/basic-calculator.html"'));
+  assert.ok(sitemap.includes('<loc>https://friendlycalculator.in/hi/calculators/basic-calculator.html</loc>'));
+});
