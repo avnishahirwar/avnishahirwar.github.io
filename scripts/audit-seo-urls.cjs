@@ -20,7 +20,7 @@ function collectSitemapUrls(root) {
       const value = match[1].trim();
       try {
         const parsed = new URL(value);
-        if (parsed.origin === ORIGIN) urls.push({ url: parsed.href, sitemap: name });
+        urls.push({ url: parsed.href, sitemap: name });
       } catch {
         urls.push({ url: value, sitemap: name, invalid: true });
       }
@@ -74,9 +74,9 @@ function resolveLocalPage(root, url) {
   if (relative.startsWith('..') || path.isAbsolute(relative)) return { error: 'path-outside-repository' };
   return { file, relative: relative.split(path.sep).join('/') };
 }
-function pageLocale(pathname) {
-  const first = pathname.split('/').filter(Boolean)[0] || 'en';
-  return /^[a-z]{2,3}$/i.test(first) ? first.toLowerCase() : 'en';
+function pageLocale(language) {
+  const primary = String(language || 'en').toLowerCase().split('-')[0];
+  return /^[a-z]{2,3}$/.test(primary) ? primary : 'en';
 }
 
 function auditSite(root) {
@@ -133,7 +133,7 @@ function auditSite(root) {
     const canonical = canonicalTags.length === 1 ? getAttribute(canonicalTags[0], 'href') : null;
     const description = descriptionTags.length === 1 ? getAttribute(descriptionTags[0], 'content') : null;
     const title = titleValues.length === 1 ? titleValues[0] : null;
-    const locale = pageLocale(parsed.pathname);
+    const locale = pageLocale(language);
     const noindex = isNoindex(html);
 
     if (canonicalTags.length !== 1 || !canonical) {
