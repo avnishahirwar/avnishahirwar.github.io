@@ -11,6 +11,12 @@ const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
+function assertPublishedSearchRoutesIndexed(searchIndex) {
+  const routes = searchIndex.map(item => item.url);
+  assert.equal(new Set(routes).size, routes.length, 'Search index routes must be unique');
+  const routeSet = new Set(routes);
+  assert.deepEqual(expectedSearchIndexUrls.filter(url => !routeSet.has(url)), [], 'Every published catalogue route must be searchable');
+}
 
 function localFile(url, baseFile = 'index.html') {
   const parsed = new URL(url, 'https://friendlycalculator.in/' + baseFile);
@@ -303,7 +309,7 @@ test('About page catalogue matches every canonical published calculator page', (
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const unifiedCatalogue = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
   assert.ok(about.includes('Available calculators (' + unifiedCatalogue.total.toLocaleString('en-US') + ' tools)'));
-  assert.ok(about.includes(unifiedCatalogue.total.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogue.total.toLocaleString('en-US') + ' catalogue pages total'));
   const linkedPages = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(m => m[1]).filter(url => unifiedCatalogue.entries.some(entry => entry.url === url)).sort();
   assert.deepEqual(linkedPages, unifiedCatalogue.entries.map(entry => entry.url).sort());
   assert.doesNotMatch(about, /<ol[^>]+start=/i);
@@ -390,7 +396,7 @@ test('SIP and BMI calls to action point to on-page calculator targets', () => {
 
 test('GST calculator links to the current core catalogue count', () => {
   const gst = fs.readFileSync(path.join(root, 'calculators/gst-calculator.html'), 'utf8');
-  assert.ok(gst.includes('Explore all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculators on Friendly Calculator.'));
+  assert.ok(gst.includes('Explore all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' calculators on Friendly Calculator.'));
   assert.doesNotMatch(gst, /Explore all 303 calculators/);
 });
 
@@ -885,8 +891,8 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const navCategoryCount = (nav.match(/<a href="\/calculator\/site-directory\.html#/g) || []).length;
   const navCalculatorTotal = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0);
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
-  assert.equal(searchIndex.length, expectedSearchIndexLength);
-  assert.deepEqual(searchUrls, expectedSearchIndexUrls);
+  assertPublishedSearchRoutesIndexed(searchIndex);
+  assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
   assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
   // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
@@ -904,9 +910,9 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const globalHeader = shell.slice(shell.indexOf('const links=['), shell.indexOf('const languageControl='));
   assert.doesNotMatch(globalHeader, /nav\.search|Search Calculator/);
   assert.match(directory, /id="siteSearch"/);
-  assert.ok(directory.includes('This searchable directory includes all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
-  assert.match(directory, new RegExp('Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' catalog calculators'));
-  assert.ok(directory.includes('Showing all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' catalog calculators'));
+  assert.ok(directory.includes('This searchable directory includes all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
+  assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
+  assert.ok(directory.includes('Showing all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
@@ -936,7 +942,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(searchIndex.some(item => item.url === '/calculators/bigha-to-sq-ft-calculator.html'));
   assert.ok(directory.includes('/calculator/agriculture-calculators.html'));
   assert.ok(sitemap.includes('/calculator/agriculture-calculators.html'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
   assert.doesNotMatch(homepage + directory, /186 calculators|186 calculator tools|Search 186 calculators|Showing all 186 calculators|198 calculators|198 calculator tools/);
 });
 
@@ -1547,7 +1553,7 @@ test('directory category links use visible accessible names and readable search 
 test('homepage search runtime validates the complete sitemap-backed deferred catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
-  assert.equal(searchIndex.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(searchIndex);
   assert.deepEqual([...new Set(searchIndex.map(item => item.url))].sort(), expectedSearchIndexUrls);
   assert.match(homepage, /!Array\.isArray\(items\)/);
   assert.match(homepage, /items\.filter\(x=>x&&typeof x\.name==='string'&&typeof x\.url==='string'/);
@@ -1578,8 +1584,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal(categoryLinks.length, 20, 'All 20 category cards must link to the full directory');
   assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
 
-  assert.equal(searchIndex.length, expectedSearchIndexLength);
-  assert.equal(new Set(searchIndex.map(item => item.url)).size, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
     const internationalSearchUrls = new Set([
       '/international/vat-calculator.html',
@@ -1762,7 +1767,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
   assert.match(about, /href="\/calculators\/net-worth-calculator\.html"/);
   assert.match(finance, /href="\/calculators\/net-worth-calculator\.html"/);
   assert.ok(searchIndex.some(item => item.url === '/calculators/net-worth-calculator.html'));
-  assert.equal(searchIndex.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(searchIndex);
 
   const result = calculator.calculateNetWorth({
     cash: 25000, investments: 50000, otherAssets: 10000,
@@ -1806,7 +1811,7 @@ test('five new informational calculators are indexed, discoverable and use bound
     assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
     assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
   }
-  assert.equal(searchIndex.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
 });
 
@@ -1854,7 +1859,7 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
 });
 
 test('ten chemistry batch 03 calculators are present in pages, search and directory', () => {
@@ -1885,9 +1890,9 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('ten chemistry batch 04 calculators are present in pages, search and directory', () => {
@@ -1918,9 +1923,9 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('ten chemistry batch 05 calculators are present in pages, search and directory', () => {
@@ -1951,9 +1956,9 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('ten chemistry batch 06 calculators are present in pages, search and directory', () => {
@@ -1984,9 +1989,9 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('ten chemistry batch 07 calculators are present in pages, search and directory', () => {
@@ -2017,9 +2022,9 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('ten chemistry batch 08 calculators are present in pages, search and directory', () => {
@@ -2050,9 +2055,9 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('ten chemistry batch 09 calculators are present in pages, search and directory', () => {
@@ -2083,9 +2088,9 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 test('seven chemistry batch 10 calculators are present in pages, search and directory', () => {
@@ -2113,9 +2118,9 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     assert.ok(about.includes('href="' + route + '"'));
     assert.ok(index.some(item => item.url === route));
   }
-  assert.equal(index.length, expectedSearchIndexLength);
+  assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
-  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 
@@ -2125,9 +2130,9 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
  for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
- assert.equal(index.length, expectedSearchIndexLength);
+ assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
- assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' public calculators'));
+ assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
 
