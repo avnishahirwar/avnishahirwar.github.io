@@ -1497,8 +1497,8 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
   }
   for (const locale of ['en', 'hi']) {
     const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assertLocaleIndexingPolicy(en, 'https://friendlycalculator.in/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'English aspect-ratio calculator');
-  assertLocaleIndexingPolicy(hi, 'https://friendlycalculator.in/hi/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'Hindi aspect-ratio calculator');
+    const url = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/bigha-to-sq-ft-calculator.html';
+    assertLocaleIndexingPolicy(html, url, ['en','hi','bn','ta'], locale + ' Bigha calculator');
   }
 });
 
@@ -1518,10 +1518,8 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
-  for (const html of [en, hi]) {
-    assertLocaleIndexingPolicy(en, 'https://friendlycalculator.in/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'English aspect-ratio calculator');
+  assertLocaleIndexingPolicy(en, 'https://friendlycalculator.in/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'English aspect-ratio calculator');
   assertLocaleIndexingPolicy(hi, 'https://friendlycalculator.in/hi/calculators/aspect-ratio-calculator.html', ['en','hi','bn','ta'], 'Hindi aspect-ratio calculator');
-  }
 });
 
 
