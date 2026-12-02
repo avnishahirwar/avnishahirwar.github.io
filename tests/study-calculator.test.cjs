@@ -19,7 +19,7 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   assert.ok(expectedSearchIndexUrls.every(url => combinedRoutes.includes(url)), 'Every published route must remain searchable');
   assert.ok(combinedIndex.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
   assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
-  assert.ok(home.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
+  assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
   assert.match(page, /name="robots" content="index,follow/);
   assert.match(page, /rel="canonical"/);
