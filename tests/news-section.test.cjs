@@ -46,6 +46,10 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   const hub = readArticle('index.html');
   assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
   assert.ok(hub.includes('<h1>Friendly Calculator News</h1>'));
+  assert.ok(hub.includes('id="newsroom-scope-heading"'));
+  assert.ok(hub.includes('AI-assisted tools may help with drafting or technical checks'));
+  assert.ok(hub.includes('Material corrections are reviewed'));
+  assert.ok(hub.includes('href="/calculator/ethics-policy.html">editorial ethics policy</a>'));
   assert.ok(hub.includes('<meta property="og:locale" content="en_IN">'));
   assert.ok(hub.includes('<meta property="og:image:type" content="image/png">'));
   assert.ok(hub.includes('<meta property="og:image:width" content="1200">'));
