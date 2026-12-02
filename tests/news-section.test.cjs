@@ -60,6 +60,9 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('id="newsSearch"'));
   assert.ok(hub.includes('id="newsCategory"'));
   assert.ok(hub.includes('applyFilters'));
+  assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel'));
+  assert.ok(hub.includes('html[data-fc-theme="dark"] .no-results'));
+  assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel input'));
   assert.ok(hub.includes('data-filter="national"'));
   assert.ok(hub.includes('data-filter="international"'));
   assert.ok(hub.includes("link.addEventListener('click'"));
@@ -188,11 +191,25 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     assert.ok(html.includes('Published 2 December 2026'));
     assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
     assert.ok(html.includes(item.marker), item.file + ' must explain its calculation');
+    if (item.file === GUIDES[0]) {
+      assert.ok(html.includes('interest rate as a decimal'));
+      assert.ok(html.includes('0.12'));
+      assert.ok(html.includes('500000'));
+      assert.ok(html.includes('36</strong> months'));
+    }
+    if (item.file === GUIDES[2]) {
+      assert.ok(html.includes('X is what % of Y?'));
+      assert.ok(html.includes('Part (X)'));
+      assert.ok(html.includes('Whole (Y)'));
+      assert.ok(html.includes('Part (X) = 432'));
+      assert.ok(html.includes('Whole (Y) = 500'));
+    }
     assert.ok(html.includes(item.tool), item.file + ' must link to the matching existing calculator');
     const slug = item.file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
     assert.ok(html.includes('"image":["' + imageUrl + '"]'), item.file + ' must declare the matching evergreen image');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
+    assert.ok(html.includes('html[data-fc-theme="dark"] .callout'), item.file + ' must keep callouts readable in dark mode');
     assert.ok(html.includes('/calculator/editorial-policy.html'));
     assert.ok(html.includes('/assets/site-shell.js'));
   }
