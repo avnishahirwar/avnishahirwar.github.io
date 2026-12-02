@@ -1,11 +1,15 @@
 name: Prune invalid noindex hreflang metadata
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   push:
     branches: [fix/site-health-index-policy-tests]
     paths:
       - 'scripts/prune-noindex-hreflang.cjs'
       - 'scripts/add-hreflang-reciprocals.cjs'
+      - 'scripts/repair-public-social-metadata.cjs'
       - '**/*.html'
       - '.github/workflows/prune-noindex-hreflang.yml'
 
@@ -18,6 +22,7 @@ concurrency:
 
 jobs:
   cleanup:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
