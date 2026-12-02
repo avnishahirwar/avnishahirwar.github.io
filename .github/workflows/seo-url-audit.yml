@@ -39,6 +39,10 @@ jobs:
           node-version: 22
       - name: Check audit script syntax
         run: node --check scripts/audit-seo-urls.cjs
+      - name: Generate current canonical all-pages sitemap set
+        run: |
+          node scripts/generate-sitemaps.cjs
+          node scripts/generate-locale-sitemaps.cjs
       - name: Run all-page SEO URL audit regression tests
         run: node --test tests/audit-seo-urls.test.cjs
       - name: Run all-sitemap-page metadata and URL audit
