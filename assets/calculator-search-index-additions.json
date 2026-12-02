@@ -5745,5 +5745,68 @@
     "category": "Converters, Data & Technology",
     "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
     "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
+  },
+  {
+    "name": "Small-Catchment Stormwater Peak Flow Calculator",
+    "url": "/calculators/stormwater-peak-flow-rational-method-calculator.html",
+    "category": "GEOMETRY & CONSTRUCTION",
+    "keywords": "small catchment stormwater peak flow rational method runoff discharge rainfall intensity runoff coefficient hectares acres",
+    "description": "Estimate preliminary peak runoff for a small catchment with the Rational Method using SI or customary units."
+  },
+  {
+    "name": "Crop Irrigation Interval Scheduler",
+    "url": "/calculators/crop-irrigation-interval-scheduler.html",
+    "category": "AGRICULTURE & FARMING",
+    "keywords": "crop irrigation interval scheduler irrigation applications net depth gross depth efficiency seasonal water requirement",
+    "description": "Estimate irrigation application count and interval from seasonal net need, net event depth, field efficiency and the planning period."
+  },
+  {
+    "name": "Battery Storage Round-Trip Efficiency Calculator",
+    "url": "/calculators/battery-storage-round-trip-efficiency-calculator.html",
+    "category": "ENERGY & SUSTAINABILITY",
+    "keywords": "battery storage round trip efficiency energy charged discharged energy storage system performance",
+    "description": "Calculate measured battery storage round-trip efficiency from charged and discharged energy on a consistent measurement boundary."
+  },
+  {
+    "name": "Airline Passenger Load Factor Calculator",
+    "url": "/calculators/airline-passenger-load-factor-calculator.html",
+    "category": "TRAVEL & TRANSPORTATION",
+    "keywords": "airline passenger load factor passenger kilometres RPK available seat kilometres ASK air transport utilization",
+    "description": "Calculate airline passenger load factor from passenger-kilometres (RPK) and available seat-kilometres (ASK) for the same scope and period."
+  },
+  {
+    "name": "Health Workforce Density Calculator",
+    "url": "/calculators/health-workforce-density-calculator.html",
+    "category": "HEALTH & FAMILY",
+    "keywords": "health workforce density health worker population ratio doctors nurses health personnel per 1000 per 10000 public health indicator",
+    "description": "Normalize a selected health workforce cadre by population for transparent public-health and planning comparisons."
+  },
+  {
+    "name": "ECTS Credit Workload Estimator",
+    "url": "/calculators/ects-credit-workload-estimator.html",
+    "category": "EDUCATION & ACADEMIC TOOLS",
+    "keywords": "ECTS credit workload estimator student hours European Credit Transfer Accumulation System study workload",
+    "description": "Estimate the typical student workload range from ECTS credits using the European Commission’s 25–30 hour range."
+  },
+  {
+    "name": "Claims Triangle Chain-Ladder Reserve Estimator",
+    "url": "/calculators/claims-triangle-chain-ladder-reserve-calculator.html",
+    "category": "INSURANCE & PROTECTION",
+    "keywords": "claims triangle chain ladder reserve estimator cumulative claims development factors actuarial reserving insurance",
+    "description": "Estimate unpaid claims under a volume-weighted chain-ladder method from a cumulative claims-development triangle."
+  },
+  {
+    "name": "Retail Inventory Shrink Rate Calculator",
+    "url": "/calculators/retail-inventory-shrink-rate-calculator.html",
+    "category": "BUSINESS, SALES & OPERATIONS",
+    "keywords": "retail inventory shrink rate inventory loss sales shrinkage stock loss business operations",
+    "description": "Estimate retail inventory shrink as loss divided by sales for the same accounting period."
+  },
+  {
+    "name": "Basel Leverage Ratio Calculator",
+    "url": "/calculators/basel-leverage-ratio-calculator.html",
+    "category": "BANKING & FINANCIAL INSTITUTIONS",
+    "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
+    "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
   }
 ]

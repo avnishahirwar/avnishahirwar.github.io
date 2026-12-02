@@ -196,17 +196,20 @@ function build() {
   return {html, routes, categories, allLinks};
 }
 function main() {
-  const {html, routes, categories, allLinks} = build();
+  const {html: generatedHtml, routes, categories, allLinks} = build();
+  const {catalogueStats, updateDirectoryCounters} = require('./sync-calculator-counts.cjs');
+  const catalogue = catalogueStats();
+  const html = updateDirectoryCounters(generatedHtml, catalogue.total, catalogue.entries);
   if (process.argv.includes('--check')) {
     const current = fs.existsSync(TARGET) ? fs.readFileSync(TARGET, 'utf8') : '';
     if (current !== html) {
       console.error('site-directory.html is out of date. Run: node scripts/build-site-directory.cjs');
       process.exit(1);
     }
-    console.log('site-directory.html is current: ' + routes.length.toLocaleString('en-US') + ' unique calculators across ' + categories.length + ' categories (' + allLinks + ' category links).');
+    console.log('site-directory.html is current: ' + catalogue.total.toLocaleString('en-US') + ' catalogue calculators total; ' + routes.length.toLocaleString('en-US') + ' sitemap-backed links across ' + categories.length + ' categories (' + allLinks + ' category links).');
     return;
   }
   fs.writeFileSync(TARGET, html);
-  console.log('site-directory.html rebuilt with ' + routes.length.toLocaleString('en-US') + ' unique calculators across ' + categories.length + ' categories (' + allLinks + ' category links).');
+  console.log('site-directory.html rebuilt with ' + catalogue.total.toLocaleString('en-US') + ' catalogue calculators total; ' + routes.length.toLocaleString('en-US') + ' sitemap-backed links across ' + categories.length + ' categories (' + allLinks + ' category links).');
 }
 main();

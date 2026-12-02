@@ -192,7 +192,6 @@
         "/calculators/50-30-20-rule-calculator.html",
         "/calculators/529-calculator.html",
         "/calculators/70-20-10-rule-money-calculator.html",
-        "/calculators/absence-percentage-calculator.html",
         "/calculators/accounting-profit-calculator.html",
         "/calculators/accrual-ratio-calculator.html",
         "/calculators/actual-cash-value-calculator.html",
@@ -3135,7 +3134,8 @@
       "description": "Compare job offers and estimate first-job in-hand pay. 2 tools",
       "urls": [
         "/calculators/job-change-take-home-salary-calculator.html",
-        "/calculators/first-job-salary-calculator.html"
+        "/calculators/first-job-salary-calculator.html",
+        "/calculators/absence-percentage-calculator.html"
       ]
     },
     {
