@@ -64,4 +64,7 @@
   <url><loc>https://friendlycalculator.in/hi/index.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/methodology.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/schema/_homepage.html</loc></url>
+  <url>
+    <loc>https://friendlycalculator.in/hi/calculators/basic-calculator.html</loc>
+  </url>
 </urlset>
