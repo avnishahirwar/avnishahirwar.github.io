@@ -400,8 +400,8 @@ test('Hindi homepage keeps primary actions and category navigation inside the Hi
   const home = fs.readFileSync(homePath, 'utf8');
   assert.match(home, /<html lang="hi">/);
   assert.match(home, /<meta charset="utf-8">/i, 'Hindi page must declare UTF-8');
-  assert.match(home, /[\\u0900-\\u097F]/, 'Hindi page must contain Devanagari text');
-  assert.ok(!home.includes('\\uFFFD'), 'Hindi page must not contain UTF-8 replacement characters');
+  assert.ok(home.includes('फ्रेंडली'), 'Hindi page must contain Devanagari text');
+  assert.ok(!home.includes(String.fromCharCode(0xfffd)), 'Hindi page must not contain UTF-8 replacement characters');
   assert.ok(home.includes('href="/assets/site-shell.css"'), 'Shared design stylesheet must remain attached');
   assert.ok(home.includes('@media(max-width:720px)'), 'Responsive mobile layout must remain available');
   assert.match(home, /<meta name="robots" content="index,follow,max-image-preview:large">/);
