@@ -43,7 +43,6 @@ jobs:
               print('FIELD_SAMPLE', field)
               for item in [x for x in findings if x.get('field') == field][:12]:
                   print(item.get('path'), '|', item.get('severity'), '|', item.get('detail'))
-          PY
           missing=[x for x in findings if x.get('field')=='hreflang' and 'Alternate target absent' in x.get('detail','')]
           locale_counts=collections.Counter((__import__('urllib.parse',fromlist=['urlparse']).urlparse(re.search(r'https?://[^ ]+',x['detail']).group(0)).path.strip('/').split('/') or [''])[0] for x in missing if re.search(r'https?://[^ ]+',x.get('detail','')))
           print('MISSING_HREFLANG_TARGETS_BY_LOCALE', dict(locale_counts))
@@ -75,6 +74,7 @@ jobs:
               if desc: desc_groups[desc.casefold()].append(rel)
           print('DUPLICATE_TITLE_GROUPS', [(k,v) for k,v in title_groups.items() if len(v)>1][:35])
           print('DUPLICATE_DESCRIPTION_GROUPS', [(k,v) for k,v in desc_groups.items() if len(v)>1][:25])
+          PY
       - name: Upload complete SEO audit report
         if: always()
         uses: actions/upload-artifact@v4
