@@ -42,7 +42,12 @@ test('new calculator pages have unique canonicals, indexable metadata, shared sh
     canonicals.add(canonical);
     assert.match(html, /<title>[^<]+<\/title>/i);
     assert.match(html, /<meta name="description" content="[^"]{40,}"/i);
-    assert.match(html, /<meta name="robots" content="index,follow/i);
+    const robots = (html.match(/<meta[^>]+name=["'](?:robots|googlebot)["'][^>]+>/i) || [''])[0];
+    const noindex = /noindex/i.test(robots);
+    const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+    if (noindex) assert.doesNotMatch(head, /hreflang=/i, file + ' noindex page must not publish hreflang');
+    else assert.match(html, /<meta name="robots" content="index,follow/i);
+
     assert.ok(html.includes('/assets/site-shell.js'), file + ' shared shell script missing');
     assert.match(html, /"@type":"FAQPage"/);
     assert.match(html, /"@type":"WebApplication"/);

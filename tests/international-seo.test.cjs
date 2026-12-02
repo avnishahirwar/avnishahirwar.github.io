@@ -17,7 +17,7 @@ function walk(dir,files=[]){
 function headOf(html){const i=html.toLowerCase().indexOf('</head>');return i<0?html:html.slice(0,i);}
 function langOf(html,file){
  const m=headOf(html).match(/<html\b[^>]*\blang=["']([^"']+)["']/i);
- if(m)return m[1].toLowerCase();
+ if(m)return m[1].toLowerCase().split('-')[0];
  const first=path.relative(root,file).split(path.sep)[0];
  return ['hi','de','es','fr','pt','ar','id','bn','ta','ja','ru'].includes(first)?first:'en';
 }
