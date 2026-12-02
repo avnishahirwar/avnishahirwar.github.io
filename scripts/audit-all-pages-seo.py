@@ -211,7 +211,12 @@ def main():
         words_text = re.sub(r"<[^>]+>", " ", words_text)
         word_count = len(re.findall(r"\b[\w'-]+\b", html.unescape(words_text), re.UNICODE))
         schemas = jsonld_types(document)
-        default_url = ORIGIN + ("/" if relative == "index.html" else "/" + relative)
+        if relative == "index.html":
+            default_url = ORIGIN + "/"
+        elif relative.endswith("/index.html"):
+            default_url = ORIGIN + "/" + relative[:-len("index.html")]
+        else:
+            default_url = ORIGIN + "/" + relative
         canonical_to_file[canonical or default_url] = path
         canonical_owner[canonical or default_url].append(relative)
         if not noindex and title:
