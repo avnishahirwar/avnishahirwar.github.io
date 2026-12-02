@@ -14,9 +14,10 @@ const INDEX = path.join(ROOT, 'assets', 'calculator-search-index.json');
 const ADDITIONS = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
 const CHECK = process.argv.includes('--check');
 
-// These newly generated rural and chemistry pages are deliberately noindex
-// until their content-quality review is complete. Keep their HTML routes intact,
-// but exclude them from on-site search as well as the XML sitemap/catalogue.
+// Rural quality-review pages and the Investment Calculator are deliberately
+// excluded from on-site search until their content review is complete. Safe
+// chemistry calculators remain searchable even while noindex; all HTML pages
+// stay intact and sitemap/catalogue policy is handled separately.
 const SEARCH_EXCLUDED_URLS = new Set([
   '/calculators/crop-cost-profit-calculator.html',
   '/calculators/kcc-interest-calculator.html',
@@ -30,9 +31,7 @@ const SEARCH_EXCLUDED_URLS = new Set([
   '/calculators/mp-ladli-behna-eligibility-checker.html',
   '/calculators/job-change-take-home-salary-calculator.html',
   '/calculators/first-job-salary-calculator.html',
-  '/calculators/atom-calculator.html',
-  '/calculators/chemical-equation-balancer.html',
-  '/calculators/percent-yield-calculator.html'
+  '/calculators/investment-calculator.html'
 ]);
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
