@@ -46,6 +46,20 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   const hub = readArticle('index.html');
   assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
   assert.ok(hub.includes('<h1>Friendly Calculator News</h1>'));
+  assert.ok(hub.includes('<meta property="og:locale" content="en_IN">'));
+  assert.ok(hub.includes('<meta property="og:image:type" content="image/png">'));
+  assert.ok(hub.includes('<meta property="og:image:width" content="1200">'));
+  assert.ok(hub.includes('<meta property="og:image:height" content="630">'));
+  const collectionScripts = [...hub.matchAll(/<script\\b[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const collectionSchemas = collectionScripts.map((item) => JSON.parse(item[1]));
+  const collectionPage = collectionSchemas.find((item) => item['@type'] === 'CollectionPage');
+  const breadcrumbs = collectionSchemas.find((item) => item['@type'] === 'BreadcrumbList');
+  assert.ok(collectionPage?.primaryImageOfPage?.url === 'https://friendlycalculator.in/og-friendly-calculator.png');
+  assert.equal(collectionPage?.primaryImageOfPage?.width, 1200);
+  assert.equal(collectionPage?.primaryImageOfPage?.height, 630);
+  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 10);
+  assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
+  assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
   for (const category of ['National', 'India', 'International', 'Global', 'Calculator &amp; Tools', 'Finance &amp; Tax', 'Education &amp; Results', 'Everyday Utilities']) {
     assert.ok(hub.includes(category), 'News hub should expose the ' + category + ' category');
   }
