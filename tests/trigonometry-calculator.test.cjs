@@ -32,10 +32,15 @@ test('right-triangle solver validates acute angles and calculates both legs', ()
   assert.match(page, /a<=0\|\|a>=90/);
 });
 
-test('trigonometry calculator is discoverable in directory and search index', () => {
-  assert.match(directory, /href="\/calculators\/trig-calculator\.html"[^>]*><strong>Trigonometry Calculator<\/strong>/);
+test('trigonometry calculator remains searchable while noindex and excluded from indexable listings', () => {
+  const head = page.slice(0, page.toLowerCase().indexOf('</head>'));
+  assert.match(head, /name="robots" content="noindex,follow/);
+  assert.doesNotMatch(head, /hreflang=/i);
+  assert.doesNotMatch(directory, /href="\/calculators\/trig-calculator\.html"/);
   const entry = searchIndex.find(item => item.url === '/calculators/trig-calculator.html');
-  assert.ok(entry);
+  assert.ok(entry, 'The calculator remains discoverable in on-site search');
   assert.equal(entry.name, 'Trigonometry Calculator');
   assert.match(entry.keywords, /sine cosine tangent/);
-});
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.ok(!sitemap.includes('https://friendlycalculator.in/calculators/trig-calculator.html'));
+});;
