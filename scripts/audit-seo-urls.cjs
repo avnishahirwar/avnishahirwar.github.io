@@ -10,19 +10,60 @@ const ORIGIN = 'https://friendlycalculator.in';
 function readText(file) {
   try { return fs.readFileSync(file, 'utf8'); } catch { return null; }
 }
+function sitemapFileFromUrl(root, value) {
+  try {
+    const parsed = new URL(value);
+    if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) return null;
+    const pathname = decodeURIComponent(parsed.pathname).replace(/^\\/+/, '');
+    if (!pathname) return null;
+    const absolute = path.resolve(root, pathname);
+    const relative = path.relative(root, absolute);
+    if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) return null;
+    return relative.split(path.sep).join('/');
+  } catch {
+    return null;
+  }
+}
+
 function collectSitemapUrls(root) {
-  const files = fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name));
+  const indexPath = path.join(root, 'sitemap-index.xml');
+  const initial = fs.existsSync(indexPath)
+    ? ['sitemap-index.xml']
+    : fs.readdirSync(root).filter(name => /^sitemap.*\\.xml$/i.test(name)).sort();
+  const queue = [...initial];
+  const visited = new Set();
   const urls = [];
-  for (const name of files) {
-    const xml = readText(path.join(root, name));
-    if (!xml || !/<urlset\b/i.test(xml)) continue;
-    for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
+
+  while (queue.length) {
+    const sitemap = queue.shift();
+    if (visited.has(sitemap)) continue;
+    visited.add(sitemap);
+    const xml = readText(path.join(root, sitemap));
+    if (!xml) {
+      urls.push({ url: ORIGIN + '/' + sitemap, sitemap, invalid: true });
+      continue;
+    }
+
+    if (/<sitemapindex\\b/i.test(xml)) {
+      for (const match of xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)) {
+        const value = match[1].trim();
+        const child = sitemapFileFromUrl(root, value);
+        if (!child) {
+          urls.push({ url: value, sitemap, invalid: true });
+          continue;
+        }
+        queue.push(child);
+      }
+      continue;
+    }
+
+    if (!/<urlset\\b/i.test(xml)) continue;
+    for (const match of xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)) {
       const value = match[1].trim();
       try {
-        const parsed = new URL(value);
-        urls.push({ url: parsed.href, sitemap: name });
+        urls.push({ url: new URL(value).href, sitemap });
       } catch {
-        urls.push({ url: value, sitemap: name, invalid: true });
+        urls.push({ url: value, sitemap, invalid: true });
       }
     }
   }
