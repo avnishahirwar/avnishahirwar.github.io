@@ -32,7 +32,7 @@ test('News hub has one canonical route and links each dedicated article', () => 
 
 test('News articles expose matching visible headlines, bylines, timestamps and NewsArticle metadata', () => {
   const articles = [
-    'rbi-daily-crr-maintenance-90-percent-december-2026.html',
+  assert.ok(xml.includes('<loc>https://friendlycalculator.in/news/rbi-daily-crr-maintenance-90-percent-december-2026.html</loc>'));
     'upi-merchant-fee-framework-explained.html',
     'income-tax-act-2025-what-changed.html',
   ];
@@ -51,12 +51,12 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.ok(html.includes('By Avnish Ahirwar'));
     assert.ok(html.includes('datetime="' + article.datePublished + '"'));
     assert.ok(html.includes(article.headline), file + ' visible headline should match structured data');
-    assert.match(html, /https:\/\/www\.(?:pib\.gov\.in|incometaxindia\.gov\.in)\//);
+    assert.ok(html.includes('https://rbi.org.in/') || html.includes('https://www.pib.gov.in/') || html.includes('https://www.incometaxindia.gov.in/'), file + ' must cite an official primary source');
   }
 });
 
 test('News sitemap includes only valid NewsArticle URLs published within the last 48 hours', () => {
-  const now = new Date('2026-12-02T00:45:00Z');
+  const now = new Date('2026-12-02T00:50:00Z');
   const { xml, entries } = buildNewsSitemap({ root: ROOT, now });
   assert.equal(entries.length, 3);
   assert.match(xml, /xmlns:news="http:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/);
@@ -64,6 +64,7 @@ test('News sitemap includes only valid NewsArticle URLs published within the las
   assert.match(xml, /<news:language>en<\/news:language>/);
   assert.match(xml, /<news:publication_date>2026-12-02T06:06:00\+05:30<\/news:publication_date>/);
   assert.match(xml, /<news:title>RBI Cuts Daily CRR Maintenance Floor to 90% From 1 December/);
+  assert.ok(xml.includes('<news:publication_date>2026-12-02T06:18:03+05:30</news:publication_date>'));
   assert.match(xml, /<loc>https:\\/\\/friendlycalculator\\.in\\/news\\/rbi-daily-crr-maintenance-90-percent-december-2026\\.html<\\/loc>/);
   assert.match(xml, /<news:title>UPI Merchant Fees Explained:/);
   assert.match(xml, /<loc>https:\/\/friendlycalculator\.in\/news\/upi-merchant-fee-framework-explained\.html<\/loc>/);
