@@ -17,8 +17,8 @@ for f, t in first.items():
     if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', head, re.I): continue
     m = re.search(r'<title>(.*?)</title>', head, re.S); d = re.search(r'<meta name="description" content="(.*?)"', head, re.S)
     if not m or not d: continue
-    title = re.sub(r'\s*\|\s*Friendly Calculator\s*$', '', html.unescape(m.group(1)).strip())
-    items.append((t, title, html.unescape(d.group(1)).strip(), 'https://friendlycalculator.in/' + f))
+    title = re.sub(r'\s*\|\s*Friendly Calculator\s*$', '', re.sub(r'\s+', ' ', html.unescape(m.group(1))).strip())
+    items.append((t, title, re.sub(r'\s+', ' ', html.unescape(d.group(1))).strip(), 'https://friendlycalculator.in/' + f))
 items.sort(key=lambda x: -x[0]); items = items[:N]
 rfc = lambda t: email.utils.formatdate(t, usegmt=True)
 x = ['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">','<channel>',
