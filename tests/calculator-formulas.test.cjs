@@ -801,7 +801,7 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
       const localeHtml = fs.readFileSync(new URL(page, 'file://' + __filename), 'utf8');
       return !isNoindex(localeHtml);
     });
-    const expectedAlternates = [
+    const expectedAlternates = isNoindex(html) ? [] : [
       ...indexable.map(locale => [locale, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html']),
       ['x-default', 'https://friendlycalculator.in/calculators/' + slug + '.html']
     ];
