@@ -1,0 +1,49 @@
+name: Repair reviewed schema and reciprocal hreflang issues
+
+on:
+  push:
+    branches:
+      - seo/repair-missing-public-social-metadata-20261202
+    paths:
+      - 'scripts/repair-reviewed-seo-issues.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reviewed-seo-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/repair-missing-public-social-metadata-20261202
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate repair script syntax
+        run: python3 -m py_compile scripts/repair-reviewed-seo-issues.py scripts/audit-required-seo-fields.py
+      - name: Apply reviewed additive SEO repairs
+        run: python3 scripts/repair-reviewed-seo-issues.py --write
+      - name: Add only unambiguous hreflang reciprocal links
+        run: node scripts/add-hreflang-reciprocals.cjs --write
+      - name: Verify hreflang repair is additive and complete
+        run: node --test tests/international-seo-diagnostic.test.cjs
+      - name: Re-run required SEO audit
+        run: python3 scripts/audit-required-seo-fields.py --root . --output seo-audit-report.json
+      - name: Commit page-specific schema and hreflang repairs
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html'
+          if git diff --cached --quiet; then
+            echo 'No reviewed SEO page repairs were needed.'
+            exit 0
+          fi
+          git commit -m 'SEO: add page-specific schema and reciprocal hreflang'
+          git push origin HEAD:seo/repair-missing-public-social-metadata-20261202
