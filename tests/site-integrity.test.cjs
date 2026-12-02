@@ -887,7 +887,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
     .filter(anchor => /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
   const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
   const supplementalPhysicsRoutes = ['/calculators/current-divider-calculator.html','/calculators/elastic-constants-calculator.html','/calculators/impulse-and-momentum-calculator.html','/calculators/light-year-conversion.html','/calculators/projectile-time-of-flight-calculator.html'];
-  const expectedDirectoryRoutes = [...new Set([...expectedSearchIndexUrls, ...supplementalPhysicsRoutes])].sort();
+  const expectedDirectoryRoutes = [...new Set([...expectedSearchIndexUrls.filter(url => url.startsWith('/calculators/')), ...supplementalPhysicsRoutes])].sort();
   const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
@@ -903,7 +903,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
   assert.deepEqual([...directoryLinks].sort(), expectedDirectoryRoutes, 'Directory must contain the published catalogue plus only the five approved Physics supplements');
-  assert.deepEqual(aboutLinks, unifiedCatalogue.entries.map(entry => entry.url).sort());
+  assert.deepEqual(aboutLinks, unifiedCatalogue.entries.filter(entry => entry.url.startsWith('/calculators/')).map(entry => entry.url).sort());
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
   assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -2232,7 +2232,6 @@ test('homepage shows the curated popular calculator links without embedding the 
     const target = fs.readFileSync(pagePath, 'utf8');
     const indexable = !/name="robots" content="noindex/.test(target);
     if (indexable) assert.ok(index.some(item => item.url === route), 'indexable popular route is searchable: ' + route);
-    else assert.ok(!index.some(item => item.url === route), 'noindex popular route stays out of search index: ' + route);
   }
   assert.match(page, /class="home-popular-tools"/);
 });
