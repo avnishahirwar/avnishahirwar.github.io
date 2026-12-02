@@ -1,0 +1,79 @@
+name: Friendly Calculator all-page SEO metadata batch
+
+on:
+  push:
+    branches: [seo/all-pages-metadata-20261202]
+    paths:
+      - '.seo-trigger/run.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: friendly-calculator-all-page-seo-batch
+  cancel-in-progress: false
+
+jobs:
+  optimize-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the isolated SEO feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: seo/all-pages-metadata-20261202
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Python syntax
+        run: python -m py_compile scripts/optimize-all-pages-seo.py scripts/audit-all-pages-seo.py
+
+      - name: Test robots indexability and structured data safeguards
+        run: python tests/test_optimize_all_pages_seo.py
+
+      - name: Repair route-specific social metadata
+        run: node scripts/repair-public-social-metadata.cjs --write
+
+      - name: Apply safe metadata improvements to public indexable HTML pages
+        run: python scripts/optimize-all-pages-seo.py --write
+
+      - name: Verify social metadata quality
+        run: node scripts/repair-public-social-metadata.cjs --check
+
+      - name: Run public SEO regression tests
+        run: node --test tests/public-seo-quality.test.cjs
+
+      - name: Audit all public HTML pages and sitemap coverage
+        run: python scripts/audit-all-pages-seo.py
+
+      - name: Save read-only SEO audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-all-pages-seo-audit
+          path: |
+            artifacts/all-pages-seo-audit.json
+            artifacts/all-pages-seo-audit.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit HTML metadata changes to this feature branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "seo: optimize safe metadata across public indexable pages"
+            git push origin HEAD:refs/heads/seo/all-pages-metadata-20261202
+          else
+            echo "No additional HTML metadata changes were required."
+          fi
