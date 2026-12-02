@@ -1,8 +1,8 @@
 name: Repair missing public social metadata
 
 on:
-  push:
-    branches: [seo/public-social-metadata-repair-2026-12-02]
+  pull_request:
+    branches: [main]
     paths:
       - ".github/workflows/repair-public-social-metadata.yml"
 
