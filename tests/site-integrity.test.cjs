@@ -925,13 +925,13 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchUrls = [...new Set(searchIndex.map(item => item.url))].sort();
   const sitemapCalc = [...new Set(urls.filter(url => /^https:\/\/friendlycalculator\.in\/calculators\//.test(url)).map(url => url.replace('https://friendlycalculator.in', '')))].sort();
-  const directoryLinks = new Set([...directory.matchAll(/<a\b(?=[^>]*\bclass="card")(?=[^>]*\bhref=["\'](\/calculators\/[^"\'#]+)["\'])[^>]*>/g)].map(m => m[1]));
+  const directoryLinks = new Set([...directory.matchAll(/<a\b(?=[^>]*\bclass="card")(?=[^>]*\bhref=["\']((?:\/calculators\/|\/international\/)[^"\'#]+)["\'])[^>]*>/g)].map(m => m[1]));
   const searchableCards = [...directory.matchAll(/<a\b[^>]*>/g)].map(match => match[0])
     .filter(anchor => /\bclass="card"/.test(anchor) && /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
   const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
   const supplementalPhysicsRoutes = ['/calculators/current-divider-calculator.html','/calculators/elastic-constants-calculator.html','/calculators/impulse-and-momentum-calculator.html','/calculators/light-year-conversion.html','/calculators/projectile-time-of-flight-calculator.html'];
-  const expectedDirectoryRoutes = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls, ...supplementalPhysicsRoutes])].sort();
-  const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
+  const expectedDirectoryRoutes = [...new Set([...expectedSearchIndexUrls, ...supplementalPhysicsRoutes])].sort();
+  const aboutLinks = [...about.matchAll(/<li><a href="((?:\/calculators\/|\/international\/)[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
   const navCategoryCount = (nav.match(/<a href="\/calculator\/site-directory\.html#/g) || []).length;
