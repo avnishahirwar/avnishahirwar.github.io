@@ -68,6 +68,11 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('/calculator/methodology.html'));
   assert.ok(hub.includes('/calculator/contact.html'));
   assert.ok(hub.includes('/assets/site-shell.js'));
+  assert.equal((hub.match(/class="story-image"/g) || []).length, 10, 'All 10 article cards should have thumbnails');
+  for (const file of [...ARTICLES, ...GUIDES]) {
+    const slug = file.slice(0, -5);
+    assert.ok(hub.includes('src="/news/images/' + slug + '.svg"'), 'News hub thumbnail missing for ' + slug);
+  }
 });
 
 test('News articles expose matching visible headlines, bylines, timestamps and NewsArticle metadata', () => {
@@ -83,6 +88,12 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.author?.name, 'Avnish Ahirwar');
     assert.ok(article.author?.url);
     assert.equal(article.publisher?.name, 'Friendly Calculator');
+    const slug = file.slice(0, -5);
+    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
+    assert.ok(Array.isArray(article.image) && article.image.includes(imageUrl), file + ' must declare its matching article image');
+    assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), file + ' must display its declared article image');
+    assert.ok(html.includes('og:image" content="' + imageUrl + '"'));
+    assert.ok(html.includes('twitter:image" content="' + imageUrl + '"'));
     assert.ok(article.articleSection, file + ' must identify its editorial category');
     assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
     assert.ok(html.includes('datetime="' + article.datePublished + '"'));
@@ -178,6 +189,10 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
     assert.ok(html.includes(item.marker), item.file + ' must explain its calculation');
     assert.ok(html.includes(item.tool), item.file + ' must link to the matching existing calculator');
+    const slug = item.file.slice(0, -5);
+    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
+    assert.ok(html.includes('"image":["' + imageUrl + '"]'), item.file + ' must declare the matching evergreen image');
+    assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
     assert.ok(html.includes('/calculator/editorial-policy.html'));
     assert.ok(html.includes('/assets/site-shell.js'));
   }
