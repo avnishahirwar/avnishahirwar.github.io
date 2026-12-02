@@ -40,6 +40,8 @@ test('locale sitemap index ignores unrelated paths', () => {
 test('daily workflow schedules for 05:00 IST and uses existing repository generators', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'daily.yml'), 'utf8');
   assert.ok(workflow.includes("cron: '30 23 * * *'"));
+  assert.ok(workflow.includes('push:'), 'generator changes on main trigger an immediate end-to-end run');
+  assert.ok(workflow.includes("'scripts/generate-sitemaps.cjs'"));
   assert.ok(workflow.includes('scripts/generate-sitemaps.cjs'));
   assert.ok(workflow.includes('scripts/generate-locale-sitemaps.cjs'));
   assert.ok(workflow.includes('scripts/generate-news-sitemap.cjs'));
