@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply reviewed, additive SEO fixes without removing existing page content."""
 from __future__ import annotations
-import argparse, collections, html, json, re
+import collections, html, json, re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -33,24 +33,24 @@ class Page(HTMLParser):
    if 'alternate' in rel and a.get('hreflang') and a.get('href'): self.alternates.append((a['hreflang'].lower(),a['href'].strip()))
 
 def rel_url(rel):
- p='/'+rel.replace('\\\\','/')
+ p='/'+rel.replace('\\','/')
  if p.endswith('/index.html'): p=p[:-len('index.html')]
  return ORIGIN+p
+
 def norm(url):
  p=urlparse(urljoin(ORIGIN,url)); path=p.path
  if path.endswith('/index.html'): path=path[:-len('index.html')]
  return p._replace(path=path.rstrip('/') or '/',query='',fragment='').geturl().rstrip('/')
+
 def get_page(path):
  p=Page(); p.feed(path.read_text(encoding='utf-8',errors='replace')); return p
-def attr(html_text,name):
- m=re.search(r'\\b'+re.escape(name)+r'\\s*=\\s*([\"\\\'])(.*?)\\1',html_text,re.I|re.S)
- return html.unescape(m.group(2)).strip() if m else ''
+
 def main(write=False):
  changed=0; schema_added=0; json_fixed=0; reciprocal_added=0; reciprocal_ambiguous=0
  # Fix known literal line-wrap corruption in JSON-LD and title text.
  fixes={
-  'calculators/implied-volatility-calculator.html': [('friendlycalculato\\nr.in','friendlycalculator.in')],
-  'calculators/option-greeks-calculator.html': [('Th\\neta','Theta'), ('{\\n@type','{@type')],
+  'calculators/implied-volatility-calculator.html': [('friendlycalculato\nr.in','friendlycalculator.in')],
+  'calculators/option-greeks-calculator.html': [('Th\neta','Theta'), ('{\n@type','{@type')],
  }
  for rel,replacements in fixes.items():
   path=ROOT/rel; text=path.read_text(encoding='utf-8'); updated=text
@@ -58,23 +58,23 @@ def main(write=False):
   if updated!=text:
    json_fixed += 1
    if write: path.write_text(updated,encoding='utf-8'); changed += 1
- # Add semantically appropriate WebPage/CollectionPage JSON-LD from existing page metadata.
+ # Add appropriate WebPage/CollectionPage JSON-LD using existing, page-specific metadata.
  for rel,kind in SCHEMA_PATHS.items():
   path=ROOT/rel; text=path.read_text(encoding='utf-8')
-  if re.search(r'<script\\b[^>]*type=[\"\\\']application/ld\\+json[\"\\\']',text,re.I): continue
-  title_m=re.search(r'<title\\b[^>]*>(.*?)</title>',text,re.I|re.S)
-  desc_m=re.search(r'<meta\\b(?=[^>]*\\bname=[\"\\\']description[\"\\\'])(?=[^>]*\\bcontent=[\"\\\']([^\"\\\']*)[\"\\\'])[^>]*>',text,re.I|re.S)
-  title=html.unescape(re.sub(r'\\s+',' ',title_m.group(1))).strip() if title_m else ''
+  if re.search(r'<script\b[^>]*type=["\']application/ld\+json["\']',text,re.I): continue
+  title_m=re.search(r'<title\b[^>]*>(.*?)</title>',text,re.I|re.S)
+  desc_m=re.search(r'<meta\b(?=[^>]*\bname=["\']description["\'])(?=[^>]*\bcontent=["\']([^"\']*)["\'])[^>]*>',text,re.I|re.S)
+  title=html.unescape(re.sub(r'\s+',' ',title_m.group(1))).strip() if title_m else ''
   description=html.unescape(desc_m.group(1)).strip() if desc_m else ''
-  page= get_page(path); url=page.canonical or rel_url(rel)
-  if not title or not description or not re.match(r'^https://friendlycalculator\\.in/',url): raise RuntimeError(f'Metadata not suitable for schema: {rel}')
+  page=get_page(path); url=page.canonical or rel_url(rel)
+  if not title or not description or not re.match(r'^https://friendlycalculator\.in/',url): raise RuntimeError(f'Metadata not suitable for schema: {rel}')
   data={'@context':'https://schema.org','@type':kind,'name':title,'description':description,'url':url,'isPartOf':{'@type':'WebSite','name':'Friendly Calculator','url':ORIGIN+'/'}}
-  block='\\n<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>\\n'
+  block='\n<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False,separators=(',',':'))+'</script>\n'
   if re.search(r'</head>',text,re.I):
    updated=re.sub(r'</head>',lambda m:block+m.group(0),text,count=1,flags=re.I)
    schema_added += 1
    if write: path.write_text(updated,encoding='utf-8'); changed += 1
- # Build inventory of public indexable pages.
+ # Build inventory of public indexable HTML pages.
  pages={}; url_to_rel={}
  for path in ROOT.rglob('*.html'):
   rel=path.relative_to(ROOT).as_posix()
@@ -83,7 +83,7 @@ def main(write=False):
   if 'noindex' in page.robots: continue
   url=page.canonical or rel_url(rel)
   pages[rel]=(path,page,url); url_to_rel[norm(rel_url(rel))]=rel; url_to_rel[norm(url)]=rel
- # Add reciprocal links only when one unambiguous existing indexable target points to a source page.
+ # Add reciprocal tags only when one unambiguous existing indexable target points to a source.
  proposals=collections.defaultdict(lambda: collections.defaultdict(set))
  for rel,(path,page,url) in pages.items():
   source_lang=page.lang or (rel.split('/')[0] if '/' in rel and rel.split('/')[0] in LANG_PREFIXES else 'en')
@@ -106,9 +106,10 @@ def main(write=False):
   if additions:
    text=path.read_text(encoding='utf-8')
    if re.search(r'</head>',text,re.I):
-    updated=re.sub(r'</head>',lambda m:'\\n'+'\\n'.join(additions)+'\\n'+m.group(0),text,count=1,flags=re.I)
+    updated=re.sub(r'</head>',lambda m:'\n'+'\n'.join(additions)+'\n'+m.group(0),text,count=1,flags=re.I)
     reciprocal_added += len(additions)
     if write: path.write_text(updated,encoding='utf-8'); changed += 1
  print(json.dumps({'mode':'write' if write else 'dry-run','files_changed':changed,'schema_blocks_added':schema_added,'known_json_wrap_fixes':json_fixed,'reciprocal_hreflang_links_added':reciprocal_added,'ambiguous_reciprocals_skipped':reciprocal_ambiguous},ensure_ascii=False))
+
 if __name__=='__main__':
  import sys; main('--write' in sys.argv)
