@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, '..');
 const origin = 'https://friendlycalculator.in';
 const index = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+const generator = fs.readFileSync(path.join(root, 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
 
 test('top-level sitemap index is valid and points to the canonical sitemap set', () => {
   assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
@@ -30,4 +31,10 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
+});
+
+test('locale sitemap generator preserves the newsroom sitemap in the top-level index', () => {
+  assert.match(generator, /const topLevelFiles = \[[^\]]*'sitemap-newsroom\\.xml'[^\]]*\]/);
+  assert.match(generator, /'sitemap-newsroom\\.xml'\)\)\s*\{/);
+  assert.match(generator, /match\(\/<sitemap>\/g\)\s*\|\|\s*\[\]\)\.length !== 6/);
 });
