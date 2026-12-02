@@ -43,6 +43,10 @@ The browser toolbar extension is not supported by every mobile browser. On Andro
 
 PWA availability and installation wording vary by operating system and browser. The website remains usable directly in any modern mobile browser.
 
+## Licence
+
+The original extension source code is covered by the repository's [MIT License](../LICENSE). The reproducible browser ZIP builder includes a copy of that licence as `LICENSE` in each generated package. The repository licence does not grant rights to Friendly Calculator trademarks, logos, third-party assets or website editorial content; see the licence scope notice.
+
 ## Privacy
 
 The extension requests access only to `https://friendlycalculator.in/*` so it can download the public calculator search index. Search text is processed locally in the extension and is not sent to Friendly Calculator. No analytics, advertising, account sign-in, or third-party tracking is included. See [PRIVACY.md](PRIVACY.md).
