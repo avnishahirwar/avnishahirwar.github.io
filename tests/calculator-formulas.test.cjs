@@ -790,7 +790,11 @@ test('Hindi Income Tax uses its reviewed localized model while other translated 
 test('the ten priority Hindi calculators expose canonical URLs, indexable language alternates, schemas, formula notes and visual results', () => {
   const slugs = ['loan-emi-calculator','home-loan-emi-calculator','car-loan-calculator','personal-loan-eligibility-calculator','sip-calculator','fd-calculator','rd-calculator','ppf-calculator','gst-calculator','income-tax-calculator'];
   const candidates = ['en','hi','es','fr','pt','ar','id','bn','ta','mr','te'];
-  const isNoindex = html => /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(html.slice(0, html.toLowerCase().indexOf('</head>')));
+  const isNoindex = html => {
+    const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+    return /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(head) ||
+      /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(head);
+  };
   const sortPairs = pairs => pairs.slice().sort(([a],[b]) => a.localeCompare(b));
   for (const slug of slugs) {
     const html = fs.readFileSync(new URL('../hi/calculators/' + slug + '.html', 'file://' + __filename), 'utf8');
