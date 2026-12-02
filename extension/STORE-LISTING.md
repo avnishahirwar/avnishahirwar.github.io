@@ -20,7 +20,7 @@ The extension is a search shortcut. It does not calculate offline; selected calc
 
 **Language:** English
 
-**Privacy policy:** https://friendlycalculator.in/extension/PRIVACY.md
+**Privacy policy:** https://friendlycalculator.in/extension/privacy.html
 
 **Support:** https://friendlycalculator.in/calculator/contact.html
 
