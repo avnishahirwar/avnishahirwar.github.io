@@ -14,6 +14,27 @@ const INDEX = path.join(ROOT, 'assets', 'calculator-search-index.json');
 const ADDITIONS = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
 const CHECK = process.argv.includes('--check');
 
+// These newly generated rural and chemistry pages are deliberately noindex
+// until their content-quality review is complete. Keep their HTML routes intact,
+// but exclude them from on-site search as well as the XML sitemap/catalogue.
+const SEARCH_EXCLUDED_URLS = new Set([
+  '/calculators/crop-cost-profit-calculator.html',
+  '/calculators/kcc-interest-calculator.html',
+  '/calculators/livestock-cost-profit-calculator.html',
+  '/calculators/crop-yield-sale-value-calculator.html',
+  '/calculators/pm-kisan-eligibility-checker.html',
+  '/calculators/ayushman-bharat-eligibility-checker.html',
+  '/calculators/apy-eligibility-pension-planner.html',
+  '/calculators/pmay-eligibility-checker.html',
+  '/calculators/mudra-loan-category-emi-calculator.html',
+  '/calculators/mp-ladli-behna-eligibility-checker.html',
+  '/calculators/job-change-take-home-salary-calculator.html',
+  '/calculators/first-job-salary-calculator.html',
+  '/calculators/atom-calculator.html',
+  '/calculators/chemical-equation-balancer.html',
+  '/calculators/percent-yield-calculator.html'
+]);
+
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const additions = JSON.parse(fs.readFileSync(ADDITIONS, 'utf8'));
 
@@ -21,12 +42,21 @@ if (!Array.isArray(index) || !Array.isArray(additions)) {
   throw new Error('Expected both files to be JSON arrays');
 }
 
+const initialIndexCount = index.length;
+const retainedIndex = index.filter(entry => !SEARCH_EXCLUDED_URLS.has(entry && entry.url));
+const removed = initialIndexCount - retainedIndex.length;
+index.splice(0, index.length, ...retainedIndex);
 const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean));
 const missingPages = [];
 let added = 0;
 let duplicateEntries = 0;
+let skippedExcluded = 0;
 
 for (const entry of additions) {
+  if (entry && SEARCH_EXCLUDED_URLS.has(entry.url)) {
+    skippedExcluded += 1;
+    continue;
+  }
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
       typeof entry.url !== 'string' || !entry.url.startsWith('/calculators/') ||
       !entry.url.endsWith('.html') || entry.url.includes('?') ||
@@ -62,8 +92,9 @@ if (missingPages.length) {
 }
 
 console.log(
-  'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
-  ' entries (added ' + added + ', already indexed ' + duplicateEntries +
+  'calculator-search-index: ' + initialIndexCount + ' -> ' + index.length +
+  ' entries (added ' + added + ', removed quality-review pages ' + removed +
+  ', already indexed ' + duplicateEntries + ', skipped excluded additions ' + skippedExcluded +
   ', missing page ' + missingPages.length + ')'
 );
 
@@ -74,6 +105,6 @@ if (CHECK) {
   process.exit(0);
 }
 
-if (added > 0) {
+if (added > 0 || removed > 0) {
   fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
 }
