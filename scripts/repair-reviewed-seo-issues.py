@@ -17,6 +17,7 @@ SCHEMA_PATHS={
  'calculator/loan-eligibility.html':'CollectionPage',
  'calculator/technology-calculators.html':'CollectionPage',
  'extension/index.html':'WebPage',
+ 'extension/privacy.html':'WebPage',
 }
 class Page(HTMLParser):
  def __init__(self):
@@ -30,7 +31,8 @@ def main(write=False):
  changed=0; schema_added=0; json_fixed=0
  fixes={
   'calculators/implied-volatility-calculator.html': [('friendlycalculato\nr.in','friendlycalculator.in')],
-  'calculators/option-greeks-calculator.html': [('Th\neta','Theta'), ('{\n@type','{@type')],
+  'calculators/option-greeks-calculator.html': [('Th\neta','Theta'), ('{\n@type','{@type'), ('{\"\n@type','{\"@type')],
+  'partners/index.html': [('commercial.\"}}]}', 'commercial.\"}}]}]')],
  }
  for rel,replacements in fixes.items():
   path=ROOT/rel; text=path.read_text(encoding='utf-8'); updated=text
