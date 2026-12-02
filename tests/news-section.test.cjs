@@ -70,6 +70,13 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   for (const slug of [...ARTICLES, ...GUIDES]) {
     assert.ok(hub.includes('href="/news/' + slug + '"'), 'News hub should link to ' + slug);
   }
+  for (const [timestamp, label] of [
+    ['2026-12-02T06:27:20+05:30', 'Published 2 December 2026, 6:27 am IST'],
+    ['2026-12-02T06:18:03+05:30', 'Published 2 December 2026, 6:18 am IST'],
+    ['2026-12-02T06:06:00+05:30', 'Published 2 December 2026, 6:06 am IST'],
+  ]) {
+    assert.ok(hub.includes('<time datetime="' + timestamp + '">' + label + '</time>'), 'News hub cards must expose publication date, time and IST timezone');
+  }
   assert.ok(hub.includes('id="news-search"'));
   assert.ok(hub.includes('id="newsSearch"'));
   assert.ok(hub.includes('id="newsCategory"'));
@@ -125,6 +132,10 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
     assert.ok(html.includes('/calculators/') || html.includes('/calculator/business-calculators.html'), file + ' must include a relevant calculator CTA');
     assert.ok(html.includes('datetime="' + article.datePublished + '"'));
+    const visiblePublication = html.match(/<time datetime="([^"]+)">Published ([^<]+)<\/time>/);
+    assert.equal(visiblePublication?.[1], article.datePublished, file + ' visible publication time must match NewsArticle JSON-LD');
+    assert.ok(visiblePublication?.[2].endsWith('IST'), file + ' visible publication time must identify the IST timezone');
+    assert.ok(!html.includes('Updated 2 December 2026'), file + ' must not claim a separate update when dateModified equals datePublished');
     assert.ok(html.includes(article.headline), file + ' visible headline should match structured data');
     const hasPrimarySource = html.includes('https://rbi.org.in/')
       || html.includes('https://www.pib.gov.in/')
