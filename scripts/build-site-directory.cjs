@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Rebuild the curated 20-section calculator directory from the canonical sitemap
+ * Rebuild the curated calculator directory from the canonical sitemap
  * and the search index. The checked-in assignment file preserves the pre-existing
  * editorial grouping; new sitemap routes are assigned using their search-index
  * category and a conservative topic classifier.
@@ -80,7 +80,8 @@ function classify(entry) {
     ['agriculture rural finance','agriculture-rural'],
     ['government schemes eligibility','government-schemes'],
     ['career salary planning','career-salary'],
-    ['biology chemistry','biology-chemistry']
+    ['biology chemistry','biology-chemistry'],
+    ['technology computing ai','technology-computing-ai']
   ]);
   if (exact.has(c)) return exact.get(c);
 
@@ -128,7 +129,7 @@ function build() {
   }
   const unique = new Set(categories.flatMap(category => category.urls));
   if (unique.size !== routes.length) throw new Error('Directory assignment mismatch: expected ' + routes.length + ' unique sitemap calculators, got ' + unique.size);
-  if (categories.length !== 20) throw new Error('Expected 20 directory categories, found ' + categories.length);
+  if (categories.length !== 21) throw new Error('Expected 21 directory categories, found ' + categories.length);
   const math = categories.find(category => category.id === 'math-statistics');
   if (!math || math.urls.length < 300) throw new Error('Mathematics category unexpectedly incomplete: ' + (math?.urls.length || 0));
   const allLinks = categories.reduce((sum, category) => sum + category.urls.length, 0);

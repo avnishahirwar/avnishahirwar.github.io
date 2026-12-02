@@ -3270,6 +3270,23 @@
         "/calculators/double-bond-equivalent-calculator.html",
         "/calculators/crickets-chirping-thermometer-calculator.html"
       ]
+    },
+    {
+      "id": "technology-computing-ai",
+      "title": "Technology, Computing &amp; AI",
+      "description": "Information technology, networks, internet services, computers, robotics and artificial intelligence.",
+      "urls": [
+        "/calculators/cpu-performance-calculator.html",
+        "/calculators/uptime-sla-calculator.html",
+        "/calculators/ai-inference-cost-calculator.html",
+        "/calculators/neural-network-parameter-calculator.html",
+        "/calculators/robot-battery-runtime-calculator.html",
+        "/calculators/robot-gear-ratio-calculator.html",
+        "/calculators/ip-address-calculator.html",
+        "/calculators/cidr-subnet-calculator.html",
+        "/calculators/latency-bandwidth-product-calculator.html",
+        "/calculators/api-rate-limit-calculator.html"
+      ]
     }
   ]
 }

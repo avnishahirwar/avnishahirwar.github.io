@@ -28315,5 +28315,89 @@
     "category": "CONVERSION",
     "keywords": "zulu time converter",
     "description": "Zulu Time Converter — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "AI API inference token cost LLM language model input output tokens calculator",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "API rate limit requests per second quota batch internet software developer calculator",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "CIDR subnetting IPv4 network prefix subnet count hosts network engineering calculator",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "cpu performance processor cores clock speed utilization computer calculator",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "IPv4 IP address subnet hosts CIDR network calculator computer network",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "network latency bandwidth delay product data in flight TCP computer internet calculator",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "neural network parameter count machine learning AI dense layer weights bias calculator",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "robot battery runtime autonomous robot voltage amp hour power consumption calculator",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "robotics gear ratio motor RPM wheel speed torque drivetrain calculator",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "uptime SLA downtime service level agreement availability internet hosting calculator",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics",
+    "keywords": "advanced math graphing derivative integral quadratic matrix calculator",
+    "description": "Graph functions and explore numerical derivatives, integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "All-in-One Converter",
+    "url": "/calculators/all-in-one-converter.html",
+    "category": "Converters & Technology",
+    "keywords": "all in one unit currency angle pressure energy power force frequency cgpa percentage converter",
+    "description": "Convert common units, currencies, angles, pressure, energy, power, force, frequency and CGPA to percentage."
   }
 ]

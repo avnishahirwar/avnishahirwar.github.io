@@ -23,16 +23,16 @@ function directoryCategoryLinks(html) {
   return {sections, links};
 }
 
-test('curated directory covers every canonical sitemap calculator across 20 unique categories', () => {
+test('curated directory covers every canonical sitemap calculator across 21 unique categories', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const expected = sitemapCalculatorUrls();
   const {sections, links} = directoryCategoryLinks(directory);
   const unique = [...new Set(links)].sort();
   const duplicates = links.filter((url, index) => links.indexOf(url) !== index);
-  assert.equal(sections.length, 20, 'The directory should retain all 20 curated category sections');
+  assert.equal(sections.length, 21, 'The directory should retain all 21 curated category sections');
   assert.equal(unique.length, expected.length, 'Every canonical sitemap calculator should appear in the directory');
   assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
-  assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 20 categories');
+  assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 21 categories');
   assert.ok(directory.includes('/calculator/image-tools.html'), 'The directory should expose the browser image utility');
   assert.ok(directory.includes('/calculator/bhopal-calculators.html'), 'The directory should expose the Bhopal resource hub');
   assert.ok(directory.includes('/calculator/insurance-calculators.html'), 'The directory should link the insurance category hub');
@@ -64,7 +64,7 @@ test('homepage category totals match the directory sections and canonical sitema
   const nav = homepage.slice(navStart, homepage.indexOf('</nav>', navStart));
   const navCounts = [...nav.matchAll(/<span>([\d,]+) calculator(?:s)?<\/span>/g)].map(match => Number(match[1].replace(/,/g, '')));
   const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
-  assert.equal(navCounts.length, 20);
+  assert.equal(navCounts.length, 21);
   assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
   assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every canonical calculator route is counted exactly once');
   assert.equal(links.length, sitemapCalculatorUrls().length);
