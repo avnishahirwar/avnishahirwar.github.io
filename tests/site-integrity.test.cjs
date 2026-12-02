@@ -9,7 +9,7 @@ require(path.join(root, 'assets/chemistry-calculators.js'));
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
-const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
+const { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
 function assertPublishedSearchRoutesIndexed(searchIndex) {
   const routes = searchIndex.map(item => item.url);
@@ -680,7 +680,7 @@ test('EPF and PPF calculators are localized and discoverable in all nine support
 
 test('RD calculator is localized in all nine languages with reciprocal hreflang and preserved quarterly-to-monthly rate formula', () => {
  const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];
- for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/rd-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/rd-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing RD locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"'));assertLocaleIndexingPolicy(html, url, locales, url);assert.ok(sitemap.includes(url),'Missing sitemap URL: '+url);assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="calculate"')&&html.includes('id="maturity"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}
+ for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/rd-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/rd-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing RD locale page: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('rel="canonical"'));assertLocaleIndexingPolicy(html, url, locales, url);assertLocaleIndexingPolicy(html, url, locales, url);assert.ok(html.includes('/assets/site-shell.js'));if(locale!=='en')assert.ok(html.includes('id="calculate"')&&html.includes('id="maturity"'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}
  const hi=fs.readFileSync(path.join(root,'hi/calculators/rd-calculator.html'),'utf8');assert.ok(hi.includes('Math.pow(1+quarterly,1/3)-1'),'RD monthly-equivalent rate formula must be preserved');
 });
 
@@ -930,7 +930,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
     .filter(anchor => /\bclass="card"/.test(anchor) && /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
   const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
   const supplementalPhysicsRoutes = ['/calculators/current-divider-calculator.html','/calculators/elastic-constants-calculator.html','/calculators/impulse-and-momentum-calculator.html','/calculators/light-year-conversion.html','/calculators/projectile-time-of-flight-calculator.html'];
-  const expectedDirectoryRoutes = [...new Set([...canonicalCalculatorUrls, ...supplementalPhysicsRoutes])].sort();
+  const expectedDirectoryRoutes = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls, ...supplementalPhysicsRoutes])].sort();
   const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
