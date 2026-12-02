@@ -24,6 +24,16 @@ EXTRA_TOP = [
     "unit-converter.html",
     "calorie-calculator.html",
     "salary-calculator.html",
+    "cpu-performance-calculator.html",
+    "uptime-sla-calculator.html",
+    "ai-inference-cost-calculator.html",
+    "neural-network-parameter-calculator.html",
+    "robot-battery-runtime-calculator.html",
+    "robot-gear-ratio-calculator.html",
+    "ip-address-calculator.html",
+    "cidr-subnet-calculator.html",
+    "latency-bandwidth-product-calculator.html",
+    "api-rate-limit-calculator.html",
 ]
 
 HTML_TAG_RE = re.compile(r"<html\b[^>]*>", re.I)
