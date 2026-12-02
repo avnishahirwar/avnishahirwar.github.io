@@ -29,6 +29,10 @@ jobs:
         run: python3 -m py_compile scripts/repair-reviewed-seo-issues.py scripts/audit-required-seo-fields.py
       - name: Apply reviewed additive SEO repairs
         run: python3 scripts/repair-reviewed-seo-issues.py --write
+      - name: Add only unambiguous hreflang reciprocal links
+        run: node scripts/add-hreflang-reciprocals.cjs --write
+      - name: Verify hreflang repair is additive and complete
+        run: node --test tests/international-seo-diagnostic.test.cjs
       - name: Re-run required SEO audit
         run: python3 scripts/audit-required-seo-fields.py --root . --output seo-audit-report.json
       - name: Commit page-specific schema and hreflang repairs
