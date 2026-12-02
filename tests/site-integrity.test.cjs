@@ -1045,8 +1045,8 @@ test('Hindi decimal-to-percent converter is localized, reciprocal and indexed', 
   const hindi = fs.readFileSync(hindiPath, 'utf8');
   const english = fs.readFileSync(englishPath, 'utf8');
   assert.match(hindi, /<html lang="hi">/);
-  assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-  assert.ok(english.includes('hreflang="hi"'));
+  assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/decimal-to-percent-converter.html', ['en','hi'], 'Hindi decimal-to-percent converter');
+  assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/decimal-to-percent-converter.html', ['en','hi'], 'English decimal-to-percent converter');
   for (const phrase of ['दशमलव से प्रतिशत कनवर्टर','प्रतिशत = दशमलव मान × 100','अक्सर पूछे जाने वाले सवाल','गणना करें']) assert.ok(hindi.includes(phrase), 'Hindi page is missing: ' + phrase);
   assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/decimal-to-percent-converter.html'));
 });
@@ -1065,8 +1065,8 @@ test('Hindi utility calculator pages are localized, reciprocal and indexed', () 
     const hindi = fs.readFileSync(hindiPath, 'utf8');
     const english = fs.readFileSync(englishPath, 'utf8');
     assert.match(hindi, /<html lang="hi">/);
-    assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-    assert.ok(english.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
@@ -1086,8 +1086,8 @@ test('Hindi median and mode calculator pages are localized, reciprocal and index
     const hindi = fs.readFileSync(hindiPath, 'utf8');
     const english = fs.readFileSync(englishPath, 'utf8');
     assert.match(hindi, /<html lang="hi">/);
-    assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-    assert.ok(english.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
@@ -1124,8 +1124,8 @@ test('Hindi percentage change, fraction-to-percent and cube-root pages are local
     assert.match(hindi, /<html lang="hi">/);
     assert.ok(hindi.includes('data-calculator="' + key + '"'));
     assert.ok(hindi.includes('/assets/keyword-calculators.js'));
-    assert.ok(hindi.includes('hreflang="en"') && hindi.includes('hreflang="hi"') && hindi.includes('hreflang="x-default"'));
-    assert.ok(english.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(hindi, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
@@ -1150,8 +1150,8 @@ test('Hindi percentage increase, decrease, difference and percentage-point pages
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
     assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
@@ -1175,8 +1175,8 @@ test('Hindi average percentage, percentage-of-percentage and percent-error pages
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
     assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
@@ -1200,8 +1200,8 @@ test('Hindi digital root, divisibility test and reciprocal pages are localized a
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
     assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
@@ -1226,8 +1226,8 @@ test('Hindi percentile, prime number, scientific notation and completing-square 
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
     assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
@@ -1252,8 +1252,8 @@ test('Hindi quartile, coefficient of variation, complex conjugate and discrimina
     assert.match(h, /<html lang="hi">/);
     assert.ok(h.includes('data-calculator="' + key + '"'));
     assert.ok(h.includes('/assets/keyword-calculators.js'));
-    assert.ok(h.includes('hreflang="en"') && h.includes('hreflang="hi"') && h.includes('hreflang="x-default"'));
-    assert.ok(e.includes('hreflang="hi"'), 'Missing reciprocal English hreflang: ' + slug);
+    assertLocaleIndexingPolicy(h, 'https://friendlycalculator.in/hi/calculators/' + slug + '.html', ['en','hi'], slug + ' Hindi');
+    assertLocaleIndexingPolicy(e, 'https://friendlycalculator.in/calculators/' + slug + '.html', ['en','hi'], slug + ' English');
     assert.ok(h.includes(title) && h.includes(formula));
     for (const phrase of phrases) assert.ok(h.includes(phrase), 'Missing localized text: ' + phrase);
     assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
@@ -1269,7 +1269,7 @@ test('Hindi appliance energy cost page is localized, linked and included in site
   assert.match(page, /<html lang="hi">/);
   assert.ok(page.includes('उपकरण बिजली खर्च कैलकुलेटर'));
   assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in/hi/calculators/appliance-energy-cost-calculator.html"'));
-  assert.ok(page.includes('hreflang="en"'));
+  assertLocaleIndexingPolicy(page, 'https://friendlycalculator.in/hi/calculators/appliance-energy-cost-calculator.html', ['en','hi'], 'Hindi appliance energy cost calculator');
   assert.ok(engine.includes('उपकरण की शक्ति (वॉट)'));
   assert.ok(engine.includes('अनुमानित मासिक बिजली खर्च'));
   assert.ok(hindiHome.includes('/hi/calculators/appliance-energy-cost-calculator.html'));
@@ -1339,16 +1339,13 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /dry=wet\*1\.54/);
     assert.match(html, /cv=dry\*c\/sum/);
     assert.match(html, /cv\*1440\/50/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/concrete-calculator.html', ['en','bn','ta'], locale + ' concrete calculator');
     assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
   }
   const english = fs.readFileSync(path.join(root, 'calculators/concrete-calculator.html'), 'utf8');
-  assert.match(english, /hreflang="bn"/);
-  assert.match(english, /hreflang="ta"/);
+  assertLocaleIndexingPolicy(english, 'https://friendlycalculator.in/calculators/concrete-calculator.html', ['en','bn','ta'], 'English concrete calculator');
 });
 test('working-days page documents inclusive dates, weekends, custom holidays and range limit', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/working-days-calculator.html'), 'utf8');
@@ -1493,18 +1490,14 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
     assert.match(html, /id="factor"/);
     assert.match(html, /0\.09290304/);
     assert.match(html, /43,560/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
     assert.match(html, /aria-live="polite"/);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
   }
   for (const locale of ['en', 'hi']) {
     const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
   }
 });
 
@@ -1520,17 +1513,13 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + locale + '/calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
     assert.match(html, /hreflang="x-default"/);
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
   for (const html of [en, hi]) {
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocaleIndexingPolicy(html, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/bigha-to-sq-ft-calculator.html', ['en','hi','bn','ta'], locale + ' Bigha calculator');
   }
 });
 
