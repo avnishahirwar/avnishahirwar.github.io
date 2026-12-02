@@ -82,6 +82,9 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('data-filter="mp-news"'));
   assert.ok(hub.includes('data-filter="salary"'));
   assert.ok(hub.includes('data-filter="commodities"'));
+  assert.ok(hub.includes('data-categories="national india finance finance-tax"'), 'Finance stories must be filterable');
+  assert.ok(hub.includes('data-categories="national india finance-tax tax"'), 'Tax stories must be filterable');
+  assert.ok(hub.includes('data-categories="finance-tax tax calculator"'), 'GST guide must be filterable under Tax');
   assert.ok(hub.includes('LATEST HEADLINES'));
   assert.ok(hub.includes('aria-label="Latest headlines"'));
   assert.ok(hub.includes('href="/calculator/about.html"'));
