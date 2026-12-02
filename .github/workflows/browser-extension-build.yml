@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Validate extension manifests and privacy copy
+        run: node --test tests/browser-extension.test.cjs
       - name: Build and validate browser packages
         run: python3 extension/build.py
       - name: Upload browser packages
