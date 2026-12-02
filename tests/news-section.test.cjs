@@ -139,4 +139,5 @@ test('News pages load the shared dark-mode overrides without changing Light Mode
 test('News sitemap refresh workflow runs every six hours', () => {
   const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'news-sitemap.yml'), 'utf8');
   assert.ok(workflow.includes("cron: '15 */6 * * *'"), 'The rolling News sitemap needs a frequent enough scheduled refresh');
+  assert.ok(workflow.includes("'sitemap-news.xml'"), 'Direct News sitemap edits must also trigger validation');
 });
