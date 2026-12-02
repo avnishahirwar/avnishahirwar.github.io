@@ -1,0 +1,11 @@
+/* Shared styling for verified calculator references and further reading. */
+.fc-reference-library{margin:26px 0;padding:22px;border:1px solid var(--line,#dce3ea);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#172638)}
+.fc-reference-library h2{margin:0 0 8px;line-height:1.25}
+.fc-reference-library .fc-reference-intro{margin:0 0 16px;color:var(--muted,#596b7c)}
+.fc-reference-library ul{margin:0;padding-left:1.25rem}
+.fc-reference-library li{margin:12px 0}
+.fc-reference-library a{font-weight:700}
+.fc-reference-library li p{margin:3px 0 0;color:var(--muted,#596b7c)}
+.fc-reference-library .fc-reference-note{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line,#dce3ea);color:var(--muted,#596b7c);font-size:.92rem}
+.fc-reference-library .fc-reference-hub{display:inline-block;margin-top:12px;font-weight:800}
+@media(max-width:640px){.fc-reference-library{padding:17px}}

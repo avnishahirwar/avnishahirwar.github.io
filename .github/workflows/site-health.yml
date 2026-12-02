@@ -34,6 +34,8 @@ jobs:
         run: node scripts/generate-sitemaps.cjs --check
       - name: Validate Friendly Calculator News editorial sources, schema, sitemap and taxonomy
         run: node --test tests/news-section.test.cjs
+      - name: Validate global calculator reference library and page citations
+        run: node --test tests/calculator-reference-library.test.cjs
       - name: Generate curated programmatic SEO pages
         run: node scripts/generate-programmatic-seo.cjs
       - name: Validate programmatic SEO pages
