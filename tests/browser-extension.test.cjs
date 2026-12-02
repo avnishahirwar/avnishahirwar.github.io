@@ -16,7 +16,13 @@ test('Chrome/Edge package uses a Manifest V3 service worker only', () => {
   assert.deepEqual(chrome.host_permissions, ['https://friendlycalculator.in/*']);
 });
 
-test('Opera package targets the Chromium Manifest V3 service-worker build', () => {\n  assert.equal(opera.manifest_version, 3);\n  assert.equal(opera.background.service_worker, 'background.js');\n  assert.deepEqual(opera.host_permissions, ['https://friendlycalculator.in/*']);\n});\n\ntest('Firefox package uses background scripts and a stable add-on ID', () => {
+test('Opera package targets the Chromium Manifest V3 service-worker build', () => {\n  assert.equal(opera.manifest_version, 3);\n  assert.equal(opera.background.service_worker, 'background.js');\n  assert.deepEqual(opera.host_permissions, ['https://friendlycalculator.in/*']);\n});\n\ntest('Opera build target uses the Chromium Manifest V3 manifest', () => {
+  const builder = fs.readFileSync(path.join(ext, 'build.py'), 'utf8');
+  assert.match(builder, /\(\"opera\", \"manifest.json\"\)/);
+  assert.match(builder, /browser in \(\"chrome\", \"opera\"\)/);
+});
+
+test('Firefox package uses background scripts and a stable add-on ID', () => {
   assert.equal(firefox.manifest_version, 3);
   assert.deepEqual(firefox.background.scripts, ['background.js']);
   assert.equal(firefox.background.service_worker, undefined);
