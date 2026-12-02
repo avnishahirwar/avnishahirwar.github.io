@@ -517,7 +517,7 @@ test('Investment Calculator remains searchable while its noindex quality policy 
  assert.ok(!about.includes(route),'Noindex calculator must stay out of About catalogue links');
  assert.ok(!urls.includes('https://friendlycalculator.in'+route),'Noindex calculator must stay out of the XML sitemap');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
- assert.ok(index.some(item=>item.url===route),'Noindex calculator may remain discoverable in on-site search');
+ assert.ok(!index.some(item=>item.url===route),'Noindex calculator must remain excluded from on-site search until quality review');
  assert.match(extra,/case'investment':/);
 });
 
@@ -872,11 +872,12 @@ test('agriculture, scheme and career calculator pages use the shared rural runti
     const file = path.join(root, 'calculators', slug + '.html');
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
     const html = fs.readFileSync(file, 'utf8');
-    assert.ok(searchIndex.some(item => item.url === route), 'Missing on-site search entry: ' + slug);
     if (isNoindexPage(html)) {
+      assert.ok(!searchIndex.some(item => item.url === route), 'Noindex calculator must stay out of on-site search until quality review: ' + slug);
       assert.ok(!urls.includes(url), 'Noindex calculator must stay out of the sitemap: ' + slug);
       assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex calculator must stay out of the curated directory: ' + slug);
     } else {
+      assert.ok(searchIndex.some(item => item.url === route), 'Indexable calculator must be in on-site search: ' + slug);
       assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
       assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     }
@@ -2231,12 +2232,13 @@ test('three safe chemistry calculators remain searchable and are listed only whe
   assert.match(page,/<form id="calcForm"/);
   assert.match(page,/<h2>Formula<\/h2>/);
   assert.match(page,/Assumptions and limitations/);
-  assert.ok(index.some(item=>item.url===route),'Chemistry page must remain searchable: '+slug);
   if(isNoindexPage(page)){
+   assert.ok(!index.some(item=>item.url===route),'Noindex chemistry page must stay out of search until quality review: '+slug);
    assert.ok(!urls.includes(url),'Noindex chemistry page must stay out of sitemap: '+slug);
    assert.ok(!directory.includes('href="'+route+'"'),'Noindex chemistry page must stay out of directory: '+slug);
    assert.ok(!about.includes('href="'+route+'"'),'Noindex chemistry page must stay out of About catalogue: '+slug);
   }else{
+   assert.ok(index.some(item=>item.url===route),'Indexable chemistry page must be in search: '+slug);
    assert.ok(urls.includes(url));
    assert.ok(directory.includes('href="'+route+'"'));
    assert.ok(about.includes('href="'+route+'"'));
