@@ -14,10 +14,10 @@ const INDEX = path.join(ROOT, 'assets', 'calculator-search-index.json');
 const ADDITIONS = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
 const CHECK = process.argv.includes('--check');
 
-// Rural quality-review pages and the Investment Calculator are deliberately
-// excluded from on-site search until their content review is complete. Safe
-// chemistry calculators remain searchable even while noindex; all HTML pages
-// stay intact and sitemap/catalogue policy is handled separately.
+// Rural quality-review pages, the Investment Calculator and the noindex Atom
+// Calculator are deliberately excluded from on-site search until their content
+// review is complete. Other approved chemistry pages remain searchable while
+// noindex; sitemap and curated-directory policy is handled separately.
 const SEARCH_EXCLUDED_URLS = new Set([
   '/calculators/crop-cost-profit-calculator.html',
   '/calculators/kcc-interest-calculator.html',
@@ -31,7 +31,8 @@ const SEARCH_EXCLUDED_URLS = new Set([
   '/calculators/mp-ladli-behna-eligibility-checker.html',
   '/calculators/job-change-take-home-salary-calculator.html',
   '/calculators/first-job-salary-calculator.html',
-  '/calculators/investment-calculator.html'
+  '/calculators/investment-calculator.html',
+  '/calculators/atom-calculator.html'
 ]);
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
@@ -92,7 +93,7 @@ if (missingPages.length) {
 
 console.log(
   'calculator-search-index: ' + initialIndexCount + ' -> ' + index.length +
-  ' entries (added ' + added + ', removed quality-review pages ' + removed +
+  ' entries (added ' + added + ', removed excluded pages ' + removed +
   ', already indexed ' + duplicateEntries + ', skipped excluded additions ' + skippedExcluded +
   ', missing page ' + missingPages.length + ')'
 );
