@@ -13220,13 +13220,6 @@
     "description": "Inverting Buck-Boost Converter Calculator — requested calculator in the Friendly Calculator directory."
   },
   {
-    "name": "Investment Calculator",
-    "url": "/calculators/investment-calculator.html",
-    "category": "Savings, Investment & Retirement",
-    "keywords": "investment calculator future value monthly contributions assumed return",
-    "description": "Project an initial amount plus monthly contributions using an assumed return."
-  },
-  {
     "name": "Investment Fee Calculator",
     "url": "/calculators/investment-fee-calculator.html",
     "category": "Finance",
