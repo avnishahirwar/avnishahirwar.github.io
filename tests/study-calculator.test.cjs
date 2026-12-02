@@ -7,7 +7,7 @@ const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { expectedSearchIndexUrls } = catalogueCounts;
 const catalogueTotal = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
 
-test('Study Calculator is indexed, discoverable and uses the published catalogue count', () => {
+test('Study Calculator remains discoverable while its noindex publishing policy is respected', () => {
   const index = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index.json', 'utf8'));
   const additions = JSON.parse(fs.readFileSync(root + '/assets/calculator-search-index-additions.json', 'utf8'));
   const combinedIndex = [...index, ...additions.filter(item => !index.some(existing => existing.url === item.url))];
@@ -21,7 +21,11 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
   assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
-  assert.match(page, /name="robots" content="index,follow/);
+  const head = page.slice(0, page.toLowerCase().indexOf('</head>'));
+  assert.match(head, /name="robots" content="noindex,follow/);
+  assert.doesNotMatch(head, /hreflang=/i);
+  const sitemap = fs.readFileSync(root + '/sitemap.xml', 'utf8');
+  assert.ok(!sitemap.includes('https://friendlycalculator.in/calculators/study-calculator.html'));
   assert.match(page, /rel="canonical"/);
   assert.match(page, /EducationalApplication/);
 });
