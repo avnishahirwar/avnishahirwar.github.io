@@ -2235,8 +2235,14 @@ test('three safe chemistry calculators remain searchable and are listed only whe
   assert.match(page,/<form id="calcForm"/);
   assert.match(page,/<h2>Formula<\/h2>/);
   assert.match(page,/Assumptions and limitations/);
-  if(isNoindexPage(page)){
-   assert.ok(index.some(item=>item.url===route),'Noindex chemistry page must remain discoverable in on-site search: '+slug);
+  if(slug==='atom-calculator'){
+   assert.ok(isNoindexPage(page),'Atom Calculator remains noindex until its content review is complete');
+   assert.ok(!index.some(item=>item.url===route),'Noindex Atom Calculator must stay out of on-site search');
+   assert.ok(!urls.includes(url),'Noindex Atom Calculator must stay out of sitemap');
+   assert.ok(!directory.includes('href="'+route+'"'),'Noindex Atom Calculator must stay out of directory');
+   assert.ok(!about.includes('href="'+route+'"'),'Noindex Atom Calculator must stay out of About catalogue');
+  }else if(isNoindexPage(page)){
+   assert.ok(index.some(item=>item.url===route),'Approved noindex chemistry pages remain discoverable in on-site search: '+slug);
    assert.ok(!urls.includes(url),'Noindex chemistry page must stay out of sitemap: '+slug);
    assert.ok(!directory.includes('href="'+route+'"'),'Noindex chemistry page must stay out of directory: '+slug);
    assert.ok(!about.includes('href="'+route+'"'),'Noindex chemistry page must stay out of About catalogue: '+slug);
@@ -2246,7 +2252,6 @@ test('three safe chemistry calculators remain searchable and are listed only whe
    assert.ok(directory.includes('href="'+route+'"'));
    assert.ok(about.includes('href="'+route+'"'));
   }
- }
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
