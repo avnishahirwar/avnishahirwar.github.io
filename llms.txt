@@ -14,6 +14,10 @@ Friendly Calculator provides tools and educational information. Calculator resul
 - [About](https://friendlycalculator.in/calculator/about.html): Publisher and website information.
 - [Contact](https://friendlycalculator.in/calculator/contact.html): Corrections, questions, and contact details.
 
+## Browser extension and mobile app
+
+- [Browser extension and mobile install guide](https://friendlycalculator.in/extension/): Free browser toolbar search for compatible desktop browsers, separate Firefox package, and PWA instructions for Android/iPhone. The extension opens online calculator pages; it is not an offline calculation engine.\n- [Extension source and packages](https://github.com/avnishahirwar/avnishahirwar.github.io/tree/main/extension): Browser-specific manifests, build script, privacy notice and installation instructions. Marketplace approval is not implied.
+
 ## Calculator categories
 
 - [Finance calculators](https://friendlycalculator.in/calculator/finance-calculators.html): Savings, deposits, investments, loans, retirement, and related estimates.
