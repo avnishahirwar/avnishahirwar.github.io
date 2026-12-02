@@ -2,7 +2,7 @@
 
 Last updated: 2 December 2026
 
-Friendly Calculator browser extension does not collect, sell, or transmit personal information.
+Friendly Calculator browser extension does not collect, sell, or transmit your typed search terms or personal browsing history. When your device fetches the public index, the website's hosting/CDN provider receives ordinary connection metadata such as IP address, request time, and browser user-agent.
 
 ## Data and network access
 
