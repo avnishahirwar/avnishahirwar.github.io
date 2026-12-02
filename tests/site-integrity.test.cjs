@@ -516,10 +516,17 @@ test('Investment Calculator is present, linked, indexed in sitemap and backed by
  assert.ok(page.includes('<title>Investment Calculator | Friendly Calculator</title>'));
  assert.ok(page.includes('rel="canonical"'));
  assert.ok(extra.includes('"slug":"investment-calculator"'));
- assert.ok(directory.includes('/calculators/investment-calculator.html'));
- assert.ok(finance.includes('/calculators/investment-calculator.html'));
- assert.ok(about.includes('/calculators/investment-calculator.html'));
- assert.ok(sitemap.includes('https://friendlycalculator.in/calculators/investment-calculator.html'));
+ if (isNoindexHtml(page)) {
+   assert.ok(!directory.includes('/calculators/investment-calculator.html'));
+   assert.ok(!finance.includes('/calculators/investment-calculator.html'));
+   assert.ok(!about.includes('/calculators/investment-calculator.html'));
+   assert.ok(!sitemap.includes('https://friendlycalculator.in/calculators/investment-calculator.html'));
+ } else {
+   assert.ok(directory.includes('/calculators/investment-calculator.html'));
+   assert.ok(finance.includes('/calculators/investment-calculator.html'));
+   assert.ok(about.includes('/calculators/investment-calculator.html'));
+   assert.ok(sitemap.includes('https://friendlycalculator.in/calculators/investment-calculator.html'));
+ }
  assert.match(extra,/case'investment':/);
 });
 
@@ -869,10 +876,15 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    if (isNoindexHtml(html)) {
+      assert.ok(!urls.includes(url), 'Noindex calculator must not be in the XML sitemap: ' + slug);
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex calculator must not be in the curated directory: ' + slug);
+    } else {
+      assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
+    }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -1326,16 +1338,13 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /dry=wet\*1\.54/);
     assert.match(html, /cv=dry\*c\/sum/);
     assert.match(html, /cv\*1440\/50/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocalePublication(html, locale, ['en','bn','ta']);
     assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
   }
   const english = fs.readFileSync(path.join(root, 'calculators/concrete-calculator.html'), 'utf8');
-  assert.match(english, /hreflang="bn"/);
-  assert.match(english, /hreflang="ta"/);
+  assertLocalePublication(english, 'en', ['en','bn','ta']);
 });
 test('working-days page documents inclusive dates, weekends, custom holidays and range limit', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/working-days-calculator.html'), 'utf8');
@@ -1480,18 +1489,14 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
     assert.match(html, /id="factor"/);
     assert.match(html, /0\.09290304/);
     assert.match(html, /43,560/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocalePublication(html, locale, ['en','hi','bn','ta']);
     assert.match(html, /aria-live="polite"/);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
   }
   for (const locale of ['en', 'hi']) {
     const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocalePublication(html, locale, ['en','hi','bn','ta']);
   }
 });
 
@@ -1507,17 +1512,12 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /hreflang="x-default"/);
+    assertLocalePublication(html, locale, ['en','hi','bn','ta']);
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
   for (const html of [en, hi]) {
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assertLocalePublication(html, html.includes('<html lang="en"') ? 'en' : 'hi', ['en','hi','bn','ta']);
   }
 });
 
@@ -2164,7 +2164,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(index.some(item=>item.url===route));if(isNoindexHtml(page)){assert.ok(!directory.includes('href="'+route+'"'));assert.ok(!about.includes('href="'+route+'"'));assert.ok(!sitemap.includes('https://friendlycalculator.in'+route));}else{assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));}}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
