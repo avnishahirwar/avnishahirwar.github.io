@@ -2122,16 +2122,12 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   if (nav && nav.parentNode === row) row.insertBefore(form, nav); else row.appendChild(form);
 
   const input = form.querySelector('input');
-  // Use the same canonical catalogue as the directory so newly published tools
-  // are reflected in the mobile header without another hardcoded number.
-  fetch('/assets/calculator-search-index.json?v=20261201-count', { credentials: 'same-origin', cache: 'no-store' })
-    .then(response => response.ok ? response.json() : Promise.reject(new Error('catalogue unavailable')))
-    .then(items => {
-      if (!Array.isArray(items)) return;
-      const count = new Set(items.filter(item => item && typeof item.url === 'string').map(item => item.url)).size;
-      if (count) input.placeholder = (PH[LANG] || PH.en).replace('{count}', count.toLocaleString(LANG === 'hi' ? 'en-IN' : LANG));
-    })
-    .catch(() => {});
+  // Use the generated canonical catalogue total, not raw search-index rows.
+  const catalogueCountMeta = document.querySelector('meta[name="fc-catalogue-count"]');
+  const catalogueCount = Number(String(catalogueCountMeta?.content || '').replace(/,/g, ''));
+  if (Number.isSafeInteger(catalogueCount) && catalogueCount > 0) {
+    input.placeholder = (PH[LANG] || PH.en).replace('{count}', catalogueCount.toLocaleString(LANG === 'hi' ? 'en-IN' : LANG));
+  }
   const list = form.querySelector('#fc-header-search-list');
   const status = form.querySelector('[role="status"]');
   const STOP = new Set(['calculator','calculators','calculate','online','free','the','for','a','an','of','and','tool','tools']);

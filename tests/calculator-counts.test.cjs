@@ -65,6 +65,17 @@ test('homepage hero and social snippets all use the canonical catalogue total', 
   assert.deepEqual(displayedCounts, [total, total, total, total]);
 });
 
+test('homepage header search count uses the canonical published catalogue total', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const total = catalogueCount().toLocaleString('en-US');
+  const countMeta = homepage.match(/<meta name="fc-catalogue-count" content="([\d,]+)">/);
+  assert.ok(countMeta, 'homepage should expose the generated canonical catalogue total');
+  assert.equal(countMeta[1], total);
+  assert.ok(shell.includes('meta[name="fc-catalogue-count"]'), 'shared header search should read canonical catalogue metadata');
+  assert.equal(shell.includes('const count = new Set(items.filter'), false, 'raw search-index rows must not determine the public calculator total');
+});
+
 test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');

@@ -244,6 +244,15 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
     return html.replace(new RegExp(`\\b${oldCount}\\b`, 'g'), String(total));
   }
   const formatted = total.toLocaleString('en-US');
+  const countMeta = '<meta name="fc-catalogue-count" content="' + formatted + '">';
+  const countMetaPattern = /<meta\b(?=[^>]*\bname=["']fc-catalogue-count["'])[^>]*>/i;
+  if (countMetaPattern.test(html)) {
+    html = html.replace(countMetaPattern, countMeta);
+  } else {
+    const descriptionPattern = /<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i;
+    // Minimal synthetic fixtures used in tests may not contain a document head.
+    if (descriptionPattern.test(html)) html = html.replace(descriptionPattern, tag => tag + '\n' + countMeta);
+  }
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/i, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(Browse\s+)[\d,]+(\s+free(?:\s+online)?\s+calculators)/gi, (_, a, b) => `${a}${formatted}${b}`);
   html = html.replace(/(Search\s+all\s+)[\d,]+(\s+calculator\s+entries)/i, (_, a, b) => `${a}${formatted}${b}`);
