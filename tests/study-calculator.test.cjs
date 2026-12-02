@@ -18,7 +18,7 @@ test('Study Calculator remains discoverable while its noindex publishing policy 
   assert.equal(new Set(combinedRoutes).size, combinedRoutes.length, 'Combined search routes must be unique');
   assert.ok(expectedSearchIndexUrls.every(url => combinedRoutes.includes(url)), 'Every published route must remain searchable');
   assert.ok(combinedIndex.some(item => item.name === 'Study Calculator' && item.url === '/calculators/study-calculator.html'));
-  assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
+  assert.doesNotMatch(directory, /href="\/calculators\/study-calculator\.html"/, 'noindex Study Calculator must stay out of curated directory');
   assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
   const head = page.slice(0, page.toLowerCase().indexOf('</head>'));
