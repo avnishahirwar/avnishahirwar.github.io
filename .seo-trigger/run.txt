@@ -1,0 +1,1 @@
+Run the all-page SEO metadata optimizer and read-only sitemap audit on this isolated feature branch. Do not push to main or deploy production.
