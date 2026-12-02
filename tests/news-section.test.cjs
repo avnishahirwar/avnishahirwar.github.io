@@ -60,9 +60,10 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 10);
   assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
   assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
-  for (const category of ['Finance', 'Tax', 'MP News', 'Salary &amp; Jobs', 'Gold &amp; Petrol']) {
-    assert.ok(hub.includes(category), 'News hub should expose the ' + category + ' category');
+  for (const category of ['Finance &amp; Banking', 'Tax &amp; GST', 'Digital Payments', 'Global &amp; Technology', 'Calculator Guides', 'Education', 'Everyday Utilities']) {
+    assert.ok(hub.includes(category), 'News hub should expose the active ' + category + ' category');
   }
+  assert.ok(hub.includes('Dedicated category archive URLs will be added only after a desk has enough substantive stories'), 'Do not create thin category landing pages');
   assert.ok(hub.includes('Friendly Calculator remains a calculator-first website.'));
   assert.ok(hub.includes('id="national-india"'));
   assert.ok(hub.includes('id="international-global"'));
@@ -85,11 +86,14 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('html[data-fc-theme="dark"] .no-results'));
   assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel input'));
   assert.ok(hub.includes('data-filter="finance"'));
+  assert.ok(hub.includes('data-filter="digital-payments"'));
+  assert.ok(hub.includes('data-filter="international"'));
+  assert.ok(hub.includes('data-filter="calculator"'));
+  assert.ok(hub.includes('data-filter="education"'));
+  assert.ok(hub.includes('data-filter="everyday"'));
   assert.ok(hub.includes('data-filter="tax"'));
-  assert.ok(hub.includes('data-filter="mp-news"'));
-  assert.ok(hub.includes('data-filter="salary"'));
-  assert.ok(hub.includes('data-filter="commodities"'));
-  assert.ok(hub.includes('data-categories="national india finance finance-tax"'), 'Finance stories must be filterable');
+  assert.ok(hub.includes('data-categories="national india finance finance-tax banking"'), 'Banking stories must be filterable');
+  assert.ok(hub.includes('data-categories="national india finance finance-tax digital-payments"'), 'Digital-payment stories must be filterable');
   assert.ok(hub.includes('data-categories="national india finance-tax tax"'), 'Tax stories must be filterable');
   assert.ok(hub.includes('data-categories="finance-tax tax calculator"'), 'GST guide must be filterable under Tax');
   assert.ok(hub.includes('LATEST HEADLINES'));
