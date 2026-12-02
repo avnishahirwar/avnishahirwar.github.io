@@ -23,3 +23,5 @@ jobs:
         run: node scripts/repair-public-social-metadata.cjs --check
       - name: Run SEO publication tests
         run: node --test tests/public-seo-quality.test.cjs
+      - name: Validate News articles and rolling Google News sitemap
+        run: node --check scripts/generate-news-sitemap.cjs && node scripts/generate-news-sitemap.cjs --check && node --test tests/news-section.test.cjs
