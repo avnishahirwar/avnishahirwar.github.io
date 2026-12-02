@@ -37,3 +37,16 @@ test('privacy and store copy do not promise offline calculator execution or univ
   assert.match(listing, /does not calculate offline|online calculator/);
   assert.doesNotMatch(listing, /works offline for the popular list/);
 });
+
+test('background address-bar search opens the best matching result and validates URLs', () => {
+  const background = fs.readFileSync(path.join(ext, 'background.js'), 'utf8');
+  assert.match(background, /function safeCalculatorUrl/);
+  assert.match(background, /findMatches\(text, await loadIndex\(\)\)/);
+  assert.match(background, /destination = matches\[0\] \? matches\[0\]\.url : DIRECTORY/);
+});
+
+test('popup refreshes visible search results after the index is fetched', () => {
+  const popup = fs.readFileSync(path.join(ext, 'popup.js'), 'utf8');
+  assert.match(popup, /render\(search\(q\.value\)\)/);
+  assert.match(popup, /function safeCalculatorUrl/);
+});
