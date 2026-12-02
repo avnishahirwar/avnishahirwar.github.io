@@ -50,6 +50,8 @@ jobs:
         run: node --test tests/global-expansion.test.cjs
       - name: Validate global sector calculator directory
         run: node --test tests/sector-directory.test.cjs
+      - name: Validate browser extension manifests and privacy copy
+        run: node --test tests/browser-extension.test.cjs
       - name: Validate sitemap, metadata and local links
         run: node --test tests/site-integrity.test.cjs
       - name: Validate India 80C optimizer and Tax Year 2026-27 rules

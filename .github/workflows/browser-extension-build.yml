@@ -1,0 +1,36 @@
+name: Browser extension packages
+
+on:
+  pull_request:
+    paths:
+      - "extension/**"
+      - ".github/workflows/browser-extension-build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "extension/**"
+      - ".github/workflows/browser-extension-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate extension manifests and privacy copy
+        run: node --test tests/browser-extension.test.cjs
+      - name: Build and validate browser packages
+        run: python3 extension/build.py
+      - name: Upload browser packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-browser-extensions-1.1.0
+          path: extension/dist/*.zip
+          if-no-files-found: error
+          retention-days: 90

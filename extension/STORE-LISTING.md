@@ -1,28 +1,52 @@
-# Store listing and launch kit (Friendly Calculator extension 1.0.0)
+# Friendly Calculator extension — store listing 1.1.0
 
-## Listing text (use on every store)
 **Name:** Friendly Calculator
-**Short description (under 132 chars):** Search free online calculators for EMI, SIP, GST, tax, loans, health and more. One click from your toolbar.
+
+**Short description:** Search free calculators for EMI, SIP, GST, tax, salary, health and everyday tasks from your browser toolbar.
+
 **Long description:**
-Friendly Calculator puts a calculator search in your browser toolbar.
-- Click the icon, type EMI, SIP, GST, BMI, income tax or any other calculator name, and open it on friendlycalculator.in.
-- Address bar shortcut: type fc, press Space, then a calculator name.
-- Popular India calculators one click away: loan EMI and eligibility, income tax, GST, SIP, stamp duty, property tax, solar subsidy.
-- Works offline for the popular list; no account, no ads, no tracking. Light and dark mode.
-Calculators are estimates for learning and planning, not financial, tax or legal advice.
-**Category:** Productivity. **Language:** English. **Privacy policy URL:** https://github.com/avnishahirwar/avnishahirwar.github.io/blob/main/extension/PRIVACY.md (or host it on your site).
-**Permission justification (host access):** needed only to download the public calculator list from friendlycalculator.in so the search works.
 
-## Publish (you must do these with your own accounts)
-1. Chrome Web Store: developer account (one-time US$5 fee) at chrome.google.com/webstore/devconsole, upload the zip, add two 1280x800 screenshots of the popup, submit. Review takes days.
-2. Microsoft Edge Add-ons: free account at partner.microsoft.com/dashboard/microsoftedge, upload the same zip.
-3. Firefox Add-ons (desktop and Android): free account at addons.mozilla.org/developers, upload the same zip.
-4. Safari (iPhone, iPad, Mac): needs a Mac with Xcode and an Apple Developer account (US$99 a year). Run `xcrun safari-web-extension-converter extension/`.
-5. Phones without extensions (Chrome Android, iPhone Chrome): use the website, which is already an installable app (PWA): Add to Home Screen.
+Your calculators, one click away. Search the Friendly Calculator catalogue from your browser toolbar and open the calculator you need.
 
-## Marketing, honest and Google-safe
-- Add a "Get the extension" link on the site only after a store page is live.
-- Announce on your own channels: LinkedIn, X, Instagram, YouTube Shorts, WhatsApp channel, in Hindi and English.
-- Post once in relevant communities where self-promotion is allowed (r/IndiaInvestments weekly threads, Indie Hackers, Product Hunt launch). Read each community's rules first.
-- Ask real users for reviews after they use it. Never buy installs or reviews; stores ban for it.
-- Track installs in each store dashboard and visits from the extension through Search Console, not by adding trackers to the extension.
+- Search EMI, SIP, GST, income tax, salary, BMI, percentage and many more calculators.
+- Use the address-bar shortcut: type `fc`, press Space (or Tab where offered), then enter a calculator name.
+- Select a result to open its calculator page on friendlycalculator.in.
+- Lightweight popup with light/dark system theme support.
+- Free to install. No account, advertising, extension analytics or third-party tracking.
+
+The extension is a search shortcut. It does not calculate offline; selected calculators open on the website and generally require an internet connection.
+
+**Category:** Productivity
+
+**Language:** English
+
+**Privacy policy:** https://friendlycalculator.in/extension/privacy.html
+
+**Support:** https://friendlycalculator.in/calculator/contact.html
+
+**Permission justification:** The extension requests host access only to friendlycalculator.in so it can retrieve the public calculator search index and open calculator pages. It does not read or modify other websites.
+
+## Store submission checklist
+
+### Chrome Web Store
+- Register an eligible Chrome Web Store developer account and complete the one-time registration fee.
+- Upload `friendly-calculator-chrome-1.1.0.zip`.
+- Provide screenshots, a concise description, the privacy policy, and accurate data-use declarations.
+- Submit for review. A successful upload is not the same as approval or publication.
+
+### Microsoft Edge Add-ons
+- Register a Microsoft Edge developer account (registration is free).
+- Upload `friendly-calculator-edge-1.1.0.zip`, screenshots, description and privacy link.
+- Submit for certification and wait for the dashboard's published status.
+
+### Firefox Add-ons
+- Submit `friendly-calculator-firefox-1.1.0.zip` through Mozilla Add-ons Developer Hub.
+- Complete source/permission disclosures and automated/manual review.
+- Use the approved public listing for Firefox desktop and Android where supported.
+
+### Mobile and Safari
+- Android browsers that do not support the extension can install Friendly Calculator as a PWA from the website.
+- iPhone/iPad users can add the website to the Home Screen through Safari.
+- Safari extension-store distribution is a separate signed app package and is not included in these browser ZIPs.
+
+Do not publish store links or claim approval until the relevant store listing is publicly accessible.
