@@ -756,7 +756,7 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   assert.equal(new Set(indexedRoutes).size, indexedRoutes.length, 'Search index routes must be unique');
   assert.ok(expectedSearchIndexUrls.every(url => indexedRoutes.includes(url)), 'Every published catalogue route must be searchable');
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
-  assert.ok(homepage.includes('aria-label="Search all ' + expectedSearchIndexLength.toLocaleString('en-US') + ' calculator entries by name or topic"'));
+  assert.ok(homepage.includes('aria-label="Search all ' + unifiedCatalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(homepage.includes('Total catalogue: ' + unifiedCatalogueTotal.toLocaleString('en-US') + ' entries'));
   assert.match(contact, /secure enquiry form is on this Contact page/);
   assert.doesNotMatch(contact, /homepage enquiry form/);
