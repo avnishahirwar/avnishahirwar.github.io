@@ -27,6 +27,20 @@ function getNewsArticle(html) {
   return null;
 }
 
+
+function getArticleStructuredData(html) {
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const item of scripts) {
+    try {
+      const value = JSON.parse(item[1]);
+      if (value && ['Article', 'NewsArticle', 'BlogPosting'].includes(value['@type'])) return value;
+    } catch {
+      // Ignore unrelated JSON-LD blocks; article metadata is asserted by the tests below.
+    }
+  }
+  return null;
+}
+
 const ARTICLES = [
   'rbi-daily-crr-maintenance-90-percent-december-2026.html',
   'upi-merchant-fee-framework-explained.html',
@@ -118,6 +132,10 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     const html = readArticle(file);
     const article = getNewsArticle(html);
     assert.ok(article, file + ' must have NewsArticle JSON-LD');
+    assert.equal((html.match(/https:\/\/news\.google\.com\/swg\/js\/v1\/swg-basic\.js/g) || []).length, 1, file + ' must load SWG Basic exactly once');
+    assert.ok(html.includes('type: "NewsArticle"'), file + ' must initialise SWG Basic as NewsArticle');
+    assert.ok(html.includes('isPartOfProductId: "CAowj73IDA:openaccess"'), file + ' must use the configured Reader Revenue Manager product ID');
+    assert.ok(html.includes('lang: "en-GB"'), file + ' must retain the configured language');
     assert.ok(html.includes('<meta name="robots" content="index,follow,max-image-preview:large">'));
     assert.ok(article.mainEntityOfPage?.['@id']?.endsWith('/news/' + file));
     assert.ok(article.headline && article.headline.length <= 110, file + ' headline must be within the 110-character target');
@@ -128,7 +146,10 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.publisher?.name, 'Friendly Calculator');
     const slug = file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
-    assert.ok(Array.isArray(article.image) && article.image.includes(imageUrl), file + ' must declare its matching article image');
+    const imageObject = Array.isArray(article.image) ? article.image.find((item) => item && item['@type'] === 'ImageObject' && item.url === imageUrl) : null;
+    assert.ok(imageObject, file + ' must declare its matching ImageObject in JSON-LD');
+    assert.equal(imageObject.width, 1200, file + ' JSON-LD image width must be 1200px');
+    assert.equal(imageObject.height, 630, file + ' JSON-LD image height must be 630px');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), file + ' must display its declared article image');
     assert.ok(html.includes('og:image" content="' + imageUrl + '"'));
     assert.ok(html.includes('twitter:image" content="' + imageUrl + '"'));
@@ -147,6 +168,35 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
       || html.includes('https://www.reuters.com/')
       || html.includes('https://www.omfif.org/');
     assert.ok(hasPrimarySource, file + ' must cite a primary or original reporting source');
+  }
+});
+
+test('All article and guide hero images declare and ship at least 1200px width', () => {
+  for (const file of [...ARTICLES, ...GUIDES]) {
+    const html = readArticle(file);
+    const schema = getArticleStructuredData(html);
+    assert.ok(schema, file + ' must have Article or NewsArticle JSON-LD');
+    if (GUIDES.includes(file)) assert.equal(schema['@type'], 'Article', file + ' must remain an evergreen Article');
+    if (ARTICLES.includes(file)) assert.equal(schema['@type'], 'NewsArticle', file + ' must be a NewsArticle');
+
+    const slug = file.slice(0, -5);
+    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
+    const imageObject = Array.isArray(schema.image) ? schema.image.find((item) => item && item.url === imageUrl) : null;
+    assert.ok(imageObject, file + ' must reference its matching ImageObject');
+
+    const svg = fs.readFileSync(path.join(NEWS, 'images', slug + '.svg'), 'utf8');
+    const svgRoot = svg.match(/<svg\b[^>]*>/i)?.[0] || '';
+    const intrinsicWidth = Number(svgRoot.match(/\bwidth="(\d+)"/)?.[1] || 0);
+    const intrinsicHeight = Number(svgRoot.match(/\bheight="(\d+)"/)?.[1] || 0);
+    assert.ok(intrinsicWidth >= 1200, file + ' source image must be at least 1200px wide');
+    assert.equal(intrinsicHeight, 630, file + ' source image must keep the 1200x630 16:9 canvas');
+
+    const heroImages = [...html.matchAll(/<figure class="article-hero"><img\b[^>]*>/g)];
+    assert.equal(heroImages.length, 1, file + ' must show exactly one hero image');
+    assert.ok(heroImages[0][0].includes('width="1200"') && heroImages[0][0].includes('height="630"'), file + ' visible image must declare intrinsic dimensions');
+    assert.ok(html.includes('property="og:image:type" content="image/svg+xml"'));
+    assert.ok(html.includes('property="og:image:width" content="1200"'));
+    assert.ok(html.includes('property="og:image:height" content="630"'));
   }
 });
 
@@ -247,7 +297,13 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     assert.ok(html.includes(item.tool), item.file + ' must link to the matching existing calculator');
     const slug = item.file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
-    assert.ok(html.includes('"image":["' + imageUrl + '"]'), item.file + ' must declare the matching evergreen image');
+    const structuredData = getArticleStructuredData(html);
+    const imageObject = Array.isArray(structuredData?.image)
+      ? structuredData.image.find((image) => image && image['@type'] === 'ImageObject' && image.url === imageUrl)
+      : null;
+    assert.ok(imageObject, item.file + ' must declare the matching evergreen ImageObject');
+    assert.equal(imageObject.width, 1200, item.file + ' evergreen image must declare 1200px width');
+    assert.equal(imageObject.height, 630, item.file + ' evergreen image must declare 630px height');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
     assert.ok(html.includes('html[data-fc-theme="dark"] .callout'), item.file + ' must keep callouts readable in dark mode');
     assert.ok(html.includes('/calculator/editorial-policy.html'));
