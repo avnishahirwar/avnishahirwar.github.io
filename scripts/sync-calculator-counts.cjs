@@ -103,6 +103,8 @@ function updateAboutCatalogue(html, entries) {
   html = html.replace(/[\d,]+ public calculators across the unified core and international catalogue/gi, summary);
   html = html.replace(/[\d,]+ public calculators across the unified catalogue/gi, summary);
   html = html.replace(/[\d,]+ public calculators in the curated directory; [\d,]+ core catalogue entries are indexed for search/i, summary);
+  // Keep repeated About-page summary paragraphs aligned after catalogue growth.
+  html = html.replace(/[\d,]+ public calculators in the core catalogue plus [\d,]+ international calculator entries \([\d,]+ catalogue pages total\)/gi, summary);
   return html;
 }
 
