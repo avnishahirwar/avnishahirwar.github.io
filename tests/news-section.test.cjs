@@ -27,27 +27,33 @@ function getNewsArticle(html) {
   return null;
 }
 
-test('News hub has one canonical route and links each dedicated article', () => {
+const ARTICLES = [
+  'rbi-daily-crr-maintenance-90-percent-december-2026.html',
+  'upi-merchant-fee-framework-explained.html',
+  'income-tax-act-2025-what-changed.html',
+  'india-q2-gdp-growth-7-9-percent-fy27.html',
+  'global-factory-activity-ai-demand-november-2026.html',
+  'central-banks-payment-system-resilience-december-2026.html',
+];
+
+test('News hub keeps Friendly Calculator calculator-first and exposes requested categories', () => {
   const hub = readArticle('index.html');
-  assert.ok(hub.includes('<title>Finance, Tax &amp; Business News | Friendly Calculator</title>'));
   assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
-  assert.ok(hub.includes('<h1>Finance, Tax &amp; Business News</h1>'));
-  for (const slug of [
-    'rbi-daily-crr-maintenance-90-percent-december-2026.html',
-    'upi-merchant-fee-framework-explained.html',
-    'income-tax-act-2025-what-changed.html',
-  ]) {
+  assert.ok(hub.includes('<h1>National, India &amp; Global News</h1>'));
+  for (const category of ['National', 'India', 'International', 'Global', 'Calculator &amp; Tools']) {
+    assert.ok(hub.includes(category), 'News hub should expose the ' + category + ' category');
+  }
+  assert.ok(hub.includes('Friendly Calculator remains a calculator-first website.'));
+  assert.ok(hub.includes('id="national-india"'));
+  assert.ok(hub.includes('id="international-global"'));
+  assert.ok(hub.includes('id="calculator-tools"'));
+  for (const slug of ARTICLES) {
     assert.ok(hub.includes('href="/news/' + slug + '"'), 'News hub should link to ' + slug);
   }
 });
 
 test('News articles expose matching visible headlines, bylines, timestamps and NewsArticle metadata', () => {
-  const articles = [
-    'rbi-daily-crr-maintenance-90-percent-december-2026.html',
-    'upi-merchant-fee-framework-explained.html',
-    'income-tax-act-2025-what-changed.html',
-  ];
-  for (const file of articles) {
+  for (const file of ARTICLES) {
     const html = readArticle(file);
     const article = getNewsArticle(html);
     assert.ok(article, file + ' must have NewsArticle JSON-LD');
@@ -59,35 +65,35 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.author?.name, 'Avnish Ahirwar');
     assert.ok(article.author?.url);
     assert.equal(article.publisher?.name, 'Friendly Calculator');
+    assert.ok(article.articleSection, file + ' must identify its editorial category');
     assert.ok(html.includes('By Avnish Ahirwar'));
     assert.ok(html.includes('datetime="' + article.datePublished + '"'));
     assert.ok(html.includes(article.headline), file + ' visible headline should match structured data');
     const hasPrimarySource = html.includes('https://rbi.org.in/')
       || html.includes('https://www.pib.gov.in/')
-      || html.includes('https://www.incometaxindia.gov.in/');
-    assert.ok(hasPrimarySource, file + ' must cite an official primary source');
+      || html.includes('https://www.incometaxindia.gov.in/')
+      || html.includes('https://www.reuters.com/')
+      || html.includes('https://www.omfif.org/');
+    assert.ok(hasPrimarySource, file + ' must cite a primary or original reporting source');
   }
 });
 
 test('News sitemap includes only valid NewsArticle URLs published within the last 48 hours', () => {
-  const now = new Date('2026-12-02T00:50:00Z');
+  const now = new Date('2026-12-02T01:00:00Z');
   const { xml, entries } = buildNewsSitemap({ root: ROOT, now });
-  assert.equal(entries.length, 3);
+  assert.equal(entries.length, 6);
   assert.ok(xml.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'));
   assert.ok(xml.includes('<news:name>Friendly Calculator</news:name>'));
   assert.ok(xml.includes('<news:language>en</news:language>'));
   assert.ok(xml.includes('<news:publication_date>2026-12-02T06:06:00+05:30</news:publication_date>'));
   assert.ok(xml.includes('<news:publication_date>2026-12-02T06:18:03+05:30</news:publication_date>'));
-  for (const slug of [
-    'rbi-daily-crr-maintenance-90-percent-december-2026.html',
-    'upi-merchant-fee-framework-explained.html',
-    'income-tax-act-2025-what-changed.html',
-  ]) {
+  assert.ok(xml.includes('<news:publication_date>2026-12-02T06:27:20+05:30</news:publication_date>'));
+  for (const slug of ARTICLES) {
     assert.ok(xml.includes('<loc>https://friendlycalculator.in/news/' + slug + '</loc>'), 'News sitemap should contain ' + slug);
   }
-  assert.ok(xml.includes('<news:title>RBI Cuts Daily CRR Maintenance Floor to 90% From 1 December</news:title>'));
-  assert.ok(xml.includes('<news:title>UPI Merchant Fees Explained: What the Government’s Framework Says About Customer Charges</news:title>'));
-  assert.ok(xml.includes('<news:title>Income-tax Act, 2025: What Came Into Force and What Taxpayers Should Understand</news:title>'));
+  assert.ok(xml.includes('<news:title>India Q2 GDP Grows 7.9%: Real vs Nominal Growth Explained</news:title>'));
+  assert.ok(xml.includes('<news:title>AI Demand Supports Global Factory Activity in November</news:title>'));
+  assert.ok(xml.includes('<news:title>Central Banks Highlight Global Payment Resilience Risks</news:title>'));
   assert.ok(!xml.includes('/news/index.html'));
 
   const expired = buildNewsSitemap({ root: ROOT, now: now.getTime() + MAX_AGE_MS + 1 });
@@ -124,12 +130,7 @@ test('News pages load the shared dark-mode overrides without changing Light Mode
   assert.ok(theme.includes('html[data-fc-theme="dark"] .note'));
   assert.ok(theme.includes('html[data-fc-theme="dark"] .panel'));
   assert.ok(theme.includes('html[data-fc-theme="dark"] .story a'));
-  for (const file of [
-    'index.html',
-    'rbi-daily-crr-maintenance-90-percent-december-2026.html',
-    'upi-merchant-fee-framework-explained.html',
-    'income-tax-act-2025-what-changed.html',
-  ]) {
+  for (const file of ['index.html', ...ARTICLES]) {
     const html = readArticle(file);
     assert.ok(html.includes('/news-theme.css?v=20261202-news-theme'), file + ' must load the News theme overrides');
   }
