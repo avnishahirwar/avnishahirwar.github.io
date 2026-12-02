@@ -50,7 +50,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('<meta property="og:image:type" content="image/png">'));
   assert.ok(hub.includes('<meta property="og:image:width" content="1200">'));
   assert.ok(hub.includes('<meta property="og:image:height" content="630">'));
-  const collectionScripts = [...hub.matchAll(/<script\\b[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const collectionScripts = [...hub.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   const collectionSchemas = collectionScripts.map((item) => JSON.parse(item[1]));
   const collectionPage = collectionSchemas.find((item) => item['@type'] === 'CollectionPage');
   const breadcrumbs = collectionSchemas.find((item) => item['@type'] === 'BreadcrumbList');
