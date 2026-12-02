@@ -43,8 +43,8 @@ test('new calculator pages have unique canonicals, indexable metadata, shared sh
     assert.match(html, /<title>[^<]+<\/title>/i);
     assert.match(html, /<meta name="description" content="[^"]{40,}"/i);
     const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
-    const noindex = /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(head) ||
-      /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(head);
+    const noindex = /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(head) ||
+      /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^>]*\bname=["'](?:robots|googlebot)["']/i.test(head);
     if (noindex) assert.doesNotMatch(head, /hreflang=/i, file + ' noindex page must not publish hreflang');
     else assert.match(html, /<meta name="robots" content="index,follow/i);
 
