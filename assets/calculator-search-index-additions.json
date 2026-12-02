@@ -161,6 +161,13 @@
     "description": "Count the traditional elements and modalities represented in chart sign placements you already know."
   },
   {
+    "name": "Atom Calculator",
+    "url": "/calculators/atom-calculator.html",
+    "category": "Education",
+    "keywords": "atom calculator protons neutrons electrons atomic number mass number chemistry",
+    "description": "Calculate the number of protons, neutrons and electrons from an element's atomic number and mass number."
+  },
+  {
     "name": "Baby Formula Amount Calculator",
     "url": "/calculators/baby-formula-amount-calculator.html",
     "category": "Everyday Life",
@@ -439,6 +446,13 @@
     "category": "Everyday Life",
     "keywords": "cheese wheel yield calculator",
     "description": "Edible yield from whole wheel weight and rind share."
+  },
+  {
+    "name": "Chemical Equation Balancer",
+    "url": "/calculators/chemical-equation-balancer.html",
+    "category": "Education",
+    "keywords": "chemical equation balancer balance chemical reactions stoichiometry chemistry",
+    "description": "Balance a chemical reaction by conserving the number of atoms of each element."
   },
   {
     "name": "Chess Rating Change Calculator",
@@ -4058,6 +4072,13 @@
     "category": "Everyday Life",
     "keywords": "pepper refill months calculator",
     "description": "Free Pepper Refill Months with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Percent Yield Calculator",
+    "url": "/calculators/percent-yield-calculator.html",
+    "category": "Education",
+    "keywords": "percent yield calculator actual yield theoretical yield chemistry reaction",
+    "description": "Calculate percentage yield from actual yield and theoretical yield in a chemical reaction."
   },
   {
     "name": "Percentage Error Calculator",
