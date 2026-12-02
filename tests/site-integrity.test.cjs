@@ -500,20 +500,24 @@ test('home-loan prepayment page explains both lump-sum and recurring extra payme
 });
 
 
-test('Investment Calculator is present, linked, indexed in sitemap and backed by a unique formula',()=>{
+test('Investment Calculator remains searchable while its noindex quality policy excludes sitemap and curated directories',()=>{
  const extra=fs.readFileSync(path.join(root,'assets/extra-calculators.js'),'utf8');
  const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
  const finance=fs.readFileSync(path.join(root,'calculator/finance-calculators.html'),'utf8');
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const page=fs.readFileSync(path.join(root,'calculators/investment-calculator.html'),'utf8');
+ const route='/calculators/investment-calculator.html';
  assert.ok(page.includes('data-calc="investment-calculator">'));
  assert.ok(page.includes('<title>Investment Calculator | Friendly Calculator</title>'));
  assert.ok(page.includes('rel="canonical"'));
+ assert.ok(isNoindexPage(page),'Thin investment content must remain noindex until its quality review is complete');
  assert.ok(extra.includes('"slug":"investment-calculator"'));
- assert.ok(directory.includes('/calculators/investment-calculator.html'));
- assert.ok(finance.includes('/calculators/investment-calculator.html'));
- assert.ok(about.includes('/calculators/investment-calculator.html'));
- assert.ok(sitemap.includes('https://friendlycalculator.in/calculators/investment-calculator.html'));
+ assert.ok(!directory.includes(route),'Noindex calculator must stay out of the curated directory');
+ assert.ok(!finance.includes(route),'Noindex calculator must stay out of the finance directory');
+ assert.ok(!about.includes(route),'Noindex calculator must stay out of About catalogue links');
+ assert.ok(!urls.includes('https://friendlycalculator.in'+route),'Noindex calculator must stay out of the XML sitemap');
+ const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
+ assert.ok(index.some(item=>item.url===route),'Noindex calculator may remain discoverable in on-site search');
  assert.match(extra,/case'investment':/);
 });
 
@@ -847,8 +851,9 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculator pages use the shared rural runtime and obey indexability policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
     ['crop-cost-profit-calculator', 'crop-cost-profit'],
@@ -866,11 +871,18 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   ];
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
+    const route = '/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    assert.ok(searchIndex.some(item => item.url === route), 'Missing on-site search entry: ' + slug);
+    if (isNoindexPage(html)) {
+      assert.ok(!urls.includes(url), 'Noindex calculator must stay out of the sitemap: ' + slug);
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex calculator must stay out of the curated directory: ' + slug);
+    } else {
+      assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
+    }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -2220,12 +2232,31 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
 });
 
 
-test('three remaining safe chemistry calculators are present in pages, search and directory',()=>{
+test('three safe chemistry calculators remain searchable and are listed only when indexable',()=>{
  const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){
+  const route='/calculators/'+slug+'.html';
+  const url='https://friendlycalculator.in'+route;
+  const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');
+  assert.ok(page.includes('rel="canonical" href="'+url+'"'));
+  assert.match(page,/"@type":"SoftwareApplication"/);
+  assert.match(page,/<form id="calcForm"/);
+  assert.match(page,/<h2>Formula<\/h2>/);
+  assert.match(page,/Assumptions and limitations/);
+  assert.ok(index.some(item=>item.url===route),'Chemistry page must remain searchable: '+slug);
+  if(isNoindexPage(page)){
+   assert.ok(!urls.includes(url),'Noindex chemistry page must stay out of sitemap: '+slug);
+   assert.ok(!directory.includes('href="'+route+'"'),'Noindex chemistry page must stay out of directory: '+slug);
+   assert.ok(!about.includes('href="'+route+'"'),'Noindex chemistry page must stay out of About catalogue: '+slug);
+  }else{
+   assert.ok(urls.includes(url));
+   assert.ok(directory.includes('href="'+route+'"'));
+   assert.ok(about.includes('href="'+route+'"'));
+  }
+ }
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
