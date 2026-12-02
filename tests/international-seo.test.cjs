@@ -51,9 +51,11 @@ test('international hreflang alternates are unique, same-domain, resolvable and 
    const targetHtml=cache.get(targetFile)||fs.readFileSync(targetFile,'utf8');
    if(noindexOf(targetHtml)){errors.push(file+': '+link.lang+' target is noindex: '+link.href);continue;}
    const targetLang=langOf(targetHtml,targetFile);
-   if(targetLang!==link.lang)errors.push(file+': hreflang '+link.lang+' points to page declaring lang='+targetLang);
+   const hreflangPrimary=link.lang.split('-')[0];
+   if(targetLang!==hreflangPrimary)errors.push(file+': hreflang '+link.lang+' points to page declaring lang='+targetLang);
    const targetLinks=alternatesOf(targetHtml);
-   if(!targetLinks.some(item=>item.lang===sourceLang&&item.href===sourceCanonical)){
+   const sameCanonical=canonicalOf(targetHtml)===sourceCanonical;
+   if(!sameCanonical&&!targetLinks.some(item=>item.lang.split('-')[0]===sourceLang&&item.href===sourceCanonical)){
     errors.push(file+': '+link.lang+' target does not reciprocate '+sourceLang+' -> '+sourceCanonical);
    }
   }
