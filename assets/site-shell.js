@@ -75,7 +75,7 @@ try {
     nav.setAttribute('aria-label','Footer navigation');
     const requiredLinks=[
       ['All Calculators','/calculator/site-directory.html'],['News','/news/'],['About','/calculator/about.html'],
-      ['Methodology','/calculator/methodology.html'],['Editorial Policy','/calculator/editorial-policy.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy'],
+      ['Methodology','/calculator/methodology.html'],['Editorial Policy','/calculator/editorial-policy.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],
       ['Terms','/calculator/terms.html'],['Disclaimer','/calculator/disclaimer.html'],['Affiliate Disclosure','/affiliate-disclosure.html'],['DMCA / Copyright','/dmca.html'],
       ['Legal & Compliance','/calculator/legal-compliance.html'],['Integrations Directory','/integrations/'],['Embed','/embed/'],['Developer Guide','/developers/'],['Sitemap','/sitemap.html'],['Contact','/calculator/contact.html']
     ];
@@ -654,7 +654,7 @@ const footerExtras={
 footerLabelSet.push(...(footerExtras[currentLocale]||['Affiliate Disclosure','DMCA / Copyright']));
 footerLabelSet.splice(2,0,'Editorial Policy');
 footerLabelSet.splice(8,0,'Developer Guide');
-const footerPaths=[currentLocale==='hi'?'/hi/about.html':r+'about.html',currentLocale==='hi'?'/hi/methodology.html':r+'methodology.html',r+'privacy.html',r+'terms.html',r+'disclaimer.html','/calculator/legal-compliance.html','/embed/','/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html','/calculator/advertise.html','/calculator/cookies.html','/calculator/affiliate-disclosure.html','/dmca.html'];
+const footerPaths=[currentLocale==='hi'?'/hi/about.html':r+'about.html',currentLocale==='hi'?'/hi/methodology.html':r+'methodology.html',r+'privacy.html',r+'terms.html',r+'disclaimer.html','/calculator/legal-compliance.html','/embed/','/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html','/calculator/advertise.html','/calculator/affiliate-disclosure.html','/dmca.html'];
 footerPaths.splice(2,0,'/calculator/editorial-policy.html');
 footerPaths.splice(8,0,'/developers/');
 footerLabelSet.push('News');
