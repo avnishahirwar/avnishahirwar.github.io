@@ -60,6 +60,9 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('id="newsSearch"'));
   assert.ok(hub.includes('id="newsCategory"'));
   assert.ok(hub.includes('applyFilters'));
+  assert.ok(hub.includes('data-filter="national"'));
+  assert.ok(hub.includes('data-filter="international"'));
+  assert.ok(hub.includes("link.addEventListener('click'"));
   assert.ok(hub.includes('/calculator/founder.html'));
   assert.ok(hub.includes('/calculator/editorial-policy.html'));
   assert.ok(hub.includes('/calculator/methodology.html'));

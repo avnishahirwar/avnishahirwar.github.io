@@ -62,7 +62,7 @@ p{color:#354658}.lede{max-width:850px;font-size:1.08rem}.eyebrow{font-size:.78re
 <h1>Friendly Calculator News</h1>
 <p class="lede">Friendly Calculator remains a calculator-first website. Friendly Calculator News publishes verified national, India, international and global updates that help readers understand calculations, education, tax, savings, household costs and everyday financial choices. We focus on what changed, who may be affected, how the numbers work and which free calculator can help—not general viral-news roundups.</p>
 <nav class="topics" aria-label="News categories">
-<a href="#national-india">National</a><a href="#national-india">India</a><a href="#international-global">International</a><a href="#international-global">Global</a><a href="#calculator-tools">Calculator &amp; Tools</a><a href="#calculator-tools">Finance &amp; Tax</a><a href="#calculator-tools">Education &amp; Results</a><a href="#calculator-tools">Everyday Utilities</a>
+<a href="#news-search" data-filter="national">National</a><a href="#news-search" data-filter="national">India</a><a href="#news-search" data-filter="international">International</a><a href="#news-search" data-filter="international">Global</a><a href="#news-search" data-filter="calculator">Calculator &amp; Tools</a><a href="#news-search" data-filter="finance-tax">Finance &amp; Tax</a><a href="#news-search" data-filter="education">Education &amp; Results</a><a href="#news-search" data-filter="everyday">Everyday Utilities</a>
 </nav>
 <section class="filter-panel" id="news-search" aria-label="Search and filter Friendly Calculator News">
 <div class="field"><label for="newsSearch">Search articles and guides</label><input id="newsSearch" type="search" placeholder="Search tax, EMI, GST, marks, electricity…" autocomplete="off"></div>
@@ -137,6 +137,12 @@ p{color:#354658}.lede{max-width:850px;font-size:1.08rem}.eyebrow{font-size:.78re
   }
   search.addEventListener('input',applyFilters);
   category.addEventListener('change',applyFilters);
+  document.querySelectorAll('.topics a[data-filter]').forEach(link=>{
+    link.addEventListener('click',()=>{
+      category.value=link.dataset.filter;
+      applyFilters();
+    });
+  });
 })();
 </script>
 <script defer src="/assets/site-shell.js?v=20261202-news-shell"></script>
