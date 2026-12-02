@@ -42,6 +42,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove invalid hreflang and repair safe reciprocal language clusters
+        run: python scripts/prune-noindex-hreflang.py && node scripts/add-hreflang-reciprocals.cjs --write
       - name: Generate the existing all-pages sitemap
         run: node scripts/generate-sitemaps.cjs
       - name: Generate additive locale sitemap segments and index
@@ -50,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- 'sitemap*.xml'
+          git add -A -- '*.html' 'sitemap*.xml'
           if ! git diff --cached --quiet; then
             git commit -m "chore(seo): regenerate XML sitemaps"
             git push
