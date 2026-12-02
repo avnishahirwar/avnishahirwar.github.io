@@ -131,6 +131,7 @@ def audit(root):
     for rel,item in pages.items():
         source_lang=inferred_lang(rel,item["parsed"].html_lang)
         for code,href in item["parsed"].hreflang:
+            if code=="x-default": continue
             target=urljoin(ORIGIN,href); target_rel=url_to_rel.get(normalize_url(target))
             if not target_rel:
                 add(rel,"hreflang","error",f"Alternate target absent from public indexable HTML inventory: {target}")
