@@ -28,7 +28,7 @@ test('noindex hreflang cleanup removes only invalid alternate metadata', () => {
   };
   try {
     const indexable = '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/"><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/"><link rel="alternate" type="application/rss+xml" href="/rss.xml"></head></html>';
-    const noindex = '<html lang="hi"><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://friendlycalculator.in/hi/"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/"></head></html>';
+    const noindex = '<html lang="hi"><head><meta content="noindex,follow" name="robots"><link rel="canonical" href="https://friendlycalculator.in/hi/"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/"></head></html>';
     write('index.html', indexable);
     write('hi/index.html', noindex);
     execFileSync(process.execPath, [path.join(root, 'scripts/prune-noindex-hreflang.cjs'), '--write'], { cwd: temp, encoding: 'utf8' });
