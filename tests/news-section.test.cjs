@@ -46,7 +46,21 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   const hub = readArticle('index.html');
   assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
   assert.ok(hub.includes('<h1>Friendly Calculator News</h1>'));
-  for (const category of ['National', 'India', 'International', 'Global', 'Calculator &amp; Tools', 'Finance &amp; Tax', 'Education &amp; Results', 'Everyday Utilities']) {
+  assert.ok(hub.includes('<meta property="og:locale" content="en_IN">'));
+  assert.ok(hub.includes('<meta property="og:image:type" content="image/png">'));
+  assert.ok(hub.includes('<meta property="og:image:width" content="1200">'));
+  assert.ok(hub.includes('<meta property="og:image:height" content="630">'));
+  const collectionScripts = [...hub.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  const collectionSchemas = collectionScripts.map((item) => JSON.parse(item[1]));
+  const collectionPage = collectionSchemas.find((item) => item['@type'] === 'CollectionPage');
+  const breadcrumbs = collectionSchemas.find((item) => item['@type'] === 'BreadcrumbList');
+  assert.ok(collectionPage?.primaryImageOfPage?.url === 'https://friendlycalculator.in/og-friendly-calculator.png');
+  assert.equal(collectionPage?.primaryImageOfPage?.width, 1200);
+  assert.equal(collectionPage?.primaryImageOfPage?.height, 630);
+  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 10);
+  assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
+  assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
+  for (const category of ['Finance', 'Tax', 'MP News', 'Salary &amp; Jobs', 'Gold &amp; Petrol']) {
     assert.ok(hub.includes(category), 'News hub should expose the ' + category + ' category');
   }
   assert.ok(hub.includes('Friendly Calculator remains a calculator-first website.'));
@@ -63,8 +77,18 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel'));
   assert.ok(hub.includes('html[data-fc-theme="dark"] .no-results'));
   assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel input'));
-  assert.ok(hub.includes('data-filter="national"'));
-  assert.ok(hub.includes('data-filter="international"'));
+  assert.ok(hub.includes('data-filter="finance"'));
+  assert.ok(hub.includes('data-filter="tax"'));
+  assert.ok(hub.includes('data-filter="mp-news"'));
+  assert.ok(hub.includes('data-filter="salary"'));
+  assert.ok(hub.includes('data-filter="commodities"'));
+  assert.ok(hub.includes('data-categories="national india finance finance-tax"'), 'Finance stories must be filterable');
+  assert.ok(hub.includes('data-categories="national india finance-tax tax"'), 'Tax stories must be filterable');
+  assert.ok(hub.includes('data-categories="finance-tax tax calculator"'), 'GST guide must be filterable under Tax');
+  assert.ok(hub.includes('LATEST HEADLINES'));
+  assert.ok(hub.includes('aria-label="Latest headlines"'));
+  assert.ok(hub.includes('href="/calculator/about.html"'));
+  assert.ok(hub.includes('href="/calculator/ethics-policy.html"'));
   assert.ok(hub.includes("link.addEventListener('click'"));
   assert.ok(hub.includes('/calculator/founder.html'));
   assert.ok(hub.includes('/calculator/editorial-policy.html'));
@@ -99,6 +123,7 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.ok(html.includes('twitter:image" content="' + imageUrl + '"'));
     assert.ok(article.articleSection, file + ' must identify its editorial category');
     assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
+    assert.ok(html.includes('/calculators/') || html.includes('/calculator/business-calculators.html'), file + ' must include a relevant calculator CTA');
     assert.ok(html.includes('datetime="' + article.datePublished + '"'));
     assert.ok(html.includes(article.headline), file + ' visible headline should match structured data');
     const hasPrimarySource = html.includes('https://rbi.org.in/')
@@ -213,4 +238,15 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     assert.ok(html.includes('/calculator/editorial-policy.html'));
     assert.ok(html.includes('/assets/site-shell.js'));
   }
+});
+
+test('News hub ethics page is transparent and linked from the newsroom', () => {
+  const hub = readArticle('index.html');
+  const ethics = fs.readFileSync(path.join(ROOT, 'calculator', 'ethics-policy.html'), 'utf8');
+  assert.ok(hub.includes('href="/calculator/ethics-policy.html"'));
+  assert.ok(ethics.includes('<link rel="canonical" href="https://friendlycalculator.in/calculator/ethics-policy.html">'));
+  for (const phrase of ['Editorial independence', 'Source verification', 'Corrections and updates', 'Conflicts of interest', 'AI-assisted tools']) {
+    assert.ok(ethics.includes(phrase), 'Ethics policy should explain ' + phrase);
+  }
+  assert.ok(ethics.includes('/calculator/contact.html'));
 });
