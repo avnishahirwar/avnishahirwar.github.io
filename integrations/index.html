@@ -205,8 +205,27 @@ code{overflow-wrap:anywhere;background:#eef2f6;padding:2px 5px;border-radius:4px
 </tbody></table>
 <p><strong>Third-party software:</strong> the external ecosystem names elsewhere on this page remain independently owned products. Their software licences, trademarks, subscription terms and API terms are set by their respective publishers; Friendly Calculator does not relicense or redistribute them.</p>
 </div>
-<h3>Compatible client and application examples</h3>
-<p>Examples documented in the AI compatibility guide include ChatGPT custom MCP (plan/workspace dependent), Claude connectors, Gemini custom apps (eligibility/region restrictions), Manus connectors, Grok custom connectors, Perplexity custom MCP, Cursor, Antigravity and compatible MCP hosts. These are client compatibility references, not separate Friendly Calculator marketplace applications. Review the <a href="/calculator/ai-integration.html">full compatibility matrix and provider-specific restrictions</a> before installation.</p>
+<h3>AI applications and MCP clients — compatibility register</h3>
+<div class="card"><table>
+<thead><tr><th>Application / client</th><th>Published capability in provider documentation</th><th>Friendly Calculator status</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td>Custom remote MCP connectors</td><td>Connector discovery was previously observed in owner account; end-to-end calculation still needs separate verification.</td></tr>
+<tr><td>ChatGPT</td><td>Custom remote MCP apps, with plan and workspace controls</td><td>Protocol path documented; account-level setup and plan eligibility apply.</td></tr>
+<tr><td>Cursor</td><td>MCP client support</td><td>Configuration example documented; no per-version end-to-end test claimed.</td></tr>
+<tr><td>Antigravity</td><td>Desktop plugin / MCP host</td><td>Friendly Calculator plugin package exists; strict validation and install were tested in an isolated CI runner. Not installed on every user's device.</td></tr>
+<tr><td>Manus</td><td>Custom MCP connectors</td><td>Setup path documented; no universal account-level installation claim.</td></tr>
+<tr><td>Grok</td><td>Custom MCP connectors</td><td>Provider feature documented; Friendly Calculator connection not independently tested.</td></tr>
+<tr><td>Perplexity</td><td>Custom MCP connectors in eligible plans</td><td>Provider setup path documented; Friendly Calculator connection not independently tested.</td></tr>
+<tr><td>Gemini Apps</td><td>Custom MCP apps with age, region and account eligibility restrictions</td><td>Provider setup documented; not available to every country/account and no universal connection claim.</td></tr>
+<tr><td>Meta AI</td><td>Connector developer preview</td><td>Selected-developer preview; no general public connector listing.</td></tr>
+<tr><td>Gamma</td><td>Custom connectors require OAuth 2.1 and Enterprise/admin setup</td><td>Current Friendly Calculator endpoint does not meet the documented OAuth registration flow; not compatible as-is.</td></tr>
+<tr><td>Venice AI</td><td>Its own MCP server; inbound third-party MCP client not confirmed</td><td>Not verified as a Friendly Calculator MCP client.</td></tr>
+<tr><td>Microsoft Copilot</td><td>Multiple Copilot products with different connector capabilities</td><td>No single universal custom MCP setup verified for all Copilot experiences; check the exact Copilot product.</td></tr>
+<tr><td>DeepSeek</td><td>Model/API ecosystem</td><td>No official end-user remote MCP connector flow confirmed; may be used through a separate compatible agent/API host.</td></tr>
+<tr><td>Sider</td><td>AI assistant/browser product</td><td>Custom remote MCP client setup not verified.</td></tr>
+<tr><td>Vibe</td><td>Ambiguous product name</td><td>Publisher/product identity must be specified before compatibility can be assessed.</td></tr>
+</tbody></table>
+<p>Provider documentation changes frequently. This table distinguishes vendor feature documentation from a successful Friendly Calculator connection test. A compatible application still needs a user or workspace admin to configure the server and approve permissions. Review the <a href="/calculator/ai-integration.html">full compatibility matrix and provider-specific restrictions</a>.</p></div>
 </section>
 
 <section class="faq" aria-labelledby="faq">
