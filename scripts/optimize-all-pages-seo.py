@@ -51,7 +51,8 @@ def has_noindex_directive(document: str) -> bool:
         content_match = re.search(r'\bcontent\s*=\s*["\']([^"\']*)["\']', tag, re.I)
         name = name_match.group(1).strip().lower() if name_match else ""
         content = content_match.group(1) if content_match else ""
-        if name in {"robots", "googlebot"} and re.search(r'\b(?:noindex|none)\b', content, re.I):
+        tokens = {token.strip().lower() for token in re.split(r'[,\s]+', content) if token.strip()}
+        if name in {"robots", "googlebot"} and ({"noindex", "none"} & tokens):
             return True
     return False
 
