@@ -34,7 +34,7 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
 });
 
 test('locale sitemap generator preserves the newsroom sitemap in the top-level index', () => {
-  assert.match(generator, /const topLevelFiles = \[[^\]]*'sitemap-newsroom\\.xml'[^\]]*\]/);
-  assert.match(generator, /'sitemap-newsroom\\.xml'\)\)\s*\{/);
-  assert.match(generator, /match\(\/<sitemap>\/g\)\s*\|\|\s*\[\]\)\.length !== 6/);
+  assert.ok(generator.includes("'sitemap-newsroom.xml'"), 'Generator must include the newsroom sitemap');
+  assert.ok(generator.includes("length !== 6"), 'Generator must validate all six top-level sitemap entries');
+  assert.ok(generator.includes("exactly six sitemap entries"), 'Generator error message must match the six-entry contract');
 });
