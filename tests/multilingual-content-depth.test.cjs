@@ -15,7 +15,9 @@ const pages = [
   ['es/calculators/savings-interest-calculator.html', 'es'],
   ['es/calculators/step-up-sip-calculator.html', 'es'],
   ['es/calculators/rd-calculator.html', 'es'],
-  ['es/calculators/gratuity-calculator.html', 'es']
+  ['es/calculators/gratuity-calculator.html', 'es'],
+  ['es/calculators/nps-calculator.html', 'es'],
+  ['es/calculators/swp-calculator.html', 'es']
 ];
 
 function plain(html) {
