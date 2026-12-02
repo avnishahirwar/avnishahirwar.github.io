@@ -14,7 +14,8 @@ function sitemapFileFromUrl(root, value) {
   try {
     const parsed = new URL(value);
     if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) return null;
-    const pathname = decodeURIComponent(parsed.pathname).replace(/^\\/+/, '');
+    const decoded = decodeURIComponent(parsed.pathname);
+    const pathname = decoded.startsWith('/') ? decoded.slice(1) : decoded;
     if (!pathname) return null;
     const absolute = path.resolve(root, pathname);
     const relative = path.relative(root, absolute);
@@ -29,7 +30,7 @@ function collectSitemapUrls(root) {
   const indexPath = path.join(root, 'sitemap-index.xml');
   const initial = fs.existsSync(indexPath)
     ? ['sitemap-index.xml']
-    : fs.readdirSync(root).filter(name => /^sitemap.*\\.xml$/i.test(name)).sort();
+    : fs.readdirSync(root).filter(name => name.startsWith('sitemap') && name.toLowerCase().endsWith('.xml')).sort();
   const queue = [...initial];
   const visited = new Set();
   const urls = [];
@@ -44,8 +45,8 @@ function collectSitemapUrls(root) {
       continue;
     }
 
-    if (/<sitemapindex\\b/i.test(xml)) {
-      for (const match of xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)) {
+    if (/<sitemapindex\b/i.test(xml)) {
+      for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
         const value = match[1].trim();
         const child = sitemapFileFromUrl(root, value);
         if (!child) {
@@ -57,8 +58,8 @@ function collectSitemapUrls(root) {
       continue;
     }
 
-    if (!/<urlset\\b/i.test(xml)) continue;
-    for (const match of xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)) {
+    if (!/<urlset\b/i.test(xml)) continue;
+    for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
       const value = match[1].trim();
       try {
         urls.push({ url: new URL(value).href, sitemap });
