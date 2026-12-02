@@ -66,10 +66,10 @@ jobs:
       - name: Create dated report directory
         run: mkdir -p reports/daily-site
       - name: Run locale route-coverage audit
-        run: node scripts/audit-locale-coverage.cjs > "reports/daily-site/locale-coverage-\${REPORT_DATE}.md"
+        run: node scripts/audit-locale-coverage.cjs > "reports/daily-site/locale-coverage-${REPORT_DATE}.md"
       - name: Run read-only SEO URL audit
         continue-on-error: true
-        run: node scripts/audit-seo-urls.cjs . "reports/daily-site/seo-url-audit-\${REPORT_DATE}.json" > /dev/null
+        run: node scripts/audit-seo-urls.cjs . "reports/daily-site/seo-url-audit-${REPORT_DATE}.json" > /dev/null
       - name: Validate generated sitemap outputs and RSS XML
         run: |
           node scripts/generate-sitemaps.cjs --check
@@ -91,7 +91,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sitemap.xml sitemap-index.xml sitemap-locales.xml sitemap-*.xml rss.xml reports/daily-site/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(automation): daily sitemaps, RSS and SEO report \${REPORT_DATE}"
+            git commit -m "chore(automation): daily sitemaps, RSS and SEO report ${REPORT_DATE}"
             git pull --rebase origin main
             git push origin HEAD:main
           else
