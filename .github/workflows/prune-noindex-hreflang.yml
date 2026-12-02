@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/prune-noindex-hreflang.cjs'
       - 'scripts/add-hreflang-reciprocals.cjs'
+      - 'scripts/repair-public-social-metadata.cjs'
       - '**/*.html'
       - '.github/workflows/prune-noindex-hreflang.yml'
 
@@ -30,6 +31,10 @@ jobs:
         run: node scripts/prune-noindex-hreflang.cjs --write
       - name: Add only safe reciprocal hreflang tags between indexable pages
         run: node scripts/add-hreflang-reciprocals.cjs --write
+      - name: Fill missing public Open Graph and Twitter metadata
+        run: node scripts/repair-public-social-metadata.cjs --write
+      - name: Verify public social metadata is complete
+        run: node scripts/repair-public-social-metadata.cjs --check
       - name: Commit metadata-only cleanup when needed
         run: |
           git config user.name "github-actions[bot]"
@@ -37,7 +42,7 @@ jobs:
           git add -A -- '*.html'
           if ! git diff --cached --quiet; then
             git commit -m "fix(seo): align hreflang with indexability policy"
-            git push origin HEAD:fix/site-health-index-policy-tests
+            git push origin HEAD:fix/site-health-index-policy-tests-clean
           else
             echo "No invalid noindex hreflang tags or safe reciprocal additions remain."
           fi
