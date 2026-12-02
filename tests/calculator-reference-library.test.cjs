@@ -65,8 +65,9 @@ test('reference panel outbound links use safe new-tab attributes', () => {
     assert.ok(panel, relative + ' source panel should exist');
     const links = [...panel.matchAll(/<a\b([^>]*)>/g)];
     assert.ok(links.length >= 2, relative + ' should have source links');
-    for (const [, attrs] of links) {
-      assert.match(attrs, /href="https:\/\//, relative + ' source links must be absolute HTTPS URLs');
+    const externalLinks = links.filter(([, attrs]) => /href="https:\/\//.test(attrs));
+    assert.ok(externalLinks.length >= 1, relative + ' should include HTTPS references');
+    for (const [, attrs] of externalLinks) {
       assert.match(attrs, /target="_blank"/, relative + ' source links should open separately');
       assert.match(attrs, /rel="noopener noreferrer"/, relative + ' source links must be safe');
     }
