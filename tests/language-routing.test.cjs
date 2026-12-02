@@ -180,7 +180,7 @@ test('Vietnamese and Telugu homepages declare localized, canonical, indexable do
   for (const [locale, phrases] of Object.entries({vi:['Máy tính trực tuyến miễn phí','Phạm vi ngôn ngữ'],te:['ఉచిత ఆన్‌లైన్ కాలిక్యులేటర్లు','భాషా పరిధి']})) {
     const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
+    assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\.in/' + locale + '/index\.html"'));
     assert.match(html, new RegExp('hreflang="' + locale + '"'));
     assert.match(html, /name="robots" content="index,follow/);
     for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized homepage phrase: ' + phrase);
@@ -292,8 +292,8 @@ test('five configured language editions retain localized homepages and working b
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
     assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
     assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
-    assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
+    assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\.in/' + locale + '/index\.html"'));
+    assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\.in/' + locale + '/calculators/basic-calculator\.html"'));
     for (const phrase of phrases) {
       assert.ok(home.includes(phrase) || calculator.includes(phrase), 'Missing localized phrase for ' + locale + ': ' + phrase);
     }
@@ -399,9 +399,9 @@ test('Hindi basic calculator is indexable, localized, reciprocal and included in
   const page = fs.readFileSync(path.join(__dirname, '..', 'hi/calculators/basic-calculator.html'), 'utf8');
   const english = fs.readFileSync(path.join(__dirname, '..', 'calculators/basic-calculator.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
-  assert.match(page, /^<!doctype html>\\s*<html lang="hi"/i, 'HTML doctype must precede the document element');
+  assert.match(page, /^<!doctype html>\s*<html lang="hi"/i, 'HTML doctype must precede the document element');
   assert.match(page, /<html lang="hi"/);
-  assert.match(page, /100000000 × 0\\.0000001 ÷ 100 = 0\\.1/);
+  assert.match(page, /100000000 × 0\.0000001 ÷ 100 = 0\.1/);
   assert.doesNotMatch(page, /प्रतिशत को 100 से भाग दें और फिर संबंधित राशि से गुणा करें/);
   assert.match(page, /name="robots" content="index,follow,max-image-preview:large"/);
   assert.match(page, /<link[^>]*href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"[^>]*rel="canonical"/);
