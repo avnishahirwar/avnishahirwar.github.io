@@ -293,7 +293,13 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     assert.ok(html.includes(item.tool), item.file + ' must link to the matching existing calculator');
     const slug = item.file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
-    assert.ok(html.includes('"image":["' + imageUrl + '"]'), item.file + ' must declare the matching evergreen image');
+    const structuredData = getArticleStructuredData(html);
+    const imageObject = Array.isArray(structuredData?.image)
+      ? structuredData.image.find((image) => image && image['@type'] === 'ImageObject' && image.url === imageUrl)
+      : null;
+    assert.ok(imageObject, item.file + ' must declare the matching evergreen ImageObject');
+    assert.equal(imageObject.width, 1200, item.file + ' evergreen image must declare 1200px width');
+    assert.equal(imageObject.height, 630, item.file + ' evergreen image must declare 630px height');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
     assert.ok(html.includes('html[data-fc-theme="dark"] .callout'), item.file + ' must keep callouts readable in dark mode');
     assert.ok(html.includes('/calculator/editorial-policy.html'));
