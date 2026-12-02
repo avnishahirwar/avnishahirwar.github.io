@@ -28,6 +28,40 @@ function localFile(url, baseFile = 'index.html') {
   return target;
 }
 
+
+function isNoindexHtml(html) {
+  const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+  return /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(head) ||
+    /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(head);
+}
+
+function assertLocalePublication(html, locale, locales, slug) {
+  const pageUrl = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug;
+  const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+  const actual = [...head.matchAll(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']([^"']+)["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)]
+    .map(match => [match[1].toLowerCase(), new URL(match[2], 'https://friendlycalculator.in').href])
+    .sort(([a, b], [x, y]) => a.localeCompare(x) || b.localeCompare(y));
+
+  if (isNoindexHtml(html)) {
+    assert.deepEqual(actual, [], locale + '/' + slug + ' is noindex and must not publish hreflang');
+    assert.ok(!urls.includes(pageUrl), locale + '/' + slug + ' is noindex and must remain outside the XML sitemap');
+    return;
+  }
+
+  const indexable = locales.filter(candidate => {
+    const file = path.join(root, candidate === 'en' ? 'calculators' : path.join(candidate, 'calculators'), slug);
+    return fs.existsSync(file) && !isNoindexHtml(fs.readFileSync(file, 'utf8'));
+  });
+  const expected = indexable.map(candidate => [
+    candidate,
+    'https://friendlycalculator.in/' + (candidate === 'en' ? '' : candidate + '/') + 'calculators/' + slug
+  ]);
+  if (indexable.includes('en')) expected.push(['x-default', 'https://friendlycalculator.in/calculators/' + slug]);
+  expected.sort(([a, b], [x, y]) => a.localeCompare(x) || b.localeCompare(y));
+  assert.deepEqual(actual, expected, locale + '/' + slug + ' must link only to indexable published translations');
+  assert.ok(urls.includes(pageUrl), locale + '/' + slug + ' is indexable and must be listed in the XML sitemap');
+}
+
 test('international hub hero links meet the dark-header contrast style', () => {
   const html = fs.readFileSync(path.join(root, 'international/index.html'), 'utf8');
   assert.match(html, /\.hero\s+\.links\s+a\s*\{[^}]*color:\s*#e6d6b2/i);
