@@ -53,6 +53,30 @@ test('all-page audit checks root, localized, blog and news sitemap URLs', () => 
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
+test('all-page audit follows the submitted sitemap index and ignores unreferenced legacy files', () => {
+  const pages = {
+    'index.html': cleanPage('https://friendlycalculator.in/', 'Friendly Calculator Home'),
+    'hi/calculators/basic-calculator.html': cleanPage('https://friendlycalculator.in/hi/calculators/basic-calculator.html', 'मूल कैलकुलेटर', 'hi'),
+    'blog/example.html': cleanPage('https://friendlycalculator.in/blog/example.html', 'Calculator Guide Example')
+  };
+  const root = fixture(pages);
+  try {
+    fs.writeFileSync(path.join(root, 'sitemap-legacy.xml'),
+      '<urlset><url><loc>https://friendlycalculator.in/legacy-not-submitted.html</loc></url></urlset>');
+    fs.writeFileSync(path.join(root, 'sitemap-index.xml'),
+      '<sitemapindex><sitemap><loc>https://friendlycalculator.in/sitemap.xml</loc></sitemap>' +
+      '<sitemap><loc>https://friendlycalculator.in/sitemap-locales.xml</loc></sitemap></sitemapindex>');
+    fs.writeFileSync(path.join(root, 'sitemap-locales.xml'),
+      '<sitemapindex><sitemap><loc>https://friendlycalculator.in/sitemap-hi.xml</loc></sitemap></sitemapindex>');
+    fs.writeFileSync(path.join(root, 'sitemap-hi.xml'),
+      '<urlset><url><loc>https://friendlycalculator.in/hi/calculators/basic-calculator.html</loc></url></urlset>');
+    const result = auditSite(root);
+    assert.equal(result.totals.pagesAudited, 3);
+    assert.ok(!result.pages.some(page => page.url.endsWith('/legacy-not-submitted.html')));
+    assert.ok(result.pages.some(page => page.url.endsWith('/hi/calculators/basic-calculator.html')));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 test('all-page audit flags sitemap entries whose local file is missing', () => {
   const root = fixture({ 'index.html': cleanPage('https://friendlycalculator.in/', 'Homepage') });
   try {
