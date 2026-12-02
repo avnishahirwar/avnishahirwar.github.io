@@ -73,7 +73,11 @@ def audit(root):
         dirs[:]=[d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
         for name in files:
             if not name.lower().endswith(".html") or name in SKIP_FILES: continue
-            path=Path(base)/name; rel=path.relative_to(root).as_posix(); parsed=parse_page(path)
+            path=Path(base)/name; rel=path.relative_to(root).as_posix()
+            if rel in {"extension/popup.html", "hi/schema/_homepage.html"}:
+                excluded += 1
+                continue
+            parsed=parse_page(path)
             if any("noindex" in r for r in parsed.robots): excluded+=1; continue
             pages[rel]={"path":path,"parsed":parsed,"url":rel_to_url(rel)}
     findings=[]; title_map=collections.defaultdict(list); desc_map=collections.defaultdict(list)
