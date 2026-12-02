@@ -401,9 +401,11 @@ test('Hindi basic calculator is indexable, localized, reciprocal and included in
   const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap-hi.xml'), 'utf8');
   assert.match(page, /<html lang="hi"/);
   assert.match(page, /name="robots" content="index,follow,max-image-preview:large"/);
-  assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"/);
+  assert.match(page, /<link[^>]*href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"[^>]*rel="canonical"/);
   assert.match(page, /hreflang="en" href="https:\/\/friendlycalculator\.in\/calculators\/basic-calculator\.html"/);
   assert.match(page, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/basic-calculator\.html"/);
+  assert.match(page, /hreflang="gu" href="https:\/\/friendlycalculator\.in\/gu\/calculators\/basic-calculator\.html"/);
+  assert.match(page, /hreflang="kn" href="https:\/\/friendlycalculator\.in\/kn\/calculators\/basic-calculator\.html"/);
   assert.match(page, /<h1>बेसिक कैलकुलेटर<\/h1>/);
   assert.ok(page.includes('id="f"') && page.includes('id="out"'), 'Working two-number calculator form must remain');
   assert.ok(page.includes('हल किए गए उदाहरण') && page.includes('सूत्र और गणना की विधि'));
