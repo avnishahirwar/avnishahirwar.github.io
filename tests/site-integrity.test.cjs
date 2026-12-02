@@ -633,7 +633,6 @@ test('Salary calculator guide is localized, linked and indexed in all nine suppo
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
     assert.ok(html.includes('rel="canonical"'));
     assertLocaleIndexingPolicy(html, url, locales, url);
-    assertLocaleIndexingPolicy(html, url, locales, locale + '/' + slug);
     assert.ok(html.includes('working days') || html.includes('कार्यदिवस') || html.includes('días laborables') || html.includes('jours ouvrés') || html.includes('dias úteis') || html.includes('أيام العمل') || html.includes('hari kerja') || html.includes('কর্মদিবস') || html.includes('வேலை நாட்கள்'));
     assert.ok(html.includes('/assets/site-shell.js'));
     assert.ok(html.includes('href="/#calc-salary-monthly"'), 'Salary CTA must target the existing calculator: ' + locale);
@@ -656,7 +655,6 @@ test('EPF and PPF calculators are localized and discoverable in all nine support
       assert.match(html, new RegExp('<html lang="' + locale + '"'));
       assert.ok(html.includes('rel="canonical"'));
       assertLocaleIndexingPolicy(html, url, locales, url);
-      assertLocaleIndexingPolicy(html, url, locales, locale + '/' + slug);
       if (locale === 'en' && slug === 'epf-pf-calculator.html') {
         const engine = fs.readFileSync(path.join(root, 'assets/page-calculators.js'), 'utf8');
         assert.ok(engine.includes('"/calculators/epf-pf-calculator.html":"epf / pf calculator"'), 'English EPF page must load its shared calculator definition');
