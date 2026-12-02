@@ -2,7 +2,7 @@ name: Prune invalid noindex hreflang metadata
 
 on:
   push:
-    branches: [fix/site-health-index-policy-tests]
+    branches: [fix/site-health-index-policy-tests-clean]
     paths:
       - 'scripts/prune-noindex-hreflang.cjs'
       - 'scripts/add-hreflang-reciprocals.cjs'
