@@ -36,7 +36,7 @@ for p in sorted((root/'news').glob('*.html')):
 items.sort(key=lambda x: -x[0]); items = items[:N]
 rfc = lambda t: email.utils.formatdate(t, usegmt=True)
 x = ['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">','<channel>',
- '<title>Friendly Calculator: New Calculators</title>','<link>https://friendlycalculator.in/</link>',
+ '<title>Friendly Calculator: New Calculators and News</title>','<link>https://friendlycalculator.in/</link>',
  '<description>Newly added free online calculators from Friendly Calculator: finance, tax, loans, education and more, with formulas and worked examples.</description>',
  '<language>en</language>','<atom:link href="https://friendlycalculator.in/rss.xml" rel="self" type="application/rss+xml"/>',
  '<lastBuildDate>%s</lastBuildDate>' % rfc(items[0][0])]
