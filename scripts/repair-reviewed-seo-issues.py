@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply reviewed, additive schema and JSON-LD syntax fixes."""
-# Version 3: repair remaining JSON-LD and extension privacy structured data.
+# Version 4: close the partners page JSON-LD graph correctly.
 from __future__ import annotations
 import html, json, re, sys
 from html.parser import HTMLParser
