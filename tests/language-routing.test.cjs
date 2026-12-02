@@ -5,8 +5,8 @@ const path = require('node:path');
 const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const isNoindex = html => {
   const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
-  return /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(head) ||
-    /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(head);
+  return /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(head) ||
+    /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^>]*\bname=["'](?:robots|googlebot)["']/i.test(head);
 };
 
 test('global language selector supports all configured locales', () => {
