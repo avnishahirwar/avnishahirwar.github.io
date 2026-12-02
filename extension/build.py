@@ -31,6 +31,11 @@ def package(browser: str, manifest_name: str) -> pathlib.Path:
             if not source.is_file():
                 raise FileNotFoundError(source)
             archive.write(source, relative)
+        # Include the repository MIT licence in every distributable ZIP.
+        root_license = ROOT.parent / "LICENSE"
+        if not root_license.is_file():
+            raise FileNotFoundError(root_license)
+        archive.write(root_license, "LICENSE")
     with zipfile.ZipFile(target) as archive:
         names = set(archive.namelist())
         required = {"manifest.json", "background.js", "popup.html", "popup.css", "popup.js", "icons/icon128.png"}
