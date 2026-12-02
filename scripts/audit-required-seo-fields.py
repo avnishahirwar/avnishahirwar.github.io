@@ -136,7 +136,7 @@ def audit(root):
                 add(rel,"hreflang","error",f"Alternate target absent from public indexable HTML inventory: {target}")
                 continue
             target_links=pages[target_rel]["parsed"].hreflang
-            if not any(c==source_lang and urljoin(ORIGIN,h).rstrip("/")==item["url"].rstrip("/") for c,h in target_links):
+            if not any(c==source_lang and normalize_url(h)==normalize_url(item["url"]) for c,h in target_links):
                 add(rel,"hreflang_reciprocity","error",f"Missing reciprocal link from {target_rel} back to this page.")
     findings.sort(key=lambda x:(x["severity"]!="error",x["path"],x["field"]))
     counts=collections.Counter(x["severity"] for x in findings); fields=collections.Counter(x["field"] for x in findings)
