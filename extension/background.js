@@ -1,26 +1,83 @@
 'use strict';
+
 const api = typeof browser !== 'undefined' ? browser : chrome;
 const ORIGIN = 'https://friendlycalculator.in';
-let index = null;
-async function load() {
-  if (index) return index;
-  try {
-    const r = await fetch(ORIGIN + '/assets/calculator-search-index.json', {cache: 'force-cache'});
-    if (r.ok) index = (await r.json()).map(e => ({name: e.name, url: e.url, text: (e.name + ' ' + (e.keywords || '')).toLowerCase()}));
-  } catch (e) { index = null; }
-  return index || [];
+let indexPromise = null;
+let latestOmniboxQuery = '';
+
+async function loadIndex() {
+  if (!indexPromise) {
+    indexPromise = fetch(ORIGIN + '/assets/calculator-search-index.json', {
+      cache: 'force-cache'
+    }).then(async response => {
+      if (!response.ok) throw new Error('Calculator index unavailable');
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error('Invalid calculator index');
+      return rows
+        .filter(row => row && typeof row.name === 'string' &&
+          typeof row.url === 'string' && row.url.startsWith('/') &&
+          !row.url.startsWith('//'))
+        .map(row => ({
+          name: row.name,
+          url: row.url,
+          text: (row.name + ' ' + (row.keywords || '')).toLowerCase()
+        }));
+    }).catch(() => {
+      indexPromise = null;
+      return [];
+    });
+  }
+  return indexPromise;
 }
-function esc(s) { return s.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'}[c])); }
-// Address bar: type "fc", press Space, then a calculator name, e.g. "fc emi".
-api.omnibox.setDefaultSuggestion({description: 'Type a calculator name, e.g. emi, sip, gst'});
-api.omnibox.onInputChanged.addListener(async (text, suggest) => {
-  const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return;
-  const list = (await load()).filter(e => words.every(w => e.text.includes(w))).sort((a, b) => a.name.length - b.name.length).slice(0, 6);
-  suggest(list.map(e => ({content: ORIGIN + e.url, description: esc(e.name)})));
-});
-api.omnibox.onInputEntered.addListener((text, disposition) => {
-  const url = text.startsWith(ORIGIN + '/') ? text : ORIGIN + '/calculator/site-directory.html';
-  if (disposition === 'currentTab') api.tabs.update({url});
-  else api.tabs.create({url, active: disposition === 'newForegroundTab'});
-});
+
+function safeCalculatorUrl(value) {
+  try {
+    const url = new URL(value, ORIGIN);
+    if (url.origin !== ORIGIN || !url.pathname.startsWith('/')) return null;
+    return url.href;
+  } catch (_) {
+    return null;
+  }
+}
+
+// The omnibox API is a desktop-browser convenience. Some mobile browsers do
+// not expose it; the toolbar popup remains the primary cross-device interface.
+if (api && api.omnibox && api.omnibox.onInputChanged && api.omnibox.onInputEntered) {
+  api.omnibox.setDefaultSuggestion({
+    description: 'Search Friendly Calculator — try EMI, SIP, GST or BMI'
+  });
+
+  api.omnibox.onInputChanged.addListener(async (text, suggest) => {
+    latestOmniboxQuery = text;
+    const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      suggest([]);
+      return;
+    }
+
+    const rows = await loadIndex();
+    if (text !== latestOmniboxQuery) return;
+
+    const matches = rows
+      .filter(row => words.every(word => row.text.includes(word)))
+      .sort((a, b) => a.name.length - b.name.length)
+      .slice(0, 6);
+
+    suggest(matches.map(row => ({
+      content: safeCalculatorUrl(row.url) || ORIGIN + '/calculator/site-directory.html',
+      description: row.name.replace(/[<>]/g, '')
+    })));
+  });
+
+  api.omnibox.onInputEntered.addListener((text, disposition) => {
+    const url = safeCalculatorUrl(text) || ORIGIN + '/calculator/site-directory.html';
+    if (disposition === 'currentTab') {
+      api.tabs.update({ url });
+    } else {
+      api.tabs.create({
+        url,
+        active: disposition === 'newForegroundTab'
+      });
+    }
+  });
+}

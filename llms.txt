@@ -166,3 +166,10 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 
 ## Feeds
 - [RSS feed of new calculators](https://friendlycalculator.in/rss.xml)
+
+## Browser extension and mobile installation
+
+- [Friendly Calculator browser extension and device guide](https://friendlycalculator.in/extension/): toolbar search for supported Chrome, Edge and Firefox browsers; store publication status and mobile installation instructions.
+- [Browser extension privacy policy](https://friendlycalculator.in/extension/privacy.html): extension permissions, local search handling and network data disclosures.
+- [Extension source, build instructions and store listing kit](https://github.com/avnishahirwar/avnishahirwar.github.io/tree/main/extension): current release candidate, browser-specific package builder and organic launch copy.
+- On phones and browsers without compatible extensions, use the Friendly Calculator website as an installable PWA via Add to Home Screen where supported.
