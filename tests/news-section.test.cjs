@@ -35,20 +35,46 @@ const ARTICLES = [
   'global-factory-activity-ai-demand-november-2026.html',
   'central-banks-payment-system-resilience-december-2026.html',
 ];
+const GUIDES = [
+  'emi-calculator-interest-rate-update.html',
+  'gst-inclusive-vs-exclusive-price-calculation.html',
+  'exam-percentage-calculation-marksheet-guide.html',
+  'electricity-bill-units-kwh-calculation.html',
+];
 
 test('News hub keeps Friendly Calculator calculator-first and exposes requested categories', () => {
   const hub = readArticle('index.html');
   assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
-  assert.ok(hub.includes('<h1>National, India &amp; Global News</h1>'));
-  for (const category of ['National', 'India', 'International', 'Global', 'Calculator &amp; Tools']) {
+  assert.ok(hub.includes('<h1>Friendly Calculator News</h1>'));
+  for (const category of ['National', 'India', 'International', 'Global', 'Calculator &amp; Tools', 'Finance &amp; Tax', 'Education &amp; Results', 'Everyday Utilities']) {
     assert.ok(hub.includes(category), 'News hub should expose the ' + category + ' category');
   }
   assert.ok(hub.includes('Friendly Calculator remains a calculator-first website.'));
   assert.ok(hub.includes('id="national-india"'));
   assert.ok(hub.includes('id="international-global"'));
   assert.ok(hub.includes('id="calculator-tools"'));
-  for (const slug of ARTICLES) {
+  for (const slug of [...ARTICLES, ...GUIDES]) {
     assert.ok(hub.includes('href="/news/' + slug + '"'), 'News hub should link to ' + slug);
+  }
+  assert.ok(hub.includes('id="news-search"'));
+  assert.ok(hub.includes('id="newsSearch"'));
+  assert.ok(hub.includes('id="newsCategory"'));
+  assert.ok(hub.includes('applyFilters'));
+  assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel'));
+  assert.ok(hub.includes('html[data-fc-theme="dark"] .no-results'));
+  assert.ok(hub.includes('html[data-fc-theme="dark"] .filter-panel input'));
+  assert.ok(hub.includes('data-filter="national"'));
+  assert.ok(hub.includes('data-filter="international"'));
+  assert.ok(hub.includes("link.addEventListener('click'"));
+  assert.ok(hub.includes('/calculator/founder.html'));
+  assert.ok(hub.includes('/calculator/editorial-policy.html'));
+  assert.ok(hub.includes('/calculator/methodology.html'));
+  assert.ok(hub.includes('/calculator/contact.html'));
+  assert.ok(hub.includes('/assets/site-shell.js'));
+  assert.equal((hub.match(/class="story-image"/g) || []).length, 10, 'All 10 article cards should have thumbnails');
+  for (const file of [...ARTICLES, ...GUIDES]) {
+    const slug = file.slice(0, -5);
+    assert.ok(hub.includes('src="/news/images/' + slug + '.svg"'), 'News hub thumbnail missing for ' + slug);
   }
 });
 
@@ -65,8 +91,14 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.author?.name, 'Avnish Ahirwar');
     assert.ok(article.author?.url);
     assert.equal(article.publisher?.name, 'Friendly Calculator');
+    const slug = file.slice(0, -5);
+    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
+    assert.ok(Array.isArray(article.image) && article.image.includes(imageUrl), file + ' must declare its matching article image');
+    assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), file + ' must display its declared article image');
+    assert.ok(html.includes('og:image" content="' + imageUrl + '"'));
+    assert.ok(html.includes('twitter:image" content="' + imageUrl + '"'));
     assert.ok(article.articleSection, file + ' must identify its editorial category');
-    assert.ok(html.includes('By Avnish Ahirwar'));
+    assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
     assert.ok(html.includes('datetime="' + article.datePublished + '"'));
     assert.ok(html.includes(article.headline), file + ' visible headline should match structured data');
     const hasPrimarySource = html.includes('https://rbi.org.in/')
@@ -130,9 +162,10 @@ test('News pages load the shared dark-mode overrides without changing Light Mode
   assert.ok(theme.includes('html[data-fc-theme="dark"] .note'));
   assert.ok(theme.includes('html[data-fc-theme="dark"] .panel'));
   assert.ok(theme.includes('html[data-fc-theme="dark"] .story a'));
-  for (const file of ['index.html', ...ARTICLES]) {
+  for (const file of ['index.html', ...ARTICLES, ...GUIDES]) {
     const html = readArticle(file);
     assert.ok(html.includes('/news-theme.css?v=20261202-news-theme'), file + ' must load the News theme overrides');
+    assert.ok(html.includes('/assets/site-shell.js'), file + ' must load the shared site navigation and footer');
   }
 });
 
@@ -140,4 +173,44 @@ test('News sitemap refresh workflow runs every six hours', () => {
   const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'news-sitemap.yml'), 'utf8');
   assert.ok(workflow.includes("cron: '15 */6 * * *'"), 'The rolling News sitemap needs a frequent enough scheduled refresh');
   assert.ok(workflow.includes("'sitemap-news.xml'"), 'Direct News sitemap edits must also trigger validation');
+});
+
+test('Evergreen calculator guides use Article markup, formulas, examples, sources and matching calculators', () => {
+  const expected = [
+    { file: GUIDES[0], tool: '/calculators/personal-loan-emi-calculator.html', marker: 'EMI = P × r' },
+    { file: GUIDES[1], tool: '/calculators/gst-calculator.html', marker: 'GST amount = Taxable value' },
+    { file: GUIDES[2], tool: '/calculators/percentage-calculator.html', marker: 'Percentage = (Marks obtained' },
+    { file: GUIDES[3], tool: '/calculators/electricity-bill-calculator.html', marker: 'Energy (kWh or units)' },
+  ];
+  for (const item of expected) {
+    const html = readArticle(item.file);
+    const canonical = 'https://friendlycalculator.in/news/' + item.file;
+    assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'), item.file + ' must have a self canonical');
+    assert.ok(html.includes('"@type":"Article"'), item.file + ' must use evergreen Article structured data');
+    assert.ok(!html.includes('"@type":"NewsArticle"'), item.file + ' must not enter the rolling Google News sitemap as a news report');
+    assert.ok(html.includes('Published 2 December 2026'));
+    assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
+    assert.ok(html.includes(item.marker), item.file + ' must explain its calculation');
+    if (item.file === GUIDES[0]) {
+      assert.ok(html.includes('interest rate as a decimal'));
+      assert.ok(html.includes('0.12'));
+      assert.ok(html.includes('500000'));
+      assert.ok(html.includes('36</strong> months'));
+    }
+    if (item.file === GUIDES[2]) {
+      assert.ok(html.includes('X is what % of Y?'));
+      assert.ok(html.includes('Part (X)'));
+      assert.ok(html.includes('Whole (Y)'));
+      assert.ok(html.includes('Part (X) = 432'));
+      assert.ok(html.includes('Whole (Y) = 500'));
+    }
+    assert.ok(html.includes(item.tool), item.file + ' must link to the matching existing calculator');
+    const slug = item.file.slice(0, -5);
+    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
+    assert.ok(html.includes('"image":["' + imageUrl + '"]'), item.file + ' must declare the matching evergreen image');
+    assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
+    assert.ok(html.includes('html[data-fc-theme="dark"] .callout'), item.file + ' must keep callouts readable in dark mode');
+    assert.ok(html.includes('/calculator/editorial-policy.html'));
+    assert.ok(html.includes('/assets/site-shell.js'));
+  }
 });
