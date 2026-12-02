@@ -6,6 +6,7 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-required-seo-fields.py"
+      - "scripts/repair-reviewed-seo-issues.py"
       - ".github/workflows/required-seo-fields-audit.yml"
   push:
     branches: [main]
