@@ -930,7 +930,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
     .filter(anchor => /\bclass="card"/.test(anchor) && /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
   const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
   const supplementalPhysicsRoutes = ['/calculators/current-divider-calculator.html','/calculators/elastic-constants-calculator.html','/calculators/impulse-and-momentum-calculator.html','/calculators/light-year-conversion.html','/calculators/projectile-time-of-flight-calculator.html'];
-  const expectedDirectoryRoutes = [...new Set([...expectedSearchIndexUrls, ...supplementalPhysicsRoutes])].sort();
+  const expectedDirectoryRoutes = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls, ...supplementalPhysicsRoutes])].sort();
   const aboutLinks = [...about.matchAll(/<li><a href="((?:\/calculators\/|\/international\/)[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
