@@ -46,7 +46,7 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3]]"));
+  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
   assert.ok(shell.includes("const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']]"));
   assert.ok(shell.includes("const moreCategoryLinks=["));
   for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
