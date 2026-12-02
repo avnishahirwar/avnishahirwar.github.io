@@ -1,0 +1,41 @@
+name: Staged additive hreflang reciprocal repair
+
+on:
+  push:
+    branches:
+      - seo/hreflang-reciprocal-repair-current-main-2026-12-02
+    paths:
+      - ".github/workflows/staged-hreflang-reciprocal-repair.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    if: "!contains(github.event.head_commit.message, '[hreflang-repair]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run additive-only reciprocal repair
+        run: node scripts/add-hreflang-reciprocals.cjs --write
+      - name: Verify zero remaining safe additions and preserve all existing page bytes
+        env:
+          CHECK_HREFLANG_ADDITIVE_REPAIR: "true"
+          GITHUB_BASE_REF: main
+        run: node --test tests/international-seo-diagnostic.test.cjs
+      - name: Commit only additive HTML changes to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "seo: add safe hreflang reciprocal links [hreflang-repair]"
+            git push
+          else
+            echo "No safe hreflang additions were needed."
+          fi
