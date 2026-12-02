@@ -56,7 +56,8 @@ function faqSchema(html) {
 test('Hindi and Spanish FAQ structured data exactly matches the visible questions and answers', () => {
   for (const [relative, language] of pages) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(html, new RegExp('<html[^>]+lang=["\\']' + language + '["\\']', 'i'), relative + ' has the expected language');
+    const lang = (html.match(/<html\\b[^>]*\\blang="([^"]+)"/i) || [])[1];
+    assert.equal(lang, language, relative + ' has the expected language');
     assert.ok(/<link\b[^>]*rel=["']canonical["']/i.test(html), relative + ' has a canonical URL');
     const visible = visibleFaq(html);
     const schema = faqSchema(html);
