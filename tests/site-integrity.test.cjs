@@ -1615,8 +1615,11 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.ok(categoryNavStart >= 0 && categoryNavEnd > categoryNavStart, 'Homepage category cards must exist');
   const categoryNav = homepage.slice(categoryNavStart, categoryNavEnd);
   const categoryLinks = [...categoryNav.matchAll(/href="\/calculator\/site-directory\.html#([^"]+)"/g)].map(match => match[1]);
-  assert.equal(categoryLinks.length, 20, 'All 20 category cards must link to the full directory');
-  assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const directoryCategoryIds = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(categoryLinks.slice().sort(), directoryCategoryIds.slice().sort(),
+    'Homepage category cards must link to every current directory category exactly once');
+  assert.equal(new Set(categoryLinks).size, categoryLinks.length, 'Category card destinations must be unique');
 
   assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
@@ -2233,7 +2236,7 @@ test('three safe chemistry calculators remain searchable and are listed only whe
   assert.match(page,/<h2>Formula<\/h2>/);
   assert.match(page,/Assumptions and limitations/);
   if(isNoindexPage(page)){
-   assert.ok(!index.some(item=>item.url===route),'Noindex chemistry page must stay out of search until quality review: '+slug);
+   assert.ok(index.some(item=>item.url===route),'Noindex chemistry page must remain discoverable in on-site search: '+slug);
    assert.ok(!urls.includes(url),'Noindex chemistry page must stay out of sitemap: '+slug);
    assert.ok(!directory.includes('href="'+route+'"'),'Noindex chemistry page must stay out of directory: '+slug);
    assert.ok(!about.includes('href="'+route+'"'),'Noindex chemistry page must stay out of About catalogue: '+slug);
