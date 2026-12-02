@@ -29,6 +29,21 @@ jobs:
           python-version: "3.12"
       - name: Audit required SEO fields on all public HTML pages
         run: python3 scripts/audit-required-seo-fields.py --root . --output seo-audit-report.json
+      - name: Print actionable SEO audit samples
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, collections
+          from pathlib import PurePosixPath
+          data=json.load(open('seo-audit-report.json', encoding='utf-8'))
+          findings=data.get('findings', [])
+          print('FINDINGS_BY_FIELD', dict(collections.Counter(x.get('field') for x in findings)))
+          print('FINDINGS_BY_TOP_DIRECTORY', dict(collections.Counter(PurePosixPath(x.get('path','')).parts[0] if PurePosixPath(x.get('path','')).parts else '/' for x in findings)))
+          for field in sorted({x.get('field') for x in findings}):
+              print('FIELD_SAMPLE', field)
+              for item in [x for x in findings if x.get('field') == field][:12]:
+                  print(item.get('path'), '|', item.get('severity'), '|', item.get('detail'))
+          PY
       - name: Upload complete SEO audit report
         if: always()
         uses: actions/upload-artifact@v4
