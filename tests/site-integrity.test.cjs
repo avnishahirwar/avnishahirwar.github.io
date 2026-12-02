@@ -876,7 +876,8 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
-  const indexedCoreTotal = require('../scripts/sync-calculator-counts.cjs').catalogueStats().core;
+  const unifiedCatalogue = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+  const indexedCoreTotal = unifiedCatalogue.core;
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchUrls = [...new Set(searchIndex.map(item => item.url))].sort();
@@ -896,13 +897,13 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
   assert.deepEqual(searchableRoutes, expectedDirectoryRoutes, 'Every published route and approved Physics supplement must be represented by a searchable directory card.');
-  // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
+  // Noindex pages may remain searchable, but stay out of the sitemap and curated About/directory lists.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
-  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url) || supplementalPhysicsRoutes.includes(url)));
-  assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
+  assert.deepEqual([...directoryLinks].sort(), expectedDirectoryRoutes, 'Directory must contain the published catalogue plus only the five approved Physics supplements');
+  assert.deepEqual(aboutLinks, unifiedCatalogue.entries.map(entry => entry.url).sort());
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
   assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -2225,7 +2226,14 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
   assert.equal(routes.length, 17);
   assert.equal(new Set(routes).size, 17);
-  for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
+  for (const route of routes) {
+    const pagePath = path.join(root, route.replace(/^\//, ''));
+    assert.ok(fs.existsSync(pagePath), 'popular route exists: ' + route);
+    const target = fs.readFileSync(pagePath, 'utf8');
+    const indexable = !/name="robots" content="noindex/.test(target);
+    if (indexable) assert.ok(index.some(item => item.url === route), 'indexable popular route is searchable: ' + route);
+    else assert.ok(!index.some(item => item.url === route), 'noindex popular route stays out of search index: ' + route);
+  }
   assert.match(page, /class="home-popular-tools"/);
 });
 
