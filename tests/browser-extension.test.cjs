@@ -21,6 +21,7 @@ test('Firefox package uses background scripts and a stable add-on ID', () => {
   assert.deepEqual(firefox.background.scripts, ['background.js']);
   assert.equal(firefox.background.service_worker, undefined);
   assert.equal(firefox.browser_specific_settings.gecko.id, 'extension@friendlycalculator.in');
+  assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions.required, ['none']);
   assert.equal(firefox.browser_specific_settings.gecko_android.strict_min_version, '128.0');
 });
 

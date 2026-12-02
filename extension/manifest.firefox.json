@@ -13,15 +13,31 @@
   "action": {
     "default_title": "Friendly Calculator",
     "default_popup": "popup.html",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
-  "omnibox": { "keyword": "fc" },
-  "background": { "scripts": ["background.js"] },
-  "host_permissions": ["https://friendlycalculator.in/*"],
+  "omnibox": {
+    "keyword": "fc"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "host_permissions": [
+    "https://friendlycalculator.in/*"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "extension@friendlycalculator.in",
-      "strict_min_version": "128.0"
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     },
     "gecko_android": {
       "strict_min_version": "128.0"
