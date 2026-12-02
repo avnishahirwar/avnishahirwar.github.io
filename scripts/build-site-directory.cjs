@@ -73,12 +73,12 @@ function readCanonicalCalculatorUrls() {
     const file = path.join(ROOT, url.slice(1));
     if (!fs.existsSync(file)) throw new Error('Missing supplemental Mathematics destination: ' + url);
     const html = fs.readFileSync(file, 'utf8');
-    const canonicalTag = html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i);
-    const canonical = canonicalTag && canonicalTag[0].match(/\\bhref=["']([^"']+)["']/i);
+    const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i);
+    const canonical = canonicalTag && canonicalTag[0].match(/\bhref=["']([^"']+)["']/i);
     if (!canonical || canonical[1] !== 'https://friendlycalculator.in' + url) {
       throw new Error('Supplemental Mathematics route must keep its self-canonical URL: ' + url);
     }
-    if (!/<meta\\b[^>]*\\bname=["']robots["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(html)) {
+    if (!/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html)) {
       throw new Error('Supplemental Mathematics route must remain noindex until content review: ' + url);
     }
   }
@@ -190,13 +190,13 @@ function build() {
     const item = readPageEntry(url, indexByUrl);
     const search = esc(normalize(['Physics', item.title, item.description, item.keywords].join(' ')));
     return '<a class="card" href="' + esc(url) + '" data-search="' + search + '" data-type="calculator"><strong>' + esc(item.title) + '</strong><span>' + esc(item.description || item.title + ' calculator') + '</span></a>';
-  }).join('\\n');
+  }).join('\n');
   const noindexMathSupplements = [...SUPPLEMENTAL_MATH_ROUTES].filter(url => !routes.includes(url));
   const supplementalMathCards = noindexMathSupplements.map(url => {
     const item = readPageEntry(url, indexByUrl);
     const search = esc(normalize(['Mathematics study tools', item.title, item.description, item.keywords].join(' ')));
     return '<a class="card" href="' + esc(url) + '" data-search="' + search + '" data-type="calculator"><strong>' + esc(item.title) + '</strong><span>' + esc(item.description || item.title + ' calculator') + '</span></a>';
-  }).join('\\n');
+  }).join('\n');
   const allLinks = categories.reduce((sum, category) => sum + category.urls.length, 0);
   const expectedDuplicate = allLinks - unique.size;
   if (expectedDuplicate !== 0) throw new Error('Directory routes must be unique; found ' + expectedDuplicate + ' duplicate links');
