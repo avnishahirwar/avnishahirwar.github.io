@@ -50,6 +50,10 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('AI-assisted tools may help with drafting or technical checks'));
   assert.ok(hub.includes('Material corrections are reviewed'));
   assert.ok(hub.includes('href="/calculator/ethics-policy.html">editorial ethics policy</a>'));
+  assert.ok(hub.includes('"@type": "Organization"'));
+  assert.ok(hub.includes('"@type": "WebSite"'));
+  assert.ok(hub.includes('https://friendlycalculator.in/#organization'));
+  assert.ok(hub.includes('https://friendlycalculator.in/#website'));
   assert.ok(hub.includes('<meta property="og:locale" content="en_IN">'));
   assert.ok(hub.includes('<meta property="og:image:type" content="image/png">'));
   assert.ok(hub.includes('<meta property="og:image:width" content="1200">'));
@@ -130,6 +134,12 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.author?.name, 'Avnish Ahirwar');
     assert.ok(article.author?.url);
     assert.equal(article.publisher?.name, 'Friendly Calculator');
+    assert.equal(article.publisher?.['@id'], 'https://friendlycalculator.in/#organization');
+    assert.equal(article.publisher?.logo?.width, 512);
+    assert.equal(article.publisher?.logo?.height, 512);
+    assert.equal(article.isPartOf?.['@id'], 'https://friendlycalculator.in/#website');
+    assert.equal(article.mainEntityOfPage?.isPartOf?.['@id'], 'https://friendlycalculator.in/#website');
+    assert.ok(article['@id']?.endsWith('#article'));
     const slug = file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
     assert.ok(Array.isArray(article.image) && article.image.includes(imageUrl), file + ' must declare its matching article image');

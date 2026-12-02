@@ -155,6 +155,38 @@ html[data-fc-theme="dark"] .no-results{background:#142235;border-color:#516579;c
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://friendlycalculator.in/#organization",
+      "name": "Friendly Calculator",
+      "url": "https://friendlycalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://friendlycalculator.in/assets/friendly-calculator-logo.svg",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://friendlycalculator.in/calculator/founder.html#person"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://friendlycalculator.in/#website",
+      "url": "https://friendlycalculator.in/",
+      "name": "Friendly Calculator",
+      "publisher": {
+        "@id": "https://friendlycalculator.in/#organization"
+      },
+      "inLanguage": ["en", "en-IN"]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
