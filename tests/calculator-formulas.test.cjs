@@ -792,8 +792,8 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
   const candidates = ['en','hi','es','fr','pt','ar','id','bn','ta','mr','te'];
   const isNoindex = html => {
     const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
-    return /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(head) ||
-      /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(head);
+    return /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(head) ||
+      /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^>]*\bname=["'](?:robots|googlebot)["']/i.test(head);
   };
   const sortPairs = pairs => pairs.slice().sort(([a],[b]) => a.localeCompare(b));
   for (const slug of slugs) {
