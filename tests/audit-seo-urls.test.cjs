@@ -84,6 +84,16 @@ test('all-page audit flags missing description, H1, and canonical mismatch', () 
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
+test('all-page audit flags non-production hosts in a sitemap', () => {
+  const root = fixture({ 'index.html': cleanPage('https://friendlycalculator.in/', 'Homepage') });
+  try {
+    fs.appendFileSync(path.join(root, 'sitemap.xml'),
+      '<url><loc>https://external.example/unrelated.html</loc></url>');
+    const result = auditSite(root);
+    assert.ok(result.issues.some(issue => issue.type === 'off-origin-url' && issue.url === 'https://external.example/unrelated.html'));
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
 test('redirect chains remain warnings and duplicate sources remain errors', () => {
   const root = fixture({ 'index.html': cleanPage('https://friendlycalculator.in/', 'Homepage') });
   try {
