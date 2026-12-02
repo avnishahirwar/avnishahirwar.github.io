@@ -152,6 +152,18 @@ test('directory search reports unique catalog routes and mobile UI avoids label 
   }
 });
 
+test('catalogue workflows run the AdSense quality gate before sitemap generation', () => {
+  for (const relative of [
+    '.github/workflows/calculator-tests.yml',
+    '.github/workflows/generate-site-directory.yml',
+    '.github/workflows/merge-search-index.yml',
+    '.github/workflows/site-health.yml',
+  ]) {
+    const workflow = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.match(workflow, /adsense-quality-pass\.cjs --threshold=300/);
+  }
+});
+
 test('directory workflow validates the complete post-sync generator pipeline', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/generate-site-directory.yml'), 'utf8');
   const validateStart = workflow.indexOf('  validate:');
@@ -159,7 +171,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validateStart >= 0 && generateStart > validateStart, 'workflow should define validate before generate');
   const validate = workflow.slice(validateStart, generateStart);
   assert.match(validate, /needs: generate/);
-  assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
+  assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
 });

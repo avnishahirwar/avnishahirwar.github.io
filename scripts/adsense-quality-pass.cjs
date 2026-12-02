@@ -3,13 +3,13 @@
 /**
  * AdSense quality pass: keep only substantive pages indexable.
  *
- * Calculator pages whose main content is shorter than --threshold words (default 150) get
+ * Calculator pages whose main content is shorter than --threshold words (default 300) get
  * <meta name="robots" content="noindex,follow">. They stay online and usable, and are
  * excluded from the XML sitemap automatically (scripts/generate-sitemaps.cjs skips noindex).
  * Localized twins follow the page they point to: a locale page canonicalised to a noindex
  * English page is noindexed too, and a thin self-canonical locale page is noindexed.
  *
- * Idempotent. Usage: node scripts/adsense-quality-pass.cjs [--threshold=150] [--dry-run] [--restore]
+ * Idempotent. Usage: node scripts/adsense-quality-pass.cjs [--threshold=300] [--dry-run] [--restore]
  *   --restore removes only the noindex meta this script added (marked data-quality-pass).
  */
 const fs = require('node:fs');
@@ -20,7 +20,7 @@ const arg = (name, dflt) => {
   const hit = process.argv.find(a => a.startsWith('--' + name + '='));
   return hit ? hit.split('=')[1] : dflt;
 };
-const THRESHOLD = Number(arg('threshold', 150));
+const THRESHOLD = Number(arg('threshold', 300));
 const DRY = process.argv.includes('--dry-run');
 const RESTORE = process.argv.includes('--restore');
 const MARK = 'data-quality-pass="thin"';
