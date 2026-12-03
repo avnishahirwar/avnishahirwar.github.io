@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch the full core set of calculators (96+ calculators) across all 50 locales."""
+"""Prepare clearly labelled, noindex English fallback routes for the core calculator set."""
 import html as html_mod
 import json
 import os
@@ -80,73 +80,54 @@ def get_core_calculators() -> list[str]:
     return sorted(slugs)
 
 
-def build_hreflang_block(slug: str, all_codes: list[str]) -> str:
-    lines = [
-        f'<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/{slug}">',
-        f'<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/{slug}">',
-    ]
-    for code in all_codes:
-        if code == "en":
-            continue
-        lines.append(
-            f'<link rel="alternate" hreflang="{code}" href="https://friendlycalculator.in/{code}/calculators/{slug}">'
-        )
-    return "\n" + "\n".join(lines) + "\n"
-
-
 def localize_html(src_html: str, slug: str, loc: dict, all_codes: list[str]) -> str:
+    """Create a clearly labelled English fallback route, never a fake translation.
+
+    The target locale is recorded for routing only. The document language remains
+    English because all copied visible content is English. The fallback is noindex
+    and contains no hreflang claims until a reviewed translation is published.
+    """
     code = loc["code"]
     native = loc["nativeName"]
-    direction = loc.get("direction", "ltr")
+    source_url = f"https://friendlycalculator.in/calculators/{slug}"
     target_url = f"https://friendlycalculator.in/{code}/calculators/{slug}"
 
-    out = src_html
+    def update_root(match: re.Match) -> str:
+        attrs = match.group(0)[5:-1]
+        attrs = re.sub(r"\s+lang\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
+        attrs = re.sub(r"\s+dir\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
+        attrs = re.sub(r"\s+data-locale-fallback\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
+        return f'<html{attrs} lang="en" dir="ltr" data-locale-fallback="{html_mod.escape(code, quote=True)}">'
 
-    if direction == "rtl":
-        out = HTML_TAG_RE.sub(f'<html lang="{code}" dir="rtl">', out, count=1)
-    else:
-        out = HTML_TAG_RE.sub(f'<html lang="{code}">', out, count=1)
+    out = HTML_TAG_RE.sub(update_root, src_html, count=1)
 
-    tm = TITLE_RE.search(out)
-    new_title = ""
-    if tm:
-        base_t = re.sub(r"\s+", " ", html_mod.unescape(tm.group(2))).strip()
-        short_base = base_t.split("|")[0].strip()
-        new_title = f"{short_base} ({native}) | Friendly Calculator"
-        if len(new_title) > 68:
-            new_title = f"{short_base} ({native}) | Friendly Calc"
-        esc_t = html_mod.escape(new_title, quote=True)
-        out = out[: tm.start(2)] + esc_t + out[tm.end(2) :]
+    # Keep a self-canonical URL for the fallback but do not assert it is translated.
+    if CANON_RE.search(out):
+        out = CANON_RE.sub(lambda m: m.group(1) + target_url + m.group(3), out, count=1)
+    if OG_URL_RE.search(out):
+        out = OG_URL_RE.sub(lambda m: m.group(1) + target_url + m.group(3), out, count=1)
 
-    dm = DESC_RE.search(out)
-    new_desc = ""
-    if dm:
-        base_d = re.sub(r"\s+", " ", html_mod.unescape(dm.group(2))).strip()
-        prefix = f"[{native}] "
-        candidate = prefix + base_d
-        if len(candidate) > 160:
-            candidate = candidate[:157].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
-        new_desc = html_mod.escape(candidate, quote=True)
-        out = out[: dm.start(2)] + new_desc + out[dm.end(2) :]
+    # Keep structured-data page URLs in sync while retaining the English language.
+    out = out.replace(source_url, target_url)
 
-    out = CANON_RE.sub(rf"\g<1>{target_url}\g<3>", out, count=1)
-    out = OG_URL_RE.sub(rf"\g<1>{target_url}\g<3>", out, count=1)
-    if new_title:
-        esc_t = html_mod.escape(new_title, quote=True)
-        out = OG_TITLE_RE.sub(rf"\g<1>{esc_t}\g<3>", out, count=1)
-        out = TW_TITLE_RE.sub(rf"\g<1>{esc_t}\g<3>", out, count=1)
-    if new_desc:
-        out = OG_DESC_RE.sub(rf"\g<1>{new_desc}\g<3>", out, count=1)
-        out = TW_DESC_RE.sub(rf"\g<1>{new_desc}\g<3>", out, count=1)
-
-    en_url = f"https://friendlycalculator.in/calculators/{slug}"
-    out = out.replace(f'"{en_url}"', f'"{target_url}"')
-
+    # A fallback page is not a member of a translated hreflang cluster.
     out = HREFLANG_RE.sub("", out)
-    hm = HEAD_CLOSE_RE.search(out)
-    if hm:
-        out = out[: hm.start()] + build_hreflang_block(slug, all_codes) + out[hm.start() :]
+    out = re.sub(r'<meta\b(?=[^>]*\bname=["\'](?:robots|googlebot)["\'])[^>]*>', "", out, flags=re.I)
+    notice = (
+        '<aside class="fc-translation-pending" role="note" aria-label="Translation status" '
+        'style="margin:12px auto;padding:10px 14px;max-width:1100px;border:1px solid #d8bd82;'
+        'border-radius:10px;background:#fff8e8;color:#493a1f;font:14px/1.5 system-ui,sans-serif">'
+        f'English content — translation pending for {html_mod.escape(native)}. '
+        'This page is not yet a reviewed translation.</aside>'
+    )
+    body_match = re.search(r"<body\b[^>]*>", out, re.I)
+    if body_match:
+        out = out[:body_match.end()] + notice + out[body_match.end():]
 
+    robots = '<meta name="robots" content="noindex,follow" data-locale-publication="fallback">'
+    head_match = re.search(r"</head>", out, re.I)
+    if head_match:
+        out = out[:head_match.start()] + robots + "\n" + out[head_match.start():]
     return out
 
 

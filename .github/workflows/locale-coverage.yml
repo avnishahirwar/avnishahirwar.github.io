@@ -18,8 +18,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check audit script syntax
-        run: node --check scripts/audit-locale-coverage.cjs
+      - name: Check audit and translation script syntax
+        run: |
+          node --check scripts/audit-locale-coverage.cjs
+          node --check scripts/translate-locales.mjs
+      - name: Verify all 49 locale translation targets and protected HTML, metadata and JSON-LD
+        run: node --test tests/translate-locales.test.cjs
+      - name: Dry-run an English sitemap translation batch with no provider calls
+        run: node scripts/translate-locales.mjs --all-indexable --limit 1 --dry-run
       - name: Run locale coverage tests
         run: node --test tests/locale-coverage-audit.test.cjs
       - name: Run Hindi and Spanish calculator content-depth tests
