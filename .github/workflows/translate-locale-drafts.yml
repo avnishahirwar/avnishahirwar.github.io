@@ -46,20 +46,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate provider configuration
+      - name: Validate free-tier Gemini provider key
         env:
-          TRANSLATION_API_BASE: ${{ secrets.TRANSLATION_API_BASE }}
-          TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
-          TRANSLATION_MODEL: ${{ secrets.TRANSLATION_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LEGACY_TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
         run: |
           set -euo pipefail
-          if [[ -z "$TRANSLATION_API_BASE" || -z "$TRANSLATION_API_KEY" || -z "$TRANSLATION_MODEL" ]]; then
-            echo "Configure TRANSLATION_API_BASE, TRANSLATION_API_KEY and TRANSLATION_MODEL as GitHub Actions secrets. No translation requests were sent." >&2
+          if [[ -z "$GEMINI_API_KEY" && -z "$LEGACY_TRANSLATION_API_KEY" ]]; then
+            echo "Add GEMINI_API_KEY under repository Actions secrets. The default Gemini endpoint/model need no other settings. No translation requests were sent." >&2
             exit 1
           fi
       - name: Validate the selected English sitemap page batch
         env:
           SOURCE_PATHS: ${{ inputs.sources }}
+          TARGET_LOCALES: ${{ inputs.locales }}
           PAGE_LIMIT: ${{ inputs.page_limit }}
           PAGE_OFFSET: ${{ inputs.page_offset }}
         run: |
@@ -75,7 +75,8 @@ jobs:
               }
               args+=(--source "$source")
             done
-            node scripts/translate-locales.mjs "${args[@]}" --locale hi --dry-run
+            if [[ -n "$TARGET_LOCALES" ]]; then args+=(--locale "$TARGET_LOCALES"); fi
+            node scripts/translate-locales.mjs "${args[@]}" --dry-run
           else
             [[ "$PAGE_LIMIT" =~ ^[0-9]+$ && "$PAGE_LIMIT" -ge 1 && "$PAGE_LIMIT" -le 25 ]] || { echo "page_limit must be 1–25" >&2; exit 1; }
             [[ "$PAGE_OFFSET" =~ ^[0-9]+$ ]] || { echo "page_offset must be a non-negative integer" >&2; exit 1; }
@@ -83,8 +84,9 @@ jobs:
           fi
       - name: Translate selected pages into all selected locales
         env:
-          TRANSLATION_API_BASE: ${{ secrets.TRANSLATION_API_BASE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
+          TRANSLATION_API_BASE: ${{ secrets.TRANSLATION_API_BASE }}
           TRANSLATION_MODEL: ${{ secrets.TRANSLATION_MODEL }}
           SOURCE_PATHS: ${{ inputs.sources }}
           TARGET_LOCALES: ${{ inputs.locales }}
