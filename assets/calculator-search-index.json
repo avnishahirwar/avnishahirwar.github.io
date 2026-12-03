@@ -28441,5 +28441,82 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "advanced math calculator graphing functions derivatives integrals quadratic roots matrices algebra",
+    "description": "Use an advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "AI inference cost calculator LLM token cost API pricing input output tokens request volume per million tokens",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "API rate limit calculator requests per second per minute daily quota throughput batch duration",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "CIDR subnet calculator IPv4 network prefix mask hosts per subnet subnetting",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "CPU performance calculator cores clock speed utilization benchmark processor performance comparison",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "IPv4 address host calculator subnet prefix usable IP address host capacity",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "network latency bandwidth product calculator data in flight bandwidth RTT throughput",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "neural network parameter calculator trainable weights biases dense layer model size",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "robot battery runtime calculator voltage capacity current power load usable battery fraction",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "robot gear ratio calculator input output speed torque drivetrain",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "TECHNOLOGY & PROGRAMMING",
+    "keywords": "uptime SLA downtime calculator availability percentage downtime per day month year",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
   }
 ]
