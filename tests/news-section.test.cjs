@@ -34,6 +34,7 @@ const ARTICLES = [
   'india-q2-gdp-growth-7-9-percent-fy27.html',
   'global-factory-activity-ai-demand-november-2026.html',
   'central-banks-payment-system-resilience-december-2026.html',
+  'rbi-repo-rate-home-loan-emi-december-2026.html',
 ];
 const GUIDES = [
   'emi-calculator-interest-rate-update.html',
@@ -65,7 +66,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(collectionPage?.primaryImageOfPage?.url === 'https://friendlycalculator.in/og-friendly-calculator.png');
   assert.equal(collectionPage?.primaryImageOfPage?.width, 1200);
   assert.equal(collectionPage?.primaryImageOfPage?.height, 630);
-  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 6);
+  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 7);
   assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
   assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
   for (const category of ['Finance &amp; Banking', 'Tax &amp; GST', 'Digital Payments', 'Global &amp; Technology', 'Calculator Guides', 'Education', 'Everyday Utilities']) {
@@ -83,6 +84,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
     ['2026-12-02T06:27:20+05:30', 'Published 2 December 2026, 6:27 am IST'],
     ['2026-12-02T06:18:03+05:30', 'Published 2 December 2026, 6:18 am IST'],
     ['2026-12-02T06:06:00+05:30', 'Published 2 December 2026, 6:06 am IST'],
+    ['2026-12-03T12:00:00+05:30', 'Published 3 December 2026, 12:00 pm IST'],
   ]) {
     assert.ok(hub.includes('<time datetime="' + timestamp + '">' + label + '</time>'), 'News hub cards must expose publication date, time and IST timezone');
   }
@@ -113,7 +115,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('/calculator/methodology.html'));
   assert.ok(hub.includes('/calculator/contact.html'));
   assert.ok(hub.includes('/assets/site-shell.js'));
-  assert.equal((hub.match(/class="story-image"/g) || []).length, 6, 'All 6 News cards should have thumbnails');
+  assert.equal((hub.match(/class="story-image"/g) || []).length, 6, 'Existing image-led News cards should retain their thumbnails');
   for (const file of ARTICLES) {
     const slug = file.slice(0, -5);
     assert.ok(hub.includes('src="/news/images/' + slug + '.svg"'), 'News hub thumbnail missing for ' + slug);
@@ -164,9 +166,9 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
 });
 
 test('News sitemap includes only valid NewsArticle URLs published within the last 48 hours', () => {
-  const now = new Date('2026-12-02T01:00:00Z');
+  const now = new Date('2026-12-03T06:35:00Z');
   const { xml, entries } = buildNewsSitemap({ root: ROOT, now });
-  assert.equal(entries.length, 6);
+  assert.equal(entries.length, 7);
   assert.ok(xml.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'));
   assert.ok(xml.includes('<news:name>Friendly Calculator</news:name>'));
   assert.ok(xml.includes('<news:language>en</news:language>'));
