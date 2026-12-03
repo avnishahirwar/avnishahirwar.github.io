@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">RBI repo rate and home loan EMI illustration</title>
+<desc id="desc">A home outline, rupee symbol and rising interest-rate bars illustrating a possible repo-rate change and its effect on home-loan instalments.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1c2b"/><stop offset="1" stop-color="#173b55"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dc9d"/><stop offset="1" stop-color="#cba85f"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1000" cy="140" r="170" fill="#ffffff" opacity=".035"/>
+<circle cx="1070" cy="520" r="220" fill="#ffffff" opacity=".03"/>
+<rect x="68" y="64" width="1064" height="502" rx="28" fill="#102a3e" stroke="#527086" stroke-width="2"/>
+<text x="112" y="137" fill="#e7d29a" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="4">FRIENDLY CALCULATOR · MONEY EXPLAINER</text>
+<text x="112" y="225" fill="#ffffff" font-family="Arial, sans-serif" font-size="53" font-weight="700">RBI Repo Rate</text>
+<text x="112" y="290" fill="#ffffff" font-family="Arial, sans-serif" font-size="53" font-weight="700">Home Loan EMI</text>
+<text x="112" y="360" fill="#b9c9d5" font-family="Arial, sans-serif" font-size="27">What could a 25 bps move mean?</text>
+<rect x="112" y="411" width="395" height="88" rx="16" fill="#173e57" stroke="#68869a"/>
+<text x="140" y="447" fill="#b9c9d5" font-family="Arial, sans-serif" font-size="20">ILLUSTRATIVE LOAN</text>
+<text x="140" y="480" fill="url(#gold)" font-family="Arial, sans-serif" font-size="34" font-weight="700">₹20,00,000</text>
+<g transform="translate(700 168)">
+  <path d="M30 130 L180 15 L330 130" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 115 V300 H288 V115" fill="#163b55" stroke="#e3cf9b" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="150" y="206" width="62" height="94" rx="5" fill="#d9bd7f"/>
+  <rect x="102" y="155" width="38" height="38" rx="5" fill="#e9f0f4"/>
+  <rect x="220" y="155" width="38" height="38" rx="5" fill="#e9f0f4"/>
+  <circle cx="315" cy="48" r="62" fill="#d8bd82"/>
+  <text x="315" y="68" fill="#10283b" font-family="Arial, sans-serif" font-size="67" font-weight="700" text-anchor="middle">₹</text>
+</g>
+<text x="705" y="520" fill="#e7d29a" font-family="Arial, sans-serif" font-size="23" font-weight="700">SCENARIO · NOT A RBI DECISION</text>
+</svg>
