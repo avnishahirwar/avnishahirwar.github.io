@@ -28518,5 +28518,12 @@
     "category": "TECHNOLOGY & PROGRAMMING",
     "keywords": "uptime SLA downtime calculator availability percentage downtime per day month year",
     "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "advanced math calculator graphing functions derivatives integrals quadratic roots matrices algebra",
+    "description": "Use an advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
   }
 ]
