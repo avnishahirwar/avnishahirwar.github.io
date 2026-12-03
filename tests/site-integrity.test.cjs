@@ -2209,7 +2209,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);const noindex=/ <meta name="robots" content="noindex/i.test(page);
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);const noindex=/<meta name="robots" content="noindex/i.test(page);
  if(noindex){assert.ok(!urls.includes('https://friendlycalculator.in'+route));assert.ok(!directory.includes('href="'+route+'"'));assert.ok(!about.includes('href="'+route+'"'));}
  else{assert.ok(urls.includes('https://friendlycalculator.in'+route));assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));}assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
