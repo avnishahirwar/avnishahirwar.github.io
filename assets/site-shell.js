@@ -2221,7 +2221,7 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   if (!/(?:sip|mutual-fund|lumpsum|fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings|deposit|loan|emi|mortgage)/.test(p)) return;
   if (document.querySelector('script[data-fc-bank-rates-widget]')) return;
   const script = document.createElement('script');
-  script.src = '/assets/bank-rates-widget.js?v=20261129';
+  script.src = '/assets/bank-rates-widget.js?v=20261203';
   script.defer = true;
   script.setAttribute('data-fc-bank-rates-widget', '1');
   document.head.appendChild(script);

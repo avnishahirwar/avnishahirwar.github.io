@@ -84,3 +84,18 @@ test('existing redirect chains are reported as warnings, not blocking URL valida
     assert.equal(result.warnings.filter(item => item.type === 'redirect-chain').length, 1);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
+
+
+
+test('legacy singular calculator and partnership paths have redirects in the deployed rules file', () => {
+  const redirects = fs.readFileSync(path.join(__dirname, '../_redirects'), 'utf8');
+  for (const [route, target] of [
+    ['/calculator/emi-calculator.html', '/calculators/loan-emi-calculator.html'],
+    ['/calculator/sip-calculator.html', '/calculators/sip-calculator.html'],
+    ['/calculator/calculators/:splat', '/calculators/:splat'],
+    ['/partner/', '/business/partnerships.html'],
+    ['/calculator/partner.html', '/business/partnerships.html']
+  ]) {
+    assert.ok(redirects.split(/\r?\n/).some(line => line.trim().startsWith(route + ' ') && line.includes(target) && /\s301(?:\s|$)/.test(line)), 'Missing 301 redirect: ' + route);
+  }
+});

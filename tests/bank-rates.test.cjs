@@ -37,6 +37,13 @@ test('SIP widget separates market-linked assumptions from bank rates', () => {
   assert.match(widget, /These rates are not applied to the SIP projection/);
 });
 
+test('rate widget withholds bank rows unless the official source refreshed successfully', () => {
+  assert.match(widget, /Never present a bank row unless its official source refreshed successfully/);
+  assert.match(widget, /item\.url === row\.source && item\.status === 'updated'/);
+  assert.match(widget, /status\.filter\(item => item\.status === 'updated'/);
+  assert.match(widget, /Unverified rates are withheld/);
+});
+
 test('rate widget escapes external data and displays effective dates and sources', () => {
   assert.match(widget, /const esc = value/);
   assert.match(widget, /Data checked:/);
@@ -72,6 +79,7 @@ test('daily workflow is scheduled and manually dispatchable, and requests a Page
 test('shared site shell loads the widget only on relevant finance calculator routes', () => {
   assert.match(shell, /data-fc-bank-rates-widget/);
   assert.ok(shell.includes('bank-rates-widget.js'));
+  assert.match(shell, /bank-rates-widget\.js\?v=20261203/);
   assert.match(shell, /savings/);
   assert.match(shell, /savings/);
 });

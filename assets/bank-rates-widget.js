@@ -54,13 +54,16 @@
       const rates = Array.isArray(data.bank_rates) ? data.bank_rates : [];
       const rbi = Array.isArray(data.rbi_benchmarks) ? data.rbi_benchmarks : [];
       const status = Array.isArray(data.sources) ? data.sources : [];
+      // Never present a bank row unless its official source refreshed successfully.
+      // A stale effective date can mislead users making financial decisions.
       const active = rates.filter(row => row && row.bank && row.tenure && showBankRates &&
+        status.some(item => item.url === row.source && item.status === 'updated') &&
         (isSavings || isSimpleInterest ? row.product === 'Savings' : isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
-      const visibleStatuses = status.filter(item => isLoan
+      const visibleStatuses = status.filter(item => item.status === 'updated' && (isLoan
         ? item.product === 'benchmark'
         : showBankRates
           ? (isSavings || isSimpleInterest ? item.product === 'Savings' : isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
-          : false);
+          : false));
       const fallbackSources = [
         {bank:'SBI', product:'FD', url:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits'},
         {bank:'ICICI Bank', product:'FD', url:'https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates'},
@@ -92,7 +95,7 @@
         });
         html += '</tbody></table></div>';
       } else if (showBankRates) {
-        html += '<p>Verified bank deposit rows are not available yet. Use the official source links below; no estimated or invented rate is shown.</p>';
+        html += '<p>No recently verified bank deposit rows are available for this view. Unverified rates are withheld; check the official source links below for current terms.</p>';
       }
       if (isLoan && rbi.length) {
         const visibleRbi = rbi.filter(row => /Policy Repo Rate|Bank Rate|Base Rate|MCLR|Standing Deposit Facility Rate/i.test(row.label));
