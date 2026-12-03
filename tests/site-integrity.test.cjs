@@ -2567,6 +2567,15 @@ test('AI search and model-training crawlers can access public pages while restri
   }
 });
 
+test('automated catalogue workflows audit thin pages without applying noindex changes', () => {
+  const directoryWorkflow = fs.readFileSync(path.join(root, '.github/workflows/generate-site-directory.yml'), 'utf8');
+  const searchWorkflow = fs.readFileSync(path.join(root, '.github/workflows/merge-search-index.yml'), 'utf8');
+  for (const workflow of [directoryWorkflow, searchWorkflow]) {
+    assert.match(workflow, /adsense-quality-pass\.cjs --threshold=300 --dry-run/);
+    assert.doesNotMatch(workflow, /adsense-quality-pass\.cjs --threshold=300(?! --dry-run)/);
+  }
+});
+
 test('llms.txt accurately distinguishes salary conversion, salary breakup and UK SDLT scope', () => {
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
   assert.match(llms, /Salary calculator.*gross pay into annual, daily and hourly rates; tax and payroll deductions are not included/);
