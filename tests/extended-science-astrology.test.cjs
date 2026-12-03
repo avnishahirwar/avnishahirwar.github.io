@@ -45,13 +45,14 @@ function runTool(tool, values) {
   return { result: get('result').textContent, status: get('status').textContent };
 }
 
-test('all 14 scientific, astronomy, astrology and numerology pages have indexable metadata and the shared runtime', () => {
+test('all 14 scientific, astronomy, astrology and numerology pages have correct indexability directives and the shared runtime', () => {
   for (const [slug, tool] of pages) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.match(html, /<html lang="en">/, slug + ' must declare its page language');
     assert.ok(html.includes('data-tool="' + tool + '"'), slug + ' must use its expected calculation mode');
     assert.ok(html.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), slug + ' must declare its canonical URL');
-    if (['chinese-zodiac-calculator', 'definite-integral-calculator'].includes(slug)) assert.match(html, /name="robots" content="noindex,follow/, slug + ' remains excluded from Google indexing pending its quality review');
+    const noindexPendingQualityReview = new Set(['chinese-zodiac-calculator','definite-integral-calculator','derivative-calculator','life-path-number-calculator','linear-equation-system-calculator','matrix-addition-calculator','name-numerology-calculator','personal-year-number-calculator','vector-calculator','zodiac-compatibility-calculator','zodiac-sign-calculator']);
+    if (noindexPendingQualityReview.has(slug)) assert.match(html, /name="robots" content="noindex,follow/, slug + ' stays excluded from Google indexing pending its quality review');
     else assert.match(html, /name="robots" content="index,follow/, slug + ' must be indexable');
     assert.match(html, /\/assets\/extended-science-astrology\.js/, slug + ' must load the shared calculation runtime');
   }
