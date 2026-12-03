@@ -32,6 +32,11 @@ jobs:
         run: python scripts/prune-noindex-hreflang.py --write
       - name: Add only verified reciprocal hreflang links
         run: node scripts/add-hreflang-reciprocals.cjs --write
+      - name: Confirm noindex hreflang cleanup is complete
+        run: |
+          output="$(python scripts/prune-noindex-hreflang.py)"
+          echo "$output"
+          echo "$output" | grep -q '"hreflang_tags_removed": 0'
       - name: Validate hreflang reciprocity and exclusions
         run: node --test tests/international-seo-diagnostic.test.cjs tests/global-fx-hreflang.test.cjs
       - name: Regenerate and validate XML sitemaps
