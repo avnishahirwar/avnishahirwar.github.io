@@ -100,36 +100,149 @@ function htmlEscape(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+function attributeEscape(value, quote) {
+  const escaped = htmlEscape(value);
+  return quote === "'" ? escaped.replaceAll("'", '&#39;') : escaped.replaceAll('"', '&quot;');
+}
+
+function collectAttributeSlots(pieces) {
+  const slots = [];
+  const general = new Set(['alt', 'title', 'placeholder', 'aria-label', 'aria-description', 'aria-placeholder', 'aria-valuetext']);
+  const metaNames = new Set(['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt']);
+  const attrPattern = /([A-Za-z_:][\w:.-]*)\s*=\s*(["'])([\s\S]*?)\2/g;
+
+  for (let pieceIndex = 0; pieceIndex < pieces.length; pieceIndex++) {
+    const piece = pieces[pieceIndex];
+    if (piece.type !== 'raw' || !/^<\s*[A-Za-z]/.test(piece.value) || /^<\s*\//.test(piece.value)) continue;
+    const tagName = (piece.value.match(/^<\s*([A-Za-z][\w:-]*)/) || [])[1]?.toLowerCase();
+    if (!tagName) continue;
+
+    const attrs = new Map();
+    for (const match of piece.value.matchAll(attrPattern)) attrs.set(match[1].toLowerCase(), match[3]);
+    const metaKey = tagName === 'meta' ? (attrs.get('name') || attrs.get('property') || '').toLowerCase() : '';
+    const inputType = (attrs.get('type') || '').toLowerCase();
+
+    for (const match of piece.value.matchAll(attrPattern)) {
+      const name = match[1].toLowerCase();
+      const isGeneral = general.has(name);
+      const isMetaContent = tagName === 'meta' && name === 'content' && metaNames.has(metaKey);
+      const isButtonValue = name === 'value' && tagName === 'input' && ['button', 'submit', 'reset'].includes(inputType);
+      if (!isGeneral && !isMetaContent && !isButtonValue) continue;
+
+      const rawValue = match[3];
+      if (!htmlUnescape(rawValue).trim()) continue;
+      const quote = match[2];
+      const valueStart = match.index + match[0].indexOf(quote) + 1;
+      slots.push({
+        value: htmlUnescape(rawValue),
+        apply(translated) {
+          const current = pieces[pieceIndex].value;
+          pieces[pieceIndex].value =
+            current.slice(0, valueStart) +
+            attributeEscape(translated, quote) +
+            current.slice(valueStart + rawValue.length);
+        }
+      });
+    }
+  }
+  return slots;
+}
+
+function collectJsonLdSlots(pieces, locale) {
+  const slots = [];
+  const translatableKeys = new Set([
+    'name', 'description', 'headline', 'alternativeHeadline', 'articleBody',
+    'abstract', 'text', 'disambiguatingDescription', 'slogan', 'educationalUse'
+  ]);
+  const nonTranslatableTypes = new Set(['Organization', 'Person', 'Brand', 'WebSite', 'Product', 'PostalAddress']);
+
+  for (let i = 0; i < pieces.length - 2; i++) {
+    const open = pieces[i];
+    if (open.type !== 'raw' || !/^<script\b/i.test(open.value) ||
+        !/type\s*=\s*["']application\/ld\+json["']/i.test(open.value)) continue;
+    const content = pieces[i + 1];
+    const close = pieces[i + 2];
+    if (!content || content.type !== 'raw' || !close || !/^<\/script\s*>/i.test(close.value)) continue;
+
+    let data;
+    try { data = JSON.parse(content.value.trim()); } catch { continue; }
+
+    const walk = (node, inheritedType = '') => {
+      if (Array.isArray(node)) {
+        for (const item of node) walk(item, inheritedType);
+        return;
+      }
+      if (!node || typeof node !== 'object') return;
+      const ownType = Array.isArray(node['@type']) ? node['@type'][0] : (node['@type'] || inheritedType);
+      const blocked = nonTranslatableTypes.has(ownType);
+      for (const [key, value] of Object.entries(node)) {
+        if (key === 'inLanguage' && typeof value === 'string') {
+          node[key] = locale.code;
+        } else if (typeof value === 'string' && translatableKeys.has(key) && !blocked) {
+          slots.push({ value, apply(translated) { node[key] = translated; } });
+        } else if (value && typeof value === 'object') {
+          walk(value, ownType);
+        }
+      }
+    };
+    walk(data);
+    slots.push({ skipTranslation: true, apply() { pieces[i + 1].value = JSON.stringify(data, null, 2); } });
+  }
+  return slots;
+}
+
+function localizeCanonicalUrls(html, locale) {
+  const updateTag = (tag, attribute) => tag.replace(
+    new RegExp('(' + attribute + '\\s*=\\s*)(["\\'])(.*?)\\2', 'i'),
+    (whole, prefix, quote, value) => {
+      try {
+        const url = new URL(value);
+        if (url.origin !== 'https://friendlycalculator.in' || url.pathname.startsWith('/' + locale.code + '/')) return whole;
+        return prefix + quote + new URL('/' + locale.code + url.pathname, url.origin).href + quote;
+      } catch { return whole; }
+    }
+  );
+  return html
+    .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, tag => updateTag(tag, 'href'))
+    .replace(/<meta\b[^>]*property=["']og:url["'][^>]*>/gi, tag => updateTag(tag, 'content'));
+}
+
 function safeDraftShell(html, locale) {
   if (!/<html\b[^>]*>/i.test(html) || !/<head\b[^>]*>/i.test(html)) {
     throw new Error('Source must contain both <html> and <head> elements so the draft can be marked noindex.');
   }
   let result = html.replace(/<html\b([^>]*)>/i, (whole, attrs) => {
     let next = attrs.replace(/\s+lang\s*=\s*(["'])[^"']*\1/i, '').replace(/\s+dir\s*=\s*(["'])[^"']*\1/i, '');
-    next += ` lang="${locale.code}" dir="${locale.direction}"`;
-    return `<html${next}>`;
+    next += \` lang="\${locale.code}" dir="\${locale.direction}"\`;
+    return \`<html\${next}>\`;
   });
-  result = result.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi, '');
-  if (/<head\b[^>]*>/i.test(result)) {
-    result = result.replace(/<head\b[^>]*>/i, '$&\n<meta name="robots" content="noindex,nofollow">\n<!-- MACHINE-TRANSLATED REVIEW DRAFT: DO NOT PUBLISH -->');
-  }
+  result = localizeCanonicalUrls(result, locale);
+  result = result.replace(/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])[^>]*>/gi, '');
+  result = result.replace(/<head\b[^>]*>/i, '$&\n<meta name="robots" content="noindex,nofollow">\n<!-- MACHINE-TRANSLATED REVIEW DRAFT: DO NOT PUBLISH -->');
   return result;
 }
 
 export async function buildDraft(html, locale, translateStrings) {
   const pieces = tokenizeHtml(html);
-  const slots = pieces.filter(piece => piece.type === 'text' && htmlUnescape(piece.value).trim());
-  const sources = slots.map(piece => htmlUnescape(piece.value));
-  const translated = await translateStrings(sources);
-  if (!Array.isArray(translated) || translated.length !== sources.length || translated.some(x => typeof x !== 'string' || !x.trim())) {
-    throw new Error(`Expected ${sources.length} non-empty translated text strings.`);
-  }
-  let index = 0;
+  const slots = [];
+
   for (const piece of pieces) {
     if (piece.type === 'text' && htmlUnescape(piece.value).trim()) {
-      piece.value = htmlEscape(translated[index++]);
+      slots.push({ value: htmlUnescape(piece.value), apply(translated) { piece.value = htmlEscape(translated); } });
     }
   }
+  slots.push(...collectAttributeSlots(pieces));
+  slots.push(...collectJsonLdSlots(pieces, locale));
+
+  const translatable = slots.filter(slot => !slot.skipTranslation);
+  const sources = translatable.map(slot => slot.value);
+  const translated = await translateStrings(sources);
+  if (!Array.isArray(translated) || translated.length !== sources.length ||
+      translated.some(x => typeof x !== 'string' || !x.trim())) {
+    throw new Error(\`Expected \${sources.length} non-empty translated strings.\`);
+  }
+  translatable.forEach((slot, index) => slot.apply(translated[index]));
+  slots.filter(slot => slot.skipTranslation).forEach(slot => slot.apply());
   return safeDraftShell(pieces.map(piece => piece.value).join(''), locale);
 }
 
