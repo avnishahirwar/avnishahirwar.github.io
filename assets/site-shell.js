@@ -1,20 +1,3 @@
-/* Load the Friendly Calculator GTM container on every public page using this shared shell. */
-(()=> {
-  if (window.__fcGtmContainerLoaded) return;
-  window.__fcGtmContainerLoaded = true;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';
-  document.head.appendChild(script);
-  if (document.body && !document.getElementById('fc-gtm-noscript')) {
-    const fallback = document.createElement('noscript');
-    fallback.id = 'fc-gtm-noscript';
-    fallback.innerHTML = '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGJQH4DB" height="0" width="0" style="display:none;visibility:hidden"></iframe>';
-    document.body.prepend(fallback);
-  }
-})();
 /* Load the shared calculator indexability policy once. */
 (()=> {
   if(!document.head || document.querySelector('script[data-fc-adsense-curate]')) return;
@@ -288,16 +271,9 @@ if(!window.__fcGtmContainerLoaded){
     gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';
     document.head.appendChild(gtmScript);
   };
-  const scheduleGtm=()=>{
-    // Direct GA4 remains available through its queued gtag commands. Delay the
-    // additional GTM container until the visitor has had time to use the page.
-    window.setTimeout(()=>{
-      if('requestIdleCallback' in window)window.requestIdleCallback(injectGtm,{timeout:8000});
-      else injectGtm();
-    },8000);
-  };
-  if(document.readyState==='complete')scheduleGtm();
-  else window.addEventListener('load',scheduleGtm,{once:true});
+  // Load the container as soon as the shared shell runs. The previous 8-second
+  // delay caused Google's installation checker to miss the tag and delayed data.
+  injectGtm();
 }
 // Privacy-first analytics: GA4 is the only configured analytics provider.
 // Ensure localized pages also report to the same Friendly Calculator GA4 stream.
