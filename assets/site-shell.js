@@ -262,6 +262,8 @@ if(isProductionAnalyticsHost&&!/(^|\/)(?:privacy|privacy-policy|cookies)\.html$/
 window.dataLayer=window.dataLayer||[];
 if(!window.__fcGtmContainerLoaded){
   window.__fcGtmContainerLoaded=true;
+  // Bootstrap GTM's All Pages trigger before requesting the container.
+  window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
   const injectGtm=()=>{
     if(window.__fcGtmScriptStarted)return;
     window.__fcGtmScriptStarted=true;
