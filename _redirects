@@ -1,3 +1,8 @@
+/calculator/emi-calculator.html /calculators/loan-emi-calculator.html 301
+/calculator/partner.html /business/partnerships.html 301
+/calculator/partner /business/partnerships.html 301
+/partner /business/partnerships.html 301
+/partner/ /business/partnerships.html 301
 /calculator/ / 301
 /calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301
 /schema/_homepage.html /schema/homepage.html 301
@@ -10,5 +15,5 @@
 /portal /calculator/portal.html 301
 /portal/ /calculator/portal.html 301
 
-# Cloudflare Pages: numeric status required for preview-host canonicalization
-/* https://friendlycalculator.in/:splat 301
+# Preview hostnames are handled by the host-aware Functions middleware.
+# Legacy public URLs redirect to their existing canonical pages.
