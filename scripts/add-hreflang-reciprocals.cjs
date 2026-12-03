@@ -7,6 +7,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = process.cwd();
 const ORIGIN = 'https://friendlycalculator.in';
+const LOCALE_CATALOGUE = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/language-catalogue.json'), 'utf8'));
+const SUPPORTED_HREFLANG_BASES = new Set(LOCALE_CATALOGUE.locales.map(locale => locale.code).filter(code => /^[a-z]{2}$/i.test(code)));
+SUPPORTED_HREFLANG_BASES.add('en');
+function isSupportedHreflang(value) {
+  const base = String(value || '').toLowerCase().split('-')[0];
+  return /^[a-z]{2}$/.test(base) && SUPPORTED_HREFLANG_BASES.has(base);
+}
 const IGNORE = new Set(['.git', '.github', 'node_modules', 'tests', 'vendor', '_site', 'admin', 'avnish-ai']);
 
 function walk(dir, files = []) {
@@ -72,17 +79,19 @@ function main() {
   const pages = walk(ROOT);
   const cache = new Map(pages.map(file => [file, fs.readFileSync(file, 'utf8')]));
   const additions = new Map();
-  const stats = { pages: pages.length, linksExamined: 0, added: 0, alreadyPresent: 0, skippedMissingTarget: 0, skippedLanguageMismatch: 0, skippedCanonicalMismatch: 0, skippedNoncanonicalSource: 0, skippedConflict: 0, skippedNoHead: 0, skippedNoindex: 0 };
+  const stats = { pages: pages.length, linksExamined: 0, added: 0, alreadyPresent: 0, skippedMissingTarget: 0, skippedLanguageMismatch: 0, skippedCanonicalMismatch: 0, skippedNoncanonicalSource: 0, skippedConflict: 0, skippedNoHead: 0, skippedNoindex: 0, skippedUnsupportedLanguage: 0 };
 
   for (const [sourceFile, sourceHtml] of cache) {
     if (isNoindex(sourceHtml)) { stats.skippedNoindex++; continue; }
     const sourceLang = langOf(sourceHtml, sourceFile);
+    if (!isSupportedHreflang(sourceLang)) { stats.skippedUnsupportedLanguage++; continue; }
     const sourceCanonical = canonicalOf(sourceHtml);
     if (!sourceCanonical) continue;
     if (!selfCanonicalCandidates(sourceFile).has(sourceCanonical)) { stats.skippedNoncanonicalSource++; continue; }
     for (const link of linksOf(sourceHtml)) {
       stats.linksExamined++;
       if (link.lang === 'x-default') continue;
+      if (!isSupportedHreflang(link.lang)) { stats.skippedUnsupportedLanguage++; continue; }
       const target = targetFile(link.href);
       if (!target) { stats.skippedMissingTarget++; continue; }
       if (target === sourceFile) continue;
@@ -111,5 +120,9 @@ function main() {
   stats.targetPagesChanged = additions.size;
   console.log('Additive hreflang reciprocal repair: ' + JSON.stringify(stats));
   if (!process.argv.includes('--write')) console.log('Dry run only. No files were changed.');
+  if (process.argv.includes('--check') && stats.added > 0) {
+    console.error('Missing reciprocal hreflang links remain. Run with --write.');
+    process.exitCode = 1;
+  }
 }
 main();

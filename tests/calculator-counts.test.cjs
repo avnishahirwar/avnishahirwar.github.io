@@ -152,7 +152,7 @@ test('directory search reports unique catalog routes and mobile UI avoids label 
   }
 });
 
-test('catalogue workflows run the AdSense quality gate before sitemap generation', () => {
+test('catalogue workflows run the AdSense quality gate in non-destructive dry-run mode', () => {
   for (const relative of [
     '.github/workflows/calculator-tests.yml',
     '.github/workflows/generate-site-directory.yml',
@@ -160,7 +160,8 @@ test('catalogue workflows run the AdSense quality gate before sitemap generation
     '.github/workflows/site-health.yml',
   ]) {
     const workflow = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(workflow, /adsense-quality-pass\.cjs --threshold=300/);
+    assert.match(workflow, /adsense-quality-pass\.cjs --threshold=300 --dry-run/);
+    assert.doesNotMatch(workflow, /adsense-quality-pass\.cjs --threshold=300(?! --dry-run)/);
   }
 });
 

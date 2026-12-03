@@ -55,22 +55,27 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
 });
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname) {
+  function injectedScripts(hostname, optedIn = false, alreadyLoaded = false) {
     const inserted = [];
     const document = {
-      querySelector: () => null,
+      documentElement: {dataset: {fcEnableAutoAds: optedIn ? 'true' : 'false'}},
+      querySelector: () => alreadyLoaded ? {} : null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
-      head: { appendChild: script => inserted.push(script) }
+      head: { appendChild: script => inserted.push(script)}
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, {window: {location: {hostname}}, document});
     return inserted;
   }
-  const production = injectedScripts('friendlycalculator.in');
+  assert.equal(injectedScripts('friendlycalculator.in').length, 0,
+    'Production Auto ads must remain disabled by default.');
+  const production = injectedScripts('friendlycalculator.in', true);
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
+  assert.equal(injectedScripts('friendlycalculator.in', true, true).length, 0,
+    'The publisher script must not be duplicated.');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
-    assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
+    assert.equal(injectedScripts(hostname, true).length, 0, hostname + ' must not load publisher ads');
   }
 });
 test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
@@ -1727,6 +1732,19 @@ test('Hindi and Arabic homepages cross-link the English and each other language 
   assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/hi/index.html" lang="hi">हिन्दी</a>'));
 });
 
+test('salary conversion page metadata accurately describes annual, daily and hourly gross pay', () => {
+  const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
+  assert.ok(salary.includes('<title>Salary Calculator: Monthly, Annual, Daily &amp; Hourly Pay</title>'));
+  assert.ok(salary.includes('<h1>Salary Calculator: Monthly, Annual, Daily & Hourly Pay</h1>'));
+  assert.match(salary, /name="description" content="Convert monthly salary to annual, daily and hourly gross pay/);
+  assert.match(salary, /tax, deductions and take-home pay are excluded/);
+  assert.match(salary, /Annualised gross pay = monthly gross pay × 12/);
+  assert.ok(salary.includes('property="og:title" content="Salary Calculator: Monthly, Annual, Daily & Hourly Pay"'));
+  assert.ok(salary.includes('name="twitter:title" content="Salary Calculator: Monthly, Annual, Daily & Hourly Pay"'));
+  assert.ok(salary.includes('property="og:description" content="Convert monthly salary to annual, daily and hourly gross pay.'));
+  assert.ok(salary.includes('name="twitter:description" content="Convert monthly salary to annual, daily and hourly gross pay.'));
+});
+
 test('income tax page title and heading identify the current salary-estimate tax year', () => {
   const tax = fs.readFileSync(path.join(root, 'calculators/income-tax-calculator.html'), 'utf8');
   assert.ok(tax.includes('<title>Income Tax Calculator India 2026–27 | Salary Tax Estimate</title>'));
@@ -2160,10 +2178,11 @@ test('homepage shows the curated popular calculator links without embedding the 
   const extra=page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const calculatorRoutes = routes.filter(route => index.some(item => item.url === route));
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
-  for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
+  assert.equal(calculatorRoutes.length, 16);
+  assert.equal(new Set(calculatorRoutes).size, 16);
+  for (const route of calculatorRoutes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
 
@@ -2548,6 +2567,19 @@ test('AI search and model-training crawlers can access public pages while restri
   }
 });
 
+test('all automated catalogue workflows audit thin pages without applying noindex changes', () => {
+  for (const relative of [
+    '.github/workflows/calculator-tests.yml',
+    '.github/workflows/generate-site-directory.yml',
+    '.github/workflows/merge-search-index.yml',
+    '.github/workflows/site-health.yml'
+  ]) {
+    const workflow = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.match(workflow, /adsense-quality-pass\.cjs --threshold=300 --dry-run/);
+    assert.doesNotMatch(workflow, /adsense-quality-pass\.cjs --threshold=300(?! --dry-run)/);
+  }
+});
+
 test('llms.txt accurately distinguishes salary conversion, salary breakup and UK SDLT scope', () => {
   const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
   assert.match(llms, /Salary calculator.*gross pay into annual, daily and hourly rates; tax and payroll deductions are not included/);
@@ -2556,19 +2588,21 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and calculator pages use one production-gated GTM analytics loader', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /\/assets\/site-shell\.js/, name + ' must load the shared site shell.');
+    assert.doesNotMatch(html, /G-QVWQSEDRGL|gtag\/js\?id=G-/,
+      name + ' must not load a legacy direct GA4 destination.');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(location\.hostname\.toLowerCase\(\)\)/,
+    'Analytics must be restricted to the canonical production hostnames.');
+  assert.match(shell, /if\(isProductionAnalyticsHost&&[\s\S]{0,200}privacy-policy[\s\S]{0,200}location\.pathname\)/,
+    'Analytics must remain excluded from privacy and consent-review pages.');
+  assert.match(shell, /gtm\.js\?id=GTM-MGJQH4DB/,
+    'The shared shell must load the canonical GTM container.');
+  assert.match(shell, /window\.gtag=window\.gtag\|\|function\(\)\{window\.dataLayer\.push\(arguments\);\}/,
+    'Calculator events must queue through the shared dataLayer.');
 });

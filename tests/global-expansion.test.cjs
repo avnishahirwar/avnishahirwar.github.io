@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const globalPage = fs.readFileSync(path.join(root, 'international', 'index.html'), 'utf8');
@@ -12,6 +13,32 @@ test('homepage presents Friendly Calculator as a global free calculator platform
   assert.match(home, /Calculators for users worldwide/);
   assert.match(home, /selected international calculators/);
   assert.match(home, /\/international\//);
+});
+
+test('homepage featured calculator selection does not claim unsupported usage rankings', () => {
+  assert.match(home, /<h2 id="top20-title">Featured 20 Calculators<\/h2>/);
+  assert.match(home, /A curated selection of useful calculators/);
+  assert.doesNotMatch(home, /The calculators Indians use most|Top 20 Calculators in India|Top 20 Calculators in the World/);
+  assert.match(home, /Featured 20 Global Calculators/);
+});
+
+test('Hindi About catalogue count and visible list match the published catalogue', () => {
+  const hindiAbout = fs.readFileSync(path.join(root, 'hi/calculator/about.html'), 'utf8');
+  assert.match(hindiAbout, /2,460 public calculators in the core catalogue plus 3 international calculator entries \(2,463 catalogue pages total\)/);
+  assert.doesNotMatch(hindiAbout, /2,450 public calculators|2,453 catalogue pages total|2,460 public calculators in the core catalogue plus 3 international calculator entries \(2,453/);
+  const start = hindiAbout.indexOf('<h2>Available calculators (2,463 tools)</h2>');
+  const listStart = hindiAbout.indexOf('<ol>', start);
+  const listEnd = hindiAbout.indexOf('</ol>', listStart);
+  assert.ok(start >= 0 && listStart > start && listEnd > listStart);
+  const list = hindiAbout.slice(listStart, listEnd);
+  assert.equal((list.match(/<li><a href=/g) || []).length, 2463);
+  for (const slug of [
+    'ai-inference-cost-calculator.html','api-rate-limit-calculator.html',
+    'cidr-subnet-calculator.html','cpu-performance-calculator.html',
+    'ip-address-calculator.html','latency-bandwidth-product-calculator.html',
+    'neural-network-parameter-calculator.html','robot-battery-runtime-calculator.html',
+    'robot-gear-ratio-calculator.html','uptime-sla-calculator.html'
+  ]) assert.ok(list.includes(slug), 'Hindi About list is missing ' + slug);
 });
 
 test('international directory links only to existing country-oriented and general-purpose tools', () => {
@@ -58,6 +85,46 @@ test('primary navigation follows category order and exposes the international hu
   assert.match(shell,/moreLinks\.map\(navLink\)/);
   assert.match(shell,/nav\.embed/);
   assert.match(shell,/r\+'tax\.html'/);
+});
+
+test('selected language persists on English fallback pages without overriding localized route URLs', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const supportedDeclaration = shell.match(/const supportedUiLocales=(\{[^;]+\});/);
+  const resolverDeclaration = shell.match(/const resolveUiLocale = \(\{[\s\S]*?\n\};/);
+  assert.ok(supportedDeclaration, 'The canonical supported-locale registry must exist.');
+  assert.ok(resolverDeclaration, 'The production locale resolver must exist.');
+  const context = vm.createContext({});
+  vm.runInContext(supportedDeclaration[0], context);
+  vm.runInContext(resolverDeclaration[0], context);
+  const resolve = vm.runInContext('resolveUiLocale', context);
+  const supportedLocales = vm.runInContext('supportedUiLocales', context);
+  const choose = (values) => resolve({ currentDocumentLocale: 'en', supportedLocales, ...values });
+
+  assert.equal(choose({ pathLocale: '', savedUiLocale: 'hi', requestedUiLocale: 'de' }), 'hi',
+    'A saved selection must beat a stale or conflicting lang query on an English fallback page.');
+  assert.equal(choose({ pathLocale: 'hi', savedUiLocale: 'fr', requestedUiLocale: 'de' }), 'hi',
+    'A localized route must remain authoritative over a saved preference.');
+  assert.equal(choose({ pathLocale: 'uk', savedUiLocale: 'hi' }), 'uk',
+    'The Ukrainian locale route must remain authoritative.');
+  assert.equal(choose({ pathLocale: '', savedUiLocale: '', requestedUiLocale: '', currentDocumentLocale: 'en' }), 'en',
+    'The first visit must retain English as the default source edition.');
+  assert.equal(choose({ pathLocale: '', savedUiLocale: '', requestedUiLocale: 'es' }), 'es',
+    'An explicit supported language query must be honored when no saved choice exists.');
+});
+
+test('language switching strips every locale prefix, including Ukrainian, before building the next route', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const localeCodesDeclaration = shell.match(/const localeCodes=(\[[\s\S]*?\]);/);
+  const prefixDeclaration = shell.match(/const localizedPathPrefix=new RegExp\([\s\S]*?\);/);
+  assert.ok(localeCodesDeclaration && prefixDeclaration, 'The shared locale route-prefix matcher must exist.');
+  const context = vm.createContext({});
+  vm.runInContext(localeCodesDeclaration[0], context);
+  vm.runInContext(prefixDeclaration[0], context);
+  const prefix = vm.runInContext('localizedPathPrefix', context);
+  assert.ok(vm.runInContext('localeCodes', context).includes('uk'));
+  assert.equal('/uk/calculators/age-calculator.html'.replace(prefix, ''), '/calculators/age-calculator.html');
+  assert.equal('/zh/calculators/basic-calculator.html'.replace(prefix, ''), '/calculators/basic-calculator.html');
+  assert.equal('/calculators/age-calculator.html'.replace(prefix, ''), '/calculators/age-calculator.html');
 });
 
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
@@ -202,7 +269,7 @@ test('regional defaults follow the visitor browser region and preserve explicit 
   const locale = fs.readFileSync(path.join(root, 'assets/global-locale.js'), 'utf8');
   assert.ok(locale.includes("navigator.languages?.[0]||navigator.language"), 'Browser locale must be used for first-visit regional defaults.');
   assert.ok(locale.includes("read(COUNTRY_KEY,detectedCountry"), 'A saved country must override the detected browser country.');
-  assert.ok(locale.includes("(isHindiPath||country==='IN')?'INR':(COUNTRY_CURRENCY[country]||browserCurrency)") && locale.includes("read(CURRENCY_KEY,currencyDefault"), 'Currency must default to INR for India/Hindi pages, otherwise from the selected or detected country, and a saved choice must win.');
+  assert.ok(locale.includes("const detectedCountry=isIndiaPath?'IN':") && locale.includes("let currencyDefault=country==='IN'?'INR':(COUNTRY_CURRENCY[country]||browserCurrency)") && locale.includes("read(CURRENCY_KEY,currencyDefault"), 'India/Hindi routes must default through the detected India country; saved country and currency choices must remain authoritative.');
   assert.ok(locale.includes("read(LOCALE_KEY,COUNTRY_LOCALE[country]||detectedFormat"), 'Number/date format must default from the selected or detected locale.');
   assert.ok(locale.includes("read(UNIT_KEY,browserRegion==='US'?'imperial':'metric'"), 'Measurement units must default by visitor region and retain saved preference.');
 });
@@ -230,7 +297,7 @@ test('expanded More navigation renders every secondary link as a full-width menu
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\{[\s\S]*?width:100%!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\[open\]>\.fc-more-menu\{[\s\S]*?display:grid!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation>\.fc-more-menu>a\{[^}]*width:100%!important[^}]*min-height:46px!important/);
-  assert.match(serviceWorker, /friendly-calculator-public-v16/);
+  assert.match(serviceWorker, /friendly-calculator-public-v17/);
   assert.match(serviceWorker, /__fc_home_refresh/);
   assert.match(serviceWorker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
 });

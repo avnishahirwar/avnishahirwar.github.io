@@ -14,8 +14,18 @@ module.exports = function getCatalogueCounts(root) {
     '/international/uk-student-loan-calculator.html',
     '/international/us-home-affordability-calculator.html'
   ];
+  // Five verified noindex Physics supplements are searchable and listed in the
+  // directory's separate subject-hub section, but intentionally remain outside the sitemap.
+  const supplementalPhysicsRoutes = [
+    '/calculators/current-divider-calculator.html',
+    '/calculators/elastic-constants-calculator.html',
+    '/calculators/impulse-and-momentum-calculator.html',
+    '/calculators/light-year-conversion.html',
+    '/calculators/projectile-time-of-flight-calculator.html'
+  ];
   const expectedSearchIndexUrls = [...new Set([
     ...canonicalCalculatorUrls,
+    ...supplementalPhysicsRoutes,
     ...searchableInternationalPaths.filter(pathname =>
       sitemapUrls.some(url => new URL(url).pathname === pathname))
   ])].sort();

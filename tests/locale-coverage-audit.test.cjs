@@ -20,6 +20,7 @@ test('audit compares equivalent public paths and excludes noindex/private pages'
     write(root, 'about.html');
     write(root, 'hi/index.html', '<html lang="hi"><head><link rel="canonical" href="https://friendlycalculator.in/hi/"></head><script src="/assets/site-shell.js"></script></html>');
     write(root, 'hi/calculators/emi.html', '<html lang="hi"><head><link rel="canonical" href="https://friendlycalculator.in/hi/calculators/emi.html"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/emi.html"></head><script src="/assets/site-shell.js"></script></html>');
+    write(root, 'hi/about.html', '<html><head><link rel="canonical" href="https://friendlycalculator.in/hi/about.html"></head></html>');
     write(root, 'hi/duplicate.html', '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/about.html"></head></html>');
     write(root, 'fr/index.html', '<html lang="fr"><head><link rel="canonical" href="https://friendlycalculator.in/fr/"></head><script src="/assets/site-shell.js"></script></html>');
     write(root, 'uk/index.html', '<html lang="en-GB"><head><link rel="canonical" href="https://friendlycalculator.in/uk/"></head><script src="/assets/site-shell.js"></script></html>');
@@ -29,15 +30,18 @@ test('audit compares equivalent public paths and excludes noindex/private pages'
     assert.equal(report.publicIndexableEnglishPageCount, 4);
     assert.equal(report.excludedNoindexPageCount, 1);
     assert.equal(report.excludedCanonicalAliasPageCount, 1);
-    assert.equal(report.locales.hi.translatedPageCount, 2);
-    assert.equal(report.locales.hi.missingCount, 2);
-    assert.deepEqual(report.locales.hi.missingPages, ['about.html', 'uk/index.html']);
+    assert.equal(report.locales.hi.translatedPageCount, 3);
+    assert.equal(report.locales.hi.missingCount, 1);
+    assert.deepEqual(report.locales.hi.missingPages, ['uk/index.html']);
     assert.equal(report.locales.fr.coveragePercent, 25);
     assert.equal(report.locales.de.coveragePercent, 0);
     assert.equal(report.locales.uk.translatedPageCount, 0, '/uk/ is an en-GB market page, not a Ukrainian translation');
-    assert.equal(report.locales.hi.missingLangCount, 0);
-    assert.equal(report.locales.hi.missingSiteShellCount, 0);
-    assert.equal(report.locales.hi.missingHreflangCount, 1);
+    assert.equal(report.locales.hi.missingLangCount, 1);
+    assert.deepEqual(report.locales.hi.missingLangPages, ['hi/about.html']);
+    assert.equal(report.locales.hi.missingSiteShellCount, 1);
+    assert.deepEqual(report.locales.hi.missingSiteShellPages, ['hi/about.html']);
+    assert.equal(report.locales.hi.missingHreflangCount, 2);
+    assert.deepEqual(report.locales.hi.missingHreflangPages, ['hi/about.html', 'hi/index.html']);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -51,6 +55,7 @@ test('audit report distinguishes route coverage from translation quality', () =>
     const markdown = renderMarkdown(report);
     assert.match(markdown, /does not certify that visible copy/);
     assert.match(markdown, /Public indexable English\/root HTML pages/);
+    assert.match(markdown, /Technical gaps by locale/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

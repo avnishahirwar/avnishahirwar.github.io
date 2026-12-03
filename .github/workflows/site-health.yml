@@ -25,7 +25,7 @@ jobs:
       - name: Validate Cloudflare preview host redirects
         run: node --test tests/cloudflare-preview-redirect.test.cjs
       - name: Build the current published calculator catalogue
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 --dry-run && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
       - name: Validate catalog-driven calculator counts
         run: node scripts/sync-calculator-counts.cjs --check && node scripts/generate-human-sitemap.cjs --check && node --test tests/calculator-counts.test.cjs
       - name: Validate physics calculator directory
@@ -42,6 +42,8 @@ jobs:
         run: node --test tests/research-data-reports.test.cjs tests/research-agriculture-education.test.cjs tests/research-banking-insurance.test.cjs tests/research-construction-asuse.test.cjs tests/research-international-trade.test.cjs tests/research-nhb-residex.test.cjs tests/research-agriculture-final-2025-26.test.cjs tests/research-kharif-2026-27.test.cjs tests/research-household-consumption-2023-24.test.cjs
       - name: Validate curated calculator index policy
         run: node --test tests/adsense-curate.test.cjs
+      - name: Validate AdSense production and supported-language gate
+        run: node --check assets/adsense-domain-gate.js && node --test tests/adsense-domain-gate.test.cjs
       - name: Validate AdSense priority-page content and FAQ data
         run: node --test tests/adsense-priority-content.test.cjs tests/personal-loan-eligibility-content.test.cjs
       - name: Validate Australia superannuation formula and ATO content
