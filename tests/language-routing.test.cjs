@@ -124,14 +124,20 @@ test('localized basic calculators preserve their translated content and follow t
 });
 
 
-test('All configured locale routes enforce their document language and writing direction', () => {
+test('Ukrainian and other configured locale calculator routes use the correct document language', () => {
   assert.ok(shell.includes("const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();"));
-  assert.ok(shell.includes('document.documentElement.lang=declaredDocumentLang||routeLocale;'));
+  assert.ok(shell.includes("document.documentElement.lang=routeLocaleMatch?routeLocaleMatch[1]:(declaredDocumentLang||'en');"));
   assert.ok(shell.includes("document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';"));
   const routeMatch = shell.match(/const routeLocaleMatch=([^;]+);/);
   assert.ok(routeMatch, 'Expected route locale detection');
-  assert.doesNotMatch(routeMatch[1], /(?:^|\|)uk(?:\||\))/,
-    '/uk/ is an English-GB market hub, not a Ukrainian language route');
+  assert.match(routeMatch[1], /(?:^|\|)uk(?:\||\))/,
+    '/uk/ is the configured Ukrainian language route.');
+  assert.ok(shell.includes('const isCalculatorRoute='));
+  assert.match(newLineForTest(shell), /uk/);
+  const ukHome = fs.readFileSync(path.join(__dirname, '..', 'uk/index.html'), 'utf8');
+  const ukCalculator = fs.readFileSync(path.join(__dirname, '..', 'uk/calculators/mortgage-calculator.html'), 'utf8');
+  assert.match(ukHome, /<html lang="uk">/);
+  assert.match(ukCalculator, /<html lang="uk">/);
   assert.ok(shell.includes('Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale'));
 });
 
