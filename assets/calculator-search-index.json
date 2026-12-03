@@ -28441,5 +28441,75 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "AI inference cost calculator API token input output tokens request volume per million token price language model usage",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "API rate limit calculator requests per second throughput daily request capacity batch time",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "CIDR subnet calculator IPv4 network prefix equal size subnets host capacity",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "CPU performance calculator processor core count clock speed utilization compare configurations",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "IPv4 address host calculator subnet prefix usable hosts IP network address capacity",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "network latency bandwidth product calculator bandwidth delay product data in flight round trip latency",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "neural network parameter calculator trainable weights biases dense layer fully connected layers",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "robot battery runtime calculator voltage capacity average electrical load usable battery fraction",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "robot gear ratio calculator drivetrain output speed torque multiplication motor RPM",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "uptime SLA downtime calculator service availability percentage allowable downtime day month year",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
   }
 ]
