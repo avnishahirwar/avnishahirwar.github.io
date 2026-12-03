@@ -9,9 +9,14 @@ const { buildNewsSitemap, MAX_AGE_MS } = require('../scripts/generate-news-sitem
 
 const ROOT = path.resolve(__dirname, '..');
 const NEWS = path.join(ROOT, 'news');
+const GUIDES_DIR = path.join(ROOT, 'guides');
 
 function readArticle(name) {
   return fs.readFileSync(path.join(NEWS, name), 'utf8');
+}
+
+function readGuide(name) {
+  return fs.readFileSync(path.join(GUIDES_DIR, name), 'utf8');
 }
 
 function getNewsArticle(html) {
@@ -69,7 +74,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 7);
   assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
   assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
-  for (const category of ['Finance &amp; Banking', 'Tax &amp; GST', 'Digital Payments', 'Global &amp; Technology', 'Calculator Guides', 'Education', 'Everyday Utilities']) {
+  for (const category of ['Finance &amp; Banking', 'Tax &amp; GST', 'Digital Payments', 'Global &amp; Technology', 'Calculator impact', 'Education', 'Everyday Utilities']) {
     assert.ok(hub.includes(category), 'News hub should expose the active ' + category + ' category');
   }
   assert.ok(hub.includes('Dedicated category archive URLs will be added only after a desk has enough substantive stories'), 'Do not create thin category landing pages');
@@ -142,7 +147,7 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.mainEntityOfPage?.isPartOf?.['@id'], 'https://friendlycalculator.in/#website');
     assert.ok(article['@id']?.endsWith('#article'));
     const slug = file.slice(0, -5);
-    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
+    const imageUrl = 'https://friendlycalculator.in/guides/images/' + slug + '.svg';
     assert.ok(Array.isArray(article.image) && article.image.includes(imageUrl), file + ' must declare its matching article image');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), file + ' must display its declared article image');
     assert.ok(html.includes('og:image" content="' + imageUrl + '"'));
@@ -207,6 +212,7 @@ test('News is discoverable from the homepage and generated shared navigation/foo
   const shell = fs.readFileSync(path.join(ROOT, 'assets', 'site-shell.js'), 'utf8');
   assert.ok(home.includes('href="/news/">News</a>'));
   assert.ok(shell.includes("['News','/news/']"), 'News must appear in shared primary navigation');
+  assert.ok(shell.includes("['Guides',currentLocale==='hi'?'/hi/guides/':'/guides/']"), 'Guides must have a separate primary navigation destination');
   assert.ok(shell.includes("footerLabelSet.push('News')"), 'News must appear in shared footer');
   assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
 });
@@ -217,9 +223,14 @@ test('News pages load the shared dark-mode overrides without changing Light Mode
   assert.ok(theme.includes('html[data-fc-theme="dark"] .note'));
   assert.ok(theme.includes('html[data-fc-theme="dark"] .panel'));
   assert.ok(theme.includes('html[data-fc-theme="dark"] .story a'));
-  for (const file of ['index.html', ...ARTICLES, ...GUIDES]) {
+  for (const file of ['index.html', ...ARTICLES]) {
     const html = readArticle(file);
     assert.ok(html.includes('/news-theme.css?v=20261202-news-theme'), file + ' must load the News theme overrides');
+    assert.ok(html.includes('/assets/site-shell.js'), file + ' must load the shared site navigation and footer');
+  }
+  for (const file of GUIDES) {
+    const html = readGuide(file);
+    assert.ok(html.includes('/guides/guides-theme.css?v=20261203-guides'), file + ' must load the Guides theme, not the News theme');
     assert.ok(html.includes('/assets/site-shell.js'), file + ' must load the shared site navigation and footer');
   }
 });
@@ -238,8 +249,8 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     { file: GUIDES[3], tool: '/calculators/electricity-bill-calculator.html', marker: 'Energy (kWh or units)' },
   ];
   for (const item of expected) {
-    const html = readArticle(item.file);
-    const canonical = 'https://friendlycalculator.in/news/' + item.file;
+    const html = readGuide(item.file);
+    const canonical = 'https://friendlycalculator.in/guides/' + item.file;
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'), item.file + ' must have a self canonical');
     assert.ok(html.includes('"@type":"Article"'), item.file + ' must use evergreen Article structured data');
     assert.ok(!html.includes('"@type":"NewsArticle"'), item.file + ' must not enter the rolling Google News sitemap as a news report');
@@ -263,7 +274,7 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     const slug = item.file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
     assert.ok(html.includes('"image":["' + imageUrl + '"]'), item.file + ' must declare the matching evergreen image');
-    assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
+    assert.ok(html.includes('src="/guides/images/' + slug + '.svg"'), item.file + ' must display its matching guide image');
     assert.ok(html.includes('html[data-fc-theme="dark"] .callout'), item.file + ' must keep callouts readable in dark mode');
     assert.ok(html.includes('/calculator/editorial-policy.html'));
     assert.ok(html.includes('/assets/site-shell.js'));
