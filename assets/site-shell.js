@@ -273,18 +273,13 @@ if(!window.__fcGtmContainerLoaded){
     gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';
     document.head.appendChild(gtmScript);
   };
-  // Load the container as soon as the shared shell runs. The previous 8-second
-  // delay caused Google's installation checker to miss the tag and delayed data.
-  injectGtm();
+  // Static head snippets are used on the homepage and Age Calculator.
+  // Load dynamically on other pages only, and never inject a duplicate container.
+  if(!document.querySelector('script[src*="gtm.js?id=GTM-MGJQH4DB"]'))injectGtm();
 }
 // Privacy-first analytics: GA4 is the only configured analytics provider.
 // Ensure localized pages also report to the same Friendly Calculator GA4 stream.
-if(typeof window.gtag!=='function'){
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){window.dataLayer.push(arguments)};
-  window.gtag('js',new Date());window.gtag('config','G-QVWQSEDRGL');
-  const gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';document.head.appendChild(gaScript);
-}
+// GA4 is configured by the GTM container's G-XWJTG37S0D destination; do not load legacy direct GA tags.
 
 
 }
