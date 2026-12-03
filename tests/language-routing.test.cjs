@@ -133,7 +133,9 @@ test('Ukrainian and other configured locale calculator routes use the correct do
   assert.match(routeMatch[1], /(?:^|\|)uk(?:\||\))/,
     '/uk/ is the configured Ukrainian language route.');
   assert.ok(shell.includes('const isCalculatorRoute='));
-  assert.match(newLineForTest(shell), /uk/);
+  const calculatorRouteMatch = shell.match(/const isCalculatorRoute=([^;]+);/);
+  assert.ok(calculatorRouteMatch, 'Expected calculator route detection');
+  assert.match(calculatorRouteMatch[1], /uk/, 'Ukrainian calculator routes must receive calculator-page behavior.');
   const ukHome = fs.readFileSync(path.join(__dirname, '..', 'uk/index.html'), 'utf8');
   const ukCalculator = fs.readFileSync(path.join(__dirname, '..', 'uk/calculators/mortgage-calculator.html'), 'utf8');
   assert.match(ukHome, /<html lang="uk">/);
