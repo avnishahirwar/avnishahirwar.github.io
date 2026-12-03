@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>UK Mortgage Overpayments: Monthly Extras vs Lump Sums (हिन्दी) | Friendly Calc</title>
+  <title>UK गृह ऋण का अतिरिक्त भुगतान: मासिक अतिरिक्त भुगतान बनाम एकमुश्त राशि (हिन्दी) | Friendly Calc</title>
   <meta name="description" content="[हिन्दी] Compare monthly and one-off UK mortgage overpayments, understand the repayment formula and check lender-specific limits and charges.">
   <meta name="author" content="Friendly Calculator">
-  <meta name="robots" content="noindex,follow" data-locale-publication="fallback">
+  <meta name="robots" content="index,follow,max-image-preview:large" data-locale-publication="translated">
   <link rel="canonical" href="https://friendlycalculator.in/hi/blog/daily/2026-11-30-morning.html">
   <link rel="stylesheet" href="/assets/site-shell.css">
   <link rel="stylesheet" href="/assets/site-chrome.css?v=1">
@@ -105,74 +105,74 @@
 </head>
 <body>
 <main class="wrap">
-  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / UK mortgage overpayments</nav>
+  <nav aria-label="Breadcrumb"><a href="/">मुखपृष्ठ</a> / <a href="/blog/">ब्लॉग</a> / UK गृह ऋण का अतिरिक्त भुगतान</nav>
   <article class="panel">
-    <p class="muted">Calculator guide · <time datetime="2026-11-30">30 November 2026</time> · Friendly Calculator · AI-assisted article; not independently reviewed by a human editor</p>
-    <h1>UK Mortgage Overpayments: Monthly Extras vs Lump Sums</h1>
-    <p>A mortgage overpayment is an amount paid above the scheduled repayment. When it is applied to the outstanding capital on a repayment mortgage, the balance falls sooner and less interest may accrue in later months. The size of the difference depends on the interest rate, timing, payment rules and the lender's contract.</p>
-    <p>This guide explains the calculation model used by the <a href="/international/uk-mortgage-overpayment-calculator.html">UK Mortgage Overpayment Calculator</a>. It compares a regular monthly extra payment with a one-off lump sum using a reproducible example. It is general educational information, not a recommendation to borrow or overpay.</p>
+    <p class="muted">कैलकुलेटर गाइड · <time datetime="2026-11-30">30 नवंबर 2026</time> · Friendly Calculator · AI-सहायता से तैयार लेख; किसी मानव संपादक द्वारा स्वतंत्र रूप से समीक्षा नहीं की गई</p>
+    <h1>UK गृह ऋण का अतिरिक्त भुगतान</h1>
+    <p>गृह ऋण का अतिरिक्त भुगतान वह राशि है जो निर्धारित किस्त से अधिक चुकाई जाती है। जब इसे किस्तों में चुकाए जाने वाले गृह ऋण की बकाया मूलधन राशि में जोड़ा जाता है, तो बकाया राशि जल्दी घटती है और बाद के महीनों में कम ब्याज लग सकता है। अंतर कितना होगा, यह ब्याज दर, समय, भुगतान के नियमों और ऋणदाता के अनुबंध पर निर्भर करता है।</p>
+    <p>यह गाइड <a href="/international/uk-mortgage-overpayment-calculator.html">UK गृह ऋण अतिरिक्त भुगतान कैलकुलेटर</a> में इस्तेमाल किए गए गणना मॉडल की व्याख्या करती है। इसमें दोहराए जा सकने वाले उदाहरण के ज़रिए नियमित मासिक अतिरिक्त भुगतान की तुलना एकमुश्त राशि से की गई है। यह सामान्य शैक्षिक जानकारी है, उधार लेने या अतिरिक्त भुगतान करने की सिफ़ारिश नहीं।</p>
 
-    <h2>What changes when an overpayment is made?</h2>
-    <p>For a capital-and-interest mortgage, each scheduled payment first covers the interest accrued for that period. The remainder reduces the balance. An additional amount that is applied to capital reduces the balance further, so subsequent interest calculations start from a lower amount.</p>
-    <p>If the scheduled payment is kept unchanged, the lower balance is usually paid off in fewer monthly periods in a simplified fixed-rate model. A lender may instead recalculate the required monthly payment, apply an overpayment on a different date, or use a daily-interest method. Those details can change the result.</p>
+    <h2>अतिरिक्त भुगतान करने पर क्या बदलता है?</h2>
+    <p>मूलधन और ब्याज वाले गृह ऋण में, हर निर्धारित किस्त पहले उस अवधि में लगे ब्याज को चुकाती है। शेष राशि से मूलधन घटता है। मूलधन में जोड़ी गई अतिरिक्त राशि बकाया को और कम करती है, इसलिए आगे के ब्याज की गणना कम राशि पर होती है।</p>
+    <p>अगर निर्धारित किस्त को अपरिवर्तित रखा जाए, तो एक सरल निश्चित-ब्याज-दर मॉडल में कम बकाया राशि आम तौर पर कम मासिक अवधियों में चुक जाती है। इसके बजाय, ऋणदाता आवश्यक मासिक किस्त की दोबारा गणना कर सकता है, अतिरिक्त भुगतान को किसी दूसरी तारीख पर लागू कर सकता है या दैनिक-ब्याज पद्धति अपना सकता है। इन बातों से परिणाम बदल सकता है।</p>
 
-    <h2>How the repayment calculation works</h2>
-    <p>For a fixed-rate repayment mortgage, the standard monthly payment is calculated from the opening balance, the monthly interest rate and the number of scheduled payments:</p>
-    <p class="formula"><strong>Monthly payment = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</strong></p>
+    <h2>किस्त की गणना कैसे काम करती है</h2>
+    <p>निश्चित ब्याज दर वाले गृह ऋण में, मानक मासिक किस्त की गणना शुरुआती बकाया राशि, मासिक ब्याज दर और निर्धारित किस्तों की संख्या के आधार पर की जाती है:</p>
+    <p class="formula"><strong>मासिक किस्त = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</strong></p>
     <ul>
-      <li><strong>P</strong> is the opening mortgage balance.</li>
-      <li><strong>r</strong> is the nominal annual interest rate divided by 1,200.</li>
-      <li><strong>n</strong> is the number of monthly payments in the original term.</li>
+      <li><strong>P</strong> शुरुआती गृह ऋण की बकाया राशि है।</li>
+      <li><strong>r</strong> नाममात्र वार्षिक ब्याज दर को 1,200 से भाग देने पर प्राप्त दर है।</li>
+      <li><strong>n</strong> मूल अवधि में मासिक किस्तों की संख्या है।</li>
     </ul>
-    <p>For each month, the model calculates interest as <code>opening balance × r</code>. The scheduled payment reduces that month's interest and then the capital. A monthly overpayment is added to the capital reduction. A one-off overpayment is deducted from the starting balance before the first monthly interest calculation.</p>
-    <p>The calculator keeps the scheduled monthly payment unchanged in its comparison and estimates the earlier payoff date. It does not model a lender changing the contractual payment after an overpayment.</p>
+    <p>हर महीने, मॉडल ब्याज की गणना <code>opening balance × r</code> के रूप में करता है। निर्धारित किस्त से उस महीने का ब्याज चुकता होता है और फिर मूलधन घटता है। मासिक अतिरिक्त भुगतान मूलधन में की गई कटौती में जोड़ दिया जाता है। एकमुश्त अतिरिक्त भुगतान को पहले मासिक ब्याज की गणना से शुरुआती बकाया राशि में से घटाया जाता है।</p>
+    <p>तुलना में कैलकुलेटर निर्धारित मासिक किस्त को अपरिवर्तित रखता है और अनुमान लगाता है कि ऋण पहले कब चुकता होगा। यह अतिरिक्त भुगतान के बाद ऋणदाता द्वारा अनुबंधित किस्त में किए जाने वाले बदलाव का मॉडल नहीं बनाता।</p>
 
-    <h2>Worked example: monthly extra, lump sum or both</h2>
-    <p>Consider an illustrative repayment mortgage with a balance of £180,000, a nominal annual rate of 4.25% and 18 years remaining. The calculated scheduled payment is about £1,193.74 per month. The comparison below keeps that scheduled payment unchanged and assumes a fixed rate for the full modelled period.</p>
+    <h2>उदाहरण: मासिक अतिरिक्त भुगतान, एकमुश्त राशि या दोनों</h2>
+    <p>मान लें कि एक उदाहरणार्थ गृह ऋण की बकाया राशि £180,000 है, नाममात्र वार्षिक ब्याज दर 4.25% है और 18 years शेष है। गणना के अनुसार निर्धारित मासिक किस्त लगभग £1,193.74 होगी। नीचे की तुलना में इस किस्त को अपरिवर्तित रखा गया है और माना गया है कि मॉडल की पूरी अवधि में ब्याज दर निश्चित रहेगी।</p>
     <table>
-      <thead><tr><th scope="col">Scenario</th><th scope="col">Estimated payoff time</th><th scope="col">Total interest</th><th scope="col">Interest saved vs no overpayment</th></tr></thead>
+      <thead><tr><th scope="col">परिदृश्य</th><th scope="col">अनुमानित भुगतान अवधि</th><th scope="col">कुल ब्याज</th><th scope="col">अतिरिक्त भुगतान न करने की तुलना में बचा ब्याज</th></tr></thead>
       <tbody>
-        <tr><th scope="row">No overpayment</th><td>18 years</td><td>£77,847.43</td><td>£0.00</td></tr>
-        <tr><th scope="row">£100 extra each month</th><td>16 years</td><td>£68,386.29</td><td>£9,461.14</td></tr>
-        <tr><th scope="row">£3,000 one-off payment</th><td>17 years, 7 months</td><td>£74,459.06</td><td>£3,388.36</td></tr>
-        <tr><th scope="row">£100 monthly extra plus £3,000 one-off</th><td>15 years, 8 months</td><td>£65,509.48</td><td>£12,337.95</td></tr>
+        <tr><th scope="row">कोई अतिरिक्त भुगतान नहीं</th><td>18 years</td><td>£77,847.43</td><td>£0.00</td></tr>
+        <tr><th scope="row">हर महीने अतिरिक्त £100</th><td>16 years</td><td>£68,386.29</td><td>£9,461.14</td></tr>
+        <tr><th scope="row">एकमुश्त भुगतान £3,000</th><td>17 years, 7 months</td><td>£74,459.06</td><td>£3,388.36</td></tr>
+        <tr><th scope="row">हर महीने अतिरिक्त £100 और एकमुश्त £3,000</th><td>15 years, 8 months</td><td>£65,509.48</td><td>£12,337.95</td></tr>
       </tbody>
     </table>
-    <p class="muted">Illustrative calculation only. Values use the calculator's monthly amortisation method and are displayed to the nearest penny. Actual lender statements can differ because of payment dates, daily interest, rate changes, fees and contract rules.</p>
-    <p>The example shows why the two types of overpayment should be entered separately: a lump sum changes the starting balance, while a recurring extra changes the amount applied each month. The calculator lets you compare either input or both together.</p>
+    <p class="muted">यह केवल उदाहरण के लिए की गई गणना है। मान कैलकुलेटर की मासिक परिशोधन विधि का उपयोग करते हैं और निकटतम पेनी तक दिखाए जाते हैं। भुगतान की तारीखों, दैनिक ब्याज, दरों में बदलाव, शुल्क और अनुबंध के नियमों के कारण ऋणदाता के वास्तविक विवरण इससे अलग हो सकते हैं।</p>
+    <p>यह उदाहरण बताता है कि अतिरिक्त भुगतान के दोनों प्रकार अलग-अलग क्यों दर्ज करने चाहिए: एकमुश्त राशि शुरुआती बकाया बदल देती है, जबकि बार-बार किया जाने वाला अतिरिक्त भुगतान हर महीने लागू की जाने वाली राशि बदलता है। कैलकुलेटर आपको इनमें से किसी एक इनपुट या दोनों की एक साथ तुलना करने देता है।</p>
 
-    <h2>Check the mortgage terms before interpreting a result</h2>
-    <p>Overpayment allowances are product-specific. MoneyHelper says many lenders allow up to 10% of the mortgage balance per year without a penalty, but this is not a universal rule: the allowance, calculation year and treatment of lump sums vary. Check the current mortgage offer or ask the lender how its limit is calculated.</p>
-    <p>Some contracts may apply an early repayment charge when payments exceed the permitted allowance or when the mortgage is repaid early. The FCA Handbook's <a href="https://handbook.fca.org.uk/handbook/mcob12/mcob12s3" rel="noopener noreferrer">MCOB 12.3 section on early repayment charges</a> covers regulated mortgage contracts. The calculator does not estimate a lender's charge or determine whether a particular contract permits an overpayment.</p>
+    <h2>परिणाम समझने से पहले मॉर्गेज की शर्तें जाँचें</h2>
+    <p>अतिरिक्त भुगतान की अनुमतियाँ हर उत्पाद के अनुसार अलग होती हैं। MoneyHelper के अनुसार, कई ऋणदाता बिना जुर्माने के हर साल मॉर्गेज बैलेंस के 10% तक अतिरिक्त भुगतान की अनुमति देते हैं, लेकिन यह कोई सार्वभौमिक नियम नहीं है: अनुमति की सीमा, गणना का वर्ष और एकमुश्त भुगतान का तरीका अलग-अलग हो सकता है। मौजूदा मॉर्गेज ऑफ़र जाँचें या ऋणदाता से पूछें कि वह अपनी सीमा की गणना कैसे करता है।</p>
+    <p>कुछ अनुबंधों में, अनुमत सीमा से अधिक भुगतान करने या मॉर्गेज का भुगतान समय से पहले पूरा करने पर शीघ्र पुनर्भुगतान शुल्क लगाया जा सकता है। FCA Handbook का <a href="https://handbook.fca.org.uk/handbook/mcob12/mcob12s3" rel="noopener noreferrer">शीघ्र पुनर्भुगतान शुल्क पर MCOB 12.3 अनुभाग</a> विनियमित मॉर्गेज अनुबंधों के बारे में है। कैलकुलेटर ऋणदाता के शुल्क का अनुमान नहीं लगाता और न ही यह तय करता है कि किसी खास अनुबंध में अतिरिक्त भुगतान की अनुमति है या नहीं।</p>
 
-    <h2>What this calculator does not model</h2>
+    <h2>यह कैलकुलेटर किन बातों का मॉडल नहीं बनाता</h2>
     <ul>
-      <li>Variable rates, future rate resets or changes to the contractual monthly payment.</li>
-      <li>Daily-interest timing, payment-date differences or a lender's specific capital-allocation rules.</li>
-      <li>Early repayment charges, annual overpayment caps, product fees or administration fees.</li>
-      <li>Offset or flexible mortgage features, payment holidays, interest-only loans or arrears arrangements.</li>
+      <li>परिवर्तनीय ब्याज दरें, भविष्य में दरों का बदलना या अनुबंध के अनुसार मासिक भुगतान में बदलाव।</li>
+      <li>दैनिक ब्याज की समय-गणना, भुगतान की तारीखों में अंतर या पूँजी के आवंटन से जुड़े ऋणदाता के विशिष्ट नियम।</li>
+      <li>शीघ्र पुनर्भुगतान शुल्क, अतिरिक्त भुगतान की वार्षिक सीमा, उत्पाद शुल्क या प्रशासनिक शुल्क।</li>
+      <li>ऑफ़सेट या लचीले मॉर्गेज की सुविधाएँ, भुगतान अवकाश, केवल-ब्याज वाले ऋण या बकाया भुगतान की व्यवस्थाएँ।</li>
     </ul>
-    <p>Use the estimate to understand the arithmetic, then compare it with the lender's own illustration and contract. A result from a calculator is not a lender quote.</p>
+    <p>गणित समझने के लिए इस अनुमान का उपयोग करें, फिर इसकी तुलना ऋणदाता के अपने विवरण और अनुबंध से करें। कैलकुलेटर का परिणाम ऋणदाता की ओर से दिया गया प्रस्ताव नहीं है।</p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Does every UK lender allow a 10% overpayment?</h3>
-    <p>No. MoneyHelper notes that many lenders allow up to 10% a year without penalties, but the limit and its calculation vary by product. Check the specific mortgage terms rather than assuming the same allowance applies to every loan.</p>
-    <h3>Does this calculator reduce the scheduled monthly payment?</h3>
-    <p>No. Its comparison keeps the scheduled payment unchanged and models the balance being cleared sooner. A lender may calculate a different contractual payment after receiving an overpayment.</p>
-    <h3>Does the estimate include an early repayment charge?</h3>
-    <p>No. It models the repayment arithmetic only. Check the mortgage offer and ask the lender whether a charge or overpayment limit applies.</p>
-    <h3>Can it model an interest-only mortgage?</h3>
-    <p>No. The calculation is for a capital-and-interest repayment schedule.</p>
+    <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
+    <h3>क्या हर UK ऋणदाता 10% अतिरिक्त भुगतान की अनुमति देता है?</h3>
+    <p>नहीं। MoneyHelper के अनुसार, कई ऋणदाता बिना जुर्माने के हर साल 10% तक अतिरिक्त भुगतान की अनुमति देते हैं, लेकिन सीमा और उसकी गणना उत्पाद के अनुसार अलग-अलग होती है। यह न मानें कि हर ऋण पर समान अनुमति लागू होती है; मॉर्गेज की विशिष्ट शर्तें जाँचें।</p>
+    <h3>क्या यह कैलकुलेटर तय मासिक भुगतान कम कर देता है?</h3>
+    <p>नहीं। इसकी तुलना में तय मासिक भुगतान को अपरिवर्तित रखा जाता है और यह दिखाया जाता है कि बकाया राशि कितनी जल्दी चुकाई जा सकती है। अतिरिक्त भुगतान मिलने के बाद ऋणदाता अनुबंध के अनुसार अलग मासिक भुगतान की गणना कर सकता है।</p>
+    <h3>क्या इस अनुमान में शीघ्र पुनर्भुगतान शुल्क शामिल है?</h3>
+    <p>नहीं। इसमें केवल पुनर्भुगतान की गणना का मॉडल बनाया जाता है। मॉर्गेज ऑफ़र जाँचें और ऋणदाता से पूछें कि कोई शुल्क या अतिरिक्त भुगतान की सीमा लागू होती है या नहीं।</p>
+    <h3>क्या इससे केवल-ब्याज वाले मॉर्गेज का मॉडल बनाया जा सकता है?</h3>
+    <p>नहीं। यह गणना पूँजी और ब्याज वाले पुनर्भुगतान कार्यक्रम के लिए है।</p>
 
-    <h2>Sources and related tools</h2>
+    <h2>स्रोत और संबंधित टूल</h2>
     <ul class="source-list">
-      <li><a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/should-you-pay-off-your-mortgage-early" rel="noopener noreferrer">MoneyHelper: Should you pay off your mortgage early?</a> — overpayment allowances and contract checks. Accessed 30 November 2026.</li>
-      <li><a href="https://handbook.fca.org.uk/handbook/mcob12/mcob12s3" rel="noopener noreferrer">FCA Handbook, MCOB 12.3</a> — early repayment charges for regulated mortgage contracts. Accessed 30 November 2026.</li>
-      <li><a href="/international/uk-mortgage-overpayment-calculator.html">UK Mortgage Overpayment Calculator</a> — compare monthly and one-off inputs.</li>
-      <li><a href="/international/uk-mortgage-calculator.html">UK Mortgage Calculator</a> — estimate a standard repayment schedule.</li>
-      <li><a href="/calculator/methodology.html">Calculation methodology</a> — how Friendly Calculator explains assumptions and limitations.</li>
+      <li><a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/should-you-pay-off-your-mortgage-early" rel="noopener noreferrer">MoneyHelper: क्या आपको अपना मॉर्गेज समय से पहले चुकाना चाहिए?</a> — अतिरिक्त भुगतान की अनुमतियों और अनुबंध की जाँच के बारे में। देखा गया: 30 नवंबर 2026।</li>
+      <li><a href="https://handbook.fca.org.uk/handbook/mcob12/mcob12s3" rel="noopener noreferrer">FCA Handbook, MCOB 12.3</a> — विनियमित मॉर्गेज अनुबंधों के लिए समय से पहले भुगतान शुल्क। देखा गया: 30 नवंबर 2026।</li>
+      <li><a href="/international/uk-mortgage-overpayment-calculator.html">UK मॉर्गेज अतिरिक्त भुगतान कैलकुलेटर</a> — मासिक और एकमुश्त राशियों की तुलना करें।</li>
+      <li><a href="/international/uk-mortgage-calculator.html">UK मॉर्गेज कैलकुलेटर</a> — मानक पुनर्भुगतान अनुसूची का अनुमान लगाएं।</li>
+      <li><a href="/calculator/methodology.html">गणना की कार्यप्रणाली</a> — Friendly Calculator मान्यताओं और सीमाओं की व्याख्या कैसे करता है।</li>
     </ul>
-    <p class="muted">Last updated: 30 November 2026. Educational information only; not personalised financial, legal or mortgage advice.</p>
+    <p class="muted">अंतिम अपडेट: 30 नवंबर 2026। केवल शैक्षिक जानकारी; यह व्यक्तिगत वित्तीय, कानूनी या मॉर्गेज संबंधी सलाह नहीं है।</p>
   </article>
 </main>
 <script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
