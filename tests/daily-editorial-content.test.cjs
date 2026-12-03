@@ -182,3 +182,50 @@ test('generated sitemap contains the new indexable editorial and calculator URLs
     assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'sitemap includes ' + url);
   }
 });
+
+test('4 December editorial drafts are quality-checked but remain noindex and undiscoverable', () => {
+  const drafts = [
+    {
+      file: 'blog/daily/2026-12-04-morning.html',
+      url: 'https://friendlycalculator.in/blog/daily/2026-12-04-morning.html',
+      required: ['26', '24', '$52,000', '$48,000', 'Paycheck Calculator', 'Publication 15-T (2026)']
+    },
+    {
+      file: 'blog/daily/2026-12-04-evening.html',
+      url: 'https://friendlycalculator.in/blog/daily/2026-12-04-evening.html',
+      required: ['₹1,00,000', '₹40,000', 'IAS 7', 'operating, investing and financing', 'cash-conversion-cycle-explained.html']
+    }
+  ];
+  const sitemap = read('sitemap.xml');
+  const blogIndex = read('blog/index.html');
+  const titles = [];
+  for (const draft of drafts) {
+    const html = read(draft.file);
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+    assert.ok(title, draft.file + ' has a title');
+    titles.push(title);
+    assert.match(html, /<meta name="description" content="[^"]{80,160}">/i);
+    assert.ok(html.includes('<meta name="robots" content="noindex,follow">'));
+    assert.ok(html.includes('<link rel="canonical" href="' + draft.url + '">'));
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1);
+    assert.match(html, /AI-assisted article; not independently reviewed by a human editor/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"@type":"BreadcrumbList"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /twitter:image:alt/);
+    assert.ok(html.includes('"datePublished":"2026-12-04"'));
+    const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.ok(jsonLd.length >= 3, draft.file + ' has Article, Breadcrumb and FAQ structured data');
+    for (const block of jsonLd) assert.doesNotThrow(() => JSON.parse(block[1]), draft.file + ' has valid JSON-LD');
+    for (const phrase of draft.required) assert.ok(html.includes(phrase), draft.file + ' includes ' + phrase);
+    assert.ok(!sitemap.includes('<loc>' + draft.url + '</loc>'), draft.file + ' is excluded from sitemap while draft');
+    assert.ok(!blogIndex.includes(draft.url), draft.file + ' is not linked from the public blog index while draft');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js'), draft.file + ' does not load a local GA4 tag');
+  }
+  assert.equal(new Set(titles).size, titles.length, 'the two daily drafts have unique titles');
+  assert.equal(2000 * 26, 52000);
+  assert.equal(2000 * 24, 48000);
+  assert.equal(Math.round((52000 / 12) * 100) / 100, 4333.33);
+  assert.equal(120000 - 80000, 40000);
+  assert.equal(100000 + 10000 - 80000 + 10000, 40000);
+});
