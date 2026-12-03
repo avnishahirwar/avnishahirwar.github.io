@@ -296,12 +296,12 @@ if(!window.__fcGtmContainerLoaded){
 const p=location.pathname;
 // The locale prefix is authoritative for document language and writing direction.
 // This also repairs older localized templates that omitted or misstated lang/dir metadata.
-const routeLocaleMatch=/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\//.exec(p);
+const routeLocaleMatch=/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)\//.exec(p);
 const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();
 const declaredLocale=declaredDocumentLang.toLowerCase().split('-')[0];
 const routeLocale=routeLocaleMatch?routeLocaleMatch[1]:'en';
-const effectiveLocale=declaredLocale||routeLocale;
-document.documentElement.lang=declaredDocumentLang||routeLocale;
+const effectiveLocale=routeLocaleMatch?routeLocaleMatch[1]:(declaredLocale||'en');
+document.documentElement.lang=routeLocaleMatch?routeLocaleMatch[1]:(declaredDocumentLang||'en');
 document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';
 const isCalculatorRoute=/^\/(?:(?:zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\/)?calculators\//.test(p);
 const hi=p.startsWith('/hi/');
@@ -309,6 +309,7 @@ const hi=p.startsWith('/hi/');
 // links to its own anchor; on other localized pages it returns to that locale's hub.
 const locale=(document.documentElement.lang||'en').toLowerCase().split('-')[0];
 const localeCodes=["zh", "hi", "es", "ar", "fr", "bn", "pt", "id", "ur", "ru", "de", "ja", "pcm", "arz", "mr", "vi", "te", "sw", "ha", "tr", "pa", "fil", "ta", "yue", "wuu", "fa", "ko", "am", "th", "jv", "it", "gu", "kn", "yo", "bho", "nl", "pl", "ml", "or", "ne", "si", "uk", "uz", "ps", "so", "he", "my", "ro", "sd"];
+const localizedPathPrefix=new RegExp('^/(?:'+localeCodes.join('|')+')(?=/|$)');
 if(localeCodes.includes(locale)){
   const categoryMap={
     '/calculator/finance-calculators.html':'finance',
@@ -417,14 +418,27 @@ const localeNames={en:'English',zh:'中文（普通话）',hi:'हिन्द�
 const requestedUiLocale=new URLSearchParams(location.search).get('lang');
 const supportedUiLocales={en:1,zh:1,hi:1,es:1,ar:1,fr:1,bn:1,pt:1,id:1,ur:1,ru:1,de:1,ja:1,pcm:1,arz:1,mr:1,vi:1,te:1,sw:1,ha:1,tr:1,pa:1,fil:1,ta:1,yue:1,wuu:1,fa:1,ko:1,am:1,th:1,jv:1,it:1,gu:1,kn:1,yo:1,bho:1,nl:1,pl:1,ml:1,or:1,ne:1,si:1,uk:1,uz:1,ps:1,so:1,he:1,my:1,ro:1,sd:1};
 const savedUiLocale=(()=>{try{return localStorage.getItem('fc-language-preference')||'';}catch(_){return '';}})();
-const browserUiLocale=(()=>{try{return (navigator.languages||[navigator.language||'']).map(value=>String(value).split('-')[0].toLowerCase()).find(value=>Object.hasOwn(supportedUiLocales,value))||'en';}catch(_){return 'en';}})();
-const preferredUiLocale=Object.hasOwn(supportedUiLocales,savedUiLocale)?savedUiLocale:browserUiLocale;
-const pathLocale=(/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\//.exec(p)||[])[1];
 const currentDocumentLocale=(document.documentElement.lang||'').toLowerCase().split('-')[0];
-const currentLocale=p==='/'?(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale):(Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale:(pathLocale||(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:'en')));
+const pageRouteLocale=routeLocaleMatch?routeLocaleMatch[1]:'';
+const resolveUiLocale = ({pathLocale,savedUiLocale,requestedUiLocale,currentDocumentLocale,supportedLocales}) => {
+  const isSupported=value=>typeof value==='string'&&Object.hasOwn(supportedLocales,value);
+  if(isSupported(pathLocale))return pathLocale;
+  if(isSupported(savedUiLocale))return savedUiLocale;
+  if(isSupported(requestedUiLocale))return requestedUiLocale;
+  return isSupported(currentDocumentLocale)?currentDocumentLocale:'en';
+};
+// Localized routes are authoritative; saved visitor choice applies to English fallback pages.
+// A first-time visitor sees the English source edition unless they explicitly choose another language.
+const currentLocale=resolveUiLocale({
+  pathLocale:pageRouteLocale,
+  savedUiLocale,
+  requestedUiLocale,
+  currentDocumentLocale,
+  supportedLocales:supportedUiLocales
+});
 const localeHome={en:'/',zh:'/zh/index.html',hi:'/hi/index.html',es:'/es/index.html',ar:'/ar/index.html',fr:'/fr/index.html',bn:'/bn/index.html',pt:'/pt/index.html',id:'/id/index.html',ur:'/ur/index.html',ru:'/ru/index.html',de:'/de/index.html',ja:'/ja/index.html',pcm:'/pcm/index.html',arz:'/arz/index.html',mr:'/mr/index.html',vi:'/vi/index.html',te:'/te/index.html',sw:'/sw/index.html',ha:'/ha/index.html',tr:'/tr/index.html',pa:'/pa/index.html',fil:'/fil/index.html',ta:'/ta/index.html',yue:'/yue/index.html',wuu:'/wuu/index.html',fa:'/fa/index.html',ko:'/ko/index.html',am:'/am/index.html',th:'/th/index.html',jv:'/jv/index.html',it:'/it/index.html',gu:'/gu/index.html',kn:'/kn/index.html',yo:'/yo/index.html',bho:'/bho/index.html',nl:'/nl/index.html',pl:'/pl/index.html',ml:'/ml/index.html',or:'/or/index.html',ne:'/ne/index.html',si:'/si/index.html',uk:'/uk/index.html',uz:'/uz/index.html',ps:'/ps/index.html',so:'/so/index.html',he:'/he/index.html',my:'/my/index.html',ro:'/ro/index.html',sd:'/sd/index.html'};
-// A saved visitor choice wins; otherwise use the browser's supported language.
-// Only the root entry point auto-selects a language; explicit page routes remain authoritative.
+// A saved visitor choice wins on English fallback pages; matching localized routes stay authoritative.
+// Browser language is used only when the visitor has not selected a language.
 if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash);
 
 const chrome={
@@ -752,7 +766,7 @@ const buildLocaleTarget=next=>{
   // Preserve the current page path when an equivalent translation exists.
   // Special English/Hindi pages use their established route aliases.
   // Locale-specific route aliases are not assumed; test the equivalent URL below.
-  const normalizedPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+  const normalizedPath=p.replace(localizedPathPrefix,'')||'/';
   if(next==='en')return normalizedPath==='/index.html'?'/':normalizedPath;
   if(normalizedPath==='/'||normalizedPath==='/index.html')return localeHome[next];
   return '/'+next+(normalizedPath.startsWith('/')?normalizedPath:'/'+normalizedPath);
@@ -765,7 +779,7 @@ if(languageSelect){
     try{localStorage.setItem('fc-language-preference',next);localStorage.setItem('fc-language-source','manual')}catch(_){}
     if(next===currentLocale)return;
     const target=buildLocaleTarget(next);
-    const englishPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+    const englishPath=p.replace(localizedPathPrefix,'')||'/';
     // Use GET for static hosts/CDNs that do not implement HEAD consistently.
     // Cancel the body as soon as headers arrive to avoid downloading the full page twice.
     const fallbackToEnglishPage=()=>{
