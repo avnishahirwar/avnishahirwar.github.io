@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
 const OUT=path.join(ROOT,'artifacts');
-const SKIP=new Set(['.git','node_modules','vendor','dist','coverage','artifacts','tests','admin','avnish-ai']);
+const SKIP=new Set(['.git','node_modules','vendor','dist','coverage','artifacts','tests','admin','avnish-ai','translation-pilot']);
 function walk(dir,rel=''){
  if(!fs.existsSync(dir))return [];
  return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
@@ -23,19 +23,30 @@ function visible(s){
   .replace(/<(script|style|noscript|template|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
 }
 function extract(html,file){
- const shown=visible(html),main=(shown.match(/<main\b[\s\S]*?<\/main>/i)||shown.match(/<article\b[\s\S]*?<\/article>/i)||[])[0]||shown;
- const h=[...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>textOf(m[1])).filter(Boolean);
+ const shown=visible(html);
+ const primary=(shown.match(/<main\\b[\\s\\S]*?<\\/main>/i)||shown.match(/<article\\b[\\s\\S]*?<\\/article>/i)||[])[0]||shown;
+ // Some older templates place the visible hero H1 immediately before <main>.
+ // Fall back to the whole visible document when the selected main/article has no H1.
+ const main=/<h1\\b/i.test(primary)?primary:shown;
+ const h=[...main.matchAll(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/gi)].map(m=>textOf(m[1])).filter(Boolean);
  let intro='';
- const h1Match=/<h1\b[^>]*>[\s\S]*?<\/h1>/i.exec(main);
+ const h1Match=/<h1\\b[^>]*>[\\s\\S]*?<\\/h1>/i.exec(main);
  if(h1Match){
   const after=main.slice(h1Match.index+h1Match[0].length);
-  const p=/<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(after);
-  if(p)intro=textOf(p[1]);
+  const paragraphs=[...after.matchAll(/<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi)].map(m=>textOf(m[1])).filter(Boolean);
+  const candidate=paragraphs.find(p=>! /^(?:updated|last updated|checked on|last reviewed|अद्यतन|अपडेट|अपडेट किया गया)\\b/i.test(p));
+  intro=candidate||'';
  }
  const parts=file.split('/');
  const idx=parts.lastIndexOf('calculators');
  const locale=idx===0?'en':(parts[idx-1]||'unknown');
- return {file,locale,h1:h[0]||'',h1Count:h.length,intro,wordCount:intro?intro.split(/\s+/).length:0};
+ const refresh=/\\<meta\\b[^>]*http-equiv=[\"']refresh[\"']/i.test(html);
+ const canonicalTag=/<link\\b[^>]*rel=[\"']canonical[\"'][^>]*>/i.exec(html)?.[0]||'';
+ const canonicalHref=/href=[\"']([^\"']+)[\"']/i.exec(canonicalTag)?.[1]||'';
+ const canonicalPath=canonicalHref.replace(/^https?:\\/\\/[^/]+/i,'').split(/[?#]/)[0];
+ const expected='/'+file.replace(/\\\\/g,'/');
+ const canonicalMismatch=Boolean(canonicalPath&&canonicalPath!==expected);
+ return {file,locale,h1:h[0]||'',h1Count:h.length,intro,wordCount:intro?intro.split(/\\s+/).length:0,redirectOnly:refresh||canonicalMismatch};
 }
 function groups(rows,key){
  const map=new Map();
@@ -46,7 +57,7 @@ function audit(root=ROOT){
  const files=walk(path.join(root,'calculators'),'calculators').concat(
   fs.readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()&&!e.name.startsWith('.')&&!SKIP.has(e.name)&&e.name!=='calculators').flatMap(e=>walk(path.join(root,e.name),e.name))
  ).filter((v,i,a)=>a.indexOf(v)===i).sort();
- const rows=files.map(file=>extract(fs.readFileSync(path.join(root,file),'utf8'),file));
+ const rows=files.map(file=>extract(fs.readFileSync(path.join(root,file),'utf8'),file)).filter(row=>!row.redirectOnly);
  const locales={};for(const r of rows)locales[r.locale]=(locales[r.locale]||0)+1;
  const duplicateH1=[],duplicateIntro=[],duplicatePair=[],repeatedOpenings=[];
  for(const locale of Object.keys(locales)){
@@ -62,7 +73,7 @@ function audit(root=ROOT){
  }
  const report={
   generatedAt:new Date().toISOString(),
-  scope:'Every HTML file beneath a /calculators/ directory in the repository, grouped by locale. This is a source-code audit; it does not assert Google indexing or AdSense approval.',
+  scope:'Canonical calculator routes beneath /calculators/ across repository locales. Redirect-only aliases and the translation-pilot staging tree are excluded. This is a source-code audit; it does not assert Google indexing or AdSense approval.',
   totalPages:rows.length,localeCounts:locales,
   missingH1:rows.filter(r=>!r.h1).map(r=>r.file),
   multipleH1:rows.filter(r=>r.h1Count>1).map(r=>({file:r.file,count:r.h1Count})),
