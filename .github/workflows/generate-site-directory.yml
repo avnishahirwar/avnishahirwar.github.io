@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/merge-search-index.cjs'
+      - 'scripts/adsense-quality-pass.cjs'
+      - 'scripts/generate-sitemaps.cjs'
+      - 'scripts/generate-human-sitemap.cjs'
       - 'scripts/build-site-directory.cjs'
       - 'scripts/generate-physics-calculator-directory.cjs'
+      - 'scripts/sync-calculator-counts.cjs'
       - 'scripts/sync-calculator-counts.cjs'
       - 'config/site-directory-category-assignments.json'
       - 'index.html'
@@ -23,7 +28,13 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'scripts/merge-search-index.cjs'
+      - 'scripts/adsense-quality-pass.cjs'
+      - 'scripts/generate-sitemaps.cjs'
+      - 'scripts/generate-human-sitemap.cjs'
       - 'scripts/build-site-directory.cjs'
+      - 'scripts/generate-physics-calculator-directory.cjs'
+      - 'scripts/sync-calculator-counts.cjs'
       - 'calculator/site-directory.html'
       - 'calculator/physics-calculators.html'
       - 'config/site-directory-category-assignments.json'
