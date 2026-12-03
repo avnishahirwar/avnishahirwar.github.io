@@ -1721,7 +1721,7 @@ test('homepage exposes crawlable internal links to Hindi and Arabic language edi
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
   const hindi = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
   const arabic = fs.readFileSync(path.join(root, 'ar/index.html'), 'utf8');
-  assert.ok(hindi.includes('<a class="button secondary" href="/">English version</a>'));
+  assert.ok(hindi.includes('<a class="button secondary" href="/">अंग्रेज़ी संस्करण</a>'));
   assert.ok(hindi.includes('<a class="button secondary" href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
   assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/">English</a>'));
   assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/hi/index.html" lang="hi">हिन्दी</a>'));

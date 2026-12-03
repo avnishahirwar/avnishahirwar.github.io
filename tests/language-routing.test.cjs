@@ -393,3 +393,120 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const catalogue = require('../config/language-catalogue.json');
   assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
 });
+
+
+test('Hindi homepage keeps primary actions and category navigation inside the Hindi edition', () => {
+  const homePath = path.join(__dirname, '..', 'hi', 'index.html');
+  const home = fs.readFileSync(homePath, 'utf8');
+  assert.match(home, /<html lang="hi">/);
+  assert.match(home, /<meta charset="utf-8">/i, 'Hindi page must declare UTF-8');
+  assert.ok(home.includes('फ्रेंडली'), 'Hindi page must contain Devanagari text');
+  assert.ok(!home.includes(String.fromCharCode(0xfffd)), 'Hindi page must not contain UTF-8 replacement characters');
+  assert.ok(home.includes('href="/assets/site-shell.css"'), 'Shared design stylesheet must remain attached');
+  assert.ok(home.includes('@media(max-width:720px)'), 'Responsive mobile layout must remain available');
+  assert.match(home, /<meta name="robots" content="index,follow,max-image-preview:large">/);
+  assert.match(home, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/index\.html"/);
+  assert.match(home, /site-shell\.js/);
+  const expectedRoutes = [
+    '/hi/calculators/gst-calculator.html',
+    '/hi/calculator/site-directory.html',
+    '/hi/calculator/finance-calculators.html',
+    '/hi/calculator/tax.html',
+    '/hi/calculator/business-calculators.html',
+    '/hi/calculator/everyday-calculators.html',
+    '/hi/methodology.html'
+  ];
+  for (const route of expectedRoutes) {
+    assert.ok(home.includes('href="' + route + '"'), 'Hindi homepage is missing ' + route);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', route.slice(1))), 'Hindi destination does not exist: ' + route);
+  }
+  assert.ok(!home.includes('href="/calculators/gst-calculator.html"'), 'Primary CTA must not send Hindi visitors to the English calculator');
+  assert.ok(!home.includes('href="/calculator/site-directory.html"'), 'All-calculators CTA must use the Hindi directory');
+  assert.ok(home.includes('गोपनीयता नीति (अंग्रेज़ी)'), 'English-only policy destination must be identified honestly');
+  assert.ok(home.includes('अस्वीकरण (अंग्रेज़ी)'), 'English-only disclaimer destination must be identified honestly');
+});
+
+
+test('Hindi category landing pages use localized navigation and existing Hindi destinations', () => {
+  const cases = [
+    {
+      file: 'hi/calculator/finance-calculators.html',
+      heading: 'वित्त और बचत कैलकुलेटर',
+      routes: [
+        '/hi/calculators/loan-emi-calculator.html',
+        '/hi/calculators/mortgage-calculator.html'
+      ],
+      staleRoutes: []
+    },
+    {
+      file: 'hi/calculator/everyday-calculators.html',
+      heading: 'रोज़मर्रा के कैलकुलेटर',
+      routes: [
+        '/hi/calculators/basic-calculator.html',
+        '/hi/calculators/scientific-calculator.html',
+        '/hi/calculators/lcm-hcf-calculator.html',
+        '/hi/calculators/unit-converter.html',
+        '/hi/calculators/work-hours-calculator.html'
+      ],
+      staleRoutes: []
+    },
+    {
+      file: 'hi/calculator/business-calculators.html',
+      heading: 'व्यवसाय और व्यापार कैलकुलेटर',
+      routes: [
+        '/hi/calculators/profit-loss-calculator.html',
+        '/hi/calculators/discount-calculator.html',
+        '/hi/calculators/gst-calculator.html',
+        '/hi/calculator/api.html',
+        '/hi/calculator/business.html',
+        '/hi/calculator/pricing.html',
+        '/hi/calculators/payback-period-calculator.html',
+        '/hi/calculators/invoice-calculator.html'
+      ],
+      staleRoutes: [
+        '/calculators/profit-loss-calculator.html',
+        '/calculators/discount-calculator.html',
+        '/calculators/gst-calculator.html',
+        '/calculator/api.html',
+        '/calculator/business.html',
+        '/calculator/pricing.html',
+        '/calculators/payback-period-calculator.html',
+        '/calculators/invoice-calculator.html'
+      ]
+    },
+    {
+      file: 'hi/calculator/tax.html',
+      heading: 'कर और वेतन कैलकुलेटर',
+      routes: [
+        '/hi/calculator/site-directory.html',
+        '/hi/calculators/capital-gains-tax-calculator.html',
+        '/hi/calculators/professional-tax-calculator.html',
+        '/hi/calculators/advance-tax-calculator.html',
+        '/hi/calculators/leave-encashment-calculator.html',
+        '/hi/calculators/bonus-calculator.html',
+        '/hi/calculators/freelancer-tax-calculator.html'
+      ],
+      staleRoutes: [
+        '/calculator/site-directory.html',
+        '/calculators/capital-gains-tax-calculator.html',
+        '/calculators/professional-tax-calculator.html',
+        '/calculators/advance-tax-calculator.html',
+        '/calculators/leave-encashment-calculator.html',
+        '/calculators/bonus-calculator.html',
+        '/calculators/freelancer-tax-calculator.html'
+      ]
+    }
+  ];
+
+  for (const item of cases) {
+    const html = fs.readFileSync(path.join(__dirname, '..', item.file), 'utf8');
+    assert.ok(html.includes(item.heading), item.file + ' must show its Hindi heading');
+    for (const route of item.routes) {
+      assert.ok(html.includes('href="' + route + '"'), item.file + ' must link to ' + route);
+      assert.ok(fs.existsSync(path.join(__dirname, '..', route.slice(1))), 'Hindi destination does not exist: ' + route);
+    }
+    for (const route of item.staleRoutes) {
+      assert.ok(!html.includes('href="' + route + '"'), item.file + ' must not send Hindi visitors to English route ' + route);
+    }
+  }
+});
