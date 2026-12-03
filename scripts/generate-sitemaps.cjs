@@ -8,7 +8,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = process.cwd();
 const SITE_ORIGIN = 'https://friendlycalculator.in';
 const MAX_URLS = 50000;
-const LANGUAGE_PREFIXES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
+const LANGUAGE_PREFIXES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','uk-UA','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
 const MAX_BYTES = 50 * 1024 * 1024;
 const EXCLUDED_DIRS = new Set([
   '.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts', 'extension'
@@ -143,14 +143,14 @@ function build() {
   const languageGroups = new Map();
   for (const entry of entries) {
     const parts = entry.file.split('/');
-    const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? parts[0] : 'en';
+    const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? (parts[0] === 'uk-UA' ? 'uk' : parts[0]) : 'en';
     const key = locale === 'en' ? entry.file : parts.slice(1).join('/');
     if (!languageGroups.has(key)) languageGroups.set(key, new Map());
     languageGroups.get(key).set(locale, entry.loc);
   }
   for (const entry of entries) {
     const parts = entry.file.split('/');
-    const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? parts[0] : 'en';
+    const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? (parts[0] === 'uk-UA' ? 'uk' : parts[0]) : 'en';
     const key = locale === 'en' ? entry.file : parts.slice(1).join('/');
     const group = languageGroups.get(key);
     // Emit each route's language-cluster alternates once, on the English URL.
