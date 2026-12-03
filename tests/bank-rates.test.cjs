@@ -39,9 +39,9 @@ test('SIP widget separates market-linked assumptions from bank rates', () => {
 
 test('rate widget escapes external data and displays effective dates and sources', () => {
   assert.match(widget, /const esc = value/);
-  assert.match(widget, /Data checked:/);
+  assert.match(widget, /Rate data file last refreshed:/);
   assert.match(widget, /Verify the exact amount, tenure/);
-  assert.match(widget, /Effective from/);
+  assert.match(widget, /Rate effective from/);
   assert.match(widget, /Official bank/);
   assert.match(widget, /Education Loan/);
   assert.match(widget, /Car Loan/);
