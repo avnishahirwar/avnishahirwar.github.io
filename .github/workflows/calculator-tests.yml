@@ -61,6 +61,18 @@ jobs:
             artifacts/calculator-catalogue-audit.md
             artifacts/calculator-catalogue-audit.json
           retention-days: 14
+      - name: Test H1 and intro uniqueness audit
+        run: node --test tests/calculator-h1-intro-audit.test.cjs
+      - name: Audit H1 and intro uniqueness across all calculator locales
+        run: node scripts/calculator-h1-intro-audit.cjs
+      - name: Upload H1 and intro uniqueness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-h1-intro-uniqueness
+          path: |
+            artifacts/calculator-h1-intro-uniqueness.md
+            artifacts/calculator-h1-intro-uniqueness.json
+          retention-days: 14
   outbound-link-policy:
     runs-on: ubuntu-latest
     steps:

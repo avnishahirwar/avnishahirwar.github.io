@@ -171,8 +171,8 @@
     "name": "Bigha to Square Metres Calculator",
     "url": "/calculators/land-area-bigha-conversion.html",
     "category": "Conversion",
-    "keywords": "bigha to square metres calculator",
-    "description": "Free Bigha to Square Metres with formula, worked example and instant in-browser results."
+    "keywords": "bigha to square metres calculator local land area conversion square feet acres hectares regional bigha factor",
+    "description": "Convert Bigha into square metres, square feet, acres and hectares using the locally verified area factor."
   },
   {
     "name": "Bike Chain Life Calculator",
@@ -5808,5 +5808,12 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "Per-Hundred Interest Calculator (Saikda Byaj)",
+    "url": "/calculators/per-hundred-interest-calculator.html",
+    "category": "Finance",
+    "keywords": "saikda byaj calculator per hundred interest monthly interest per 100 rupees simple monthly interest",
+    "description": "Calculate simple monthly interest quoted per ₹100 of original principal, with formula, worked example and assumptions."
   }
 ]
