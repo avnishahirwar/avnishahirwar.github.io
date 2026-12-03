@@ -115,7 +115,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('/calculator/methodology.html'));
   assert.ok(hub.includes('/calculator/contact.html'));
   assert.ok(hub.includes('/assets/site-shell.js'));
-  assert.equal((hub.match(/class="story-image"/g) || []).length, 6, 'Existing image-led News cards should retain their thumbnails');
+  assert.equal((hub.match(/class="story-image"/g) || []).length, 7, 'All 7 News cards should have matching thumbnails');
   for (const file of ARTICLES) {
     const slug = file.slice(0, -5);
     assert.ok(hub.includes('src="/news/images/' + slug + '.svg"'), 'News hub thumbnail missing for ' + slug);
