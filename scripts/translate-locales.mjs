@@ -387,7 +387,7 @@ async function mapLimit(items, limit, worker) {
 
 export function getTranslationConfig(env = process.env) {
   return {
-    base: (env.TRANSLATION_API_BASE || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\\/+$/, ''),
+    base: (env.TRANSLATION_API_BASE || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\/+$/, ''),
     key: env.GEMINI_API_KEY || env.TRANSLATION_API_KEY || '',
     model: env.TRANSLATION_MODEL || 'gemini-3.8-flash',
   };
