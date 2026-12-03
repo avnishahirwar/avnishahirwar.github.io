@@ -8,10 +8,10 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 
-function runGate({hostname, optedIn = false, alreadyLoaded = false}) {
+function runGate({hostname, optedIn = false, alreadyLoaded = false, lang = 'en'}) {
   const appended = [];
   const document = {
-    documentElement: {dataset: {fcEnableAutoAds: optedIn ? 'true' : 'false'}},
+    documentElement: {lang, dataset: {fcEnableAutoAds: optedIn ? 'true' : 'false'}},
     querySelector: () => alreadyLoaded ? {} : null,
     createElement: tag => ({tagName: tag.toUpperCase()}),
     head: {appendChild: script => appended.push(script)}
@@ -32,6 +32,17 @@ test('AdSense is never injected on preview, localhost or other non-production ho
 test('canonical production host keeps Auto ads disabled until a page explicitly opts in', () => {
   assert.equal(runGate({hostname: 'friendlycalculator.in'}).length, 0);
   assert.equal(runGate({hostname: 'friendlycalculator.in', optedIn: false}).length, 0);
+});
+
+test('AdSense only loads for Google-supported primary content languages', () => {
+  for (const lang of ['bho','pcm','arz','wuu','yue','ha','sw','jv','fa','am','yo','ne','si','uz','ps','so','my','sd','']) {
+    assert.equal(runGate({hostname:'friendlycalculator.in',optedIn:true,lang}).length,0,
+      'Ads must stay off for unsupported or unlabelled language: ' + lang);
+  }
+  for (const lang of ['en','en-GB','hi','fr-FR','ar','bn','zh','fil','gu','ta','uk','vi']) {
+    assert.equal(runGate({hostname:'friendlycalculator.in',optedIn:true,lang}).length,1,
+      'Ads may load only for supported language: ' + lang);
+  }
 });
 
 test('explicit production opt-in injects the official publisher script once', () => {
