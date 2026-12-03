@@ -99,6 +99,16 @@ test('India routes default to INR when the browser is outside India',()=>{
  const saved=boot({'fc-preferred-currency':'USD'},'en-US','/in/');
  assert.equal(saved.api.getCurrency(),'USD');
 });
+test('Indian-language folders and India tax calculators default to INR for foreign browsers',()=>{
+ for(const path of ['/mr/','/ta/calculators/sip-calculator.html','/bn/','/calculators/income-tax-calculator.html','/calculators/gst-calculator.html','/hi/calculators/sip-calculator.html']){
+  const x=boot({},'en-US',path);
+  assert.equal(x.api.getCurrency(),'INR',path);
+  assert.ok(x.api.formatCurrency(1250).includes('₹'),path);
+ }
+ for(const path of ['/','/international/vat-calculator.html','/de/','/calculators/mortgage-calculator.html']){
+  assert.equal(boot({},'en-US',path).api.getCurrency(),'USD',path);
+ }
+});
 test('manual currency and format preferences override browser auto-detection',()=>{
  const x=boot({'fc-preferred-currency':'INR','fc-preferred-format-locale':'en-IN'},'en-US');
  assert.equal(x.api.getCurrency(),'INR');assert.equal(x.api.getLocale(),'en-IN');
