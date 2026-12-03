@@ -202,7 +202,7 @@ test('regional defaults follow the visitor browser region and preserve explicit 
   const locale = fs.readFileSync(path.join(root, 'assets/global-locale.js'), 'utf8');
   assert.ok(locale.includes("navigator.languages?.[0]||navigator.language"), 'Browser locale must be used for first-visit regional defaults.');
   assert.ok(locale.includes("read(COUNTRY_KEY,detectedCountry"), 'A saved country must override the detected browser country.');
-  assert.ok(locale.includes("(isHindiPath||country==='IN')?'INR':(COUNTRY_CURRENCY[country]||browserCurrency)") && locale.includes("read(CURRENCY_KEY,currencyDefault"), 'Currency must default to INR for India/Hindi pages, otherwise from the selected or detected country, and a saved choice must win.');
+  assert.ok(locale.includes('in|hi|mr|ta|te|bn|gu|kn|ml|pa|or|bho') && locale.includes("const isIndiaPath=INDIA_ROUTE_RE.test(location.pathname||'')") && locale.includes("const detectedCountry=isIndiaPath?'IN'") && locale.includes("let currencyDefault=country==='IN'?'INR':(COUNTRY_CURRENCY[country]||browserCurrency)") && locale.includes("let currency=read(CURRENCY_KEY,currencyDefault"), 'India and Hindi routes must default to INR while explicit saved country/currency choices remain authoritative.');
   assert.ok(locale.includes("read(LOCALE_KEY,COUNTRY_LOCALE[country]||detectedFormat"), 'Number/date format must default from the selected or detected locale.');
   assert.ok(locale.includes("read(UNIT_KEY,browserRegion==='US'?'imperial':'metric'"), 'Measurement units must default by visitor region and retain saved preference.');
 });
@@ -230,7 +230,7 @@ test('expanded More navigation renders every secondary link as a full-width menu
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\{[\s\S]*?width:100%!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\[open\]>\.fc-more-menu\{[\s\S]*?display:grid!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation>\.fc-more-menu>a\{[^}]*width:100%!important[^}]*min-height:46px!important/);
-  assert.match(serviceWorker, /friendly-calculator-public-v16/);
+  assert.match(serviceWorker, /friendly-calculator-public-v17/);
   assert.match(serviceWorker, /__fc_home_refresh/);
   assert.match(serviceWorker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
 });
