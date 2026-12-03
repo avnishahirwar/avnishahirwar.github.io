@@ -250,3 +250,24 @@ test('finds a hero H1 placed before the main calculator panel',()=>{
  assert.equal(result.h1,'Age Calculator');
  assert.match(result.intro,/completed calendar age/);
 });
+
+test('excludes refresh redirects and directory index files from calculator content uniqueness counts',()=>{
+ const {auditHeadingIntroUniqueness}=require('../scripts/adsense-page-quality-audit.cjs');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'fc-route-exclusions-'));
+ try{
+  fs.mkdirSync(path.join(root,'calculators'),{recursive:true});
+  fs.mkdirSync(path.join(root,'hi','calculators'),{recursive:true});
+  const page='<main><h1>Sample Calculator</h1><p>Calculate this result using the exact values and units entered for this example.</p></main>';
+  fs.writeFileSync(path.join(root,'calculators','one.html'),page);
+  fs.writeFileSync(path.join(root,'calculators','redirect.html'),'<meta http-equiv="refresh" content="0;url=/calculators/one.html"><body><p>Moved</p></body>');
+  fs.writeFileSync(path.join(root,'calculators','index.html'),'<body><p>Directory index</p></body>');
+  fs.writeFileSync(path.join(root,'hi','calculators','one.html'),'<main><h1>नमूना कैलकुलेटर</h1><p>दर्ज मानों से इस उदाहरण का परिणाम निकालें और इकाइयों की जाँच करें।</p></main>');
+  const report=auditHeadingIntroUniqueness(root);
+  assert.equal(report.totalCalculatorRoutes,4);
+  assert.equal(report.totalCalculatorPages,2);
+  assert.equal(report.auditedPages,2);
+  assert.equal(report.excludedRedirectOrIndexPages,2);
+ }finally{
+  fs.rmSync(root,{recursive:true,force:true});
+ }
+});
