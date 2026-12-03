@@ -1,6 +1,6 @@
 # Calculator content audit
 
-Generated 2026-12-03T01:12:37.643Z. English calculator pages checked: **4073**.
+Generated 2026-12-03T12:46:34.272Z. English calculator pages checked: **4073**.
 
 ## Result
 
