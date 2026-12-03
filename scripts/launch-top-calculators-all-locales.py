@@ -94,9 +94,9 @@ def localize_html(src_html: str, slug: str, loc: dict, all_codes: list[str]) -> 
 
     def update_root(match: re.Match) -> str:
         attrs = match.group(1)
-        attrs = re.sub(r"\\s+lang\\s*=\\s*([\"'])[^\"']*\\1", "", attrs, flags=re.I)
-        attrs = re.sub(r"\\s+dir\\s*=\\s*([\"'])[^\"']*\\1", "", attrs, flags=re.I)
-        attrs = re.sub(r"\\s+data-locale-fallback\\s*=\\s*([\"'])[^\"']*\\1", "", attrs, flags=re.I)
+        attrs = re.sub(r"\s+lang\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
+        attrs = re.sub(r"\s+dir\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
+        attrs = re.sub(r"\s+data-locale-fallback\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
         return f'<html{attrs} lang="en" dir="ltr" data-locale-fallback="{html_mod.escape(code, quote=True)}">'
 
     out = HTML_TAG_RE.sub(update_root, src_html, count=1)
@@ -112,7 +112,7 @@ def localize_html(src_html: str, slug: str, loc: dict, all_codes: list[str]) -> 
 
     # A fallback page is not a member of a translated hreflang cluster.
     out = HREFLANG_RE.sub("", out)
-    out = re.sub(r'<meta\\b(?=[^>]*\\bname=["\\'](?:robots|googlebot)["\\'])[^>]*>', "", out, flags=re.I)
+    out = re.sub(r'<meta\b(?=[^>]*\bname=["\'](?:robots|googlebot)["\'])[^>]*>', "", out, flags=re.I)
     notice = (
         '<aside class="fc-translation-pending" role="note" aria-label="Translation status" '
         'style="margin:12px auto;padding:10px 14px;max-width:1100px;border:1px solid #d8bd82;'
@@ -120,14 +120,14 @@ def localize_html(src_html: str, slug: str, loc: dict, all_codes: list[str]) -> 
         f'English content — translation pending for {html_mod.escape(native)}. '
         'This page is not yet a reviewed translation.</aside>'
     )
-    body_match = re.search(r"<body\\b[^>]*>", out, re.I)
+    body_match = re.search(r"<body\b[^>]*>", out, re.I)
     if body_match:
         out = out[:body_match.end()] + notice + out[body_match.end():]
 
     robots = '<meta name="robots" content="noindex,follow" data-locale-publication="fallback">'
     head_match = re.search(r"</head>", out, re.I)
     if head_match:
-        out = out[:head_match.start()] + robots + "\\n" + out[head_match.start():]
+        out = out[:head_match.start()] + robots + "\n" + out[head_match.start():]
     return out
 
 
