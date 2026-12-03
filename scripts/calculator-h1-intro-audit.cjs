@@ -24,29 +24,29 @@ function visible(s){
 }
 function extract(html,file){
  const shown=visible(html);
- const primary=(shown.match(/<main\\b[\\s\\S]*?<\\/main>/i)||shown.match(/<article\\b[\\s\\S]*?<\\/article>/i)||[])[0]||shown;
+ const primary=(shown.match(/<main\b[\s\S]*?<\/main>/i)||shown.match(/<article\b[\s\S]*?<\/article>/i)||[])[0]||shown;
  // Some older templates place the visible hero H1 immediately before <main>.
  // Fall back to the whole visible document when the selected main/article has no H1.
- const main=/<h1\\b/i.test(primary)?primary:shown;
- const h=[...main.matchAll(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/gi)].map(m=>textOf(m[1])).filter(Boolean);
+ const main=/<h1\b/i.test(primary)?primary:shown;
+ const h=[...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>textOf(m[1])).filter(Boolean);
  let intro='';
- const h1Match=/<h1\\b[^>]*>[\\s\\S]*?<\\/h1>/i.exec(main);
+ const h1Match=/<h1\b[^>]*>[\s\S]*?<\/h1>/i.exec(main);
  if(h1Match){
   const after=main.slice(h1Match.index+h1Match[0].length);
-  const paragraphs=[...after.matchAll(/<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi)].map(m=>textOf(m[1])).filter(Boolean);
-  const candidate=paragraphs.find(p=>! /^(?:updated|last updated|checked on|last reviewed|अद्यतन|अपडेट|अपडेट किया गया)\\b/i.test(p));
+  const paragraphs=[...after.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>textOf(m[1])).filter(Boolean);
+  const candidate=paragraphs.find(p=>!/^(?:updated|last updated|checked on|last reviewed|अद्यतन|अपडेट|अपडेट किया गया)\b/i.test(p));
   intro=candidate||'';
  }
  const parts=file.split('/');
  const idx=parts.lastIndexOf('calculators');
  const locale=idx===0?'en':(parts[idx-1]||'unknown');
- const refresh=/\\<meta\\b[^>]*http-equiv=[\"']refresh[\"']/i.test(html);
- const canonicalTag=/<link\\b[^>]*rel=[\"']canonical[\"'][^>]*>/i.exec(html)?.[0]||'';
- const canonicalHref=/href=[\"']([^\"']+)[\"']/i.exec(canonicalTag)?.[1]||'';
- const canonicalPath=canonicalHref.replace(/^https?:\\/\\/[^/]+/i,'').split(/[?#]/)[0];
- const expected='/'+file.replace(/\\\\/g,'/');
+ const refresh=/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html);
+ const canonicalTag=/<link\b[^>]*rel=["']canonical["'][^>]*>/i.exec(html)?.[0]||'';
+ const canonicalHref=/href=["']([^"']+)["']/i.exec(canonicalTag)?.[1]||'';
+ const canonicalPath=canonicalHref.replace(/^https?:\/\/[^/]+/i,'').split(/[?#]/)[0];
+ const expected='/'+file.replace(/\\/g,'/');
  const canonicalMismatch=Boolean(canonicalPath&&canonicalPath!==expected);
- return {file,locale,h1:h[0]||'',h1Count:h.length,intro,wordCount:intro?intro.split(/\\s+/).length:0,redirectOnly:refresh||canonicalMismatch};
+ return {file,locale,h1:h[0]||'',h1Count:h.length,intro,wordCount:intro?intro.split(/\s+/).length:0,redirectOnly:refresh||canonicalMismatch};
 }
 function groups(rows,key){
  const map=new Map();
