@@ -62,8 +62,8 @@ test('primary navigation follows category order and exposes the international hu
 
 test('selected language persists on English fallback pages without overriding localized route URLs', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const supportedDeclaration = shell.match(/const supportedUiLocales=(\\{[^;]+\\});/);
-  const resolverDeclaration = shell.match(/const resolveUiLocale = \\(\\{[\\s\\S]*?\\n\\};/);
+  const supportedDeclaration = shell.match(/const supportedUiLocales=(\{[^;]+\});/);
+  const resolverDeclaration = shell.match(/const resolveUiLocale = \(\{[\s\S]*?\n\};/);
   assert.ok(supportedDeclaration, 'The canonical supported-locale registry must exist.');
   assert.ok(resolverDeclaration, 'The production locale resolver must exist.');
   const context = vm.createContext({});
@@ -87,8 +87,8 @@ test('selected language persists on English fallback pages without overriding lo
 
 test('language switching strips every locale prefix, including Ukrainian, before building the next route', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const localeCodesDeclaration = shell.match(/const localeCodes=(\\[[\\s\\S]*?\\]);/);
-  const prefixDeclaration = shell.match(/const localizedPathPrefix=new RegExp\\([\\s\\S]*?\\);/);
+  const localeCodesDeclaration = shell.match(/const localeCodes=(\[[\s\S]*?\]);/);
+  const prefixDeclaration = shell.match(/const localizedPathPrefix=new RegExp\([\s\S]*?\););
   assert.ok(localeCodesDeclaration && prefixDeclaration, 'The shared locale route-prefix matcher must exist.');
   const context = vm.createContext({});
   vm.runInContext(localeCodesDeclaration[0], context);
