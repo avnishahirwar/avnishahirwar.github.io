@@ -257,8 +257,8 @@ const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator
 // Do not load analytics tags on preview hosts or privacy/cookie policy URLs (?:privacy|cookies) used for consent review.
 if(isProductionAnalyticsHost&&!/(^|\/)(?:privacy|privacy-policy|cookies)\.html$/.test(location.pathname)){
 // Google Tag Manager container: loaded once on every page using this shared shell.
-// Keep the existing direct GA4 configuration below; do not add a second GA4 tag
-// inside GTM unless the direct GA4 installation is deliberately migrated.
+// GA4 is configured only as a destination in the GTM container. Do not add
+// a separate direct GA4 tag here or on individual calculator pages.
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
 if(!window.__fcGtmContainerLoaded){
