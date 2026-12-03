@@ -6,12 +6,12 @@ const source=fs.readFileSync(new URL('../assets/global-locale.js','file://'+__fi
 const genericSource=fs.readFileSync(new URL('../assets/page-calculators.js','file://'+__filename),'utf8');
 const vatPage=fs.readFileSync(new URL('../international/vat-calculator.html','file://'+__filename),'utf8');
 const vatSource=fs.readFileSync(new URL('../assets/vat-calculator.js','file://'+__filename),'utf8');
-function boot(initial={},browserLocale='') {
+function boot(initial={},browserLocale='',pathname='/') {
  const values=new Map(Object.entries(initial)),listeners={},events=[];
  const select=()=>({value:'',addEventListener(type,fn){listeners[type]=fn;}});
  const elements={'fc-currency-select':select(),'fc-locale-select':select(),'fc-unit-system-select':select()};
  const context={
-  Intl,Number,Date,Object,location:{pathname:'/'},navigator:browserLocale?{language:browserLocale,languages:[browserLocale]}:undefined,
+  Intl,Number,Date,Object,location:{pathname},navigator:browserLocale?{language:browserLocale,languages:[browserLocale]}:undefined,
   localStorage:{getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value)},
   document:{documentElement:{dataset:{}},getElementById:id=>elements[id],querySelectorAll:()=>[]},
   window:{dispatchEvent:event=>events.push(event),addEventListener:(type,fn)=>{(listeners['window:'+type]??=[]).push(fn);}},
@@ -89,6 +89,15 @@ test('browser region auto-detects currency and number locale when no saved prefe
  const jp=boot({},'ja-JP');assert.equal(jp.api.getCurrency(),'JPY');assert.equal(jp.api.getLocale(),'ja-JP');
  const ru=boot({},'ru-RU');assert.equal(ru.api.getCurrency(),'RUB');assert.equal(ru.api.getLocale(),'ru-RU');
  const india=boot({},'en-IN');assert.equal(india.api.getCurrency(),'INR');assert.equal(india.api.getLocale(),'en-IN');
+});
+test('India routes default to INR when the browser is outside India',()=>{
+ const india=boot({},'en-US','/in/');
+ assert.equal(india.api.getCountry(),'IN');
+ assert.equal(india.api.getCurrency(),'INR');
+ assert.equal(india.api.getLocale(),'en-IN');
+ assert.ok(india.api.formatCurrency(1250).includes('₹'));
+ const saved=boot({'fc-preferred-currency':'USD'},'en-US','/in/');
+ assert.equal(saved.api.getCurrency(),'USD');
 });
 test('manual currency and format preferences override browser auto-detection',()=>{
  const x=boot({'fc-preferred-currency':'INR','fc-preferred-format-locale':'en-IN'},'en-US');
