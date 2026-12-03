@@ -158,13 +158,21 @@ test('Marathi homepage is configured with a self-canonical route and reciprocal 
 });
 
 
-test('homepage hreflang clusters include published language homepages and exclude the UK market hub', () => {
+test('homepage hreflang clusters include indexable language homepages and exclude noindex editions and the UK market hub', () => {
   const catalogue = require('../config/language-catalogue.json');
   const locales = catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk');
+  const indexableLocales = locales.filter(locale => {
+    const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
+    return !isNoindex(html);
+  });
   const pages = ['index.html', ...locales.map(locale => locale + '/index.html')];
   for (const file of pages) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    for (const locale of ['en', ...locales, 'x-default']) {
+    if (isNoindex(html)) {
+      assert.doesNotMatch(html, /hreflang=/i, file + ' noindex homepage must not claim a hreflang cluster');
+      continue;
+    }
+    for (const locale of ['en', ...indexableLocales, 'x-default']) {
       assert.match(html, new RegExp('hreflang="' + locale + '"'), file + ' missing ' + locale + ' alternate');
     }
     assert.doesNotMatch(html, /hreflang="(?:uk|en-GB)"/);
