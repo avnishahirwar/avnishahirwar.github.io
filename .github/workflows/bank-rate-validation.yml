@@ -1,0 +1,53 @@
+name: Bank rate freshness validation
+on:
+  pull_request:
+    paths:
+      - "assets/bank-rates-widget.js"
+      - "data/bank-rates.json"
+      - "scripts/update-bank-rates.py"
+      - "tests/bank-rates.test.cjs"
+      - "tests/test_bank_rates_updater.py"
+      - ".github/workflows/bank-rate-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "assets/bank-rates-widget.js"
+      - "data/bank-rates.json"
+      - "scripts/update-bank-rates.py"
+      - "tests/bank-rates.test.cjs"
+      - "tests/test_bank_rates_updater.py"
+      - ".github/workflows/bank-rate-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check widget syntax and regression tests
+        run: node --check assets/bank-rates-widget.js && node --test tests/bank-rates.test.cjs
+      - name: Test official bank-rate source parser
+        run: python -m unittest discover -s tests -p 'test_bank_rates_updater.py'
+      - name: Validate SBI freshness metadata and rate bounds
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/bank-rates.json").read_text(encoding="utf-8"))
+          source = next(x for x in data["sources"] if x["bank"] == "State Bank of India" and x["product"] == "FD")
+          assert source["status"] == "updated"
+          assert source["page_updated_date"] == "19/10/2026"
+          assert source["verification_method"] == "manual_official_page_review"
+          assert source["checked_at"] == data["checked_at"]
+          rows = [x for x in data["bank_rates"] if x["bank"] == "State Bank of India" and x["product"] == "FD"]
+          assert rows and all(x["effective_date"] == "15/12/2025" for x in rows)
+          for row in data["bank_rates"]:
+              assert 0 < row["general_rate"] <= 20
+              assert row["senior_rate"] is None or 0 < row["senior_rate"] <= 20
+          PY
