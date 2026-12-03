@@ -34,6 +34,9 @@ test('Hindi Age Calculator is indexable, localized and has reciprocal English hr
   assert.doesNotMatch(page, /name="robots"[^>]*noindex/i);
   assert.match(page, /<title>आयु कैलकुलेटर ऑनलाइन/);
   assert.match(page, /name="description"/);
+  assert.match(page, /\"@type\":\"FAQPage\"/);
+  assert.match(page, /आयु की गणना को समझें/);
+  assert.match(page, /जन्मतिथि व्यक्तिगत जानकारी है/);
   assert.match(page, /rel="canonical"/);
   assert.match(page, /hreflang="en"/);
   assert.match(page, /hreflang="hi"/);
