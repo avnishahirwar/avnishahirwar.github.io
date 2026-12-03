@@ -790,7 +790,9 @@
       "status": "updated",
       "rows": 8,
       "checked_at": "2026-12-03T00:23:05.860Z",
-      "note": "Rates manually verified against official SBI page on 2026-12-03 (w.e.f. 15/12/2025); page renders its table via JS so automated HTML parsing may still fail."
+      "note": "Official SBI retail domestic term-deposit page manually checked on 3 December 2026. Its page revision date is 19/10/2026; the published rate card remains effective from 15/12/2025. These are separate dates.",
+      "page_updated_date": "19/10/2026",
+      "verification_method": "manual_official_page_review"
     },
     {
       "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
