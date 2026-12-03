@@ -10,10 +10,11 @@ const root = path.resolve(__dirname, '..');
 
 function calculate(file, bigha, factor) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
-  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/gi)]
-    .map(match => match[1])
-    .find(source => source.includes("getElementById('bighaForm')"));
-  assert.ok(script, file + ' must contain the Bigha conversion runtime');
+  const start = html.indexOf('<script>');
+  const end = html.indexOf('</script>', start);
+  assert.ok(start >= 0 && end > start, file + ' must contain an inline conversion runtime');
+  const script = html.slice(start + '<script>'.length, end);
+  assert.ok(script.includes("getElementById('bighaForm')"), file + ' must contain the Bigha conversion handler');
 
   const elements = new Map();
   const form = {
@@ -37,14 +38,12 @@ for (const [locale, file] of [
 ]) {
   test(locale + ' Bigha calculator converts to five units with an editable local factor', () => {
     const result = calculate(file, 1, 27225);
-    assert.match(result, /27,225 sq ft/);
-    assert.match(result, /3,025 sq yd/);
-    assert.match(result, /2,529\\.2853 m²/);
-    assert.match(result, /0\\.625 acres/);
-    assert.match(result, /0\\.2529 ha/);
+    for (const expected of ['27,225 sq ft', '3,025 sq yd', '2,529.2853 m²', '0.625 acres', '0.2529 ha']) {
+      assert.ok(result.includes(expected), locale + ' result must include ' + expected);
+    }
     const custom = calculate(file, 1, 10000);
-    assert.match(custom, /10,000 sq ft/);
-    assert.match(custom, /1,111\\.1111 sq yd/);
-    assert.match(custom, /929\\.0304 m²/);
+    for (const expected of ['10,000 sq ft', '1,111.1111 sq yd', '929.0304 m²']) {
+      assert.ok(custom.includes(expected), locale + ' custom-factor result must include ' + expected);
+    }
   });
 }
