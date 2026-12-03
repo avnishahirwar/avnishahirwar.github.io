@@ -74,7 +74,7 @@ try {
     nav.className='fc-global-footer-links';
     nav.setAttribute('aria-label','Footer navigation');
     const requiredLinks=[
-      ['All Calculators','/calculator/site-directory.html'],['News','/news/'],['About','/calculator/about.html'],
+      ['All Calculators','/calculator/site-directory.html'],['News','/news/'],['Guides','/guides/'],['About','/calculator/about.html'],
       ['Methodology','/calculator/methodology.html'],['Editorial Policy','/calculator/editorial-policy.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy','/calculator/cookies.html'],
       ['Terms','/calculator/terms.html'],['Disclaimer','/calculator/disclaimer.html'],['Affiliate Disclosure','/affiliate-disclosure.html'],['DMCA / Copyright','/dmca.html'],
       ['Legal & Compliance','/calculator/legal-compliance.html'],['Integrations Directory','/integrations/'],['Embed','/embed/'],['Developer Guide','/developers/'],['Sitemap','/sitemap.html'],['Contact','/calculator/contact.html']
@@ -474,11 +474,12 @@ const countryControl='<label class="fc-country-control"><span class="fc-language
 const formatControl='<label class="fc-format-control"><span class="fc-language-label">'+(currentLocale==='vi'?'Quốc gia & định dạng':currentLocale==='te'?'దేశం & ఫార్మాట్':currentLocale==='gu'?'દેશ અને તારીખનું સ્વરૂપ':currentLocale==='kn'?'ದೇಶ ಮತ್ತು ದಿನಾಂಕದ ಸ್ವರೂಪ':'Date format')+'</span><select id="fc-locale-select" aria-label="'+(currentLocale==='vi'?'Quốc gia và định dạng':currentLocale==='te'?'దేశం మరియు ఫార్మాట్':currentLocale==='gu'?'દેશ અને તારીખનું સ્વરૂપ':currentLocale==='kn'?'ದೇಶ ಮತ್ತು ದಿನಾಂಕದ ಸ್ವರೂપ':'Date format')+'">'+Object.entries(formatLocales).map(([code,name])=>'<option value="'+code+'">'+name+'</option>').join('')+'</select></label>';
 const unitControl='<label class="fc-unit-control"><span class="fc-language-label">'+(currentLocale==='vi'?'Đơn vị':currentLocale==='te'?'కొలత యూనిట్లు':currentLocale==='gu'?'એકમો':currentLocale==='kn'?'ಅಳತೆಯ ಘಟಕಗಳು':'Units')+'</span><select id="fc-unit-system-select" aria-label="'+(currentLocale==='vi'?'Hệ đơn vị đo':currentLocale==='te'?'కొలత యూనిట్ విధానం':currentLocale==='gu'?'માપન પદ્ધતિ':currentLocale==='kn'?'ಅಳತೆಯ ಪದ್ಧತಿ':'Measurement unit system')+'"><option value="metric">'+(currentLocale==='gu'?'મેટ્રિક':currentLocale==='kn'?'ಮೆಟ್ರಿಕ್':'Metric')+'</option><option value="imperial">'+(currentLocale==='gu'?'ઇમ્પિરિયલ':currentLocale==='kn'?'ಇಂಪೀರಿಯಲ್':'Imperial')+'</option></select></label>';
 const moreLabel=currentLocale==='hi'?'और विकल्प':'More';
-const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']];
+const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/'],['Guides',currentLocale==='hi'?'/hi/guides/':'/guides/']];
 const productLabels=currentLocale==='hi'?{portal:'ग्राहक पोर्टल',dashboard:'API डैशबोर्ड',admin:'एडमिन डैशबोर्ड',saas:'SaaS'}:{portal:'Customer Portal',dashboard:'API Dashboard',admin:'Admin Dashboard',saas:'SaaS'};
 const productBase=currentLocale==='hi'?'/hi/calculator/':'/calculator/';
 const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']];
 const moreCategoryLinks=[
+  ['Guides',currentLocale==='hi'?'/hi/guides/':'/guides/'],
   ['Economics',r+'economic-calculators.html'],
   ['Insurance',r+'insurance-calculators.html'],
   ['Agriculture',r+'agriculture-calculators.html'],
@@ -657,8 +658,8 @@ footerLabelSet.splice(8,0,'Developer Guide');
 const footerPaths=[currentLocale==='hi'?'/hi/about.html':r+'about.html',currentLocale==='hi'?'/hi/methodology.html':r+'methodology.html',r+'privacy.html',r+'terms.html',r+'disclaimer.html','/calculator/legal-compliance.html','/embed/','/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html','/calculator/advertise.html','/calculator/cookies.html','/affiliate-disclosure.html','/dmca.html'];
 footerPaths.splice(2,0,'/calculator/editorial-policy.html');
 footerPaths.splice(8,0,'/developers/');
-footerLabelSet.push('News');
-footerPaths.push('/news/');
+footerLabelSet.push('News','Guides');
+footerPaths.push('/news/','/guides/');
 const footerLinks=footerLabelSet.map((label,index)=>[label,footerPaths[index]]);
 if(footerLinks.length!==footerPaths.length)throw new Error('Footer labels and destinations must stay aligned.');
 const f=document.createElement('footer');f.className='fc-global-footer';

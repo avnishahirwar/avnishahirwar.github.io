@@ -46,7 +46,7 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
+  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/'],['Guides',currentLocale==='hi'?'/hi/guides/':'/guides/']]"));
   assert.ok(shell.includes("const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']]"));
   assert.ok(shell.includes("const moreCategoryLinks=["));
   for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
@@ -64,7 +64,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"));
   assert.ok(shell.includes("'/sitemap.html'"), 'Shared footer must link to the complete sitemap.');
-  assert.ok(shell.includes("footerLabelSet.push('News')") && shell.includes("footerPaths.push('/news/')"), 'Shared footer must expose the News section.');
+  assert.ok(shell.includes("footerLabelSet.push('News','Guides')") && shell.includes("footerPaths.push('/news/','/guides/')"), 'Shared footer must expose the News section.');
   assert.ok(shell.includes("footerLabelSet.splice(2,0,'Editorial Policy')") && shell.includes("footerLabelSet.splice(8,0,'Developer Guide')") && shell.includes("footerPaths.splice(2,0,'/calculator/editorial-policy.html')") && shell.includes("footerPaths.splice(8,0,'/developers/')"), 'Shared footer must expose Editorial Policy and Developer Guide.');
   const headerStart = shell.indexOf('h.innerHTML=');
   const headerEnd = shell.indexOf('const reservedHeader', headerStart);
@@ -202,7 +202,8 @@ test('regional defaults follow the visitor browser region and preserve explicit 
   const locale = fs.readFileSync(path.join(root, 'assets/global-locale.js'), 'utf8');
   assert.ok(locale.includes("navigator.languages?.[0]||navigator.language"), 'Browser locale must be used for first-visit regional defaults.');
   assert.ok(locale.includes("read(COUNTRY_KEY,detectedCountry"), 'A saved country must override the detected browser country.');
-  assert.ok(locale.includes("(isHindiPath||country==='IN')?'INR':(COUNTRY_CURRENCY[country]||browserCurrency)") && locale.includes("read(CURRENCY_KEY,currencyDefault"), 'Currency must default to INR for India/Hindi pages, otherwise from the selected or detected country, and a saved choice must win.');
+  assert.ok(locale.includes('const INDIA_ROUTE_RE=') && locale.includes('const isIndiaPath=INDIA_ROUTE_RE.test(location.pathname||\'\')'), 'India and Indian-language routes must be detected explicitly.');
+  assert.ok(locale.includes("let currencyDefault=country==='IN'?'INR':(COUNTRY_CURRENCY[country]||browserCurrency)") && locale.includes("read(CURRENCY_KEY,currencyDefault"), 'Currency must default from the detected country and a saved choice must win.');
   assert.ok(locale.includes("read(LOCALE_KEY,COUNTRY_LOCALE[country]||detectedFormat"), 'Number/date format must default from the selected or detected locale.');
   assert.ok(locale.includes("read(UNIT_KEY,browserRegion==='US'?'imperial':'metric'"), 'Measurement units must default by visitor region and retain saved preference.');
 });
@@ -230,7 +231,7 @@ test('expanded More navigation renders every secondary link as a full-width menu
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\{[\s\S]*?width:100%!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\[open\]>\.fc-more-menu\{[\s\S]*?display:grid!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation>\.fc-more-menu>a\{[^}]*width:100%!important[^}]*min-height:46px!important/);
-  assert.match(serviceWorker, /friendly-calculator-public-v16/);
+  assert.match(serviceWorker, /friendly-calculator-public-v17/);
   assert.match(serviceWorker, /__fc_home_refresh/);
   assert.match(serviceWorker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
 });
