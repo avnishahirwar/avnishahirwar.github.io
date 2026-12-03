@@ -1741,6 +1741,8 @@ test('salary conversion page metadata accurately describes annual, daily and hou
   assert.match(salary, /Annualised gross pay = monthly gross pay × 12/);
   assert.ok(salary.includes('property="og:title" content="Salary Calculator: Monthly, Annual, Daily & Hourly Pay"'));
   assert.ok(salary.includes('name="twitter:title" content="Salary Calculator: Monthly, Annual, Daily & Hourly Pay"'));
+  assert.ok(salary.includes('property="og:description" content="Convert monthly salary to annual, daily and hourly gross pay.'));
+  assert.ok(salary.includes('name="twitter:description" content="Convert monthly salary to annual, daily and hourly gross pay.'));
 });
 
 test('income tax page title and heading identify the current salary-estimate tax year', () => {
