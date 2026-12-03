@@ -48,22 +48,37 @@
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? esc(value) : d.toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'});
   };
+  const effectiveDateIsRecent = (value, checkedAt) => {
+    if (!value || !checkedAt) return false;
+    const raw = String(value).trim();
+    let effective;
+    const numeric = raw.match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/);
+    if (numeric) effective = Date.UTC(Number(numeric[3]), Number(numeric[2]) - 1, Number(numeric[1]));
+    else {
+      const normalized = raw.replace(/(\d+)(st|nd|rd|th)/gi, '$1').replace(/[’']/g, ' ').replace(/,/g, ' ');
+      effective = Date.parse(normalized);
+    }
+    const checked = Date.parse(checkedAt);
+    if (!Number.isFinite(effective) || !Number.isFinite(checked)) return false;
+    const maxAge = 180 * 24 * 60 * 60 * 1000;
+    return effective <= checked + 24 * 60 * 60 * 1000 && effective >= checked - maxAge;
+  };
   fetch('/data/bank-rates.json', {cache:'no-store'})
     .then(response => { if (!response.ok) throw new Error('Rate data unavailable'); return response.json(); })
     .then(data => {
       const rates = Array.isArray(data.bank_rates) ? data.bank_rates : [];
       const rbi = Array.isArray(data.rbi_benchmarks) ? data.rbi_benchmarks : [];
       const status = Array.isArray(data.sources) ? data.sources : [];
-      // Never present a bank row unless its official source refreshed successfully.
-      // A stale effective date can mislead users making financial decisions.
+      // Fail closed: require a successful official-source refresh and a recent effective date.
       const active = rates.filter(row => row && row.bank && row.tenure && showBankRates &&
         status.some(item => item.url === row.source && item.status === 'updated') &&
+        effectiveDateIsRecent(row.effective_date, data.checked_at) &&
         (isSavings || isSimpleInterest ? row.product === 'Savings' : isFdPath ? row.product === 'FD' : isRdPath ? row.product === 'RD' : isSip ? row.product === 'FD' : row.product === 'FD' || row.product === 'RD'));
-      const visibleStatuses = status.filter(item => item.status === 'updated' && (isLoan
+      const visibleStatuses = status.filter(item => isLoan
         ? item.product === 'benchmark'
         : showBankRates
           ? (isSavings || isSimpleInterest ? item.product === 'Savings' : isFdPath ? item.product === 'FD' : isRdPath ? item.product === 'RD' : isSip ? item.product === 'FD' : item.product === 'FD' || item.product === 'RD')
-          : false));
+          : false);
       const fallbackSources = [
         {bank:'SBI', product:'FD', url:'https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits'},
         {bank:'ICICI Bank', product:'FD', url:'https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates'},
@@ -89,9 +104,7 @@
       if (showBankRates && active.length) {
         html += '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th><th>Tenure</th><th>General</th><th>Senior citizen</th><th>Effective from</th><th>Official source</th></tr></thead><tbody>';
         active.forEach(row => {
-          const source = status.find(item => item.url === row.source);
-          const stale = source && source.status !== 'updated';
-          html += '<tr><td>' + esc(row.bank) + (stale ? ' (stale)' : '') + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
+          html += '<tr><td>' + esc(row.bank) + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
         });
         html += '</tbody></table></div>';
       } else if (showBankRates) {
@@ -120,7 +133,7 @@
       }
       html += '<p class="fc-rate-meta">Data checked: ' + (data.checked_at ? date(data.checked_at) : 'No automated rate refresh has completed yet') + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
       if (visibleStatuses.length) {
-        html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
+        html += '<p class="fc-rate-note">Official source pages: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
       } else if (!status.length) {
         const fallback = isLoan ? fallbackSources.filter(item => /RBI/.test(item.bank))
           : (isSavings || isSimpleInterest) ? fallbackSources.filter(item => item.product === 'Savings')

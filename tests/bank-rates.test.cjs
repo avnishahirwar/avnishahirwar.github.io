@@ -38,10 +38,22 @@ test('SIP widget separates market-linked assumptions from bank rates', () => {
 });
 
 test('rate widget withholds bank rows unless the official source refreshed successfully', () => {
-  assert.match(widget, /Never present a bank row unless its official source refreshed successfully/);
+  assert.match(widget, /require a successful official-source refresh and a recent effective date/);
   assert.match(widget, /item\.url === row\.source && item\.status === 'updated'/);
-  assert.match(widget, /status\.filter\(item => item\.status === 'updated'/);
+  assert.match(widget, /effectiveDateIsRecent\(row\.effective_date, data\.checked_at\)/);
+  assert.match(widget, /maxAge = 180 \* 24 \* 60 \* 60 \* 1000/);
+  assert.doesNotMatch(widget, /\(stale\)/);
   assert.match(widget, /Unverified rates are withheld/);
+
+  const helper = widget.match(/const effectiveDateIsRecent = \(value, checkedAt\) => \{[\s\S]*?\n  \};/);
+  assert.ok(helper, 'Missing effective-date validation helper');
+  const isRecent = new Function(helper[0] + '\nreturn effectiveDateIsRecent;')();
+  const checkedAt = '2026-12-01T19:50:19Z';
+  assert.equal(isRecent('15/12/2025', checkedAt), false);
+  assert.equal(isRecent('22nd december’2025', checkedAt), false);
+  assert.equal(isRecent('05.11.2026', checkedAt), true);
+  assert.equal(isRecent('01 December 2026', checkedAt), true);
+  assert.equal(isRecent('', checkedAt), false);
 });
 
 test('rate widget escapes external data and displays effective dates and sources', () => {

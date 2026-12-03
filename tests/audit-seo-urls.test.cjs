@@ -87,7 +87,7 @@ test('existing redirect chains are reported as warnings, not blocking URL valida
 
 
 
-test('legacy singular calculator and partnership paths have redirects in the deployed rules file', () => {
+test('legacy singular calculator and partnership paths are listed in redirect rules', () => {
   const redirects = fs.readFileSync(path.join(__dirname, '../_redirects'), 'utf8');
   for (const [route, target] of [
     ['/calculator/emi-calculator.html', '/calculators/loan-emi-calculator.html'],
