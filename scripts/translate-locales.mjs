@@ -397,7 +397,7 @@ async function run(args) {
   const locales = await loadTranslationLocales();
   const selected = args.locales.length ? locales.filter(x => args.locales.includes(x.code)) : locales;
   const invalid = args.locales.filter(code => !selected.some(x => x.code === code));
-  if (invalid.length) throw new Error(\`These locale codes are not present as non-English locales in the catalogue: \${invalid.join(', ')}. No files changed.\`);
+  if (invalid.length) throw new Error(`These locale codes are not present as non-English locales in the catalogue: ${invalid.join(', ')}. No files changed.`);
   if (!selected.length) throw new Error('No non-English locales selected.');
 
   let sourcePaths = args.allIndexable
@@ -406,23 +406,23 @@ async function run(args) {
   if (args.allIndexable) {
     const total = sourcePaths.length;
     sourcePaths = sourcePaths.slice(args.offset, args.offset + args.limit);
-    console.log(\`English sitemap source pages: \${total}; selected batch: \${sourcePaths.length} (offset \${args.offset}, limit \${args.limit}).\`);
+    console.log(`English sitemap source pages: ${total}; selected batch: ${sourcePaths.length} (offset ${args.offset}, limit ${args.limit}).`);
     if (!sourcePaths.length) throw new Error('No source pages in this batch. Check the offset against sitemap-en.xml.');
   }
 
   const sources = sourcePaths.map(source => path.resolve(ROOT, source));
   for (const source of sources) {
-    if (!source.startsWith(ROOT + path.sep)) throw new Error(\`Source must be inside repository: \${source}\`);
+    if (!source.startsWith(ROOT + path.sep)) throw new Error(`Source must be inside repository: ${source}`);
     const stat = await fs.stat(source);
-    if (!stat.isFile() || !source.toLowerCase().endsWith('.html')) throw new Error(\`Source must be an HTML file: \${source}\`);
+    if (!stat.isFile() || !source.toLowerCase().endsWith('.html')) throw new Error(`Source must be an HTML file: ${source}`);
   }
   if (args.dryRun) {
     for (const source of sources) {
       const html = await fs.readFile(source, 'utf8');
       const textNodes = tokenizeHtml(html).filter(x => x.type === 'text' && htmlUnescape(x.value).trim()).length;
-      console.log(\`\${path.relative(ROOT, source)}: \${textNodes} visible text nodes; HTML attributes and structured data are included in translation.\`);
+      console.log(`${path.relative(ROOT, source)}: ${textNodes} visible text nodes; HTML attributes and structured data are included in translation.`);
     }
-    console.log(\`Selected locales (\${selected.length}): \${selected.map(x => x.code).join(', ')}\`);
+    console.log(`Selected locales (${selected.length}): ${selected.map(x => x.code).join(', ')}`);
     console.log('Dry run only: no network requests or files written.');
     return;
   }
@@ -449,13 +449,13 @@ async function run(args) {
       const destination = path.join(args.output, locale.code, relative);
       await fs.mkdir(path.dirname(destination), { recursive: true });
       await fs.writeFile(destination, draft, { flag: 'wx' });
-      console.log(\`Draft written: \${path.relative(ROOT, destination)} (visible text, metadata attributes and JSON-LD)\`);
+      console.log(`Draft written: ${path.relative(ROOT, destination)} (visible text, metadata attributes and JSON-LD)`);
     } catch (error) {
-      failures.push(\`\${locale.code}/\${path.relative(ROOT, source)}: \${error.message}\`);
-      console.error(\`FAILED \${locale.code}/\${path.relative(ROOT, source)}: \${error.message}\`);
+      failures.push(`${locale.code}/${path.relative(ROOT, source)}: ${error.message}`);
+      console.error(`FAILED ${locale.code}/${path.relative(ROOT, source)}: ${error.message}`);
     }
   });
-  if (failures.length) throw new Error(\`\${failures.length} draft(s) failed; successful drafts remain in the review-only output directory.\`);
+  if (failures.length) throw new Error(`${failures.length} draft(s) failed; successful drafts remain in the review-only output directory.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
