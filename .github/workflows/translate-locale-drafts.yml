@@ -4,9 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       sources:
-        description: Comma-separated English HTML paths, relative to the repository
+        description: Optional comma-separated English HTML paths; leave blank to select from the entire English sitemap
+        required: false
+        default: ""
+        type: string
+      page_limit:
+        description: Number of indexable English source pages in this batch (1–25)
         required: true
-        default: index.html
+        default: "5"
+        type: string
+      page_offset:
+        description: Start position in the English sitemap queue; use the next offset for the next batch
+        required: true
+        default: "0"
         type: string
       locales:
         description: Comma-separated locale codes; leave blank to target all 49 non-English locales
@@ -14,7 +24,7 @@ on:
         default: ""
         type: string
       batch_size:
-        description: Text strings per translation request (1–100)
+        description: Translatable strings per provider request (1–100)
         required: true
         default: "24"
         type: string
@@ -36,31 +46,64 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate provider configuration and build drafts
+      - name: Validate provider configuration
         env:
           TRANSLATION_API_BASE: ${{ secrets.TRANSLATION_API_BASE }}
           TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
           TRANSLATION_MODEL: ${{ secrets.TRANSLATION_MODEL }}
-          SOURCE_PATHS: ${{ inputs.sources }}
-          TARGET_LOCALES: ${{ inputs.locales }}
-          BATCH_SIZE: ${{ inputs.batch_size }}
-          CONCURRENCY: ${{ inputs.concurrency }}
         run: |
           set -euo pipefail
           if [[ -z "$TRANSLATION_API_BASE" || -z "$TRANSLATION_API_KEY" || -z "$TRANSLATION_MODEL" ]]; then
             echo "Configure TRANSLATION_API_BASE, TRANSLATION_API_KEY and TRANSLATION_MODEL as GitHub Actions secrets. No translation requests were sent." >&2
             exit 1
           fi
+      - name: Validate the selected English sitemap page batch
+        env:
+          SOURCE_PATHS: ${{ inputs.sources }}
+          PAGE_LIMIT: ${{ inputs.page_limit }}
+          PAGE_OFFSET: ${{ inputs.page_offset }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$SOURCE_PATHS" ]]; then
+            args=()
+            IFS=',' read -ra source_list <<< "$SOURCE_PATHS"
+            for source in "${source_list[@]}"; do
+              source="$(printf '%s' "$source" | xargs)"
+              [[ -n "$source" && "$source" != /* && "$source" != *".."* ]] || {
+                echo "Invalid repository-relative source path: $source" >&2
+                exit 1
+              }
+              args+=(--source "$source")
+            done
+            node scripts/translate-locales.mjs "${args[@]}" --locale hi --dry-run
+          else
+            [[ "$PAGE_LIMIT" =~ ^[0-9]+$ && "$PAGE_LIMIT" -ge 1 && "$PAGE_LIMIT" -le 25 ]] || { echo "page_limit must be 1–25" >&2; exit 1; }
+            [[ "$PAGE_OFFSET" =~ ^[0-9]+$ ]] || { echo "page_offset must be a non-negative integer" >&2; exit 1; }
+            node scripts/translate-locales.mjs --all-indexable --limit "$PAGE_LIMIT" --offset "$PAGE_OFFSET" --dry-run
+          fi
+      - name: Translate selected pages into all selected locales
+        env:
+          TRANSLATION_API_BASE: ${{ secrets.TRANSLATION_API_BASE }}
+          TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
+          TRANSLATION_MODEL: ${{ secrets.TRANSLATION_MODEL }}
+          SOURCE_PATHS: ${{ inputs.sources }}
+          TARGET_LOCALES: ${{ inputs.locales }}
+          PAGE_LIMIT: ${{ inputs.page_limit }}
+          PAGE_OFFSET: ${{ inputs.page_offset }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+        run: |
+          set -euo pipefail
           args=()
-          IFS=',' read -ra source_list <<< "$SOURCE_PATHS"
-          for source in "${source_list[@]}"; do
-            source="$(printf '%s' "$source" | xargs)"
-            [[ -n "$source" && "$source" != /* && "$source" != *".."* ]] || {
-              echo "Invalid repository-relative source path: $source" >&2
-              exit 1
-            }
-            args+=(--source "$source")
-          done
+          if [[ -n "$SOURCE_PATHS" ]]; then
+            IFS=',' read -ra source_list <<< "$SOURCE_PATHS"
+            for source in "${source_list[@]}"; do
+              source="$(printf '%s' "$source" | xargs)"
+              args+=(--source "$source")
+            done
+          else
+            args+=(--all-indexable --limit "$PAGE_LIMIT" --offset "$PAGE_OFFSET")
+          fi
           if [[ -n "$TARGET_LOCALES" ]]; then
             args+=(--locale "$TARGET_LOCALES")
           fi
