@@ -10,12 +10,16 @@ test('load translator module', async () => {
   assert.equal(typeof api.tokenizeHtml, 'function');
 });
 
-test('catalogue keeps all 50 configured locales available and does not queue them for translation', async () => {
-  const catalogue = require('../config/language-catalogue.json').locales;
-  assert.equal(catalogue.length, 50);
-  assert.ok(catalogue.every(x => x.status === 'available'));
-  assert.deepEqual(await api.loadPlannedLocales(), []);
-  assert.ok(catalogue.some(x => x.direction === 'rtl'));
+test('translator can target every configured non-English locale regardless of current public status', async () => {
+  const catalogue = require('../config/language-catalogue.json');
+  assert.equal(catalogue.locales.length, 50);
+  assert.equal(catalogue.locales[0].code, catalogue.defaultLocale);
+  const targets = await api.loadTranslationLocales();
+  assert.equal(targets.length, 49);
+  assert.ok(targets.some(x => x.code === 'hi'));
+  assert.ok(targets.some(x => x.code === 'es'));
+  assert.ok(targets.some(x => x.code === 'ar' && x.direction === 'rtl'));
+  assert.equal(targets.some(x => x.code === 'en'), false);
 });
 
 test('HTML tokenization excludes executable and code contents but leaves their markup untouched', () => {
