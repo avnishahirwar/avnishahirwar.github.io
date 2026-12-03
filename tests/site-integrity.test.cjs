@@ -53,24 +53,27 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
   }
   assert.deepEqual(failures, [], 'AdSense must use one domain-gated loader per ad-slot page: ' + failures.join(', '));
 });
-test('AdSense publisher script loads only on the canonical production hostname', () => {
+test('AdSense publisher script requires explicit opt-in on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname) {
+  function injectedScripts(hostname, optedIn = false, alreadyLoaded = false) {
     const inserted = [];
     const document = {
-      querySelector: () => null,
+      documentElement: { dataset: { fcEnableAutoAds: optedIn ? 'true' : 'false' } },
+      querySelector: () => alreadyLoaded ? {} : null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
       head: { appendChild: script => inserted.push(script) }
     };
     vm.runInNewContext(gate, { window: { location: { hostname } }, document });
     return inserted;
   }
-  const production = injectedScripts('friendlycalculator.in');
+  assert.equal(injectedScripts('friendlycalculator.in').length, 0, 'Auto ads stay disabled by default.');
+  const production = injectedScripts('friendlycalculator.in', true);
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
+  assert.equal(injectedScripts('friendlycalculator.in', true, true).length, 0, 'An existing publisher script must not be duplicated.');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
-    assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
+    assert.equal(injectedScripts(hostname, true).length, 0, hostname + ' must not load publisher ads');
   }
 });
 test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
@@ -2124,15 +2127,25 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
 });
 
 
-test('three remaining safe chemistry calculators are present in pages, search and directory',()=>{
- const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
- const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
- const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
- const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
- assertPublishedSearchRoutesIndexed(index);
- assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
- assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
+test('thin chemistry calculators retain noindex and stay outside the public catalogue until quality review', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const slugs = ['atom-calculator', 'chemical-equation-balancer', 'percent-yield-calculator'];
+  for (const slug of slugs) {
+    const route = '/calculators/' + slug + '.html';
+    const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
+    assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
+    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /<form id="calcForm"/);
+    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /Assumptions and limitations/);
+    assert.match(page, /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i);
+    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex page must stay out of the public directory: ' + route);
+    assert.ok(!about.includes('href="' + route + '"'), 'Noindex page must stay out of About: ' + route);
+    assert.ok(!index.some(item => item.url === route), 'Noindex page must stay out of the searchable catalogue: ' + route);
+    assert.ok(!sitemap.includes(route), 'Noindex page must stay out of the sitemap: ' + route);
+  }
 });
 
 
@@ -2161,8 +2174,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
@@ -2556,18 +2569,17 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('salary GA4 is limited to canonical production hosts and homepage analytics remains intentionally disabled', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
+  assert.doesNotMatch(homepage, /gtag\(['"]config['"],['"]G-QVWQSEDRGL['"]\)/, 'Homepage does not load the GA4 property.');
+  const start = salary.indexOf(gate);
+  const end = salary.indexOf('\n}\n</script>', start);
+  assert.ok(start >= 0 && end > start, 'Salary calculator GA4 must be enclosed by the production-host gate');
+  const code = salary.slice(start, end);
+  assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), 'Salary calculator retains the GA4 property configuration');
   assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
