@@ -88,7 +88,7 @@ test('selected language persists on English fallback pages without overriding lo
 test('language switching strips every locale prefix, including Ukrainian, before building the next route', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const localeCodesDeclaration = shell.match(/const localeCodes=(\[[\s\S]*?\]);/);
-  const prefixDeclaration = shell.match(/const localizedPathPrefix=new RegExp\([\s\S]*?\););
+  const prefixDeclaration = shell.match(/const localizedPathPrefix=new RegExp\([\s\S]*?\);/);
   assert.ok(localeCodesDeclaration && prefixDeclaration, 'The shared locale route-prefix matcher must exist.');
   const context = vm.createContext({});
   vm.runInContext(localeCodesDeclaration[0], context);
