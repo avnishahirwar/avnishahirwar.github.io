@@ -31,13 +31,11 @@ test('audit compares equivalent public paths and excludes noindex/private pages'
     assert.equal(report.excludedNoindexPageCount, 1);
     assert.equal(report.excludedCanonicalAliasPageCount, 1);
     assert.equal(report.locales.hi.translatedPageCount, 3);
-    assert.equal(report.locales.hi.missingCount, 2);
+    assert.equal(report.locales.hi.missingCount, 1);
     assert.deepEqual(report.locales.hi.missingPages, ['uk/index.html']);
     assert.equal(report.locales.fr.coveragePercent, 25);
     assert.equal(report.locales.de.coveragePercent, 0);
     assert.equal(report.locales.uk.translatedPageCount, 0, '/uk/ is an en-GB market page, not a Ukrainian translation');
-    assert.equal(report.locales.hi.missingLangCount, 0);
-    assert.equal(report.locales.hi.missingSiteShellCount, 0);
     assert.equal(report.locales.hi.missingLangCount, 1);
     assert.deepEqual(report.locales.hi.missingLangPages, ['hi/about.html']);
     assert.equal(report.locales.hi.missingSiteShellCount, 1);
