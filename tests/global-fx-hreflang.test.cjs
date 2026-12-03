@@ -9,13 +9,9 @@ const locales=['hi','es','fr','pt','ar','id','bn','ta'];
 const headOf=html=>html.slice(0,html.toLowerCase().indexOf('</head>'));
 const noindexOf=html=>[...headOf(html).matchAll(/<meta\b[^>]*>/gi)].some(match=>{
  const tag=match[0];
- const name=tag.match(/(?:^|\s)name\s*=\s*["']([^"']+)["']/i)?.[1]?.trim().toLowerCase();
- const value=tag.match(/(?:^|\s)content\s*=\s*["']([^"']*)["']/i)?.[1]||'';
- return ['robots','googlebot'].includes(name)&&/\bnoindex\b/i.test(value);
-});
- const attrs=[...match[0].matchAll(/([^\\s=/>]+)\\s*=\\s*(["'])((?:.|\\n)*?)\\2/g)];
+ const attrs=[...tag.matchAll(/([^\s=/>]+)\s*=\s*(["'])(.*?)\2/g)];
  const value=name=>attrs.find(attribute=>attribute[1].toLowerCase()===name)?.[3]||'';
- return ['robots','googlebot'].includes(value('name').trim().toLowerCase())&&/\\bnoindex\\b/i.test(value('content'));
+ return ['robots','googlebot'].includes(value('name').trim().toLowerCase())&&/\bnoindex\b/i.test(value('content'));
 });
 const alternatesOf=html=>[...headOf(html).matchAll(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']([^"']+)["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)].map(m=>[m[1],m[2]]);
 const pageFor=(locale,route)=>path.join(root,locale==='en'?'':locale,'calculators',route);
