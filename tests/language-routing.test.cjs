@@ -33,6 +33,14 @@ test('language switching strips every configured locale prefix before routing to
   }
 });
 
+test('Ukrainian calculator routes under /uk/ remain locale paths while /uk/ home remains en-GB', () => {
+  assert.ok(shell.includes("const isUkrainianCalculatorRoute=match&&match[1]==='uk'&&currentDocumentLocale==='uk'"));
+  const mainSitemap = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  const localeSitemap = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
+  assert.ok(mainSitemap.includes("if (first === 'uk' && String(entry.lang).toLowerCase().split('-')[0] !== 'uk') return 'en'"));
+  assert.ok(localeSitemap.includes("file === 'uk/index.html' && /<html\\b[^>]*\\blang\\s*=\\s*[\"']en-GB[\"']/i.test(html)"));
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
