@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ነፃ የመስመር ላይ ማስያዎች | Friendly Calculator</title>
-<meta name="description" content="ለፋይናንስ፣ ለግብር፣ ለብድር፣ ለጤና፣ ለሂሳብና ለዕለት ተዕለት ስሌቶች ነፃ የመስመር ላይ ማስያዎችን ይጠቀሙ። የብድር EMI፣ GST እና የገቢ ግብር ማስያዎች በአማርኛ ይገኛሉ።">
-<meta name="robots" content="noindex,follow" data-quality-pass="untranslated">
-<link rel="canonical" href="https://friendlycalculator.in/am/index.html"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Free Online Calculators India (አማርኛ) | Friendly Calculator</title>
+<meta name="description" content="[አማርኛ] Browse 2,453 free online calculators for India and worldwide, including EMI, GST, income tax, SIP, salary, maths and everyday tools with clear formulas.">
+<meta name="fc-catalogue-count" content="2,453">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/am/"><link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site guide"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="shortcut icon" href="/favicon-48.png" type="image/png">
@@ -21,9 +22,9 @@
 <link rel="dns-prefetch" href="//www.googletagmanager.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
-<meta property="og:title" content="ነፃ የመስመር ላይ ማስያዎች | Friendly Calculator">
-<meta property="og:description" content="ለፋይናንስ፣ ለግብር፣ ለብድር፣ ለጤና፣ ለሂሳብና ለዕለት ተዕለት ስሌቶች ነፃ የመስመር ላይ ማስያዎችን ይጠቀሙ። የብድር EMI፣ GST እና የገቢ ግብር ማስያዎች በአማርኛ ይገኛሉ።">
-<meta property="og:url" content="https://friendlycalculator.in/am/index.html">
+<meta property="og:title" content="Free Online Calculators India (አማርኛ) | Friendly Calculator">
+<meta property="og:description" content="[አማርኛ] Browse 2,453 free online calculators for India and worldwide, including EMI, GST, income tax, SIP, salary, maths and everyday tools with clear formulas.">
+<meta property="og:url" content="https://friendlycalculator.in/am/">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -31,33 +32,9 @@
 <meta property="og:image:alt" content="Friendly Calculator — free online calculators for finance, tax and everyday needs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());
-gtag('config','G-QVWQSEDRGL');
-// Keep GA4 commands queued immediately, but load its large runtime after the
-// initial render so analytics parsing does not compete with the homepage.
-(()=>{
-  let loaded=false;
-  const load=()=>{
-    if(loaded)return;
-    loaded=true;
-    const script=document.createElement('script');
-    script.async=true;
-    script.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';
-    document.head.appendChild(script);
-  };
-  const schedule=()=>window.setTimeout(()=>{
-    if('requestIdleCallback' in window)window.requestIdleCallback(load,{timeout:6000});
-    else load();
-  },4000);
-  if(document.readyState==='complete')schedule();
-  else window.addEventListener('load',schedule,{once:true});
-})();
-</script>
+<!-- GA4 is configured through GTM-MGJQH4DB only. -->
 <!-- AdSense auto ads are intentionally not loaded on this navigation/form/interactive-tool page. -->
-<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
 <style>
 :root{--fc-blue:#101c2c;--fc-blue-dark:#20364e;--fc-text:#202b36;--fc-muted:#64717d;--fc-border:#d9e0e6;--fc-bg:#f4f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--fc-bg);color:var(--fc-text);font:15px/1.55 Arial,Helvetica,sans-serif}
@@ -117,10 +94,15 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 @media(max-width:520px){.home-tool-search-row{flex-direction:column}.home-tool-search button{width:100%}.fc-category-toggle{margin-left:0}}
 
 
-.home-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.home-search-result{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--fc-border);border-radius:6px;background:#fff;text-decoration:none}
+.home-search-results{display:block;margin-top:12px}
+.home-search-group{margin:12px 0 16px}
+.home-search-group-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid var(--fc-border);font-size:.88rem;font-weight:800;color:var(--fc-ink)}
+.home-search-group-title span{font-size:.74rem;font-weight:600;color:var(--fc-muted)}
+.home-search-group-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-search-result{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px;border:1px solid var(--fc-border);border-radius:6px;background:#fff;text-decoration:none}
 .home-search-result strong{font-size:.93rem}.home-search-result span{font-size:.78rem;color:var(--fc-muted)}
-.home-search-more{grid-column:1/-1;margin:4px 0 0}
+.home-search-more{margin:8px 0 0}
+@media(max-width:520px){.home-search-group-items{grid-template-columns:1fr}}
 .home-category-directory{margin:18px 0;padding:18px;background:#fff;border:1px solid var(--fc-border);border-radius:8px}
 .home-category-directory h2{margin-top:0}.home-category-directory p{margin:6px 0;color:var(--fc-muted)}
 .home-category-directory-link{font-weight:750}
@@ -138,162 +120,306 @@ a{color:var(--fc-blue)}a:hover{color:var(--fc-blue-dark);text-decoration:underli
 .fc-favourite-toggle{display:inline-flex;align-items:center;gap:6px;margin:8px 0;padding:8px 11px;border:1px solid var(--fc-border);border-radius:6px;background:#fff;color:#24404c;font:inherit;font-weight:650;cursor:pointer}
 .fc-favourite-toggle[aria-pressed="true"]{border-color:#a98735;background:#fff9e8}
 @media(max-width:600px){.fc-home-personal{grid-template-columns:1fr}.fc-home-personal-privacy{grid-column:auto}}
+.fc-feature-icon{color:#80632f}
+
+/* While searching, show only matching results; preserve all homepage graphics and sections when idle. */
+.home-main.fc-search-active> :not(.home-tool-search){display:none!important}
+.home-tool-search.is-searching .home-popular-tools,.home-tool-search.is-searching .home-popular-title,.home-tool-search.is-searching .home-popular-intro,.home-tool-search.is-searching .fc-home-personal{display:none!important}
+.home-tool-search.is-searching{margin-bottom:18px}
+.home-popular-title{margin:16px 0 0;font-size:1.08rem;color:#24404c}.home-popular-intro{margin:3px 0 8px;color:var(--fc-muted);font-size:.88rem}.home-tool-search{position:relative}.home-tool-search-row{position:relative}.home-autocomplete{position:absolute;left:14px;right:14px;top:104px;z-index:8;background:#fff;border:1px solid #aebbc7;border-radius:8px;box-shadow:0 10px 26px #10243a20;overflow:hidden}.home-autocomplete[hidden]{display:none}.home-autocomplete a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #eef2f5;color:#20364b;text-decoration:none}.home-autocomplete a:last-child{border-bottom:0}.home-autocomplete a:hover,.home-autocomplete a[aria-selected=true],.home-autocomplete a:focus-visible{background:#eef5f8;outline:none}.home-autocomplete strong{font-size:.92rem}.home-autocomplete span{color:var(--fc-muted);font-size:.76rem;white-space:nowrap}@media(max-width:520px){.home-autocomplete{position:static;margin-top:8px}.home-popular-title{margin-top:14px}}
+.home-partnership-cta{margin:12px 0 0!important;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.home-partnership-cta a{display:inline-block;background:#d8bd82;color:#101c2c;padding:9px 14px;border-radius:6px;text-decoration:none;font-weight:800}.home-partnership-cta a:hover{background:#ead7aa;color:#101c2c}.home-partnership-cta span{font-size:.9rem;color:#607080}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://friendlycalculator.in/#organization","name":"Friendly Calculator","alternateName":"फ्रेंडली कैलकुलेटर","url":"https://friendlycalculator.in/am/index.html","logo":"https://friendlycalculator.in/assets/friendly-calculator-logo.svg","founder":{"@id":"https://friendlycalculator.in/calculator/founder.html#person"},"email":"avnishahirwar420@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"avnishahirwar420@gmail.com","availableLanguage":["English","Hindi","Spanish","French","Portuguese","Arabic","Indonesian","Bengali","Tamil","German (selected tools)","Japanese (selected tools)","Russian (selected tools)"]},"sameAs":["https://www.instagram.com/avnish_ahirwar","https://www.linkedin.com/in/avnishahirwar420"]},{"@type":"WebSite","@id":"https://friendlycalculator.in/#website","name":"Friendly Calculator","alternateName":["फ्रेंडली कैलकुलेटर","Friendly Calculator India"],"url":"https://friendlycalculator.in/am/index.html","inLanguage":"am"},{"@type":"Person","@id":"https://friendlycalculator.in/calculator/founder.html#person","name":"Avnish Ahirwar","jobTitle":"Founder and Author","url":"https://friendlycalculator.in/calculator/founder.html","image":"https://friendlycalculator.in/assets/founder-avnish-profile.webp","sameAs":["https://www.linkedin.com/in/avnishahirwar420","https://www.instagram.com/avnish_ahirwar"],"worksFor":{"@id":"https://friendlycalculator.in/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://friendlycalculator.in/#organization","name":"Friendly Calculator","alternateName":"फ्रेंडली कैलकुलेटर","url":"https://friendlycalculator.in/","logo":"https://friendlycalculator.in/assets/friendly-calculator-logo.svg","description":"A free multilingual calculator platform for India and users worldwide, with transparent formulas, assumptions and browser-based results.","areaServed":[{"@type":"Country","name":"India"},{"@type":"Place","name":"Worldwide"}],"knowsAbout":["financial calculators","Indian tax calculators","GST calculators","salary calculators","mathematics calculators","unit conversion","health and fitness estimates","business calculators"],"founder":{"@id":"https://friendlycalculator.in/calculator/founder.html#person"},"email":"avnishahirwar420@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"avnishahirwar420@gmail.com","availableLanguage":["English","Hindi","Spanish","French","Portuguese","Arabic","Indonesian","Bengali","Tamil","German (selected tools)","Japanese (selected tools)","Russian (selected tools)"]},"sameAs":["https://www.instagram.com/avnish_ahirwar","https://www.linkedin.com/in/avnishahirwar420"]},{"@type":"WebSite","@id":"https://friendlycalculator.in/#website","name":"Friendly Calculator","alternateName":["फ्रेंडली कैलकुलेटर","Friendly Calculator India"],"url":"https://friendlycalculator.in/","inLanguage":"en","publisher":{"@id":"https://friendlycalculator.in/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://friendlycalculator.in/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Person","@id":"https://friendlycalculator.in/calculator/founder.html#person","name":"Avnish Ahirwar","jobTitle":"Founder and Author","url":"https://friendlycalculator.in/calculator/founder.html","image":"https://friendlycalculator.in/assets/founder-avnish-profile.webp","sameAs":["https://www.linkedin.com/in/avnishahirwar420","https://www.instagram.com/avnish_ahirwar"],"worksFor":{"@id":"https://friendlycalculator.in/#organization"}}]}</script>
 
 
-<meta name="twitter:title" content="ነፃ የመስመር ላይ ማስያዎች | Friendly Calculator">
-<meta name="twitter:description" content="ለፋይናንስ፣ ለግብር፣ ለብድር፣ ለጤና፣ ለሂሳብና ለዕለት ተዕለት ስሌቶች ነፃ የመስመር ላይ ማስያዎችን ይጠቀሙ። የብድር EMI፣ GST እና የገቢ ግብር ማስያዎች በአማርኛ ይገኛሉ።"><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"am","mainEntity":[{"@type":"Question","name":"Are Friendly Calculator tools free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculators currently available on the website can be used without a subscription. Any future paid features will be identified clearly before use."}},{"@type":"Question","name":"Are calculator results guaranteed to match a bank, employer or government calculation?","acceptedAnswer":{"@type":"Answer","text":"No. Results are estimates based on the inputs, formulas and assumptions shown on each calculator page. Actual terms, rounding, fees and applicable rules may change the result."}},{"@type":"Question","name":"Does Friendly Calculator provide tax, legal or financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Friendly Calculator provides calculation tools and general information, not professional advice. Verify tax rules and important decisions with the relevant official source or a qualified professional."}},{"@type":"Question","name":"How current are tax calculator rules?","acceptedAnswer":{"@type":"Answer","text":"Tax-year assumptions and review dates are shown on relevant tax calculator pages where applicable. Always confirm the current law and your individual circumstances with the Income Tax Department before filing."}},{"@type":"Question","name":"Can I use Friendly Calculator on a mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The website is designed to work on mobile phones, tablets and desktop browsers."}}]}</script>
-
+<meta name="twitter:title" content="Free Online Calculators India (አማርኛ) | Friendly Calculator">
+<meta name="twitter:description" content="[አማርኛ] Browse 2,453 free online calculators for India and worldwide, including EMI, GST, income tax, SIP, salary, maths and everyday tools with clear formulas."><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Are Friendly Calculator tools free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculators currently available on the website can be used without a subscription. Any future paid features will be identified clearly before use."}},{"@type":"Question","name":"Are calculator results guaranteed to match a bank, employer or government calculation?","acceptedAnswer":{"@type":"Answer","text":"No. Results are estimates based on the inputs, formulas and assumptions shown on each calculator page. Actual terms, rounding, fees and applicable rules may change the result."}},{"@type":"Question","name":"Does Friendly Calculator provide tax, legal or financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. Friendly Calculator provides calculation tools and general information, not professional advice. Verify tax rules and important decisions with the relevant official source or a qualified professional."}},{"@type":"Question","name":"How current are tax calculator rules?","acceptedAnswer":{"@type":"Answer","text":"Tax-year assumptions and review dates are shown on relevant tax calculator pages where applicable. Always confirm the current law and your individual circumstances with the Income Tax Department before filing."}},{"@type":"Question","name":"Can I use Friendly Calculator on a mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The website is designed to work on mobile phones, tablets and desktop browsers."}}]}</script>
 
 
 
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<meta name="google-adsense-account" content="ca-pub-7201974268016404">
+
+<style>.home-compliance-links{margin:18px auto;padding:12px 14px;max-width:1200px;background:#fff;border:1px solid var(--fc-border);border-radius:8px;color:var(--fc-muted);font-size:.88rem}.home-compliance-links a{margin-left:6px}</style>
+<style id="fc-perf-cv">[data-top20],[data-world20]{min-height:900px}@media(min-width:481px){[data-top20],[data-world20]{min-height:470px}}@media(min-width:900px){[data-top20],[data-world20]{min-height:414px}}#world-top-20-calculators,.home-category-index,.home-learning,.home-category-directory,.home-note,.home-search-group{content-visibility:auto;contain-intrinsic-size:auto 900px}body .home-intro{padding:14px 0 12px!important}body .home-intro h1{font-size:clamp(1.45rem,2.6vw,2rem)!important;line-height:1.18!important;margin:0 0 6px!important}body .home-intro p{font-size:.98rem!important;line-height:1.5!important;margin:0 0 6px!important}body .home-intro .home-founder-credit,body .home-intro .home-related-tool{display:inline-block;margin:0 14px 0 0!important;font-size:.9rem!important}body .home-intro .home-partnership-cta{margin:4px 0 0!important}body .home-intro .home-partnership-cta a{padding:6px 12px!important;font-size:.9rem!important}body .home-intro .home-partnership-cta span{display:none}body .home-intro .button,body .home-intro .btn,body .home-intro a[class*="basic"]{padding:8px 14px!important;font-size:.95rem!important}@media (max-width:560px){body .home-intro p{font-size:.92rem!important}}</style><link rel="alternate" type="application/rss+xml" title="Friendly Calculator: New Calculators" href="/rss.xml"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">
+<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/">
+<link rel="alternate" hreflang="zh" href="https://friendlycalculator.in/zh/">
+<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/">
+<link rel="alternate" hreflang="es" href="https://friendlycalculator.in/es/">
+<link rel="alternate" hreflang="ar" href="https://friendlycalculator.in/ar/">
+<link rel="alternate" hreflang="fr" href="https://friendlycalculator.in/fr/">
+<link rel="alternate" hreflang="bn" href="https://friendlycalculator.in/bn/">
+<link rel="alternate" hreflang="pt" href="https://friendlycalculator.in/pt/">
+<link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/">
+<link rel="alternate" hreflang="ur" href="https://friendlycalculator.in/ur/">
+<link rel="alternate" hreflang="ru" href="https://friendlycalculator.in/ru/">
+<link rel="alternate" hreflang="de" href="https://friendlycalculator.in/de/">
+<link rel="alternate" hreflang="ja" href="https://friendlycalculator.in/ja/">
+<link rel="alternate" hreflang="pcm" href="https://friendlycalculator.in/pcm/">
+<link rel="alternate" hreflang="arz" href="https://friendlycalculator.in/arz/">
+<link rel="alternate" hreflang="mr" href="https://friendlycalculator.in/mr/">
+<link rel="alternate" hreflang="vi" href="https://friendlycalculator.in/vi/">
+<link rel="alternate" hreflang="te" href="https://friendlycalculator.in/te/">
+<link rel="alternate" hreflang="sw" href="https://friendlycalculator.in/sw/">
+<link rel="alternate" hreflang="ha" href="https://friendlycalculator.in/ha/">
+<link rel="alternate" hreflang="tr" href="https://friendlycalculator.in/tr/">
+<link rel="alternate" hreflang="pa" href="https://friendlycalculator.in/pa/">
+<link rel="alternate" hreflang="fil" href="https://friendlycalculator.in/fil/">
+<link rel="alternate" hreflang="ta" href="https://friendlycalculator.in/ta/">
+<link rel="alternate" hreflang="yue" href="https://friendlycalculator.in/yue/">
+<link rel="alternate" hreflang="wuu" href="https://friendlycalculator.in/wuu/">
+<link rel="alternate" hreflang="fa" href="https://friendlycalculator.in/fa/">
+<link rel="alternate" hreflang="ko" href="https://friendlycalculator.in/ko/">
+<link rel="alternate" hreflang="am" href="https://friendlycalculator.in/am/">
+<link rel="alternate" hreflang="th" href="https://friendlycalculator.in/th/">
+<link rel="alternate" hreflang="jv" href="https://friendlycalculator.in/jv/">
+<link rel="alternate" hreflang="it" href="https://friendlycalculator.in/it/">
+<link rel="alternate" hreflang="gu" href="https://friendlycalculator.in/gu/">
+<link rel="alternate" hreflang="kn" href="https://friendlycalculator.in/kn/">
+<link rel="alternate" hreflang="yo" href="https://friendlycalculator.in/yo/">
+<link rel="alternate" hreflang="bho" href="https://friendlycalculator.in/bho/">
+<link rel="alternate" hreflang="nl" href="https://friendlycalculator.in/nl/">
+<link rel="alternate" hreflang="pl" href="https://friendlycalculator.in/pl/">
+<link rel="alternate" hreflang="ml" href="https://friendlycalculator.in/ml/">
+<link rel="alternate" hreflang="or" href="https://friendlycalculator.in/or/">
+<link rel="alternate" hreflang="ne" href="https://friendlycalculator.in/ne/">
+<link rel="alternate" hreflang="si" href="https://friendlycalculator.in/si/">
+<link rel="alternate" hreflang="uk" href="https://friendlycalculator.in/uk/">
+<link rel="alternate" hreflang="uz" href="https://friendlycalculator.in/uz/">
+<link rel="alternate" hreflang="ps" href="https://friendlycalculator.in/ps/">
+<link rel="alternate" hreflang="so" href="https://friendlycalculator.in/so/">
+<link rel="alternate" hreflang="he" href="https://friendlycalculator.in/he/">
+<link rel="alternate" hreflang="my" href="https://friendlycalculator.in/my/">
+<link rel="alternate" hreflang="ro" href="https://friendlycalculator.in/ro/">
+<link rel="alternate" hreflang="sd" href="https://friendlycalculator.in/sd/">
 </head>
 <body>
-<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="Friendly Calculator home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Choose website language"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label></nav></div></header>
-<section class="home-intro"><div class="page-wrap"><h1>ለህንድ እና ለዓለም አቀፍ አጠቃቀም ነፃ የመስመር ላይ ካልኩሌተሮች</h1><p>ለብድር EMI፣ ለገቢ ግብር፣ ለGST፣ ለደመወዝ፣ ለቁጠባ፣ ለንግድ እና ለዕለታዊ ሂሳብ ነፃ ካልኩሌተሮችን ይጠቀሙ። ለህንድ የተዘጋጁ መሣሪያዎችና የተመረጡ ዓለም አቀፍ ካልኩሌተሮች ቀመሮቻቸውን፣ የሚጠይቋቸውን ግቤቶች እና ግምቶቻቸውን ያብራራሉ።</p><p class="home-featured-tool"><a href="/calculators/basic-calculator.html">ነፃውን መሠረታዊ ካልኩሌተር ይክፈቱ</a> <span>ለመደመር፣ ለመቀነስ፣ ለማባዛት፣ ለማካፈል እና ለመቶኛ።</span></p>
-<p class="home-founder-credit">Founded by <a href="/calculator/founder.html">Avnish Ahirwar</a> — <a href="/calculator/founder.html">meet the founder</a>.</p></div></section>
+<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Choose website language"><a href="/">Home</a><a href="/extension/">Browser extension</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
+<section class="home-intro"><div class="page-wrap"><h1>Free Online Calculators for India and Worldwide</h1><p>Browse 2,453 free calculators for loan EMI, income tax, GST, salary, savings, business and everyday maths. India-focused tools and selected international calculators explain their formulas, inputs and assumptions.</p><p class="home-featured-tool"><a href="/calculators/basic-calculator.html">Open the free basic calculator</a> <span>for addition, subtraction, multiplication, division and percentages.</span></p>
+<p class="home-founder-credit">Founded by <a href="/calculator/founder.html">Avnish Ahirwar</a> — <a href="/calculator/founder.html">meet the founder</a>.</p>
+<p class="home-partnership-cta"><a href="/business/partnerships.html">Business &amp; Partnership Enquiries</a> <span>For brands, publishers, educators and technology partners.</span></p>
+<p class="home-related-tool">Explore specialist tools: <a href="/calculator/loan-eligibility.html">Loan &amp; Credit Eligibility</a> · <a href="/calculator/technology-calculators.html">Technology Calculators</a>, <a href="/in/">India Calculators</a>, <a href="/international/">Worldwide Calculators</a>, <a href="/calculators/scientific-calculator.html">Scientific Calculator</a>, <a href="/calculators/friendship-calculator.html">Friendship Calculator</a> and <a href="/calculators/high-net-worth-calculator.html">High Net Worth (HNI) Calculator</a>.</p></div></section>
 <main class="page-wrap home-main">
+<section class="home-top20" id="top-20-calculators" aria-labelledby="top20-title"><h2 id="top20-title">Top 20 Calculators in India</h2><p>The calculators Indians use most for loans, savings, tax, salary and everyday maths. Pick one and calculate right here, no page change needed.</p><div data-top20></div><ul class="top20-all" aria-label="All top 20 calculators"><li><a href="/calculators/loan-emi-calculator.html">EMI Calculator</a></li><li><a href="/calculators/sip-calculator.html">SIP Calculator</a></li><li><a href="/calculators/lumpsum-calculator.html">Lumpsum Calculator</a></li><li><a href="/calculators/fd-calculator.html">FD Calculator</a></li><li><a href="/calculators/rd-calculator.html">RD Calculator</a></li><li><a href="/calculators/ppf-calculator.html">PPF Calculator</a></li><li><a href="/calculators/gst-calculator.html">GST Calculator</a></li><li><a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a></li><li><a href="/calculators/hra-calculator.html">HRA Calculator</a></li><li><a href="/calculators/gratuity-calculator.html">Gratuity Calculator</a></li><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="/calculators/cagr-calculator.html">CAGR Calculator</a></li><li><a href="/calculators/bmi-calculator.html">BMI Calculator</a></li><li><a href="/calculators/age-calculator.html">Age Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/salary-hike-calculator.html">Salary Hike Calculator</a></li><li><a href="/calculators/swp-calculator.html">SWP Calculator</a></li><li><a href="/calculators/home-loan-eligibility-calculator.html">Loan Eligibility Calculator</a></li></ul></section>
+<section class="home-top20 home-top20-world" id="world-top-20-calculators" aria-labelledby="world-top20-title">
+<h2 id="world-top20-title">Top 20 Calculators in the World</h2>
+<p>Explore widely useful calculators for everyday money, work, travel and measurement. Enter your own rates and assumptions; tax and currency rules differ by country.</p>
+<div data-world20></div>
+<ul class="top20-all" aria-label="All top 20 worldwide calculators"><li><a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/calculators/paycheck-calculator.html">Paycheck Calculator</a></li><li><a href="/calculators/401k-calculator.html">401(k) Growth Calculator</a></li><li><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></li><li><a href="/international/vat-calculator.html">VAT Calculator</a></li><li><a href="/calculators/sales-tax-calculator.html">Sales Tax Calculator</a></li><li><a href="/calculators/tip-calculator.html">Tip Calculator</a></li><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="/calculators/simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/age-calculator.html">Age Calculator</a></li><li><a href="/calculators/savings-goal-calculator.html">Savings Goal Calculator</a></li><li><a href="/calculators/fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="/calculators/date-calculator.html">Date Difference Calculator</a></li><li><a href="/calculators/length-converter.html">Length Converter</a></li><li><a href="/calculators/break-even-calculator.html">Break-even Calculator</a></li><li><a href="/calculators/markup-calculator.html">Markup Calculator</a></li><li><a href="/calculators/loan-emi-calculator.html">Loan EMI Calculator</a></li><li><a href="/calculators/inflation-calculator.html">Inflation Calculator</a></li></ul>
+</section>
 <section class="home-tool-search" aria-labelledby="home-tool-search-title">
-<label id="home-tool-search-title" for="fc-home-tool-search">በ3224 ካልኩሌተሮች ውስጥ ይፈልጉ</label>
+<label id="home-tool-search-title" for="fc-home-tool-search">Search all calculators</label>
 <div class="home-tool-search-row">
-<input id="fc-home-tool-search" type="search" autocomplete="off" placeholder="GST፣ EMI፣ SIP፣ መቶኛ፣ ዕድሜ... ይሞክሩ" aria-describedby="fc-home-search-status">
-<button id="fc-home-search-clear" type="button">አጽዳ</button>
+<input id="fc-home-tool-search" type="search" aria-label="Search all 2,453 calculator entries by name or topic" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-home-autocomplete" placeholder="Try GST, EMI, SIP, percentage, age..." aria-describedby="fc-home-search-status">
+<button id="fc-home-search-clear" type="button">Clear</button>
 </div>
-<p class="home-tool-search-status" id="fc-home-search-status" role="status" aria-live="polite">በ34 ምድቦች ውስጥ 3224 ካልኩሌተሮችን ያስሱ። ወዲያውኑ ይፈልጉ ወይም ከታች ያለውን ምድብ ይምረጡ።</p>
+<div id="fc-home-autocomplete" class="home-autocomplete" role="listbox" aria-label="Calculator suggestions" hidden></div>
+<p class="home-tool-search-status" id="fc-home-search-status" role="status" aria-live="polite">Search the full calculator catalogue or choose a category below. Total catalogue: 2,453 entries.</p>
 <div id="fc-home-search-results" class="home-search-results" role="region" aria-label="Calculator search results" hidden></div>
-<nav class="home-popular-tools" aria-label="18 popular calculators">
+<h2 class="home-popular-title">Popular calculators</h2><p class="home-popular-intro">Quick access to calculators people use most often.</p>
+<nav class="home-popular-tools" aria-label="Popular calculators">
 <a href="/calculators/gst-calculator.html">GST Calculator</a>
 <a href="/calculators/loan-emi-calculator.html">Loan EMI Calculator</a>
 <a href="/calculators/sip-calculator.html">SIP Calculator</a>
 <a href="/calculators/fd-calculator.html">Fixed Deposit Calculator</a>
 <a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a>
 <a href="/calculators/basic-calculator.html">Basic Calculator</a>
+</nav>
+<details class="fc-popular-more"><summary>More popular calculators</summary>
+<nav class="home-popular-tools" aria-label="More popular calculators">
 <a href="/calculators/graphing-calculator.html">Graphing Calculator</a>
+<a href="/calculators/advanced-math-calculator.html">Advanced Math Calculator</a>
 <a href="/calculators/home-loan-emi-calculator.html">Home Loan EMI Calculator</a>
 <a href="/calculators/car-loan-calculator.html">Car Loan Calculator</a>
 <a href="/calculators/salary-calculator.html">Salary Calculator</a>
 <a href="/calculators/hra-calculator.html">HRA Calculator</a>
 <a href="/calculators/rd-calculator.html">RD Calculator</a>
 <a href="/calculators/ppf-calculator.html">PPF Calculator</a>
-<a href="/calculators/bmi-calculator.html">BMI Calculator</a>
+ <a href="/calculators/bmi-calculator.html">BMI Calculator</a>
 <a href="/calculators/age-calculator.html">Age Calculator</a>
 <a href="/calculators/percentage-calculator.html">Percentage Calculator</a>
-<a href="/calculators/electricity-bill-calculator.html">Electricity Bill Calculator</a>
-<a href="/calculators/insurance-premium-calculator.html">Insurance Premium Calculator</a>
-</nav>
+</nav></details>
 <section class="fc-home-personal" id="fc-home-personal" aria-label="Your saved and recent calculators">
   <div class="fc-home-personal-column">
-    <div class="fc-home-personal-heading"><h2>በቅርቡ የተጠቀሙት</h2><button type="button" id="fc-clear-recent">ታሪክን አጽዳ</button></div>
-    <div id="fc-home-recent" class="fc-home-personal-list"><p>የሚከፍቷቸው ካልኩሌተሮች በዚህ መሣሪያ ላይ እዚህ ይታያሉ።</p></div>
+    <div class="fc-home-personal-heading"><h2>Recently used</h2><button type="button" id="fc-clear-recent">Clear history</button></div>
+    <div id="fc-home-recent" class="fc-home-personal-list"><p>Calculators you open will appear here on this device.</p></div>
   </div>
   <div class="fc-home-personal-column">
-    <div class="fc-home-personal-heading"><h2>ተወዳጆች</h2></div>
-    <div id="fc-home-favourites" class="fc-home-personal-list"><p>በሚቀጥለው ጊዜ በፍጥነት ለማግኘት ካልኩሌተርን እንደ ተወዳጅ ያስቀምጡ።</p></div>
+    <div class="fc-home-personal-heading"><h2>Favourites</h2></div>
+    <div id="fc-home-favourites" class="fc-home-personal-list"><p>Save a calculator as a favourite to find it quickly next time.</p></div>
   </div>
   <p class="fc-home-personal-privacy">Your recent list and favourites stay in this browser on this device. They are not sent to our servers.</p>
 </section>
 </section>
 
 <nav class="home-category-index" aria-label="Calculator categories">
-<a href="/calculator/site-directory.html#savings-investments"><strong>Savings, Investment &amp; Retirement</strong><span>47 calculators</span></a>
-<a href="/calculator/site-directory.html#loans-credit"><strong>Loans, EMI &amp; Credit</strong><span>28 calculators</span></a>
-<a href="/calculator/site-directory.html#insurance-protection"><strong>Insurance &amp; Protection</strong><span>1 calculator</span></a>
-<a href="/calculator/site-directory.html#tax-payroll"><strong>Tax, Salary &amp; Payroll</strong><span>28 calculators</span></a>
-<a href="/calculator/site-directory.html#business-operations"><strong>Business, Sales &amp; Operations</strong><span>33 calculators</span></a>
-<a href="/calculator/site-directory.html#math-statistics"><strong>Mathematics, Numbers &amp; Statistics</strong><span>128 calculators</span></a>
-<a href="/calculator/site-directory.html#astronomy-space"><strong>Astronomy &amp; Space</strong><span>1 calculator</span></a>
-<a href="/calculator/site-directory.html#astrology-numerology"><strong>Astrology &amp; Numerology</strong><span>9 calculators</span></a>
-<a href="/calculator/site-directory.html#geometry-construction"><strong>Geometry, Measurement &amp; Construction</strong><span>41 calculators</span></a>
-<a href="/calculator/site-directory.html#date-time-work"><strong>Date, Time &amp; Work</strong><span>14 calculators</span></a>
-<a href="/calculator/site-directory.html#converters-technology"><strong>Converters, Data &amp; Technology</strong><span>37 calculators</span></a>
-<a href="/calculator/site-directory.html#home-travel"><strong>Home, Travel &amp; Everyday Costs</strong><span>11 calculators</span></a>
-<a href="/calculator/site-directory.html#energy-sustainability"><strong>Energy &amp; Sustainability</strong><span>2 calculators</span></a>
-<a href="/calculator/site-directory.html#food-cooking"><strong>Food &amp; Cooking</strong><span>10 calculators</span></a>
-<a href="/calculator/site-directory.html#education-learning"><strong>Education &amp; Academic Tools</strong><span>6 calculators</span></a>
-<a href="/calculator/site-directory.html#health-family"><strong>Health, Fitness &amp; Family</strong><span>12 calculators</span></a>
-<a href="/calculator/site-directory.html#agriculture-rural"><strong>Agriculture &amp; Rural Finance</strong><span>5 calculators</span></a>
-<a href="/calculator/site-directory.html#government-schemes"><strong>Government Schemes &amp; Eligibility</strong><span>6 calculators</span></a>
-<a href="/calculator/site-directory.html#career-salary"><strong>Career &amp; Salary Planning</strong><span>2 calculators</span></a>
-<a href="/calculator/site-directory.html#biology-chemistry"><strong>Biology &amp; Chemistry</strong><span>126 calculators</span></a>
+<a href="/calculator/site-directory.html#savings-investments"><strong>Savings, Investment &amp; Retirement</strong><span>76 calculators</span></a>
+<a href="/calculator/site-directory.html#loans-credit"><strong>Loans, EMI &amp; Credit</strong><span>21 calculators</span></a>
+<a href="/calculator/site-directory.html#insurance-protection"><strong>Insurance &amp; Protection</strong><span>4 calculators</span></a>
+<a href="/calculator/site-directory.html#tax-payroll"><strong>Tax, Salary &amp; Payroll</strong><span>18 calculators</span></a>
+<a href="/calculator/site-directory.html#business-operations"><strong>Business, Sales &amp; Operations</strong><span>5 calculators</span></a>
+<a href="/calculator/site-directory.html#math-statistics"><strong>Mathematics, Numbers &amp; Statistics</strong><span>151 calculators</span></a>
+<a href="/calculator/site-directory.html#astronomy-space"><strong>Astronomy &amp; Space</strong><span>1 calculators</span></a>
+<a href="/calculator/site-directory.html#astrology-numerology"><strong>Astrology &amp; Numerology</strong><span>0 calculators</span></a>
+<a href="/calculator/site-directory.html#geometry-construction"><strong>Geometry, Measurement &amp; Construction</strong><span>16 calculators</span></a>
+<a href="/calculator/site-directory.html#date-time-work"><strong>Date, Time &amp; Work</strong><span>4 calculators</span></a>
+<a href="/calculator/site-directory.html#converters-technology"><strong>Converters, Data &amp; Technology</strong><span>112 calculators</span></a>
+<a href="/calculator/site-directory.html#home-travel"><strong>Home, Travel &amp; Everyday Costs</strong><span>140 calculators</span></a>
+<a href="/calculator/site-directory.html#energy-sustainability"><strong>Energy &amp; Sustainability</strong><span>16 calculators</span></a>
+<a href="/calculator/site-directory.html#food-cooking"><strong>Food &amp; Cooking</strong><span>28 calculators</span></a>
+<a href="/calculator/site-directory.html#education-learning"><strong>Education &amp; Academic Tools</strong><span>9 calculators</span></a>
+<a href="/calculator/site-directory.html#health-family"><strong>Health, Fitness &amp; Family</strong><span>107 calculators</span></a>
+<a href="/calculator/site-directory.html#agriculture-rural"><strong>Agriculture &amp; Rural Finance</strong><span>1 calculators</span></a>
+<a href="/calculator/site-directory.html#government-schemes"><strong>Government Schemes &amp; Eligibility</strong><span>0 calculators</span></a>
+<a href="/calculator/site-directory.html#career-salary"><strong>Career &amp; Salary Planning</strong><span>1 calculators</span></a>
+<a href="/calculator/site-directory.html#biology-chemistry"><strong>Biology &amp; Chemistry</strong><span>5 calculators</span></a>
+<a href="/calculator/site-directory.html#technology-computing-ai"><strong>Technology, Computing &amp; AI</strong><span>0 calculators</span></a>
 </nav>
+<p class="home-category-extra"><a href="/calculator/discover-calculators.html">Discover more calculators</a> for travel, home, study, food, fitness, business and creator planning. · Explore dedicated hubs: <a href="/calculator/math-calculators.html">Mathematics and Statistics</a> · <a href="/calculator/medical-health-calculators.html">Medical and Health Calculators</a> · <a href="/calculator/physics-calculators.html">Physics Calculators</a> · <a href="/calculator/science-calculators.html">Science Calculators</a> · <a href="/calculator/chemistry-calculators.html">Chemistry Calculators</a> · <a href="/calculator/economic-calculators.html">Economics Calculators</a>.</p>
 <figure class="fc-brand-visual"><img src="/assets/friendly-calculator-brand-illustration.svg" alt="Friendly Calculator brand illustration showing a calculator for finance, tax, business and everyday calculations" width="1200" height="630" loading="lazy" fetchpriority="low" decoding="async"><figcaption>Friendly Calculator — Practical tools for everyday calculations.</figcaption></figure>
-<section class="home-learning" aria-labelledby="global-calculators-title"><h2 id="global-calculators-title">Calculators for users worldwide</h2><p>Friendly Calculator includes general-purpose tools and selected country-oriented calculators. Tax rates, lending rules and retirement plans differ by jurisdiction; use only the tools and assumptions that match your location.</p><div class="home-learning-grid"><article><h3><a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a></h3><p>Estimate a home-loan payment using your property price, deposit, interest rate and term. Add local tax and insurance amounts where relevant.</p></article><article><h3><a href="/calculators/401k-calculator.html">US 401(k) Growth Calculator</a></h3><p>Explore an illustrative retirement balance using contributions, employer match and assumed returns. Check current IRS limits and plan terms separately.</p></article><article><h3><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></h3><p>Convert between supported currencies using dated reference rates, with a manual-rate fallback.</p></article><article><h3><a href="/international/vat-calculator.html">VAT Calculator</a></h3><p>Estimate VAT from a rate you enter. VAT rates and rules vary by country and product category.</p></article><article><h3><a href="/calculators/sales-tax-calculator.html">Sales Tax Calculator</a></h3><p>Calculate tax using a manually entered rate. State, county and city rules are not automatically selected.</p></article><article><h3><a href="/calculators/tip-calculator.html">Tip Calculator</a></h3><p>Calculate a tip, total bill and per-person split using your chosen percentage and currency context.</p></article></div><p><a href="/international/">Explore international calculator guidance →</a> · <a href="/international/countries/">Browse calculators by country →</a> · <a href="/calculator/tax.html">India tax and salary calculators →</a></p></section>
+<section class="home-learning" aria-labelledby="global-calculators-title"><h2 id="global-calculators-title">Calculators for users worldwide</h2><p>Friendly Calculator includes general-purpose tools and selected country-oriented calculators. Tax rates, lending rules and retirement plans differ by jurisdiction; use only the tools and assumptions that match your location.</p><div class="home-learning-grid"><article><h3><a href="/calculators/mortgage-calculator.html">Mortgage Calculator</a></h3><p>Estimate a home-loan payment using your property price, deposit, interest rate and term. Add local tax and insurance amounts where relevant.</p></article><article><h3><a href="/calculators/401k-calculator.html">US 401(k) Growth Calculator</a></h3><p>Explore an illustrative retirement balance using contributions, employer match and assumed returns. Check current IRS limits and plan terms separately.</p></article><article><h3><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></h3><p>Convert between supported currencies using dated reference rates, with a manual-rate fallback.</p></article><article><h3><a href="/calculators/all-in-one-converter.html">All-in-One Converter</a></h3><p>Convert common units, currency values with your own verified rate, and CGPA to percentage in one browser-based workspace.</p></article><article><h3><a href="/international/vat-calculator.html">VAT Calculator</a></h3><p>Estimate VAT from a rate you enter. VAT rates and rules vary by country and product category.</p></article><article><h3><a href="/calculators/sales-tax-calculator.html">Sales Tax Calculator</a></h3><p>Calculate tax using a manually entered rate. State, county and city rules are not automatically selected.</p></article><article><h3><a href="/calculators/tip-calculator.html">Tip Calculator</a></h3><p>Calculate a tip, total bill and per-person split using your chosen percentage and currency context.</p></article></div><p><a href="/international/">Explore international calculator guidance →</a> · <a href="/international/countries/">Browse calculators by country →</a> · <a href="/calculator/tax.html">India tax and salary calculators →</a></p></section>
 <section class="home-learning" aria-labelledby="home-learning-title"><h2 id="home-learning-title">Understand the numbers before you decide</h2><p>Use a calculator to explore a scenario, then read the method, assumptions and limitations behind the result. Our India-focused guides explain common tax, salary, savings and borrowing calculations in plain language.</p><div class="home-learning-grid"><article><h3><a href="/blog/old-vs-new-tax-regime.html">Old vs New Tax Regime</a></h3><p>Compare tax assumptions, eligible deductions and financial-year rules before relying on an estimate.</p><a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a></article><article><h3><a href="/blog/sip-vs-fd.html">SIP vs Fixed Deposit</a></h3><p>Understand market-linked projections versus deposit terms, including risk and liquidity.</p><a href="/calculators/sip-calculator.html">SIP Calculator</a> · <a href="/calculators/fd-calculator.html">FD Calculator</a></article><article><h3><a href="/blog/home-loan-prepayment.html">Home Loan Prepayment</a></h3><p>Explore how extra principal payments can change interest and remaining tenure.</p><a href="/calculators/loan-emi-calculator.html">Loan EMI Calculator</a></article></div><p class="home-learning-trust">Our <a href="/calculator/methodology.html">calculation methodology</a> explains formulas and exclusions. Read our <a href="/calculator/editorial-policy.html">editorial policy</a> for sourcing, authorship and corrections. Important decisions should be checked against official sources and qualified advice.</p><a class="home-learning-more" href="/blog/">Explore all finance and calculator guides</a></section>
 <section class="home-category-directory" aria-labelledby="home-category-directory-title">
-<h2 id="home-category-directory-title">Browse all 19 calculator categories</h2>
+<h2 id="home-category-directory-title">Browse all 21 calculator categories</h2>
 <p>Choose a category to browse its complete calculator list. Every calculator also has its own indexable page.</p>
 <p><a class="home-category-directory-link" href="/calculator/site-directory.html">Open the complete calculator directory →</a></p>
+</section>
+<section class="home-learning" aria-labelledby="fc-workflows-title">
+<h2 id="fc-workflows-title">Use Friendly Calculator in your own work</h2>
+<p>Publishers, educators, developers and organisations can explore selected calculators for websites and workflows. Check each page for availability, usage rules and current limitations before integrating.</p>
+<div class="home-learning-grid">
+<article><h3><a href="/embed/">Free website widgets</a></h3><p>Explore copy-and-paste calculator embeds for websites and blogs. Attribution requirements are shown with the embed options.</p></article>
+<article><h3><a href="/developers/">Developer guide</a></h3><p>Review iframe integration examples, responsive display guidance, privacy notes and attribution requirements.</p></article>
+<article><h3><a href="/calculator/api.html">API documentation</a></h3><p>Read the documented JSON endpoint, authentication, quota and rate-limit requirements before planning a server-side integration.</p></article>
+<article><h3><a href="/calculator/industry-calculators.html">Industry calculators</a></h3><p>Browse tools for production, process, plant operations, materials, inventory and logistics.</p></article>
+<article><h3><a href="/calculator/manufacturing-calculators.html">Manufacturing calculators</a></h3><p>Explore calculators for production, CNC machining, material planning and inventory workflows.</p></article>
+<article><h3><a href="/business/partnerships.html">Business &amp; technology partnerships</a></h3><p>Discuss a scoped collaboration for co-branded calculators, content distribution or product integration.</p></article>
+</div>
+<p class="home-learning-trust">Public calculators remain free to use. API access and custom work are subject to the documented limits, availability and review process.</p>
 </section>
 <section class="home-note fc-home-faq" aria-labelledby="homepage-faq"><h2 id="homepage-faq">Frequently Asked Questions</h2>
 <details><summary>Are Friendly Calculator tools free to use?</summary><p>Yes. The calculators currently available on the website can be used without a subscription. Any future paid features will be identified clearly before use.</p></details>
 <details><summary>Are calculator results guaranteed to match a bank, employer or government calculation?</summary><p>No. Results are estimates based on the inputs, formulas and assumptions shown on each calculator page. Actual terms, rounding, fees and applicable rules may change the result.</p></details>
 <details><summary>Does Friendly Calculator provide tax, legal or financial advice?</summary><p>No. Friendly Calculator provides calculation tools and general information, not professional advice. Verify tax rules and important decisions with the relevant official source or a qualified professional.</p></details>
 <details><summary>How current are tax calculator rules?</summary><p>Tax-year assumptions and review dates are shown on relevant tax calculator pages where applicable. Always confirm the current law and your individual circumstances with the Income Tax Department before filing.</p></details>
-<details><summary>Can I use Friendly Calculator on a mobile phone?</summary><p>Yes. The website is designed to work on mobile phones, tablets and desktop browsers.</p></details></section><section class="home-note" aria-labelledby="fc-brand-discovery"><h2 id="fc-brand-discovery">A calculator website for India, Madhya Pradesh and worldwide users</h2><p>Friendly Calculator brings practical online calculators into one place. Explore India-focused finance and tax tools, selected Madhya Pradesh estimates, and international calculators for mortgages, VAT, currency conversion and other everyday questions. Every tool should explain its inputs, method and important limitations.</p><p>Looking for a calculator website with multiple language options? Language editions are available in English, Hindi, Spanish, French, Portuguese, Arabic, Indonesian, Bengali, Tamil, German, Japanese and Russian. German, Japanese and Russian currently cover selected tools only; translated calculator availability varies by language and page.</p><p><a href="/calculator/why-friendly-calculator.html"><strong>Learn how to evaluate calculator websites and what Friendly Calculator offers →</strong></a></p></section>
-<section class="home-note" aria-labelledby="what-is-friendly-calculator"><h2 id="what-is-friendly-calculator">What Is Friendly Calculator?</h2><p><strong>Friendly Calculator</strong> is an online calculator platform created by Avnish Ahirwar. It brings practical, browser-based calculation tools together in one place, helping people understand everyday numbers without having to install a separate app for each task. The platform focuses on useful calculations for India, alongside general-purpose maths, measurement, date and time tools.</p><p>Visitors can explore calculators for personal finance, loans and savings estimates, income tax and salary, GST, small-business calculations, mathematics, unit conversions and everyday planning. Each calculator has its own page so users can review the required inputs, calculation method and important limitations before relying on an estimate.</p><p>Friendly Calculator is an independent information and calculation website. It is not a bank, lender, investment platform, government department or professional advisory service. Results depend on the values and assumptions entered and should be checked against current official rules or provider information when making important decisions.</p></section><section class="home-note" style="margin-top:22px"><h2>How Friendly Calculator helps you</h2><p>Friendly Calculator is a collection of browser-based tools for common calculations in personal finance, Indian tax and salary planning, small-business arithmetic and everyday tasks. Each tool is designed around a specific question: estimate a loan instalment, compare a savings scenario, separate tax from a price, understand a discount, or estimate the cost of a journey. Choose the closest calculator above and read its instructions before entering values.</p><h3>Use a calculator in three steps</h3><ol><li>Choose the calculator that matches your question and check the units shown beside each input.</li><li>Enter your own figures. Where a rate or assumption is required, use a current figure from the relevant bank, employer, government department, utility provider or other authoritative source.</li><li>Review the result, formula and limitations on the calculator page. Change one input at a time to compare scenarios and keep a note of the assumptions used.</li></ol><h3>What the results mean</h3><p>Calculator outputs are estimates based on the values entered and the method described on each tool page. They are not bank offers, tax assessments, investment recommendations, medical diagnoses or guarantees of future outcomes. Actual results can differ because of fees, rounding, changing rates, eligibility rules, local tariffs and individual circumstances. Do not rely on an estimate alone for a financial, tax, health or legal decision.</p><h3>Our calculation approach</h3><p>We aim to explain the formula, define important inputs, provide a worked example and identify material exclusions for each calculator. Where official rules or rates matter, check the relevant government or provider source because these can change. Read our <a href="/calculator/methodology.html">calculation methodology</a> for an overview of how the tools work, and visit the individual calculator page for its specific assumptions.</p><h3>About the website</h3><p>Friendly Calculator is organised into 19 clearly labelled categories, covering savings and investment, loans and credit, tax and payroll, business operations, mathematics, geometry, date and time, converters, home and travel, education, and health and family tools. The directory links to dedicated calculator pages so visitors can review the instructions, calculation methods and limitations before using a tool. Learn more about the project on the <a href="/calculator/about.html">About page</a>, or contact us with a correction, accessibility issue or suggestion through the <a href="/calculator/contact.html">Contact page</a>.</p></section>
-<section class="home-note"><h2>Friendly Calculator: clear tools by Avnish Ahirwar</h2><p>Friendly Calculator is being built by Founder <strong>Avnish Ahirwar</strong> as a multilingual platform for practical calculations in India and for users worldwide. Use the language selector to choose from the available languages.</p><p class="fc-language-discovery"><strong>Language editions:</strong> <a href="/hi/index.html" lang="hi">हिन्दी</a> · <a href="/ar/index.html" lang="ar" dir="rtl">العربية</a></p></section>
+<details><summary>Can I use Friendly Calculator on a mobile phone?</summary><p>Yes. The website is designed to work on mobile phones, tablets and desktop browsers.</p></details></section><section class="home-note fc-home-about-links" aria-labelledby="fc-home-about-title">
+<h2 id="fc-home-about-title">Learn about Friendly Calculator</h2>
+<p>Explore the platform's purpose, how its calculators help, the methods behind estimates and the people building the project.</p>
+<p><a href="/calculator/about.html"><strong>What Is Friendly Calculator? · How Friendly Calculator Helps You</strong></a></p>
+<p><a href="/calculator/founder.html">Friendly Calculator: clear tools by Avnish Ahirwar — meet the founder</a> · <a href="/calculator/languages.html">Language editions and coverage</a> · <a href="/hi/index.html" lang="hi">हिन्दी</a> · <a href="/ar/index.html" lang="ar" dir="rtl">العربية</a> ·<a href="/calculator/methodology.html">Calculation methodology</a></p>
+
+</section>
 <section class="home-note"><strong>About these tools:</strong> Calculators provide estimates based on the values and assumptions entered. Review each tool's method and limitations; verify important financial, tax or health decisions with the relevant official source or a qualified professional.</section>
+
 </main>
 
+<script src="/assets/calculator-search-matcher.js" defer></script>
 <script>
+document.addEventListener('DOMContentLoaded',()=>{
 (()=>{'use strict';
 const input=document.getElementById('fc-home-tool-search');
 const clear=document.getElementById('fc-home-search-clear');
 const status=document.getElementById('fc-home-search-status');
 const results=document.getElementById('fc-home-search-results');
-if(!input||!clear||!status||!results)return;
-let cataloguePromise=null;
-let debounceTimer=0;
+const autocomplete=document.getElementById('fc-home-autocomplete');
+let suggestionItems=[];let suggestionIndex=-1;
+const searchPanel=document.querySelector('.home-tool-search');
+const homeMain=document.querySelector('main.home-main');
+if(!input||!clear||!status||!results||!searchPanel)return;
+function setSearchMode(active){
+ searchPanel.classList.toggle('is-searching',active);
+ if(homeMain)homeMain.classList.toggle('fc-search-active',active);
+}
+let cataloguePromise;
+let timer=0;
 let lastQuery='';
-const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const stopWords=new Set(['calculator','calculators','calculate','online','free','the','for','a','an','of','and','tool','tools']);
+const synonyms={gst:['goods and services tax'],emi:['loan installment','loan instalment'],sip:['systematic investment plan'],fd:['fixed deposit'],rd:['recurring deposit'],ppf:['public provident fund'],vat:['value added tax'],bmi:['body mass index'],roi:['return on investment'],hra:['house rent allowance'],tds:['tax deducted at source']};
+const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const restrictedSearchContent=/\b(?:gun|firearm|bullet|ammo|ammunition|knife|knives|sword|weapon|alcohol|beer|wine|liquor|intoxicat|blood alcohol|\bbac\b|drug|cannabis|marijuana|casino|gambling|betting|wager|poker|lottery)\b/i;
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function loadCatalogue(){
  if(!cataloguePromise){
-  cataloguePromise=fetch('/assets/calculator-search-index.json',{credentials:'same-origin',cache:'force-cache'})
-   .then(response=>{if(!response.ok)throw new Error('Search index unavailable');return response.json();})
-   .then(items=>{if(!Array.isArray(items)||items.length!==2453)throw new Error('Search index validation failed');return items;})
+  cataloguePromise=fetch('/assets/calculator-search-index.json?v=20261129-search-speed-v1',{credentials:'same-origin',cache:'force-cache'})
+   .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
+   .then(items=>{if(!Array.isArray(items)||!items.length)throw new Error('Invalid search index');return items.filter(x=>x&&typeof x.name==='string'&&typeof x.url==='string'&&x.url.startsWith('/')&&!restrictedSearchContent.test([x.name,x.category,x.keywords,x.description].join(' ')));})
    .catch(error=>{cataloguePromise=null;throw error;});
  }
  return cataloguePromise;
 }
-function render(items,query){
- const shown=items.slice(0,12);
- results.innerHTML=shown.map(item=>'<a class="home-search-result" href="'+escapeHtml(item.url)+'"><strong>'+escapeHtml(item.name)+'</strong><span>'+escapeHtml(item.category)+'</span></a>').join('');
- if(items.length>12)results.insertAdjacentHTML('beforeend','<p class="home-search-more"><a href="/calculator/site-directory.html#siteSearch">View all matching calculators in the directory →</a></p>');
- results.hidden=items.length===0;
- status.textContent=items.length
-  ? items.length+' matching calculator'+(items.length===1?'':'s')+' for “'+query+'”. Showing '+Math.min(items.length,12)+'.'
-  : 'No matching calculators found. Try another term or browse the full directory.';
+const categoryAliases={
+ 'biology':'Biology & Chemistry','chemistry':'Biology & Chemistry',
+ 'construction':'Geometry, Measurement & Construction',
+ 'conversion':'Converters, Data & Technology',
+ 'ecology':'Energy & Sustainability',
+ 'everyday life':'Home, Travel & Everyday Costs',
+ 'health':'Health, Fitness & Family',
+ 'math':'Mathematics, Numbers & Statistics','statistics':'Mathematics, Numbers & Statistics',
+ 'food':'Food & Cooking','business & trade':'Business, Sales & Operations',
+ 'finance':'Finance','physics':'Physics & Science','sports':'Sports & Recreation',
+ 'calculator':'Other Calculators','other':'Other Calculators'
+};
+function displayCategory(value){
+ const raw=String(value||'Other Calculators').trim();
+ return categoryAliases[raw.toLowerCase()]||raw;
+}
+function hideAutocomplete(){if(!autocomplete)return;autocomplete.hidden=true;input.setAttribute('aria-expanded','false');suggestionItems=[];suggestionIndex=-1;}
+ function renderAutocomplete(items){if(!autocomplete)return;suggestionItems=items.slice(0,8);suggestionIndex=-1;if(!suggestionItems.length){hideAutocomplete();return;}autocomplete.innerHTML=suggestionItems.map((item,index)=>'<a role="option" id="fc-suggestion-'+index+'" href="'+escapeHtml(item.url)+'" tabindex="-1"><strong>'+escapeHtml(item.name)+'</strong><span>'+escapeHtml(displayCategory(item.category))+'</span></a>').join('');autocomplete.hidden=false;input.setAttribute('aria-expanded','true');autocomplete.querySelectorAll('a').forEach(link=>link.addEventListener('mousedown',()=>{input.value=link.querySelector('strong')?.textContent||input.value;}));}
+ function moveSuggestion(step){if(!suggestionItems.length)return;suggestionIndex=(suggestionIndex+step+suggestionItems.length)%suggestionItems.length;autocomplete.querySelectorAll('[role="option"]').forEach((node,i)=>node.setAttribute('aria-selected',String(i===suggestionIndex)));input.setAttribute('aria-activedescendant','fc-suggestion-'+suggestionIndex);}
+function render(items,raw){
+ const seen=new Set();const unique=[];
+ for(const item of items){if(!seen.has(item.url)){seen.add(item.url);unique.push(item);}}
+ renderAutocomplete(unique);
+ const shown=unique.slice(0,15);
+ const groups=new Map();
+ for(const item of shown){
+  const category=displayCategory(item.category);
+  if(!groups.has(category))groups.set(category,[]);
+  groups.get(category).push(item);
+ }
+ results.innerHTML=Array.from(groups,([category,groupItems])=>
+  '<section class="home-search-group"><h3 class="home-search-group-title">'+escapeHtml(category)+' <span>'+groupItems.length+' result'+(groupItems.length===1?'':'s')+'</span></h3><div class="home-search-group-items">'+
+  groupItems.map(item=>'<a class="home-search-result" href="'+escapeHtml(item.url)+'"><strong>'+escapeHtml(item.name)+'</strong></a>').join('')+
+  '</div></section>'
+ ).join('');
+ if(unique.length>shown.length)results.insertAdjacentHTML('beforeend','<p class="home-search-more"><a href="/calculator/site-directory.html#siteSearch">View all '+unique.length+' matching calculators in the directory →</a></p>');
+ results.hidden=unique.length===0;
+ status.textContent=unique.length?unique.length+' matching calculators for “'+raw+'”. Showing '+shown.length+' in '+groups.size+' categories.':'No matching calculators found. Try a shorter name or topic.';
 }
 async function search(){
- const query=input.value.trim().toLocaleLowerCase();
- if(!query){lastQuery='';results.hidden=true;results.replaceChildren();status.textContent='Browse 3224 calculators across 34 categories. Search instantly or choose a category below.';return;}
- lastQuery=query;
- status.textContent='Searching all 3224 calculators…';
- results.hidden=true;
+ const raw=input.value.trim();const query=normalize(raw);
+ if(!query){lastQuery='';setSearchMode(false);results.replaceChildren();results.hidden=true;hideAutocomplete();status.textContent='Search the full calculator catalogue or choose a category below.';return;}
+ const terms=query.split(' ').filter(x=>x&&!stopWords.has(x));
+ setSearchMode(true);
+ if(!terms.length){hideAutocomplete();status.textContent='Type a calculator name or topic.';results.replaceChildren();results.hidden=true;return;}
+ lastQuery=query;status.textContent='Searching all calculators…';results.hidden=true;
  try{
-  const items=await loadCatalogue();
-  if(lastQuery!==query)return;
-  const terms=query.split(/\s+/).filter(Boolean);
-  const matches=items.map(item=>{
-   const name=item.name.toLocaleLowerCase();
-   const hay=(item.name+' '+item.category+' '+item.keywords+' '+item.description).toLocaleLowerCase();
-   const matched=terms.every(term=>hay.includes(term));
-   const score=(name===query?100:name.startsWith(query)?40:name.includes(query)?20:0)+terms.filter(term=>name.includes(term)).length*4;
-   return {item,matched,score};
-  }).filter(x=>x.matched).sort((a,b)=>b.score-a.score||a.item.name.localeCompare(b.item.name));
-  render(matches.map(x=>x.item),query);
- }catch(_){
-  status.textContent='Instant search is temporarily unavailable. Browse all calculators in the directory.';
-  results.innerHTML='<p><a href="/calculator/site-directory.html">Open the complete calculator directory →</a></p>';
+  const items=await loadCatalogue();if(lastQuery!==query)return;
+  const matches=[];
+  for(const item of items){
+   const score=FriendlyCalculatorSearchMatcher.getCalculatorMatch(item,terms,raw,displayCategory(item.category),query);
+   if(score===null)continue;
+   matches.push({...item,_score:score});
+  }
+  matches.sort((a,b)=>b._score-a._score||a.name.localeCompare(b.name));render(matches,raw);
+ }catch(error){
+  status.textContent='Search catalogue could not load. Check your connection and tap to retry.';
+  results.innerHTML='<button type="button" class="home-search-retry">Retry search</button><p><a href="/calculator/site-directory.html#siteSearch">Open the complete calculator directory →</a></p>';
   results.hidden=false;
+  const retry=results.querySelector('.home-search-retry');if(retry)retry.addEventListener('click',()=>{cataloguePromise=null;search();});
  }
 }
-input.addEventListener('input',()=>{window.clearTimeout(debounceTimer);debounceTimer=window.setTimeout(search,120);});
+ input.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();moveSuggestion(1);}else if(event.key==='ArrowUp'){event.preventDefault();moveSuggestion(-1);}else if(event.key==='Escape'){hideAutocomplete();input.setAttribute('aria-activedescendant','');}else if(event.key==='Enter'&&suggestionIndex>=0&&suggestionItems[suggestionIndex]){event.preventDefault();location.href=suggestionItems[suggestionIndex].url;}});
+ input.addEventListener('blur',()=>window.setTimeout(hideAutocomplete,180));
+input.addEventListener('focus',()=>{loadCatalogue().catch(()=>{});},{once:true});
+input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(search,100);});
+input.addEventListener('search',search);
 clear.addEventListener('click',()=>{input.value='';search();input.focus();});
+if(input.value.trim())search();
 })();
+});
 </script>
 <script src="/assets/homepage-personal-tools.js" defer></script>
 <script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script src="/assets/homepage-lazy-widgets.js?v=20261130-v2" defer></script>
 </body></html>

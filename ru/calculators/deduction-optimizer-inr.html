@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>80C Deduction Calculator India (Русский) | Friendly Calculator</title>
+  <meta name="description" content="[Русский] Estimate eligible Section 123 savings deductions up to ₹1.5 lakh for Tax Year 2026–27. Includes EPF, PPF, insurance, ELSS and eligible tuition fees.">
+  <meta name="author" content="Friendly Calculator">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://friendlycalculator.in/ru/calculators/deduction-optimizer-inr.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Friendly Calculator">
+  <meta property="og:title" content="80C Deduction Calculator India (Русский) | Friendly Calculator">
+  <meta property="og:description" content="[Русский] Estimate eligible Section 123 savings deductions up to ₹1.5 lakh for Tax Year 2026–27. Includes EPF, PPF, insurance, ELSS and eligible tuition fees.">
+  <meta property="og:url" content="https://friendlycalculator.in/ru/calculators/deduction-optimizer-inr.html">
+  <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+  <meta property="og:image:alt" content="Friendly Calculator 80C equivalent deduction calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="80C Deduction Calculator India (Русский) | Friendly Calculator">
+  <meta name="twitter:description" content="[Русский] Estimate eligible Section 123 savings deductions up to ₹1.5 lakh for Tax Year 2026–27. Includes EPF, PPF, insurance, ELSS and eligible tuition fees.">
+  <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+  <meta name="twitter:image:alt" content="Friendly Calculator 80C equivalent deduction calculator">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"80C Equivalent Deduction Calculator India",
+    "url":"https://friendlycalculator.in/calculators/deduction-optimizer-inr.html",
+    "description":"Estimate qualifying savings deductions for Tax Year 2026–27 under Section 123 of the Income Tax Act, 2025.",
+    "applicationCategory":"FinanceApplication",
+    "operatingSystem":"Any",
+    "isAccessibleForFree":true,
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},
+      {"@type":"ListItem","position":2,"name":"Tax Calculators","item":"https://friendlycalculator.in/calculator/tax.html"},
+      {"@type":"ListItem","position":3,"name":"80C Deduction Calculator","item":"https://friendlycalculator.in/calculators/deduction-optimizer-inr.html"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Is the ₹1.5 lakh limit still available for Tax Year 2026–27?","acceptedAnswer":{"@type":"Answer","text":"The Income Tax Department says Section 123 of the Income Tax Act, 2025 retains an aggregate ₹1.5 lakh deduction for eligible specified savings payments for individuals and HUFs, subject to conditions."}},
+      {"@type":"Question","name":"Can I claim this deduction under the new tax regime?","acceptedAnswer":{"@type":"Answer","text":"No. The Income Tax Department says the Section 123 deduction is not available under the new concessional tax regime in Section 202."}},
+      {"@type":"Question","name":"Does this calculator estimate my tax saved?","acceptedAnswer":{"@type":"Answer","text":"No. It estimates the eligible deduction amount and remaining limit only. It does not calculate final tax or tax saved."}},
+      {"@type":"Question","name":"Are all EPF, insurance, PPF, ELSS and tuition payments eligible?","acceptedAnswer":{"@type":"Answer","text":"Only payments that satisfy the applicable law, instrument and taxpayer conditions qualify. Check the official Schedule XV and supporting documents before claiming."}}
+    ]
+  }
+  </script>
+  <style>
+    :root{--ink:#172638;--muted:#596b7c;--line:#dfe5eb;--paper:#f5f6f8;--navy:#101c2c;--blue:#174d72}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(960px,92%);margin:0 auto}
+    .hero{padding:28px 0 8px}
+    .hero h1{font-size:clamp(1.8rem,5vw,2.55rem);line-height:1.15;margin:.3rem 0}
+    .muted{color:var(--muted)}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin:16px 0}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .field{display:grid;gap:5px;font-weight:700}
+    .field input,.field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #aebbc7;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+    .field small{font-weight:400;color:var(--muted)}
+    .result{background:#edf3f7;border:1px solid #d8e2ea;border-radius:10px;padding:16px;margin-top:16px}
+    .result dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+    .result dt{color:#405367}.result dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    button{min-height:44px;border:0;border-radius:8px;padding:10px 18px;background:var(--navy);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b37b16;outline-offset:2px}
+    .error{color:#a11b1b;min-height:1.4em;font-weight:700}
+    .notice{border-left:4px solid #b88a35;padding:10px 14px;background:#fbf7ed}
+    .faq details{border-top:1px solid var(--line);padding:10px 0}.faq summary{font-weight:750;cursor:pointer}
+    h2{line-height:1.25;margin-top:0}h3{line-height:1.3}
+    table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#f0f4f7}
+    @media(max-width:650px){.fields{grid-template-columns:1fr}.result dl{grid-template-columns:1fr auto}}
+  </style>
+<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="zh" href="https://friendlycalculator.in/zh/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="es" href="https://friendlycalculator.in/es/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ar" href="https://friendlycalculator.in/ar/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="fr" href="https://friendlycalculator.in/fr/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="bn" href="https://friendlycalculator.in/bn/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="pt" href="https://friendlycalculator.in/pt/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ur" href="https://friendlycalculator.in/ur/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ru" href="https://friendlycalculator.in/ru/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="de" href="https://friendlycalculator.in/de/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ja" href="https://friendlycalculator.in/ja/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="pcm" href="https://friendlycalculator.in/pcm/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="arz" href="https://friendlycalculator.in/arz/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="mr" href="https://friendlycalculator.in/mr/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="vi" href="https://friendlycalculator.in/vi/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="te" href="https://friendlycalculator.in/te/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="sw" href="https://friendlycalculator.in/sw/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ha" href="https://friendlycalculator.in/ha/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="tr" href="https://friendlycalculator.in/tr/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="pa" href="https://friendlycalculator.in/pa/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="fil" href="https://friendlycalculator.in/fil/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ta" href="https://friendlycalculator.in/ta/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="yue" href="https://friendlycalculator.in/yue/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="wuu" href="https://friendlycalculator.in/wuu/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="fa" href="https://friendlycalculator.in/fa/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ko" href="https://friendlycalculator.in/ko/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="am" href="https://friendlycalculator.in/am/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="th" href="https://friendlycalculator.in/th/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="jv" href="https://friendlycalculator.in/jv/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="it" href="https://friendlycalculator.in/it/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="gu" href="https://friendlycalculator.in/gu/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="kn" href="https://friendlycalculator.in/kn/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="yo" href="https://friendlycalculator.in/yo/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="bho" href="https://friendlycalculator.in/bho/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="nl" href="https://friendlycalculator.in/nl/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="pl" href="https://friendlycalculator.in/pl/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ml" href="https://friendlycalculator.in/ml/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="or" href="https://friendlycalculator.in/or/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ne" href="https://friendlycalculator.in/ne/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="si" href="https://friendlycalculator.in/si/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="uk" href="https://friendlycalculator.in/uk/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="uz" href="https://friendlycalculator.in/uz/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ps" href="https://friendlycalculator.in/ps/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="so" href="https://friendlycalculator.in/so/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="he" href="https://friendlycalculator.in/he/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="my" href="https://friendlycalculator.in/my/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="ro" href="https://friendlycalculator.in/ro/calculators/deduction-optimizer-inr.html">
+<link rel="alternate" hreflang="sd" href="https://friendlycalculator.in/sd/calculators/deduction-optimizer-inr.html">
+</head>
+<body>
+<header class="fc-global-header"><div class="fc-global-nav">
+  <a class="fc-global-brand" href="/" aria-label="Friendly Calculator home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a>
+  <nav id="fc-primary-navigation" class="fc-global-links" aria-label="Primary navigation">
+    <a href="/">Home</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/tax.html">Tax Calculators</a> / 80C Deduction Calculator</nav>
+  <header class="hero">
+    <p class="muted">INDIA · TAX YEAR 2026–27</p>
+    <h1>80C Deduction Calculator India</h1>
+    <p class="muted">Estimate the eligible savings deduction commonly searched as Section 80C. For Tax Year 2026–27, the Income Tax Department identifies the corresponding provision as Section 123 of the Income Tax Act, 2025.</p>
+    <p class="muted"><strong>Last reviewed:</strong> 30 November 2026 · <strong>Calculation:</strong> client-side estimate</p>
+  </header>
+
+  <section class="panel" aria-labelledby="calculator-heading">
+    <h2 id="calculator-heading">Estimate your eligible deduction</h2>
+    <p>Enter only payments that meet the eligibility conditions for the selected tax regime and tax year. The calculator applies the aggregate ₹1,50,000 limit when the old regime is selected.</p>
+    <form id="fc-80c-form" novalidate>
+      <div class="fields">
+        <label class="field" for="fc-80c-regime">Tax regime
+          <select id="fc-80c-regime" name="regime">
+            <option value="old">Old tax regime</option>
+            <option value="new">New concessional tax regime</option>
+          </select>
+          <small>Section 123 deduction is not available under the new regime.</small>
+        </label>
+        <label class="field" for="fc-80c-epf">Eligible employee EPF / provident-fund contribution (₹)
+          <input id="fc-80c-epf" name="epf" type="number" min="0" step="0.01" inputmode="decimal" value="90000">
+          <small>Enter the employee's eligible contribution, not the employer share.</small>
+        </label>
+        <label class="field" for="fc-80c-insurance">Eligible life-insurance premium (₹)
+          <input id="fc-80c-insurance" name="insurance" type="number" min="0" step="0.01" inputmode="decimal" value="25000">
+          <small>Subject to policy and premium eligibility conditions.</small>
+        </label>
+        <label class="field" for="fc-80c-ppf">Eligible PPF contribution (₹)
+          <input id="fc-80c-ppf" name="ppf" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+        </label>
+        <label class="field" for="fc-80c-elss">Eligible ELSS investment (₹)
+          <input id="fc-80c-elss" name="elss" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+          <small>Use only the amount that qualifies for the relevant tax period.</small>
+        </label>
+        <label class="field" for="fc-80c-tuition">Eligible children's tuition fees (₹)
+          <input id="fc-80c-tuition" name="tuition" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+          <small>Tuition-fee eligibility has statutory conditions; other school charges may not qualify.</small>
+        </label>
+        <label class="field" for="fc-80c-other">Other eligible specified payments (₹)
+          <input id="fc-80c-other" name="other" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+          <small>Use only payments covered by the applicable statutory list (Schedule XV for Tax Year 2026–27).</small>
+        </label>
+      </div>
+      <div class="actions"><button type="submit">Calculate deduction</button></div>
+      <p class="error" id="fc-80c-error" role="alert" aria-live="assertive"></p>
+    </form>
+    <div class="result" id="fc-80c-result" aria-live="polite" aria-atomic="true">
+      <p>Enter eligible amounts and select the tax regime to calculate.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>How the calculator works</h2>
+    <p><strong>Eligible payments entered</strong> = the sum of the qualifying amounts you enter.</p>
+    <p><strong>Estimated deduction under the old regime</strong> = the lower of eligible payments entered or ₹1,50,000.</p>
+    <p><strong>Estimated deduction under the new regime</strong> = ₹0 for this Section 123 / 80C-equivalent deduction.</p>
+    <p>The result is the possible deduction amount, not the amount of tax saved. Your final tax depends on total income, other deductions, rebates, surcharge, cess, residency, eligibility and the return you file.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Worked example</h2>
+    <p>Suppose eligible payments are ₹90,000 of employee EPF, ₹25,000 of eligible life-insurance premiums, ₹20,000 of PPF and ₹20,000 of eligible tuition fees.</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Total entered eligible payments</th><td>₹1,55,000</td></tr>
+        <tr><th scope="row">Aggregate limit</th><td>₹1,50,000</td></tr>
+        <tr><th scope="row">Maximum deduction estimate under old regime</th><td>₹1,50,000</td></tr>
+        <tr><th scope="row">Amount above the limit</th><td>₹5,000</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">This example assumes every entered payment meets the applicable eligibility rules. The calculator does not verify receipts, policy terms or instrument conditions.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Rules for Tax Year 2026–27</h2>
+    <p>Tax Year 2026–27 covers income from 1 April 2026 to 31 March 2027. The Income Tax Department states that Section 123 of the Income Tax Act, 2025 retains an aggregate deduction of ₹1.5 lakh for qualifying specified savings payments by individuals and Hindu Undivided Families (HUFs). The qualifying instruments are set out in Schedule XV.</p>
+    <p>The Department also states that this deduction is not available under the new concessional tax regime in Section 202. If you select the new regime, this calculator therefore returns zero for this deduction.</p>
+    <p>For tax years beginning before 1 April 2026, the earlier Income-tax Act, 1961 and the applicable assessment-year rules govern. Do not apply this page's 2026–27 description to a prior year without checking that year's law.</p>
+    <p class="notice"><strong>Important:</strong> Eligibility is not determined by the label of an investment alone. Conditions may apply to the taxpayer, payment date, policy, account, institution and supporting evidence. Confirm your position with the official law and current guidance.</p>
+  </section>
+
+  <section class="panel faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is the ₹1.5 lakh limit still available for Tax Year 2026–27?</summary><p>The Income Tax Department says Section 123 of the Income Tax Act, 2025 retains an aggregate ₹1.5 lakh deduction for qualifying specified savings payments for individuals and HUFs, subject to conditions.</p></details>
+    <details><summary>Can I claim this deduction under the new tax regime?</summary><p>No. The Income Tax Department says the Section 123 deduction is not available under the new concessional tax regime in Section 202.</p></details>
+    <details><summary>Does this calculator estimate my tax saved?</summary><p>No. It estimates the possible deduction amount and remaining limit only. It does not calculate your final tax or tax saved.</p></details>
+    <details><summary>Are all EPF, insurance, PPF, ELSS and tuition payments eligible?</summary><p>Only payments that satisfy the applicable law, instrument and taxpayer conditions qualify. Check the official Schedule XV and keep supporting documents before claiming.</p></details>
+    <details><summary>Why does the result stop at ₹1,50,000?</summary><p>The calculator applies the aggregate statutory limit described by the Income Tax Department for Section 123 for Tax Year 2026–27. Amounts entered above the limit do not increase this deduction.</p></details>
+  </section>
+
+  <section class="panel">
+    <h2>Official sources and related tools</h2>
+    <ul>
+      <li><a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/set-offcarry-forward-losses" rel="noopener">Income Tax Department: Section 123, Schedule XV and Section 202 FAQ</a></li>
+      <li><a href="https://www.incometax.gov.in/" rel="noopener">Income Tax Department e-Filing portal</a></li>
+      <li><a href="/calculators/income-tax-calculator.html">Income Tax Calculator India</a></li>
+      <li><a href="/calculators/old-vs-new-tax-regime-calculator.html">Old vs New Tax Regime Calculator</a></li>
+      <li><a href="/calculators/ppf-calculator.html">PPF Calculator</a></li>
+      <li><a href="/calculators/nps-calculator.html">NPS Calculator</a></li>
+    </ul>
+    <p class="muted">Friendly Calculator provides an educational estimate, not tax, investment or legal advice. No CA/CFA review is claimed for this page. Verify eligibility, applicable provisions and filing requirements with the Income Tax Department or a qualified tax professional.</p>
+  </section>
+</main>
+<script src="/assets/india-80c-optimizer.js" defer></script>
+<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+</body>
+</html>

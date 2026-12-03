@@ -153,7 +153,11 @@ function build() {
     const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? parts[0] : 'en';
     const key = locale === 'en' ? entry.file : parts.slice(1).join('/');
     const group = languageGroups.get(key);
-    entry.alternates = group && group.size > 1 ? group : null;
+    // Emit each route's language-cluster alternates once, on the English URL.
+    // Every page also carries its full reciprocal hreflang set inline, so
+    // repeating the cluster on all ~50 locale URLs would break the 50 MB
+    // single-sitemap limit without adding information for crawlers.
+    entry.alternates = group && group.size > 1 && locale === 'en' ? group : null;
   }
   const hreflangGroups = [...languageGroups.values()].filter(group => group.size > 1).length;
   entries.sort((a, b) => a.loc.localeCompare(b.loc));
