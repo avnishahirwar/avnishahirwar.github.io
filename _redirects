@@ -1,8 +1,3 @@
-/calculator/emi-calculator.html /calculators/loan-emi-calculator.html 301
-/calculator/partner.html /business/partnerships.html 301
-/calculator/partner /business/partnerships.html 301
-/partner /business/partnerships.html 301
-/partner/ /business/partnerships.html 301
 /calculator/ / 301
 /calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301
 /schema/_homepage.html /schema/homepage.html 301
@@ -14,6 +9,12 @@
 /calculators/ / 301
 /portal /calculator/portal.html 301
 /portal/ /calculator/portal.html 301
+# Legacy calculator routes: send old singular calculator URLs to canonical tools.
+/calculator/emi-calculator.html /calculators/loan-emi-calculator.html 301
+/calculator/sip-calculator.html /calculators/sip-calculator.html 301
+/calculator/calculators/:splat /calculators/:splat 301
 
-# Preview hostnames are handled by the host-aware Functions middleware.
-# Legacy public URLs redirect to their existing canonical pages.
+# Partnership aliases retained for old homepage and campaign links.
+/partner /business/partnerships.html 301
+/partner/ /business/partnerships.html 301
+/calculator/partner.html /business/partnerships.html 301
