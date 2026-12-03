@@ -6,8 +6,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { buildNewsSitemap, MAX_AGE_MS } = require('../scripts/generate-news-sitemap.cjs');
+const { lintNews } = require('../scripts/lint-news-metadata.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
+
+test('News metadata passes the artifact and completeness lint', () => {
+  const failures = lintNews(ROOT).filter((result) => result.errors.length);
+  assert.deepEqual(failures, []);
+});
 const NEWS = path.join(ROOT, 'news');
 const GUIDES_DIR = path.join(ROOT, 'guides');
 
