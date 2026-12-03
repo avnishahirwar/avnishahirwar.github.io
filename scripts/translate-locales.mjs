@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generate review-only HTML translation drafts for locales marked `planned` in
- * config/language-catalogue.json. This script never writes into public locale
- * folders and never changes catalogue availability.
+ * Generate review-only HTML translation drafts for any configured non-English locale.
+ * This script never writes into public locale folders and never changes catalogue
+ * availability or publishes machine-translated pages.
  *
  * Provider: any OpenAI-compatible Chat Completions endpoint configured via
  * TRANSLATION_API_BASE, TRANSLATION_API_KEY and TRANSLATION_MODEL.
@@ -19,12 +19,12 @@ const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'template', 'code', 'p
 const TOKEN_RE = /\{\{[^{}]+\}\}|\$\{[^{}]+\}|\{[A-Za-z_][\w.-]*\}|\bhttps?:\/\/[^\s<>]+|\b[A-Z][A-Z0-9_]{1,}\b|\b\d+(?:[.,]\d+)*(?:%|\b)/g;
 const HTML_TOKEN_RE = /<!--[\s\S]*?-->|<![^>]*>|<\?[\s\S]*?\?>|<\/?[A-Za-z][^>]*>/g;
 
-export async function loadPlannedLocales(cataloguePath = CATALOGUE) {
+export async function loadTranslationLocales(cataloguePath = CATALOGUE) {
   const catalogue = JSON.parse(await fs.readFile(cataloguePath, 'utf8'));
   if (!Array.isArray(catalogue.locales) || catalogue.total !== catalogue.locales.length) {
     throw new Error('Language catalogue is malformed or its total does not match its locale list.');
   }
-  return catalogue.locales.filter(x => x.code !== catalogue.defaultLocale && x.status === 'planned');
+  return catalogue.locales.filter(x => x.code !== catalogue.defaultLocale);
 }
 
 export function protectedText(text) {
@@ -152,7 +152,7 @@ function parseArgs(argv) {
 
 function usage() {
   return `Usage:\n  node scripts/translate-locales.mjs --source index.html [--locale ur,zh]\n\n` +
-    `By default, translates each source to all 33 locales marked planned, writing review-only drafts under translation-drafts/.\n` +
+    `By default, translates each source to all configured non-English locales, writing review-only drafts under translation-drafts/.\n` +
     `Options: --source FILE (repeatable), --locale CODE[,CODE], --output DIR, --batch-size N, --concurrency N, --dry-run, --help\n` +
     `Provider environment: TRANSLATION_API_BASE, TRANSLATION_API_KEY, TRANSLATION_MODEL.\n` +
     `Drafts are noindex and never change public locale pages or catalogue availability.`;
@@ -205,11 +205,11 @@ async function run(args) {
   if (!Number.isInteger(args.batchSize) || args.batchSize < 1 || args.batchSize > 100) throw new Error('--batch-size must be an integer from 1 to 100.');
   if (!Number.isInteger(args.concurrency) || args.concurrency < 1 || args.concurrency > 8) throw new Error('--concurrency must be an integer from 1 to 8.');
 
-  const locales = await loadPlannedLocales();
+  const locales = await loadTranslationLocales();
   const selected = args.locales.length ? locales.filter(x => args.locales.includes(x.code)) : locales;
   const invalid = args.locales.filter(code => !selected.some(x => x.code === code));
-  if (invalid.length) throw new Error(`These locales are not marked planned in the catalogue: ${invalid.join(', ')}. No files changed.`);
-  if (!selected.length) throw new Error('No planned locales selected.');
+  if (invalid.length) throw new Error(`These locale codes are not present as non-English locales in the catalogue: ${invalid.join(', ')}. No files changed.`);
+  if (!selected.length) throw new Error('No non-English locales selected.');
 
   const sources = args.sources.map(source => path.resolve(ROOT, source));
   for (const source of sources) {
@@ -223,7 +223,7 @@ async function run(args) {
       const texts = tokenizeHtml(html).filter(x => x.type === 'text' && htmlUnescape(x.value).trim());
       console.log(`${path.relative(ROOT, source)}: ${texts.length} translatable text nodes × ${selected.length} locales`);
     }
-    console.log(`Selected planned locales: ${selected.map(x => x.code).join(', ')}`);
+    console.log(`Selected locales (${selected.length}): ${selected.map(x => x.code).join(', ')}`);
     console.log('Dry run only: no network requests or files written.');
     return;
   }
