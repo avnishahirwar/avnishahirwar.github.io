@@ -835,10 +835,17 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    const noindex = /<meta name="robots" content="noindex/i.test(html);
+    if (noindex) {
+      // Unreviewed benefit/financial calculators stay accessible but are intentionally excluded from Google-facing sitemap and directory.
+      assert.ok(!urls.includes(url), 'Noindex calculator must not enter the sitemap: ' + slug);
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex calculator must not enter the indexable directory: ' + slug);
+    } else {
+      assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
+    }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -954,7 +961,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
   assert.ok(shell.includes('(?:privacy|cookies)'));
-  assert.match(cookies, /Last updated: 14 November 2026/);
+  assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
   assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
