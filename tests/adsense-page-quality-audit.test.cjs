@@ -242,3 +242,11 @@ test('extracts the first meaningful paragraph after the single H1',()=>{
  assert.equal(result.h1,'Land Area Calculator');
  assert.equal(result.intro,'Convert a measured plot area between common units with a locally confirmed conversion factor.');
 });
+
+test('finds a hero H1 placed before the main calculator panel',()=>{
+ const {extractH1AndIntro}=require('../scripts/adsense-page-quality-audit.cjs');
+ const html='<body><header><h1>Age Calculator</h1><p>Calculate completed calendar age from a birth date to any selected reference date, including leap years and different month lengths.</p></header><main><h2>Enter dates</h2></main><script>ignored()</script></body>';
+ const result=extractH1AndIntro(html);
+ assert.equal(result.h1,'Age Calculator');
+ assert.match(result.intro,/completed calendar age/);
+});
