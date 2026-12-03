@@ -58,7 +58,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
   function injectedScripts(hostname) {
     const inserted = [];
     const document = {
-      documentElement: { dataset: {} },
+      documentElement: { dataset: { fcEnableAutoAds: 'true' } },
       querySelector: () => null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
       head: { appendChild: script => inserted.push(script) }
@@ -67,6 +67,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
+  assert.equal(injectedScripts('friendlycalculator.in', false).length, 0, 'production page must explicitly opt in to Auto Ads');
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
@@ -2162,8 +2163,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });

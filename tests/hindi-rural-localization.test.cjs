@@ -31,7 +31,14 @@ test('shared rural calculator runtime translates field and result labels for Hin
   }
 });
 
-test('sitemap includes every newly localized Hindi calculator', () => {
-  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  for (const slug of slugs) assert.ok(sitemap.includes('/hi/calculators/' + slug + '.html'));
+test('Hindi locale sitemap includes indexable rural calculators and excludes noindex drafts', () => {
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  for (const slug of slugs) {
+    const html = fs.readFileSync(path.join(root, 'hi', 'calculators', slug + '.html'), 'utf8');
+    const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+    const noindex = /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head);
+    const url = 'https://friendlycalculator.in/hi/calculators/' + slug + '.html';
+    if (noindex) assert.equal(sitemap.includes('<loc>' + url + '</loc>'), false, 'noindex Hindi page must stay out of sitemap: ' + slug);
+    else assert.ok(sitemap.includes('<loc>' + url + '</loc>'), 'indexable Hindi page missing from locale sitemap: ' + slug);
+  }
 });
