@@ -10,6 +10,7 @@ test('additive hreflang repair has no remaining unambiguous reciprocal additions
   const output = execFileSync(process.execPath, ['scripts/add-hreflang-reciprocals.cjs'], {
     cwd: root, encoding: 'utf8', maxBuffer: 5 * 1024 * 1024
   });
+  console.log(output);
   const match = output.match(/Additive hreflang reciprocal repair: (\{[^\n]+\})/);
   assert.ok(match, 'repair script must report a JSON summary');
   const summary = JSON.parse(match[1]);
