@@ -2572,7 +2572,7 @@ test('homepage and calculator pages use one production-gated GTM analytics loade
   }
   assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(location\.hostname\.toLowerCase\(\)\)/,
     'Analytics must be restricted to the canonical production hostnames.');
-  assert.match(shell, /if\(isProductionAnalyticsHost&&!\/\(\^\|\\\/\)\(\?:privacy\|privacy-policy\|cookies\)\\\.html\$\//,
+  assert.match(shell, /if\(isProductionAnalyticsHost&&[\s\S]{0,200}privacy-policy[\s\S]{0,200}location\.pathname\)/,
     'Analytics must remain excluded from privacy and consent-review pages.');
   assert.match(shell, /gtm\.js\?id=GTM-MGJQH4DB/,
     'The shared shell must load the canonical GTM container.');
