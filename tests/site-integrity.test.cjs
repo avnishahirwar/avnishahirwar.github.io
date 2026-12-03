@@ -1732,6 +1732,17 @@ test('Hindi and Arabic homepages cross-link the English and each other language 
   assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/hi/index.html" lang="hi">हिन्दी</a>'));
 });
 
+test('salary conversion page metadata accurately describes annual, daily and hourly gross pay', () => {
+  const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
+  assert.ok(salary.includes('<title>Salary Calculator: Monthly, Annual, Daily &amp; Hourly Pay</title>'));
+  assert.ok(salary.includes('<h1>Salary Calculator: Monthly, Annual, Daily & Hourly Pay</h1>'));
+  assert.match(salary, /name="description" content="Convert monthly salary to annual, daily and hourly gross pay/);
+  assert.match(salary, /tax, deductions and take-home pay are excluded/);
+  assert.match(salary, /Annualised gross pay = monthly gross pay × 12/);
+  assert.ok(salary.includes('property="og:title" content="Salary Calculator: Monthly, Annual, Daily & Hourly Pay"'));
+  assert.ok(salary.includes('name="twitter:title" content="Salary Calculator: Monthly, Annual, Daily & Hourly Pay"'));
+});
+
 test('income tax page title and heading identify the current salary-estimate tax year', () => {
   const tax = fs.readFileSync(path.join(root, 'calculators/income-tax-calculator.html'), 'utf8');
   assert.ok(tax.includes('<title>Income Tax Calculator India 2026–27 | Salary Tax Estimate</title>'));
