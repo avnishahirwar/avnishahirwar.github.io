@@ -28,8 +28,11 @@ test('language switching strips every configured locale prefix before routing to
   assert.match(shell, /const englishPath=currentLocale==='en'\?p:stripLocalePrefix\(p\)/);
   const catalogue = require('../config/language-catalogue.json');
   for (const locale of catalogue.locales.filter(item => item.code !== 'en')) {
-    const prefix = locale.code === 'uk' ? 'uk-UA' : locale.code;
-    assert.ok(shell.includes(prefix + "':'/" + prefix + "/index.html'") || shell.includes(prefix + ":'/" + prefix + "/index.html'"), 'Missing locale path prefix: ' + prefix);
+    if (locale.code === 'uk') {
+      assert.ok(shell.includes("uk:'/uk-UA/index.html'"), 'Missing dedicated Ukrainian homepage route');
+    } else {
+      assert.ok(shell.includes(locale.code + ":'/" + locale.code + "/index.html'"), 'Missing locale homepage route: ' + locale.code);
+    }
   }
 });
 
