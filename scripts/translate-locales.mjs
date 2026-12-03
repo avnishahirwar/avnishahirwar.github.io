@@ -134,14 +134,12 @@ function collectAttributeSlots(pieces) {
       const quote = match[2];
       const valueStart = match.index + match[0].indexOf(quote) + 1;
       slots.push({
-        value: htmlUnescape(rawValue),
-        apply(translated) {
-          const current = pieces[pieceIndex].value;
-          pieces[pieceIndex].value =
-            current.slice(0, valueStart) +
-            attributeEscape(translated, quote) +
-            current.slice(valueStart + rawValue.length);
-        }
+        kind: 'attribute',
+        pieceIndex,
+        valueStart,
+        valueLength: rawValue.length,
+        quote,
+        value: htmlUnescape(rawValue)
       });
     }
   }
@@ -241,7 +239,24 @@ export async function buildDraft(html, locale, translateStrings) {
       translated.some(x => typeof x !== 'string' || !x.trim())) {
     throw new Error(\`Expected \${sources.length} non-empty translated strings.\`);
   }
-  translatable.forEach((slot, index) => slot.apply(translated[index]));
+  const attributeEdits = new Map();
+  translatable.forEach((slot, index) => {
+    if (slot.kind === 'attribute') {
+      if (!attributeEdits.has(slot.pieceIndex)) attributeEdits.set(slot.pieceIndex, []);
+      attributeEdits.get(slot.pieceIndex).push({ ...slot, translated: translated[index] });
+    } else {
+      slot.apply(translated[index]);
+    }
+  });
+  for (const [pieceIndex, edits] of attributeEdits) {
+    edits.sort((a, b) => b.valueStart - a.valueStart);
+    for (const edit of edits) {
+      const piece = pieces[pieceIndex];
+      piece.value = piece.value.slice(0, edit.valueStart) +
+        attributeEscape(edit.translated, edit.quote) +
+        piece.value.slice(edit.valueStart + edit.valueLength);
+    }
+  }
   slots.filter(slot => slot.skipTranslation).forEach(slot => slot.apply());
   return safeDraftShell(pieces.map(piece => piece.value).join(''), locale);
 }
