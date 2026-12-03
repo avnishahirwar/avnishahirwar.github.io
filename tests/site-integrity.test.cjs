@@ -1779,7 +1779,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 });
 
 
-test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
+test('five new informational calculators remain in on-site search and use bounded browser-side calculations', () => {
   const pages = {
     'medical-unit-converter': ['Medical Unit Converter', '18.0182', '38.67', 'does not interpret'],
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
@@ -1796,7 +1796,8 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    const noindex = /<meta name="robots" content="noindex/i.test(html);
+    assert.ok(noindex, slug + ' remains noindex until its content-quality review is complete');
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1804,9 +1805,10 @@ test('five new informational calculators are indexed, discoverable and use bound
     const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
-    assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+    assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must remain available in on-site search');
+    assert.ok(!urls.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), slug + ' must stay out of the Google sitemap while noindex');
+    assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must stay out of the indexable directory while noindex');
+    assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' must stay out of the indexable About catalogue while noindex');
   }
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
