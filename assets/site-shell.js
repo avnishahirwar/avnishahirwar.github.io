@@ -262,6 +262,8 @@ if(isProductionAnalyticsHost&&!/(^|\/)(?:privacy|privacy-policy|cookies)\.html$/
 window.dataLayer=window.dataLayer||[];
 if(!window.__fcGtmContainerLoaded){
   window.__fcGtmContainerLoaded=true;
+  // Bootstrap GTM's All Pages trigger before requesting the container.
+  window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
   const injectGtm=()=>{
     if(window.__fcGtmScriptStarted)return;
     window.__fcGtmScriptStarted=true;
@@ -271,25 +273,13 @@ if(!window.__fcGtmContainerLoaded){
     gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';
     document.head.appendChild(gtmScript);
   };
-  const scheduleGtm=()=>{
-    // Direct GA4 remains available through its queued gtag commands. Delay the
-    // additional GTM container until the visitor has had time to use the page.
-    window.setTimeout(()=>{
-      if('requestIdleCallback' in window)window.requestIdleCallback(injectGtm,{timeout:8000});
-      else injectGtm();
-    },8000);
-  };
-  if(document.readyState==='complete')scheduleGtm();
-  else window.addEventListener('load',scheduleGtm,{once:true});
+  // Static head snippets are used on the homepage and Age Calculator.
+  // Load dynamically on other pages only, and never inject a duplicate container.
+  if(!document.querySelector('script[src*="gtm.js?id=GTM-MGJQH4DB"]'))injectGtm();
 }
 // Privacy-first analytics: GA4 is the only configured analytics provider.
 // Ensure localized pages also report to the same Friendly Calculator GA4 stream.
-if(typeof window.gtag!=='function'){
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){window.dataLayer.push(arguments)};
-  window.gtag('js',new Date());window.gtag('config','G-QVWQSEDRGL');
-  const gaScript=document.createElement('script');gaScript.async=true;gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-QVWQSEDRGL';document.head.appendChild(gaScript);
-}
+// GA4 is configured by the GTM container's G-XWJTG37S0D destination; do not load legacy direct GA tags.
 
 
 }
