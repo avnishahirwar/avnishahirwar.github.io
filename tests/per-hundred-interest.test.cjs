@@ -17,9 +17,9 @@ function calculate(file, principal, rate, months) {
   const elements = new Map();
   const form = { addEventListener(type, handler) { if (type === 'submit') this.handler = handler; } };
   elements.set('perHundredForm', form);
-  elements.set('principal', { value: String(principal) });
-  elements.set('rate', { value: String(rate) });
-  elements.set('months', { value: String(months) });
+  elements.set('principal', { value: String(principal), addEventListener() {} });
+  elements.set('rate', { value: String(rate), addEventListener() {} });
+  elements.set('months', { value: String(months), addEventListener() {} });
   elements.set('error', { textContent: '' });
   elements.set('result', { style: { display: 'none' } });
   for (const id of ['monthly', 'interest', 'total']) elements.set(id, { textContent: '' });
