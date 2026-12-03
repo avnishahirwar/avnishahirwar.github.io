@@ -40,6 +40,8 @@ on:
       - 'scripts/sync-calculator-counts.cjs'
       - 'scripts/repair-locale-public-links.cjs'
       - 'tests/repair-locale-public-links.test.cjs'
+      - 'scripts/add-hreflang-reciprocals.cjs'
+      - 'tests/add-hreflang-reciprocals.test.cjs'
       - 'calculator/site-directory.html'
       - 'calculator/physics-calculators.html'
       - 'config/site-directory-category-assignments.json'
