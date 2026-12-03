@@ -292,11 +292,23 @@ function countBy(items,key){
  return counts;
 }
 function extractH1AndIntro(html){
- const main=visibleMarkup(html);
- const match=/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(main);
+ let source=visibleMarkup(html);
+ let match=/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(source);
+ // Some localized calculator pages place the H1 in the hero header before
+ // the main calculator panel. Fall back to the full visible body in that case.
+ if(!match){
+  source=String(html||'');
+  for(const [tagName,nested] of [['script',false],['style',false],['noscript',false],['template',true],['svg',true]]){
+   source=removeNestedElementBlocks(source,tagName,{nested});
+  }
+  source=source.replace(/<!--[\s\S]*?-->/g,' ');
+  const body=source.match(/<body\b[\s\S]*?<\/body>/i);
+  if(body)source=body[0];
+  match=/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(source);
+ }
  if(!match)return {h1:'',intro:''};
  const h1=stripMarkup(match[1]);
- const after=main.slice(match.index+match[0].length);
+ const after=source.slice(match.index+match[0].length);
  const paragraphs=[...after.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
   .map(m=>stripMarkup(m[1])).filter(p=>p.split(/\s+/).filter(Boolean).length>=8);
  return {h1,intro:paragraphs[0]||''};
