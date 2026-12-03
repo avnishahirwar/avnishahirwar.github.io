@@ -312,7 +312,7 @@ function transformedFiles() {
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
     else if (relative === 'calculator/founder.html') html = updateFounder(html, total);
-    else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
+    else if (relative === 'calculator/about.html' || relative === 'hi/calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
     else html = updateGlobalText(html, total, core, international);
     result.set(relative, html);
   }
