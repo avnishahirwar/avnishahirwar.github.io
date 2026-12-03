@@ -11,9 +11,9 @@ const end = source.indexOf('/* ---------- B. Indexability is handled by adsense-
 assert.notEqual(end, -1, 'AdSense block ends before indexability section');
 const block = source.slice(start, end);
 
-assert.match(block, /hostname[^\\n]*===\\s*['"]friendlycalculator\\.in['"]/, 'only the canonical production hostname is eligible');
-assert.match(block, /document\\.documentElement\\.dataset\\.fcEnableAutoAds\\s*===\\s*['"]true['"]/, 'automatic ads require an explicit page-level opt-in');
-assert.match(block, /if\\s*\\(isProductionAdHost\\s*&&\\s*adsOptedIn\\s*&&\\s*!document\\.querySelector/, 'loader requires both the production hostname and opt-in');
+assert.ok(block.includes("String(window.location.hostname || '').toLowerCase() === 'friendlycalculator.in'"), 'only the canonical production hostname is eligible');
+assert.ok(block.includes("document.documentElement.dataset.fcEnableAutoAds === 'true'"), 'automatic ads require an explicit page-level opt-in');
+assert.ok(block.includes('if (isProductionAdHost && adsOptedIn && !document.querySelector(\'script[src*="adsbygoogle.js"]\'))'), 'loader requires both the production hostname and opt-in');
 assert.ok(block.indexOf('isProductionAdHost') < block.indexOf("document.createElement('script')"), 'hostname guard runs before script creation');
-assert.match(block, /pagead2?\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/, 'canonical publisher script URL is retained for production');
+assert.ok(block.includes("a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404'"), 'canonical publisher script URL is retained for production');
 console.log('PASS AdSense script is restricted to friendlycalculator.in and requires explicit opt-in.');
