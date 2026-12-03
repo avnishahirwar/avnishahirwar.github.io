@@ -110,16 +110,16 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
     });
     const presentPaths = new Set(present.map(page => page.file.slice(locale.length + 1)));
     const missing = englishPages.filter(page => !presentPaths.has(page.file));
-    let missingLangCount = 0;
-    let missingSiteShellCount = 0;
-    let missingHreflangCount = 0;
+    const missingLangPages = [];
+    const missingSiteShellPages = [];
+    const missingHreflangPages = [];
 
     for (const page of present) {
       const lang = page.html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
-      if (lang !== locale.toLowerCase()) missingLangCount++;
-      if (!/\/assets\/site-shell\.js(?:[?#"'])/i.test(page.html)) missingSiteShellCount++;
+      if (lang !== locale.toLowerCase()) missingLangPages.push(page.file);
+      if (!/\/assets\/site-shell\.js(?:[?#"'])/i.test(page.html)) missingSiteShellPages.push(page.file);
       const englishPath = page.file.slice(locale.length + 1);
-      if (!hasHreflang(page.html, 'en', englishPath)) missingHreflangCount++;
+      if (!hasHreflang(page.html, 'en', englishPath)) missingHreflangPages.push(page.file);
     }
 
     byLocale[locale] = {
@@ -130,9 +130,12 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
         : 0,
       missingCount: missing.length,
       missingPages: missing.map(page => page.file).sort(),
-      missingLangCount,
-      missingSiteShellCount,
-      missingHreflangCount
+      missingLangCount: missingLangPages.length,
+      missingLangPages: missingLangPages.sort(),
+      missingSiteShellCount: missingSiteShellPages.length,
+      missingSiteShellPages: missingSiteShellPages.sort(),
+      missingHreflangCount: missingHreflangPages.length,
+      missingHreflangPages: missingHreflangPages.sort()
     };
   }
 
@@ -161,6 +164,20 @@ function renderMarkdown(report) {
     '| Locale | Existing locale pages | English pages | Path coverage | Missing paths | Missing lang | Missing site shell | Missing English hreflang |',
     '|---|---:|---:|---:|---:|---:|---:|---:|',
     ...rows,
+    '',
+    '## Technical gaps by locale',
+    ...Object.entries(report.locales).flatMap(([locale, data]) => {
+      const groups = [
+        ['Missing or mismatched lang', data.missingLangPages || []],
+        ['Missing shared site shell', data.missingSiteShellPages || []],
+        ['Missing reciprocal English hreflang', data.missingHreflangPages || []]
+      ].filter(([, files]) => files.length);
+      if (!groups.length) return [];
+      return [
+        `### ${locale}`,
+        ...groups.flatMap(([label, files]) => [`- ${label}:`, ...files.map(file => `  - \`${file}\``)])
+      ];
+    }),
     '',
     'This audit measures route coverage and technical locale signals only. It does not certify that visible copy is translated accurately or that jurisdiction-specific content is correct.',
     'A matching HTML path may still contain untranslated text. Review page language, metadata, labels, FAQs, structured data and jurisdiction-specific assumptions before marking a locale complete.',
