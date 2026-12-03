@@ -93,7 +93,7 @@ def localize_html(src_html: str, slug: str, loc: dict, all_codes: list[str]) -> 
     target_url = f"https://friendlycalculator.in/{code}/calculators/{slug}"
 
     def update_root(match: re.Match) -> str:
-        attrs = match.group(1)
+        attrs = match.group(0)[5:-1]
         attrs = re.sub(r"\s+lang\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
         attrs = re.sub(r"\s+dir\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
         attrs = re.sub(r"\s+data-locale-fallback\s*=\s*([\"'])[^\"']*\1", "", attrs, flags=re.I)
