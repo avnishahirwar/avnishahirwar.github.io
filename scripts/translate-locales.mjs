@@ -385,6 +385,14 @@ async function mapLimit(items, limit, worker) {
   return results;
 }
 
+export function getTranslationConfig(env = process.env) {
+  return {
+    base: (env.TRANSLATION_API_BASE || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\\/+$/, ''),
+    key: env.GEMINI_API_KEY || env.TRANSLATION_API_KEY || '',
+    model: env.TRANSLATION_MODEL || 'gemini-3.8-flash',
+  };
+}
+
 async function run(args) {
   if (args.help) { console.log(usage()); return; }
   if (args.allIndexable && args.sources.length) throw new Error('Use either --all-indexable or --source, not both.');
@@ -427,12 +435,8 @@ async function run(args) {
     return;
   }
 
-  const config = {
-    base: process.env.TRANSLATION_API_BASE,
-    key: process.env.TRANSLATION_API_KEY,
-    model: process.env.TRANSLATION_MODEL,
-  };
-  if (!config.base || !config.key || !config.model) throw new Error('Set TRANSLATION_API_BASE, TRANSLATION_API_KEY, and TRANSLATION_MODEL. No files changed.');
+  const config = getTranslationConfig(process.env);
+  if (!config.key) throw new Error('Set the GEMINI_API_KEY GitHub Actions secret (or TRANSLATION_API_KEY). No files changed.');
   const jobs = selected.flatMap(locale => sources.map(source => ({ locale, source })));
   const failures = [];
   await mapLimit(jobs, args.concurrency, async ({ locale, source }) => {
