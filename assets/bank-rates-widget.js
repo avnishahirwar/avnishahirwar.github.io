@@ -87,11 +87,11 @@
         html += '<p>RBI policy benchmarks are not the same as a bank\'s customer loan APR. Actual loan offers depend on credit profile, product, fees and lender terms.</p>';
       }
       if (showBankRates && active.length) {
-        html += '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th><th>Tenure</th><th>General</th><th>Senior citizen</th><th>Effective from</th><th>Official source</th></tr></thead><tbody>';
+        html += '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th><th>Tenure</th><th>General</th><th>Senior citizen</th><th>Rate effective from</th><th>Official page updated</th><th>Source checked</th><th>Official source</th></tr></thead><tbody>';
         active.forEach(row => {
           const source = status.find(item => item.url === row.source);
           const stale = source && source.status !== 'updated';
-          html += '<tr><td>' + esc(row.bank) + (stale ? ' (stale)' : '') + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
+          html += '<tr><td>' + esc(row.bank) + (stale ? ' (stale)' : '') + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(row.effective_date || 'Not stated') + '</td><td>' + esc(source && source.page_updated_date || 'Not stated') + '</td><td>' + esc(source && source.checked_at ? date(source.checked_at) : 'Not recorded') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
         });
         html += '</tbody></table></div>';
       } else if (showBankRates) {
@@ -118,7 +118,7 @@
             '</p><p class="fc-rate-note">Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; RBI benchmarks are not individual loan quotes.</p>';
         }
       }
-      html += '<p class="fc-rate-meta">Data checked: ' + (data.checked_at ? date(data.checked_at) : 'No automated rate refresh has completed yet') + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
+      html += '<p class="fc-rate-meta">Rate data file last refreshed: ' + (data.checked_at ? date(data.checked_at) : 'No automated rate refresh has completed yet') + '. The table separately shows each bank page\'s own update date and the date we checked that source. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
       if (visibleStatuses.length) {
         html += '<p class="fc-rate-note">Rate-source status: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a> (' + esc(item.status) + ')').join(' · ') + '</p>';
       } else if (!status.length) {

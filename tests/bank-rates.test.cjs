@@ -46,9 +46,9 @@ test('rate widget withholds bank rows unless the official source refreshed succe
 
 test('rate widget escapes external data and displays effective dates and sources', () => {
   assert.match(widget, /const esc = value/);
-  assert.match(widget, /Data checked:/);
+  assert.match(widget, /Rate data file last refreshed:/);
   assert.match(widget, /Verify the exact amount, tenure/);
-  assert.match(widget, /Effective from/);
+  assert.match(widget, /Rate effective from/);
   assert.match(widget, /Official bank/);
   assert.match(widget, /Education Loan/);
   assert.match(widget, /Car Loan/);
@@ -127,4 +127,19 @@ test('empty fixture tests initial state, while published rates data remains muta
     assert.equal(typeof row.rate, 'string');
     assert.ok(/^\d{1,2}(?:\.\d{1,2})?%(?:\s*-\s*\d{1,2}(?:\.\d{1,2})?%)?$/.test(row.rate));
   }
+});
+
+test('SBI rate freshness distinguishes the rate effective date from the official page update and source check', () => {
+  const sbiSource = data.sources.find(item => item.bank === 'State Bank of India' && item.product === 'FD');
+  const sbiRows = data.bank_rates.filter(row => row.bank === 'State Bank of India' && row.product === 'FD');
+  assert.ok(sbiSource, 'SBI FD source metadata must exist');
+  assert.equal(sbiSource.status, 'updated', 'manually verified current SBI source must not be labelled stale');
+  assert.equal(sbiSource.page_updated_date, '16/06/2026');
+  assert.ok(Date.parse(sbiSource.checked_at), 'SBI source check timestamp must be recorded');
+  assert.ok(sbiRows.length > 0);
+  assert.ok(sbiRows.every(row => row.effective_date === '15/12/2025'), 'the historical effective date must remain visible and accurate');
+  assert.match(widget, /Rate effective from/);
+  assert.match(widget, /Official page updated/);
+  assert.match(widget, /Source checked/);
+  assert.match(widget, /Rate data file last refreshed/);
 });

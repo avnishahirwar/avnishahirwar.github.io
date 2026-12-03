@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T19:50:19Z",
+  "checked_at": "2026-12-03T00:23:05.860Z",
   "disclaimer": "Indicative rates transcribed from official public pages. Bank rates depend on amount, tenure, customer type, withdrawal option and booking date. RBI benchmarks are not personal loan offers. Confirm the applicable product terms directly with the institution. SIP returns are market-linked assumptions, not bank deposit rates.",
   "bank_rates": [
     {
@@ -790,7 +790,9 @@
       "status": "updated",
       "rows": 8,
       "checked_at": "2026-12-03T00:23:05.860Z",
-      "note": "Rates manually verified against official SBI page on 2026-12-03 (w.e.f. 15/12/2025); page renders its table via JS so automated HTML parsing may still fail."
+      "note": "Official SBI retail domestic term-deposit page manually checked on 3 December 2026. Its page revision date is 16/06/2026; the published retail rate card remains effective from 15/12/2025. These are separate dates.",
+      "page_updated_date": "16/06/2026",
+      "verification_method": "manual_official_page_review"
     },
     {
       "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
