@@ -51,3 +51,16 @@ test('popup refreshes visible search results after the index is fetched', () => 
   assert.match(popup, /render\(search\(q\.value\)\)/);
   assert.match(popup, /function safeCalculatorUrl/);
 });
+
+test('browser extension landing and privacy pages are discoverable from homepage and XML sitemap', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const generator = fs.readFileSync(path.join(root, 'scripts/generate-sitemaps.cjs'), 'utf8');
+  assert.ok(homepage.includes('href="/extension/"'));
+  assert.ok(sitemap.includes('https://friendlycalculator.in/extension/'));
+  assert.ok(sitemap.includes('https://friendlycalculator.in/extension/privacy.html'));
+  const exclusionStart = generator.indexOf('const EXCLUDED_DIRS = new Set([');
+  const exclusionEnd = generator.indexOf(']);', exclusionStart);
+  assert.ok(exclusionStart >= 0 && exclusionEnd > exclusionStart, 'Sitemap generator exclusion list must be present');
+  assert.doesNotMatch(generator.slice(exclusionStart, exclusionEnd), /extension/);
+});
