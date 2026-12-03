@@ -28441,5 +28441,12 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "Per-Hundred Interest Calculator (Saikda Byaj)",
+    "url": "/calculators/per-hundred-interest-calculator.html",
+    "category": "Finance",
+    "keywords": "saikda byaj calculator per hundred interest monthly interest per 100 rupees simple monthly interest",
+    "description": "Calculate simple monthly interest quoted per ₹100 of original principal, with formula, worked example and assumptions."
   }
 ]
