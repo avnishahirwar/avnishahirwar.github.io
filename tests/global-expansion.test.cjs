@@ -60,6 +60,15 @@ test('primary navigation follows category order and exposes the international hu
   assert.match(shell,/r\+'tax\.html'/);
 });
 
+test('saved language preference remains active on English fallback pages', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  assert.match(shell, /const routeLocale=pathLocale&&currentDocumentLocale===pathLocale\?pathLocale:''/);
+  assert.match(shell, /Object\.hasOwn\(supportedUiLocales,savedUiLocale\)\?savedUiLocale/);
+  assert.match(shell, /requestedUiLocale&&Object\.hasOwn\(supportedUiLocales,requestedUiLocale\)/);
+  assert.match(shell, /p==='\/'\?browserUiLocale/);
+  assert.match(shell, /Keep a visitor's explicit language choice across every page, including English fallback pages/);
+});
+
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"));
