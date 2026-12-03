@@ -30,9 +30,9 @@ The extension is a search shortcut. It does not calculate offline; selected calc
 
 ### Chrome Web Store
 - Register an eligible Chrome Web Store developer account and complete the one-time registration fee.
-- Upload `friendly-calculator-chrome-1.1.0.zip`.
-- Provide screenshots, a concise description, the privacy policy, and accurate data-use declarations.
-- Submit for review. A successful upload is not the same as approval or publication.
+- Create the first item and complete the listing, screenshots, privacy/data-use declarations, and first submission in the Developer Dashboard; the API cannot create the initial CWS item.
+- For later version updates, use the tag-based release workflow and explicitly select Chrome submission after setting the required GitHub Actions secrets and variables.
+- A successful API submission is not the same as approval or publication.
 
 ### Microsoft Edge Add-ons
 - Register a Microsoft Edge developer account (registration is free).
@@ -40,8 +40,8 @@ The extension is a search shortcut. It does not calculate offline; selected calc
 - Submit for certification and wait for the dashboard's published status.
 
 ### Firefox Add-ons
-- Submit `friendly-calculator-firefox-1.1.0.zip` through Mozilla Add-ons Developer Hub.
-- Complete source/permission disclosures and automated/manual review.
+- Submit through the tag-based release workflow using Mozilla API credentials; `extension/amo-metadata.json` supplies required first-version metadata.
+- Complete the full public listing and any source/permission disclosures in AMO, then allow automated/manual review to finish.
 - Use the approved public listing for Firefox desktop and Android where supported.
 
 ### Mobile and Safari

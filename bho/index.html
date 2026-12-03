@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>मुफ्त ऑनलाइन कैलकुलेटर: EMI, GST आ टैक्स</title>
 <meta name="description" content="भारत आ दुनिया भर खातिर मुफ्त ऑनलाइन कैलकुलेटर। भोजपुरी में लोन EMI, GST, आयकर, सेहत, गणित आ रोजमर्रा के हिसाब-किताब करीं।">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex,follow" data-quality-pass="untranslated">
 <link rel="canonical" href="https://friendlycalculator.in/bho/index.html"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -302,7 +302,7 @@ function loadCatalogue(){
  if(!cataloguePromise){
   cataloguePromise=fetch('/assets/calculator-search-index.json',{credentials:'same-origin',cache:'force-cache'})
    .then(response=>{if(!response.ok)throw new Error('Search index unavailable');return response.json();})
-   .then(items=>{if(!Array.isArray(items)||items.length!==2450)throw new Error('Search index validation failed');return items;})
+   .then(items=>{if(!Array.isArray(items)||items.length!==2449)throw new Error('Search index validation failed');return items;})
    .catch(error=>{cataloguePromise=null;throw error;});
  }
  return cataloguePromise;

@@ -4,20 +4,84 @@ on:
   push:
     tags:
       - "extension-v*"
+  workflow_dispatch:
+    inputs:
+      publish_chrome:
+        description: Submit this version to Chrome Web Store
+        type: boolean
+        required: true
+        default: false
+      publish_firefox:
+        description: Submit this version to Firefox Add-ons
+        type: boolean
+        required: true
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Build browser-specific packages
+      - name: Validate extension manifests and privacy copy
+        run: node --test tests/browser-extension.test.cjs
+      - name: Build and validate browser packages
         run: python3 extension/build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Lint the Firefox-specific package
+        run: |
+          mkdir -p extension/dist/firefox-unpacked
+          python3 - <<'PY'
+          import glob
+          import zipfile
+          packages = glob.glob("extension/dist/friendly-calculator-firefox-*.zip")
+          if len(packages) != 1:
+              raise SystemExit(f"Expected exactly one Firefox package, found {len(packages)}")
+          with zipfile.ZipFile(packages[0]) as archive:
+              archive.extractall("extension/dist/firefox-unpacked")
+          PY
+          npx --yes web-ext@10.5.0 lint --source-dir extension/dist/firefox-unpacked
+      - name: Validate release tag against the manifest version
+        if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && (inputs.publish_chrome || inputs.publish_firefox))
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            echo "Store submissions must run from an extension-v<version> tag." >&2
+            exit 1
+          fi
+          version="$(python3 -c 'import json; print(json.load(open("extension/manifest.json"))["version"])')"
+          expected="extension-v${version}"
+          if [[ "$GITHUB_REF_NAME" != "$expected" ]]; then
+            echo "Selected tag $GITHUB_REF_NAME does not match manifest version $version (expected $expected)." >&2
+            exit 1
+          fi
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-extension-packages-${{ github.sha }}
+          path: extension/dist/*.zip
+          if-no-files-found: error
+          retention-days: 90
+
+  github-release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-extension-packages-${{ github.sha }}
+          path: extension/dist
       - name: Publish downloadable packages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -25,3 +89,73 @@ jobs:
           gh release create "$GITHUB_REF_NAME" extension/dist/*.zip \
             --title "Friendly Calculator Browser Extension $GITHUB_REF_NAME" \
             --notes-file extension/RELEASE-NOTES.md
+
+  chrome-store:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_chrome
+    needs: build
+    runs-on: ubuntu-latest
+    environment: extension-store-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-extension-packages-${{ github.sha }}
+          path: extension/dist
+      - name: Upload, submit, and check Chrome Web Store status
+        env:
+          CWS_OAUTH_CLIENT_ID: ${{ secrets.CWS_OAUTH_CLIENT_ID }}
+          CWS_OAUTH_CLIENT_SECRET: ${{ secrets.CWS_OAUTH_CLIENT_SECRET }}
+          CWS_OAUTH_REFRESH_TOKEN: ${{ secrets.CWS_OAUTH_REFRESH_TOKEN }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          CWS_ITEM_ID: ${{ vars.CWS_ITEM_ID }}
+        run: python3 scripts/publish-chrome-store.py "$(find extension/dist -maxdepth 1 -name 'friendly-calculator-chrome-*.zip' -print -quit)"
+
+  firefox-addons:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_firefox
+    needs: build
+    runs-on: ubuntu-latest
+    environment: extension-store-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-extension-packages-${{ github.sha }}
+          path: extension/dist
+      - name: Prepare the Firefox-specific package source
+        run: |
+          mkdir -p extension/dist/firefox-unpacked
+          python3 - <<'PY'
+          import glob
+          import zipfile
+          packages = glob.glob("extension/dist/friendly-calculator-firefox-*.zip")
+          if len(packages) != 1:
+              raise SystemExit(f"Expected exactly one Firefox package, found {len(packages)}")
+          with zipfile.ZipFile(packages[0]) as archive:
+              archive.extractall("extension/dist/firefox-unpacked")
+          PY
+      - name: Submit listed Firefox add-on through Mozilla API
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: |
+          if [[ -z "$WEB_EXT_API_KEY" || -z "$WEB_EXT_API_SECRET" ]]; then
+            echo "Add AMO_API_KEY and AMO_API_SECRET in GitHub Actions secrets." >&2
+            exit 1
+          fi
+          npx --yes web-ext@10.5.0 sign \
+            --source-dir extension/dist/firefox-unpacked \
+            --artifacts-dir extension/dist/amo-signed \
+            --channel listed \
+            --amo-metadata extension/amo-metadata.json \
+            --approval-timeout 900000
+      - name: Keep Mozilla signing result with the workflow run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-amo-submission-${{ github.sha }}
+          path: extension/dist/amo-signed/*.xpi
+          if-no-files-found: ignore
+          retention-days: 30

@@ -30,7 +30,7 @@ jobs:
       - name: Upload browser packages
         uses: actions/upload-artifact@v4
         with:
-          name: friendly-calculator-browser-extensions-1.1.0
+          name: friendly-calculator-browser-extensions-${{ github.sha }}
           path: extension/dist/*.zip
           if-no-files-found: error
           retention-days: 90

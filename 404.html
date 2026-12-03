@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 1dc9440c2fc81296bb6a8a77c65fb2a654eb31e5)
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,4 +16,27 @@
 </head>
 <body>
 <main class="wrap"><section class="card" aria-labelledby="not-found-title"><span class="code">404</span><h1 id="not-found-title">Page not found</h1><p>The link may be outdated, the page may have moved, or the address may contain a typing mistake. You can continue with the calculator directory or search from the homepage.</p><div class="actions"><a href="/">Go to homepage</a><a class="secondary" href="/calculator/site-directory.html">Browse all calculators</a><a class="secondary" href="/blog/">Read calculator guides</a></div></section></main><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script>
+(function () {
+  var pathname = location.pathname;
+  var aliases = {
+    '/calculator/emi-calculator.html': '/calculators/loan-emi-calculator.html',
+    '/calculator/sip-calculator.html': '/calculators/sip-calculator.html',
+    '/calculator/partner.html': '/business/partnerships.html',
+    '/partner': '/business/partnerships.html',
+    '/partner/': '/business/partnerships.html'
+  };
+  var target = aliases[pathname];
+  if (!target && pathname.indexOf('/calculator/calculators/') === 0) {
+    target = '/calculators/' + pathname.slice('/calculator/calculators/'.length);
+  }
+  if (!target) {
+    var m = pathname.match(/^\/calculator\/(.+)$/);
+    if (!m || pathname === '/calculator/api.html') return;
+    target = '/calculators/' + m[1];
+  }
+  var destination = target + location.search + location.hash;
+  fetch(target, { method: 'HEAD' }).then(function (r) { if (r.ok) location.replace(destination); }).catch(function () {});
+})();
+</script>
 </body></html>
