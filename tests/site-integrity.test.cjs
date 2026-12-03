@@ -58,6 +58,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
   function injectedScripts(hostname) {
     const inserted = [];
     const document = {
+      documentElement: { dataset: {} },
       querySelector: () => null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
       head: { appendChild: script => inserted.push(script) }
@@ -2430,8 +2431,8 @@ test('About and Methodology use the hostname-gated shared analytics bootstrap', 
   for (const relative of ['calculator/about.html', 'calculator/methodology.html']) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.match(html, /assets\/site-shell\.js/, relative + ' must load the shared shell');
-    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL/i, relative + ' must not bypass the hostname guard');
-    assert.doesNotMatch(html, /gtag\(['"]config['"],\s*['"]G-QVWQSEDRGL['"]\)/i, relative + ' must not contain a direct GA4 config');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-XWJTG37S0D/i, relative + ' must not bypass the hostname guard');
+    assert.doesNotMatch(html, /gtag\(['"]config['"],\s*['"]G-XWJTG37S0D['"]\)/i, relative + ' must not contain a direct GA4 config');
   }
 });
 
@@ -2566,9 +2567,9 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
     const end = html.indexOf('\n}\n</script>', start);
     assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
     const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.ok(code.includes("gtag('config','G-XWJTG37S0D')"), name + ' must retain the GA4 property configuration');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
+  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-XWJTG37S0D"><\/script>/);
+  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-XWJTG37S0D'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
