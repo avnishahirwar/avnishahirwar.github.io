@@ -1,6 +1,11 @@
 name: Prepare core calculator fallback routes across locales
 
 on:
+  pull_request:
+    paths:
+      - "scripts/launch-top-calculators-all-locales.py"
+      - "tests/test_launch_top_calculators_all_locales.py"
+      - ".github/workflows/launch-top-calculators-all-locales.yml"
   push:
     branches: [main]
     paths:
@@ -12,7 +17,19 @@ permissions:
   contents: write
 
 jobs:
+  verify-fallback-generator:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test untranslated locale fallbacks remain English, noindex and outside hreflang clusters
+        run: python3 tests/test_launch_top_calculators_all_locales.py
+
   launch-locales:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
