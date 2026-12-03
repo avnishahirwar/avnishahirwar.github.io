@@ -26,6 +26,12 @@ class StaticSiteAuditTests(unittest.TestCase):
             '</urlset>',
             encoding="utf-8",
         )
+        (root / "sitemap-index.xml").write_text(
+            '<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            '<sitemap><loc>https://friendlycalculator.in/sitemap.xml</loc></sitemap>'
+            '</sitemapindex>',
+            encoding="utf-8",
+        )
 
     def test_valid_site_and_sitemap_have_no_critical_errors(self):
         with tempfile.TemporaryDirectory() as directory:
