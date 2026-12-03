@@ -73,7 +73,7 @@ test('draft translates visible text, SEO attributes and JSON-LD while preserving
 });
 
 test('refuses empty translated output rather than silently erasing content', async () => {
-  await assert.rejects(api.buildDraft('<p>Text</p>', { code: 'fr', direction: 'ltr' }, async () => ['']), /non-empty translated text strings/);
+  await assert.rejects(api.buildDraft('<p>Text</p>', { code: 'fr', direction: 'ltr' }, async () => ['']), /non-empty translated strings/);
 });
 
 test('fails closed when source HTML cannot receive noindex metadata', async () => {
