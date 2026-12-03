@@ -1,6 +1,6 @@
-/* Load the shared calculator indexability policy once. */
+/* Load the calculator-only indexability policy only where it is needed. */
 (()=> {
-  if(!document.head || document.querySelector('script[data-fc-adsense-curate]')) return;
+  if(!document.head || document.querySelector('script[data-fc-adsense-curate]') || !/^\/(?:[a-z]{2,3}\/)?calculators\//i.test(location.pathname)) return;
   const script=document.createElement('script');
   script.src='/assets/adsense-curate.js?v=20261128-index-policy';
   script.async=false;
@@ -260,6 +260,7 @@ if(isProductionAnalyticsHost&&!/(^|\/)(?:privacy|privacy-policy|cookies)\.html$/
 // Keep the existing direct GA4 configuration below; do not add a second GA4 tag
 // inside GTM unless the direct GA4 installation is deliberately migrated.
 window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
 if(!window.__fcGtmContainerLoaded){
   window.__fcGtmContainerLoaded=true;
   // Bootstrap GTM's All Pages trigger before requesting the container.
@@ -275,7 +276,16 @@ if(!window.__fcGtmContainerLoaded){
   };
   // Static head snippets are used on the homepage and Age Calculator.
   // Load dynamically on other pages only, and never inject a duplicate container.
-  if(!document.querySelector('script[src*="gtm.js?id=GTM-MGJQH4DB"]'))injectGtm();
+  if(!document.querySelector('script[src*="gtm.js?id=GTM-MGJQH4DB"]')){
+    // Defer the non-essential tag request until the page is usable. Calculator
+    // controls and article content should win the first network/CPU window.
+    const schedule=()=>{
+      if('requestIdleCallback' in window) window.requestIdleCallback(injectGtm,{timeout:2500});
+      else window.setTimeout(injectGtm,1200);
+    };
+    if(document.readyState==='complete') schedule();
+    else window.addEventListener('load',schedule,{once:true});
+  }
 }
 // Privacy-first analytics: GA4 is the only configured analytics provider.
 // Ensure localized pages also report to the same Friendly Calculator GA4 stream.
