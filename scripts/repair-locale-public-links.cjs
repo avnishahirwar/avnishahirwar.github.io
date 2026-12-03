@@ -30,12 +30,14 @@ function repairFile(file) {
     for (const prefix of prefixes) {
       const brokenUrl = 'https://friendlycalculator.in' + prefix + '/calculators/' + brokenSlug;
       const fullUrl = 'https://friendlycalculator.in' + prefix + '/calculators/' + fullSlug;
-      const escaped = brokenUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const pattern = new RegExp(escaped + '(?=["\\'])', 'g');
-      const matches = next.match(pattern);
-      if (matches) {
-        replacements += matches.length;
-        next = next.replace(pattern, fullUrl);
+      for (const quote of ['"', "'"]) {
+        const oldUrl = quote + brokenUrl + quote;
+        const newUrl = quote + fullUrl + quote;
+        const count = next.split(oldUrl).length - 1;
+        if (count) {
+          replacements += count;
+          next = next.split(oldUrl).join(newUrl);
+        }
       }
       const brokenPath = prefix + '/calculators/' + brokenSlug;
       const fullPath = prefix + '/calculators/' + fullSlug;
