@@ -164,9 +164,17 @@ test('API documentation uses the current public calculator catalogue count', () 
   const combinedIndex = [...searchIndex, ...additions.filter(item => !searchIndex.some(existing => existing.url === item.url))];
   const searchUrls = new Set(combinedIndex.map(item => item.url));
   const sitemapOnly = expectedSearchIndexUrls.filter(url => !searchUrls.has(url));
-  // Pages deliberately set to noindex stay searchable on-site but are not in the sitemap.
-  const isNoindex = url => { try { return /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(path.join(root, url.replace(/^\//, '')), 'utf8')); } catch (_) { return false; } };
-  const indexOnly = [...searchUrls].filter(url => !expectedSearchIndexUrls.includes(url) && !isNoindex(url));
+  // Noindex pages and non-canonical aliases remain searchable on-site but are excluded from Google sitemaps.
+  const isExcludedFromSitemap = url => {
+    try {
+      const html = fs.readFileSync(path.join(root, url.replace(/^\//, '')), 'utf8');
+      const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+      const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
+      const canonical = canonicalTag && canonicalTag[1];
+      return noindex || (canonical && canonical !== 'https://friendlycalculator.in' + url);
+    } catch (_) { return false; }
+  };
+  const indexOnly = [...searchUrls].filter(url => !expectedSearchIndexUrls.includes(url) && !isExcludedFromSitemap(url));
   assert.equal(sitemapOnly.length, 0, 'Sitemap routes missing from the calculator search index: ' + sitemapOnly.join(', '));
   assert.equal(indexOnly.length, 0, 'Search-index routes missing from the sitemap: ' + indexOnly.join(', '));
   assert.ok(docs.includes('The full website directory contains ' + indexedCatalogue.core.toLocaleString('en-US') + ' core calculator pages plus ' + indexedCatalogue.international.toLocaleString('en-US') + ' international calculator pages'));
