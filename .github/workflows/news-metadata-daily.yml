@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - name: Check public OG and Twitter metadata
         run: node scripts/repair-public-social-metadata.cjs --check
       - name: Check News metadata, social tags and NewsArticle JSON-LD
