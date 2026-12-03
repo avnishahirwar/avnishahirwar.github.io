@@ -1,0 +1,75 @@
+name: Generate multilingual translation drafts
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: Comma-separated English HTML paths, relative to the repository
+        required: true
+        default: index.html
+        type: string
+      locales:
+        description: Comma-separated locale codes; leave blank to target all 49 non-English locales
+        required: false
+        default: ""
+        type: string
+      batch_size:
+        description: Text strings per translation request (1–100)
+        required: true
+        default: "24"
+        type: string
+      concurrency:
+        description: Concurrent page translations (1–8)
+        required: true
+        default: "2"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate provider configuration and build drafts
+        env:
+          TRANSLATION_API_BASE: ${{ secrets.TRANSLATION_API_BASE }}
+          TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
+          TRANSLATION_MODEL: ${{ secrets.TRANSLATION_MODEL }}
+          SOURCE_PATHS: ${{ inputs.sources }}
+          TARGET_LOCALES: ${{ inputs.locales }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TRANSLATION_API_BASE" || -z "$TRANSLATION_API_KEY" || -z "$TRANSLATION_MODEL" ]]; then
+            echo "Configure TRANSLATION_API_BASE, TRANSLATION_API_KEY and TRANSLATION_MODEL as GitHub Actions secrets. No translation requests were sent." >&2
+            exit 1
+          fi
+          args=()
+          IFS=',' read -ra source_list <<< "$SOURCE_PATHS"
+          for source in "${source_list[@]}"; do
+            source="$(printf '%s' "$source" | xargs)"
+            [[ -n "$source" && "$source" != /* && "$source" != *".."* ]] || {
+              echo "Invalid repository-relative source path: $source" >&2
+              exit 1
+            }
+            args+=(--source "$source")
+          done
+          if [[ -n "$TARGET_LOCALES" ]]; then
+            args+=(--locale "$TARGET_LOCALES")
+          fi
+          args+=(--batch-size "$BATCH_SIZE" --concurrency "$CONCURRENCY" --output "$RUNNER_TEMP/translation-drafts")
+          node scripts/translate-locales.mjs "${args[@]}"
+      - name: Upload review-only translation drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-translation-drafts-${{ github.run_id }}
+          path: ${{ runner.temp }}/translation-drafts
+          if-no-files-found: error
+          retention-days: 30
