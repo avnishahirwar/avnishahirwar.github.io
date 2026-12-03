@@ -138,6 +138,21 @@ test('every sitemap URL maps to a committed page', () => {
   assert.deepEqual(missing, [], 'Missing sitemap targets: ' + missing.join(', '));
 });
 
+test('supplemental locale sitemap restores the corrected -index calculator URLs', () => {
+  const sitemapIndex = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
+  const supplemental = fs.readFileSync(path.join(root, 'sitemap-locale-repairs.xml'), 'utf8');
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-locale-repairs.xml'));
+  const urls = [...supplemental.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.equal(urls.length, 12, 'The supplemental sitemap contains the 12 repaired locale URLs only');
+  for (const url of urls) {
+    const file = localFile(url);
+    assert.ok(file && fs.existsSync(file), 'Missing repaired locale sitemap target: ' + url);
+    const html = fs.readFileSync(file, 'utf8');
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '"'), 'Repaired locale page must be self-canonical: ' + url);
+    assert.match(html, /name="robots" content="index,follow/);
+  }
+});
+
 test('every public sitemap page has a title, viewport and canonical URL', () => {
   const failures = [];
   for (const url of urls) {
