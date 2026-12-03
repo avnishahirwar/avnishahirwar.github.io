@@ -191,7 +191,7 @@ function collectJsonLdSlots(pieces, locale) {
 
 function localizeCanonicalUrls(html, locale) {
   const updateTag = (tag, attribute) => tag.replace(
-    new RegExp('(' + attribute + '\\s*=\\s*)(["\\'])(.*?)\\2', 'i'),
+    new RegExp(`(${attribute}\\s*=\\s*)(["'])(.*?)\\2`, 'i'),
     (whole, prefix, quote, value) => {
       try {
         const url = new URL(value);
