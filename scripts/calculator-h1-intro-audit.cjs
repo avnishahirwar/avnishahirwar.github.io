@@ -17,7 +17,7 @@ function decode(s){
  return String(s||'').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)));
 }
 function textOf(s){return decode(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();}
-function normalize(s){return textOf(s).normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}₹%]+/gu,' ').replace(/\s+/g,' ').trim();}
+function normalize(s){return textOf(s).normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{M}\p{N}₹%]+/gu,' ').replace(/\s+/g,' ').trim();}
 function visible(s){
  return String(s||'').replace(/<!--[\s\S]*?-->/g,' ')
   .replace(/<(script|style|noscript|template|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
