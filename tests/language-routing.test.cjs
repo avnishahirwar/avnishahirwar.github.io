@@ -236,6 +236,18 @@ test('Gujarati and Kannada basic calculators are indexable and join the indexabl
 });
 
 
+test('Ukrainian homepage uses a dedicated uk-UA route while /uk/ remains the English-GB market hub', () => {
+  assert.match(shell, /const pathLocale=\(\/\^\\\/uk-UA\\\//);
+  assert.match(shell, /uk:'\/uk-UA\/index\.html'/);
+  assert.match(shell, /uk:\{home:'Головна'/);
+  const ukPage = fs.readFileSync(path.join(__dirname, '..', 'uk-UA', 'index.html'), 'utf8');
+  const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
+  assert.match(ukPage, /<html lang="uk">/);
+  assert.match(ukPage, /hreflang="uk"/);
+  assert.match(ukHub, /<html lang="en-GB">/);
+  assert.doesNotMatch(ukHub, /hreflang="uk"/);
+});
+
 test('language selector is synchronized with the canonical 50-language catalogue', () => {
   const catalogue = require('../config/language-catalogue.json');
   const objectBody = key => {
@@ -400,4 +412,10 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const actual = [...prefixes[1].matchAll(/'([a-z]{2,3}(?:-[A-Z]{2})?)'/g)].map(match => match[1] === 'uk-UA' ? 'uk' : match[1]);
   const catalogue = require('../config/language-catalogue.json');
   assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en'));
+  const localeSitemapGenerator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
+  assert.match(localeSitemapGenerator, /'uk-UA'/, 'Locale sitemap must discover the distinct Ukrainian folder');
+  assert.match(localeSitemapGenerator, /first === 'uk-UA' \? 'uk' : first/, 'Ukrainian folder must publish under the uk sitemap language code');
+  assert.match(generator, /parts\[0\] === 'uk-UA' \? 'uk' : parts\[0\]/, 'Main sitemap must group Ukrainian pages with hreflang=uk');
+  const audit = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'audit-locale-coverage.cjs'), 'utf8');
+  assert.match(audit, /first === 'uk-UA' && localeSet\.has\('uk'\)/, 'Locale audit must recognize the Ukrainian route');
 });
