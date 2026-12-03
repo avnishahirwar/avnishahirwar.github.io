@@ -14,6 +14,31 @@ test('homepage presents Friendly Calculator as a global free calculator platform
   assert.match(home, /\/international\//);
 });
 
+test('homepage featured calculator selection does not claim unsupported usage rankings', () => {
+  assert.match(home, /<h2 id="top20-title">Featured 20 Calculators<\/h2>/);
+  assert.match(home, /A curated selection of useful calculators/);
+  assert.doesNotMatch(home, /The calculators Indians use most|Top 20 Calculators in India/);
+});
+
+test('Hindi About catalogue count and visible list match the published catalogue', () => {
+  const hindiAbout = fs.readFileSync(path.join(root, 'hi/calculator/about.html'), 'utf8');
+  assert.match(hindiAbout, /2,460 public calculators in the core catalogue plus 3 international calculator entries \(2,463 catalogue pages total\)/);
+  assert.doesNotMatch(hindiAbout, /2,450 public calculators|2,453 catalogue pages total|2,460 public calculators in the core catalogue plus 3 international calculator entries \(2,453/);
+  const start = hindiAbout.indexOf('<h2>Available calculators (2,463 tools)</h2>');
+  const listStart = hindiAbout.indexOf('<ol>', start);
+  const listEnd = hindiAbout.indexOf('</ol>', listStart);
+  assert.ok(start >= 0 && listStart > start && listEnd > listStart);
+  const list = hindiAbout.slice(listStart, listEnd);
+  assert.equal((list.match(/<li><a href=/g) || []).length, 2463);
+  for (const slug of [
+    'ai-inference-cost-calculator.html','api-rate-limit-calculator.html',
+    'cidr-subnet-calculator.html','cpu-performance-calculator.html',
+    'ip-address-calculator.html','latency-bandwidth-product-calculator.html',
+    'neural-network-parameter-calculator.html','robot-battery-runtime-calculator.html',
+    'robot-gear-ratio-calculator.html','uptime-sla-calculator.html'
+  ]) assert.ok(list.includes(slug), 'Hindi About list is missing ' + slug);
+});
+
 test('international directory links only to existing country-oriented and general-purpose tools', () => {
   for (const route of [
     '/calculators/mortgage-calculator.html',
