@@ -12,6 +12,11 @@ class OfficialBankTableParserTests(unittest.TestCase):
     def parse(self, html, bank="Test Bank", product="FD"):
         return MODULE.parse_rates(html, bank, product, "https://official.example/rates")
 
+    def test_sbi_page_revision_date_is_distinct_from_rate_effective_date(self):
+        text = "Last Updated On : Monday, 19-10-2026. Revised Rates for Public w.e.f. 15/12/2025"
+        self.assertEqual(MODULE.page_updated_date(text), "19/10/2026")
+        self.assertEqual(MODULE.effective_date("Revised Rates for Public w.e.f. 15/12/2025"), "15/12/2025")
+
     def test_sbi_chooses_revised_public_and_revised_senior_columns(self):
         html = """
         <p>Interest rates in % p.a.</p><table>
