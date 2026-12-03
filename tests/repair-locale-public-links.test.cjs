@@ -62,7 +62,7 @@ test('repairs relative payment links and truncated locale canonicals/hreflang wi
     assert.ok(html.includes('https://friendlycalculator.in/calculators/' + full));
     assert.ok(html.includes('https://friendlycalculator.in/zh/calculators/' + full));
     assert.ok(html.includes('Preserve this formula: 100 / 4'));
-    assert.doesNotMatch(html, /ahi-calculator-apnea-hypopnea-|bai-calculator-body-adiposity-|ffmi-calculator-fat-free-mass-/);
+    assert.doesNotMatch(html, /href=[\"'][^\"']*\/ahi-calculator-apnea-hypopnea-[\"']|href=[\"'][^\"']*\/bai-calculator-body-adiposity-[\"']|href=[\"'][^\"']*\/ffmi-calculator-fat-free-mass-[\"']/);
   }
 
   const checkRun = spawnSync(process.execPath, [sourceScript, '--check'], {cwd:fixture,encoding:'utf8'});
