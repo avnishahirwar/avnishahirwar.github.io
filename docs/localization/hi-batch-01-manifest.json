@@ -1,0 +1,711 @@
+{
+  "batch": 1,
+  "locale": "hi-IN",
+  "base_branch": "main",
+  "created_on": "2026-12-03",
+  "scope": "100 calculator URLs present in the English sitemap without a matching Hindi calculator URL in the current sitemap; candidates are not yet translated or indexable.",
+  "count": 100,
+  "completion_policy": "Count a page complete only after full Hindi title, metadata, visible labels, instructions, examples, FAQs and user-facing result/error messages are translated; calculator behavior and formula tests pass; canonical and hreflang point to the Hindi URL; production route is live-verified. Keep noindex until quality review passes.",
+  "pages": [
+    {
+      "sequence": 1,
+      "slug": "180-day-calculator.html",
+      "source_path": "/calculators/180-day-calculator.html",
+      "hindi_path": "/hi/calculators/180-day-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 2,
+      "slug": "5-3-1-calculator.html",
+      "source_path": "/calculators/5-3-1-calculator.html",
+      "hindi_path": "/hi/calculators/5-3-1-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 3,
+      "slug": "5-number-summary-calculator.html",
+      "source_path": "/calculators/5-number-summary-calculator.html",
+      "hindi_path": "/hi/calculators/5-number-summary-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 4,
+      "slug": "5k-pace-calculator.html",
+      "source_path": "/calculators/5k-pace-calculator.html",
+      "hindi_path": "/hi/calculators/5k-pace-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 5,
+      "slug": "8-hour-shift-calculator.html",
+      "source_path": "/calculators/8-hour-shift-calculator.html",
+      "hindi_path": "/hi/calculators/8-hour-shift-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 6,
+      "slug": "90-day-calculator.html",
+      "source_path": "/calculators/90-day-calculator.html",
+      "hindi_path": "/hi/calculators/90-day-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 7,
+      "slug": "absence-percentage-calculator.html",
+      "source_path": "/calculators/absence-percentage-calculator.html",
+      "hindi_path": "/hi/calculators/absence-percentage-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 8,
+      "slug": "accuracy-calculator.html",
+      "source_path": "/calculators/accuracy-calculator.html",
+      "hindi_path": "/hi/calculators/accuracy-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 9,
+      "slug": "acre-to-are-conversion.html",
+      "source_path": "/calculators/acre-to-are-conversion.html",
+      "hindi_path": "/hi/calculators/acre-to-are-conversion.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 10,
+      "slug": "acres-to-hectares-converter.html",
+      "source_path": "/calculators/acres-to-hectares-converter.html",
+      "hindi_path": "/hi/calculators/acres-to-hectares-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 11,
+      "slug": "acres-to-square-feet-calculator.html",
+      "source_path": "/calculators/acres-to-square-feet-calculator.html",
+      "hindi_path": "/hi/calculators/acres-to-square-feet-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 12,
+      "slug": "acres-to-square-miles-calculator.html",
+      "source_path": "/calculators/acres-to-square-miles-calculator.html",
+      "hindi_path": "/hi/calculators/acres-to-square-miles-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 13,
+      "slug": "actual-yield-calculator.html",
+      "source_path": "/calculators/actual-yield-calculator.html",
+      "hindi_path": "/hi/calculators/actual-yield-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 14,
+      "slug": "add-minutes-calculator.html",
+      "source_path": "/calculators/add-minutes-calculator.html",
+      "hindi_path": "/hi/calculators/add-minutes-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 15,
+      "slug": "add-time-calculator.html",
+      "source_path": "/calculators/add-time-calculator.html",
+      "hindi_path": "/hi/calculators/add-time-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 16,
+      "slug": "adding-hours-and-minutes-calculator.html",
+      "source_path": "/calculators/adding-hours-and-minutes-calculator.html",
+      "hindi_path": "/hi/calculators/adding-hours-and-minutes-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 17,
+      "slug": "adding-hours-calculator.html",
+      "source_path": "/calculators/adding-hours-calculator.html",
+      "hindi_path": "/hi/calculators/adding-hours-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 18,
+      "slug": "age-difference-calculator.html",
+      "source_path": "/calculators/age-difference-calculator.html",
+      "hindi_path": "/hi/calculators/age-difference-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 19,
+      "slug": "age-in-days-calculator.html",
+      "source_path": "/calculators/age-in-days-calculator.html",
+      "hindi_path": "/hi/calculators/age-in-days-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 20,
+      "slug": "age-in-weeks-calculator.html",
+      "source_path": "/calculators/age-in-weeks-calculator.html",
+      "hindi_path": "/hi/calculators/age-in-weeks-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 21,
+      "slug": "age-in-years-calculator.html",
+      "source_path": "/calculators/age-in-years-calculator.html",
+      "hindi_path": "/hi/calculators/age-in-years-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 22,
+      "slug": "age-in-years-months-and-days-calculator.html",
+      "source_path": "/calculators/age-in-years-months-and-days-calculator.html",
+      "hindi_path": "/hi/calculators/age-in-years-months-and-days-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 23,
+      "slug": "alien-civilization-calculator.html",
+      "source_path": "/calculators/alien-civilization-calculator.html",
+      "hindi_path": "/hi/calculators/alien-civilization-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 24,
+      "slug": "all-in-one-converter.html",
+      "source_path": "/calculators/all-in-one-converter.html",
+      "hindi_path": "/hi/calculators/all-in-one-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 25,
+      "slug": "angular-velocity-calculator.html",
+      "source_path": "/calculators/angular-velocity-calculator.html",
+      "hindi_path": "/hi/calculators/angular-velocity-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 26,
+      "slug": "anniversary-calculator.html",
+      "source_path": "/calculators/anniversary-calculator.html",
+      "hindi_path": "/hi/calculators/anniversary-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 27,
+      "slug": "appliance-depreciation-calculator.html",
+      "source_path": "/calculators/appliance-depreciation-calculator.html",
+      "hindi_path": "/hi/calculators/appliance-depreciation-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 28,
+      "slug": "apr-calculator.html",
+      "source_path": "/calculators/apr-calculator.html",
+      "hindi_path": "/hi/calculators/apr-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 29,
+      "slug": "arc-length-calculator.html",
+      "source_path": "/calculators/arc-length-calculator.html",
+      "hindi_path": "/hi/calculators/arc-length-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 30,
+      "slug": "area-of-a-right-triangle-calculator.html",
+      "source_path": "/calculators/area-of-a-right-triangle-calculator.html",
+      "hindi_path": "/hi/calculators/area-of-a-right-triangle-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 31,
+      "slug": "area-of-a-sphere-calculator.html",
+      "source_path": "/calculators/area-of-a-sphere-calculator.html",
+      "hindi_path": "/hi/calculators/area-of-a-sphere-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 32,
+      "slug": "area-of-a-square-calculator.html",
+      "source_path": "/calculators/area-of-a-square-calculator.html",
+      "hindi_path": "/hi/calculators/area-of-a-square-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 33,
+      "slug": "area-of-a-trapezoid-calculator.html",
+      "source_path": "/calculators/area-of-a-trapezoid-calculator.html",
+      "hindi_path": "/hi/calculators/area-of-a-trapezoid-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 34,
+      "slug": "ares-to-hectares-calculator.html",
+      "source_path": "/calculators/ares-to-hectares-calculator.html",
+      "hindi_path": "/hi/calculators/ares-to-hectares-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 35,
+      "slug": "arrhenius-equation-calculator.html",
+      "source_path": "/calculators/arrhenius-equation-calculator.html",
+      "hindi_path": "/hi/calculators/arrhenius-equation-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 36,
+      "slug": "astronomical-unit-calculator.html",
+      "source_path": "/calculators/astronomical-unit-calculator.html",
+      "hindi_path": "/hi/calculators/astronomical-unit-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 37,
+      "slug": "atm-to-pascals-conversion.html",
+      "source_path": "/calculators/atm-to-pascals-conversion.html",
+      "hindi_path": "/hi/calculators/atm-to-pascals-conversion.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 38,
+      "slug": "audiobooks-calculator-reclaim-the-dead-time.html",
+      "source_path": "/calculators/audiobooks-calculator-reclaim-the-dead-time.html",
+      "hindi_path": "/hi/calculators/audiobooks-calculator-reclaim-the-dead-time.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 39,
+      "slug": "average-rating-calculator.html",
+      "source_path": "/calculators/average-rating-calculator.html",
+      "hindi_path": "/hi/calculators/average-rating-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 40,
+      "slug": "back-to-school-calculator.html",
+      "source_path": "/calculators/back-to-school-calculator.html",
+      "hindi_path": "/hi/calculators/back-to-school-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 41,
+      "slug": "bag-footprint-calculator.html",
+      "source_path": "/calculators/bag-footprint-calculator.html",
+      "hindi_path": "/hi/calculators/bag-footprint-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 42,
+      "slug": "baker-s-percentage-calculator.html",
+      "source_path": "/calculators/baker-s-percentage-calculator.html",
+      "hindi_path": "/hi/calculators/baker-s-percentage-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 43,
+      "slug": "bar-to-psi-conversion.html",
+      "source_path": "/calculators/bar-to-psi-conversion.html",
+      "hindi_path": "/hi/calculators/bar-to-psi-conversion.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 44,
+      "slug": "bath-vs-shower-calculator.html",
+      "source_path": "/calculators/bath-vs-shower-calculator.html",
+      "hindi_path": "/hi/calculators/bath-vs-shower-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 45,
+      "slug": "bathroom-mirror-size-calculator.html",
+      "source_path": "/calculators/bathroom-mirror-size-calculator.html",
+      "hindi_path": "/hi/calculators/bathroom-mirror-size-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 46,
+      "slug": "battery-charge-time-calculator.html",
+      "source_path": "/calculators/battery-charge-time-calculator.html",
+      "hindi_path": "/hi/calculators/battery-charge-time-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 47,
+      "slug": "bc-to-ad-calculator.html",
+      "source_path": "/calculators/bc-to-ad-calculator.html",
+      "hindi_path": "/hi/calculators/bc-to-ad-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 48,
+      "slug": "bed-size-calculator.html",
+      "source_path": "/calculators/bed-size-calculator.html",
+      "hindi_path": "/hi/calculators/bed-size-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 49,
+      "slug": "bicycle-lubricant-cost-to-run-calculator.html",
+      "source_path": "/calculators/bicycle-lubricant-cost-to-run-calculator.html",
+      "hindi_path": "/hi/calculators/bicycle-lubricant-cost-to-run-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 50,
+      "slug": "bike-gear-calculator.html",
+      "source_path": "/calculators/bike-gear-calculator.html",
+      "hindi_path": "/hi/calculators/bike-gear-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 51,
+      "slug": "bike-size-calculator.html",
+      "source_path": "/calculators/bike-size-calculator.html",
+      "hindi_path": "/hi/calculators/bike-size-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 52,
+      "slug": "bilinear-interpolation-calculator.html",
+      "source_path": "/calculators/bilinear-interpolation-calculator.html",
+      "hindi_path": "/hi/calculators/bilinear-interpolation-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 53,
+      "slug": "binary-to-hexadecimal-converter.html",
+      "source_path": "/calculators/binary-to-hexadecimal-converter.html",
+      "hindi_path": "/hi/calculators/binary-to-hexadecimal-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 54,
+      "slug": "binary-to-octal-converter.html",
+      "source_path": "/calculators/binary-to-octal-converter.html",
+      "hindi_path": "/hi/calculators/binary-to-octal-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 55,
+      "slug": "birth-from-death-date-calculator.html",
+      "source_path": "/calculators/birth-from-death-date-calculator.html",
+      "hindi_path": "/hi/calculators/birth-from-death-date-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 56,
+      "slug": "birth-year-calculator.html",
+      "source_path": "/calculators/birth-year-calculator.html",
+      "hindi_path": "/hi/calculators/birth-year-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 57,
+      "slug": "birthday-calculator.html",
+      "source_path": "/calculators/birthday-calculator.html",
+      "hindi_path": "/hi/calculators/birthday-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 58,
+      "slug": "blended-rate-calculator.html",
+      "source_path": "/calculators/blended-rate-calculator.html",
+      "hindi_path": "/hi/calculators/blended-rate-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 59,
+      "slug": "boat-speed-calculator.html",
+      "source_path": "/calculators/boat-speed-calculator.html",
+      "hindi_path": "/hi/calculators/boat-speed-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 60,
+      "slug": "boiling-point-calculator.html",
+      "source_path": "/calculators/boiling-point-calculator.html",
+      "hindi_path": "/hi/calculators/boiling-point-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 61,
+      "slug": "bold-text-generator.html",
+      "source_path": "/calculators/bold-text-generator.html",
+      "hindi_path": "/hi/calculators/bold-text-generator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 62,
+      "slug": "books-vs-ebooks-calculator.html",
+      "source_path": "/calculators/books-vs-ebooks-calculator.html",
+      "hindi_path": "/hi/calculators/books-vs-ebooks-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 63,
+      "slug": "box-plot-calculator.html",
+      "source_path": "/calculators/box-plot-calculator.html",
+      "hindi_path": "/hi/calculators/box-plot-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 64,
+      "slug": "break-even-point-calculator.html",
+      "source_path": "/calculators/break-even-point-calculator.html",
+      "hindi_path": "/hi/calculators/break-even-point-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 65,
+      "slug": "bsa-calculator-body-surface-area.html",
+      "source_path": "/calculators/bsa-calculator-body-surface-area.html",
+      "hindi_path": "/hi/calculators/bsa-calculator-body-surface-area.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 66,
+      "slug": "bsfc-calculator.html",
+      "source_path": "/calculators/bsfc-calculator.html",
+      "hindi_path": "/hi/calculators/bsfc-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 67,
+      "slug": "business-days-calculator.html",
+      "source_path": "/calculators/business-days-calculator.html",
+      "hindi_path": "/hi/calculators/business-days-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 68,
+      "slug": "business-loan-calculator.html",
+      "source_path": "/calculators/business-loan-calculator.html",
+      "hindi_path": "/hi/calculators/business-loan-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 69,
+      "slug": "butter-calculator-how-much-is-a-stick-of-butter.html",
+      "source_path": "/calculators/butter-calculator-how-much-is-a-stick-of-butter.html",
+      "hindi_path": "/hi/calculators/butter-calculator-how-much-is-a-stick-of-butter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 70,
+      "slug": "byte-conversion-calculator.html",
+      "source_path": "/calculators/byte-conversion-calculator.html",
+      "hindi_path": "/hi/calculators/byte-conversion-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 71,
+      "slug": "calendar-countdown-calculator.html",
+      "source_path": "/calculators/calendar-countdown-calculator.html",
+      "hindi_path": "/hi/calculators/calendar-countdown-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 72,
+      "slug": "car-loan-eligibility-calculator.html",
+      "source_path": "/calculators/car-loan-eligibility-calculator.html",
+      "hindi_path": "/hi/calculators/car-loan-eligibility-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 73,
+      "slug": "carbon-footprint-calculator.html",
+      "source_path": "/calculators/carbon-footprint-calculator.html",
+      "hindi_path": "/hi/calculators/carbon-footprint-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 74,
+      "slug": "cc-to-liter-converter.html",
+      "source_path": "/calculators/cc-to-liter-converter.html",
+      "hindi_path": "/hi/calculators/cc-to-liter-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 75,
+      "slug": "cc-to-ml-converter.html",
+      "source_path": "/calculators/cc-to-ml-converter.html",
+      "hindi_path": "/hi/calculators/cc-to-ml-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 76,
+      "slug": "celsius-to-fahrenheit-converter.html",
+      "source_path": "/calculators/celsius-to-fahrenheit-converter.html",
+      "hindi_path": "/hi/calculators/celsius-to-fahrenheit-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 77,
+      "slug": "chain-length-calculator.html",
+      "source_path": "/calculators/chain-length-calculator.html",
+      "hindi_path": "/hi/calculators/chain-length-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 78,
+      "slug": "chilled-drink-calculator.html",
+      "source_path": "/calculators/chilled-drink-calculator.html",
+      "hindi_path": "/hi/calculators/chilled-drink-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 79,
+      "slug": "christmas-countdown-calculator.html",
+      "source_path": "/calculators/christmas-countdown-calculator.html",
+      "hindi_path": "/hi/calculators/christmas-countdown-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 80,
+      "slug": "christmas-tree-footprint-calculator.html",
+      "source_path": "/calculators/christmas-tree-footprint-calculator.html",
+      "hindi_path": "/hi/calculators/christmas-tree-footprint-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 81,
+      "slug": "chronological-age-calculator.html",
+      "source_path": "/calculators/chronological-age-calculator.html",
+      "hindi_path": "/hi/calculators/chronological-age-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 82,
+      "slug": "circle-perimeter-calculator.html",
+      "source_path": "/calculators/circle-perimeter-calculator.html",
+      "hindi_path": "/hi/calculators/circle-perimeter-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 83,
+      "slug": "circle-skirt-calculator.html",
+      "source_path": "/calculators/circle-skirt-calculator.html",
+      "hindi_path": "/hi/calculators/circle-skirt-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 84,
+      "slug": "circumference-and-area-of-a-circle-calculator.html",
+      "source_path": "/calculators/circumference-and-area-of-a-circle-calculator.html",
+      "hindi_path": "/hi/calculators/circumference-and-area-of-a-circle-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 85,
+      "slug": "circumference-calculator.html",
+      "source_path": "/calculators/circumference-calculator.html",
+      "hindi_path": "/hi/calculators/circumference-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 86,
+      "slug": "circumscribed-circle-calculator.html",
+      "source_path": "/calculators/circumscribed-circle-calculator.html",
+      "hindi_path": "/hi/calculators/circumscribed-circle-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 87,
+      "slug": "clock-angle-calculator.html",
+      "source_path": "/calculators/clock-angle-calculator.html",
+      "hindi_path": "/hi/calculators/clock-angle-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 88,
+      "slug": "cm-to-in-converter.html",
+      "source_path": "/calculators/cm-to-in-converter.html",
+      "hindi_path": "/hi/calculators/cm-to-in-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 89,
+      "slug": "cm-to-m-converter.html",
+      "source_path": "/calculators/cm-to-m-converter.html",
+      "hindi_path": "/hi/calculators/cm-to-m-converter.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 90,
+      "slug": "coefficient-of-determination-calculator-r-squared.html",
+      "source_path": "/calculators/coefficient-of-determination-calculator-r-squared.html",
+      "hindi_path": "/hi/calculators/coefficient-of-determination-calculator-r-squared.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 91,
+      "slug": "cohen-s-d-calculator.html",
+      "source_path": "/calculators/cohen-s-d-calculator.html",
+      "hindi_path": "/hi/calculators/cohen-s-d-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 92,
+      "slug": "college-gpa-calculator.html",
+      "source_path": "/calculators/college-gpa-calculator.html",
+      "hindi_path": "/hi/calculators/college-gpa-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 93,
+      "slug": "compression-ratio-calculator.html",
+      "source_path": "/calculators/compression-ratio-calculator.html",
+      "hindi_path": "/hi/calculators/compression-ratio-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 94,
+      "slug": "cone-volume-calculator.html",
+      "source_path": "/calculators/cone-volume-calculator.html",
+      "hindi_path": "/hi/calculators/cone-volume-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 95,
+      "slug": "correlation-coefficient-calculator-matthews.html",
+      "source_path": "/calculators/correlation-coefficient-calculator-matthews.html",
+      "hindi_path": "/hi/calculators/correlation-coefficient-calculator-matthews.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 96,
+      "slug": "correlation-coefficient-calculator.html",
+      "source_path": "/calculators/correlation-coefficient-calculator.html",
+      "hindi_path": "/hi/calculators/correlation-coefficient-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 97,
+      "slug": "cos-1-calculator.html",
+      "source_path": "/calculators/cos-1-calculator.html",
+      "hindi_path": "/hi/calculators/cos-1-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 98,
+      "slug": "cost-per-minute-calculator.html",
+      "source_path": "/calculators/cost-per-minute-calculator.html",
+      "hindi_path": "/hi/calculators/cost-per-minute-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 99,
+      "slug": "count-hours-calculator.html",
+      "source_path": "/calculators/count-hours-calculator.html",
+      "hindi_path": "/hi/calculators/count-hours-calculator.html",
+      "status": "pending_translation_and_qa"
+    },
+    {
+      "sequence": 100,
+      "slug": "covariance-calculator.html",
+      "source_path": "/calculators/covariance-calculator.html",
+      "hindi_path": "/hi/calculators/covariance-calculator.html",
+      "status": "pending_translation_and_qa"
+    }
+  ]
+}
