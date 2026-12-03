@@ -1,6 +1,9 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
 const {auditPage,mainText,stripMarkup,normalizeFrequencyValue}=require('../scripts/adsense-page-quality-audit.cjs');
 test('visible main text excludes script and style boilerplate',()=>{
  const text=mainText('<main><h1>Loan calculator</h1><p>Formula and worked example</p><script>fake words</script><style>.x{}</style></main>');
@@ -209,4 +212,33 @@ test('raw-text closing tags use only HTML whitespace and do not accept a non-bre
  assert.equal(mainText(html).includes(hidden),false);
  assert.equal(mainText(html).includes('const marker'),false);
  assert.equal(mainText(html).includes(visible),true);
+});
+
+test('audits H1 and first-intro uniqueness across locales without comparing translations across languages',()=>{
+ const {auditHeadingIntroUniqueness}=require('../scripts/adsense-page-quality-audit.cjs');
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'fc-heading-intro-'));
+ try{
+  fs.mkdirSync(path.join(root,'calculators'),{recursive:true});
+  fs.mkdirSync(path.join(root,'hi','calculators'),{recursive:true});
+  const en='<main><h1>Sample Calculator</h1><p>Calculate a sample result using the exact values and units entered for this specific example.</p></main>';
+  const hi='<main><h1>नमूना कैलकुलेटर</h1><p>दर्ज किए गए मानों और इकाइयों से इस उदाहरण का परिणाम निकालें।</p></main>';
+  fs.writeFileSync(path.join(root,'calculators','one.html'),en);
+  fs.writeFileSync(path.join(root,'calculators','two.html'),en);
+  fs.writeFileSync(path.join(root,'hi','calculators','one.html'),hi);
+  const report=auditHeadingIntroUniqueness(root);
+  assert.equal(report.totalCalculatorPages,3);
+  assert.equal(report.auditedPages,3);
+  assert.equal(report.localeCount,2);
+  assert.equal(report.duplicateH1PageCount,2);
+  assert.equal(report.duplicateIntroPageCount,2);
+  assert.equal(report.locales.find(x=>x.locale==='hi').duplicateH1Pages,0);
+ }finally{
+  fs.rmSync(root,{recursive:true,force:true});
+ }
+});
+test('extracts the first meaningful paragraph after the single H1',()=>{
+ const {extractH1AndIntro}=require('../scripts/adsense-page-quality-audit.cjs');
+ const result=extractH1AndIntro('<main><p>SHORT</p><h1>Land Area Calculator</h1><p>Convert a measured plot area between common units with a locally confirmed conversion factor.</p><p>Additional details.</p></main>');
+ assert.equal(result.h1,'Land Area Calculator');
+ assert.equal(result.intro,'Convert a measured plot area between common units with a locally confirmed conversion factor.');
 });
