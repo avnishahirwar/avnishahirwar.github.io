@@ -426,8 +426,8 @@ const routeLocale=pathLocale&&currentDocumentLocale===pathLocale?pathLocale:'';
 // A genuinely localized URL remains authoritative; browser language is used only before a choice exists.
 const currentLocale=routeLocale||(Object.hasOwn(supportedUiLocales,savedUiLocale)?savedUiLocale:(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:(p==='/'?browserUiLocale:(Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale:browserUiLocale))));
 const localeHome={en:'/',zh:'/zh/index.html',hi:'/hi/index.html',es:'/es/index.html',ar:'/ar/index.html',fr:'/fr/index.html',bn:'/bn/index.html',pt:'/pt/index.html',id:'/id/index.html',ur:'/ur/index.html',ru:'/ru/index.html',de:'/de/index.html',ja:'/ja/index.html',pcm:'/pcm/index.html',arz:'/arz/index.html',mr:'/mr/index.html',vi:'/vi/index.html',te:'/te/index.html',sw:'/sw/index.html',ha:'/ha/index.html',tr:'/tr/index.html',pa:'/pa/index.html',fil:'/fil/index.html',ta:'/ta/index.html',yue:'/yue/index.html',wuu:'/wuu/index.html',fa:'/fa/index.html',ko:'/ko/index.html',am:'/am/index.html',th:'/th/index.html',jv:'/jv/index.html',it:'/it/index.html',gu:'/gu/index.html',kn:'/kn/index.html',yo:'/yo/index.html',bho:'/bho/index.html',nl:'/nl/index.html',pl:'/pl/index.html',ml:'/ml/index.html',or:'/or/index.html',ne:'/ne/index.html',si:'/si/index.html',uk:'/uk/index.html',uz:'/uz/index.html',ps:'/ps/index.html',so:'/so/index.html',he:'/he/index.html',my:'/my/index.html',ro:'/ro/index.html',sd:'/sd/index.html'};
-// A saved visitor choice wins; otherwise use the browser's supported language.
-// Only the root entry point auto-selects a language; explicit page routes remain authoritative.
+// A saved visitor choice wins on English fallback pages; matching localized routes stay authoritative.
+// Browser language is used only when the visitor has not selected a language.
 if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash);
 
 const chrome={
