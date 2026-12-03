@@ -8,15 +8,17 @@ const html=fs.readFileSync(path.join(root,'sitemap.html'),'utf8');
 const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
 const client=fs.readFileSync(path.join(root,'assets/human-sitemap.js'),'utf8');
 const { renderHumanSitemap } = require('../scripts/generate-human-sitemap.cjs');
+const { publishedCalculatorEntries } = require('../scripts/sync-calculator-counts.cjs');
+const canonicalEntries = publishedCalculatorEntries();
 
 test('human sitemap lists every public calculator catalogue URL exactly once',()=>{
  const urls=[...html.matchAll(/<li class="sitemap-item" data-search="[^"]*"><a href="([^"]+)">/g)].map(m=>m[1]);
- assert.equal(urls.length,entries.length);
+	 assert.equal(urls.length,canonicalEntries.length);
  assert.equal(new Set(urls).size,urls.length);
- assert.deepEqual([...urls].sort(),entries.map(x=>x.url).sort());
+	 assert.deepEqual([...urls].sort(),canonicalEntries.map(x=>x.url).sort());
 });
 test('human sitemap groups every catalogue category and has indexable metadata',()=>{
- const categories=new Set(entries.map(x=>(x.category||'Other').trim().toLocaleLowerCase('en')));
+	 const categories=new Set(canonicalEntries.map(x=>(x.category||'Other').trim().toLocaleLowerCase('en')));
  assert.equal((html.match(/<details class="sitemap-category"/g)||[]).length,categories.size);
  assert.match(html,/<meta name="robots" content="index,follow/);
  assert.match(html,/<link rel="canonical" href="https:\/\/friendlycalculator\.in\/sitemap\.html"/);
@@ -28,11 +30,11 @@ test('shared footer exposes sitemap in every supported language',()=>{
 });
 
 test('human sitemap generator reproduces the checked-in complete catalogue without changing the site shell',()=>{
- assert.equal(renderHumanSitemap(html,entries),html);
- const total=entries.length;
- const calculators=entries.filter(x=>x.url.startsWith('/calculators/')).length;
- const international=total-calculators;
- const categories=new Set(entries.map(x=>(x.category||'Other').trim().toLocaleLowerCase('en'))).size;
+	 assert.equal(renderHumanSitemap(html,canonicalEntries),html);
+	 const total=canonicalEntries.length;
+	 const calculators=canonicalEntries.filter(x=>x.url.startsWith('/calculators/')).length;
+	 const international=total-calculators;
+	 const categories=new Set(canonicalEntries.map(x=>(x.category||'Other').trim().toLocaleLowerCase('en'))).size;
  assert.ok(html.includes('data-sitemap-total="'+total+'"'));
  assert.ok(html.includes('<strong>'+total.toLocaleString('en-US')+'</strong> public catalogue entries'));
  assert.ok(html.includes('<strong>'+calculators.toLocaleString('en-US')+'</strong> calculator pages'));

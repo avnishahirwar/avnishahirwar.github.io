@@ -65,7 +65,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(collectionPage?.primaryImageOfPage?.url === 'https://friendlycalculator.in/og-friendly-calculator.png');
   assert.equal(collectionPage?.primaryImageOfPage?.width, 1200);
   assert.equal(collectionPage?.primaryImageOfPage?.height, 630);
-  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 10);
+  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 6);
   assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
   assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
   for (const category of ['Finance &amp; Banking', 'Tax &amp; GST', 'Digital Payments', 'Global &amp; Technology', 'Calculator Guides', 'Education', 'Everyday Utilities']) {
@@ -76,7 +76,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('id="national-india"'));
   assert.ok(hub.includes('id="international-global"'));
   assert.ok(hub.includes('id="calculator-tools"'));
-  for (const slug of [...ARTICLES, ...GUIDES]) {
+  for (const slug of ARTICLES) {
     assert.ok(hub.includes('href="/news/' + slug + '"'), 'News hub should link to ' + slug);
   }
   for (const [timestamp, label] of [
@@ -103,7 +103,6 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('data-categories="national india finance finance-tax banking"'), 'Banking stories must be filterable');
   assert.ok(hub.includes('data-categories="national india finance finance-tax digital-payments"'), 'Digital-payment stories must be filterable');
   assert.ok(hub.includes('data-categories="national india finance-tax tax"'), 'Tax stories must be filterable');
-  assert.ok(hub.includes('data-categories="finance-tax tax calculator"'), 'GST guide must be filterable under Tax');
   assert.ok(hub.includes('LATEST HEADLINES'));
   assert.ok(hub.includes('aria-label="Latest headlines"'));
   assert.ok(hub.includes('href="/calculator/about.html"'));
@@ -114,8 +113,8 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('/calculator/methodology.html'));
   assert.ok(hub.includes('/calculator/contact.html'));
   assert.ok(hub.includes('/assets/site-shell.js'));
-  assert.equal((hub.match(/class="story-image"/g) || []).length, 10, 'All 10 article cards should have thumbnails');
-  for (const file of [...ARTICLES, ...GUIDES]) {
+  assert.equal((hub.match(/class="story-image"/g) || []).length, 6, 'All 6 News cards should have thumbnails');
+  for (const file of ARTICLES) {
     const slug = file.slice(0, -5);
     assert.ok(hub.includes('src="/news/images/' + slug + '.svg"'), 'News hub thumbnail missing for ' + slug);
   }

@@ -3,6 +3,9 @@
 
   // Preview deployments and other hostnames must never load this publisher's ads.
   if (window.location.hostname.toLowerCase() !== 'friendlycalculator.in') return;
+  // Automatic ads are disabled by default; pages must explicitly opt in after
+  // a manual placement review so ads cannot cover primary content or controls.
+  if (document.documentElement.dataset.fcEnableAutoAds !== 'true') return;
 
   var selector = 'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]';
   if (document.querySelector(selector)) return;

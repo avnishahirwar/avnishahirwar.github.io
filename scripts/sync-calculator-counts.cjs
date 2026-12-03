@@ -269,6 +269,14 @@ function updateHomepage(html, total, localized = false, core = total, categoryCo
   return html;
 }
 
+function updateFounder(html, total) {
+  const formatted = total.toLocaleString('en-US');
+  const marker = /<!-- fc-catalogue-count:start -->[\s\S]*?<!-- fc-catalogue-count:end -->/i;
+  const block = `<!-- fc-catalogue-count:start --><p class="note">Friendly Calculator currently publishes <strong>${formatted} canonical catalogue entries</strong>. The public count excludes redirect-only, private, test and quality-review pages that are not part of the indexable catalogue.</p><!-- fc-catalogue-count:end -->`;
+  if (marker.test(html)) return html.replace(marker, block);
+  return html.replace(/(<section class="panel"><h2>Explore the work<\/h2>)/i, `${block}$1`);
+}
+
 function updateGlobalText(html, total, core = total, international = Math.max(0, total - core)) {
   const formatted = total.toLocaleString('en-US');
   const coreFormatted = core.toLocaleString('en-US');
@@ -295,7 +303,7 @@ function transformedFiles() {
   const englishFiles = [
     'index.html', 'calculator/about.html', 'calculator/api.html',
     'calculator/site-directory.html', 'calculators/gst-calculator.html', 'calculators/salary-calculator.html',
-    'hi/calculator/about.html', 'hi/calculator/site-directory.html'
+    'hi/calculator/about.html', 'hi/calculator/site-directory.html', 'calculator/founder.html'
   ];
   for (const relative of englishFiles) {
     const absolute = path.join(ROOT, relative);
@@ -303,6 +311,7 @@ function transformedFiles() {
     let html = fs.readFileSync(absolute, 'utf8');
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
+    else if (relative === 'calculator/founder.html') html = updateFounder(html, total);
     else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
     else html = updateGlobalText(html, total, core, international);
     result.set(relative, html);
@@ -344,4 +353,4 @@ if (require.main === module) {
     ? `Calculator counts are synchronized: ${total.toLocaleString('en-US')} catalog calculators across ${checked} public count surfaces.`
     : `Synchronized ${total.toLocaleString('en-US')} catalog calculators across ${changed.length} updated pages (${checked} checked).`);
 }
-module.exports = {catalogueCount, catalogueStats, publishedCalculatorEntries, directoryRoutes, sectionCardCounts, transformedFiles, sync, updateDirectoryCounters, updateHomepage};
+module.exports = {catalogueCount, catalogueStats, publishedCalculatorEntries, directoryRoutes, sectionCardCounts, transformedFiles, sync, updateDirectoryCounters, updateHomepage, updateFounder};

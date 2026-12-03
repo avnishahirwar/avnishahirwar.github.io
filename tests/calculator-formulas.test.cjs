@@ -747,14 +747,15 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   const about = fs.readFileSync(new URL('../calculator/about.html', 'file://' + __filename), 'utf8');
   const contact = fs.readFileSync(new URL('../calculator/contact.html', 'file://' + __filename), 'utf8');
   assert.match(about, /Avnish Ahirwar/);
-  const unifiedCatalogueTotal = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
+  const countSync = require('../scripts/sync-calculator-counts.cjs');
+  const unifiedCatalogueTotal = countSync.catalogueCount();
   assert.ok(about.includes(unifiedCatalogueTotal.toLocaleString('en-US') + ' catalogue pages total'), 'About summary must report the generated core and international catalogue total');
   assert.ok(about.includes('Available calculators (' + unifiedCatalogueTotal.toLocaleString('en-US') + ' tools)'));
   const searchIndex = JSON.parse(fs.readFileSync(new URL('../assets/calculator-search-index.json', 'file://' + __filename), 'utf8'));
   const homepage = fs.readFileSync(new URL('../index.html', 'file://' + __filename), 'utf8');
   const indexedRoutes = searchIndex.map(item => item.url);
   assert.equal(new Set(indexedRoutes).size, indexedRoutes.length, 'Search index routes must be unique');
-  assert.ok(expectedSearchIndexUrls.every(url => indexedRoutes.includes(url)), 'Every published catalogue route must be searchable');
+  assert.ok(countSync.publishedCalculatorEntries().every(item => indexedRoutes.includes(item.url)), 'Every canonical published catalogue route must be searchable');
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(homepage.includes('aria-label="Search all ' + unifiedCatalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(homepage.includes('Total catalogue: ' + unifiedCatalogueTotal.toLocaleString('en-US') + ' entries'));

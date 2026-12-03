@@ -1896,11 +1896,13 @@ if (isProductionAnalyticsHost) {
   if (window.__fcFix) return;
   window.__fcFix = true;
 
-  /* ---------- A. AdSense code on the verified production host only ---------- */
-  // Localhost, 127.0.0.1, preview deployments and other aliases are development
-  // environments. Never send their traffic to the AdSense publisher script.
+  /* ---------- A. AdSense is explicit opt-in, never an automatic overlay ---------- */
+  // Automatic ads can push the primary answer or calculator controls below the
+  // fold. Pages must opt in with data-fc-enable-auto-ads="true" after a manual
+  // placement review; the current navigation and calculator pages remain ad-free.
   const isProductionAdHost = String(window.location.hostname || '').toLowerCase() === 'friendlycalculator.in';
-  if (isProductionAdHost && !document.querySelector('script[src*="adsbygoogle.js"]')) {
+  const adsOptedIn = document.documentElement.dataset.fcEnableAutoAds === 'true';
+  if (isProductionAdHost && adsOptedIn && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const a = document.createElement('script');
     a.async = true;
     a.crossOrigin = 'anonymous';
