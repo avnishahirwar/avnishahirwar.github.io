@@ -323,10 +323,15 @@ function calculatorLocale(file){
  return index<=0?'en':parts[index-1]||'en';
 }
 function auditHeadingIntroUniqueness(root=ROOT){
- const files=walk(root).filter(file=>/(^|\/)calculators\/[^/]+\.html$/i.test(file));
- const excluded=files.filter(file=>EXCLUDED_TOPIC.test(file)||SAFETY_RESTRICTED_TOPIC.test(file));
- const pages=files.filter(file=>!EXCLUDED_TOPIC.test(file)&&!SAFETY_RESTRICTED_TOPIC.test(file))
-  .map(file=>{
+ const routeFiles=walk(root).filter(file=>/(^|\/)calculators\/[^/]+\.html$/i.test(file));
+ const safetyExcluded=routeFiles.filter(file=>EXCLUDED_TOPIC.test(file)||SAFETY_RESTRICTED_TOPIC.test(file));
+ const reviewable=routeFiles.filter(file=>!EXCLUDED_TOPIC.test(file)&&!SAFETY_RESTRICTED_TOPIC.test(file));
+ const redirectOrIndexExcluded=reviewable.filter(file=>{
+  if(path.basename(file).toLowerCase()==='index.html')return true;
+  return hasRefreshRedirect(fs.readFileSync(path.join(root,file),'utf8'));
+ });
+ const files=reviewable.filter(file=>!redirectOrIndexExcluded.includes(file));
+ const pages=files.map(file=>{
    const html=fs.readFileSync(path.join(root,file),'utf8');
    const {h1,intro}=extractH1AndIntro(html);
    return {file,locale:calculatorLocale(file),h1,intro,h1Key:normalizeUniquenessText(h1),introKey:normalizeUniquenessText(intro)};
@@ -361,8 +366,8 @@ function auditHeadingIntroUniqueness(root=ROOT){
   duplicateIntroPages:items.filter(page=>introDuplicateFiles.has(page.file)).length
  })).sort((a,b)=>a.locale.localeCompare(b.locale));
  return {
-  totalCalculatorPages:files.length,auditedPages:pages.length,
-  excludedSafetyRestrictedPages:excluded.length,localeCount:groups.size,
+  totalCalculatorRoutes:routeFiles.length,totalCalculatorPages:pages.length,auditedPages:pages.length,
+  excludedSafetyRestrictedPages:safetyExcluded.length,excludedRedirectOrIndexPages:redirectOrIndexExcluded.length,localeCount:groups.size,
   missingH1Pages:pages.filter(page=>!page.h1Key).map(page=>page.file),
   missingIntroPages:pages.filter(page=>!page.introKey).map(page=>page.file),
   duplicateH1Clusters:h1Clusters,duplicateIntroClusters:introClusters,
@@ -447,8 +452,8 @@ function audit(root=ROOT){
   '## Scope','',
   '- English root calculator routes only. Localized routes are not changed or treated as duplicates by this pass.',
   '- Excluded topic routes are counted for internal audit only and are not printed in this report.',
-  '- H1 and first-introduction uniqueness is checked across every calculator locale, grouped within each locale so translations are not falsely compared across languages.',
-  '- Safety-restricted calculator routes are excluded from the content detail scan.',
+  '- H1 and first-introduction uniqueness is checked across every calculator content page, grouped within each locale so translations are not falsely compared across languages.',
+  '- Safety-restricted topics, refresh-redirect aliases and directory index pages are excluded from content uniqueness counts; they are routes, not calculator content pages.',
   '- The shortlist is a source-code candidate list for manual validation, not a Google ranking or automatic approval guarantee.',
   '- Noindex recommendations use multiple quality signals, not a single word-count threshold. Routes remain online.','',
   '## Inventory','',
@@ -460,7 +465,9 @@ function audit(root=ROOT){
   '- Already noindex: '+summary.alreadyNoindexCount,
   '- Redirect-only pages: '+summary.redirectOnlyCount,
   '- Excluded topic pages: '+summary.excludedSensitiveTopicPages,'',
-  '- Calculator routes checked for H1/intro uniqueness across locales: '+headingIntroAudit.auditedPages+' of '+headingIntroAudit.totalCalculatorPages,
+  '- Calculator routes checked for H1/intro uniqueness across locales: '+headingIntroAudit.auditedPages+' content pages from '+headingIntroAudit.totalCalculatorRoutes+' matching routes, across '+headingIntroAudit.localeCount+' locales',
+  '- Safety-restricted routes excluded: '+headingIntroAudit.excludedSafetyRestrictedPages,
+  '- Redirect aliases and directory index pages excluded: '+headingIntroAudit.excludedRedirectOrIndexPages,
   '- Locales checked: '+headingIntroAudit.localeCount,
   '- Pages with duplicate H1: '+headingIntroAudit.duplicateH1PageCount,
   '- Pages with duplicate first intro: '+headingIntroAudit.duplicateIntroPageCount,
@@ -495,6 +502,7 @@ if(require.main===module){
   noindexRecommended:r.noindexRecommendedCount,
   manualReview:r.manualReviewCount,
   exclusions:r.excludedSensitiveTopicPages,
+  allLocaleRoutes:r.headingIntroAudit.totalCalculatorRoutes,
   allLocalePages:r.headingIntroAudit.totalCalculatorPages,
   allLocaleAudited:r.headingIntroAudit.auditedPages,
   duplicateH1:r.headingIntroAudit.duplicateH1PageCount,
