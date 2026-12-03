@@ -55,22 +55,27 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
 });
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname) {
+  function injectedScripts(hostname, optedIn = false, alreadyLoaded = false) {
     const inserted = [];
     const document = {
-      querySelector: () => null,
+      documentElement: {dataset: {fcEnableAutoAds: optedIn ? 'true' : 'false'}},
+      querySelector: () => alreadyLoaded ? {} : null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
-      head: { appendChild: script => inserted.push(script) }
+      head: { appendChild: script => inserted.push(script)}
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, {window: {location: {hostname}}, document});
     return inserted;
   }
-  const production = injectedScripts('friendlycalculator.in');
+  assert.equal(injectedScripts('friendlycalculator.in').length, 0,
+    'Production Auto ads must remain disabled by default.');
+  const production = injectedScripts('friendlycalculator.in', true);
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
+  assert.equal(injectedScripts('friendlycalculator.in', true, true).length, 0,
+    'The publisher script must not be duplicated.');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
-    assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
+    assert.equal(injectedScripts(hostname, true).length, 0, hostname + ' must not load publisher ads');
   }
 });
 test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
