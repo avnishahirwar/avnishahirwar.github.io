@@ -49,7 +49,7 @@ test('protected placeholders and numeric/formula tokens must survive exactly onc
 test('draft translates visible text, SEO attributes and JSON-LD while preserving code and noindex', async () => {
   const source = '<!doctype html><html lang="en"><head><title>Hello world</title><meta name="robots" content="index,follow"><link rel="canonical" href="https://friendlycalculator.in/calculators/example.html"><meta name="description" content="English metadata"><meta property="og:title" content="Social title"></head><body><img alt="A calculator"><input type="text" placeholder="Enter amount" aria-label="Amount"><input type="number" value="123"><input type="submit" value="Calculate"><p>Calculate <b>your total</b>.</p><script>const x="Keep";</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Page name","description":"Page description","inLanguage":"en","publisher":{"@type":"Organization","name":"Friendly Calculator"}}</script></body></html>';
   const locale = { code: 'ar', direction: 'rtl', name: 'Arabic', nativeName: 'العربية' };
-  const draft = await api.buildDraft(source, locale, async strings => strings.map(x => \`X\${x}X\`));
+  const draft = await api.buildDraft(source, locale, async strings => strings.map(x => `X${x}X`));
   assert.match(draft, /<html lang="ar" dir="rtl">/);
   assert.match(draft, /<meta name="robots" content="noindex,nofollow">/);
   assert.match(draft, /MACHINE-TRANSLATED REVIEW DRAFT: DO NOT PUBLISH/);
