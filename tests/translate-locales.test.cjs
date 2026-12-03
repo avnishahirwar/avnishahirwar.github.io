@@ -10,6 +10,25 @@ test('load translator module', async () => {
   assert.equal(typeof api.tokenizeHtml, 'function');
 });
 
+test('defaults to the Gemini free-tier-compatible endpoint and supports environment overrides', () => {
+  const defaults = api.getTranslationConfig({});
+  assert.equal(defaults.base, 'https://generativelanguage.googleapis.com/v1beta/openai');
+  assert.equal(defaults.model, 'gemini-3.8-flash');
+  assert.equal(defaults.key, '');
+  const custom = api.getTranslationConfig({
+    GEMINI_API_KEY: 'test-key',
+    TRANSLATION_API_BASE: 'https://provider.example/v1/',
+    TRANSLATION_MODEL: 'custom-model'
+  });
+  assert.deepEqual(custom, {
+    base: 'https://provider.example/v1',
+    key: 'test-key',
+    model: 'custom-model'
+  });
+  const legacy = api.getTranslationConfig({ TRANSLATION_API_KEY: 'legacy-key' });
+  assert.equal(legacy.key, 'legacy-key');
+});
+
 test('translator can target every configured non-English locale regardless of current public status', async () => {
   const catalogue = require('../config/language-catalogue.json');
   assert.equal(catalogue.locales.length, 50);
