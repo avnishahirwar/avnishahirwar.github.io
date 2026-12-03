@@ -1,0 +1,32 @@
+name: Daily News metadata validation
+
+on:
+  schedule:
+    - cron: '50 2 * * *' # Daily at 08:20 IST (02:50 UTC).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  news-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check public OG and Twitter metadata
+        run: node scripts/repair-public-social-metadata.cjs --check
+      - name: Check News metadata, social tags and NewsArticle JSON-LD
+        run: |
+          node --check scripts/lint-news-metadata.cjs
+          node scripts/lint-news-metadata.cjs
+      - name: Check rolling Google News sitemap
+        run: |
+          node --check scripts/generate-news-sitemap.cjs
+          node scripts/generate-news-sitemap.cjs --check
+      - name: Run the full News regression suite
+        run: node --test tests/news-section.test.cjs
