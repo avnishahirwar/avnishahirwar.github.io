@@ -38,17 +38,30 @@ test('protected placeholders and numeric/formula tokens must survive exactly onc
   assert.throws(() => api.restoreProtectedText('tokens removed', protectedValue.kept), /exactly once/);
 });
 
-test('draft translates only text nodes, sets target direction and enforces noindex', async () => {
-  const source = '<!doctype html><html lang="en"><head><title>Hello world</title><meta name="robots" content="index,follow"><meta name="description" content="English metadata"></head><body><p>Calculate <b>your total</b>.</p><script>const x="Keep";</script></body></html>';
+test('draft translates visible text, SEO attributes and JSON-LD while preserving code and noindex', async () => {
+  const source = '<!doctype html><html lang="en"><head><title>Hello world</title><meta name="robots" content="index,follow"><link rel="canonical" href="https://friendlycalculator.in/calculators/example.html"><meta name="description" content="English metadata"><meta property="og:title" content="Social title"></head><body><img alt="A calculator"><input type="text" placeholder="Enter amount" aria-label="Amount"><input type="number" value="123"><input type="submit" value="Calculate"><p>Calculate <b>your total</b>.</p><script>const x="Keep";</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Page name","description":"Page description","inLanguage":"en","publisher":{"@type":"Organization","name":"Friendly Calculator"}}</script></body></html>';
   const locale = { code: 'ar', direction: 'rtl', name: 'Arabic', nativeName: 'العربية' };
-  const draft = await api.buildDraft(source, locale, async strings => strings.map(x => `X${x}X`));
+  const draft = await api.buildDraft(source, locale, async strings => strings.map(x => \`X\${x}X\`));
   assert.match(draft, /<html lang="ar" dir="rtl">/);
   assert.match(draft, /<meta name="robots" content="noindex,nofollow">/);
   assert.match(draft, /MACHINE-TRANSLATED REVIEW DRAFT: DO NOT PUBLISH/);
   assert.doesNotMatch(draft, /content="index,follow"/);
-  assert.match(draft, /content="English metadata"/);
+  assert.match(draft, /content="XEnglish metadataX"/);
+  assert.match(draft, /property="og:title" content="XSocial titleX"/);
+  assert.match(draft, /alt="XA calculatorX"/);
+  assert.match(draft, /placeholder="XEnter amountX" aria-label="XAmountX"/);
+  assert.match(draft, /type="number" value="123"/);
+  assert.match(draft, /type="submit" value="XCalculateX"/);
   assert.match(draft, /<script>const x="Keep";<\/script>/);
   assert.match(draft, /<b>Xyour totalX<\/b>/);
+  assert.match(draft, /href="https:\/\/friendlycalculator\.in\/ar\/calculators\/example\.html"/);
+  const schemaBlock = draft.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(schemaBlock);
+  const schema = JSON.parse(schemaBlock[1]);
+  assert.equal(schema.name, 'XPage nameX');
+  assert.equal(schema.description, 'XPage descriptionX');
+  assert.equal(schema.inLanguage, 'ar');
+  assert.equal(schema.publisher.name, 'Friendly Calculator');
 });
 
 test('refuses empty translated output rather than silently erasing content', async () => {
