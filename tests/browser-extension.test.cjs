@@ -56,10 +56,11 @@ test('browser extension landing and privacy pages are discoverable from homepage
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   const generator = fs.readFileSync(path.join(root, 'scripts/generate-sitemaps.cjs'), 'utf8');
-  assert.match(homepage, /href="\\/extension\\/"/);
+  assert.ok(homepage.includes('href="/extension/"'));
   assert.ok(sitemap.includes('https://friendlycalculator.in/extension/'));
   assert.ok(sitemap.includes('https://friendlycalculator.in/extension/privacy.html'));
-  const excluded = generator.match(/const EXCLUDED_DIRS = new Set\\(\\[([\\s\\S]*?)\\]\\);/);
-  assert.ok(excluded, 'Sitemap generator exclusion list must be present');
-  assert.doesNotMatch(excluded[1], /['"]extension['"]/);
+  const exclusionStart = generator.indexOf('const EXCLUDED_DIRS = new Set([');
+  const exclusionEnd = generator.indexOf(']);', exclusionStart);
+  assert.ok(exclusionStart >= 0 && exclusionEnd > exclusionStart, 'Sitemap generator exclusion list must be present');
+  assert.doesNotMatch(generator.slice(exclusionStart, exclusionEnd), /extension/);
 });
