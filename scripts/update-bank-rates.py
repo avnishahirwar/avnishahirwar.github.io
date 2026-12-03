@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: b4c04b09c9fe0c75b18dcb68b9c3fb77a28b4cfe)
 #!/usr/bin/env python3
 """Fetch publicly displayed deposit and RBI benchmark rates from official pages.
 
@@ -116,8 +115,8 @@ def extract_text(html):
 def page_updated_date(text):
     """Return the source page's own revision date, distinct from a rate's effective date."""
     patterns = [
-        r"last\\s+updated\\s+on\\s*[:.]?\\s*(?:[A-Za-z]+,\\s*)?(\\d{1,2})[./-](\\d{1,2})[./-](\\d{4})",
-        r"last\\s+updated\\s+on\\s*[:.]?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4})",
+        r"last\s+updated\s+on\s*[:.]?\s*(?:[A-Za-z]+,\s*)?(\d{1,2})[./-](\d{1,2})[./-](\d{4})",
+        r"last\s+updated\s+on\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})",
     ]
     for pattern in patterns:
         match = re.search(pattern, text, re.I)
@@ -127,7 +126,6 @@ def page_updated_date(text):
                 return f"{int(day):02d}/{int(month):02d}/{year}"
             return clean(match.group(1))
     return None
-
 
 def effective_date(text):
     patterns = [
