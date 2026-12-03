@@ -1925,8 +1925,15 @@ if (isProductionAnalyticsHost) {
   // fold. Pages must opt in with data-fc-enable-auto-ads="true" after a manual
   // placement review; the current navigation and calculator pages remain ad-free.
   const isProductionAdHost = String(window.location.hostname || '').toLowerCase() === 'friendlycalculator.in';
+  const adsLanguage = String(document.documentElement.lang || '').toLowerCase().split('-')[0];
+  const supportedAdLanguages = new Set([
+    'ar','bn','bg','ca','zh','hr','cs','da','nl','en','et','fil','fi','fr',
+    'de','el','gu','he','hi','hu','id','it','ja','kn','ko','lv','lt','ms',
+    'ml','mr','no','pl','pt','pa','ro','ru','sr','sk','sl','es','sv','ta',
+    'te','th','tr','uk','ur','vi'
+  ]);
   const adsOptedIn = document.documentElement.dataset.fcEnableAutoAds === 'true';
-  if (isProductionAdHost && adsOptedIn && !document.querySelector('script[src*="adsbygoogle.js"]')) {
+  if (isProductionAdHost && adsOptedIn && supportedAdLanguages.has(adsLanguage) && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const a = document.createElement('script');
     a.async = true;
     a.crossOrigin = 'anonymous';
