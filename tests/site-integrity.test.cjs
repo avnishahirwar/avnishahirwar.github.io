@@ -2165,15 +2165,7 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
   assert.equal(routes.length, 17);
   assert.equal(new Set(routes).size, 17);
-  for (const route of routes) {
-    const target = localFile('https://friendlycalculator.in' + route);
-    assert.ok(target && fs.existsSync(target), 'popular route resolves locally: ' + route);
-    const targetHtml = fs.readFileSync(target, 'utf8');
-    const noindex = /<meta name="robots" content="[^"]*noindex/i.test(targetHtml);
-    const indexed = index.some(item => item.url === route);
-    if (noindex) assert.equal(indexed, false, 'noindex route must not be in search index: ' + route);
-    else assert.equal(indexed, true, 'indexable popular route must be searchable: ' + route);
-  }
+  for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
 

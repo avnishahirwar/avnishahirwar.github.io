@@ -14,6 +14,13 @@
     "description": "Estimate air-conditioner capacity needed for a room in BTU per hour."
   },
   {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "advanced math calculator graphing functions derivatives integrals quadratic roots matrices algebra",
+    "description": "Use an advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
     "name": "AI Inference Cost Calculator",
     "url": "/calculators/ai-inference-cost-calculator.html",
     "category": "TECHNOLOGY & PROGRAMMING",
@@ -5593,6 +5600,13 @@
     "description": "Estimate wood usage over a heating season."
   },
   {
+    "name": "Study Calculator",
+    "url": "/calculators/study-calculator.html",
+    "category": "EDUCATION & ACADEMIC TOOLS",
+    "keywords": "study calculator study planner focus sessions pomodoro breaks weekly study time learning schedule",
+    "description": "Plan study sessions and estimate daily and weekly focused study time, break time and total scheduled time."
+  },
+  {
     "name": "Study Time Planner Calculator",
     "url": "/calculators/study-time-planner-calculator.html",
     "category": "Everyday Life",
@@ -5703,6 +5717,13 @@
     "category": "Sports",
     "keywords": "treadmill pace calculator",
     "description": "Convert treadmill speed and time into pace, distance and calories."
+  },
+  {
+    "name": "Trigonometry Calculator",
+    "url": "/calculators/trig-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "trigonometry calculator sine cosine tangent cotangent secant cosecant degrees radians right triangle",
+    "description": "Calculate sine, cosine, tangent, cotangent, secant and cosecant in degrees or radians, and solve right-triangle sides."
   },
   {
     "name": "Typing Speed Words Calculator",
