@@ -41,3 +41,11 @@ test('source code license is MIT and does not claim editorial content or brand a
   assert.match(readme, /CC BY 4\.0/i);
   assert.match(readme, /Logos, trademarks, brand illustrations, third-party assets/i);
 });
+
+test('sales tax calculator has a valid absolute Twitter image URL', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'calculators/sales-tax-calculator.html'), 'utf8');
+  const match = html.match(/<meta\\s+name="twitter:image"\\s+content="([^"]+)"/i);
+  assert.ok(match, 'sales tax page has a Twitter image');
+  assert.match(match[1], /^https:\\/\\/friendlycalculator\\.in\\/og-friendly-calculator\\.png$/i);
+  assert.doesNotMatch(match[1], /^(?:website|article)$/i);
+});
