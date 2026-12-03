@@ -26,7 +26,8 @@
       "slug": "5-number-summary-calculator.html",
       "source_path": "/calculators/5-number-summary-calculator.html",
       "hindi_path": "/hi/calculators/5-number-summary-calculator.html",
-      "status": "pending_translation_and_qa"
+      "status": "translated_pending_qa",
+      "notes": "Hindi title, metadata, navigation, calculator instructions, formula/method, guide, FAQs and user-facing validation/output text translated. Calculator algorithm preserved; noindex retained pending QA."
     },
     {
       "sequence": 4,
@@ -707,5 +708,11 @@
       "hindi_path": "/hi/calculators/covariance-calculator.html",
       "status": "pending_translation_and_qa"
     }
-  ]
+  ],
+  "progress": {
+    "translated": 1,
+    "translation_pending": 99,
+    "quality_reviewed": 0,
+    "production_published": 0
+  }
 }
