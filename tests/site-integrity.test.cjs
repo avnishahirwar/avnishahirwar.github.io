@@ -815,7 +815,7 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculators retain their noindex quality gate and shared rural runtime', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
@@ -1288,7 +1288,7 @@ test('hours-to-minutes page includes an unambiguous worked example and payroll l
   assert.match(page, /does not calculate overtime/);
 });
 
-test('Bengali and Tamil concrete calculators preserve the published material-estimate formula', () => {
+test('Bengali and Tamil concrete calculator drafts preserve the material-estimate formula while noindex', () => {
   for (const locale of ['bn', 'ta']) {
     const html = fs.readFileSync(path.join(root, locale, 'calculators/concrete-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
@@ -1442,7 +1442,7 @@ test('display settings provide only Normal Mode and Dark Mode', () => {
 });
 
 
-test('Bengali and Tamil Bigha calculator pages are fully localized and cross-linked', () => {
+test('Bengali and Tamil Bigha calculator drafts preserve localized conversion controls while noindex', () => {
   for (const locale of ['bn', 'ta']) {
     const pagePath = path.join(root, locale, 'calculators', 'bigha-to-sq-ft-calculator.html');
     const html = fs.readFileSync(pagePath, 'utf8');
@@ -1464,7 +1464,7 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
 });
 
 
-test('Bengali and Tamil aspect-ratio pages preserve the shared formula and reciprocal locale links', () => {
+test('Bengali and Tamil aspect-ratio drafts preserve the shared formula while noindex', () => {
   const en = fs.readFileSync(path.join(root, 'calculators/aspect-ratio-calculator.html'), 'utf8');
   const hi = fs.readFileSync(path.join(root, 'hi/calculators/aspect-ratio-calculator.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
@@ -1835,7 +1835,7 @@ test('custom Stamp Duty and US 401(k) pages skip the generic calculator injector
   assert.match(shell, /!document\.querySelector\('\[data-fc-native-calculator\]'\)/);
 });
 
-test('four chemistry batch calculators are complete and discoverable', () => {
+test('four chemistry batch calculators remain in on-site search and quality-gated from Google listings', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1870,7 +1870,7 @@ test('four chemistry batch calculators are complete and discoverable', () => {
   assertPublishedSearchRoutesIndexed(index);
 });
 
-test('ten chemistry batch 03 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 03 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1912,7 +1912,7 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 04 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 04 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1954,7 +1954,7 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 05 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 05 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1996,7 +1996,7 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 06 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 06 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2038,7 +2038,7 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 07 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 07 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2080,7 +2080,7 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 08 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 08 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2122,7 +2122,7 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 09 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 09 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2164,7 +2164,7 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('seven chemistry batch 10 calculators are present in pages, search and directory', () => {
+test('seven chemistry batch 10 calculators remain in on-site search with noindex quality gating', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2204,7 +2204,7 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
 });
 
 
-test('three remaining safe chemistry calculators are present in pages, search and directory',()=>{
+test('three remaining chemistry calculators remain in on-site search with noindex quality gating',()=>{
  const directory=fs.readFileSync(path.join(root,'calculator/site-directory.html'),'utf8');
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
