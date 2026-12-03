@@ -11,6 +11,8 @@ on:
       - 'scripts/build-site-directory.cjs'
       - 'scripts/generate-physics-calculator-directory.cjs'
       - 'scripts/sync-calculator-counts.cjs'
+      - 'scripts/repair-locale-public-links.cjs'
+      - 'tests/repair-locale-public-links.test.cjs'
       - 'config/site-directory-category-assignments.json'
       - 'index.html'
       - 'sitemap.xml'
@@ -63,6 +65,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check locale public-route repair script and fixtures
+        run: node --check scripts/repair-locale-public-links.cjs && node --test tests/repair-locale-public-links.test.cjs && node scripts/repair-locale-public-links.cjs --check
       - name: Rebuild generated catalogue outputs in dependency order
         run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
       - name: Verify generated catalogue outputs are committed
@@ -79,6 +83,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Repair locale business links and truncated hreflang URLs
+        run: node scripts/repair-locale-public-links.cjs --write && node scripts/repair-locale-public-links.cjs --check
       - name: Merge current search-index additions
         run: node scripts/merge-search-index.cjs
       - name: Generate the current canonical XML sitemap before building the directory
