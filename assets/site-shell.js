@@ -1,6 +1,6 @@
-/* Load the shared calculator indexability policy once. */
+/* Load the calculator-only indexability policy only where it is needed. */
 (()=> {
-  if(!document.head || document.querySelector('script[data-fc-adsense-curate]')) return;
+  if(!document.head || document.querySelector('script[data-fc-adsense-curate]') || !/^\/(?:[a-z]{2,3}\/)?calculators\//i.test(location.pathname)) return;
   const script=document.createElement('script');
   script.src='/assets/adsense-curate.js?v=20261128-index-policy';
   script.async=false;
@@ -41,7 +41,7 @@ try {
     if (!document.querySelector('header.fc-global-header')) {
       const header = document.createElement('header');
       header.className = 'fc-global-header fc-shell-failsafe';
-      header.innerHTML = '<div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/calculator/industry-calculators.html">Industry</a><a href="/calculator/manufacturing-calculators.html">Manufacturing</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/guides/">Guides</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Language"><option value="en">English</option><option value="zh">中文（普通话）</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="bn">বাংলা</option><option value="pt">Português</option><option value="id">Bahasa Indonesia</option><option value="ur">اردو</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="pcm">Naijá</option><option value="arz">مصري</option><option value="mr">मराठी</option><option value="vi">Tiếng Việt</option><option value="te">తెలుగు</option><option value="sw">Kiswahili</option><option value="ha">Harshen Hausa</option><option value="tr">Türkçe</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fil">Filipino</option><option value="ta">தமிழ்</option><option value="yue">粵語</option><option value="wuu">吴语</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="am">አማርኛ</option><option value="th">ไทย</option><option value="jv">Basa Jawa</option><option value="it">Italiano</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="yo">Yorùbá</option><option value="bho">भोजपुरी</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ml">മലയാളം</option><option value="or">ଓଡ଼ିଆ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="uk">Українська</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="so">Soomaali</option><option value="he">עברית</option><option value="my">မြန်မာ</option><option value="ro">Română</option><option value="sd">سنڌي</option></select></label></nav></div>';
+      header.innerHTML = '<div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/calculator/industry-calculators.html">Industry</a><a href="/calculator/manufacturing-calculators.html">Manufacturing</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Language"><option value="en">English</option><option value="zh">中文（普通话）</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="bn">বাংলা</option><option value="pt">Português</option><option value="id">Bahasa Indonesia</option><option value="ur">اردو</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="pcm">Naijá</option><option value="arz">مصري</option><option value="mr">मराठी</option><option value="vi">Tiếng Việt</option><option value="te">తెలుగు</option><option value="sw">Kiswahili</option><option value="ha">Harshen Hausa</option><option value="tr">Türkçe</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fil">Filipino</option><option value="ta">தமிழ்</option><option value="yue">粵語</option><option value="wuu">吴语</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="am">አማርኛ</option><option value="th">ไทย</option><option value="jv">Basa Jawa</option><option value="it">Italiano</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="yo">Yorùbá</option><option value="bho">भोजपुरी</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ml">മലയാളം</option><option value="or">ଓଡ଼ିଆ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="uk">Українська</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="so">Soomaali</option><option value="he">עברית</option><option value="my">မြန်မာ</option><option value="ro">Română</option><option value="sd">سنڌي</option></select></label></nav></div>';
       document.body.prepend(header);
     }
     // Normalize legacy page footers instead of appending a second footer.
@@ -260,6 +260,7 @@ if(isProductionAnalyticsHost&&!/(^|\/)(?:privacy|privacy-policy|cookies)\.html$/
 // Keep the existing direct GA4 configuration below; do not add a second GA4 tag
 // inside GTM unless the direct GA4 installation is deliberately migrated.
 window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
 if(!window.__fcGtmContainerLoaded){
   window.__fcGtmContainerLoaded=true;
   // Bootstrap GTM's All Pages trigger before requesting the container.
@@ -275,7 +276,16 @@ if(!window.__fcGtmContainerLoaded){
   };
   // Static head snippets are used on the homepage and Age Calculator.
   // Load dynamically on other pages only, and never inject a duplicate container.
-  if(!document.querySelector('script[src*="gtm.js?id=GTM-MGJQH4DB"]'))injectGtm();
+  if(!document.querySelector('script[src*="gtm.js?id=GTM-MGJQH4DB"]')){
+    // Defer the non-essential tag request until the page is usable. Calculator
+    // controls and article content should win the first network/CPU window.
+    const schedule=()=>{
+      if('requestIdleCallback' in window) window.requestIdleCallback(injectGtm,{timeout:2500});
+      else window.setTimeout(injectGtm,1200);
+    };
+    if(document.readyState==='complete') schedule();
+    else window.addEventListener('load',schedule,{once:true});
+  }
 }
 // Privacy-first analytics: GA4 is the only configured analytics provider.
 // Ensure localized pages also report to the same Friendly Calculator GA4 stream.
