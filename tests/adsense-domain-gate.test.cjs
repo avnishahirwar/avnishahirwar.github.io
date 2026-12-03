@@ -7,6 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
+const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 
 function runGate({hostname, optedIn = false, alreadyLoaded = false, lang = 'en'}) {
   const appended = [];
@@ -43,6 +44,20 @@ test('AdSense only loads for Google-supported primary content languages', () => 
     assert.equal(runGate({hostname:'friendlycalculator.in',optedIn:true,lang}).length,1,
       'Ads may load only for supported language: ' + lang);
   }
+});
+
+test('shared site shell enforces the same AdSense host, language, opt-in and duplicate gates', () => {
+  const readLanguages = source => {
+    const match = source.match(/(?:var|const) supportedAdLanguages = new Set\(\[([\s\S]*?)\]\);/);
+    assert.ok(match, 'Expected an explicit supported-language allowlist.');
+    return [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]).sort();
+  };
+  assert.deepEqual(readLanguages(shellSource), readLanguages(source),
+    'The shared shell and standalone gate must use the same Google-supported languages.');
+  assert.match(shellSource, /const isProductionAdHost = String\(window\.location\.hostname \|\| ''\)\.toLowerCase\(\) === 'friendlycalculator\.in'/);
+  assert.match(shellSource, /const adsOptedIn = document\.documentElement\.dataset\.fcEnableAutoAds === 'true'/);
+  assert.match(shellSource, /supportedAdLanguages\.has\(adsLanguage\)/);
+  assert.match(shellSource, /!document\.querySelector\('script\[src\*="adsbygoogle\.js"\]'\)/);
 });
 
 test('explicit production opt-in injects the official publisher script once', () => {
