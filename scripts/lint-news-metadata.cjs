@@ -8,6 +8,23 @@ const ROOT = path.resolve(__dirname, '..');
 const TITLE_MAX = 120;
 const DESCRIPTION_MIN = 40;
 const DESCRIPTION_MAX = 220;
+const NON_ARTICLE_PAGES = new Set(['index.html', 'daily.html']);
+const OG_FIELDS = [
+  ['og:type', 'non-empty'],
+  ['og:site_name', 'non-empty'],
+  ['og:title', 'non-empty'],
+  ['og:description', 'non-empty'],
+  ['og:url', 'url'],
+  ['og:image', 'url'],
+  ['og:image:alt', 'non-empty'],
+];
+const TWITTER_FIELDS = [
+  ['twitter:card', 'summary_large_image'],
+  ['twitter:title', 'non-empty'],
+  ['twitter:description', 'non-empty'],
+  ['twitter:image', 'url'],
+  ['twitter:image:alt', 'non-empty'],
+];
 const ARTIFACT_PATTERNS = [
   /\bIndia\.\s*[—-]/i,
   /\bRBI\.\s*[—-]/i,
@@ -42,27 +59,51 @@ function getText(html, pattern) {
   return match ? decodeEntities(clean(match[1])) : '';
 }
 
-function getMetaDescription(html) {
+function getAttribute(tag, name) {
+  const doubleQuoted = tag.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, 'i'));
+  const singleQuoted = tag.match(new RegExp(`\\b${name}\\s*=\\s*'([^']*)'`, 'i'));
+  return doubleQuoted ? doubleQuoted[1] : (singleQuoted ? singleQuoted[1] : '');
+}
+
+function getMetaValues(html, attribute, key) {
   const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
-  const descriptions = metaTags
-    .filter(tag => /\bname\s*=\s*["']description["']/i.test(tag))
-    .map(tag => {
-      const doubleQuoted = tag.match(/\bcontent\s*=\s*"([^"]*)"/i);
-      const singleQuoted = tag.match(/\bcontent\s*=\s*'([^']*)'/i);
-      return doubleQuoted ? doubleQuoted[1] : (singleQuoted ? singleQuoted[1] : '');
-    })
-    .filter(Boolean)
-    .map(value => decodeEntities(clean(value)));
-  return descriptions;
+  return metaTags
+    .filter(tag => new RegExp(`\\b${attribute}\\s*=\\s*["']${key}["']`, 'i').test(tag))
+    .map(tag => decodeEntities(clean(getAttribute(tag, 'content'))))
+    .filter(Boolean);
+}
+
+function getMetaDescription(html) {
+  return getMetaValues(html, 'name', 'description');
 }
 
 function countMatches(html, pattern) {
   return (html.match(pattern) || []).length;
 }
 
+function checkSocialFields(html, fields, attribute, label) {
+  const errors = [];
+  for (const [key, expected] of fields) {
+    const values = getMetaValues(html, attribute, key);
+    if (values.length !== 1) {
+      errors.push(`expected exactly one ${label} ${key} tag (found ${values.length})`);
+      continue;
+    }
+    const value = values[0];
+    if (expected === 'non-empty' && !value) errors.push(`${label} ${key} content is empty`);
+    if (expected === 'url' && !/^https?:\/\/\S+$/i.test(value)) errors.push(`${label} ${key} must be an absolute URL`);
+    if (expected !== 'non-empty' && expected !== 'url' && value !== expected) {
+      errors.push(`${label} ${key} must be ${expected}`);
+    }
+  }
+  return errors;
+}
+
 function lintFile(filePath) {
   const html = fs.readFileSync(filePath, 'utf8');
   const relative = path.relative(ROOT, filePath);
+  const filename = path.basename(filePath);
+  const isArticle = !NON_ARTICLE_PAGES.has(filename);
   const title = getText(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const descriptions = getMetaDescription(html);
   const description = descriptions[0] || '';
@@ -81,8 +122,12 @@ function lintFile(filePath) {
   if (description && description.length > DESCRIPTION_MAX) errors.push(`description is ${description.length} characters (max ${DESCRIPTION_MAX})`);
   if (title && DANGLING_TITLE_PATTERNS.some(pattern => pattern.test(title))) errors.push('title ends with an incomplete phrase');
   if (description && ARTIFACT_PATTERNS.some(pattern => pattern.test(description))) errors.push('description contains a generator artifact');
+  if (isArticle) {
+    errors.push(...checkSocialFields(html, OG_FIELDS, 'property', 'Open Graph'));
+    errors.push(...checkSocialFields(html, TWITTER_FIELDS, 'name', 'Twitter Card'));
+  }
 
-  return { file: relative, title, description, h1, errors };
+  return { file: relative, isArticle, title, description, h1, errors };
 }
 
 function lintNews(root = ROOT) {
@@ -105,7 +150,8 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  console.log(`News metadata lint passed for ${results.length} HTML files.`);
+  const articleCount = results.filter(result => result.isArticle).length;
+  console.log(`News metadata lint passed for ${results.length} HTML files (${articleCount} article pages with OG/Twitter validation).`);
 }
 
 if (require.main === module) main();
