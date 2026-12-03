@@ -30,6 +30,14 @@ test('HTML tokenization excludes executable and code contents but leaves their m
   assert.equal(pieces.map(x => x.value).join(''), html);
 });
 
+test('English sitemap source loader returns indexable source files without localized fallback folders', async () => {
+  const pages = await api.loadIndexableSources();
+  assert.ok(pages.length > 500, 'large English sitemap page set is loaded');
+  assert.ok(pages.includes('index.html'), 'English homepage is included');
+  assert.ok(pages.some(page => page.startsWith('calculators/')), 'calculator pages are included');
+  assert.ok(pages.every(page => !/^(?:hi|es|fr|de|pt|ar|id|bn|ta|zh|ur|ru)\//.test(page)), 'localized folders are excluded');
+});
+
 test('protected placeholders and numeric/formula tokens must survive exactly once', () => {
   const source = 'EMI {amount}: 12.5% on 120 months; ${result}';
   const protectedValue = api.protectedText(source);
