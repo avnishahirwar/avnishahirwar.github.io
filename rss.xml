@@ -6,48 +6,111 @@
 <description>Newly added free online calculators from Friendly Calculator: finance, tax, loans, education and more, with formulas and worked examples.</description>
 <language>en</language>
 <atom:link href="https://friendlycalculator.in/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 02 Dec 2026 03:28:37 GMT</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 14:27:50 GMT</lastBuildDate>
 <item>
-<title>Property Tax Calculator India (Annual Rental Value Method)</title>
+<title>Airline Passenger Load Factor Calculator</title>
+<link>https://friendlycalculator.in/calculators/airline-passenger-load-factor-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/airline-passenger-load-factor-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Calculate airline passenger load factor from passenger-kilometres (RPK) and available seat-kilometres (ASK) for the same scope and period.</description>
+</item>
+<item>
+<title>Basel Leverage Ratio Calculator</title>
+<link>https://friendlycalculator.in/calculators/basel-leverage-ratio-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/basel-leverage-ratio-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination.</description>
+</item>
+<item>
+<title>Battery Storage Round-Trip Efficiency Calculator</title>
+<link>https://friendlycalculator.in/calculators/battery-storage-round-trip-efficiency-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/battery-storage-round-trip-efficiency-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Calculate measured battery storage round-trip efficiency from charged and discharged energy on a consistent measurement boundary.</description>
+</item>
+<item>
+<title>Claims Triangle Chain-Ladder Reserve Estimator</title>
+<link>https://friendlycalculator.in/calculators/claims-triangle-chain-ladder-reserve-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/claims-triangle-chain-ladder-reserve-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Estimate unpaid claims under a volume-weighted chain-ladder method from a cumulative claims-development triangle.</description>
+</item>
+<item>
+<title>Crop Irrigation Interval Scheduler</title>
+<link>https://friendlycalculator.in/calculators/crop-irrigation-interval-scheduler.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/crop-irrigation-interval-scheduler.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Estimate irrigation application count and interval from seasonal net need, net event depth, field efficiency and the planning period.</description>
+</item>
+<item>
+<title>ECTS Credit Workload Estimator</title>
+<link>https://friendlycalculator.in/calculators/ects-credit-workload-estimator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/ects-credit-workload-estimator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Estimate the typical student workload range from ECTS credits using the European Commission’s 25–30 hour range.</description>
+</item>
+<item>
+<title>Health Workforce Density Calculator</title>
+<link>https://friendlycalculator.in/calculators/health-workforce-density-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/health-workforce-density-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Normalize a selected health workforce cadre by population for transparent public-health and planning comparisons.</description>
+</item>
+<item>
+<title>Retail Inventory Shrink Rate Calculator</title>
+<link>https://friendlycalculator.in/calculators/retail-inventory-shrink-rate-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/retail-inventory-shrink-rate-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Estimate retail inventory shrink as loss divided by sales for the same accounting period.</description>
+</item>
+<item>
+<title>Small-Catchment Stormwater Peak Flow Calculator</title>
+<link>https://friendlycalculator.in/calculators/stormwater-peak-flow-rational-method-calculator.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/stormwater-peak-flow-rational-method-calculator.html</guid>
+<pubDate>Wed, 02 Dec 2026 14:27:50 GMT</pubDate>
+<description>Estimate preliminary peak runoff for a small catchment with the Rational Method using SI or customary units.</description>
+</item>
+<item>
+<title>Property Tax Calculator India (Annual</title>
 <link>https://friendlycalculator.in/calculators/india-property-tax-annual-value-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/india-property-tax-annual-value-calculator.html</guid>
 <pubDate>Wed, 02 Dec 2026 03:28:37 GMT</pubDate>
-<description>Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies. Free.</description>
 </item>
 <item>
-<title>Land Record Calculator (Land Value, Circle Rate and Mutation Cost)</title>
+<title>Land Record Calculator (Land Value, Circle</title>
 <link>https://friendlycalculator.in/calculators/land-record-circle-rate-value-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/land-record-circle-rate-value-calculator.html</guid>
 <pubDate>Wed, 02 Dec 2026 03:28:37 GMT</pubDate>
-<description>Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India. Free.</description>
 </item>
 <item>
-<title>Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)</title>
+<title>Solar Subsidy Calculator (PM Surya Ghar</title>
 <link>https://friendlycalculator.in/calculators/pm-surya-ghar-solar-subsidy-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/pm-surya-ghar-solar-subsidy-calculator.html</guid>
 <pubDate>Wed, 02 Dec 2026 03:28:37 GMT</pubDate>
-<description>Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state.</description>
 </item>
 <item>
 <title>RGPV CGPA to Percentage Calculator</title>
 <link>https://friendlycalculator.in/calculators/rgpv-cgpa-to-percentage-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/rgpv-cgpa-to-percentage-calculator.html</guid>
 <pubDate>Wed, 02 Dec 2026 03:28:37 GMT</pubDate>
-<description>Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students. Free calculator with formula, worked example and limitations.</description>
+<description>Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya.</description>
 </item>
 <item>
-<title>Rooftop Solar Calculator (System Size, Area, Generation and Payback)</title>
+<title>Rooftop Solar Calculator (System Size</title>
 <link>https://friendlycalculator.in/calculators/rooftop-solar-system-size-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/rooftop-solar-system-size-calculator.html</guid>
 <pubDate>Wed, 02 Dec 2026 03:28:37 GMT</pubDate>
-<description>Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in.</description>
 </item>
 <item>
-<title>Stamp Duty and Registration Charges Calculator (India)</title>
+<title>Stamp Duty and Registration Charges</title>
 <link>https://friendlycalculator.in/calculators/stamp-duty-registration-charges-india-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/stamp-duty-registration-charges-india-calculator.html</guid>
 <pubDate>Wed, 02 Dec 2026 03:28:37 GMT</pubDate>
-<description>Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value. Free.</description>
 </item>
 <item>
 <title>Central Banks Highlight Global Payment Resilience Risks</title>
@@ -92,18 +155,18 @@
 <description>A source-linked explainer of India&#x27;s September 2026 UPI merchant discount rate clarification, including customer and merchant implications.</description>
 </item>
 <item>
-<title>Car Loan Eligibility Calculator (Maximum Loan and Car Price)</title>
+<title>Car Loan Eligibility Calculator (Maximum</title>
 <link>https://friendlycalculator.in/calculators/car-loan-eligibility-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/car-loan-eligibility-calculator.html</guid>
 <pubDate>Tue, 01 Dec 2026 09:19:04 GMT</pubDate>
-<description>Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support. Free.</description>
 </item>
 <item>
-<title>Credit Card Eligibility Checker (Indicative Limit and Readiness)</title>
+<title>Credit Card Eligibility Checker</title>
 <link>https://friendlycalculator.in/calculators/credit-card-eligibility-checker.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/credit-card-eligibility-checker.html</guid>
 <pubDate>Tue, 01 Dec 2026 09:19:04 GMT</pubDate>
-<description>Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers. Free calculator with formula, worked example and limitations.</description>
+<description>Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers.</description>
 </item>
 <item>
 <title>All-in-One Converter Online | Currency, Units, CGPA &amp; More</title>
@@ -113,32 +176,32 @@
 <description>Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter. Runs in your browser.</description>
 </item>
 <item>
-<title>Gold Value Calculator (Weight, Karat, Making Charges, GST)</title>
+<title>Gold Value Calculator (Weight, Karat</title>
 <link>https://friendlycalculator.in/calculators/gold-value-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/gold-value-calculator.html</guid>
 <pubDate>Tue, 01 Dec 2026 00:02:54 GMT</pubDate>
-<description>Estimate the price of a gold item from its weight, karat, the rate per gram of 24K gold, making charges and GST. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate the price of a gold item from its weight, karat, the rate per gram of 24K gold, making charges and GST. Free calculator with formula, worked.</description>
 </item>
 <item>
-<title>Section 80C Deduction Calculator (Tax Saved, Unused Limit)</title>
+<title>Section 80C Deduction Calculator (Tax</title>
 <link>https://friendlycalculator.in/calculators/section-80c-deduction-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/section-80c-deduction-calculator.html</guid>
 <pubDate>Mon, 30 Nov 2026 23:54:18 GMT</pubDate>
-<description>Add up your 80C investments, see how much of the ₹1,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused. Free calculator with formula, worked example and limitations.</description>
+<description>Add up your 80C investments, see how much of the ₹1,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused. Free.</description>
 </item>
 <item>
-<title>Section 80D Health Insurance Deduction Calculator</title>
+<title>Section 80D Health Insurance Deduction</title>
 <link>https://friendlycalculator.in/calculators/section-80d-health-insurance-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/section-80d-health-insurance-calculator.html</guid>
 <pubDate>Mon, 30 Nov 2026 23:54:18 GMT</pubDate>
-<description>Work out how much of your health insurance premium is deductible under 80D for self, family and parents, and the tax it saves under the old regime. Free calculator with formula, worked example and limitations.</description>
+<description>Work out how much of your health insurance premium is deductible under 80D for self, family and parents, and the tax it saves under the old regime. Free.</description>
 </item>
 <item>
-<title>7th Pay Commission Salary Calculator (Basic, DA, HRA)</title>
+<title>7th Pay Commission Salary Calculator</title>
 <link>https://friendlycalculator.in/calculators/seventh-pay-commission-salary-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/seventh-pay-commission-salary-calculator.html</guid>
 <pubDate>Mon, 30 Nov 2026 23:54:18 GMT</pubDate>
-<description>Estimate monthly gross and take-home before tax for a central government employee from the basic pay, DA rate, HRA rate, transport allowance and NPS. Free calculator with formula, worked example and limitations.</description>
+<description>Estimate monthly gross and take-home before tax for a central government employee from the basic pay, DA rate, HRA rate, transport allowance and NPS. Free.</description>
 </item>
 <item>
 <title>Salary Breakup Calculator India – In-Hand Salary &amp; CTC</title>
@@ -162,18 +225,18 @@
 <description>Calculate gross profit or loss for long or short call and put positions at expiry or at an exit premium, with break-even and maximum risk.</description>
 </item>
 <item>
-<title>Option Greeks Calculator – Black-Scholes Delta, Gamma, Theta, Vega, Rho</title>
+<title>Option Greeks Calculator – Black-Scholes Delta, Gamma, Theta</title>
 <link>https://friendlycalculator.in/calculators/option-greeks-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/option-greeks-calculator.html</guid>
 <pubDate>Mon, 30 Nov 2026 01:32:36 GMT</pubDate>
-<description>Free Option Greeks calculator using Black-Scholes: compute call and put option price, delta, gamma, theta, vega and rho from spot price, strike, volatility and time to expiry.</description>
+<description>Free Option Greeks calculator using Black-Scholes: compute call and put option price, delta, gamma, theta, vega and rho from spot price, strike, volatility.</description>
 </item>
 <item>
 <title>Old vs New Tax Regime Calculator (80C, 80D, TDS)</title>
 <link>https://friendlycalculator.in/calculators/old-vs-new-tax-regime-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/old-vs-new-tax-regime-calculator.html</guid>
 <pubDate>Mon, 30 Nov 2026 00:04:33 GMT</pubDate>
-<description>Compare income tax under the old and new regime for a salaried resident individual, see how much 80C and 80D save, and the estimated monthly TDS on salary. Free calculator with formula, worked example and limitations.</description>
+<description>Compare income tax under the old and new regime for a salaried resident individual, see how much 80C and 80D save, and the estimated monthly TDS on salary.</description>
 </item>
 <item>
 <title>LC Resonant Frequency Calculator</title>
@@ -183,6 +246,13 @@
 <description>Calculate ideal LC resonant frequency from inductance and capacitance. Includes the formula, unit conversions, worked example, period and practical limitations.</description>
 </item>
 <item>
+<title>Bigha to Square Metres Calculator</title>
+<link>https://friendlycalculator.in/calculators/land-area-bigha-conversion.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/land-area-bigha-conversion.html</guid>
+<pubDate>Tue, 24 Nov 2026 05:55:45 GMT</pubDate>
+<description>Convert bigha by regional standard. — Bigha to Square Metres Calculator on Friendly Calculator.</description>
+</item>
+<item>
 <title>80C Deduction Calculator India | Section 123, Tax Year 2026–27</title>
 <link>https://friendlycalculator.in/calculators/deduction-optimizer-inr.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/deduction-optimizer-inr.html</guid>
@@ -190,11 +260,11 @@
 <description>Estimate eligible Section 123 savings deductions up to ₹1.5 lakh for Tax Year 2026–27. Includes EPF, PPF, insurance, ELSS and eligible tuition fees.</description>
 </item>
 <item>
-<title>EMI Affordability Calculator: EMI-to-Income Ratio</title>
+<title>EMI Affordability Calculator</title>
 <link>https://friendlycalculator.in/calculators/emi-affordability-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/emi-affordability-calculator.html</guid>
 <pubDate>Tue, 24 Nov 2026 05:30:47 GMT</pubDate>
-<description>Calculate monthly EMI as a share of monthly income. See the formula, a worked example and the limits of this simple ratio. — EMI Affordability Calculator on Friendly Calculator.</description>
+<description>Calculate monthly EMI as a share of monthly income. See the formula, a worked example and the limits of this simple ratio. — EMI Affordability Calculator on.</description>
 </item>
 <item>
 <title>Body Fat Percentage Calculator</title>
@@ -225,7 +295,7 @@
 <description>Estimate annual CO₂ emissions from electricity, travel and fuel inputs. Free calculator with formula, example and limitations.</description>
 </item>
 <item>
-<title>Pregnancy Due Date Calculator</title>
+<title>Due Date Calculator by LMP or Conception</title>
 <link>https://friendlycalculator.in/calculators/due-date-calculator.html</link>
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/due-date-calculator.html</guid>
 <pubDate>Mon, 23 Nov 2026 01:44:51 GMT</pubDate>
@@ -286,76 +356,6 @@
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/property-tax-calculator.html</guid>
 <pubDate>Mon, 23 Nov 2026 01:44:51 GMT</pubDate>
 <description>Estimate annual property tax from assessed value, exemption and local tax rate. Free calculator with formula, example and limitations.</description>
-</item>
-<item>
-<title>Time Zone Difference Calculator</title>
-<link>https://friendlycalculator.in/calculators/time-zone-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/time-zone-calculator.html</guid>
-<pubDate>Mon, 23 Nov 2026 01:44:51 GMT</pubDate>
-<description>Compare two UTC offsets and convert a local time between them. Free calculator with formula, example and limitations.</description>
-</item>
-<item>
-<title>VAT Calculator – Add or Remove VAT from a Price</title>
-<link>https://friendlycalculator.in/calculators/vat-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/vat-calculator.html</guid>
-<pubDate>Mon, 23 Nov 2026 01:44:51 GMT</pubDate>
-<description>Add VAT to a net price or remove it from a gross price at any rate. Shows the VAT amount, net and gross totals with the formulas and a worked example.</description>
-</item>
-<item>
-<title>Hyperbola Calculator</title>
-<link>https://friendlycalculator.in/calculators/hyperbola-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/hyperbola-calculator.html</guid>
-<pubDate>Sun, 22 Nov 2026 12:02:26 GMT</pubDate>
-<description>Calculate y-values, vertices and asymptotes for a standard horizontal or vertical hyperbola.</description>
-</item>
-<item>
-<title>Line Equation Calculator</title>
-<link>https://friendlycalculator.in/calculators/line-equation-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/line-equation-calculator.html</guid>
-<pubDate>Sun, 22 Nov 2026 12:02:26 GMT</pubDate>
-<description>Find the slope, y-intercept and equation of a straight line from two points.</description>
-</item>
-<item>
-<title>Simultaneous Equations Calculator</title>
-<link>https://friendlycalculator.in/calculators/linear-system-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/linear-system-calculator.html</guid>
-<pubDate>Sun, 22 Nov 2026 12:02:26 GMT</pubDate>
-<description>Solve two simultaneous linear equations and find x and y using Cramer’s rule.</description>
-</item>
-<item>
-<title>Number Base Converter</title>
-<link>https://friendlycalculator.in/calculators/number-base-converter.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/number-base-converter.html</guid>
-<pubDate>Sun, 22 Nov 2026 12:02:26 GMT</pubDate>
-<description>Convert whole numbers between binary, octal, decimal and hexadecimal formats.</description>
-</item>
-<item>
-<title>Parabola Calculator</title>
-<link>https://friendlycalculator.in/calculators/parabola-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/parabola-calculator.html</guid>
-<pubDate>Sun, 22 Nov 2026 12:02:26 GMT</pubDate>
-<description>Find the vertex, axis, discriminant and real roots of a quadratic parabola from a, b and c.</description>
-</item>
-<item>
-<title>Unit Circle Calculator</title>
-<link>https://friendlycalculator.in/calculators/unit-circle-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/unit-circle-calculator.html</guid>
-<pubDate>Sun, 22 Nov 2026 12:02:26 GMT</pubDate>
-<description>Convert an angle in degrees or radians to sine, cosine and tangent values on the unit circle.</description>
-</item>
-<item>
-<title>Interval Workout Calculator</title>
-<link>https://friendlycalculator.in/calculators/interval-workout-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/interval-workout-calculator.html</guid>
-<pubDate>Sat, 21 Nov 2026 18:05:11 GMT</pubDate>
-<description>Plan total interval workout time from rounds, work, recovery, warm-up and cool-down.</description>
-</item>
-<item>
-<title>Barbell Plate Loading Calculator</title>
-<link>https://friendlycalculator.in/calculators/plate-loading-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/plate-loading-calculator.html</guid>
-<pubDate>Sat, 21 Nov 2026 18:05:11 GMT</pubDate>
-<description>Calculate the required weight per side for a target barbell load using a selected plate size.</description>
 </item>
 </channel>
 </rss>

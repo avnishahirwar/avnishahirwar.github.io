@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "generatedAt": "3 Dec 2026, 10:31:57 am IST",
+  "site": "https://friendlycalculator.in",
+  "mainSitemapUrls": 1271,
+  "localeSitemapCount": 22,
+  "localeSitemapUrls": 1273,
+  "localeCounts": {
+    "sitemap-ar.xml": 16,
+    "sitemap-bn.xml": 16,
+    "sitemap-de.xml": 8,
+    "sitemap-en.xml": 947,
+    "sitemap-es.xml": 24,
+    "sitemap-fr.xml": 25,
+    "sitemap-gu.xml": 2,
+    "sitemap-hi.xml": 132,
+    "sitemap-id.xml": 16,
+    "sitemap-it.xml": 4,
+    "sitemap-ja.xml": 8,
+    "sitemap-kn.xml": 2,
+    "sitemap-ko.xml": 4,
+    "sitemap-mr.xml": 6,
+    "sitemap-pt.xml": 23,
+    "sitemap-ru.xml": 9,
+    "sitemap-ta.xml": 12,
+    "sitemap-te.xml": 6,
+    "sitemap-tr.xml": 4,
+    "sitemap-ur.xml": 4,
+    "sitemap-vi.xml": 1,
+    "sitemap-zh.xml": 4
+  },
+  "newsSitemapArticles": 6,
+  "rssItems": 50,
+  "localeCoverageReport": "reports/daily-site/locale-coverage-2026-12-03.md",
+  "seoAudit": {
+    "sitemapUrlEntries": 3061,
+    "uniqueSitemapPaths": 1765,
+    "rootCalculatorUrlEntries": 1425,
+    "rootCalculatorUrls": 715,
+    "uniqueRootCalculatorPaths": 715,
+    "redirectRules": 17,
+    "issues": 0,
+    "warnings": 0
+  },
+  "limitations": [
+    "This report measures generated sitemap, RSS and repository technical-audit outputs.",
+    "It does not prove Google indexing, Google News inclusion, AdSense approval or search ranking."
+  ]
+}
