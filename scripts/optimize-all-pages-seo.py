@@ -133,6 +133,24 @@ def process_file(abs_path: str, rel_path: str, write: bool) -> dict:
             title_val = new_t
             stats["trimmed_title"] = 1
 
+    # 1b. Title fallback: derive a title when the page has none
+    if not tm:
+        h1m = re.search(r"<h1[^>]*>(.*?)</h1>", txt, re.I | re.S)
+        t_candidate = ""
+        if h1m:
+            t_candidate = re.sub(r"<[^>]+>", " ", h1m.group(1))
+            t_candidate = html_mod.unescape(re.sub(r"\s+", " ", t_candidate)).strip()
+        if len(t_candidate) < 10:
+            t_candidate = rel_path.replace(".html", "").replace("/", " ").replace("-", " ").title()
+        if t_candidate:
+            new_t = trim_at_word(t_candidate, 55) + " | Friendly Calculator"
+            hm2 = re.search(r"<head[^>]*>", txt, re.I)
+            if hm2:
+                insert_t = f"\n  <title>{html_mod.escape(new_t, quote=True)}</title>"
+                txt = txt[: hm2.end()] + insert_t + txt[hm2.end() :]
+                title_val = new_t
+                stats["added_title"] = 1
+
     # 2. Description
     dm = DESC_RE.search(txt)
     desc_val = ""
@@ -162,6 +180,32 @@ def process_file(abs_path: str, rel_path: str, write: bool) -> dict:
             txt = txt[:d_start] + new_d + txt[d_end:]
             desc_val = new_d
             stats["enriched_desc"] = 1
+
+    # 2b. Description fallback: add a description when the page has none
+    if not dm and title_val:
+        para = ""
+        seen = 0
+        for pm in re.finditer(r"<p[^>]*>(.*?)</p>", txt, re.I | re.S):
+            seen += 1
+            if seen > 40:
+                break
+            cand = re.sub(r"<[^>]+>", " ", pm.group(1))
+            cand = html_mod.unescape(re.sub(r"\s+", " ", cand)).strip()
+            if len(cand) >= 80 and len(cand) <= 2000 and not cand.lower().startswith("skip"):
+                para = cand
+                break
+        if not para:
+            base_t = html_mod.unescape(title_val.split("|")[0].split("\u2014")[0].strip())
+            para = f"{base_t} \u2014 free online tool from Friendly Calculator with formula, worked example and step-by-step guidance."
+        new_d = trim_at_word(para, 158)
+        if not new_d.endswith((".", "!", "?", "\u0964")):
+            new_d += "."
+        meta_tag = f'  <meta name="description" content="{html_mod.escape(new_d, quote=True)}" />\n'
+        hm3 = HEAD_CLOSE_RE.search(txt)
+        if hm3:
+            txt = txt[: hm3.start()] + meta_tag + txt[hm3.start() :]
+            stats["added_desc"] = 1
+            desc_val = new_d
 
     # 3. Canonical & Lang
     cm = CANON_RE.search(txt)
