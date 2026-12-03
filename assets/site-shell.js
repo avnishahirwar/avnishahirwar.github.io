@@ -1,3 +1,20 @@
+/* Load the Friendly Calculator GTM container on every public page using this shared shell. */
+(()=> {
+  if (window.__fcGtmContainerLoaded) return;
+  window.__fcGtmContainerLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';
+  document.head.appendChild(script);
+  if (document.body && !document.getElementById('fc-gtm-noscript')) {
+    const fallback = document.createElement('noscript');
+    fallback.id = 'fc-gtm-noscript';
+    fallback.innerHTML = '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGJQH4DB" height="0" width="0" style="display:none;visibility:hidden"></iframe>';
+    document.body.prepend(fallback);
+  }
+})();
 /* Load the shared calculator indexability policy once. */
 (()=> {
   if(!document.head || document.querySelector('script[data-fc-adsense-curate]')) return;
