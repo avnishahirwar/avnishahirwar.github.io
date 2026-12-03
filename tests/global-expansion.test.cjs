@@ -18,7 +18,8 @@ test('homepage presents Friendly Calculator as a global free calculator platform
 test('homepage featured calculator selection does not claim unsupported usage rankings', () => {
   assert.match(home, /<h2 id="top20-title">Featured 20 Calculators<\/h2>/);
   assert.match(home, /A curated selection of useful calculators/);
-  assert.doesNotMatch(home, /The calculators Indians use most|Top 20 Calculators in India/);
+  assert.doesNotMatch(home, /The calculators Indians use most|Top 20 Calculators in India|Top 20 Calculators in the World/);
+  assert.match(home, /Featured 20 Global Calculators/);
 });
 
 test('Hindi About catalogue count and visible list match the published catalogue', () => {
