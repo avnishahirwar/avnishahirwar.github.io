@@ -179,7 +179,8 @@ test('homepage hreflang clusters include published language homepages and preser
     for (const alternate of ['en', ...locales, 'x-default']) {
       assert.match(html, new RegExp('hreflang="' + alternate + '"'), file + ' missing ' + alternate + ' alternate');
     }
-    assert.doesNotMatch(html, /hreflang="uk"/);
+    assert.match(html, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk-UA\//, file + ' must point Ukrainian hreflang to the dedicated locale homepage');
+    assert.doesNotMatch(html, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk\//, file + ' must not point Ukrainian hreflang to the English-GB market hub');
   }
   const englishHome = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.match(englishHome, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk-UA\//);
