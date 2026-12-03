@@ -7,7 +7,12 @@ const root=path.join(__dirname,'..');
 const origin='https://friendlycalculator.in';
 const locales=['hi','es','fr','pt','ar','id','bn','ta'];
 const headOf=html=>html.slice(0,html.toLowerCase().indexOf('</head>'));
-const noindexOf=html=>[...headOf(html).matchAll(/<meta\\b[^>]*>/gi)].some(match=>{
+const noindexOf=html=>[...headOf(html).matchAll(/<meta\b[^>]*>/gi)].some(match=>{
+ const tag=match[0];
+ const name=tag.match(/(?:^|\s)name\s*=\s*["']([^"']+)["']/i)?.[1]?.trim().toLowerCase();
+ const value=tag.match(/(?:^|\s)content\s*=\s*["']([^"']*)["']/i)?.[1]||'';
+ return ['robots','googlebot'].includes(name)&&/\bnoindex\b/i.test(value);
+});
  const attrs=[...match[0].matchAll(/([^\\s=/>]+)\\s*=\\s*(["'])((?:.|\\n)*?)\\2/g)];
  const value=name=>attrs.find(attribute=>attribute[1].toLowerCase()===name)?.[3]||'';
  return ['robots','googlebot'].includes(value('name').trim().toLowerCase())&&/\\bnoindex\\b/i.test(value('content'));
