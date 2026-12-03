@@ -21,6 +21,18 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('language switching strips every configured locale prefix before routing to another language', () => {
+  assert.match(shell, /const localePathPrefixes=new Set\(Object\.entries\(localeHome\)/);
+  assert.match(shell, /const stripLocalePrefix=pathname=>/);
+  assert.match(shell, /const normalizedPath=currentLocale==='en'\?p:stripLocalePrefix\(p\)/);
+  assert.match(shell, /const englishPath=currentLocale==='en'\?p:stripLocalePrefix\(p\)/);
+  const catalogue = require('../config/language-catalogue.json');
+  for (const locale of catalogue.locales.filter(item => item.code !== 'en')) {
+    const prefix = locale.code === 'uk' ? 'uk-UA' : locale.code;
+    assert.ok(shell.includes(prefix + "':'/" + prefix + "/index.html'") || shell.includes(prefix + ":'/" + prefix + "/index.html'"), 'Missing locale path prefix: ' + prefix);
+  }
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
