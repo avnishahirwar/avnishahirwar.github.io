@@ -19,6 +19,7 @@ const BOILERPLATE=[
 const RATE_SENSITIVE=/(ppf|ssy|sukanya|nsc|kvp|scss|post-office-(?:rd|mis)|gst|income-tax|advance-tax|tds|epf|pf-calculator|uk-stamp-duty|national-insurance|superannuation|atal-pension-yojana)/i;
 // Certain regulated/age-restricted topic routes are excluded from the report and index shortlist.
 const EXCLUDED_TOPIC=/(firearm|ammunition|explosive|weapon|gun-(?:safe|storage)|pepper-spray|stun-gun|nicotine|vape|tobacco|cannabis|marijuana|casino|gambling|porn|adult-content|alcohol-intake|alcohol-unit|drug-dose|poison|pesticide-toxicity)/i;
+const SAFETY_RESTRICTED_TOPIC=/(?:dosage|dose-calculator|medication|prescription|pharmacy)/i;
 const SKIP_DIRS=new Set(['.git','.github','node_modules','vendor','dist','coverage','tests','admin','avnish-ai','artifacts']);
 const CORE_SLUGS=['emi-calculator','loan-emi-calculator','gst-calculator','sip-calculator','fd-calculator','ppf-calculator','income-tax-calculator','hra-calculator','percentage-calculator','age-calculator','bmi-calculator','unit-converter','simple-interest-calculator','compound-interest-calculator','rd-calculator'];
 
@@ -290,6 +291,93 @@ function countBy(items,key){
  }
  return counts;
 }
+function extractH1AndIntro(html){
+ let source=visibleMarkup(html);
+ let match=/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(source);
+ // Some localized calculator pages place the H1 in the hero header before
+ // the main calculator panel. Fall back to the full visible body in that case.
+ if(!match){
+  source=String(html||'');
+  for(const [tagName,nested] of [['script',false],['style',false],['noscript',false],['template',true],['svg',true]]){
+   source=removeNestedElementBlocks(source,tagName,{nested});
+  }
+  source=source.replace(/<!--[\s\S]*?-->/g,' ');
+  const body=source.match(/<body\b[\s\S]*?<\/body>/i);
+  if(body)source=body[0];
+  match=/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(source);
+ }
+ if(!match)return {h1:'',intro:''};
+ const h1=stripMarkup(match[1]);
+ const after=source.slice(match.index+match[0].length);
+ const paragraphs=[...after.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+  .map(m=>stripMarkup(m[1])).filter(p=>p.split(/\s+/).filter(Boolean).length>=8);
+ return {h1,intro:paragraphs[0]||''};
+}
+function normalizeUniquenessText(value){
+ return String(value||'').normalize('NFKC').toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
+}
+function calculatorLocale(file){
+ const parts=String(file||'').split('/');
+ const index=parts.lastIndexOf('calculators');
+ return index<=0?'en':parts[index-1]||'en';
+}
+function auditHeadingIntroUniqueness(root=ROOT){
+ const routeFiles=walk(root).filter(file=>/(^|\/)calculators\/[^/]+\.html$/i.test(file));
+ const safetyExcluded=routeFiles.filter(file=>EXCLUDED_TOPIC.test(file)||SAFETY_RESTRICTED_TOPIC.test(file));
+ const reviewable=routeFiles.filter(file=>!EXCLUDED_TOPIC.test(file)&&!SAFETY_RESTRICTED_TOPIC.test(file));
+ const redirectOrIndexExcluded=reviewable.filter(file=>{
+  if(path.basename(file).toLowerCase()==='index.html')return true;
+  return hasRefreshRedirect(fs.readFileSync(path.join(root,file),'utf8'));
+ });
+ const files=reviewable.filter(file=>!redirectOrIndexExcluded.includes(file));
+ const pages=files.map(file=>{
+   const html=fs.readFileSync(path.join(root,file),'utf8');
+   const {h1,intro}=extractH1AndIntro(html);
+   return {file,locale:calculatorLocale(file),h1,intro,h1Key:normalizeUniquenessText(h1),introKey:normalizeUniquenessText(intro)};
+  });
+ const groups=new Map();
+ for(const page of pages){
+  if(!groups.has(page.locale))groups.set(page.locale,[]);
+  groups.get(page.locale).push(page);
+ }
+ const h1Clusters=[],introClusters=[];
+ for(const [locale,items] of groups){
+  for(const [key,field,target] of [['h1Key','h1',h1Clusters],['introKey','intro',introClusters]]){
+   const buckets=new Map();
+   for(const page of items){
+    const value=page[key];
+    if(!value)continue;
+    if(!buckets.has(value))buckets.set(value,[]);
+    buckets.get(value).push(page);
+   }
+   for(const [value,cluster] of buckets){
+    if(cluster.length>1)target.push({locale,text:cluster[0][field],files:cluster.map(page=>page.file)});
+   }
+  }
+ }
+ const h1DuplicateFiles=new Set(h1Clusters.flatMap(cluster=>cluster.files));
+ const introDuplicateFiles=new Set(introClusters.flatMap(cluster=>cluster.files));
+ const localeSummary=[...groups].map(([locale,items])=>({
+  locale,pages:items.length,
+  missingH1:items.filter(page=>!page.h1Key).length,
+  missingIntro:items.filter(page=>!page.introKey).length,
+  duplicateH1Pages:items.filter(page=>h1DuplicateFiles.has(page.file)).length,
+  duplicateIntroPages:items.filter(page=>introDuplicateFiles.has(page.file)).length
+ })).sort((a,b)=>a.locale.localeCompare(b.locale));
+ return {
+  totalCalculatorRoutes:routeFiles.length,totalCalculatorPages:pages.length,auditedPages:pages.length,
+  excludedSafetyRestrictedPages:safetyExcluded.length,excludedRedirectOrIndexPages:redirectOrIndexExcluded.length,localeCount:groups.size,
+  missingH1Pages:pages.filter(page=>!page.h1Key).map(page=>page.file),
+  missingIntroPages:pages.filter(page=>!page.introKey).map(page=>page.file),
+  duplicateH1Clusters:h1Clusters,duplicateIntroClusters:introClusters,
+  duplicateH1PageCount:h1DuplicateFiles.size,duplicateIntroPageCount:introDuplicateFiles.size,
+  locales:localeSummary,
+  pages:pages.map(({file,locale,h1,intro})=>({file,locale,h1,intro,
+   duplicateH1:h1DuplicateFiles.has(file),duplicateIntro:introDuplicateFiles.has(file),
+   missingH1:!normalizeUniquenessText(h1),missingIntro:!normalizeUniquenessText(intro)}))
+ };
+}
 function audit(root=ROOT){
  const files=walk(path.join(root,'calculators')).filter(f=>!f.includes('/'));
  const sourcePages=files.map(file=>({file,html:fs.readFileSync(path.join(root,'calculators',file),'utf8')}));
@@ -323,7 +411,9 @@ function audit(root=ROOT){
   missingCalculatorOrFormula:noindexRecommended.filter(p=>!p.features.hasCalculator||(!p.features.formula&&p.features.pageSpecificWords<220)).length,
   historicalRatePage:noindexRecommended.filter(p=>p.features.historicalYear&&p.features.rateSensitive).length
  };
+ const headingIntroAudit=auditHeadingIntroUniqueness(root);
  const summary={
+  headingIntroAudit,
   generatedAt:new Date().toISOString(),
   scope:'English root calculator routes only; translated routes are inventoried separately and are not modified by this audit.',
   totalRootCalculatorPages:pages.length,
@@ -362,6 +452,8 @@ function audit(root=ROOT){
   '## Scope','',
   '- English root calculator routes only. Localized routes are not changed or treated as duplicates by this pass.',
   '- Excluded topic routes are counted for internal audit only and are not printed in this report.',
+  '- H1 and first-introduction uniqueness is checked across every calculator content page, grouped within each locale so translations are not falsely compared across languages.',
+  '- Safety-restricted topics, refresh-redirect aliases and directory index pages are excluded from content uniqueness counts; they are routes, not calculator content pages.',
   '- The shortlist is a source-code candidate list for manual validation, not a Google ranking or automatic approval guarantee.',
   '- Noindex recommendations use multiple quality signals, not a single word-count threshold. Routes remain online.','',
   '## Inventory','',
@@ -373,6 +465,14 @@ function audit(root=ROOT){
   '- Already noindex: '+summary.alreadyNoindexCount,
   '- Redirect-only pages: '+summary.redirectOnlyCount,
   '- Excluded topic pages: '+summary.excludedSensitiveTopicPages,'',
+  '- Calculator routes checked for H1/intro uniqueness across locales: '+headingIntroAudit.auditedPages+' content pages from '+headingIntroAudit.totalCalculatorRoutes+' matching routes, across '+headingIntroAudit.localeCount+' locales',
+  '- Safety-restricted routes excluded: '+headingIntroAudit.excludedSafetyRestrictedPages,
+  '- Redirect aliases and directory index pages excluded: '+headingIntroAudit.excludedRedirectOrIndexPages,
+  '- Locales checked: '+headingIntroAudit.localeCount,
+  '- Pages with duplicate H1: '+headingIntroAudit.duplicateH1PageCount,
+  '- Pages with duplicate first intro: '+headingIntroAudit.duplicateIntroPageCount,
+  '- Pages missing H1: '+headingIntroAudit.missingH1Pages.length,
+  '- Pages missing first intro: '+headingIntroAudit.missingIntroPages.length,'',
   '## Quality signals','',
   '- Repeated paragraph templates detected across '+REPEATED_PARAGRAPH_MIN_PAGES+' or more pages: '+summary.highRiskSignals.repeatedParagraphTemplates,
   '- Placeholder input label pages: '+summary.highRiskSignals.placeholderLabelPages,
@@ -402,7 +502,12 @@ if(require.main===module){
   noindexRecommended:r.noindexRecommendedCount,
   manualReview:r.manualReviewCount,
   exclusions:r.excludedSensitiveTopicPages,
+  allLocaleRoutes:r.headingIntroAudit.totalCalculatorRoutes,
+  allLocalePages:r.headingIntroAudit.totalCalculatorPages,
+  allLocaleAudited:r.headingIntroAudit.auditedPages,
+  duplicateH1:r.headingIntroAudit.duplicateH1PageCount,
+  duplicateIntro:r.headingIntroAudit.duplicateIntroPageCount,
   report:'artifacts/adsense-page-quality-audit.md'
  }));
 }
-module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownLinkText,escapeMarkdownTableCell};
+module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownLinkText,escapeMarkdownTableCell,extractH1AndIntro,normalizeUniquenessText,calculatorLocale,auditHeadingIntroUniqueness};
