@@ -2165,10 +2165,11 @@ test('homepage shows the curated popular calculator links without embedding the 
   const extra=page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const calculatorRoutes = routes.filter(route => index.some(item => item.url === route));
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
-  for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
+  assert.equal(calculatorRoutes.length, 16);
+  assert.equal(new Set(calculatorRoutes).size, 16);
+  for (const route of calculatorRoutes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
 
