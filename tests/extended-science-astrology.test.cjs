@@ -51,7 +51,7 @@ test('all 14 scientific, astronomy, astrology and numerology pages have indexabl
     assert.match(html, /<html lang="en">/, slug + ' must declare its page language');
     assert.ok(html.includes('data-tool="' + tool + '"'), slug + ' must use its expected calculation mode');
     assert.ok(html.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), slug + ' must declare its canonical URL');
-    if (slug === 'chinese-zodiac-calculator') assert.match(html, /name="robots" content="noindex,follow/, slug + ' remains excluded from Google indexing as an entertainment tool');
+    if (['chinese-zodiac-calculator', 'definite-integral-calculator'].includes(slug)) assert.match(html, /name="robots" content="noindex,follow/, slug + ' remains excluded from Google indexing pending its quality review');
     else assert.match(html, /name="robots" content="index,follow/, slug + ' must be indexable');
     assert.match(html, /\/assets\/extended-science-astrology\.js/, slug + ' must load the shared calculation runtime');
   }
