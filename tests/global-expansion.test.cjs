@@ -60,13 +60,44 @@ test('primary navigation follows category order and exposes the international hu
   assert.match(shell,/r\+'tax\.html'/);
 });
 
-test('saved language preference remains active on English fallback pages', () => {
+test('selected language persists on English fallback pages without overriding localized route URLs', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /const routeLocale=pathLocale&&currentDocumentLocale===pathLocale\?pathLocale:''/);
-  assert.match(shell, /Object\.hasOwn\(supportedUiLocales,savedUiLocale\)\?savedUiLocale/);
-  assert.match(shell, /requestedUiLocale&&Object\.hasOwn\(supportedUiLocales,requestedUiLocale\)/);
-  assert.match(shell, /p==='\/'\?browserUiLocale/);
-  assert.match(shell, /Keep a visitor's explicit language choice across every page, including English fallback pages/);
+  const supportedDeclaration = shell.match(/const supportedUiLocales=(\\{[^;]+\\});/);
+  const resolverDeclaration = shell.match(/const resolveUiLocale = \\(\\{[\\s\\S]*?\\n\\};/);
+  assert.ok(supportedDeclaration, 'The canonical supported-locale registry must exist.');
+  assert.ok(resolverDeclaration, 'The production locale resolver must exist.');
+  const context = vm.createContext({});
+  vm.runInContext(supportedDeclaration[0], context);
+  vm.runInContext(resolverDeclaration[0], context);
+  const resolve = vm.runInContext('resolveUiLocale', context);
+  const supportedLocales = vm.runInContext('supportedUiLocales', context);
+  const choose = (values) => resolve({ currentDocumentLocale: 'en', supportedLocales, ...values });
+
+  assert.equal(choose({ pathLocale: '', savedUiLocale: 'hi', requestedUiLocale: 'de' }), 'hi',
+    'A saved selection must beat a stale or conflicting lang query on an English fallback page.');
+  assert.equal(choose({ pathLocale: 'hi', savedUiLocale: 'fr', requestedUiLocale: 'de' }), 'hi',
+    'A localized route must remain authoritative over a saved preference.');
+  assert.equal(choose({ pathLocale: 'uk', savedUiLocale: 'hi' }), 'uk',
+    'The Ukrainian locale route must remain authoritative.');
+  assert.equal(choose({ pathLocale: '', savedUiLocale: '', requestedUiLocale: '', currentDocumentLocale: 'en' }), 'en',
+    'The first visit must retain English as the default source edition.');
+  assert.equal(choose({ pathLocale: '', savedUiLocale: '', requestedUiLocale: 'es' }), 'es',
+    'An explicit supported language query must be honored when no saved choice exists.');
+});
+
+test('language switching strips every locale prefix, including Ukrainian, before building the next route', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const localeCodesDeclaration = shell.match(/const localeCodes=(\\[[\\s\\S]*?\\]);/);
+  const prefixDeclaration = shell.match(/const localizedPathPrefix=new RegExp\\([\\s\\S]*?\\);/);
+  assert.ok(localeCodesDeclaration && prefixDeclaration, 'The shared locale route-prefix matcher must exist.');
+  const context = vm.createContext({});
+  vm.runInContext(localeCodesDeclaration[0], context);
+  vm.runInContext(prefixDeclaration[0], context);
+  const prefix = vm.runInContext('localizedPathPrefix', context);
+  assert.ok(vm.runInContext('localeCodes', context).includes('uk'));
+  assert.equal('/uk/calculators/age-calculator.html'.replace(prefix, ''), '/calculators/age-calculator.html');
+  assert.equal('/zh/calculators/basic-calculator.html'.replace(prefix, ''), '/calculators/basic-calculator.html');
+  assert.equal('/calculators/age-calculator.html'.replace(prefix, ''), '/calculators/age-calculator.html');
 });
 
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
