@@ -7,7 +7,12 @@ const root=path.join(__dirname,'..');
 const origin='https://friendlycalculator.in';
 const locales=['hi','es','fr','pt','ar','id','bn','ta'];
 const headOf=html=>html.slice(0,html.toLowerCase().indexOf('</head>'));
-const noindexOf=html=>/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(headOf(html));
+const noindexOf=html=>[...headOf(html).matchAll(/<meta\b[^>]*>/gi)].some(match=>{
+ const tag=match[0];
+ const attrs=[...tag.matchAll(/([^\s=/>]+)\s*=\s*(["'])(.*?)\2/g)];
+ const value=name=>attrs.find(attribute=>attribute[1].toLowerCase()===name)?.[3]||'';
+ return ['robots','googlebot'].includes(value('name').trim().toLowerCase())&&/\bnoindex\b/i.test(value('content'));
+});
 const alternatesOf=html=>[...headOf(html).matchAll(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']([^"']+)["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)].map(m=>[m[1],m[2]]);
 const pageFor=(locale,route)=>path.join(root,locale==='en'?'':locale,'calculators',route);
 const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
@@ -74,6 +79,10 @@ test('simple-interest English and Bengali hreflang alternates match indexable pu
  for(const locale of ['en','bn']){
   const file=pageFor(locale,route);
   const html=fs.readFileSync(file,'utf8');
+  if(noindexOf(html)){
+   assert.deepEqual(alternatesOf(html),[],locale+'/'+route+' noindex page must not carry hreflang');
+   continue;
+  }
   assert.deepEqual(sorted(alternatesOf(html)),sorted(expected),locale+'/'+route);
  }
 });
