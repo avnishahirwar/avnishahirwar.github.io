@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://friendlycalculator.in';
 const index = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
 const generator = fs.readFileSync(path.join(root, 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
 
@@ -23,6 +24,14 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);
     assert.ok(fs.existsSync(path.join(root, filename)), `Missing referenced sitemap: ${filename}`);
+  }
+});
+
+test('canonical sitemap gives every public URL a valid lastmod date', () => {
+  const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
+  assert.ok(entries.length > 0, 'canonical sitemap contains URL entries');
+  for (const entry of entries) {
+    assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, 'every canonical URL has an ISO date last modified');
   }
 });
 

@@ -96,7 +96,7 @@ function loadLastmodMap() {
       timeout: 120000
     });
     let currentDate = '';
-    for (const line of history.split(/\\r?\\n/)) {
+    for (const line of history.split(/\r?\n/)) {
       if (line.startsWith('@@')) {
         currentDate = line.slice(2).trim();
       } else if (currentDate && line && !lastmodByFile.has(line)) {
@@ -187,8 +187,12 @@ function main() {
     if (!xml.startsWith('<?xml') || !xml.includes('<urlset') || !xml.includes('xmlns:xhtml=') || !xml.includes('<xhtml:link') || hreflangGroups < 1) {
       throw new Error('Invalid sitemap XML envelope.');
     }
+    const lastmodCount = (xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length;
+    if (lastmodCount !== urlCount) {
+      throw new Error('Sitemap freshness check failed: expected one valid Git-derived lastmod date for each canonical URL, found ' + lastmodCount + ' for ' + urlCount + ' URLs.');
+    }
     console.log('Single sitemap check passed: ' + urlCount +
-      ' unique canonical URLs from ' + pageCount + ' HTML files; ' + hreflangGroups + ' language clusters.');
+      ' unique canonical URLs from ' + pageCount + ' HTML files; ' + hreflangGroups + ' language clusters; ' + lastmodCount + ' lastmod dates.');
     return;
   }
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
