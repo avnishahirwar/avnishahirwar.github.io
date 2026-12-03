@@ -2567,10 +2567,14 @@ test('AI search and model-training crawlers can access public pages while restri
   }
 });
 
-test('automated catalogue workflows audit thin pages without applying noindex changes', () => {
-  const directoryWorkflow = fs.readFileSync(path.join(root, '.github/workflows/generate-site-directory.yml'), 'utf8');
-  const searchWorkflow = fs.readFileSync(path.join(root, '.github/workflows/merge-search-index.yml'), 'utf8');
-  for (const workflow of [directoryWorkflow, searchWorkflow]) {
+test('all automated catalogue workflows audit thin pages without applying noindex changes', () => {
+  for (const relative of [
+    '.github/workflows/calculator-tests.yml',
+    '.github/workflows/generate-site-directory.yml',
+    '.github/workflows/merge-search-index.yml',
+    '.github/workflows/site-health.yml'
+  ]) {
+    const workflow = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.match(workflow, /adsense-quality-pass\.cjs --threshold=300 --dry-run/);
     assert.doesNotMatch(workflow, /adsense-quality-pass\.cjs --threshold=300(?! --dry-run)/);
   }
