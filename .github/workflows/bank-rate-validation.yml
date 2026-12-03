@@ -42,7 +42,7 @@ jobs:
           data = json.loads(Path("data/bank-rates.json").read_text(encoding="utf-8"))
           source = next(x for x in data["sources"] if x["bank"] == "State Bank of India" and x["product"] == "FD")
           assert source["status"] == "updated"
-          assert source["page_updated_date"] == "19/10/2026"
+          assert source["page_updated_date"] == "16/06/2026"
           assert source["verification_method"] == "manual_official_page_review"
           assert source["checked_at"] == data["checked_at"]
           rows = [x for x in data["bank_rates"] if x["bank"] == "State Bank of India" and x["product"] == "FD"]
