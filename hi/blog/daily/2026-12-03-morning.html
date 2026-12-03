@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>जीसीडी और एलसीएम: जब समान रूप से विभाजित हो जाता है और जब चक्र मिलते हैं</title>
+<meta content="जीसीडी या एलसीएम का उपयोग करते समय जानें, यूक्लिडियन एल्गोरिदम का पालन करें, और समान पैक और दोहराने वाले चक्र के उदाहरणों के माध्यम से काम करें।" name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="Friendly Calculator" name="author"/>
+<link href="https://friendlycalculator.in/hi/blog/daily/2026-12-03-morning.html" rel="canonical"/>
+<link href="https://friendlycalculator.in/blog/daily/2026-12-03-morning.html" hreflang="x-default" rel="alternate"/>
+<meta content="article" property="og:type"/>
+<meta content="Friendly Calculator" property="og:site_name"/>
+<meta content="जीसीडी और एलसीएम: जब समान रूप से विभाजित हो जाता है और जब चक्र मिलते हैं" property="og:title"/>
+<meta content="जीसीडी या एलसीएम का उपयोग करते समय जानें, यूक्लिडियन एल्गोरिदम का पालन करें, और समान पैक और दोहराने वाले चक्र के उदाहरणों के माध्यम से काम करें।" property="og:description"/>
+<meta content="https://friendlycalculator.in/hi/blog/daily/2026-12-03-morning.html" property="og:url"/>
+<meta content="https://friendlycalculator.in/assets/og-friendly-calculator.png" property="og:image"/>
+<meta content="Friendly Calculator mathematics guide to greatest common divisors and least common multiples" property="og:image:alt"/>
+<meta content="2026-12-03" property="article:published_time"/>
+<meta content="2026-12-03" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="GCD and LCM: When to Split Evenly and When Cycles Meet" name="twitter:title"/>
+<meta content="Choose between GCD and LCM with clear formulas and worked examples for equal packs and repeating schedules." name="twitter:description"/>
+<meta content="https://friendlycalculator.in/assets/og-friendly-calculator.png" name="twitter:image"/>
+<meta content="Friendly Calculator mathematics guide to greatest common divisors and least common multiples" name="twitter:image:alt"/>
+<link href="/assets/site-shell.css" rel="stylesheet"/>
+<style>
+:root{--ink:#172638;--muted:#5b6b7b;--gold:#d8bd82;--line:#dfe5eb;--paper:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(900px,92%);margin:auto}main{padding:28px 0 48px}.crumb{font-size:.9rem;color:var(--muted)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.5rem 0 1rem}h2{font-size:1.45rem;line-height:1.25;margin:1.8rem 0 .7rem}
+p,li{color:#354658}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.formula{background:#edf3f7;border-radius:9px;padding:14px 16px;overflow-wrap:anywhere;font-weight:650}
+.example{border-left:4px solid var(--gold);padding:12px 16px;background:#fff;border-radius:7px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0}.faq summary{font-weight:700;cursor:pointer}
+.eyebrow{color:var(--muted);font-size:.9rem;font-weight:700}.disclosure{font-size:.9rem;border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+a{color:#174f86}a:focus-visible,summary:focus-visible{outline:3px solid #b58a3a;outline-offset:3px}
+@media(max-width:600px){.panel{padding:15px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"GCD and LCM: When to Split Evenly and When Cycles Meet","description":"Learn when to use the GCD or LCM, follow the Euclidean algorithm, and work through equal-pack and repeating-cycle examples.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"en-IN","author":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"},"publisher":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://friendlycalculator.in/blog/daily/2026-12-03-morning.html"},"image":"https://friendlycalculator.in/assets/og-friendly-calculator.png","articleSection":"Mathematics"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://friendlycalculator.in/blog/"},{"@type":"ListItem","position":3,"name":"GCD and LCM","item":"https://friendlycalculator.in/blog/daily/2026-12-03-morning.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between GCD and LCM?","acceptedAnswer":{"@type":"Answer","text":"The GCD is the greatest positive integer that divides both inputs. The LCM is the smallest positive integer that is a multiple of both inputs."}},
+{"@type":"Question","name":"Are GCD, GCF and HCF different?","acceptedAnswer":{"@type":"Answer","text":"For positive integers, these names refer to the same greatest common divisor: greatest common divisor, greatest common factor, and highest common factor."}},
+{"@type":"Question","name":"When does an LCM give the next time two repeating events coincide?","acceptedAnswer":{"@type":"Answer","text":"If both events repeat at fixed integer intervals and start together, their next shared time is after the least common multiple of the intervals. Different start times require an offset-aware schedule calculation."}}
+]}
+]}
+</script>
+<link href="https://friendlycalculator.in/blog/daily/2026-12-03-morning.html" hreflang="en" rel="alternate"/><link href="https://friendlycalculator.in/hi/blog/daily/2026-12-03-morning.html" hreflang="hi" rel="alternate"/></head>
+<body>
+<main class="wrap">
+<nav aria-label="Breadcrumb" class="crumb"><a href="/hi/index.html">Home</a> / <a href="/hi/blog/index.html">Blog</a> / GCD and LCM</nav>
+<article class="panel">
+<p class="eyebrow">गणित गाइड · 3 दिसम्बर 2026</p>
+<h1>जीसीडी और एलसीएम: जब समान रूप से विभाजित हो जाता है और जब चक्र मिलते हैं</h1>
+<p>सबसे बड़ा आम divisor (GCD) और कम से कम आम एकाधिक (LCM) विपरीत दिखने वाले सवालों का जवाब देते हैं। जब आपको सबसे बड़ी पूरी संख्या वाली इकाई की आवश्यकता होती है तो GCD का उपयोग करें जो समान रूप से दो या अधिक मात्रा में फिट बैठता है। जब आपको पहली सकारात्मक संख्या की आवश्यकता होती है तो एलसीएम का उपयोग करें जो दो या अधिक दोहराने वाले नंबर पैटर्न से संबंधित है।</p>
+<p>कुछ क्षेत्रों में, GCD को सबसे बड़ा सामान्य कारक (GCF) या उच्चतम सामान्य कारक (HCF) भी कहा जाता है। नाम बदलता है, लेकिन गणना समान है। कोशिश करो <a href="/hi/calculators/gcf-and-lcm-calculator.html">GCF और LCM कैलकुलेटर</a> सकारात्मक पूरी संख्या के साथ, फिर यह जांचने के लिए नीचे दिए गए उदाहरणों का उपयोग करें कि कौन सा ऑपरेशन आपकी समस्या को फिट करता है।</p>
+<h2>प्रश्न के साथ शुरू, सूत्र नहीं</h2>
+<ul>
+<li><strong>GCD/HCF चुनें</strong> सबसे बड़े बराबर समूह के लिए, सबसे बड़ा वर्ग टाइल जो वास्तव में फिट बैठता है, या सबसे बड़ी लंबाई जो शेष के बिना दो पूरी मात्रा में मापती है।</li>
+<li><strong>LCM चुनें</strong> शुरुआती साझा एकाधिक के लिए, जैसे कि जब दो निश्चित दोहराए जाने वाले अंतराल एक साथ शुरू होने के बाद फिर से खड़े हो जाते हैं।</li>
+</ul>
+<p>एक उपयोगी जांच उत्तर के पैमाने को देखना है। जीसीडी छोटे सकारात्मक इनपुट से बड़ा नहीं हो सकता है। एलसीएम को कम से कम बड़े इनपुट के रूप में होना चाहिए। यदि आपके परिणाम का उल्लंघन करता है, तो ऑपरेशन या इनपुट को संशोधित करें।</p>
+<h2>Euclidean एल्गोरिदम के साथ एक GCD खोजें</h2>
+<p>दो सकारात्मक पूर्णांकों के लिए, बार-बार विभाजित करें और शेष रखें। जोड़ी को पिछले डिविसर और शेष के साथ बदलें। जब शेष शून्य तक पहुंचता है, तो अंतिम गैर शून्य शेष जीसीडी है। यह यूक्लिडियन एल्गोरिथ्म है: प्रत्येक चरण संख्या को कम करते समय आम divisors को संरक्षित करता है।</p>
+<div class="formula">GCD(a, b) = GCD(b, a mod b), जब तक शेष 0 नहीं होता</div>
+<div class="example">
+<p><strong>उदाहरण: GCD(126, 84) को ढूंढें।</strong></p>
+<ol>
+<li>126 = 84 × 1 + 42</li>
+<li>84 = 42 × 2 + 0</li>
+<li>पिछले गैर शून्य शेष 42 है, इसलिए GCD(126,84) = <strong>42</strong>.</li>
+</ol>
+</div>
+<p>यह विधि प्रत्येक कारक को सूचीबद्ध करने से बचाती है, जो बड़ी संख्या में गंभीर हो जाती है। उदाहरण के लिए, वही शेष कदम जीसीडी (84, 60): 84 = 60 × 1 + 24; 60 = 24 × 2 + 12; 24 = 12 × 2 + 0। इसलिए GCD 12 है।</p>
+<h2>कार्य उदाहरण: समान पैक करें</h2>
+<div class="example">
+<p>मान लीजिए कि आपके पास 48 लाल टोकन और 60 ब्लू टोकन हैं। आप प्रत्येक टोकन का उपयोग करने के लिए समान पैकों की सबसे बड़ी संभव संख्या बनाने के लिए करना चाहते हैं, साथ ही प्रत्येक पैक में एक ही लाल और नीले मिश्रण है।</p>
+<ol>
+<li>पैक गिनती को 48 और 60 दोनों को वास्तव में विभाजित करना चाहिए।</li>
+<li>इस तरह की सबसे बड़ी गिनती GCD(48, 60) है = <strong>12</strong>.</li>
+<li>प्रत्येक पैक को 48 ÷ 12 = मिलता है <strong>4 लाल</strong> tokens and 60 ÷ 12 = <strong>5 नीला</strong> tokens.</li>
+</ol>
+<p>तो आप 12 समान पैक बना सकते हैं, प्रत्येक में 4 लाल और 5 नीली टोकन होते हैं, जिसमें कोई भी छोड़ नहीं जाता है। धारणा यह है कि पैक में दोनों रंग हो सकते हैं और सभी टोकनों का उपयोग किया जाना चाहिए।</p>
+</div>
+<p>"सबसे बड़ा बराबर समूहों" के बारे में सटीक होना। यहाँ, हम समान मिश्रित पैक की संख्या को अधिकतम करते हैं। यदि कोई प्रश्न इसके बजाय प्रत्येक अलग बैग में समान रंग टोकन की सबसे बड़ी संख्या के लिए पूछता है, तो सेटअप अलग है: जीसीडी आम बैग का आकार देता है, बैग की संख्या नहीं।</p>
+<h2>चक्रों को दोहराते समय एक एलसीएम खोजें</h2>
+<p>दो सकारात्मक पूर्णांकों के एलसीएम की गणना करने के लिए उन्हें गुणा और उनके जीसीडी द्वारा विभाजित करें। पहले सॉफ्टवेयर में विभाजित करने से मध्यवर्ती मूल्यों को छोटा भी रखा जा सकता है।</p>
+<div class="formula">LCM(a, b) = (a × b)</div>
+<div class="example">
+<p><strong>उदाहरण: दो अनुस्मारक हर 12 और 18 मिनट दोहराते हैं।</strong> दोनों अनुस्मारक एक ही समय में होते हैं।</p>
+<ol>
+<li>GCD(12, 18) = 6.</li>
+<li>LCM(12, 18) = (12 × 18) <strong>36 मिनट</strong>.</li>
+<li>शुरुआत के बाद पहली बार साझा समय 36 मिनट बाद है। 12 मिनट चक्र अपने तीसरे अंतराल तक पहुंच गया है; 18 मिनट चक्र अपने दूसरे स्थान पर पहुंच गया है।</li>
+</ol>
+</div>
+<p>"एक साथ शुरू" शर्त मामले। यदि एक अनुस्मारक दूसरे के 5 मिनट बाद शुरू होता है, तो 12 और 18 के एलसीएम अभी भी दोहराए जाने वाले अंतराल पैटर्न का वर्णन करता है, लेकिन यह स्वयं आपको अगली बैठक का समय नहीं बताता है। आपको स्टार्ट-टाइम ऑफ़सेट के लिए खाता होना चाहिए।</p>
+<h2>एक चेक के रूप में GCD-LCM संबंध का उपयोग करें</h2>
+<p>सकारात्मक पूर्णांक a और b के लिए, GCD(a, b) × LCM(a, b) = a × b. 12-and-18 उदाहरण में, 6 × 36 = 216, जो 12 × 18 से मेल खाता है। यह पहचान एक उपयोगी अंकगणितीय जांच है, लेकिन यह तय नहीं करता है कि आपकी वास्तविक दुनिया के प्रश्न की जरूरतों को कौन सा मान लें।</p>
+<p>बड़े इनपुट के लिए, पहले गुणा करने से बचें यदि आपके सॉफ्टवेयर ने निश्चित आकार की पूर्णांक सीमा निर्धारित की है; इसके बजाय (a ÷ GCD (a, b) × b) की गणना करें। साधारण कैलकुलेटर के उपयोग के लिए, टूल की निर्धारित रेंज के भीतर पूरे नंबर के इनपुट दर्ज करें और जांचें कि आपकी समस्या सटीक, अक्षम समूहों की अनुमति देती है।</p>
+<h2>आम गलतियों से बचने के लिए</h2>
+<ul>
+<li><strong>पैकिंग के लिए एलसीएम का उपयोग करना:</strong> यदि लक्ष्य सबसे बड़ा बराबर समूह है जो वास्तव में मात्रा का उपयोग करता है, तो GCD से शुरू होता है।</li>
+<li><strong>साझा चक्र के लिए GCD का उपयोग करना:</strong> निश्चित अंतराल के लिए जो एक साथ शुरू होता है, अगले सामान्य अंतराल एलसीएम है।</li>
+<li><strong>समूह के आकार के साथ समूह की गणना करना:</strong> क्या एक समूह में शामिल हैं और कितने समूह आप विभाजन से पहले की तलाश कर रहे हैं?</li>
+<li><strong>मिश्रण इकाइयों या गैर-integers:</strong> मात्रा को पहले संगत पूरी इकाइयों में परिवर्तित करें। ये उदाहरण सकारात्मक पूर्णांक मानते हैं; एक दशमलव माप को एक छोटी सटीक इकाई या एक अलग विधि में रूपांतरण की आवश्यकता हो सकती है।</li>
+<li><strong>प्रारंभ ऑफसेट की पहचान:</strong> एलसीएम अकेले अगले साझा एकाधिक को एक आम शुरुआत से देता है, घटनाओं के लिए एक पूर्ण समाधान नहीं जो अलग-अलग समय पर शुरू होता है।</li>
+</ul>
+<h2>आपको किस कैलकुलेटर को खोलना चाहिए?</h2>
+<p>उपयोग <a href="/hi/calculators/gcf-and-lcm-calculator.html">GCF और LCM कैलकुलेटर</a> जब आप दोनों मूल्यों को एक साथ चाहते हैं। एक ही परिणाम के लिए, खुला होना <a href="/hi/calculators/greatest-common-divisor-calculator.html">सबसे बड़ा आम विभाजक कैलकुलेटर</a> या <a href="/hi/calculators/lcm-calculator-least-common-multiple.html">एलसीएम कैलकुलेटर</a>कैलकुलेटर अंकगणित परिणाम देता है; आपको अभी भी उस ऑपरेशन का चयन करना होगा जो आपकी धारणाओं से मेल खाता है।</p>
+<h2>स्रोत और संबंधित उपकरण</h2>
+<p>परिभाषा और शेष चरणों का पालन करें <a href="https://www.khanacademy.org/computing/computer-science/cryptography/modarithmetic/a/the-euclidean-algorithm" rel="noopener">खान अकादमी की यूक्लिडियन एल्गोरिथ्म की व्याख्या</a>जीसीडी आधारित एलसीएम पहचान को भी वर्णित किया गया है <a href="https://cp-algorithms.com/algebra/euclid-algorithm.html" rel="noopener">CP-Algorithms' Euclidean एल्गोरिदम संदर्भ</a>ऊपर काम करने वाले उदाहरण दिए गए इनपुट का उपयोग करके प्रत्यक्ष अंकगणित हैं।</p>
+<p>संबंधित उपकरण: <a href="/hi/calculators/gcf-and-lcm-calculator.html">GCF और LCM कैलकुलेटर</a>, <a href="/hi/calculators/greatest-common-divisor-calculator.html">सबसे बड़ा आम विभाजक कैलकुलेटर</a>, और <a href="/hi/calculators/lcm-calculator-least-common-multiple.html">एलसीएम कैलकुलेटर</a>.</p>
+<p class="disclosure">AI-assisted article; स्वतंत्र रूप से एक मानव संपादक द्वारा समीक्षा नहीं की गई। यह एक अंकगणितीय शिक्षण संसाधन है। एक वास्तविक कार्य के परिणामस्वरूप लागू करने से पहले धारणाओं और प्रश्न की आवश्यक इकाइयों की जांच करें।</p>
+</article>
+</main>
+<script defer="" src="/assets/site-shell.js?v=20261201-dynamic-count-v1"></script>
+</body>
+</html>
