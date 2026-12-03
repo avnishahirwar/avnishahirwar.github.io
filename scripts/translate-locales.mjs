@@ -261,12 +261,69 @@ export async function buildDraft(html, locale, translateStrings) {
   return safeDraftShell(pieces.map(piece => piece.value).join(''), locale);
 }
 
+export async function loadIndexableSources(options = {}) {
+  const root = path.resolve(options.root || ROOT);
+  const sitemapPath = options.sitemapPath || path.join(root, 'sitemap-en.xml');
+  const xml = await fs.readFile(sitemapPath, 'utf8');
+  const catalogue = JSON.parse(await fs.readFile(path.join(root, 'config/language-catalogue.json'), 'utf8'));
+  const localeCodes = new Set(catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
+  const urls = [...xml.matchAll(/<loc>\s*([\s\S]*?)\s*<\/loc>/gi)].map(match => htmlUnescape(match[1].trim()));
+  const found = new Set();
+  const pages = [];
+
+  for (const rawUrl of urls) {
+    let url;
+    try { url = new URL(rawUrl); } catch { continue; }
+    if (url.origin !== 'https://friendlycalculator.in') continue;
+    const pathname = decodeURIComponent(url.pathname);
+    const firstSegment = pathname.split('/').filter(Boolean)[0] || '';
+    if (localeCodes.has(firstSegment)) continue;
+    if (!pathname.endsWith('/') && !pathname.toLowerCase().endsWith('.html')) continue;
+
+    let relative = pathname.replace(/^\/+/, '');
+    if (!relative || relative.endsWith('/')) relative += 'index.html';
+    const absolute = path.resolve(root, relative);
+    if (!absolute.startsWith(root + path.sep) || found.has(absolute)) continue;
+
+    let html;
+    try { html = await fs.readFile(absolute, 'utf8'); } catch { continue; }
+    if (!/<html\b[^>]*>/i.test(html) || !/<head\b[^>]*>[\s\S]*<\/head>/i.test(html)) continue;
+    const head = html.slice(0, html.toLowerCase().indexOf('</head>') + 7);
+    if (/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head)) continue;
+
+    const canonical = head.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["'][^>]*>/i);
+    if (!canonical) continue;
+    try {
+      const canonicalUrl = new URL(canonical[1], url.origin);
+      if (canonicalUrl.origin !== url.origin) continue;
+      const normalize = value => value.replace(/index\.html$/i, '').replace(/\/+$/, '') || '/';
+      if (normalize(canonicalUrl.pathname) !== normalize(pathname)) continue;
+    } catch { continue; }
+
+    found.add(absolute);
+    pages.push({ absolute, relative: path.relative(root, absolute), pathname });
+  }
+
+  const priority = page => {
+    if (page.pathname === '/') return 0;
+    if (/^\/(?:calculator|categories|finance|business|international)\//.test(page.pathname)) return 1;
+    if (/^\/calculators\//.test(page.pathname)) return 2;
+    if (/^\/(?:blog|news)\//.test(page.pathname)) return 3;
+    return 4;
+  };
+  pages.sort((a, b) => priority(a) - priority(b) || a.pathname.localeCompare(b.pathname));
+  return pages.map(page => page.relative);
+}
+
 function parseArgs(argv) {
-  const args = { sources: [], locales: [], dryRun: false, batchSize: 24, concurrency: 2, output: DRAFTS };
+  const args = { sources: [], locales: [], allIndexable: false, limit: 10, offset: 0, dryRun: false, batchSize: 24, concurrency: 2, output: DRAFTS };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     const take = () => { if (!argv[i + 1]) throw new Error(`Missing value for ${arg}`); return argv[++i]; };
     if (arg === '--source') args.sources.push(take());
+    else if (arg === '--all-indexable') args.allIndexable = true;
+    else if (arg === '--limit') args.limit = Number(take());
+    else if (arg === '--offset') args.offset = Number(take());
     else if (arg === '--locale') args.locales.push(...take().split(',').map(x => x.trim()).filter(Boolean));
     else if (arg === '--output') args.output = path.resolve(take());
     else if (arg === '--batch-size') args.batchSize = Number(take());
@@ -279,9 +336,10 @@ function parseArgs(argv) {
 }
 
 function usage() {
-  return `Usage:\n  node scripts/translate-locales.mjs --source index.html [--locale ur,zh]\n\n` +
-    `By default, translates each source to all configured non-English locales, writing review-only drafts under translation-drafts/.\n` +
-    `Options: --source FILE (repeatable), --locale CODE[,CODE], --output DIR, --batch-size N, --concurrency N, --dry-run, --help\n` +
+  return `Usage:\n  node scripts/translate-locales.mjs --all-indexable --limit 10 --offset 0 [--locale hi,es]\n` +
+    `  node scripts/translate-locales.mjs --source index.html [--locale ur,zh]\n\n` +
+    `By default, translates selected sources to configured non-English locales, writing review-only drafts under translation-drafts/.\n` +
+    `Options: --source FILE (repeatable), --all-indexable, --limit N, --offset N, --locale CODE[,CODE], --output DIR, --batch-size N, --concurrency N, --dry-run, --help\n` +
     `Provider environment: TRANSLATION_API_BASE, TRANSLATION_API_KEY, TRANSLATION_MODEL.\n` +
     `Drafts are noindex and never change public locale pages or catalogue availability.`;
 }
@@ -329,29 +387,42 @@ async function mapLimit(items, limit, worker) {
 
 async function run(args) {
   if (args.help) { console.log(usage()); return; }
-  if (!args.sources.length) throw new Error('At least one --source file is required.');
+  if (args.allIndexable && args.sources.length) throw new Error('Use either --all-indexable or --source, not both.');
+  if (!args.allIndexable && !args.sources.length) throw new Error('Provide --source FILE or --all-indexable.');
+  if (!Number.isInteger(args.limit) || args.limit < 1 || args.limit > 100) throw new Error('--limit must be an integer from 1 to 100.');
+  if (!Number.isInteger(args.offset) || args.offset < 0) throw new Error('--offset must be a non-negative integer.');
   if (!Number.isInteger(args.batchSize) || args.batchSize < 1 || args.batchSize > 100) throw new Error('--batch-size must be an integer from 1 to 100.');
   if (!Number.isInteger(args.concurrency) || args.concurrency < 1 || args.concurrency > 8) throw new Error('--concurrency must be an integer from 1 to 8.');
 
   const locales = await loadTranslationLocales();
   const selected = args.locales.length ? locales.filter(x => args.locales.includes(x.code)) : locales;
   const invalid = args.locales.filter(code => !selected.some(x => x.code === code));
-  if (invalid.length) throw new Error(`These locale codes are not present as non-English locales in the catalogue: ${invalid.join(', ')}. No files changed.`);
+  if (invalid.length) throw new Error(\`These locale codes are not present as non-English locales in the catalogue: \${invalid.join(', ')}. No files changed.\`);
   if (!selected.length) throw new Error('No non-English locales selected.');
 
-  const sources = args.sources.map(source => path.resolve(ROOT, source));
+  let sourcePaths = args.allIndexable
+    ? await loadIndexableSources()
+    : args.sources;
+  if (args.allIndexable) {
+    const total = sourcePaths.length;
+    sourcePaths = sourcePaths.slice(args.offset, args.offset + args.limit);
+    console.log(\`English sitemap source pages: \${total}; selected batch: \${sourcePaths.length} (offset \${args.offset}, limit \${args.limit}).\`);
+    if (!sourcePaths.length) throw new Error('No source pages in this batch. Check the offset against sitemap-en.xml.');
+  }
+
+  const sources = sourcePaths.map(source => path.resolve(ROOT, source));
   for (const source of sources) {
-    if (!source.startsWith(ROOT + path.sep)) throw new Error(`Source must be inside repository: ${source}`);
+    if (!source.startsWith(ROOT + path.sep)) throw new Error(\`Source must be inside repository: \${source}\`);
     const stat = await fs.stat(source);
-    if (!stat.isFile() || !source.toLowerCase().endsWith('.html')) throw new Error(`Source must be an HTML file: ${source}`);
+    if (!stat.isFile() || !source.toLowerCase().endsWith('.html')) throw new Error(\`Source must be an HTML file: \${source}\`);
   }
   if (args.dryRun) {
     for (const source of sources) {
       const html = await fs.readFile(source, 'utf8');
-      const texts = tokenizeHtml(html).filter(x => x.type === 'text' && htmlUnescape(x.value).trim());
-      console.log(`${path.relative(ROOT, source)}: ${texts.length} translatable text nodes × ${selected.length} locales`);
+      const textNodes = tokenizeHtml(html).filter(x => x.type === 'text' && htmlUnescape(x.value).trim()).length;
+      console.log(\`\${path.relative(ROOT, source)}: \${textNodes} visible text nodes; HTML attributes and structured data are included in translation.\`);
     }
-    console.log(`Selected locales (${selected.length}): ${selected.map(x => x.code).join(', ')}`);
+    console.log(\`Selected locales (\${selected.length}): \${selected.map(x => x.code).join(', ')}\`);
     console.log('Dry run only: no network requests or files written.');
     return;
   }
@@ -367,25 +438,24 @@ async function run(args) {
   await mapLimit(jobs, args.concurrency, async ({ locale, source }) => {
     try {
       const original = await fs.readFile(source, 'utf8');
-      const pieces = tokenizeHtml(original);
-      const slots = pieces.filter(x => x.type === 'text' && htmlUnescape(x.value).trim());
-      const values = slots.map(x => htmlUnescape(x.value));
-      const output = [];
-      for (let i = 0; i < values.length; i += args.batchSize) {
-        output.push(...await translateBatch(values.slice(i, i + args.batchSize), locale, config));
-      }
-      const draft = await buildDraft(original, locale, async () => output);
+      const draft = await buildDraft(original, locale, async values => {
+        const output = [];
+        for (let i = 0; i < values.length; i += args.batchSize) {
+          output.push(...await translateBatch(values.slice(i, i + args.batchSize), locale, config));
+        }
+        return output;
+      });
       const relative = path.relative(ROOT, source);
       const destination = path.join(args.output, locale.code, relative);
       await fs.mkdir(path.dirname(destination), { recursive: true });
       await fs.writeFile(destination, draft, { flag: 'wx' });
-      console.log(`Draft written: ${path.relative(ROOT, destination)} (${values.length} text nodes)`);
+      console.log(\`Draft written: \${path.relative(ROOT, destination)} (visible text, metadata attributes and JSON-LD)\`);
     } catch (error) {
-      failures.push(`${locale.code}/${path.relative(ROOT, source)}: ${error.message}`);
-      console.error(`FAILED ${locale.code}/${path.relative(ROOT, source)}: ${error.message}`);
+      failures.push(\`\${locale.code}/\${path.relative(ROOT, source)}: \${error.message}\`);
+      console.error(\`FAILED \${locale.code}/\${path.relative(ROOT, source)}: \${error.message}\`);
     }
   });
-  if (failures.length) throw new Error(`${failures.length} draft(s) failed; successful drafts remain in the review-only output directory.`);
+  if (failures.length) throw new Error(\`\${failures.length} draft(s) failed; successful drafts remain in the review-only output directory.\`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
