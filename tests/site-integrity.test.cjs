@@ -55,9 +55,10 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
 });
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname) {
+  function injectedScripts(hostname, optedIn = true) {
     const inserted = [];
     const document = {
+      documentElement: { dataset: { fcEnableAutoAds: optedIn ? 'true' : 'false' } },
       querySelector: () => null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
       head: { appendChild: script => inserted.push(script) }
@@ -65,10 +66,11 @@ test('AdSense publisher script loads only on the canonical production hostname',
     vm.runInNewContext(gate, { window: { location: { hostname } }, document });
     return inserted;
   }
-  const production = injectedScripts('friendlycalculator.in');
+  const production = injectedScripts('friendlycalculator.in', true);
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
+  assert.equal(injectedScripts('friendlycalculator.in', false).length, 0, 'production host still requires explicit page opt-in');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }
@@ -2163,7 +2165,15 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
   assert.equal(routes.length, 17);
   assert.equal(new Set(routes).size, 17);
-  for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
+  for (const route of routes) {
+    const target = localFile('https://friendlycalculator.in' + route);
+    assert.ok(target && fs.existsSync(target), 'popular route resolves locally: ' + route);
+    const targetHtml = fs.readFileSync(target, 'utf8');
+    const noindex = /<meta name="robots" content="[^"]*noindex/i.test(targetHtml);
+    const indexed = index.some(item => item.url === route);
+    if (noindex) assert.equal(indexed, false, 'noindex route must not be in search index: ' + route);
+    else assert.equal(indexed, true, 'indexable popular route must be searchable: ' + route);
+  }
   assert.match(page, /class="home-popular-tools"/);
 });
 
