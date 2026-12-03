@@ -46,7 +46,7 @@ test('hreflang reciprocal repair adds only valid indexable targets and leaves no
     '<link rel="canonical" href="https://friendlycalculator.in/bho/calculators/demo.html">' +
     '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/demo.html">' +
     '</head><body>Bhojpuri</body></html>';
-  const bhoFile = writeFixture(fixture, 'bho/calculators/demo.html', bho);
+  const bhoFile = writeFixture(fixture, 'bho/calculators/demo.html', bhojpuri);
 
   const enFile = writeFixture(fixture, 'calculators/demo.html', english);
   const frFile = writeFixture(fixture, 'fr/calculators/demo.html', french);
@@ -61,10 +61,12 @@ test('hreflang reciprocal repair adds only valid indexable targets and leaves no
   assert.match(first.stdout, /\"skippedUnsupportedLanguage\":[1-9]/);
   assert.match(fs.readFileSync(frFile, 'utf8'), /hreflang="en" href="https:\/\/friendlycalculator\.in\/calculators\/demo\.html"/);
 
-  const afterFirst = [enFile, frFile, arFile].map(file => fs.readFileSync(file, 'utf8'));
+  const afterFirst = [enFile, frFile, arFile, bhoFile].map(file => fs.readFileSync(file, 'utf8'));
   const second = spawnSync(process.execPath, [script, '--write'], { cwd: fixture, encoding: 'utf8' });
   assert.equal(second.status, 0, second.stderr || second.stdout);
   assert.match(second.stdout, /"added":0/);
-  assert.deepEqual([enFile, frFile, arFile, bhoFile].map(file => fs.readFileSync(file, 'utf8')), afterFirst.concat(bho),
+  assert.deepEqual([enFile, frFile, arFile, bhoFile].map(file => fs.readFileSync(file, 'utf8')), afterFirst,
     'A second run must be idempotent');
+  const check = spawnSync(process.execPath, [script, '--check'], {cwd:fixture,encoding:'utf8'});
+  assert.equal(check.status, 0, check.stderr || check.stdout);
 });
