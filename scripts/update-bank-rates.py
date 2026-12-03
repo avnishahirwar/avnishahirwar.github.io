@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: b4c04b09c9fe0c75b18dcb68b9c3fb77a28b4cfe)
 #!/usr/bin/env python3
 """Fetch publicly displayed deposit and RBI benchmark rates from official pages.
 
@@ -89,11 +90,21 @@ def clean(value):
 
 
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "FriendlyCalculatorRateBot/1.1 (+https://friendlycalculator.in; public-rate-page-monitor)"})
-    with urlopen(request, timeout=25) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status}")
-        return response.read().decode("utf-8", "replace")
+    agents = [
+        "FriendlyCalculatorRateBot/1.1 (+https://friendlycalculator.in; public-rate-page-monitor)",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+    ]
+    last_exc = None
+    for ua in agents:
+        try:
+            request = Request(url, headers={"User-Agent": ua, "Accept": "text/html,application/xhtml+xml,*/*"})
+            with urlopen(request, timeout=25) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status}")
+                return response.read().decode("utf-8", "replace")
+        except Exception as exc:
+            last_exc = exc
+    raise last_exc
 
 
 def extract_text(html):

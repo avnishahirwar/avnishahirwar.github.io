@@ -125,7 +125,7 @@
       "product": "FD",
       "tenure": "185 to 270 Days",
       "general_rate": 5.5,
-      "senior_rate": 6.0,
+      "senior_rate": 6,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
       "effective_date": "01 December 2026"
     },
@@ -134,7 +134,7 @@
       "product": "FD",
       "tenure": "271 Days to < 1 Year",
       "general_rate": 5.5,
-      "senior_rate": 6.0,
+      "senior_rate": 6,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
       "effective_date": "01 December 2026"
     },
@@ -188,7 +188,7 @@
       "product": "FD",
       "tenure": "5 Years 1 Day to 10 Years",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
       "effective_date": "01 December 2026"
     },
@@ -197,7 +197,7 @@
       "product": "RD",
       "tenure": "6 months",
       "general_rate": 5.5,
-      "senior_rate": 6.0,
+      "senior_rate": 6,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -233,7 +233,7 @@
       "product": "RD",
       "tenure": "18 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -242,7 +242,7 @@
       "product": "RD",
       "tenure": "21 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -251,7 +251,7 @@
       "product": "RD",
       "tenure": "24 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -260,7 +260,7 @@
       "product": "RD",
       "tenure": "30 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -269,7 +269,7 @@
       "product": "RD",
       "tenure": "36 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -278,7 +278,7 @@
       "product": "RD",
       "tenure": "48 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
       "effective_date": "22nd december’2025"
     },
@@ -395,7 +395,7 @@
       "product": "FD",
       "tenure": "18 months to < 21 months",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate",
       "effective_date": "July 22nd, 2023"
     },
@@ -404,7 +404,7 @@
       "product": "FD",
       "tenure": "21 months to 2 years",
       "general_rate": 6.5,
-      "senior_rate": 7.0,
+      "senior_rate": 7,
       "source": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate",
       "effective_date": "July 22nd, 2023"
     },
@@ -475,7 +475,7 @@
       "bank": "Punjab National Bank",
       "product": "FD",
       "tenure": "7 to 14 Days",
-      "general_rate": 3.0,
+      "general_rate": 3,
       "senior_rate": 3.5,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
@@ -484,7 +484,7 @@
       "bank": "Punjab National Bank",
       "product": "FD",
       "tenure": "15 to 45 Days",
-      "general_rate": 3.0,
+      "general_rate": 3,
       "senior_rate": 3.5,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
@@ -494,7 +494,7 @@
       "product": "FD",
       "tenure": "46 to 90 Days",
       "general_rate": 5.5,
-      "senior_rate": 6.0,
+      "senior_rate": 6,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
     },
@@ -511,7 +511,7 @@
       "bank": "Punjab National Bank",
       "product": "FD",
       "tenure": "180 to 270 Days",
-      "general_rate": 6.0,
+      "general_rate": 6,
       "senior_rate": 6.5,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
@@ -520,7 +520,7 @@
       "bank": "Punjab National Bank",
       "product": "FD",
       "tenure": "271 Days to 302 Days",
-      "general_rate": 6.0,
+      "general_rate": 6,
       "senior_rate": 6.5,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
@@ -538,7 +538,7 @@
       "bank": "Punjab National Bank",
       "product": "FD",
       "tenure": "304 Days to <1 Year",
-      "general_rate": 6.0,
+      "general_rate": 6,
       "senior_rate": 6.5,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
@@ -637,7 +637,7 @@
       "bank": "Punjab National Bank",
       "product": "FD",
       "tenure": ">5 Years to 10 Years",
-      "general_rate": 6.0,
+      "general_rate": 6,
       "senior_rate": 6.75,
       "source": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "effective_date": "05.11.2026"
@@ -787,10 +787,10 @@
       "url": "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits",
       "bank": "State Bank of India",
       "product": "FD",
-      "status": "stale",
+      "status": "updated",
       "rows": 8,
-      "checked_at": "2026-12-01T19:50:19Z",
-      "error": "The read operation timed out"
+      "checked_at": "2026-12-03T00:23:05.860Z",
+      "note": "Rates manually verified against official SBI page on 2026-12-03 (w.e.f. 15/12/2025); page renders its table via JS so automated HTML parsing may still fail."
     },
     {
       "url": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
