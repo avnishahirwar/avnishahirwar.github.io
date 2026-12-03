@@ -6,7 +6,9 @@ import { pathToFileURL } from 'node:url';
 const { LlmClient, messageText } = await import(pathToFileURL('/home/ubuntu/skills/builtin-llm-models/lib/llm.mjs').href);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'translation-pilot-hi');
-const MODEL = 'gpt-6-luna';
+const MODEL = process.env.TRANSLATION_MODEL || 'gpt-6-luna';
+const ALT_BASE = process.env.TRANSLATION_API_BASE?.replace(/\/+$/, '');
+const ALT_KEY = process.env.TRANSLATION_API_KEY;
 const SKIP = new Set(['script','style','noscript','template','code','pre','kbd','samp','textarea','svg','math']);
 const TAG = /<!--[^]*?-->|<![^>]*>|<\/?[A-Za-z][^>]*>/g;
 const PROTECT = /https?:\/\/[^\s<>"']+|\/[^\s<>"']+\.html(?:#[^\s<>"']*)?|\b\d+(?:[.,]\d+)*(?:\s?(?:%|kg|g|mg|km|m|cm|mm|₹|INR|USD|EUR|years?|months?|days?|hours?|minutes?|seconds?))?\b|\b[A-Z][A-Z0-9_]{1,}\b/g;
@@ -29,6 +31,20 @@ function protect(s){const kept=[]; const input=s.replace(PROTECT,v=>{const k=`ZX
 function restore(s, kept){let out=s; for(const [k,v] of kept){if(out.split(k).length-1!==1) throw new Error(`token ${k} was not preserved exactly once`); out=out.replace(k,v);} if(/ZXQKEEP\d+QXZ/.test(out))throw new Error('unknown protected token'); return out;}
 async function translate(values){
   const protectedItems=values.map(protect);
+  if (ALT_BASE || ALT_KEY) {
+    if (!ALT_BASE || !ALT_KEY) throw new Error('Set both TRANSLATION_API_BASE and TRANSLATION_API_KEY for the alternative provider.');
+    const response=await fetch(`${ALT_BASE}/chat/completions`,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${ALT_KEY}`},body:JSON.stringify({model:MODEL,max_completion_tokens:3500,messages:[
+      {role:'system',content:'You are a careful professional Hindi translator for a calculator website. Translate every supplied English text string into natural, clear Hindi. Preserve every ZXQKEEP...QXZ token exactly once in its matching string. Do not translate or change brand names, formulas, units, URL paths, numbers, abbreviations, or factual meaning. Return only JSON with a translations array.'},
+      {role:'user',content:JSON.stringify(protectedItems.map(x=>x.input))}
+    ],response_format:{type:'json_object'}})});
+    const body=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(`Alternative translation API HTTP ${response.status}`);
+    const content=body.choices?.[0]?.message?.content;
+    if(typeof content!=='string') throw new Error('Alternative translation API returned no message content.');
+    const data=JSON.parse(content);
+    if(!Array.isArray(data.translations)||data.translations.length!==values.length) throw new Error('translation count mismatch');
+    return data.translations.map((x,i)=>restore(x,protectedItems[i].kept));
+  }
   const llm=new LlmClient({timeoutMs:300000,maxRetries:3});
   const resp=await llm.chat({model:MODEL,reasoning:{effort:'low'},max_completion_tokens:3500,messages:[
     {role:'system',content:'You are a careful professional Hindi translator for a calculator website. Translate every supplied English text string into natural, clear Hindi. Preserve every ZXQKEEP...QXZ token exactly once in its matching string. Do not translate or change brand names, formulas, units, URL paths, numbers, abbreviations, or factual meaning. Return only JSON matching the requested schema.'},
