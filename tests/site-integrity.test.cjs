@@ -55,9 +55,10 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
 });
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname) {
+  function injectedScripts(hostname, optedIn = true) {
     const inserted = [];
     const document = {
+      documentElement: { dataset: { fcEnableAutoAds: optedIn ? 'true' : 'false' } },
       querySelector: () => null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
       head: { appendChild: script => inserted.push(script) }
@@ -65,10 +66,11 @@ test('AdSense publisher script loads only on the canonical production hostname',
     vm.runInNewContext(gate, { window: { location: { hostname } }, document });
     return inserted;
   }
-  const production = injectedScripts('friendlycalculator.in');
+  const production = injectedScripts('friendlycalculator.in', true);
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
+  assert.equal(injectedScripts('friendlycalculator.in', false).length, 0, 'production host still requires explicit page opt-in');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }
@@ -953,7 +955,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
   assert.ok(shell.includes('(?:privacy|cookies)'));
-  assert.match(cookies, /Last updated: 14 November 2026/);
+  assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
   assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
@@ -1355,7 +1357,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v17/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -2161,8 +2163,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });

@@ -21,7 +21,7 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   assert.match(directory, /href="\/calculators\/study-calculator\.html"/);
   assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
-  assert.match(page, /name="robots" content="index,follow/);
+  assert.match(page, /name="robots" content="noindex,follow/); // Internal-search discoverability is separate from Google indexability.
   assert.match(page, /rel="canonical"/);
   assert.match(page, /EducationalApplication/);
 });

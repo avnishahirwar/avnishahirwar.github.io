@@ -99,16 +99,19 @@ function main() {
     }
   }
 
+  const planned = [];
   for (const [file, tags] of additions) {
     const html = cache.get(file);
     const insertion = [...tags].filter(tag => !html.includes(tag));
     if (!insertion.length) continue;
+    planned.push({file: path.relative(ROOT, file).split(path.sep).join('/'), tags: insertion});
     const next = html.replace(/<\/head>/i, insertion.join('\n') + '\n</head>');
     if (next === html) continue;
     stats.added += insertion.length;
     if (process.argv.includes('--write')) fs.writeFileSync(file, next);
   }
   stats.targetPagesChanged = additions.size;
+  if (planned.length) console.log('Additive hreflang planned tags: ' + JSON.stringify(planned));
   console.log('Additive hreflang reciprocal repair: ' + JSON.stringify(stats));
   if (!process.argv.includes('--write')) console.log('Dry run only. No files were changed.');
 }
