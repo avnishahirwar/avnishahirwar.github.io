@@ -147,7 +147,7 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.equal(article.mainEntityOfPage?.isPartOf?.['@id'], 'https://friendlycalculator.in/#website');
     assert.ok(article['@id']?.endsWith('#article'));
     const slug = file.slice(0, -5);
-    const imageUrl = 'https://friendlycalculator.in/guides/images/' + slug + '.svg';
+    const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
     assert.ok(Array.isArray(article.image) && article.image.includes(imageUrl), file + ' must declare its matching article image');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), file + ' must display its declared article image');
     assert.ok(html.includes('og:image" content="' + imageUrl + '"'));
