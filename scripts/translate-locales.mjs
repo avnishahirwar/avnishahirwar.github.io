@@ -211,8 +211,8 @@ function safeDraftShell(html, locale) {
   }
   let result = html.replace(/<html\b([^>]*)>/i, (whole, attrs) => {
     let next = attrs.replace(/\s+lang\s*=\s*(["'])[^"']*\1/i, '').replace(/\s+dir\s*=\s*(["'])[^"']*\1/i, '');
-    next += \` lang="\${locale.code}" dir="\${locale.direction}"\`;
-    return \`<html\${next}>\`;
+    next += ` lang="${locale.code}" dir="${locale.direction}"`;
+    return `<html${next}>`;
   });
   result = localizeCanonicalUrls(result, locale);
   result = result.replace(/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])[^>]*>/gi, '');
@@ -237,7 +237,7 @@ export async function buildDraft(html, locale, translateStrings) {
   const translated = await translateStrings(sources);
   if (!Array.isArray(translated) || translated.length !== sources.length ||
       translated.some(x => typeof x !== 'string' || !x.trim())) {
-    throw new Error(\`Expected \${sources.length} non-empty translated strings.\`);
+    throw new Error(`Expected ${sources.length} non-empty translated strings.`);
   }
   const attributeEdits = new Map();
   translatable.forEach((slot, index) => {
