@@ -884,10 +884,17 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchUrls = [...new Set(searchIndex.map(item => item.url))].sort();
   const sitemapCalc = [...new Set(urls.filter(url => /^https:\/\/friendlycalculator\.in\/calculators\//.test(url)).map(url => url.replace('https://friendlycalculator.in', '')))].sort();
-  const directoryLinks = new Set([...directory.matchAll(/href=["\'](\/calculators\/[^"\'#]+)["\']/g)].map(m => m[1]));
-  const searchableCards = [...directory.matchAll(/<a\b[^>]*>/g)].map(match => match[0])
-    .filter(anchor => /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
-  const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
+  const directoryLinks = new Set([...directory.matchAll(/href=["\\'](\\/calculators\\/[^"\\'#]+)["\\']/g)].map(m => m[1]));
+  const supplementalPhysicsRoutes = new Set([
+    '/calculators/current-divider-calculator.html',
+    '/calculators/impulse-and-momentum-calculator.html',
+    '/calculators/light-year-conversion.html',
+    '/calculators/projectile-time-of-flight-calculator.html'
+  ]);
+  const searchableCards = [...directory.matchAll(/<a\\b[^>]*>/g)].map(match => match[0])
+    .filter(anchor => /\\bdata-search="[^"]+"/.test(anchor) && /\\bdata-type="calculator"/.test(anchor));
+  const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
+  const canonicalSearchableRoutes = searchableRoutes.filter(url => !supplementalPhysicsRoutes.has(url));
   const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
@@ -896,13 +903,21 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
-  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
+  assert.deepEqual(canonicalSearchableRoutes, expectedSearchIndexUrls, 'Every canonical catalogue route must be represented by a searchable directory card.');
+  assert.ok([...supplementalPhysicsRoutes].every(url => searchableRoutes.includes(url) && searchIndex.some(item => item.url === url)),
+    'The separate Physics subject-hub supplements remain searchable in the directory.');
+  assert.ok(directory.includes('id="directory-physics-supplements"'), 'Physics supplements retain their separate directory section.');
+  for (const route of supplementalPhysicsRoutes) {
+    const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
+    assert.match(page, /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i, route + ' must retain noindex.');
+    assert.ok(!sitemap.includes(route), route + ' must remain outside the XML sitemap.');
+  }
   // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
-  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url)));
+  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url) || supplementalPhysicsRoutes.has(url)));
   assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
   assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
