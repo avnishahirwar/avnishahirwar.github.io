@@ -53,4 +53,6 @@ The extension requests access only to `https://friendlycalculator.in/*` so it ca
 
 ## Store submission status
 
-The packages and store listing material are prepared. No Chrome Web Store, Microsoft Edge Add-ons, or Firefox Add-ons submission is represented as approved or published until the respective developer dashboard confirms it. Store accounts, identity checks, policy declarations and review submissions must be completed by an eligible account holder.
+Tag-based packaging and store submission automation is documented in [RELEASE-AUTOMATION.md](RELEASE-AUTOMATION.md). Chrome's first listing still needs a one-time Developer Dashboard submission; later Chrome submissions and Firefox listed submissions can be triggered explicitly from GitHub Actions after the store accounts and Actions credentials are configured.
+
+No Chrome Web Store, Microsoft Edge Add-ons, or Firefox Add-ons submission is represented as approved or published until the respective developer dashboard confirms it. Store accounts, identity checks, policy declarations and review submissions must be completed by an eligible account holder.

@@ -10,7 +10,8 @@ const firefox = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.firefox.json
 
 test('Chrome/Edge package uses a Manifest V3 service worker only', () => {
   assert.equal(chrome.manifest_version, 3);
-  assert.equal(chrome.version, '1.1.0');
+  assert.match(chrome.version, /^\d+(?:\.\d+){1,3}$/);
+  assert.equal(firefox.version, chrome.version);
   assert.equal(chrome.background.service_worker, 'background.js');
   assert.equal(chrome.background.scripts, undefined);
   assert.deepEqual(chrome.host_permissions, ['https://friendlycalculator.in/*']);
@@ -31,6 +32,13 @@ test('extension requests no unnecessary browser permissions', () => {
     assert.deepEqual(manifest.host_permissions, ['https://friendlycalculator.in/*']);
     assert.equal(manifest.action.default_popup, 'popup.html');
   }
+});
+
+test('Firefox listed submission metadata has a summary, category, and license', () => {
+  const metadata = JSON.parse(fs.readFileSync(path.join(ext, 'amo-metadata.json'), 'utf8'));
+  assert.ok(metadata.summary['en-US']);
+  assert.ok(metadata.categories.length > 0);
+  assert.ok(metadata.version.license);
 });
 
 test('privacy and store copy do not promise offline calculator execution or universal mobile support', () => {

@@ -1,0 +1,11 @@
+{
+  "summary": {
+    "en-US": "Search and open free online calculators from your browser toolbar."
+  },
+  "categories": [
+    "other"
+  ],
+  "version": {
+    "license": "MIT"
+  }
+}
