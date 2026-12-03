@@ -34,7 +34,7 @@ function extract(html,file){
  if(h1Match){
   const after=main.slice(h1Match.index+h1Match[0].length);
   const paragraphs=[...after.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>textOf(m[1])).filter(Boolean);
-  const candidate=paragraphs.find(p=>!/^(?:updated|last updated|checked on|last reviewed|अद्यतन|अपडेट|अपडेट किया गया)\b/i.test(p));
+  const candidate=paragraphs.find(p=>!/^(?:updated|last updated|checked on|last reviewed|mis à jour|mis a jour|actualizado|actualisée|actualisé|última actualización|آخر تحديث|آخر مراجعة|अद्यतन|अपडेट|अपडेट किया गया)\b/i.test(p));
   intro=candidate||'';
  }
  const parts=file.split('/');
@@ -100,7 +100,8 @@ function audit(root=ROOT){
  '- Missing H1: '+report.missingH1.length,
  '- Multiple H1: '+report.multipleH1.length,
  '- Missing intro paragraph: '+report.missingIntro.length,
- '- Intro paragraphs under 12 words: '+report.shortIntro.length,
+ '- Intro paragraphs under 12 words (triage only): '+report.shortIntro.length,
+  '- Short-intro counts are editorial triage signals, not an AdSense policy assessment. Review page depth, examples, formulas, assumptions, FAQs and internal links before changing a page.',
  '- Duplicate H1 groups: '+duplicateH1.length,
  '- Duplicate intro groups: '+duplicateIntro.length,
  '- Duplicate H1 + intro pairs: '+duplicatePair.length,

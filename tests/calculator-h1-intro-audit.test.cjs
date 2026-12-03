@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {normalize,extract,groups}=require('../scripts/calculator-h1-intro-audit.cjs');
 test('extracts one H1 and the first following intro paragraph, ignoring scripts and templates',()=>{
- const html='<main><p>Updated date label</p><h1>Age Calculator</h1><p>Updated: 13 November 2026</p><p>Find calendar age between a birth date and a chosen date.</p><script><h1>Fake</h1></script><template><p>Hidden repeated copy.</p></template></main>';
+ const html='<main><p>Updated date label</p><h1>Age Calculator</h1><p>Updated: 13 November 2026</p><p>Mis à jour le 3 décembre 2026</p><p>Find calendar age between a birth date and a chosen date.</p><script><h1>Fake</h1></script><template><p>Hidden repeated copy.</p></template></main>';
  const page=extract(html,'calculators/age-calculator.html');
  assert.equal(page.h1,'Age Calculator');
  assert.equal(page.h1Count,1);
