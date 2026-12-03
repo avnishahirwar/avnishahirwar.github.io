@@ -393,3 +393,35 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const catalogue = require('../config/language-catalogue.json');
   assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
 });
+
+
+test('Hindi homepage keeps primary actions and category navigation inside the Hindi edition', () => {
+  const homePath = path.join(__dirname, '..', 'hi', 'index.html');
+  const home = fs.readFileSync(homePath, 'utf8');
+  assert.match(home, /<html lang="hi">/);
+  assert.match(home, /<meta charset="utf-8">/i, 'Hindi page must declare UTF-8');
+  assert.ok(home.includes('फ्रेंडली'), 'Hindi page must contain Devanagari text');
+  assert.ok(!home.includes(String.fromCharCode(0xfffd)), 'Hindi page must not contain UTF-8 replacement characters');
+  assert.ok(home.includes('href="/assets/site-shell.css"'), 'Shared design stylesheet must remain attached');
+  assert.ok(home.includes('@media(max-width:720px)'), 'Responsive mobile layout must remain available');
+  assert.match(home, /<meta name="robots" content="index,follow,max-image-preview:large">/);
+  assert.match(home, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/index\.html"/);
+  assert.match(home, /site-shell\.js/);
+  const expectedRoutes = [
+    '/hi/calculators/gst-calculator.html',
+    '/hi/calculator/site-directory.html',
+    '/hi/calculator/finance-calculators.html',
+    '/hi/calculator/tax.html',
+    '/hi/calculator/business-calculators.html',
+    '/hi/calculator/everyday-calculators.html',
+    '/hi/methodology.html'
+  ];
+  for (const route of expectedRoutes) {
+    assert.ok(home.includes('href="' + route + '"'), 'Hindi homepage is missing ' + route);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', route.slice(1))), 'Hindi destination does not exist: ' + route);
+  }
+  assert.ok(!home.includes('href="/calculators/gst-calculator.html"'), 'Primary CTA must not send Hindi visitors to the English calculator');
+  assert.ok(!home.includes('href="/calculator/site-directory.html"'), 'All-calculators CTA must use the Hindi directory');
+  assert.ok(home.includes('गोपनीयता नीति (अंग्रेज़ी)'), 'English-only policy destination must be identified honestly');
+  assert.ok(home.includes('अस्वीकरण (अंग्रेज़ी)'), 'English-only disclaimer destination must be identified honestly');
+});
