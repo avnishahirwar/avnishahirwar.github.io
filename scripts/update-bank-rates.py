@@ -113,6 +113,22 @@ def extract_text(html):
     return clean(" ".join(parser.parts))
 
 
+def page_updated_date(text):
+    """Return the source page's own revision date, distinct from a rate's effective date."""
+    patterns = [
+        r"last\\s+updated\\s+on\\s*[:.]?\\s*(?:[A-Za-z]+,\\s*)?(\\d{1,2})[./-](\\d{1,2})[./-](\\d{4})",
+        r"last\\s+updated\\s+on\\s*[:.]?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4})",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            if len(match.groups()) == 3:
+                day, month, year = match.groups()
+                return f"{int(day):02d}/{int(month):02d}/{year}"
+            return clean(match.group(1))
+    return None
+
+
 def effective_date(text):
     patterns = [
         r"(?:last\s+updated\s+on|applicable\s+from|effective\s+from|revised\s+rates?\s+(?:for\s+)?(?:public\s+)?w\.?e\.?f\.?|w\.?e\.?f\.?\s+(?:from\s+)?|from\s+)\s*[:.]?\s*([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4})",
@@ -373,12 +389,14 @@ def main():
     successful_bank_refreshes = 0
     for source in SOURCES:
         try:
-            rows = parse_rates(fetch(source["url"]), source["bank"], source["product"], source["url"])
+            html = fetch(source["url"])
+            rows = parse_rates(html, source["bank"], source["product"], source["url"])
+            source_page_date = page_updated_date(extract_text(html))
             if not rows:
                 raise RuntimeError("No unambiguous tenure/general/senior rate columns were found")
             bank_rates.extend(rows)
             successful_bank_refreshes += 1
-            source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "updated", "rows": len(rows), "effective_date": rows[0].get("effective_date"), "checked_at": now})
+            source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "updated", "rows": len(rows), "effective_date": rows[0].get("effective_date"), "page_updated_date": source_page_date, "checked_at": now})
         except Exception as exc:
             bank_rates.extend(old_by_source.get(source["url"], []))
             source_status.append({"url": source["url"], "bank": source["bank"], "product": source["product"], "status": "stale" if old_by_source.get(source["url"]) else "unavailable", "rows": len(old_by_source.get(source["url"], [])), "checked_at": now, "error": str(exc)[:240]})
