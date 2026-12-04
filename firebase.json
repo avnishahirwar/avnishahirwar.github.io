@@ -27,6 +27,16 @@
         "type": 301
       },
       {
+        "source": "/hi/schema/_homepage.html",
+        "destination": "/hi/schema/homepage.html",
+        "type": 301
+      },
+      {
+        "source": "/calculators/psi-converter.html",
+        "destination": "/calculators/psi-calculator.html",
+        "type": 301
+      },
+      {
         "source": "/:path*",
         "destination": "https://friendlycalculator.in/:path",
         "type": 301

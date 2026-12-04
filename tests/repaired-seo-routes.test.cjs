@@ -56,8 +56,10 @@ test('homepage introduction is an explicitly named landmark', () => {
 
 test('Hindi schema-fragment alias redirects to its noindex destination', () => {
   const redirects = fs.readFileSync(path.join(root, '_redirects'), 'utf8');
+  const firebase = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
   const destination = fs.readFileSync(path.join(root, 'hi/schema/homepage.html'), 'utf8');
   assert.match(redirects, /^\/hi\/schema\/_homepage\.html \/hi\/schema\/homepage\.html 301$/m);
+  assert.ok(firebase.hosting.redirects.some(r => r.source === '/hi/schema/_homepage.html' && r.destination === '/hi/schema/homepage.html' && r.type === 301));
   assert.match(destination, /<meta\b(?=[^>]*name="robots")(?=[^>]*content="noindex,follow")[^>]*>/i);
   for (const sitemap of fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name))) {
     assert.ok(!fs.readFileSync(path.join(root, sitemap), 'utf8').includes('/hi/schema/_homepage.html'), `${sitemap} excludes the redirect source`);
@@ -66,8 +68,10 @@ test('Hindi schema-fragment alias redirects to its noindex destination', () => {
 
 test('misleading PSI converter alias redirects to the canonical PSI calculator', () => {
   const redirects = fs.readFileSync(path.join(root, '_redirects'), 'utf8');
+  const firebase = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
   const source = fs.readFileSync(path.join(root, 'calculators/psi-converter.html'), 'utf8');
   assert.match(redirects, /^\/calculators\/psi-converter\.html \/calculators\/psi-calculator\.html 301$/m);
+  assert.ok(firebase.hosting.redirects.some(r => r.source === '/calculators/psi-converter.html' && r.destination === '/calculators/psi-calculator.html' && r.type === 301));
   assert.match(source, /<meta\b(?=[^>]*name="robots")(?=[^>]*content="noindex,follow")[^>]*>/i);
   assert.match(source, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/psi-calculator\.html"/i);
   for (const sitemap of fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name))) {
