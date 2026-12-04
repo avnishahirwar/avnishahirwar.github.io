@@ -1059,7 +1059,7 @@ test('Hindi utility calculator pages are localized, reciprocal and indexed', () 
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(!sitemapContains('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Missing sitemap URL: ' + slug);
+    assert.ok(!sitemapContains('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Noindex page must not appear in XML sitemap: ' + slug);
   }
 });
 
@@ -1080,7 +1080,7 @@ test('Hindi median and mode calculator pages are localized, reciprocal and index
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(!sitemapContains('https://friendlycalculator.in/hi/calculators/' + slug + '-calculator.html'), 'Missing sitemap URL: ' + slug);
+    assert.ok(!sitemapContains('https://friendlycalculator.in/hi/calculators/' + slug + '-calculator.html'), 'Noindex page must not appear in XML sitemap: ' + slug);
   }
 });
 
@@ -1118,7 +1118,7 @@ test('Hindi percentage change, fraction-to-percent and cube-root pages are local
     assert.ok(hindi.includes(title), 'Missing localized title: ' + slug);
     assert.ok(hindi.includes(formula), 'Missing localized formula: ' + slug);
     for (const phrase of phrases) assert.ok(hindi.includes(phrase), 'Missing localized text: ' + phrase);
-    assert.ok(!sitemapContains('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Missing sitemap URL: ' + slug);
+    assert.ok(!sitemapContains('https://friendlycalculator.in/hi/calculators/' + slug + '.html'), 'Noindex page must not appear in XML sitemap: ' + slug);
   }
 });
 
