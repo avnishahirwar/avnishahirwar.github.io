@@ -251,7 +251,7 @@ function audit(root) {
   const duplicateDescriptions = duplicateGroups(indexable, 'description');
   const duplicateH1 = duplicateGroups(indexable, 'h1');
 
-  const allUrlMap = new Map(pages.map(page => [page.url, page]));
+  const allUrlMap = new Map(pages.map(page => [samePageUrl(page.url), page]));
   const hreflang = { links: 0, verifiedReciprocal: 0, manualReview: 0, missingTarget: 0, nonIndexableTarget: 0, languageMismatch: 0, nonReciprocal: 0, wrongConceptPath: 0 };
   const hreflangExamples = [];
   for (const source of indexable) {
@@ -260,7 +260,7 @@ function audit(root) {
       hreflang.links++;
       let href;
       try { href = new URL(link.href, ORIGIN).href; } catch { hreflang.missingTarget++; continue; }
-      const target = allUrlMap.get(href);
+      const target = allUrlMap.get(samePageUrl(href));
       if (!target) {
         hreflang.missingTarget++;
         if (hreflangExamples.length < 200) hreflangExamples.push({ type: 'missing-target', source: source.path, hreflang: link.lang, href });
@@ -282,7 +282,7 @@ function audit(root) {
       const sourceBase = sourceLang.split('-')[0];
       const reciprocal = target.alternates.some(item => {
         if (item.lang.toLowerCase() !== sourceLang && item.lang.toLowerCase() !== sourceBase) return false;
-        try { return new URL(item.href, ORIGIN).href === source.url; } catch { return false; }
+        try { return samePageUrl(item.href) === samePageUrl(source.url); } catch { return false; }
       });
       if (!reciprocal) {
         hreflang.nonReciprocal++;
@@ -334,7 +334,7 @@ function audit(root) {
   }).map(page => page.path);
   const sitemapIndexableMismatch = [];
   for (const entry of sitemapEntries) {
-    const page = allUrlMap.get(entry.loc);
+    const page = allUrlMap.get(samePageUrl(entry.loc));
     if (page && (page.noindex || !page.selfCanonical)) sitemapIndexableMismatch.push({
       url: entry.loc, sitemap: entry.sitemap, reason: page.noindex ? 'noindex' : 'canonical-alias'
     });
@@ -359,7 +359,7 @@ function audit(root) {
       const target = localFile(root, parsed.href);
       if (!target || !fs.existsSync(target)) {
         brokenInternalLinkCount++;
-        if (brokenLinks.length < 500) brokenLinks.push({ source: page.path, href: ref });
+        brokenLinks.push({ source: page.path, href: ref });
       }
     }
   }
@@ -484,7 +484,7 @@ function audit(root) {
       pagesWithoutCanonical: missingCanonical.slice(0, 300).map(page => page.path),
       duplicateTitles: duplicateTitles.slice(0, 100),
       duplicateDescriptions: duplicateDescriptions.slice(0, 100),
-      duplicateH1: duplicateH1.slice(0, 100),
+      duplicateH1,
       sitemapDuplicateLocs: sitemapDuplicateLocs.slice(0, 100),
       sitemapOverlapsAcrossFiles: sitemapOverlapsAcrossFiles.slice(0, 200),
       sitemapMissingFiles: sitemapMissingFiles.slice(0, 200),
