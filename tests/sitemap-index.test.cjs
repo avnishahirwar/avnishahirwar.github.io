@@ -52,8 +52,8 @@ test('locale sitemap generator preserves the newsroom sitemap in the top-level i
 const siteDirectoryWorkflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'generate-site-directory.yml'), 'utf8');
 
 test('site directory workflow fetches full Git history for accurate per-page sitemap lastmod', () => {
-  const checkoutCount = (siteDirectoryWorkflow.match(/uses: actions\\/checkout@v4/g) || []).length;
-  const fullHistoryCount = (siteDirectoryWorkflow.match(/fetch-depth:\\s*0/g) || []).length;
+  const checkoutCount = siteDirectoryWorkflow.split('uses: actions/checkout@v4').length - 1;
+  const fullHistoryCount = siteDirectoryWorkflow.split('fetch-depth: 0').length - 1;
   assert.equal(checkoutCount, 2, 'Expected one checkout in validate and one in generate');
   assert.equal(fullHistoryCount, checkoutCount, 'Every checkout must fetch full Git history because sitemap lastmod is Git-derived');
 });
