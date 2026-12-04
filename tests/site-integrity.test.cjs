@@ -1821,7 +1821,7 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow/);
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1829,9 +1829,7 @@ test('five new informational calculators are indexed, discoverable and use bound
     const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
-    assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+    assertCatalogueVisibility(html, '/calculators/' + slug + '.html', directory, about, searchIndex);
   }
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -1858,7 +1856,7 @@ test('custom Stamp Duty and US 401(k) pages skip the generic calculator injector
   assert.match(shell, /!document\.querySelector\('\[data-fc-native-calculator\]'\)/);
 });
 
-test('four chemistry batch calculators are complete and discoverable', () => {
+test('four chemistry batch calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1877,14 +1875,12 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
 });
 
-test('ten chemistry batch 03 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 03 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1908,16 +1904,14 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 04 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 04 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1941,16 +1935,14 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 05 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 05 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -1974,16 +1966,14 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 06 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 06 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2007,16 +1997,14 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 07 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 07 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2040,16 +2028,14 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 08 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 08 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2073,16 +2059,14 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
   assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
 });
 
-test('ten chemistry batch 09 calculators are present in pages, search and directory', () => {
+test('ten chemistry batch 09 calculators retain formula documentation and follow noindex publication policy', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
@@ -2106,9 +2090,7 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
-    assert.ok(index.some(item => item.url === route));
+    assertCatalogueVisibility(page, route, directory, about, index);
   }
   assertPublishedSearchRoutesIndexed(index);
   assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
