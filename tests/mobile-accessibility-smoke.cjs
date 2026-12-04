@@ -67,6 +67,11 @@ async function testKeyboardFlow(page) {
   }));
   assert.equal(firstTabTarget.classList.includes('fc-skip-link'), true,
     'First Tab from the page body must focus the skip-to-content link; actual=' + JSON.stringify(firstTabTarget));
+  const skipFocusVisible = await page.evaluate(() => {
+    const style = getComputedStyle(document.activeElement);
+    return (style.outlineStyle !== 'none' && style.outlineWidth !== '0px') || style.boxShadow !== 'none';
+  });
+  assert.equal(skipFocusVisible, true, 'Keyboard focus must have a visible indicator');
   await page.keyboard.press('Enter');
   const mainFocus = await page.evaluate(() => ({
     id: document.activeElement?.id || '',
@@ -84,6 +89,10 @@ async function testKeyboardFlow(page) {
   assert.equal(await menu.getAttribute('aria-expanded'), 'false', 'Escape closes the mobile menu');
   assert.equal(await menu.evaluate(element => document.activeElement === element), true,
     'Closing the mobile menu restores focus to its trigger');
+  await page.keyboard.press('Space');
+  assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'Space also activates the mobile menu');
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false', 'Escape closes the menu after Space activation');
 
   const settings = page.locator('#fc-display-settings');
   await settings.waitFor({ state: 'attached' });
@@ -138,13 +147,65 @@ async function testKeyboardFlow(page) {
     'Closing Settings restores focus to its trigger');
 }
 
+
+async function assertNoHorizontalOverflow(page, label) {
+  const overflow = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  assert.ok(overflow.document <= overflow.viewport + 2,
+    label + ': mobile layout must not overflow horizontally: ' + JSON.stringify(overflow));
+}
+
+async function typeValueWithKeyboard(page, selector, value) {
+  const field = page.locator(selector);
+  await field.focus();
+  await page.keyboard.press('Meta+A');
+  await page.keyboard.type(String(value));
+}
+
+async function testCalculatorKeyboardFlow(page, label) {
+  if (label === 'salary breakup calculator') {
+    await typeValueWithKeyboard(page, '#basic', '40000');
+    await page.locator('#otherDeductions').focus();
+    await page.keyboard.press('Tab');
+    const submitFocused = await page.evaluate(() => document.activeElement?.textContent?.trim());
+    assert.equal(submitFocused, 'Calculate salary breakup', 'Tab from the last salary field reaches the Calculate button');
+    await page.keyboard.press('Enter');
+    const results = page.locator('#salaryResults');
+    await results.waitFor({ state: 'visible' });
+    assert.equal(await results.getAttribute('aria-live'), 'polite', 'Salary results are announced politely');
+    assert.ok((await page.locator('#summaryCards').innerText()).trim().length > 0,
+      'Keyboard submission produces a readable salary summary');
+  }
+
+  if (label === 'compound interest calculator') {
+    await typeValueWithKeyboard(page, '#principal', '200000');
+    const frequency = page.locator('#frequency');
+    await frequency.focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'calculate',
+      'Tab from compounding frequency reaches Calculate');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => {
+      const value = document.querySelector('#final')?.textContent?.trim();
+      return Boolean(value && value !== '—');
+    });
+    assert.equal(await page.locator('.results[aria-live="polite"]').count(), 1,
+      'Compound-interest result region is exposed as a polite live region');
+    assert.ok((await page.locator('#status[role="status"]').innerText()).trim().length > 0,
+      'Compound-interest status is exposed to assistive technology');
+  }
+}
+
 (async () => {
   const browser = await webkit.launch({ headless: true });
   try {
     const context = await browser.newContext({
       viewport: mobileViewport,
       deviceScaleFactor: 3,
-      isMobile: false,
+      isMobile: true,
       hasTouch: true
     });
     const page = await context.newPage();
@@ -156,6 +217,7 @@ async function testKeyboardFlow(page) {
     await runAxe(page, 'homepage / WebKit 390x844');
     await testScreenReaderSemantics(page, 'homepage');
     await testKeyboardFlow(page);
+    await assertNoHorizontalOverflow(page, 'homepage');
 
     for (const [route, label] of [
       ['/calculator/site-directory.html', 'calculator directory'],
@@ -167,14 +229,9 @@ async function testKeyboardFlow(page) {
       await page.locator('main').waitFor({ state: 'attached', timeout: 30000 });
       await runAxe(page, label + ' / WebKit 390x844');
       await testScreenReaderSemantics(page, label);
+      await assertNoHorizontalOverflow(page, label);
+      await testCalculatorKeyboardFlow(page, label);
     }
-
-    const overflow = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth
-    }));
-    assert.ok(overflow.document <= overflow.viewport + 2,
-      'Mobile layout must not overflow horizontally: ' + JSON.stringify(overflow));
 
     process.stdout.write('PASS: WebKit mobile keyboard, dialog focus, semantic accessibility and axe WCAG scan.\n');
     await context.close();
