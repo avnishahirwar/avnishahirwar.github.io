@@ -130,5 +130,3 @@ test('homepage exposes a compact popular shortlist without retired Top-20 sectio
   assert.ok(html.includes('Browse all 21 calculator categories and the complete directory'));
   assert.ok(html.includes('href="/calculator/physics-calculators.html"'));
 });
-
-});
