@@ -766,8 +766,9 @@ test('About and Contact pages show consistent ownership, catalogue count and the
 test('Privacy policy does not claim Google CMP is live before account-side publication', () => {
   const privacy = fs.readFileSync(new URL('../calculator/privacy.html', 'file://' + __filename), 'utf8');
   assert.match(privacy, /Google <strong>Privacy &amp; messaging<\/strong>/);
-  assert.match(privacy, /message has not yet been published/);
-  assert.match(privacy, /does not claim that a Google-certified CMP is already active/);
+  assert.match(privacy, /message is not treated as active/);
+  assert.match(privacy, /makes no claim that a Google-certified CMP is live/);
+  assert.match(privacy, /presence of the AdSense script alone does not mean that a CMP is active/);
 });
 
 
