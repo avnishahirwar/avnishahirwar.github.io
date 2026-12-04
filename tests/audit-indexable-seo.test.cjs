@@ -85,3 +85,28 @@ test('hreflang concept path comparison only treats locale-prefixed equivalents a
   assert.notEqual(conceptPath('https://friendlycalculator.in/calculators/emi-calculator.html', locales),
     conceptPath('https://friendlycalculator.in/hi/calculators/personal-loan-calculator.html', locales));
 });
+
+test('reciprocal hreflang does not certify pages with identical visible English copy', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-untranslated-hreflang-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  write(root, 'config/language-catalogue.json', JSON.stringify({
+    defaultLocale: 'en', locales: [{ code: 'en' }, { code: 'hi' }]
+  }));
+  const sameIntro = '<p>This calculator estimates a result using the same published method and assumptions for every visitor.</p>';
+  write(root, 'index.html', page({
+    lang: 'en', canonical: 'https://friendlycalculator.in/', title: 'Savings Calculator',
+    description: 'Estimate savings growth with a clear calculation method.', h1: 'Savings Calculator',
+    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/">',
+    body: sameIntro
+  }));
+  write(root, 'hi/index.html', page({
+    lang: 'hi', canonical: 'https://friendlycalculator.in/hi/', title: 'Savings Calculator',
+    description: 'Estimate savings growth with a clear calculation method.', h1: 'Savings Calculator',
+    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">',
+    body: sameIntro
+  }));
+  const report = audit(root);
+  assert.equal(report.totals.hreflangVerifiedReciprocalLinks, 0);
+  assert.equal(report.totals.hreflangUntranslatedContentMatches, 2);
+  assert.equal(report.samples.hreflangIssues.filter(item => item.type === 'untranslated-visible-copy').length, 2);
+});
