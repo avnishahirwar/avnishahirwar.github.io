@@ -839,6 +839,13 @@
     "description": "Calculate AHI Calculator | Apnea-Hypopnea Index with a stated formula, sample and limitations."
   },
   {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "ai inference cost calculator api llm token input output requests cost per million tokens",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
     "name": "AI Job Risk Calculator",
     "url": "/calculators/ai-job-risk-calculator.html",
     "category": "OTHER",
@@ -1320,6 +1327,13 @@
     "category": "PHYSICS",
     "keywords": "api gravity calculator",
     "description": "API Gravity Calculator — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "api rate limit calculator requests per second throughput daily capacity batch duration request quota",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
   },
   {
     "name": "Appliance Depreciation Calculator",
@@ -4223,6 +4237,13 @@
     "category": "Education & Academic Tools",
     "keywords": "child education cost calculator",
     "description": "Project a future education target using current cost, inflation and years."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "cidr subnet calculator ipv4 network prefix subnet mask subnet count usable hosts",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
   },
   {
     "name": "Child Pugh Calculator",
@@ -28441,5 +28462,61 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "cpu performance calculator normalized processor performance core count clock speed utilization compare processors",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "ipv4 address host calculator cidr subnet prefix length usable hosts ip address capacity network",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "network latency bandwidth product calculator data in flight bandwidth latency round trip one way",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Monthly Budget Planner",
+    "url": "/calculators/monthly-budget-planner.html",
+    "category": "Finance",
+    "keywords": "monthly budget planner income expenses spending categories household budget savings plan",
+    "description": "Compare monthly income and common spending categories with a private worksheet that calculates in your browser only."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "neural network parameter calculator trainable parameters dense layer fully connected layers deep learning",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "robot battery runtime calculator voltage capacity average load usable fraction robotics mobile robot battery",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "robot gear ratio calculator drivetrain output speed torque multiplication gear ratio",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "uptime SLA downtime calculator service availability percent allowable downtime day month year",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
   }
 ]

@@ -19,20 +19,25 @@ test('all world calculators return valid default results', () => {
     for (const row of result.rows) assert.ok(row[1] !== undefined && !/NaN|Infinity/.test(String(row[1])), c.id + ' returned an invalid value');
   }
 });
-test('homepage renders the world section directly after India Top 20 and loads its script', () => {
+test('homepage no longer renders a separate worldwide Top-20 widget section', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const india = html.indexOf('id="top-20-calculators"');
-  const world = html.indexOf('id="world-top-20-calculators"');
-  const search = html.indexOf('id="home-tool-search-title"');
-  assert.ok(india >= 0 && world > india && world < search);
-  assert.ok(html.includes('data-world20'));
-  const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
-  assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
-  assert.ok(lazyLoader.includes('/assets/world-top20.js'));
-  const section = html.slice(world, html.indexOf('</section>', world));
-  for (const c of W.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' crawlable link missing');
+  assert.doesNotMatch(html, /id="top-20-calculators"|id="world-top-20-calculators"|Top 20 Calculators/);
+  assert.doesNotMatch(html, /data-top20|data-world20|homepage-lazy-widgets\.js/);
+  assert.match(html, /id="home-tool-search-title"/);
+  assert.ok(html.includes('Browse all 21 calculator categories and the complete directory'));
+  assert.ok(html.includes('href="/calculator/physics-calculators.html"'));
+  const first = html.indexOf('<nav class="home-popular-tools"');
+  const firstEnd = html.indexOf('</nav>', first);
+  const more = html.indexOf('<details class="fc-popular-more">', first);
+  const moreNav = html.indexOf('<nav class="home-popular-tools"', more);
+  const moreEnd = html.indexOf('</nav>', moreNav);
+  const routes = [
+    ...[...html.slice(first, firstEnd).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]),
+    ...[...html.slice(moreNav, moreEnd).matchAll(/<a href="([^"]+)"/g)].map(match => match[1])
+  ];
+  assert.equal(routes.length, 16);
+  assert.equal(new Set(routes).size, 16);
 });
-
 
 test('monthly-payment tools reject terms shorter than one payment period', () => {
   const invalid = { years: 0.01, rate: 0, principal: 1000, target: 1000, current: 0 };

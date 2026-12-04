@@ -21,6 +21,31 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('homepage compact navigation exposes nine category cards and sixteen distinct indexed shortcuts', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /Top 20 Calculators|id="top-20-calculators"|id="world-top-20-calculators"/);
+  assert.doesNotMatch(html, /people use most often|calculators Indians use most/);
+  assert.doesNotMatch(html, /data-top20|data-world20|homepage-lazy-widgets\.js/);
+  assert.match(html, /id="fc-home-tool-search"/);
+  const categoryStart = html.indexOf('<nav class="home-category-index"');
+  const categoryEnd = html.indexOf('</nav>', categoryStart);
+  const categoryNav = html.slice(categoryStart, categoryEnd);
+  assert.equal((categoryNav.match(/<a href=/g) || []).length, 9);
+  assert.ok(html.includes('Browse all 21 calculator categories and the complete directory'));
+  assert.ok(html.includes('href="/calculator/physics-calculators.html"'));
+  const firstStart = html.indexOf('<nav class="home-popular-tools"');
+  const firstEnd = html.indexOf('</nav>', firstStart);
+  const moreStart = html.indexOf('<details class="fc-popular-more">', firstStart);
+  const moreNavStart = html.indexOf('<nav class="home-popular-tools"', moreStart);
+  const moreEnd = html.indexOf('</nav>', moreNavStart);
+  const links = [
+    ...[...html.slice(firstStart, firstEnd).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]),
+    ...[...html.slice(moreNavStart, moreEnd).matchAll(/<a href="([^"]+)"/g)].map(match => match[1])
+  ];
+  assert.equal(links.length, 16);
+  assert.equal(new Set(links).size, 16);
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);

@@ -816,7 +816,7 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculator pages are linked and follow their indexing quality gates', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
@@ -836,10 +836,15 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
     assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    if (slug === 'crop-cost-profit-calculator') {
+      assert.match(html, /<meta name="robots" content="noindex,follow/i, 'Thin crop calculator remains excluded from Google indexing until its content passes review.');
+      assert.ok(!urls.includes(url), 'A noindex thin-content page must not be forced into the XML sitemap.');
+    } else {
+      assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+    }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -878,25 +883,23 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
-  const indexedCoreTotal = require('../scripts/sync-calculator-counts.cjs').catalogueStats().core;
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const searchUrls = [...new Set(searchIndex.map(item => item.url))].sort();
   const sitemapCalc = [...new Set(urls.filter(url => /^https:\/\/friendlycalculator\.in\/calculators\//.test(url)).map(url => url.replace('https://friendlycalculator.in', '')))].sort();
-  const directoryLinks = new Set([...directory.matchAll(/href=["\'](\/calculators\/[^"\'#]+)["\']/g)].map(m => m[1]));
+  const directoryLinks = new Set([...directory.matchAll(/href=["'](\/calculators\/[^"'#]+)["']/g)].map(m => m[1]));
   const searchableCards = [...directory.matchAll(/<a\b[^>]*>/g)].map(match => match[0])
     .filter(anchor => /\bdata-search="[^"]+"/.test(anchor) && /\bdata-type="calculator"/.test(anchor));
   const searchableRoutes = [...new Set(searchableCards.map(anchor => anchor.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean))].sort();
   const aboutLinks = [...about.matchAll(/<li><a href="(\/calculators\/[^"]+)">/g)].map(m => m[1]).sort();
+  const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
+  const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
-  const navCategoryCount = (nav.match(/<a href="\/calculator\/site-directory\.html#/g) || []).length;
-  const navCalculatorTotal = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0);
-  const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
+  const featured = [...nav.matchAll(/<a href="\/calculator\/site-directory\.html#([^"]+)"><strong>([\s\S]*?)<\/strong><span>([\d,]+) calculators<\/span><\/a>/g)];
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
   assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
-  // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
@@ -904,8 +907,6 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url)));
   assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
-  assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
-  assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
   assert.doesNotMatch(homepage, /class="search-panel"/);
   assert.ok(shell.includes('fc-all-calculators-link') && shell.includes('nav.all') && shell.includes("r+'site-directory.html'") && shell.includes('globalCalculatorsUrl'), 'The header must expose the site directory and global calculators as direct links.');
   assert.ok(!shell.includes('fc-all-dropdown'), 'All Calculators must remain a plain link without a dropdown.');
@@ -915,31 +916,33 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(directory.includes('This searchable directory includes all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
   assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.ok(directory.includes('Showing all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
-  assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
+  assert.equal(categoryCount, 21, 'The complete directory must retain all 21 categories.');
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
   const directoryIndex = directory.slice(directoryIndexStart, directoryIndexEnd);
-  const cards = [...directoryIndex.matchAll(/<a class="quick" href="#([^"]+)"[\s\S]*?<span>(\d+) calculator(?:s)?<\/span>/g)];
-  const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
-  assert.equal(cards.length, 20);
+  const cards = [...directoryIndex.matchAll(/<a class="quick" href="#([^"]+)"[\s\S]*?<span>([\d,]+) calculator(?:s)?<\/span>/g)];
+  assert.equal(cards.length, 21);
   assert.deepEqual(cards.map(m => m[1]), sections.map(m => m[1]));
   const counts = new Map();
   for (const section of sections) {
     const id = section[1], body = section[2];
     const declared = Number((body.match(/<strong>(\d+) (?:tools?|calculators?)(?:\s*\+[^<]*)?<\/strong>/) || [])[1]);
-    const count = [...body.matchAll(/href="\/calculators\/[^"]+"/g)].length;
+    const count = [...body.matchAll(/href="\/calculators\//g)].length;
     assert.equal(declared, count);
     counts.set(id, declared);
   }
   for (const card of cards) {
-    assert.ok(Number(card[2]) > 0, 'Homepage category must declare a positive count: ' + card[1]);
-    assert.ok(counts.has(card[1]), 'Directory must expose the homepage category: ' + card[1]);
+    assert.ok(Number(card[2].replace(/,/g, '')) > 0, 'Directory category must declare a positive count: ' + card[1]);
+    assert.ok(counts.has(card[1]), 'Directory must expose the category: ' + card[1]);
   }
-  assert.equal(navCategoryCount, 20);
-  const mathSection = sections.find(section => section[1] === 'math-statistics');
-  const mathCount = mathSection ? [...mathSection[2].matchAll(/href="\/calculators\//g)].length : 0;
-  assert.ok(mathCount > 0, 'Mathematics category must contain calculator links');
-  assert.match(homepage, new RegExp('href="/calculator/site-directory\\.html#math-statistics"><strong>Mathematics, Numbers &amp; Statistics<\\/strong><span>' + mathCount.toLocaleString('en-US') + ' calculators<\\/span><\\/a>'));
+  assert.equal(featured.length, 9, 'Homepage should show only nine featured category cards.');
+  assert.equal(new Set(featured.map(m => m[1])).size, 9);
+  for (const item of featured) {
+    const sectionCount = counts.get(item[1]);
+    assert.notEqual(sectionCount, undefined, 'Featured category must exist in the directory: ' + item[1]);
+    assert.equal(Number(item[3].replace(/,/g, '')), sectionCount, 'Homepage featured count must match the full directory: ' + item[1]);
+  }
+  assert.ok(homepage.includes('href="/calculator/site-directory.html#math-statistics"><strong>Math &amp; Statistics</strong>'));
   assert.ok(searchIndex.some(item => item.url === '/calculators/stamp-duty-calculator.html'));
   assert.ok(searchIndex.some(item => item.url === '/calculators/bigha-to-sq-ft-calculator.html'));
   assert.ok(directory.includes('/calculator/agriculture-calculators.html'));
@@ -1569,44 +1572,32 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   const searchIndexPath = path.join(root, 'assets/calculator-search-index.json');
   assert.ok(fs.existsSync(searchIndexPath), 'Deferred calculator search index must exist');
   const searchIndex = JSON.parse(fs.readFileSync(searchIndexPath, 'utf8'));
-
   assert.ok(Buffer.byteLength(homepage, 'utf8') < 500 * 1024, 'Homepage HTML must stay below 500 KB');
-  assert.equal((homepage.match(/class=["']calculator-link["']/g) || []).length, 0,
-    'The homepage must not embed the full calculator catalogue');
+  assert.equal((homepage.match(/class=["']calculator-link["']/g) || []).length, 0, 'Homepage must not embed the full calculator catalogue');
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
-  assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
-
+  assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length, 6);
+  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose 16 popular calculators');
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
   assert.ok(categoryNavStart >= 0 && categoryNavEnd > categoryNavStart, 'Homepage category cards must exist');
   const categoryNav = homepage.slice(categoryNavStart, categoryNavEnd);
   const categoryLinks = [...categoryNav.matchAll(/href="\/calculator\/site-directory\.html#([^"]+)"/g)].map(match => match[1]);
-  assert.equal(categoryLinks.length, 20, 'All 20 category cards must link to the full directory');
-  assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
-
+  assert.equal(categoryLinks.length, 9, 'Homepage should feature nine category cards');
+  assert.equal(new Set(categoryLinks).size, 9, 'Featured category destinations must be unique');
   assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
-    const internationalSearchUrls = new Set([
-      '/international/vat-calculator.html',
-      '/international/uk-student-loan-calculator.html',
-      '/international/us-home-affordability-calculator.html'
-    ]);
+    const internationalSearchUrls = new Set(['/international/vat-calculator.html','/international/uk-student-loan-calculator.html','/international/us-home-affordability-calculator.html']);
     assert.ok(item.name && item.category && (item.url.startsWith('/calculators/') || internationalSearchUrls.has(item.url)), 'Search entries must have a name, category and valid calculator URL');
     assert.ok(fs.existsSync(path.join(root, item.url.replace(/^\//, ''))), 'Search result target must exist: ' + item.url);
   }
   assert.match(homepage, /calculator-search-index\.json/);
   assert.match(homepage, /input\.addEventListener\('input'/);
   assert.match(homepage, /function loadCatalogue\(/);
-  assert.match(homepage, /loading="lazy" fetchpriority="low"/, 'Decorative homepage artwork must not compete with the initial render');
-
+  assert.match(homepage, /loading="lazy" fetchpriority="low"/);
   const vm = require('node:vm');
-  const scripts = [...homepage.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
-    .filter(match => !/type=["']application\/ld\+json["']/i.test(match[0]));
-  for (const [index, script] of scripts.entries()) {
-    assert.doesNotThrow(() => new vm.Script(script[1]), 'Homepage inline script ' + (index + 1) + ' must parse');
-  }
+  const scripts = [...homepage.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].filter(match => !/type=["']application\/ld\+json["']/i.test(match[0]));
+  for (const [index, script] of scripts.entries()) assert.doesNotThrow(() => new vm.Script(script[1]), 'Homepage inline script ' + (index + 1) + ' must parse');
 });
 
 test('human sitemap contains every canonical search-index URL once and is reproducibly generated', () => {
@@ -1709,15 +1700,20 @@ test('homepage inline CSS has valid rule separation and the calculator search pa
 
 test('homepage exposes crawlable internal links to Hindi and Arabic language editions', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const localeSitemapIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const arabicSitemap = fs.readFileSync(path.join(root, 'sitemap-ar.xml'), 'utf8');
   assert.ok(homepage.includes('<h1>Free Online Calculators for India and Worldwide</h1>'));
   assert.ok(homepage.includes('<title>Free Online Calculators India | Friendly Calculator</title>'));
-  assert.match(homepage, /<meta name="description" content="[^"]*(?:calculators|calculators)[^"]*">/i);
+  assert.match(homepage, /<meta name="description" content="[^"]*(?:calculators)[^"]*">/i);
   assert.ok(homepage.includes('property="og:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'));
   assert.ok(homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
+  assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-ar.xml'));
+  assert.ok(hindiSitemap.includes('https://friendlycalculator.in/hi/index.html'));
+  assert.ok(arabicSitemap.includes('https://friendlycalculator.in/ar/index.html'));
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
@@ -2558,19 +2554,16 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary calculator use the shared production-host-gated GTM bootstrap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.ok(!html.includes('G-QVWQSEDRGL') && !html.includes("gtag('config'") && !html.includes('gtag("config"'), name + ' must not initialize the retired direct GA4 destination');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js'), name + ' must not load a duplicate direct Google tag');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.ok(shell.includes("const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());"));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost&&!'));
+  assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';"));
+  assert.ok(salary.includes("gtag('event','calculator_used'"), 'salary calculator should retain the limited calculation event');
 });
