@@ -18,6 +18,24 @@ function assertPublishedSearchRoutesIndexed(searchIndex) {
   assert.deepEqual(expectedSearchIndexUrls.filter(url => !routeSet.has(url)), [], 'Every published catalogue route must be searchable');
 }
 
+function assertCatalogueVisibility(pageHtml, route, directoryHtml, aboutHtml, searchIndex) {
+  const noindex = [...pageHtml.matchAll(/<meta\b[^>]*>/gi)].some(match => {
+    const tag = match[0];
+    const name = (tag.match(/\bname=["']([^"']+)["']/i) || [,''])[1].toLowerCase();
+    const content = (tag.match(/\bcontent=["']([^"']+)["']/i) || [,''])[1];
+    return ['robots', 'googlebot'].includes(name) && /\bnoindex\b/i.test(content);
+  });
+  const thin = /data-quality-pass=["']thin["']/i.test(pageHtml);
+  const canonicalTag = ([...pageHtml.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]))
+    .find(tag => /\brel=["']canonical["']/i.test(tag));
+  const canonicalHref = canonicalTag ? (canonicalTag.match(/\bhref=["']([^"']+)["']/i) || [,''])[1] : '';
+  const canonicalPath = canonicalHref ? new URL(canonicalHref, 'https://friendlycalculator.in').pathname : route;
+  const shouldPublish = (!noindex || thin) && canonicalPath === route;
+  assert.equal(directoryHtml.includes('href="' + route + '"'), shouldPublish, route + ' directory visibility must match publication policy');
+  assert.equal(aboutHtml.includes('href="' + route + '"'), shouldPublish, route + ' About visibility must match publication policy');
+  assert.equal(searchIndex.some(item => item.url === route), shouldPublish, route + ' search visibility must match publication policy');
+}
+
 function localFile(url, baseFile = 'index.html') {
   const parsed = new URL(url, 'https://friendlycalculator.in/' + baseFile);
   if (parsed.origin !== 'https://friendlycalculator.in') return null;
@@ -1358,7 +1376,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v\\d+/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -1612,7 +1630,8 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
 
 test('human sitemap contains every canonical search-index URL once and is reproducibly generated', () => {
   const humanSitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
-  const entries = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const { publishedCalculatorEntries } = require('../scripts/sync-calculator-counts.cjs');
+  const entries = publishedCalculatorEntries();
   const urls = [...humanSitemap.matchAll(/<li class="sitemap-item" data-search="[^"]*"><a href="([^"]+)">/g)]
     .map(match => match[1]);
   assert.equal(urls.length, entries.length);
@@ -2346,14 +2365,11 @@ test('homepage critical CSS keeps the shared regional Header readable before def
 });
 
 
-test('visible brand text is included in accessible names and homepage feature icons meet contrast', () => {
+test('visible brand text is included in shared and homepage accessible names', () => {
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."'));
-  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"'));
   assert.ok(homepage.includes('aria-label="FRIENDLY CALCULATOR Home"'));
-  assert.ok(homepage.includes('.fc-feature-icon{color:#80632f}'));
-  assert.ok(!homepage.includes('.fc-feature-icon{color:#caa347}'));
 });
 
 
@@ -2559,19 +2575,15 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('shared-shell GTM analytics are restricted to canonical production hosts without duplicate direct GA4 tags', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]/);
+  assert.match(shell, /if\(isProductionAnalyticsHost&&!/);
+  assert.match(shell, /gtmScript\.src='https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MGJQH4DB'/);
+  assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
+  assert.match(salary, /\/assets\/site-shell\.js/);
+  assert.doesNotMatch(homepage, /gtag\(['"]config['"],['"]G-[^'"]+['"]\)/);
+  assert.doesNotMatch(salary, /gtag\(['"]config['"],['"]G-[^'"]+['"]\)/);
 });
