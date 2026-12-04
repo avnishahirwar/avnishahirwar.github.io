@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://friendlycalculator.in/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc></image:image></url>
   <url><loc>https://friendlycalculator.in/ae/</loc><lastmod>2026-12-04</lastmod></url>
@@ -94,6 +95,7 @@
   <url><loc>https://friendlycalculator.in/calculator/everyday-calculators.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/calculator/exercise-fitness-calculators.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/calculator/finance-calculators.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://friendlycalculator.in/calculator/financial-planning.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/calculator/founder.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/calculator/free-tools-research.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/calculator/geometry-2d-3d-calculators.html</loc><lastmod>2026-12-04</lastmod></url>
@@ -1906,5 +1908,5 @@
   <url><loc>https://friendlycalculator.in/uk/sitemap.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/uk/uk/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://friendlycalculator.in/uk/us/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://friendlycalculator.in/calculator/financial-planning.html</loc></url>
   <url><loc>https://friendlycalculator.in/us/</loc><lastmod>2026-12-04</lastmod></url>
+</urlset>
