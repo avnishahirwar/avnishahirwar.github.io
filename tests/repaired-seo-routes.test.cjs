@@ -54,16 +54,28 @@ test('homepage introduction is an explicitly named landmark', () => {
   assert.match(html, /<section class="home-intro" aria-label="Welcome and site introduction">/);
 });
 
-test('Hindi schema-fragment alias redirects to its noindex destination', () => {
+test('Hindi schema alias redirects to its noindex destination on Firebase and static hosts', () => {
   const redirects = fs.readFileSync(path.join(root, '_redirects'), 'utf8');
   const firebase = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
+  const source = fs.readFileSync(path.join(root, 'hi/schema/_homepage.html'), 'utf8');
   const destination = fs.readFileSync(path.join(root, 'hi/schema/homepage.html'), 'utf8');
   assert.match(redirects, /^\/hi\/schema\/_homepage\.html \/hi\/schema\/homepage\.html 301$/m);
   assert.ok(firebase.hosting.redirects.some(r => r.source === '/hi/schema/_homepage.html' && r.destination === '/hi/schema/homepage.html' && r.type === 301));
+  assert.match(source, /http-equiv="refresh" content="0;url=\/hi\/schema\/homepage\.html"/i);
+  assert.match(source, /location\.replace\('\/hi\/schema\/homepage\.html'\)/);
+  assert.match(source, /rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/schema\/homepage\.html"/i);
+  assert.match(source, /<meta\b(?=[^>]*name="robots")(?=[^>]*content="noindex,follow")[^>]*>/i);
   assert.match(destination, /<meta\b(?=[^>]*name="robots")(?=[^>]*content="noindex,follow")[^>]*>/i);
   for (const sitemap of fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name))) {
     assert.ok(!fs.readFileSync(path.join(root, sitemap), 'utf8').includes('/hi/schema/_homepage.html'), `${sitemap} excludes the redirect source`);
   }
+});
+
+test('English schema alias has a static noindex redirect fallback too', () => {
+  const source = fs.readFileSync(path.join(root, 'schema/_homepage.html'), 'utf8');
+  assert.match(source, /http-equiv="refresh" content="0;url=\/schema\/homepage\.html"/i);
+  assert.match(source, /location\.replace\('\/schema\/homepage\.html'\)/);
+  assert.match(source, /rel="canonical" href="https:\/\/friendlycalculator\.in\/schema\/homepage\.html"/i);
 });
 
 test('misleading PSI converter alias redirects to the canonical PSI calculator', () => {
@@ -72,6 +84,8 @@ test('misleading PSI converter alias redirects to the canonical PSI calculator',
   const source = fs.readFileSync(path.join(root, 'calculators/psi-converter.html'), 'utf8');
   assert.match(redirects, /^\/calculators\/psi-converter\.html \/calculators\/psi-calculator\.html 301$/m);
   assert.ok(firebase.hosting.redirects.some(r => r.source === '/calculators/psi-converter.html' && r.destination === '/calculators/psi-calculator.html' && r.type === 301));
+  assert.match(source, /http-equiv="refresh" content="0;url=\/calculators\/psi-calculator\.html"/i);
+  assert.match(source, /location\.replace\('\/calculators\/psi-calculator\.html'\)/);
   assert.match(source, /<meta\b(?=[^>]*name="robots")(?=[^>]*content="noindex,follow")[^>]*>/i);
   assert.match(source, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/psi-calculator\.html"/i);
   for (const sitemap of fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name))) {
