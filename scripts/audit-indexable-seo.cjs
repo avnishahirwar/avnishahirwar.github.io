@@ -265,9 +265,24 @@ function audit(root) {
   const allUrlMap = new Map(pages.map(page => [samePageUrl(page.url), page]));
   const hreflang = { links: 0, verifiedReciprocal: 0, manualReview: 0, missingTarget: 0, nonIndexableTarget: 0, nonCanonicalTarget: 0, languageMismatch: 0, nonReciprocal: 0, wrongConceptPath: 0, untranslatedContentMatch: 0 };
   const hreflangExamples = [];
+  const xDefault = { links: 0, verified: 0, missingTarget: 0, nonIndexableTarget: 0, nonCanonicalTarget: 0, wrongLanguage: 0, wrongConceptPath: 0, untranslatedContentMatch: 0 };
+  const xDefaultExamples = [];
   for (const source of indexable) {
     for (const link of source.alternates) {
-      if (link.lang === 'x-default') continue;
+      if (link.lang === 'x-default') {
+        xDefault.links++;
+        let defaultHref;
+        try { defaultHref = new URL(link.href, ORIGIN).href; } catch { xDefault.missingTarget++; continue; }
+        const defaultTarget = allUrlMap.get(samePageUrl(defaultHref));
+        if (!defaultTarget) { xDefault.missingTarget++; continue; }
+        if (defaultTarget.noindex || !defaultTarget.selfCanonical || defaultTarget.redirectOnly) { xDefault.nonIndexableTarget++; continue; }
+        if (defaultTarget.canonical.url && defaultHref !== defaultTarget.canonical.url) { xDefault.nonCanonicalTarget++; continue; }
+        if (!defaultTarget.lang.toLowerCase().startsWith('en')) { xDefault.wrongLanguage++; continue; }
+        if (conceptPath(source.url, locales) !== conceptPath(defaultTarget.url, locales)) { xDefault.wrongConceptPath++; continue; }
+        if (samePageUrl(source.url) !== samePageUrl(defaultTarget.url) && hasSameVisibleCopy(source, defaultTarget)) { xDefault.untranslatedContentMatch++; continue; }
+        xDefault.verified++;
+        continue;
+      }
       hreflang.links++;
       let href;
       try { href = new URL(link.href, ORIGIN).href; } catch { hreflang.missingTarget++; continue; }
@@ -501,6 +516,14 @@ function audit(root) {
       hreflangNonReciprocal: hreflang.nonReciprocal,
       hreflangWrongConceptPath: hreflang.wrongConceptPath,
       hreflangUntranslatedContentMatches: hreflang.untranslatedContentMatch,
+      xDefaultLinksExamined: xDefault.links,
+      xDefaultVerifiedLinks: xDefault.verified,
+      xDefaultMissingTargets: xDefault.missingTarget,
+      xDefaultNonIndexableTargets: xDefault.nonIndexableTarget,
+      xDefaultNonCanonicalTargets: xDefault.nonCanonicalTarget,
+      xDefaultWrongLanguageTargets: xDefault.wrongLanguage,
+      xDefaultWrongConceptPathTargets: xDefault.wrongConceptPath,
+      xDefaultUntranslatedContentMatches: xDefault.untranslatedContentMatch,
       schemaScripts: schemaStats.scripts,
       invalidJsonLd: schemaStats.invalidJson,
       jsonLdMissingContext: schemaStats.missingContext,
@@ -535,6 +558,7 @@ function audit(root) {
       indexablePagesMissingFromSitemap: indexableMissingFromSitemap.slice(0, 300),
       sitemapNonIndexableTargets: sitemapIndexableMismatch.slice(0, 200),
       hreflangIssues: hreflangExamples,
+      xDefaultIssues: xDefaultExamples,
       brokenInternalLinks: brokenLinks,
       calculatorsWithoutRelatedCalculatorLinks: relatedLinksMissing,
       searchIndexMissingFiles: searchIndexMissingFiles.slice(0, 200),
