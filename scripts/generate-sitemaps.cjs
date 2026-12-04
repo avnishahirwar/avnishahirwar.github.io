@@ -68,7 +68,7 @@ function canonicalMatchesFile(file, loc) {
   const filePath = file === 'index.html' ? '/' :
     file.endsWith('/index.html') ? '/' + file.slice(0, -'index.html'.length) : '/' + file;
   const canonicalPath = new URL(loc).pathname;
-  const normalize = value => value.endsWith('index.html')
+  const normalize = value => (value === 'index.html' || value.endsWith('/index.html'))
     ? value.slice(0, -'index.html'.length) : value;
   return normalize(canonicalPath) === normalize(filePath);
 }

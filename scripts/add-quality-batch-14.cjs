@@ -17,7 +17,7 @@ const DOMAIN = {
 };
 
 const tools = [
-  {slug:'subtraction-calculator',replace:true,name:'Subtraction Calculator (Difference, Percent Change and Share)',desc:'Subtract one number from another and see the difference, the size of the gap, the percent change and what the second number is as a share of the first.',domain:'math',section:'basic',
+  {slug:'subtraction-calculator',replace:true,name:'Subtraction Calculator: Difference and % Change',desc:'Subtract one number from another and see the difference, the size of the gap, the percent change and what the second number is as a share of the first.',domain:'math',section:'basic',
    fields:[['a','First number (minuend)','250'],['b','Number to subtract (subtrahend)','85']],
    guard:'isFinite(v.a)&&isFinite(v.b)',guardMsg:'Enter two valid numbers.',
    calc:'v.xdiff=v.a-v.b;v.xabs=Math.abs(v.xdiff);v.xchg=v.a===0?NaN:(v.xdiff-v.a)/Math.abs(v.a)*100;v.xshare=v.a===0?NaN:v.b/v.a*100;v.xrev=v.b-v.a;',
@@ -25,7 +25,7 @@ const tools = [
    rows:[['Difference (first − second)','v.xdiff'],['Size of the gap (always positive)','v.xabs'],['Second number as % of the first','v.xshare'],['Percent change from the first number to the result','v.xchg'],['Reverse difference (second − first)','v.xrev']],
    interpret:'Subtraction is not commutative: 250 − 85 is 165 but 85 − 250 is −165. A negative difference means the second number is larger. The percent figures are undefined when the first number is 0.',
    faq:[['What are the parts of a subtraction?','The minuend is the number you start with, the subtrahend is the number taken away, and the difference is the result.'],['Can the answer be negative?','Yes. If the number being subtracted is larger than the first number, the difference is negative.'],['How do I check a subtraction?','Add the difference back to the subtrahend. You should get the minuend again.'],['How is percent change different from the difference?','The difference is in the same units as your numbers. Percent change compares the amount removed with the starting value.']]},
-  {slug:'retirement-date-calculator',replace:true,name:'Retirement Date Calculator (Year, Years Left and Working Weeks)',desc:'Find the year you retire, how many years, months and working weeks are left, and your age at a chosen retirement age.',domain:'finance',section:'retire',
+  {slug:'retirement-date-calculator',replace:true,name:'Retirement Date Calculator: Year and Years Left',desc:'Find the year you retire, how many years, months and working weeks are left, and your age at a chosen retirement age.',domain:'finance',section:'retire',
    fields:[['age','Your current age (years)','35'],['ret','Planned retirement age (years)','60'],['yr','Current year','2026'],['life','Expected age to plan to (years)','85']],
    guard:'v.age>=0&&v.age<120&&v.ret>v.age&&v.ret<=100&&v.yr>=1900&&v.yr<=2200&&v.life>v.ret&&v.life<=120',guardMsg:'Check that retirement age is above your current age and the planning age is above retirement age.',
    calc:'v.xleft=v.ret-v.age;v.xyear=v.yr+v.xleft;v.xmonths=v.xleft*12;v.xweeks=v.xleft*52;v.xret=v.life-v.ret;v.xpct=v.xleft/(v.xleft+v.xret)*100;',
@@ -41,7 +41,7 @@ const tools = [
    rows:[['Real interest rate, exact (%)','v.xreal'],['Real interest rate, simple approximation (%)','v.xapprox'],['Future value in future (nominal) money','v.xfv'],['Same value in today’s purchasing power','v.xrfv'],['Amount eaten up by inflation','v.xloss']],
    interpret:'A positive real rate means your money grows faster than prices. A negative real rate means you lose buying power even though the balance rises. The simple approximation is close at low rates and drifts at high ones, so use the exact figure for decisions.',
    faq:[['What is the real interest rate?','It is the interest rate after removing inflation, which shows the true growth of your buying power.'],['Why not just subtract inflation?','Subtraction is a good shortcut at low rates, but the exact Fisher formula divides, which is more accurate when rates are high.'],['Can the real rate be negative?','Yes. If inflation is higher than the interest rate, your money loses purchasing power.'],['Which inflation rate should I use?','Use a figure that matches your own spending, such as official CPI for your country or a personal estimate.']]},
-  {slug:'property-price-per-sq-ft-calculator',replace:true,name:'Property Price per Sq Ft Calculator (Also Sq Yard and Sq Metre)',desc:'Work out the price per square foot, square yard and square metre of a flat, plot or house from its total price and area, and compare with a quoted rate.',domain:'finance',section:'property',
+  {slug:'property-price-per-sq-ft-calculator',replace:true,name:'Property Price per Sq Ft Calculator',desc:'Work out the price per square foot, square yard and square metre of a flat, plot or house from its total price and area, and compare with a quoted rate.',domain:'finance',section:'property',
    fields:[['price','Total price of the property','6500000'],['area','Area in square feet','1250'],['quote','Rate you are being quoted (per sq ft)','5600']],
    guard:'v.price>0&&v.area>0&&v.quote>=0',guardMsg:'Enter a price and area above 0.',
    calc:'v.xsqft=v.price/v.area;v.xsqyd=v.xsqft*9;v.xsqm=v.xsqft*10.7639;v.xexp=v.quote*v.area;v.xdiff=v.price-v.xexp;v.xdp=v.quote>0?(v.xsqft-v.quote)/v.quote*100:NaN;',

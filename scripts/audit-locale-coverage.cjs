@@ -57,7 +57,7 @@ function canonicalMatchesFile(file, html) {
     if (url.origin !== 'https://friendlycalculator.in' || url.search || url.hash) return true;
     const filePath = file === 'index.html' ? '/' :
       file.endsWith('/index.html') ? '/' + file.slice(0, -'index.html'.length) : '/' + file;
-    const normalize = value => value.endsWith('index.html')
+    const normalize = value => (value === 'index.html' || value.endsWith('/index.html'))
       ? value.slice(0, -'index.html'.length) : value;
     return normalize(url.pathname) === normalize(filePath);
   } catch {
@@ -81,7 +81,7 @@ function hasHreflang(html, locale, urlPath) {
     if (lang !== locale) return false;
     try {
       const url = new URL(href, 'https://friendlycalculator.in');
-      const actualPath = url.pathname.endsWith('index.html')
+      const actualPath = (url.pathname === '/index.html' || url.pathname.endsWith('/index.html'))
         ? url.pathname.slice(0, -'index.html'.length)
         : url.pathname;
       return url.origin === 'https://friendlycalculator.in' && actualPath === expectedPath;
