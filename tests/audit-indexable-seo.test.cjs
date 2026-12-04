@@ -110,3 +110,16 @@ test('reciprocal hreflang does not certify pages with identical visible English 
   assert.equal(report.totals.hreflangUntranslatedContentMatches, 2);
   assert.equal(report.samples.hreflangIssues.filter(item => item.type === 'untranslated-visible-copy').length, 2);
 });
+
+test('broken-link inventory retains every occurrence beyond the first 500', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-broken-link-inventory-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  write(root, 'index.html', page({
+    lang: 'en', canonical: 'https://friendlycalculator.in/', title: 'Link Inventory',
+    description: 'A page used to verify the complete broken link inventory.', h1: 'Link Inventory',
+    body: Array.from({ length: 501 }, (_, index) => '<a href="/missing-' + index + '.html">Missing link ' + index + '</a>').join('')
+  }));
+  const report = audit(root);
+  assert.equal(report.totals.brokenInternalLinks, 501);
+  assert.equal(report.samples.brokenInternalLinks.length, 501);
+});
