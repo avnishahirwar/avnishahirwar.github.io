@@ -2574,3 +2574,53 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('404 trailing-slash recovery never probes or redirects to an external origin', async () => {
+  const html = fs.readFileSync(path.join(root, '404.html'), 'utf8');
+  const inlineScripts = [...html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g)];
+  assert.ok(inlineScripts.length, '404 fallback script must exist');
+  const script = inlineScripts[inlineScripts.length - 1][1];
+
+  async function execute(pathname, response) {
+    const redirects = [];
+    const requests = [];
+    const location = {
+      pathname,
+      search: '?source=test',
+      hash: '#section',
+      origin: 'https://friendlycalculator.in',
+      replace: value => redirects.push(value)
+    };
+    const fetch = async (url, options) => {
+      requests.push({ url, options });
+      return response;
+    };
+    vm.runInNewContext(script, { location, fetch, URL });
+    await new Promise(resolve => setImmediate(resolve));
+    return { redirects, requests };
+  }
+
+  const hostilePath = await execute('//evil.example/collect.html/', {
+    ok: true,
+    url: 'https://evil.example/collect.html'
+  });
+  assert.equal(hostilePath.requests.length, 0, 'protocol-relative paths must not be fetched');
+  assert.equal(hostilePath.redirects.length, 0, 'protocol-relative paths must not trigger navigation');
+
+  const externalResponse = await execute('/calculators/example.html/', {
+    ok: true,
+    url: 'https://evil.example/collect.html'
+  });
+  assert.equal(externalResponse.requests.length, 1);
+  assert.equal(externalResponse.requests[0].options.redirect, 'manual', 'HEAD probes must not follow redirects');
+  assert.equal(externalResponse.redirects.length, 0, 'external final URLs must not be trusted');
+
+  const validResponse = await execute('/calculators/example.html/', {
+    ok: true,
+    url: 'https://friendlycalculator.in/calculators/example.html'
+  });
+  assert.equal(validResponse.requests.length, 1);
+  assert.equal(validResponse.requests[0].url, 'https://friendlycalculator.in/calculators/example.html');
+  assert.deepEqual(validResponse.redirects, ['/calculators/example.html?source=test#section']);
+});
