@@ -47,3 +47,13 @@ test('locale sitemap generator preserves the newsroom sitemap in the top-level i
   assert.ok(generator.includes("length !== 6"), 'Generator must validate all six top-level sitemap entries');
   assert.ok(generator.includes("exactly six sitemap entries"), 'Generator error message must match the six-entry contract');
 });
+
+
+const siteDirectoryWorkflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'generate-site-directory.yml'), 'utf8');
+
+test('site directory workflow fetches full Git history for accurate per-page sitemap lastmod', () => {
+  const checkoutCount = (siteDirectoryWorkflow.match(/uses: actions\\/checkout@v4/g) || []).length;
+  const fullHistoryCount = (siteDirectoryWorkflow.match(/fetch-depth:\\s*0/g) || []).length;
+  assert.equal(checkoutCount, 2, 'Expected one checkout in validate and one in generate');
+  assert.equal(fullHistoryCount, checkoutCount, 'Every checkout must fetch full Git history because sitemap lastmod is Git-derived');
+});
