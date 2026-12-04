@@ -24,7 +24,7 @@ test('canonicalizes only untranslated locale copies, removes false hreflang refe
  const frUrl='https://friendlycalculator.in/fr/calculators/'+slug+'.html';
  const h1='AHI Calculator | Apnea-Hypopnea Index';
  const intro='Use the AHI calculator to estimate the displayed result.';
- const alternates='<link rel="alternate" hreflang="hi" href="'+hiUrl+'">';
+ const alternates='<link rel="alternate" hreflang="hi" href="'+hiUrl+'"><link rel="alternate" hreflang="fr" href="'+frUrl+'">';
  write(root,'calculators/'+slug+'.html',page('en',enUrl,h1,intro,alternates));
  write(root,'hi/calculators/'+slug+'.html',page('hi',hiUrl,h1,intro,alternates));
  write(root,'fr/calculators/'+slug+'.html',page('fr',frUrl,'Calculateur AHI','Texte français réellement traduit.'));
