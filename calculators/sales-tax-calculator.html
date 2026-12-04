@@ -11,10 +11,23 @@
 <link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
 <style>
 body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}.fc-wrap{width:min(900px,92%);margin:0 auto;padding:22px 0 44px}.fc-wrap nav{font-size:.9rem;color:#596b7c}.fc-hero{padding:28px 0 8px}.fc-hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.35rem 0}.fc-muted{color:#596b7c}.fc-content,.panel{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:18px 0}.panel h2{margin-top:0}.btn{background:#174f82;color:#fff;padding:12px 18px;border-radius:8px;font-weight:700}.fc-content h2{font-size:1.25rem}@media(max-width:600px){.fc-content,.panel{padding:16px}}
+
+.sales-tax-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:12px 0}
+.sales-tax-field{display:grid;gap:6px;font-weight:650}
+.sales-tax-field input,.sales-tax-field select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #aeb9c4;border-radius:8px;font:inherit;background:#fff;color:#172638}
+.sales-tax-error{color:#a21b1b;font-weight:700;min-height:1.4em}
+.sales-tax-result{background:#edf3f7;padding:16px;border-radius:10px;margin-top:14px}
+.sales-tax-result .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:0}
+.sales-tax-result .results-grid>div{background:#fff;border:1px solid #dce4eb;border-radius:8px;padding:12px}
+.sales-tax-result dt{font-size:.9rem;color:#536579}
+.sales-tax-result dd{font-size:1.2rem;font-weight:800;margin:4px 0 0}
+.sales-tax-result .total{border:2px solid #294d6d}
+@media(max-width:600px){.sales-tax-fields{grid-template-columns:1fr}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sales Tax Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/sales-tax-calculator.html","description":"Add sales tax to a price or work backward from a tax-inclusive total. Enter the rate for your state or city to see tax amount and final price, with formulas."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"All Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},{"@type":"ListItem","position":3,"name":"Sales Tax Calculator","item":"https://friendlycalculator.in/calculators/sales-tax-calculator.html"}]}</script>
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="website">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:title" content="Sales Tax Calculator – Price with Tax and Pre-Tax Price">
 <meta name="twitter:description" content="Add sales tax to a price or work backward from a tax-inclusive total. Enter the rate for your state or city to see tax amount and final price, with formulas.">
 <meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
@@ -23,11 +36,46 @@ body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-sy
 
 <link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/sales-tax-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/sales-tax-calculator.html">
-<script type="application/ld+json" id="guide-faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate sales tax?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the pre-tax price by the tax rate as a decimal and add it to the price."}}, {"@type": "Question", "name": "What is 8.25% sales tax on 250?", "acceptedAnswer": {"@type": "Answer", "text": "20.62, so the total is 270.62."}}, {"@type": "Question", "name": "How do I find the price before tax?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the total by 1 plus the rate as a decimal."}}, {"@type": "Question", "name": "Which rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The combined state, county and city rate for where the sale takes place. Check your tax authority."}}]}</script></head>
+<script type="application/ld+json" id="guide-faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate sales tax?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the pre-tax price by the tax rate as a decimal and add it to the price."}}, {"@type": "Question", "name": "What is 8.25% sales tax on 250?", "acceptedAnswer": {"@type": "Answer", "text": "The unrounded tax is 20.625. At two-decimal currency display precision, tax is 20.63 and the total is 270.63."}}, {"@type": "Question", "name": "How do I find the price before tax?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the total by 1 plus the rate as a decimal."}}, {"@type": "Question", "name": "Which rate should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The combined state, county and city rate for where the sale takes place. Check your tax authority."}}]}</script></head>
 <body><main class="fc-wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Sales Tax Calculator</nav>
 <header class="fc-hero"><p class="fc-muted">FRIENDLY CALCULATOR · FREE ONLINE TOOL</p><h1>Sales Tax Calculator</h1><p class="fc-muted">Add sales tax to a price or work backward from a tax-inclusive total. Enter the rate for your state or city to see tax amount and final price, with formulas. Enter your own values to see an estimate and review the calculation assumptions.</p></header>
+
+<section class="panel" id="sales-tax-calculator">
+  <h2>Calculate sales tax</h2>
+  <form id="sales-tax-form" novalidate>
+    <div class="sales-tax-fields">
+      <label class="sales-tax-field">Calculation
+        <select id="sales-tax-mode" name="mode">
+          <option value="add" selected>Add tax to a pre-tax price</option>
+          <option value="extract">Find the pre-tax price from a tax-inclusive total</option>
+        </select>
+      </label>
+      <label class="sales-tax-field"><span id="sales-tax-amount-label">Pre-tax price</span>
+        <input id="sales-tax-amount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" value="250" required>
+      </label>
+      <label class="sales-tax-field">Sales-tax rate (%)
+        <input id="sales-tax-rate" name="rate" type="number" min="0" max="100" step="0.001" inputmode="decimal" value="8.25" required>
+      </label>
+      <label class="sales-tax-field">Display currency
+        <select id="sales-tax-currency" name="currency">
+          <option value="USD" selected>USD — US Dollar</option>
+          <option value="INR">INR — Indian Rupee</option>
+          <option value="GBP">GBP — Pound Sterling</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn" type="submit">Calculate sales tax</button>
+    <p id="sales-tax-error" class="sales-tax-error" role="alert"></p>
+    <div id="sales-tax-result" class="sales-tax-result" aria-live="polite">Enter an amount and rate, then select Calculate sales tax.</div>
+  </form>
+  <p class="fc-muted">Enter the applicable rate yourself. This tool does not detect your location or look up state, county, city or product-specific tax rules. Changing the display currency changes formatting only; it does not convert the entered amount.</p>
+</section>
+
 <section class="fc-content"><h2>How to use this calculator</h2><p>Enter the requested values and select Calculate. Results are computed in your browser from the values you provide. Check the assumptions and verify important financial decisions with the relevant official source or qualified professional.</p><p><strong>Important:</strong> This tool provides an estimate for educational and planning purposes. It does not guarantee a lender's offer, tax treatment, market return or professional assessment.</p></section>
-<section class="fc-content"><h2>Formula and methodology</h2><p>The calculator displays the formula-based result using the inputs shown above. Values are rounded for display; intermediate calculations retain decimal precision where practical.</p></section>
+<section class="fc-content"><h2>Formula and methodology</h2><p>Sales tax = pre-tax price × rate ÷ 100. Total after tax = pre-tax price + sales tax. To find a pre-tax price from a tax-inclusive total, divide the total by (1 + rate ÷ 100). Calculations retain unrounded precision; the selected currency formatter rounds amounts for display. Tax rounding rules can vary by jurisdiction.</p></section>
 <section class="fc-content"><h2>Frequently asked questions</h2><details><summary>Are the results guaranteed?</summary><p>No. Results are estimates based on the values and assumptions entered. Actual terms, charges and outcomes may differ.</p></details><details><summary>Are my values sent to a server?</summary><p>The calculation runs in your browser. Do not enter personal account numbers, passwords or other sensitive information.</p></details></section>
 <!--fc-guide:start--><section id="fc-guide" style="background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:18px 0"><h2>Sales tax: formula, example and common mistakes</h2><h3>Formula</h3><p>Sales tax = price × rate ÷ 100, and total = price + sales tax. To find the pre-tax price from a tax-inclusive total: price = total ÷ (1 + rate ÷ 100).</p><h3>Worked example</h3><p>An item priced at 250.00 with an 8.25% sales tax rate has tax of 20.63, so the total is 270.63. Working backwards, a total of 270.63 at the same rate corresponds to a pre-tax price of 250.00.</p><h3>Inputs explained</h3><ul><li><strong>Price:</strong> the pre-tax price of the item or service.</li><li><strong>Tax rate (%):</strong> combine state, county and city rates if your location charges more than one; rates and taxable items vary by place.</li></ul><h3>Common mistakes</h3><ul><li>Using only the state rate when local rates also apply.</li><li>Assuming every item is taxable; groceries, medicine or services may be exempt in some places.</li><li>Applying the rate to a discounted price when the rules tax the original price.</li></ul><h3>Frequently asked questions</h3><details><summary>How do I calculate sales tax?</summary><p>Multiply the price by the rate as a decimal, for example 0.0825 for 8.25%, and add the result to the price.</p></details><details><summary>Is sales tax the same everywhere?</summary><p>No. Rates, exemptions and rules differ by state, county and city, and by country.</p></details><details><summary>Does this tool look up my local rate?</summary><p>No. Enter the rate you want to use and confirm it with the relevant tax authority.</p></details><h3>Related calculators</h3><p><a href="/calculators/vat-calculator.html">Vat Calculator</a> · <a href="/calculators/gst-calculator.html">Gst Calculator</a> · <a href="/calculators/tip-calculator.html">Tip Calculator</a> · <a href="/calculators/percentage-calculator.html">Percentage Calculator</a></p><p style="color:#596b7c;font-size:.9rem">Educational estimate only; not financial, tax or legal advice. Verify rates and rules with the relevant lender, tax authority or plan provider.</p></section><!--fc-guide:end--><section class="content" id="related-calculators"><h2>Related calculators</h2><p>More free tools from the Tax, Salary &amp; Payroll collection:</p><ul><li><a href="/calculators/uk-stamp-duty-land-tax-calculator.html">UK Stamp Duty Land Tax Calculator</a></li><li><a href="/calculators/advance-tax-calculator.html">Advance Tax Planner</a></li><li><a href="/calculators/capital-gains-tax-calculator.html">Capital Gains Tax Estimator</a></li><li><a href="/calculators/freelancer-tax-calculator.html">Freelancer Tax Estimator</a></li><li><a href="/calculators/gst-input-tax-credit-calculator.html">GST Input Tax Credit Calculator</a></li><li><a href="/calculators/income-tax-calculator.html">Income Tax Calculator India for Tax Year 2026–27</a></li></ul><p><a href="/calculator/site-directory.html">Browse all calculators</a></p></section>
 
@@ -39,14 +87,14 @@ body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-sy
 <p>Sales tax is added at the point of sale as a percentage of the pre-tax price. <code>Tax = Price × Rate ÷ 100</code> and <code>Total = Price + Tax</code>. To work backward from a total, <code>Price = Total ÷ (1 + Rate ÷ 100)</code>.</p>
 <p>In the United States the combined rate is the state rate plus any county or city rates, so it varies by address. Enter the combined rate for the place of sale.</p>
 <h3>Worked example</h3>
-<p>A 250 item at 8.25% tax: tax = 20.62, total = 270.62. Working backward from a total of 270.62, the pre-tax price is 270.62 ÷ 1.0825 = 250.00.</p>
+<p>A 250.00 purchase at 8.25% tax produces an unrounded tax amount of 20.625. Displayed to two decimal places, tax is 20.63 and the total is 270.63. The calculation retains the unrounded amount before display formatting.</p>
 <h3>Common mistakes</h3>
 <ul><li>Using only the state rate and forgetting local add-ons.</li><li>Assuming every item is taxable. Groceries, clothing or medicine are exempt in some places.</li><li>Subtracting the tax percentage from a total instead of dividing.</li></ul>
 <h3>Frequently asked questions</h3>
 <details><summary>How do I calculate sales tax?</summary><p>Multiply the pre-tax price by the tax rate as a decimal and add it to the price.</p></details>
-<details><summary>What is 8.25% sales tax on 250?</summary><p>20.62, so the total is 270.62.</p></details>
+<details><summary>What is 8.25% sales tax on 250?</summary><p>The unrounded tax is 20.625. At two-decimal currency display precision, tax is 20.63 and the total is 270.63.</p></details>
 <details><summary>How do I find the price before tax?</summary><p>Divide the total by 1 plus the rate as a decimal.</p></details>
 <details><summary>Which rate should I enter?</summary><p>The combined state, county and city rate for where the sale takes place. Check your tax authority.</p></details>
 <p class="muted">Results are estimates for planning, not financial, tax or legal advice. Verify rules and rates with the lender, employer or official source before deciding.</p>
 </section>
-</main><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script></body></html>
+</main><script src="/assets/sales-tax-calculator.js" defer></script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script></body></html>
