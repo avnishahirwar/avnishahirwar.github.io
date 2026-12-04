@@ -1,0 +1,41 @@
+name: One-time verified locale-alias and sitemap repair
+
+on:
+  push:
+    branches: [audit/mobile-accessibility-and-seo-2026-12-04]
+    paths:
+      - ".github/workflows/repair-verified-locale-aliases.yml"
+      - "scripts/repair-verified-locale-aliases.cjs"
+      - "tests/repair-verified-locale-aliases.test.cjs"
+permissions:
+  contents: write
+concurrency:
+  group: friendly-calculator-locale-alias-repair
+  cancel-in-progress: false
+jobs:
+  repair-verified-aliases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/mobile-accessibility-and-seo-2026-12-04
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check repair script and safety tests
+        run: node --check scripts/repair-verified-locale-aliases.cjs && node --test tests/repair-verified-locale-aliases.test.cjs
+      - name: Apply only evidenced locale-alias and broken-link repairs
+        run: node scripts/repair-verified-locale-aliases.cjs --write
+      - name: Commit only HTML metadata and sitemap updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' 'sitemap*.xml'
+          if ! git diff --cached --quiet; then
+            git commit -m "seo: canonicalize untranslated locale calculator aliases [skip ci]"
+            git push origin HEAD:audit/mobile-accessibility-and-seo-2026-12-04
+          else
+            echo "No qualifying locale aliases or sitemap entries needed repair."
+          fi
