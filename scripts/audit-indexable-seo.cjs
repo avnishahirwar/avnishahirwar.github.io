@@ -489,7 +489,7 @@ function audit(root) {
       sitemapOverlapsAcrossFiles: sitemapOverlapsAcrossFiles.length,
       sitemapMissingFiles: sitemapMissingFiles.length,
       indexablePagesMissingFromSitemap: indexableMissingFromSitemap.length,
-      sitemapNonIndexableTargets: sitemapIndexableMismatch.length,
+      sitemapNonIndexableTargets: sitemapIndexableMismatch.filter(item => item.reason === 'noindex' || item.reason === 'canonical-alias').length,
       sitemapNonCanonicalTargets: sitemapIndexableMismatch.filter(item => item.reason === 'non-canonical-url').length,
       hreflangLinksExamined: hreflang.links,
       hreflangVerifiedReciprocalLinks: hreflang.verifiedReciprocal,
