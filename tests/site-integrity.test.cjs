@@ -378,7 +378,11 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const brandImageTag = '<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>';
+  assert.equal(sitemap.split(brandImageTag).length - 1, 3, 'the root sitemap includes only the three English/public root pages');
+  assert.ok(hindiSitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  assert.equal(hindiSitemap.split(brandImageTag).length - 1, 1, 'the Hindi homepage brand image belongs in its locale sitemap');
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
@@ -2558,19 +2562,18 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics load only through the canonical-host-gated shared GTM shell', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+  const hostGate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const analyticsGate = "if(isProductionAnalyticsHost&&!/(^|\\/)(?:privacy|privacy-policy|cookies)\\.html$/.test(location.pathname)){";
+  assert.ok(shell.includes(hostGate), 'shared shell must allow only the canonical Friendly Calculator hosts');
+  assert.ok(shell.includes(analyticsGate), 'shared shell must keep analytics off privacy and consent-review pages');
+  assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB'"), 'shared shell must load the single configured GTM container');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /<script src="\\/assets\\/site-shell\\.js[^"]*" defer><\\/script>/, name + ' must use the shared analytics-gated shell');
+    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-[A-Z0-9]+/, name + ' must not add a duplicate direct GA4 loader');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(salary, /gtag\\('event','calculator_used'/, 'salary calculator may emit its non-sensitive engagement event through the shared gtag adapter');
 });
