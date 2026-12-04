@@ -76,22 +76,89 @@ def run_audit(root: str | Path) -> dict:
     missing_local_pages: list[tuple[str, str]] = []
     duplicate_urls: list[tuple[str, str]] = []
 
-    for sitemap_path in sitemap_files:
+    # Follow sitemap indexes recursively. Root-level globbing alone can miss
+    # nested locale sitemap files referenced only by an index.
+    sitemap_queue = list(sitemap_files)
+    visited_sitemaps: set[Path] = set()
+
+    while sitemap_queue:
+        sitemap_path = sitemap_queue.pop(0).resolve()
+        if sitemap_path in visited_sitemaps:
+            continue
+        visited_sitemaps.add(sitemap_path)
+
+        try:
+            sitemap_path.relative_to(root)
+        except ValueError:
+            _add(findings, "warning", "sitemap_path_outside_root",
+                 f"Referenced sitemap resolves outside the repository: {sitemap_path}")
+            continue
+
+        if not sitemap_path.is_file():
+            _add(findings, "warning", "sitemap_child_file_missing",
+                 f"Referenced sitemap file does not exist: {sitemap_path}")
+            continue
+
         try:
             tree = ET.parse(sitemap_path)
         except (ET.ParseError, OSError) as exc:
             _add(findings, "error", "sitemap_xml_invalid",
-                 f"Could not parse sitemap XML: {exc}", sitemap_path.name)
+                 f"Could not parse sitemap XML: {exc}", str(sitemap_path.relative_to(root)))
             continue
 
         parsed_files += 1
-        root_tag = _local_name(tree.getroot().tag)
+        root_element = tree.getroot()
+        root_tag = _local_name(root_element.tag)
+
+        if root_tag == "sitemapindex":
+            for element in root_element:
+                if _local_name(element.tag) != "sitemap":
+                    continue
+                loc = next((child.text.strip() for child in element
+                            if _local_name(child.tag) == "loc" and child.text), None)
+                if not loc:
+                    _add(findings, "warning", "sitemap_child_location_missing",
+                         "Sitemap index entry has no loc URL.",
+                         str(sitemap_path.relative_to(root)))
+                    continue
+
+                parsed = urlparse(loc)
+                if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                    _add(findings, "warning", "sitemap_child_url_not_absolute",
+                         f"Child sitemap location is not an absolute HTTP(S) URL: {loc}",
+                         str(sitemap_path.relative_to(root)))
+                    continue
+                if parsed.hostname not in {EXPECTED_HOST, "www." + EXPECTED_HOST}:
+                    _add(findings, "warning", "sitemap_child_host_mismatch",
+                         f"Child sitemap uses an unexpected host: {loc}",
+                         str(sitemap_path.relative_to(root)))
+                    continue
+
+                relative_path = unquote(parsed.path or "").lstrip("/")
+                if not relative_path:
+                    _add(findings, "warning", "sitemap_child_path_missing",
+                         f"Child sitemap URL has no repository path: {loc}",
+                         str(sitemap_path.relative_to(root)))
+                    continue
+                child_path = (root / relative_path).resolve()
+                try:
+                    child_path.relative_to(root)
+                except ValueError:
+                    _add(findings, "warning", "sitemap_path_outside_root",
+                         f"Referenced sitemap escapes the repository: {loc}",
+                         str(sitemap_path.relative_to(root)))
+                    continue
+                sitemap_queue.append(child_path)
+            continue
+
         if root_tag != "urlset":
-            # Sitemap indexes contain child sitemap references, not page URLs.
+            _add(findings, "warning", "sitemap_root_unsupported",
+                 f"Unsupported sitemap root element: {root_tag}",
+                 str(sitemap_path.relative_to(root)))
             continue
 
         urls = []
-        for element in tree.getroot():
+        for element in root_element:
             if _local_name(element.tag) != "url":
                 continue
             loc = next((child.text.strip() for child in element
@@ -103,29 +170,29 @@ def run_audit(root: str | Path) -> dict:
         counts = Counter(urls)
         for url, count in counts.items():
             if count > 1:
-                duplicate_urls.append((sitemap_path.name, url))
+                duplicate_urls.append((str(sitemap_path.relative_to(root)), url))
                 _add(findings, "warning", "duplicate_sitemap_url",
                      f"URL appears {count} times in one sitemap: {url}",
-                     sitemap_path.name)
+                     str(sitemap_path.relative_to(root)))
 
         for url in urls:
             parsed = urlparse(url)
             if parsed.scheme not in {"http", "https"} or not parsed.netloc:
                 _add(findings, "warning", "sitemap_url_not_absolute",
                      f"Sitemap location is not an absolute HTTP(S) URL: {url}",
-                     sitemap_path.name)
+                     str(sitemap_path.relative_to(root)))
                 continue
             if parsed.hostname not in {EXPECTED_HOST, "www." + EXPECTED_HOST}:
                 _add(findings, "warning", "sitemap_host_mismatch",
                      f"Sitemap URL uses an unexpected host: {url}",
-                     sitemap_path.name)
+                     str(sitemap_path.relative_to(root)))
                 continue
             local_page = _resolve_local_html(root, url)
             if local_page is not None and not local_page.is_file():
-                missing_local_pages.append((sitemap_path.name, url))
+                missing_local_pages.append((str(sitemap_path.relative_to(root)), url))
                 _add(findings, "warning", "sitemap_page_file_missing",
                      f"HTML URL has no matching repository file: {url}",
-                     sitemap_path.name)
+                     str(sitemap_path.relative_to(root)))
 
     errors = sum(item["severity"] == "error" for item in findings)
     warnings = sum(item["severity"] == "warning" for item in findings)
@@ -136,6 +203,7 @@ def run_audit(root: str | Path) -> dict:
         "summary": {
             "sitemap_files_found": len(sitemap_files),
             "sitemap_files_parsed": parsed_files,
+            "sitemap_files_discovered": len(visited_sitemaps),
             "page_urls_scanned": url_count,
             "duplicate_urls_within_sitemap": len(duplicate_urls),
             "missing_local_html_routes": len(missing_local_pages),
