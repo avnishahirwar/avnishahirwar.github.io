@@ -2,5 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://friendlycalculator.in/$1",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "^avnishahirwar-.*-avnis\\.vercel\\.app$"
+        }
+      ]
+    }
+  ]
 }
