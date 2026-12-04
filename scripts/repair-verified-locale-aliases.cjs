@@ -147,7 +147,7 @@ function filterReciprocalAlternates(root, htmlFiles, changedFiles, locales, stat
       alternates: alternateLinks(html)
     };
     infos.set(relative, info);
-    if (canonical && !byCanonical.has(canonical)) byCanonical.set(canonical, info);
+    if (canonical && (!byCanonical.has(canonical) || (info.eligible && !byCanonical.get(canonical).eligible))) byCanonical.set(canonical, info);
   }
 
   for (const info of infos.values()) {
