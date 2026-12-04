@@ -19,6 +19,13 @@
       "LICENSE",
       "CNAME",
       "OneSignalSDK-v16-ServiceWorker.zip"
+    ],
+    "redirects": [
+      {
+        "source": "/:path*",
+        "destination": "https://friendlycalculator.in/:path",
+        "type": 301
+      }
     ]
   }
 }
