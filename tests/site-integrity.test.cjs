@@ -58,6 +58,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
   function injectedScripts(hostname) {
     const inserted = [];
     const document = {
+      documentElement: { dataset: { fcEnableAutoAds: 'true' } },
       querySelector: () => null,
       createElement: tag => ({ tagName: tag.toUpperCase() }),
       head: { appendChild: script => inserted.push(script) }
@@ -1355,7 +1356,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v17/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
