@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
-  "generatedAt": "4 Dec 2026, 7:24:15 am IST",
+  "generatedAt": "4 Dec 2026, 8:07:16 am IST",
   "site": "https://friendlycalculator.in",
-  "mainSitemapUrls": 47491,
+  "mainSitemapUrls": 1905,
   "localeSitemapCount": 49,
   "localeSitemapUrls": 47541,
   "localeCounts": {
@@ -60,7 +60,7 @@
   "rssItems": 50,
   "localeCoverageReport": "reports/daily-site/locale-coverage-2026-12-04.md",
   "seoAudit": {
-    "sitemapUrlEntries": 95058,
+    "sitemapUrlEntries": 49472,
     "uniqueSitemapPaths": 47547,
     "rootCalculatorUrlEntries": 1441,
     "rootCalculatorUrls": 723,

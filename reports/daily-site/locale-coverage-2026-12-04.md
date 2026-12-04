@@ -1,6 +1,6 @@
 # Locale page coverage audit
 
-Generated: 2026-12-04T01:54:01.031Z
+Generated: 2026-12-04T02:37:04.608Z
 
 Public indexable English/root HTML pages: **960**. Total HTML files: **57194**. Excluded noindex pages: **9497**. Excluded canonical aliases: **5**.
 

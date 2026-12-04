@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T01:54:01.548Z",
+  "generatedAt": "2026-12-04T02:37:05.119Z",
   "scope": "Read-only audit of sitemap URLs, unique root calculator files, canonical tags, titles, H1s and _redirects rules.",
   "totals": {
-    "sitemapUrlEntries": 95058,
+    "sitemapUrlEntries": 49472,
     "uniqueSitemapPaths": 47547,
     "rootCalculatorUrlEntries": 1441,
     "rootCalculatorUrls": 723,
