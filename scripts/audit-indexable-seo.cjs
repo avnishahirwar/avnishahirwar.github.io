@@ -272,14 +272,14 @@ function audit(root) {
       if (link.lang === 'x-default') {
         xDefault.links++;
         let defaultHref;
-        try { defaultHref = new URL(link.href, ORIGIN).href; } catch { xDefault.missingTarget++; continue; }
+        try { defaultHref = new URL(link.href, ORIGIN).href; } catch { xDefault.missingTarget++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'missing-target',source:source.path,href:link.href}); continue; }
         const defaultTarget = allUrlMap.get(samePageUrl(defaultHref));
-        if (!defaultTarget) { xDefault.missingTarget++; continue; }
-        if (defaultTarget.noindex || !defaultTarget.selfCanonical || defaultTarget.redirectOnly) { xDefault.nonIndexableTarget++; continue; }
-        if (defaultTarget.canonical.url && defaultHref !== defaultTarget.canonical.url) { xDefault.nonCanonicalTarget++; continue; }
-        if (!defaultTarget.lang.toLowerCase().startsWith('en')) { xDefault.wrongLanguage++; continue; }
-        if (conceptPath(source.url, locales) !== conceptPath(defaultTarget.url, locales)) { xDefault.wrongConceptPath++; continue; }
-        if (samePageUrl(source.url) !== samePageUrl(defaultTarget.url) && hasSameVisibleCopy(source, defaultTarget)) { xDefault.untranslatedContentMatch++; continue; }
+        if (!defaultTarget) { xDefault.missingTarget++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'missing-target',source:source.path,href:defaultHref}); continue; }
+        if (defaultTarget.noindex || !defaultTarget.selfCanonical || defaultTarget.redirectOnly) { xDefault.nonIndexableTarget++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'non-indexable-target',source:source.path,target:defaultTarget.path,href:defaultHref}); continue; }
+        if (defaultTarget.canonical.url && defaultHref !== defaultTarget.canonical.url) { xDefault.nonCanonicalTarget++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'non-canonical-target',source:source.path,target:defaultTarget.path,href:defaultHref,canonical:defaultTarget.canonical.url}); continue; }
+        if (!defaultTarget.lang.toLowerCase().startsWith('en')) { xDefault.wrongLanguage++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'wrong-language',source:source.path,target:defaultTarget.path,lang:defaultTarget.lang,href:defaultHref}); continue; }
+        if (conceptPath(source.url, locales) !== conceptPath(defaultTarget.url, locales)) { xDefault.wrongConceptPath++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'wrong-concept-path',source:source.path,target:defaultTarget.path,href:defaultHref}); continue; }
+        if (samePageUrl(source.url) !== samePageUrl(defaultTarget.url) && hasSameVisibleCopy(source, defaultTarget)) { xDefault.untranslatedContentMatch++; if (xDefaultExamples.length < 200) xDefaultExamples.push({type:'untranslated-visible-copy',source:source.path,target:defaultTarget.path,href:defaultHref}); continue; }
         xDefault.verified++;
         continue;
       }
