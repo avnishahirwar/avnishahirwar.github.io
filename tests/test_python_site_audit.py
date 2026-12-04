@@ -43,6 +43,52 @@ class StaticSiteAuditTests(unittest.TestCase):
             self.assertEqual(result["summary"]["missing_local_html_routes"], 0)
 
 
+
+
+    def test_html_metadata_inventory_counts_indexable_noindex_and_sitemap_pages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_site(root)
+            (root / "index.html").write_text(
+                '<!doctype html><html><head><title>Home</title>'
+                '<meta name="description" content="Homepage description">'
+                '<meta name="robots" content="index,follow">'
+                '<link rel="canonical" href="https://friendlycalculator.in/">'
+                '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">'
+                '</head><body><h1>Home</h1>'
+                '<script type="application/ld+json">{"@type":"WebPage"}</script></body></html>',
+                encoding="utf-8",
+            )
+            (root / "calculators" / "sample.html").write_text(
+                '<!doctype html><html><head><title>Sample calculator</title>'
+                '<meta name="description" content="Sample description">'
+                '<meta name="robots" content="index,follow">'
+                '<link rel="canonical" href="https://friendlycalculator.in/calculators/sample.html">'
+                '</head><body><h1>Sample</h1></body></html>',
+                encoding="utf-8",
+            )
+            (root / "draft.html").write_text(
+                '<!doctype html><html><head><title>Draft</title>'
+                '<meta name="robots" content="noindex,follow">'
+                '</head><body><h1>Draft</h1></body></html>',
+                encoding="utf-8",
+            )
+
+            result = run_audit(root)
+            inventory = result["summary"]["html_inventory"]
+            self.assertEqual(inventory["html_files_scanned"], 3)
+            self.assertEqual(inventory["eligible_public_html_files"], 2)
+            self.assertEqual(inventory["noindex_or_excluded_html_files"], 1)
+            self.assertEqual(inventory["pages_with_title"], 2)
+            self.assertEqual(inventory["pages_missing_title"], 0)
+            self.assertEqual(inventory["pages_with_description"], 2)
+            self.assertEqual(inventory["pages_with_canonical"], 2)
+            self.assertEqual(inventory["pages_with_h1"], 2)
+            self.assertEqual(inventory["pages_with_jsonld"], 1)
+            self.assertEqual(inventory["pages_with_hreflang"], 1)
+            self.assertEqual(inventory["indexable_pages_in_sitemap"], 2)
+            self.assertEqual(inventory["indexable_pages_missing_from_sitemap"], 0)
+
     def test_nested_sitemap_index_is_followed(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
