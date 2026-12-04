@@ -106,6 +106,18 @@ export async function onRequest(context) {
   const hostname = url.hostname.toLowerCase();
   const isPagesHost = hostname === PREVIEW_ROOT || hostname.endsWith(PREVIEW_SUFFIX);
 
+  // Normalize only the legacy Founder URL with a trailing slash to its
+  // canonical .html URL. Keep the query string and leave every other route alone.
+  if (
+    hostname === 'friendlycalculator.in'
+    && url.pathname === '/calculator/founder.html/'
+    && ['GET', 'HEAD'].includes(request.method)
+  ) {
+    const destination = new URL(url.toString());
+    destination.pathname = '/calculator/founder.html';
+    return Response.redirect(destination.toString(), 301);
+  }
+
   // Google supplies this token only after the MCP endpoint URL is entered
   // in Connected Console. Never fabricate a token or redirect this path.
   if (isPagesHost && url.pathname === '/.well-known/google-connected-apps') {
