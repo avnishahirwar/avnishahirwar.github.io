@@ -67,7 +67,13 @@ function canonicalMatchesFile(file, html) {
 
 function localePrefix(file, localeSet) {
   const first = file.split('/')[0];
+  if (first === 'uk-UA' && localeSet.has('uk')) return 'uk';
   return localeSet.has(first) ? first : null;
+}
+
+function localeRelativePath(file, locale) {
+  const prefix = file.startsWith('uk-UA/') && locale === 'uk' ? 'uk-UA/' : locale + '/';
+  return file.startsWith(prefix) ? file.slice(prefix.length) : file;
 }
 
 function hasHreflang(html, locale, urlPath) {
@@ -108,7 +114,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       const lang = page.html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
       return prefix === locale && (!lang || lang.split('-')[0] === locale);
     });
-    const presentPaths = new Set(present.map(page => page.file.slice(locale.length + 1)));
+    const presentPaths = new Set(present.map(page => localeRelativePath(page.file, locale)));
     const missing = englishPages.filter(page => !presentPaths.has(page.file));
     let missingLangCount = 0;
     let missingSiteShellCount = 0;
@@ -118,7 +124,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       const lang = page.html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
       if (lang !== locale.toLowerCase()) missingLangCount++;
       if (!/\/assets\/site-shell\.js(?:[?#"'])/i.test(page.html)) missingSiteShellCount++;
-      const englishPath = page.file.slice(locale.length + 1);
+      const englishPath = localeRelativePath(page.file, locale);
       if (!hasHreflang(page.html, 'en', englishPath)) missingHreflangCount++;
     }
 

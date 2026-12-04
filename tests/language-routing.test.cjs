@@ -21,6 +21,29 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('language switching strips every configured locale prefix before routing to another language', () => {
+  assert.match(shell, /const localePathPrefixes=new Set\(Object\.entries\(localeHome\)/);
+  assert.match(shell, /const stripLocalePrefix=pathname=>/);
+  assert.match(shell, /const normalizedPath=currentLocale==='en'\?p:stripLocalePrefix\(p\)/);
+  assert.match(shell, /const englishPath=currentLocale==='en'\?p:stripLocalePrefix\(p\)/);
+  const catalogue = require('../config/language-catalogue.json');
+  for (const locale of catalogue.locales.filter(item => item.code !== 'en')) {
+    if (locale.code === 'uk') {
+      assert.ok(shell.includes("uk:'/uk-UA/index.html'"), 'Missing dedicated Ukrainian homepage route');
+    } else {
+      assert.ok(shell.includes(locale.code + ":'/" + locale.code + "/index.html'"), 'Missing locale homepage route: ' + locale.code);
+    }
+  }
+});
+
+test('Ukrainian calculator routes under /uk/ remain locale paths while /uk/ home remains en-GB', () => {
+  assert.ok(shell.includes("const isUkrainianCalculatorRoute=match&&match[1]==='uk'&&currentDocumentLocale==='uk'"));
+  const mainSitemap = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  const localeSitemap = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
+  assert.ok(mainSitemap.includes("if (first === 'uk' && String(entry.lang).toLowerCase().split('-')[0] !== 'uk') return 'en'"));
+  assert.ok(localeSitemap.includes("file === 'uk/index.html' && /<html\\b[^>]*\\blang\\s*=\\s*[\"']en-GB[\"']/i.test(html)"));
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
@@ -158,20 +181,29 @@ test('Marathi homepage is configured with a self-canonical route and reciprocal 
 });
 
 
-test('homepage hreflang clusters include published language homepages and exclude the UK market hub', () => {
+test('homepage hreflang clusters include published language homepages and preserve the separate UK market hub', () => {
   const catalogue = require('../config/language-catalogue.json');
   const locales = catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk');
-  const pages = ['index.html', ...locales.map(locale => locale + '/index.html')];
-  for (const file of pages) {
+  for (const locale of locales) {
+    const file = locale + '/index.html';
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    for (const locale of ['en', ...locales, 'x-default']) {
-      assert.match(html, new RegExp('hreflang="' + locale + '"'), file + ' missing ' + locale + ' alternate');
+    for (const alternate of ['en', ...locales, 'x-default']) {
+      assert.match(html, new RegExp('hreflang="' + alternate + '"'), file + ' missing ' + alternate + ' alternate');
     }
-    assert.doesNotMatch(html, /hreflang="(?:uk|en-GB)"/);
+    assert.match(html, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk-UA\//, file + ' must point Ukrainian hreflang to the dedicated locale homepage');
+    assert.doesNotMatch(html, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk\//, file + ' must not point Ukrainian hreflang to the English-GB market hub');
   }
+  const englishHome = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(englishHome, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk-UA\//);
+  const ukrainianHome = fs.readFileSync(path.join(__dirname, '..', 'uk-UA', 'index.html'), 'utf8');
+  assert.match(ukrainianHome, /<html lang="uk">/);
+  assert.match(ukrainianHome, /rel="canonical" href="https:\/\/friendlycalculator\.in\/uk-UA\//);
+  assert.match(ukrainianHome, /hreflang="uk" href="https:\/\/friendlycalculator\.in\/uk-UA\//);
+  assert.match(ukrainianHome, /hreflang="en" href="https:\/\/friendlycalculator\.in\//);
+  assert.match(ukrainianHome, /hreflang="x-default" href="https:\/\/friendlycalculator\.in\//);
   const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
   assert.match(ukHub, /<html lang="en-GB">/);
-  assert.equal((ukHub.match(/rel="alternate"/g) || []).length, 0, 'UK market hub must not claim unrelated locale alternates');
+  assert.doesNotMatch(ukHub, /hreflang="uk"/, 'UK market hub must not be labeled as Ukrainian');
 });
 
 
@@ -193,8 +225,8 @@ test('language directory reflects the 50-language catalogue without claiming 33 
   assert.match(page, /Configured language options \(50\)/);
   assert.doesNotMatch(page, /Planned language editions|33\s+(?:planned|coming soon)/i);
   assert.equal((page.match(/class="card"/g) || []).length, 50);
-  assert.equal((page.match(/class="status-live"/g) || []).length, 49);
-  assert.equal((page.match(/class="status-configured"/g) || []).length, 1);
+  assert.equal((page.match(/class="status-live"/g) || []).length, 50);
+  assert.equal((page.match(/class="status-configured"/g) || []).length, 0);
   assert.equal((page.match(/class="status-soon"/g) || []).length, 0);
   assert.equal(page.split('href="/mr/index.html"').length - 1, 1, 'Marathi edition link must appear once only');
   assert.equal(page.split('href="/vi/index.html"').length - 1, 1, 'Vietnamese edition link must appear once only');
@@ -228,6 +260,18 @@ test('Gujarati and Kannada basic calculators are indexable and join the indexabl
 });
 
 
+test('Ukrainian homepage uses a dedicated uk-UA route while /uk/ remains the English-GB market hub', () => {
+  assert.match(shell, /const pathLocale=\(\/\^\\\/uk-UA\\\//);
+  assert.match(shell, /uk:'\/uk-UA\/index\.html'/);
+  assert.match(shell, /uk:\{home:'Головна'/);
+  const ukPage = fs.readFileSync(path.join(__dirname, '..', 'uk-UA', 'index.html'), 'utf8');
+  const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
+  assert.match(ukPage, /<html lang="uk">/);
+  assert.match(ukPage, /hreflang="uk"/);
+  assert.match(ukHub, /<html lang="en-GB">/);
+  assert.doesNotMatch(ukHub, /hreflang="uk"/);
+});
+
 test('language selector is synchronized with the canonical 50-language catalogue', () => {
   const catalogue = require('../config/language-catalogue.json');
   const objectBody = key => {
@@ -249,8 +293,8 @@ test('language selector is synchronized with the canonical 50-language catalogue
   assert.ok(shell.includes("option.disabled=locale.status!=='available'"));
   assert.ok(shell.includes('option.textContent=locale.nativeName'));
   const directory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
-  assert.equal((directory.match(/class="status-live"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'available').length - 1);
-  assert.equal((directory.match(/class="status-configured"/g) || []).length, 1);
+  assert.equal((directory.match(/class="status-live"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'available').length);
+  assert.equal((directory.match(/class="status-configured"/g) || []).length, 0);
   assert.equal((directory.match(/class="status-soon"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'planned').length);
   for (const locale of catalogue.locales) assert.ok(directory.includes(locale.nativeName), 'Language directory is missing ' + locale.code);
 });
@@ -389,7 +433,13 @@ test('sitemap hreflang grouping recognizes every published locale prefix', () =>
   const generator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
   const prefixes = generator.match(/const LANGUAGE_PREFIXES = new Set\(\[([^\]]+)\]\);/);
   assert.ok(prefixes, 'Expected sitemap language-prefix catalogue');
-  const actual = [...prefixes[1].matchAll(/'([a-z]{2,3})'/g)].map(match => match[1]);
+  const actual = [...new Set([...prefixes[1].matchAll(/'([a-z]{2,3}(?:-[A-Z]{2})?)'/g)].map(match => match[1] === 'uk-UA' ? 'uk' : match[1]))];
   const catalogue = require('../config/language-catalogue.json');
-  assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk'));
+  assert.deepEqual(actual, catalogue.locales.map(locale => locale.code).filter(code => code !== 'en'));
+  const localeSitemapGenerator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
+  assert.match(localeSitemapGenerator, /'uk-UA'/, 'Locale sitemap must discover the distinct Ukrainian folder');
+  assert.match(localeSitemapGenerator, /first === 'uk-UA' \? 'uk' : first/, 'Ukrainian folder must publish under the uk sitemap language code');
+  assert.match(generator, /parts\[0\] === 'uk-UA' \? 'uk' : parts\[0\]/, 'Main sitemap must group Ukrainian pages with hreflang=uk');
+  const audit = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'audit-locale-coverage.cjs'), 'utf8');
+  assert.match(audit, /first === 'uk-UA' && localeSet\.has\('uk'\)/, 'Locale audit must recognize the Ukrainian route');
 });

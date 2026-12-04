@@ -23,6 +23,7 @@ test('audit compares equivalent public paths and excludes noindex/private pages'
     write(root, 'hi/duplicate.html', '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/about.html"></head></html>');
     write(root, 'fr/index.html', '<html lang="fr"><head><link rel="canonical" href="https://friendlycalculator.in/fr/"></head><script src="/assets/site-shell.js"></script></html>');
     write(root, 'uk/index.html', '<html lang="en-GB"><head><link rel="canonical" href="https://friendlycalculator.in/uk/"></head><script src="/assets/site-shell.js"></script></html>');
+    write(root, 'uk-UA/index.html', '<html lang="uk"><head><link rel="canonical" href="https://friendlycalculator.in/uk-UA/"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/"></head><script src="/assets/site-shell.js"></script></html>');
     write(root, 'noindex.html', '<html lang="en"><head><meta name="robots" content="noindex"></head></html>');
     write(root, 'admin/private.html');
     const report = auditLocaleCoverage(root, ['hi', 'fr', 'de', 'uk']);
@@ -34,7 +35,11 @@ test('audit compares equivalent public paths and excludes noindex/private pages'
     assert.deepEqual(report.locales.hi.missingPages, ['about.html', 'uk/index.html']);
     assert.equal(report.locales.fr.coveragePercent, 25);
     assert.equal(report.locales.de.coveragePercent, 0);
-    assert.equal(report.locales.uk.translatedPageCount, 0, '/uk/ is an en-GB market page, not a Ukrainian translation');
+    assert.equal(report.locales.uk.translatedPageCount, 1, 'the /uk-UA/ folder is counted as the Ukrainian locale');
+    assert.equal(report.locales.uk.missingCount, 3);
+    assert.equal(report.locales.uk.missingLangCount, 0);
+    assert.equal(report.locales.uk.missingSiteShellCount, 0);
+    assert.equal(report.locales.uk.missingHreflangCount, 0);
     assert.equal(report.locales.hi.missingLangCount, 0);
     assert.equal(report.locales.hi.missingSiteShellCount, 0);
     assert.equal(report.locales.hi.missingHreflangCount, 1);

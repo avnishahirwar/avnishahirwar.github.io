@@ -11,7 +11,7 @@ const ROOT = process.cwd();
 const ORIGIN = 'https://friendlycalculator.in';
 const MAX_URLS = 50000;
 const MAX_BYTES = 50 * 1024 * 1024;
-const LOCALES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
+const LOCALES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','uk','uk-UA','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
 const EXCLUDED_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts', 'extension']);
 const EXCLUDED_FILES = new Set(['404.html', 'offline.html']);
 const EXCLUDED_PATHS = new Set([
@@ -110,8 +110,10 @@ function lastmodFor(file) {
   return loadLastmodMap().get(file) || '';
 }
 
-function localeFor(file) {
+function localeFor(file, html) {
   const first = file.split('/')[0];
+  if (first === 'uk-UA') return 'uk';
+  if (first === 'uk' && file === 'uk/index.html' && /<html\b[^>]*\blang\s*=\s*["']en-GB["']/i.test(html)) return 'en';
   return file.includes('/') && LOCALES.has(first) ? first : 'en';
 }
 
@@ -125,7 +127,7 @@ function build() {
     const loc = canonicalFor(file, html);
     if (!loc || !canonicalMatchesFile(file, loc) || seen.has(loc)) continue;
     seen.add(loc);
-    const locale = localeFor(file);
+    const locale = localeFor(file, html);
     if (!groups.has(locale)) groups.set(locale, []);
     groups.get(locale).push({ loc, lastmod: lastmodFor(file) });
   }
