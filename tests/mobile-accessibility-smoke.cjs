@@ -27,6 +27,30 @@ async function runAxe(page, label) {
   assert.deepEqual(blockers, [], label + ': axe detected serious or critical WCAG violations');
 }
 
+async function testScreenReaderSemantics(page, label) {
+  const missingNames = await page.evaluate(() => {
+    const controls = [...document.querySelectorAll('button,input:not([type="hidden"]),select,textarea')];
+    return controls.filter(element => {
+      const ariaLabel = (element.getAttribute('aria-label') || '').trim();
+      const labelledBy = (element.getAttribute('aria-labelledby') || '').split(/\\s+/)
+        .map(id => document.getElementById(id)?.textContent?.trim() || '').filter(Boolean).join(' ');
+      const nativeLabel = element.labels && [...element.labels].some(item => item.textContent.trim());
+      const visibleText = (element.innerText || element.textContent || '').trim();
+      const imageText = [...element.querySelectorAll('img[alt],svg title')]
+        .map(item => (item.getAttribute('alt') || item.textContent || '').trim()).filter(Boolean).join(' ');
+      const valueText = /^(?:submit|button|reset)$/i.test(element.type || '') ? (element.value || '').trim() : '';
+      const title = (element.getAttribute('title') || '').trim();
+      return !(ariaLabel || labelledBy || nativeLabel || visibleText || imageText || valueText || title);
+    }).map(element => ({
+      tag: element.tagName,
+      type: element.getAttribute('type') || '',
+      id: element.id || '',
+      name: element.getAttribute('name') || ''
+    })).slice(0, 30);
+  });
+  assert.deepEqual(missingNames, [], label + ': controls must expose accessible names to screen readers');
+}
+
 async function testKeyboardFlow(page) {
   const skip = page.locator('a.fc-skip-link');
   await skip.waitFor({ state: 'attached' });
@@ -130,6 +154,7 @@ async function testKeyboardFlow(page) {
     assert.ok(response && response.ok(), 'Homepage must load in WebKit mobile viewport');
     await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 30000 });
     await runAxe(page, 'homepage / WebKit 390x844');
+    await testScreenReaderSemantics(page, 'homepage');
     await testKeyboardFlow(page);
 
     for (const [route, label] of [
@@ -141,6 +166,7 @@ async function testKeyboardFlow(page) {
       assert.ok(res && res.ok(), label + ': HTTP response');
       await page.locator('main').waitFor({ state: 'attached', timeout: 30000 });
       await runAxe(page, label + ' / WebKit 390x844');
+      await testScreenReaderSemantics(page, label);
     }
 
     const overflow = await page.evaluate(() => ({
