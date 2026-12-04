@@ -30,6 +30,13 @@ test('locale URL prefix wins over an incorrect English document lang and explici
   assert.match(shell, /if\(p==='\/'&&currentLocale!=='en'\)location\.replace\(localeHome\[currentLocale\]/);
 });
 
+test('production analytics GTM guard excludes previews, localhost and policy pages', () => {
+  assert.ok(shell.includes("const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());"));
+  assert.ok(shell.includes("if(isProductionAnalyticsHost&&!/(^|\\/)(?:privacy|privacy-policy|cookies)\\.html$/.test(location.pathname)){"));
+  assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';"));
+  assert.ok(shell.includes("if(window.__fcGtmScriptStarted)return;"));
+});
+
 test('homepage uses one primary calculator search rather than duplicating the shared header search', () => {
   assert.match(shell, /if \(!row \|\| \(location\.pathname==='\/' && document\.getElementById\('fc-home-tool-search'\)\)\) return;/);
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
@@ -56,7 +63,7 @@ test('language switching strips every configured locale route prefix', () => {
 
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
-  assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
+  assert.match(shell, /const normalizedPath=p\.replace\(localePrefixPattern,''\)/);
   assert.match(shell, /fetch\(target,\{method:'GET',cache:'no-store',credentials:'same-origin'\}\)/);
   assert.match(shell, /response\.body\?\.cancel\(\)/);
   assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target;return;\}/);
