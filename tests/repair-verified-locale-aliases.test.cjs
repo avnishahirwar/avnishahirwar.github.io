@@ -42,8 +42,8 @@ test('canonicalizes only untranslated locale copies, removes false hreflang refe
  assert.doesNotMatch(hi,/hreflang=/);
  assert.match(en,/hreflang="fr"/);
  assert.doesNotMatch(en,/hreflang="hi"/);
- assert.ok(fr.normalize('NFC').includes('Texto francês realmente traduzido'.normalize('NFC')));
- assert.doesNotMatch(sm,new RegExp(hiUrl.replace(/[.*+?^${}()|[\\]\\]/g,'\\assert.doesNotMatch(sm,/ahi-calculator-apnea-hypopnea-/);')));
+ assert.ok(fr.normalize('NFC').includes('Texte français réellement traduit'.normalize('NFC')));
+ assert.ok(!sm.includes(hiUrl));
  assert.doesNotMatch(sm,/missing\.html/);
  assert.ok(sm.includes(frUrl));
  assert.match(business,/href="\/calculator\/payment-test\.html"/);
