@@ -53,6 +53,15 @@ test('homepage has a compact calculator discovery layout without unsupported ran
   assert.equal((featuredCategoryLinks.match(/<a\s/g) || []).length, 9);
 });
 
+test('homepage popular shortlist is capped at sixteen distinct destinations', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const popular = html.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>[\s\S]*?<details class="fc-popular-more">[\s\S]*?<nav class="home-popular-tools"[\s\S]*?<\/nav>/);
+  assert.ok(popular, 'Expected visible and expandable popular calculator lists');
+  const hrefs = [...popular[0].matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(hrefs.length, 16);
+  assert.equal(new Set(hrefs).size, 16, 'Popular destinations must not be duplicated');
+});
+
 test('production GTM bootstrap excludes preview hosts and policy pages', () => {
   assert.ok(shell.includes("const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());"));
   assert.ok(shell.includes("if(isProductionAnalyticsHost&&!/(^|\\/)(?:privacy|privacy-policy|cookies)\\.html$/.test(location.pathname)){"));
