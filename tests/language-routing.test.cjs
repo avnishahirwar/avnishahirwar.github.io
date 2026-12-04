@@ -21,9 +21,25 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('published locale routes override stale document language and saved choice covers English fallbacks', () => {
+  assert.ok(shell.includes("const routeLocaleCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en')"));
+  assert.ok(shell.includes("const routeLocaleMatch=new RegExp"));
+  assert.ok(shell.includes("const pathLocale=routeLocaleMatch?"));
+  assert.ok(shell.includes("const localePrefixPattern=new RegExp"));
+  assert.ok(shell.includes("const normalizedPath=p.replace(localePrefixPattern,'')"));
+  assert.ok(shell.includes("const englishPath=p.replace(localePrefixPattern,'')"));
+  assert.ok(shell.includes("localStorage.setItem('fc-language-preference',next)"));
+});
+
+test('homepage search is not duplicated by the shared header search', () => {
+  assert.ok(shell.includes("if (!row || (location.pathname==='/' && document.getElementById('fc-home-tool-search'))) return;"));
+  const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.ok(homepage.includes('id="fc-home-tool-search"'));
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
-  assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
+  assert.ok(shell.includes("const normalizedPath=p.replace(localePrefixPattern,'')"));
   assert.match(shell, /fetch\(target,\{method:'GET',cache:'no-store',credentials:'same-origin'\}\)/);
   assert.match(shell, /response\.body\?\.cancel\(\)/);
   assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target;return;\}/);
@@ -35,7 +51,7 @@ test('Explicit language routes remain authoritative; root defaults to saved or b
   assert.match(shell, /const savedUiLocale=/);
   assert.match(shell, /navigator\.languages/);
   assert.match(shell, /const preferredUiLocale=Object\.hasOwn\(supportedUiLocales,savedUiLocale\)\?savedUiLocale:browserUiLocale/);
-  assert.ok(shell.includes("p==='/'?(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale)"));
+  assert.ok(shell.includes("const currentLocale=isEnglishUkMarketPath?'en':(p==='/'?(requestedLocale||preferredUiLocale)"));
   assert.match(shell, /if\(p==='\/'&&currentLocale!=='en'\)location\.replace\(localeHome\[currentLocale\]/);
   assert.match(shell, /routeLanguageSelect\.value=currentLocale/);
   assert.match(shell, /setItem\('fc-language-source','manual'\)/);
