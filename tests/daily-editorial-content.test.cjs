@@ -30,6 +30,12 @@ const posts = [
     canonical: 'https://friendlycalculator.in/blog/daily/2026-12-01-evening.html',
     date: '2026-12-01',
     required: ['2.7182818285', '0.3678794412', 'NIST Digital Library of Mathematical Functions', 'AI-assisted article; not independently reviewed by a human editor']
+  },
+  {
+    file: 'blog/daily/2026-12-04-morning.html',
+    canonical: 'https://friendlycalculator.in/blog/daily/2026-12-04-morning.html',
+    date: '2026-12-04',
+    required: ['NIST', '160,934.4', '8,500', '72 cm per step', '612,000 cm', '3.803 miles', 'AI-assisted article; not independently reviewed by a human editor']
   }
 ];
 
@@ -52,13 +58,25 @@ test('daily editorial posts have unique metadata, one H1 and transparent disclos
       assert.ok(html.includes(phrase), post.file + ' contains required source/example/disclosure text: ' + phrase);
     }
   }
-  assert.equal(new Set(titles).size, titles.length, 'the two daily posts have distinct titles');
+  assert.equal(new Set(titles).size, titles.length, 'all daily posts have distinct titles');
+});
+
+test('Steps to Miles worked example matches the calculator conversion formula', () => {
+  const calculator = read('calculators/steps-to-miles-calculator.html');
+  const article = read('blog/daily/2026-12-04-morning.html');
+  assert.match(calculator, /step count × stride length in centimetres per step ÷ 160,934\.4 centimetres per mile/);
+  assert.match(article, /8,500 × 72 = <strong>612,000 cm<\/strong>/);
+  assert.match(article, /612,000 ÷ 160,934\.4 = 3\.802791696/);
+  assert.match(article, /3\.803 miles/);
+  assert.equal(((8500 * 72) / 160934.4).toFixed(3), '3.803');
+  assert.match(article, /72 cm per step.*illustrative assumption/s);
 });
 
 test('daily guides and e^x calculator use the shared production-host analytics gate', () => {
   const pages = [
     'blog/daily/2026-12-01-morning.html',
     'blog/daily/2026-12-01-evening.html',
+    'blog/daily/2026-12-04-morning.html',
     'calculators/e-calculator-ex-e-raised-to-power-of-x.html'
   ];
   for (const file of pages) {
@@ -108,6 +126,7 @@ test('calculator pages and blog index discover both daily guides', () => {
   assert.match(index, /daily\/2026-11-30-evening\.html/);
   assert.match(index, /daily\/2026-12-01-morning\.html/);
   assert.match(index, /daily\/2026-12-01-evening\.html/);
+  assert.match(index, /daily\/2026-12-04-morning\.html/);
   const salary = read('calculators/salary-calculator.html');
   assert.match(salary, /daily\/2026-12-01-morning\.html/);
   const exponential = read('calculators/e-calculator-ex-e-raised-to-power-of-x.html');
@@ -116,6 +135,8 @@ test('calculator pages and blog index discover both daily guides', () => {
   assert.match(mortgage, /daily\/2026-11-30-morning\.html/);
   const distance = read('calculators/distance-converter.html');
   assert.match(distance, /daily\/2026-11-30-evening\.html/);
+  const steps = read('calculators/steps-to-miles-calculator.html');
+  assert.match(steps, /daily\/2026-12-04-morning\.html/);
 });
 
 test('every published mortgage table value matches the calculator model', () => {
@@ -176,6 +197,7 @@ test('generated sitemap contains the new indexable editorial and calculator URLs
     'https://friendlycalculator.in/blog/daily/2026-11-30-evening.html',
     'https://friendlycalculator.in/blog/daily/2026-12-01-morning.html',
     'https://friendlycalculator.in/blog/daily/2026-12-01-evening.html',
+    'https://friendlycalculator.in/blog/daily/2026-12-04-morning.html',
     'https://friendlycalculator.in/calculators/e-calculator-ex-e-raised-to-power-of-x.html',
     'https://friendlycalculator.in/calculators/distance-converter.html'
   ]) {
