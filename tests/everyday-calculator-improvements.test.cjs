@@ -26,6 +26,8 @@ test('Hindi simple-interest calculator makes monthly and annual per-100 basis ex
   assert.match(hindi, /href="https:\/\/friendlycalculator\.in\/hi\/calculators\/simple-interest-calculator\.html"/);
   assert.doesNotMatch(hindi.slice(0, hindi.indexOf('</head>')), /noindex/i);
   assert.match(english, /hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/simple-interest-calculator\.html"/);
+  assert.match(hindi, /property="og:image:alt"/);
+  assert.match(hindi, /name="twitter:image:alt"/);
 });
 
 test('age calculator is available on-page in English and Hindi, and calendar arithmetic handles leap-day dates', () => {
@@ -59,6 +61,8 @@ test('land-area pages use real length-width inputs, accurate language metadata, 
     assert.match(html, /Bigha|बीघा/);
     assert.match(html, /<meta name="robots" content="index,follow/);
     assert.doesNotMatch(html.slice(0, html.indexOf('</head>')), /noindex/i);
+    assert.match(html, /property="og:image:alt"/);
+    assert.match(html, /name="twitter:image:alt"/);
   }
   assert.match(hindi, /hreflang="en"/);
   assert.match(english, /hreflang="hi"/);
