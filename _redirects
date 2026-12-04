@@ -1,6 +1,8 @@
 # Observed malformed path aliases.
 /n / 301
 /n/ / 301
+/hi/index.html/ /hi/index.html 301
+/ar/index.html/ /ar/index.html 301
 // / 301
 # Exact trailing-slash aliases for every canonical .html URL in all published sitemap-index children (2026-12-04).
 /affiliate-disclosure.html/ /affiliate-disclosure.html 301
