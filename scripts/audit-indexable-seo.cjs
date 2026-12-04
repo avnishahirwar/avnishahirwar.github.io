@@ -51,12 +51,12 @@ function contentTags(html, name) {
     .map(match => cleanText(match[1]));
 }
 function firstMeaningfulParagraph(html) {
-  const main = (String(html || '').match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i) || [])[1] || html;
-  return contentTags(main, 'p').find(value => value.length >= 40)?.toLowerCase().replace(/\\s+/g, ' ').trim() || '';
+  const main = (String(html || '').match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || html;
+  return contentTags(main, 'p').find(value => value.length >= 40)?.toLowerCase().replace(/\s+/g, ' ').trim() || '';
 }
 function hasSameVisibleCopy(source, target) {
-  const sourceH1 = (source.h1[0] || '').toLowerCase().replace(/\\s+/g, ' ').trim();
-  const targetH1 = (target.h1[0] || '').toLowerCase().replace(/\\s+/g, ' ').trim();
+  const sourceH1 = (source.h1[0] || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const targetH1 = (target.h1[0] || '').toLowerCase().replace(/\s+/g, ' ').trim();
   const sourceIntro = firstMeaningfulParagraph(source.html);
   const targetIntro = firstMeaningfulParagraph(target.html);
   return Boolean(sourceH1 && sourceIntro && sourceH1 === targetH1 && sourceIntro === targetIntro);
