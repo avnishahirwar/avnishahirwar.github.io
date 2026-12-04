@@ -5822,5 +5822,47 @@
     "category": "Finance",
     "keywords": "bond price calculator price from yield to maturity find the fair price of a bond from its face value coupon rate required yield years to maturity and coupon frequency and see whether it trades at a premium or discount",
     "description": "Find the fair price of a bond from its face value, coupon rate, required yield, years to maturity and coupon frequency, and see whether it trades at a premium or discount."
+  },
+  {
+    "name": "Subtraction Calculator (Difference, Percent Change and Share)",
+    "url": "/calculators/subtraction-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "subtraction calculator difference percent change and share subtract one number from another and see the difference the size of the gap the percent change and what the second number is as a share of the first",
+    "description": "Subtract one number from another and see the difference, the size of the gap, the percent change and what the second number is as a share of the first."
+  },
+  {
+    "name": "Retirement Date Calculator (Year, Years Left and Working Weeks)",
+    "url": "/calculators/retirement-date-calculator.html",
+    "category": "Finance",
+    "keywords": "retirement date calculator year years left and working weeks find the year you retire how many years months and working weeks are left and your age at a chosen retirement age",
+    "description": "Find the year you retire, how many years, months and working weeks are left, and your age at a chosen retirement age."
+  },
+  {
+    "name": "Real Interest Rate Calculator (Fisher Equation)",
+    "url": "/calculators/real-interest-rate-calculator.html",
+    "category": "Finance",
+    "keywords": "real interest rate calculator fisher equation find the real interest rate after inflation using the exact fisher equation plus the simple approximation and what your money is really worth",
+    "description": "Find the real interest rate after inflation using the exact Fisher equation, plus the simple approximation and what your money is really worth."
+  },
+  {
+    "name": "Property Price per Sq Ft Calculator (Also Sq Yard and Sq Metre)",
+    "url": "/calculators/property-price-per-sq-ft-calculator.html",
+    "category": "Finance",
+    "keywords": "property price per sq ft calculator also sq yard and sq metre work out the price per square foot square yard and square metre of a flat plot or house from its total price and area and compare with a quoted rate",
+    "description": "Work out the price per square foot, square yard and square metre of a flat, plot or house from its total price and area, and compare with a quoted rate."
+  },
+  {
+    "name": "Credit Utilization Calculator (Ratio and Amount to Pay Down)",
+    "url": "/calculators/credit-utilization-calculator.html",
+    "category": "Finance",
+    "keywords": "credit utilization calculator ratio and amount to pay down work out your credit utilization ratio from total balances and total limits and see how much to pay to reach a target such as 30 percent",
+    "description": "Work out your credit utilization ratio from total balances and total limits, and see how much to pay to reach a target such as 30 percent."
+  },
+  {
+    "name": "Credit Card Interest Calculator (Billing Cycle and 12-Month Cost)",
+    "url": "/calculators/credit-card-interest-calculator.html",
+    "category": "Finance",
+    "keywords": "credit card interest calculator billing cycle and 12 month cost estimate the interest on a credit card balance for one billing cycle and the cost of carrying that balance for a year at your annual rate",
+    "description": "Estimate the interest on a credit card balance for one billing cycle and the cost of carrying that balance for a year at your annual rate."
   }
 ]
