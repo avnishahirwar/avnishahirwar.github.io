@@ -1,0 +1,151 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const { webkit } = require('playwright');
+const axePath = require.resolve('axe-core/axe.min.js');
+
+const origin = (process.env.FC_SITE_ORIGIN || 'https://friendlycalculator.in').replace(/\/$/, '');
+const mobileViewport = { width: 390, height: 844 };
+
+async function runAxe(page, label) {
+  await page.addScriptTag({ path: axePath });
+  const result = await page.evaluate(async () => window.axe.run(document, {
+    runOnly: {
+      type: 'tag',
+      values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+    }
+  }));
+  const blockers = result.violations.filter(item => item.impact === 'critical' || item.impact === 'serious');
+  const summary = result.violations.map(item => ({
+    id: item.id,
+    impact: item.impact,
+    help: item.help,
+    nodes: item.nodes.length,
+    examples: item.nodes.slice(0, 3).map(node => node.target)
+  }));
+  process.stdout.write(JSON.stringify({ label, axeViolations: result.violations.length, blockers: blockers.length, summary }, null, 2) + '\n');
+  assert.deepEqual(blockers, [], label + ': axe detected serious or critical WCAG violations');
+}
+
+async function testKeyboardFlow(page) {
+  const skip = page.locator('a.fc-skip-link');
+  await skip.waitFor({ state: 'attached' });
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement?.classList?.contains('fc-skip-link')), true,
+    'First Tab must focus the skip-to-content link');
+  await page.keyboard.press('Enter');
+  const mainFocus = await page.evaluate(() => ({
+    id: document.activeElement?.id || '',
+    tabindex: document.activeElement?.getAttribute('tabindex')
+  }));
+  assert.equal(mainFocus.id, 'fc-main-content', 'Skip link must move keyboard focus to main content');
+  assert.equal(mainFocus.tabindex, '-1', 'Main content must be programmatically focusable');
+
+  const menu = page.locator('button.fc-nav-toggle');
+  await menu.waitFor({ state: 'visible' });
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'Keyboard activation opens the mobile menu');
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false', 'Escape closes the mobile menu');
+  assert.equal(await menu.evaluate(element => document.activeElement === element), true,
+    'Closing the mobile menu restores focus to its trigger');
+
+  const settings = page.locator('#fc-display-settings');
+  await settings.waitFor({ state: 'attached' });
+  await settings.scrollIntoViewIfNeeded();
+  await settings.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.locator('#fc-display-panel[role="dialog"][aria-modal="true"]');
+  await dialog.waitFor({ state: 'visible' });
+  assert.equal(await settings.getAttribute('aria-expanded'), 'true', 'Settings trigger exposes its expanded state');
+  assert.equal(await dialog.evaluate(element => element.contains(document.activeElement)), true,
+    'Opening Settings moves focus inside the dialog');
+
+  const focusableCount = await dialog.locator(
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])'
+  ).count();
+  assert.ok(focusableCount >= 2, 'Settings dialog has reachable keyboard controls');
+
+  await dialog.evaluate(element => {
+    const controls = [...element.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])'
+    )].filter(node => !node.hidden && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden');
+    controls[controls.length - 1]?.focus();
+  });
+  await page.keyboard.press('Tab');
+  const wrappedToFirst = await dialog.evaluate(element => {
+    const controls = [...element.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])'
+    )].filter(node => !node.hidden && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden');
+    return document.activeElement === controls[0];
+  });
+  assert.equal(wrappedToFirst, true, 'Tab from the last Settings control wraps to the first');
+
+  await dialog.evaluate(element => {
+    const controls = [...element.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])'
+    )].filter(node => !node.hidden && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden');
+    controls[0]?.focus();
+  });
+  await page.keyboard.press('Shift+Tab');
+  const wrappedToLast = await dialog.evaluate(element => {
+    const controls = [...element.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])'
+    )].filter(node => !node.hidden && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden');
+    return document.activeElement === controls[controls.length - 1];
+  });
+  assert.equal(wrappedToLast, true, 'Shift+Tab from the first Settings control wraps to the last');
+
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.equal(await settings.getAttribute('aria-expanded'), 'false', 'Escape closes Settings and updates aria-expanded');
+  assert.equal(await settings.evaluate(element => document.activeElement === element), true,
+    'Closing Settings restores focus to its trigger');
+}
+
+(async () => {
+  const browser = await webkit.launch({ headless: true });
+  try {
+    const context = await browser.newContext({
+      viewport: mobileViewport,
+      deviceScaleFactor: 3,
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
+    page.on('pageerror', error => { throw error; });
+
+    const response = await page.goto(origin + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    assert.ok(response && response.ok(), 'Homepage must load in WebKit mobile viewport');
+    await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 30000 });
+    await testKeyboardFlow(page);
+    await runAxe(page, 'homepage / WebKit 390x844');
+
+    for (const [route, label] of [
+      ['/calculator/site-directory.html', 'calculator directory'],
+      ['/calculators/salary-breakup-calculator.html', 'salary breakup calculator'],
+      ['/calculators/compound-interest-calculator.html', 'compound interest calculator']
+    ]) {
+      const res = await page.goto(origin + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      assert.ok(res && res.ok(), label + ': HTTP response');
+      await page.locator('main').waitFor({ state: 'attached', timeout: 30000 });
+      await runAxe(page, label + ' / WebKit 390x844');
+    }
+
+    const overflow = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth
+    }));
+    assert.ok(overflow.document <= overflow.viewport + 2,
+      'Mobile layout must not overflow horizontally: ' + JSON.stringify(overflow));
+
+    process.stdout.write('PASS: WebKit mobile keyboard, dialog focus, semantic accessibility and axe WCAG scan.\n');
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
