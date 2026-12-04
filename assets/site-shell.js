@@ -438,7 +438,7 @@ if(embedMode){
   }
 }
 
-if(main&&!main.id)main.id='fc-main-content';
+if(main){if(!main.id)main.id='fc-main-content';if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');}
 const shellLocaleForSkip=p.startsWith('/hi/')?'hi':(/^\/(de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)\//.exec(p)||[])[1]||'en';
 const shellSkipLabels={gu:'મુખ્ય સામગ્રી પર જાઓ',kn:'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ',de:'Zum Hauptinhalt springen',hi:'मुख्य सामग्री पर जाएँ',es:'Saltar al contenido principal',fr:'Aller au contenu principal',pt:'Ir para o conteúdo principal',ar:'انتقل إلى المحتوى الرئيسي',id:'Lewati ke konten utama',bn:'মূল বিষয়বস্তুতে যান',ta:'முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்',ja:'メインコンテンツへ',ru:'Перейти к основному содержимому',mr:'मुख्य मजकुराकडे जा',vi:'Bỏ qua đến nội dung chính',te:'ప్రధాన విషయానికి వెళ్లండి'};
 if(main&&!document.querySelector('.fc-skip-link')){
@@ -1611,9 +1611,10 @@ if(!document.querySelector('#fc-ai-lazy-launch')&&!document.querySelector('scrip
     if(panel.hidden)return;
     if(event.key==='Escape'){closePanel();open.focus();return;}
     if(event.key==='Tab'){
-      const focusable=Array.from(panel.querySelectorAll('button:not([disabled]),select:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden&&el.getClientRects().length>0);
+      const focusable=Array.from(panel.querySelectorAll('a[href],area[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden&&el.getAttribute('aria-hidden')!=='true'&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden');
       if(!focusable.length){event.preventDefault();return;}
       const first=focusable[0],last=focusable[focusable.length-1];
+      if(!panel.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first).focus();return;}
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     }
