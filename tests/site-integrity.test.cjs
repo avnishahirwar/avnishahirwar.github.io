@@ -2574,3 +2574,39 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('untranslated AHI, BAI and FFMI locale placeholders are noindexed and excluded from sitemaps', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'config/language-catalogue.json'), 'utf8'));
+  const locales = config.locales.map(locale => locale.code).filter(code => code !== 'en');
+  const slugs = [
+    'ahi-calculator-apnea-hypopnea-index.html',
+    'bai-calculator-body-adiposity-index.html',
+    'ffmi-calculator-fat-free-mass-index.html'
+  ];
+  const mainSitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+
+  for (const locale of locales) {
+    const localeSitemapPath = path.join(root, 'sitemap-' + locale + '.xml');
+    const localeSitemap = fs.existsSync(localeSitemapPath)
+      ? fs.readFileSync(localeSitemapPath, 'utf8')
+      : '';
+    for (const slug of slugs) {
+      const relative = locale + '/calculators/' + slug;
+      const file = path.join(root, relative);
+      assert.ok(fs.existsSync(file), 'Expected locale placeholder route: ' + relative);
+      const html = fs.readFileSync(file, 'utf8');
+      assert.match(html, /<meta name="robots" content="noindex,follow" data-fc-translation-status="pending">/);
+      assert.ok(html.includes('<link rel="canonical" href="https://friendlycalculator.in/calculators/' + slug + '">'));
+      assert.ok(html.includes('<meta property="og:url" content="https://friendlycalculator.in/calculators/' + slug + '">'));
+      assert.doesNotMatch(html, /hreflang=/i, 'Unreviewed duplicate copy must not claim a language alternate: ' + relative);
+      const badUrl = 'https://friendlycalculator.in/' + relative;
+      assert.equal((mainSitemap + localeSitemap).includes(badUrl), false, 'Noindex locale placeholder must be absent from sitemaps: ' + relative);
+    }
+  }
+
+  for (const slug of slugs) {
+    const source = fs.readFileSync(path.join(root, 'calculators', slug), 'utf8');
+    assert.doesNotMatch(source, /hreflang=/i, 'English source must not advertise unreviewed locale duplicates');
+  }
+});
