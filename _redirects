@@ -1,3 +1,8 @@
+# Canonical URL cleanup: redirect malformed file URLs before legacy aliases.
+/*.html/ /:splat.html 301
+/n / 301
+// / 301
+
 /calculator/ / 301
 /emi-calculator.html /calculators/loan-emi-calculator.html 301
 /calculators/emi-calculator.html /calculators/loan-emi-calculator.html 301
