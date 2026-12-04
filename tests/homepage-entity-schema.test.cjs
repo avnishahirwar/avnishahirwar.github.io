@@ -34,5 +34,5 @@ test('homepage exposes consistent Organization, WebSite and WebPage entities', (
 
 test('homepage title and description accurately describe India and global coverage', () => {
   assert.match(html, /<title>Free Online Calculators for India &amp; Worldwide \| Friendly Calculator<\/title>/);
-  assert.match(html, /country-aware tools for India and worldwide/);
+  assert.match(html, /2,461 free online calculators for India and worldwide/);
 });
