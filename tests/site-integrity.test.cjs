@@ -2563,8 +2563,8 @@ test('homepage and salary calculator use the shared production-host-gated GTM bo
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.doesNotMatch(html, /G-QVWQSEDRGL|gtag\\(['"]config['"]/i, name + ' must not initialize the retired direct GA4 destination');
-    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js/i, name + ' must not load a duplicate direct Google tag');
+    assert.ok(!html.includes('G-QVWQSEDRGL') && !html.includes("gtag('config'") && !html.includes('gtag("config"'), name + ' must not initialize the retired direct GA4 destination');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js'), name + ' must not load a duplicate direct Google tag');
   }
   assert.ok(shell.includes("const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());"));
   assert.ok(shell.includes('if(isProductionAnalyticsHost&&!'));
