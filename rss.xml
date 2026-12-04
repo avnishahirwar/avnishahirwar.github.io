@@ -6,7 +6,14 @@
 <description>Newly added free online calculators from Friendly Calculator: finance, tax, loans, education and more, with formulas and worked examples.</description>
 <language>en</language>
 <atom:link href="https://friendlycalculator.in/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 02 Dec 2026 14:27:50 GMT</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 06:30:00 GMT</lastBuildDate>
+<item>
+<title>RBI Repo Rate Decision on 4 December: What a 25 bps Move Could Mean for a ₹20 Lakh Home Loan</title>
+<link>https://friendlycalculator.in/news/rbi-repo-rate-home-loan-emi-december-2026.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/news/rbi-repo-rate-home-loan-emi-december-2026.html</guid>
+<pubDate>Thu, 03 Dec 2026 06:30:00 GMT</pubDate>
+<description>RBI&#x27;s December 2–4, 2026 MPC meeting is underway. See an illustrative ₹20 lakh home-loan EMI comparison if a 25 bps repo-rate increase is fully passed through, plus the latest economist polls and reset rules.</description>
+</item>
 <item>
 <title>Airline Passenger Load Factor Calculator</title>
 <link>https://friendlycalculator.in/calculators/airline-passenger-load-factor-calculator.html</link>
@@ -349,13 +356,6 @@
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/power-factor-calculator.html</guid>
 <pubDate>Mon, 23 Nov 2026 01:44:51 GMT</pubDate>
 <description>Calculate electrical power factor from real and apparent power. Free calculator with formula, example and limitations.</description>
-</item>
-<item>
-<title>Property Tax Calculator</title>
-<link>https://friendlycalculator.in/calculators/property-tax-calculator.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/property-tax-calculator.html</guid>
-<pubDate>Mon, 23 Nov 2026 01:44:51 GMT</pubDate>
-<description>Estimate annual property tax from assessed value, exemption and local tax rate. Free calculator with formula, example and limitations.</description>
 </item>
 </channel>
 </rss>
