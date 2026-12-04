@@ -40,6 +40,20 @@ test('homepage uses one primary calculator search rather than duplicating the sh
   assert.doesNotMatch(homepage, /Use Friendly Calculator in your own work/);
 });
 
+test('saved language preference remains active on unprefixed English fallback pages', () => {
+  assert.match(shell, /const translatedDocumentLocale=Object\.hasOwn\(supportedUiLocales,currentDocumentLocale\)&&currentDocumentLocale!=='en'\?currentDocumentLocale:null/);
+  assert.match(shell, /const currentLocale=p==='\/'\?\(requestedLocale\|\|preferredUiLocale\):\(isUkrainianCalculatorPath\?'uk':\(pathLocale\|\|requestedLocale\|\|translatedDocumentLocale\|\|preferredUiLocale\)\)/);
+  assert.match(shell, /localStorage\.setItem\('fc-language-preference',requestedLocale\)/);
+});
+
+test('language switching strips every configured locale route prefix', () => {
+  assert.match(shell, /const localePrefixCodes=Object\.keys\(supportedUiLocales\)\.filter/);
+  assert.match(shell, /const localePrefixPattern=new RegExp/);
+  assert.match(shell, /const normalizedPath=p\.replace\(localePrefixPattern,''\)/);
+  assert.match(shell, /const englishPath=p\.replace\(localePrefixPattern,''\)/);
+  assert.match(shell, /uk\/calculators/);
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
