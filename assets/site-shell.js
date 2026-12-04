@@ -1949,8 +1949,14 @@ if (isProductionAnalyticsHost) {
     a.async = true;
     a.crossOrigin = 'anonymous';
     a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404';
-    a.setAttribute('data-overlays', 'bottom');
     document.head.appendChild(a);
+    // No bottom overlay/anchor ads; ad-safety.js keeps ads away from controls.
+    if (!document.querySelector('script[src*="ad-safety.js"]')) {
+      const safety = document.createElement('script');
+      safety.src = '/assets/ad-safety.js';
+      safety.defer = true;
+      document.head.appendChild(safety);
+    }
   }
 
   /* ---------- B. Indexability is handled by adsense-curate.js. ---------- */

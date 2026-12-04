@@ -13,7 +13,11 @@
   var script = document.createElement('script');
   script.async = true;
   script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404';
-  script.setAttribute('data-overlays', 'bottom');
   script.crossOrigin = 'anonymous';
   document.head.appendChild(script);
+  // No bottom overlay/anchor ads; ad-safety.js also keeps ads away from controls.
+  var safety = document.createElement('script');
+  safety.src = '/assets/ad-safety.js';
+  safety.defer = true;
+  document.head.appendChild(safety);
 })();
