@@ -1,0 +1,44 @@
+name: Mobile WebKit keyboard and accessibility audit
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/mobile-accessibility.yml"
+      - "tests/mobile-accessibility-smoke.cjs"
+      - "assets/site-shell.js"
+      - "assets/site-shell.css"
+      - "index.html"
+      - "calculator/site-directory.html"
+      - "calculators/salary-breakup-calculator.html"
+      - "calculators/compound-interest-calculator.html"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mobile-accessibility.yml"
+      - "tests/mobile-accessibility-smoke.cjs"
+      - "assets/site-shell.js"
+      - "assets/site-shell.css"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  webkit-mobile-accessibility:
+    name: "WebKit mobile viewport, keyboard and axe WCAG"
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      FC_SITE_ORIGIN: https://friendlycalculator.in
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright WebKit and axe-core
+        run: |
+          npm init -y
+          npm install --no-save playwright axe-core
+          npx playwright install webkit
+      - name: Test mobile keyboard and dialog focus management with WebKit
+        run: node tests/mobile-accessibility-smoke.cjs
