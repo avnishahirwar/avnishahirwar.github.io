@@ -21,6 +21,41 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('homepage has a compact calculator discovery layout without unsupported ranking claims', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /id="top-20-calculators"|id="world-top-20-calculators"|Top 20 Calculators/);
+  assert.doesNotMatch(html, /calculators Indians use most|people use most often/);
+  assert.doesNotMatch(html, /data-top20|data-world20|homepage-lazy-widgets\\.js/);
+  assert.match(html, /id="fc-home-tool-search"/);
+  assert.match(html, /class="home-category-index"/);
+  assert.match(html, /Browse all 21 calculator categories and the complete directory/);
+  assert.match(html, /Saved only on this device\\./);
+  const categoryStart = html.indexOf('<nav class="home-category-index"');
+  const categoryEnd = html.indexOf('</nav>', categoryStart);
+  const categoryNav = html.slice(categoryStart, categoryEnd);
+  assert.equal((categoryNav.match(/<a href=/g) || []).length, 9);
+});
+
+test('homepage popular shortlist contains sixteen distinct calculator destinations', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const firstStart = html.indexOf('<nav class="home-popular-tools"');
+  const firstEnd = html.indexOf('</nav>', firstStart);
+  const moreStart = html.indexOf('<details class="fc-popular-more">', firstStart);
+  const moreNavStart = html.indexOf('<nav class="home-popular-tools"', moreStart);
+  const moreEnd = html.indexOf('</nav>', moreNavStart);
+  assert.ok(firstStart >= 0 && firstEnd > firstStart && moreNavStart > moreStart && moreEnd > moreNavStart);
+  const navs = [html.slice(firstStart, firstEnd), html.slice(moreNavStart, moreEnd)];
+  const hrefs = navs.flatMap(nav => [...nav.matchAll(/<a href="([^"]+)"/g)].map(match => match[1]));
+  assert.equal(hrefs.length, 16);
+  assert.equal(new Set(hrefs).size, 16, 'popular calculator destinations must not repeat');
+});
+
+test('production GTM bootstrap excludes preview hosts and privacy pages', () => {
+  assert.ok(shell.includes("const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());"));
+  assert.ok(shell.includes("if(isProductionAnalyticsHost&&!/(^|\\\\/)(?:privacy|privacy-policy|cookies)\\\\.html$/.test(location.pathname)){"));
+  assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';"));
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
