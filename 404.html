@@ -28,6 +28,21 @@ successfully downloaded text file (SHA: 1dc9440c2fc81296bb6a8a77c65fb2a654eb31e5
     '/partner': '/business/partnerships.html',
     '/partner/': '/business/partnerships.html'
   };
+  // GitHub Pages does not process server-side _redirects rules. Resolve common malformed paths
+  // in the custom 404 page so visitors still reach the canonical resource.
+  if (pathname === '//' || pathname === '/n' || pathname === '/n/') {
+    location.replace('/' + location.search + location.hash);
+    return;
+  }
+  if (/\\.html\\/$/i.test(pathname)) {
+    var canonicalPath = pathname.slice(0, -1);
+    fetch(canonicalPath, { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) {
+        if (r.ok) location.replace(canonicalPath + location.search + location.hash);
+      })
+      .catch(function () {});
+    return;
+  }
   var target = aliases[pathname];
   if (!target && pathname.indexOf('/calculator/calculators/') === 0) {
     target = '/calculators/' + pathname.slice('/calculator/calculators/'.length);
