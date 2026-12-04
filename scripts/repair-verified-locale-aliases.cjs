@@ -96,12 +96,133 @@ function noindex(html) {
     return ['robots','googlebot'].includes((a.name || '').toLowerCase()) && /\bnoindex\b/i.test(a.content || '');
   });
 }
+
+function documentLanguage(html, relative, locales) {
+  const declared = (html.match(/<html\b[^>]*\blang=["']([^"']+)/i) || [,''])[1]
+    .trim().toLowerCase().split('-')[0];
+  if (declared) return declared;
+  const first = relative.split('/')[0].toLowerCase();
+  return locales.includes(first) ? first : 'en';
+}
+function conceptPath(value) {
+  try {
+    const url = new URL(value, ORIGIN);
+    let pathname = url.pathname;
+    pathname = pathname.replace(/^\/(?:zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\//i, '/');
+    if (pathname === '/index.html') return '/';
+    if (pathname.endsWith('/index.html')) pathname = pathname.slice(0, -'index.html'.length);
+    return pathname.replace(/\/+$/,'') || '/';
+  } catch { return ''; }
+}
+function alternateLinks(html) {
+  return [...html.matchAll(/<link\b[^>]*>/gi)].map(match => {
+    const a = attrs(match[0]);
+    if (!(a.rel || '').toLowerCase().split(/\s+/).includes('alternate') || !a.hreflang || !a.href) return null;
+    try { return { tag: match[0], lang: a.hreflang.toLowerCase(), href: new URL(a.href, ORIGIN).href }; }
+    catch { return null; }
+  }).filter(Boolean);
+}
+function sameVisibleCopy(a, b) {
+  return Boolean(a.h1 && a.intro && a.h1 === b.h1 && a.intro === b.intro);
+}
+function filterReciprocalAlternates(root, htmlFiles, changedFiles, locales, stats) {
+  const infos = new Map();
+  const byCanonical = new Map();
+  for (const relative of htmlFiles) {
+    const html = changedFiles.get(relative) || fs.readFileSync(path.join(root, relative), 'utf8');
+    const canonical = canonicalUrl(html);
+    const targetFile = canonical ? localFile(canonical, root) : null;
+    const selfCanonical = Boolean(targetFile && path.resolve(targetFile) === path.resolve(root, relative));
+    const info = {
+      relative,
+      html,
+      canonical,
+      lang: documentLanguage(html, relative, locales),
+      concept: canonical ? conceptPath(canonical) : '',
+      noindex: noindex(html),
+      selfCanonical,
+      eligible: Boolean(canonical && selfCanonical && !noindex(html)),
+      h1: clean(firstH1(html)).toLowerCase(),
+      intro: clean(firstIntroAfterH1(html)).toLowerCase(),
+      alternates: alternateLinks(html)
+    };
+    infos.set(relative, info);
+    if (canonical && !byCanonical.has(canonical)) byCanonical.set(canonical, info);
+  }
+
+  for (const info of infos.values()) {
+    const original = info.html;
+    const allowed = new Set();
+    const seenLanguages = new Set();
+    if (info.eligible) {
+      for (const alt of info.alternates) {
+        const target = byCanonical.get(alt.href);
+        if (!target || !target.eligible || target.canonical !== alt.href) {
+          stats.hreflangRemovedNonindexableOrNoncanonical++;
+          continue;
+        }
+        if (!info.concept || info.concept !== target.concept) {
+          stats.hreflangRemovedWrongConcept++;
+          continue;
+        }
+        if (alt.lang === 'x-default') {
+          if (target.lang !== 'en' || (target.canonical !== info.canonical && sameVisibleCopy(info, target))) {
+            stats.hreflangRemovedUntranslated++;
+            continue;
+          }
+        } else {
+          if (alt.lang !== target.lang) {
+            stats.hreflangRemovedLanguageMismatch++;
+            continue;
+          }
+          if (target.canonical !== info.canonical && sameVisibleCopy(info, target)) {
+            stats.hreflangRemovedUntranslated++;
+            continue;
+          }
+          if (target.canonical !== info.canonical &&
+              !target.alternates.some(back => back.lang === info.lang && back.href === info.canonical)) {
+            stats.hreflangRemovedNonreciprocal++;
+            continue;
+          }
+        }
+        if (seenLanguages.has(alt.lang)) {
+          stats.hreflangRemovedDuplicate++;
+          continue;
+        }
+        seenLanguages.add(alt.lang);
+        allowed.add(alt.lang + '|' + alt.href);
+      }
+    } else {
+      stats.hreflangRemovedFromNonindexableSource += info.alternates.length;
+    }
+
+    let changed = false;
+    const updated = original.replace(/<link\b[^>]*>/gi, tag => {
+      const a = attrs(tag);
+      if (!(a.rel || '').toLowerCase().split(/\s+/).includes('alternate') || !a.hreflang || !a.href) return tag;
+      let href;
+      try { href = new URL(a.href, ORIGIN).href; } catch { changed = true; return ''; }
+      const key = a.hreflang.toLowerCase() + '|' + href;
+      if (allowed.has(key)) {
+        allowed.delete(key);
+        return tag;
+      }
+      changed = true;
+      return '';
+    });
+    if (changed && updated !== original) {
+      changedFiles.set(info.relative, updated);
+      stats.hreflangPagesChanged++;
+    }
+  }
+}
 function repair(root = ROOT, write = WRITE) {
   const locales = JSON.parse(fs.readFileSync(path.join(root,'config/language-catalogue.json'),'utf8'))
     .locales.map(item => String(item.code).toLowerCase()).filter(code => code !== 'en');
   const changedFiles = new Map();
   const badTargets = new Set();
-  const stats = {localesChecked:locales.length,variantsChecked:0,variantsCanonicalized:0,variantsSkippedDifferentCopy:0,reciprocalReferencesRemoved:0,localizedBusinessLinksFixed:0,sitemapEntriesRemoved:0,sitemapFilesChanged:0};
+  const htmlFiles = walkHtml(root);
+  const stats = {localesChecked:locales.length,variantsChecked:0,variantsCanonicalized:0,variantsSkippedDifferentCopy:0,reciprocalReferencesRemoved:0,localizedBusinessLinksFixed:0,sitemapEntriesRemoved:0,sitemapFilesChanged:0,hreflangPagesChanged:0,hreflangRemovedFromNonindexableSource:0,hreflangRemovedNonindexableOrNoncanonical:0,hreflangRemovedWrongConcept:0,hreflangRemovedLanguageMismatch:0,hreflangRemovedUntranslated:0,hreflangRemovedNonreciprocal:0,hreflangRemovedDuplicate:0};
   for (const slug of SLUGS) {
     const englishPath = path.join(root,'calculators',slug + '.html');
     if (!fs.existsSync(englishPath)) continue;
@@ -128,7 +249,7 @@ function repair(root = ROOT, write = WRITE) {
       stats.variantsCanonicalized++;
     }
   }
-  for (const relative of walkHtml(root)) {
+  for (const relative of htmlFiles) {
     let html = changedFiles.get(relative) || fs.readFileSync(path.join(root,relative),'utf8');
     const updated = removeAlternateTags(html,badTargets);
     if (updated !== html) {
@@ -149,6 +270,7 @@ function repair(root = ROOT, write = WRITE) {
       changedFiles.set(relative,updated);
     }
   }
+  filterReciprocalAlternates(root, htmlFiles, changedFiles, locales, stats);
   for (const name of fs.readdirSync(root).filter(item => /^sitemap.*\.xml$/i.test(item))) {
     const file = path.join(root,name);
     const xml = fs.readFileSync(file,'utf8');
@@ -162,7 +284,7 @@ function repair(root = ROOT, write = WRITE) {
       const html = changedFiles.get(relative) || fs.readFileSync(target,'utf8');
       if (noindex(html)) { removed++; return ''; }
       const canon = canonicalUrl(html);
-      if (canon && samePageUrl(canon) !== samePageUrl(loc)) { removed++; return ''; }
+      if (canon && canon !== loc) { removed++; return ''; }
       return block;
     });
     if (updated !== xml) {
