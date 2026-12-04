@@ -36,7 +36,8 @@ if(location.protocol==='https:'&&'serviceWorker' in navigator){
 }
 
 /* Preserve the existing GTM container, but keep it off the initial render path. */
-if(!window.__fcGtmContainerLoaded){
+const fcAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase());
+if(fcAnalyticsHost&&!window.__fcGtmContainerLoaded){
   window.__fcGtmContainerLoaded=true;
   const inject=()=>{
     if(window.__fcGtmScriptStarted)return;

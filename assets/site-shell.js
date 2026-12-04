@@ -74,7 +74,7 @@ try {
     nav.className='fc-global-footer-links';
     nav.setAttribute('aria-label','Footer navigation');
     const requiredLinks=[
-      ['All Calculators','/calculator/site-directory.html'],['News','/news/'],['About','/calculator/about.html'],
+      ['All Calculators','/calculator/site-directory.html'],['Business','/business/partnerships.html'],['Developers','/developers/'],['Partners','/partners/'],['News','/news/'],['About','/calculator/about.html'],
       ['Methodology','/calculator/methodology.html'],['Editorial Policy','/calculator/editorial-policy.html'],['Learning Center','/calculator/calculator-learning-center.html'],['Privacy','/calculator/privacy.html'],['Cookie Policy','/calculator/cookies.html'],
       ['Terms','/calculator/terms.html'],['Disclaimer','/calculator/disclaimer.html'],['Affiliate Disclosure','/affiliate-disclosure.html'],['DMCA / Copyright','/dmca.html'],
       ['Legal & Compliance','/calculator/legal-compliance.html'],['Integrations Directory','/integrations/'],['Embed','/embed/'],['Developer Guide','/developers/'],['Sitemap','/sitemap.html'],['Contact','/calculator/contact.html']
@@ -762,7 +762,7 @@ if(languageSelect){
   languageSelect.addEventListener('change',()=>{
     const next=languageSelect.value;
     if(!localeHome[next])return;
-    try{localStorage.setItem('fc-language-preference',next);localStorage.setItem('fc-language-source','manual')}catch(_){}
+    try{localStorage.setItem('fc-language-preference',next);localStorage.setItem('fc-language-source','manual');document.cookie='fc-language-preference='+encodeURIComponent(next)+'; Max-Age=31536000; Path=/; SameSite=Lax'}catch(_){}
     if(next===currentLocale)return;
     const target=buildLocaleTarget(next);
     const englishPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
