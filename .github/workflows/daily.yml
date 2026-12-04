@@ -12,6 +12,7 @@ on:
       - 'scripts/generate-news-sitemap.cjs'
       - 'scripts/generate-daily-news.cjs'
       - 'scripts/generate-rss.py'
+      - 'scripts/add-brand-trust-block.cjs'
       - 'scripts/daily-site-report.cjs'
       - 'scripts/audit-locale-coverage.cjs'
       - 'scripts/audit-seo-urls.cjs'
@@ -75,6 +76,8 @@ jobs:
         run: node scripts/generate-news-sitemap.cjs
       - name: Refresh source-backed Daily News readiness page
         run: node scripts/generate-daily-news.cjs
+      - name: Add trust block and brand icons to any new calculator pages
+        run: node scripts/add-brand-trust-block.cjs
       - name: Generate RSS feed from calculator additions and NewsArticle data
         run: python scripts/generate-rss.py
       - name: Create dated report directory
