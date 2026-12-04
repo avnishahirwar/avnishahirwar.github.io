@@ -121,7 +121,7 @@ function xmlEscape(value) {
 
 function build() {
   const seen = new Set();
-  const entries = [];
+  const allEntries = [];
   const candidates = walk(ROOT);
 
   for (const file of candidates) {
@@ -130,18 +130,25 @@ function build() {
     const loc = getCanonical(file, html);
     if (!loc || !canonicalMatchesFile(file, loc) || seen.has(loc)) continue;
     seen.add(loc);
-    entries.push({ loc, lastmod: getLastmod(file), file });
+    allEntries.push({ loc, lastmod: getLastmod(file), file });
   }
 
   if (!seen.has(SITE_ORIGIN + '/')) {
     throw new Error('The homepage was not found as an indexable canonical URL.');
   }
+  // Keep sitemap.xml fast and reliably inspectable. The additive locale sitemap
+  // index publishes every localized URL, while this standard root sitemap
+  // publishes the English/canonical catalogue and non-locale country routes.
+  const entries = allEntries.filter(entry => {
+    const firstSegment = entry.file.split('/')[0];
+    return !LANGUAGE_PREFIXES.has(firstSegment);
+  });
   if (entries.length > MAX_URLS) {
-    throw new Error('Single sitemap limit exceeded: ' + entries.length + ' URLs (maximum ' + MAX_URLS + ').');
+    throw new Error('Compact sitemap.xml exceeds 50,000 URLs: ' + entries.length + ' URLs.');
   }
 
   const languageGroups = new Map();
-  for (const entry of entries) {
+  for (const entry of allEntries) {
     const parts = entry.file.split('/');
     const locale = parts.length > 1 && LANGUAGE_PREFIXES.has(parts[0]) ? parts[0] : 'en';
     const key = locale === 'en' ? entry.file : parts.slice(1).join('/');
@@ -164,10 +171,6 @@ function build() {
   const body = entries.map(entry =>
     '  <url><loc>' + xmlEscape(entry.loc) + '</loc>' +
     (entry.lastmod ? '<lastmod>' + entry.lastmod + '</lastmod>' : '') +
-    (entry.alternates ? [...entry.alternates.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([lang,url]) =>
-      '<xhtml:link rel="alternate" hreflang="' + xmlEscape(lang) + '" href="' + xmlEscape(url) + '"/>'
-    ).join('') + (entry.alternates.has('en') ?
-      '<xhtml:link rel="alternate" hreflang="x-default" href="' + xmlEscape(entry.alternates.get('en')) + '"/>' : '') : '') +
     (BRAND_IMAGE_PAGES.has(entry.loc)
       ? '<image:image><image:loc>' + xmlEscape(BRAND_IMAGE_URL) + '</image:loc></image:image>'
       : '') +
@@ -175,33 +178,34 @@ function build() {
   ).join('\n');
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" ' +
-    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ' +
-    'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     body + '\n</urlset>\n';
 
   if (Buffer.byteLength(xml, 'utf8') > MAX_BYTES) {
     throw new Error('Single sitemap exceeds the 50 MB uncompressed limit.');
   }
-  return { xml, urlCount: entries.length, pageCount: candidates.length, hreflangGroups };
+  return { xml, urlCount: entries.length, allUrlCount: allEntries.length, pageCount: candidates.length, hreflangGroups };
 }
 
 function main() {
-  const { xml, urlCount, pageCount, hreflangGroups } = build();
+  const result = build();
+  const { xml, urlCount, pageCount, hreflangGroups } = result;
   if (process.argv.includes('--check')) {
-    if (!xml.startsWith('<?xml') || !xml.includes('<urlset') || !xml.includes('xmlns:xhtml=') || !xml.includes('<xhtml:link') || hreflangGroups < 1) {
+    if (!xml.startsWith('<?xml') || !xml.includes('<urlset') || !xml.includes('xmlns:image=') || hreflangGroups < 1) {
       throw new Error('Invalid sitemap XML envelope.');
     }
     const lastmodCount = (xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length;
     if (lastmodCount !== urlCount) {
       throw new Error('Sitemap freshness check failed: expected one valid Git-derived lastmod date for each canonical URL, found ' + lastmodCount + ' for ' + urlCount + ' URLs.');
     }
-    console.log('Single sitemap check passed: ' + urlCount +
-      ' unique canonical URLs from ' + pageCount + ' HTML files; ' + hreflangGroups + ' language clusters; ' + lastmodCount + ' lastmod dates.');
+    console.log('Compact sitemap check passed: ' + urlCount +
+      ' English/canonical URLs (' + result.allUrlCount + ' total canonical URLs available to locale sitemap generation) from ' + pageCount +
+      ' HTML files; ' + hreflangGroups + ' language clusters; ' + lastmodCount + ' lastmod dates.');
     return;
   }
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
-  console.log('Generated one sitemap.xml with ' + urlCount +
-    ' unique canonical URLs from ' + pageCount + ' HTML files; ' + hreflangGroups + ' language clusters.');
+  console.log('Generated compact sitemap.xml with ' + urlCount +
+    ' English/canonical URLs from ' + pageCount + ' HTML files; ' + hreflangGroups + ' language clusters.');
 }
 
 main();
