@@ -31,7 +31,7 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
     title: 'Friendly Calculator Home',
     description: 'Free calculators for everyday planning and clear calculations.',
     h1: 'Friendly Calculator',
-    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/index.html">'
+    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/">'
   }));
   write(root, 'hi/index.html', page({
     lang: 'hi',
@@ -39,7 +39,7 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
     title: 'मुफ़्त कैलकुलेटर',
     description: 'रोज़मर्रा की गणना के लिए मुफ़्त कैलकुलेटर।',
     h1: 'मुफ़्त कैलकुलेटर',
-    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/index.html">'
+    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">'
   }));
   write(root, 'calculators/solar-panel-size-calculator.html', page({
     canonical: 'https://friendlycalculator.in/calculators/solar-panel-size-calculator.html',
@@ -122,4 +122,42 @@ test('broken-link inventory retains every occurrence beyond the first 500', t =>
   const report = audit(root);
   assert.equal(report.totals.brokenInternalLinks, 501);
   assert.equal(report.samples.brokenInternalLinks.length, 501);
+});
+
+test('audit flags non-canonical sitemap locs instead of normalizing them to the same file', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-canonical-sitemap-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  write(root, 'config/language-catalogue.json', JSON.stringify({ defaultLocale: 'en', locales: [{ code: 'en' }, { code: 'hi' }] }));
+  write(root, 'hi/index.html', page({
+    lang: 'hi', canonical: 'https://friendlycalculator.in/hi/index.html',
+    title: 'Hindi Home', description: 'Hindi homepage description.', h1: 'हिंदी होमपेज'
+  }));
+  write(root, 'sitemap-hi.xml', '<urlset><url><loc>https://friendlycalculator.in/hi/</loc></url></urlset>');
+  const report = audit(root);
+  assert.equal(report.totals.sitemapNonCanonicalTargets, 1);
+  assert.equal(report.totals.indexablePagesMissingFromSitemap, 1);
+});
+
+test('audit distinguishes unpublished search entries from published calculator pages missing in search', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-search-catalogue-parity-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  write(root, 'config/language-catalogue.json', JSON.stringify({ defaultLocale: 'en', locales: [{ code: 'en' }] }));
+  write(root, 'calculators/published-tool.html', page({
+    canonical: 'https://friendlycalculator.in/calculators/published-tool.html',
+    title: 'Published Tool', description: 'A published calculator tool.', h1: 'Published Tool'
+  }));
+  write(root, 'calculators/missing-from-search.html', page({
+    canonical: 'https://friendlycalculator.in/calculators/missing-from-search.html',
+    title: 'Missing Search Tool', description: 'A published calculator missing from search.', h1: 'Missing Search Tool'
+  }));
+  write(root, 'calculators/noindex-draft.html', '<html lang="en"><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://friendlycalculator.in/calculators/noindex-draft.html"></head><body><h1>Draft Tool</h1></body></html>');
+  write(root, 'assets/calculator-search-index.json', JSON.stringify([
+    {name:'Published Tool',url:'/calculators/published-tool.html'},
+    {name:'Draft Tool',url:'/calculators/noindex-draft.html'}
+  ]));
+  const report = audit(root);
+  assert.equal(report.totals.searchIndexEntriesNotInPublishedCatalogue, 1);
+  assert.equal(report.totals.publishedCalculatorPagesMissingFromSearchIndex, 1);
+  assert.equal(report.samples.searchIndexNonPublishedEntries[0].reason, 'noindex-non-thin');
+  assert.deepEqual(report.samples.publishedCalculatorPagesMissingFromSearchIndex, ['calculators/missing-from-search.html']);
 });
