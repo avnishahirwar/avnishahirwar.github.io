@@ -79,14 +79,23 @@ test('Hindi land-unit converter has a self-canonical Hindi page and preserves it
   assert.match(runtime, /document.documentElement.lang==='hi'/);
 });
 
-test('newly indexable English and Hindi pages are included in the sitemap', () => {
-  const sitemap = read('sitemap.xml');
+test('indexable English and Hindi pages are listed in their generated sitemap files', () => {
+  const englishSitemap = read('sitemap.xml');
+  const hindiSitemap = read('sitemap-hi.xml');
+  const sitemapIndex = read('sitemap-index.xml');
+  const localeSitemapIndex = read('sitemap-locales.xml');
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-locales.xml'));
+  assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
+  for (const url of [
+    '/calculators/age-calculator.html',
+    '/calculators/simple-interest-calculator.html',
+    '/calculators/land-area-calculator.html',
+    '/calculators/land-unit-converter-calculator.html'
+  ]) assert.ok(englishSitemap.includes('https://friendlycalculator.in' + url), 'missing English sitemap entry: ' + url);
   for (const url of [
     '/hi/calculators/age-calculator.html',
     '/hi/calculators/simple-interest-calculator.html',
-    '/calculators/land-area-calculator.html',
     '/hi/calculators/land-area-calculator.html',
-    '/calculators/land-unit-converter-calculator.html',
     '/hi/calculators/land-unit-converter-calculator.html'
-  ]) assert.ok(sitemap.includes('https://friendlycalculator.in' + url), 'missing sitemap entry: ' + url);
+  ]) assert.ok(hindiSitemap.includes('https://friendlycalculator.in' + url), 'missing Hindi sitemap entry: ' + url);
 });

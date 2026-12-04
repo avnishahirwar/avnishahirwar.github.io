@@ -31,8 +31,10 @@ test('shared rural calculator runtime translates field and result labels for Hin
   }
 });
 
-test('sitemap includes every newly localized Hindi calculator', () => {
-  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+test('Hindi locale sitemap includes localized calculators according to their robots directive', () => {
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const localeSitemapIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
+  assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
   for (const slug of slugs) {
     const html = fs.readFileSync(path.join(root, 'hi', 'calculators', slug + '.html'), 'utf8');
     const head = html.slice(0, html.indexOf('</head>'));
