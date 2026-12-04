@@ -19,6 +19,12 @@ def first(rx, h, flags=re.I | re.S):
     m = re.search(rx, h, flags)
     return ihtml.unescape(re.sub(r'\s+', ' ', m.group(1)).strip()) if m else ''
 
+def attrs(tag):
+    out = {}
+    for m in re.finditer(r'\s+([^\s=/>]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', tag):
+        out[m.group(1).lower()] = ihtml.unescape(m.group(2) or m.group(3) or m.group(4) or '')
+    return out
+
 def text_of(h):
     h = re.sub(r'<(script|style|noscript)[\s\S]*?</\1>', ' ', h, flags=re.I)
     return re.sub(r'\s+', ' ', ihtml.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
@@ -26,20 +32,24 @@ def text_of(h):
 pages = {}
 for rel in walk():
     h = open(os.path.join(ROOT, rel), encoding='utf8', errors='ignore').read()
-    noindex = bool(re.search(r'<meta[^>]*name=["\'](?:robots|googlebot)["\'][^>]*content=["\'][^"\']*noindex', h, re.I)) or \
-              bool(re.search(r'<meta[^>]*content=["\'][^"\']*noindex[^"\']*["\'][^>]*name=["\'](?:robots|googlebot)', h, re.I))
+    metas = [attrs(tag) for tag in re.findall(r'<meta\b[^>]*>', h, re.I)]
+    noindex = any(a.get('name', '').lower() in ('robots', 'googlebot') and re.search(r'\bnoindex\b', a.get('content', ''), re.I) for a in metas)
     if noindex or re.match(r'(?:[a-z]+/)?google[0-9a-f]+\.html$', rel):
         continue
     top = rel.split('/')[0]
-    loc = top if (top in LOCALES or top in REGIONS) and '/' in rel else 'en'
-    canon = first(r'<link[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', h) or first(r'<link[^>]*href=["\']([^"\']+)["\'][^>]*rel=["\']canonical', h)
+    loc = top if top in LOCALES and '/' in rel else 'en'
+    links = [attrs(tag) for tag in re.findall(r'<link\b[^>]*>', h, re.I)]
+    canon = next((a.get('href', '') for a in links if 'canonical' in a.get('rel', '').lower().split()), '')
+    desc = next((a.get('content', '') for a in metas if a.get('name', '').lower() == 'description'), '')
+    alternates = [(a.get('hreflang', '').lower(), a.get('href', '')) for a in links
+                  if 'alternate' in a.get('rel', '').lower().split() and a.get('hreflang') and a.get('href')]
     main = re.search(r'<main[\s\S]*?</main>', h, re.I)
     mt = text_of(main.group(0)) if main else text_of(h)
     pages[rel] = dict(
-        loc=loc, title=first(r'<title[^>]*>(.*?)</title>', h), desc=first(r'<meta[^>]*name=["\']description["\'][^>]*content=["\']([^"\']*)', h),
+        loc=loc, title=first(r'<title[^>]*>(.*?)</title>', h), desc=desc,
         h1s=[ihtml.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<h1[^>]*>([\s\S]*?)</h1>', h, re.I)],
         canon=canon,
-        hreflang=re.findall(r'<link[^>]*rel=["\']alternate["\'][^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)', h, re.I),
+        hreflang=alternates,
         lang=first(r'<html[^>]*lang=["\']([^"\']+)', h), words=len(mt.split()), text=mt, raw=h)
 
 R = {}

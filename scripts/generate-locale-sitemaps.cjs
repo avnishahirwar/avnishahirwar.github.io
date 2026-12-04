@@ -20,6 +20,8 @@ const EXCLUDED_PATHS = new Set([
   'map.html',
   'maps.html',
   'schema/_homepage.html',
+  'hi/schema/_homepage.html',
+  'calculators/psi-converter.html',
   'seo-meta-tags.html'
 ]);
 
