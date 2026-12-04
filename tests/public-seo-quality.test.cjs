@@ -31,6 +31,17 @@ test('homepage has a readable search title, canonical URL, and social preview', 
   assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image"/i);
 });
 
+test('privacy policy reflects current production hosting and CMP publication status', () => {
+  const files = ['privacy-policy.html', path.join('calculator', 'privacy.html')];
+  for (const file of files) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculator\/privacy\.html">/);
+    assert.match(html, /Last updated: 4 December 2026/);
+    assert.match(html, /production website at friendlycalculator\.in is currently served through Vercel/i);
+    assert.match(html, /No production CMP publication or live verification is claimed as at 4 December 2026/);
+  }
+});
+
 test('source code license is MIT and does not claim editorial content or brand assets', () => {
   const license = fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8');
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
