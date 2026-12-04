@@ -95,11 +95,13 @@ test('older browsers without idle callbacks wait before loading widget assets', 
   assert.equal(state.appended[0].tagName, 'LINK');
 });
 
-test('homepage references the lazy loader instead of eagerly downloading widget CSS or JavaScript', () => {
-  assert.match(html, /homepage-lazy-widgets\.js\?v=20261130-v2/);
+test('homepage does not request retired Top-20 widget assets or render their host sections', () => {
+  assert.doesNotMatch(html, /homepage-lazy-widgets\.js/);
+  assert.doesNotMatch(html, /data-top20|data-world20|top-20-calculators|world-top-20-calculators/);
   assert.doesNotMatch(html, /<link[^>]+href=["']\/assets\/home-top20\.css/);
   assert.doesNotMatch(html, /<script[^>]+src=["']\/assets\/(?:home-top20|world-top20)\.js/);
   assert.match(source, /home-top20\.css\?v=20261130-lazy/);
+  assert.match(source, /world-top20\.js\?v=20261127/);
 });
 
 test('a missing stylesheet event cannot leave widget scripts queued indefinitely', () => {
