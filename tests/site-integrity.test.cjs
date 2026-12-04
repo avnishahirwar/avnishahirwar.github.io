@@ -643,12 +643,14 @@ test('Hindi RD calculator is localized and linked from the English alternate', (
   assert.ok(fs.existsSync(file));
   const html = fs.readFileSync(file, 'utf8');
   assert.match(html, /<html lang="hi">/);
-  assert.ok(html.includes('rel="canonical"') && html.includes('hreflang="en"') && html.includes('hreflang="x-default"'));
+  assert.ok(html.includes('rel="canonical"'));
+  const hindiUrl = 'https://friendlycalculator.in/hi/calculators/rd-calculator.html';
+  assertHreflangPolicy(hindiUrl, html, ['en','hi'], 'Hindi RD calculator');
   for (const id of ['monthly','rate','years','months','calculate','invested','interest','maturity']) assert.ok(html.includes('id="' + id + '"'));
   assert.ok(html.includes('Math.pow(1+quarterly,1/3)-1'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/calculators/rd-calculator.html'));
+  assertSitemapPolicy(hindiUrl, html, 'Hindi RD calculator');
   const english = fs.readFileSync(path.join(root, 'calculators/rd-calculator.html'), 'utf8');
-  assert.ok(english.includes('hreflang="hi"'));
+  assertHreflangPolicy('https://friendlycalculator.in/calculators/rd-calculator.html', english, ['en','hi'], 'English RD calculator');
 });
 
 
