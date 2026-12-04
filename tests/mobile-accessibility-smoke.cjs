@@ -32,7 +32,7 @@ async function testScreenReaderSemantics(page, label) {
     const controls = [...document.querySelectorAll('button,input:not([type="hidden"]),select,textarea')];
     return controls.filter(element => {
       const ariaLabel = (element.getAttribute('aria-label') || '').trim();
-      const labelledBy = (element.getAttribute('aria-labelledby') || '').split(/\\s+/)
+      const labelledBy = (element.getAttribute('aria-labelledby') || '').split(/\s+/)
         .map(id => document.getElementById(id)?.textContent?.trim() || '').filter(Boolean).join(' ');
       const nativeLabel = element.labels && [...element.labels].some(item => item.textContent.trim());
       const visibleText = (element.innerText || element.textContent || '').trim();
