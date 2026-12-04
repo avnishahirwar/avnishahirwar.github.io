@@ -77,8 +77,8 @@ class StaticSiteAuditTests(unittest.TestCase):
             result = run_audit(root)
             inventory = result["summary"]["html_inventory"]
             self.assertEqual(inventory["html_files_scanned"], 3)
-            self.assertEqual(inventory["eligible_public_html_files"], 2)
-            self.assertEqual(inventory["noindex_or_excluded_html_files"], 1)
+            self.assertEqual(inventory["html_files_without_noindex_directive"], 2)
+            self.assertEqual(inventory["html_files_noindex_or_excluded"], 1)
             self.assertEqual(inventory["pages_with_title"], 2)
             self.assertEqual(inventory["pages_missing_title"], 0)
             self.assertEqual(inventory["pages_with_description"], 2)
@@ -86,8 +86,8 @@ class StaticSiteAuditTests(unittest.TestCase):
             self.assertEqual(inventory["pages_with_h1"], 2)
             self.assertEqual(inventory["pages_with_jsonld"], 1)
             self.assertEqual(inventory["pages_with_hreflang"], 1)
-            self.assertEqual(inventory["indexable_pages_in_sitemap"], 2)
-            self.assertEqual(inventory["indexable_pages_missing_from_sitemap"], 0)
+            self.assertEqual(inventory["candidate_pages_in_sitemap"], 2)
+            self.assertEqual(inventory["candidate_pages_missing_from_sitemap"], 0)
 
     def test_nested_sitemap_index_is_followed(self):
         with tempfile.TemporaryDirectory() as directory:
