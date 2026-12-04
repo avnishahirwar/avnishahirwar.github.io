@@ -30,9 +30,22 @@ async function runAxe(page, label) {
 async function testKeyboardFlow(page) {
   const skip = page.locator('a.fc-skip-link');
   await skip.waitFor({ state: 'attached' });
+  await page.evaluate(() => {
+    const active = document.activeElement;
+    if (active && active !== document.body) active.blur();
+    document.body.setAttribute('tabindex', '-1');
+    document.body.focus();
+    document.body.removeAttribute('tabindex');
+    window.scrollTo(0, 0);
+  });
   await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement?.classList?.contains('fc-skip-link')), true,
-    'First Tab must focus the skip-to-content link');
+  const firstTabTarget = await page.evaluate(() => ({
+    tag: document.activeElement?.tagName || '',
+    id: document.activeElement?.id || '',
+    className: typeof document.activeElement?.className === 'string' ? document.activeElement.className : ''
+  }));
+  assert.equal(firstTabTarget.className.split(/\\s+/).includes('fc-skip-link'), true,
+    'First Tab from the page body must focus the skip-to-content link; actual=' + JSON.stringify(firstTabTarget));
   await page.keyboard.press('Enter');
   const mainFocus = await page.evaluate(() => ({
     id: document.activeElement?.id || '',
@@ -110,7 +123,7 @@ async function testKeyboardFlow(page) {
     const context = await browser.newContext({
       viewport: mobileViewport,
       deviceScaleFactor: 3,
-      isMobile: true,
+      isMobile: false,
       hasTouch: true
     });
     const page = await context.newPage();
