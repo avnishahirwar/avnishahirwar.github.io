@@ -783,7 +783,13 @@ test('Hindi Income Tax uses its reviewed localized model while other translated 
     const html = fs.readFileSync(new URL('../' + locale + '/calculators/income-tax-calculator.html', 'file://' + __filename), 'utf8');
     assert.match(html, /id="localized-tax-review-note"/, locale + ' has a review notice');
     assert.match(html, /calculators\/income-tax-calculator\.html/, locale + ' links to the reviewed English model');
-    assert.ok((html.match(/aria-hidden="true"/g) || []).length >= 3, locale + ' hides the old form, result and legacy explanation panels');
+    if (locale === 'ta') {
+      // The Tamil page has no legacy form or result panel; it exposes a loading placeholder and a clear localized review notice instead.
+      assert.match(html, /id="live-page-calculator"[^>]*aria-busy="true"/, 'ta keeps the calculator unavailable while the localized model is reviewed');
+      assert.doesNotMatch(html, /id="calculate-tax"|id="tax-results"/, 'ta must not expose an unreviewed interactive tax calculation');
+    } else {
+      assert.ok((html.match(/aria-hidden="true"/g) || []).length >= 3, locale + ' hides the old form, result and legacy explanation panels');
+    }
     assert.doesNotMatch(html, /function run\(\)/, locale + ' no longer executes the retired simplified model');
   }
 });
