@@ -429,7 +429,7 @@ function audit(root) {
       routeSet.add(item.url);
       const target = localFile(root, item.url);
       if (!target || !fs.existsSync(target)) searchIndexMissingFiles.push(item.url);
-      const page = pageByPath.get(String(item.url).replace(/^\\/+/, ''));
+      const page = pageByPath.get(String(item.url).replace(/^\/+/, ''));
       if (!page) searchIndexNonPublishedEntries.push({url:item.url,reason:'missing-file'});
       else {
         const thin = /data-quality-pass=[\"']thin[\"']/i.test(page.html);
@@ -441,7 +441,7 @@ function audit(root) {
       const pathname = new URL(page.url).pathname;
       return pathname.startsWith('/calculators/') && !routeSet.has(pathname);
     }).map(page => page.path);
-    publishedCalculatorPagesMissingFromSearchIndex = pages.filter(page => /^calculators\\/[^/]+\\.html$/i.test(page.path)).filter(page => {
+    publishedCalculatorPagesMissingFromSearchIndex = pages.filter(page => /^calculators\/[^/]+\.html$/i.test(page.path)).filter(page => {
       const thin = /data-quality-pass=[\"']thin[\"']/i.test(page.html);
       return page.selfCanonical && (!page.noindex || thin) && !routeSet.has('/' + page.path.replace(/\\/g, '/'));
     }).map(page => page.path);
