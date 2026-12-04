@@ -2571,5 +2571,3 @@ test('homepage and salary calculator use the shared production-host-gated GTM bo
   assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';"));
   assert.ok(salary.includes("gtag('event','calculator_used'"), 'salary calculator should retain the limited calculation event');
 });
-
-});
