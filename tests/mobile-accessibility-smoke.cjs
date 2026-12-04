@@ -31,18 +31,17 @@ async function testKeyboardFlow(page) {
   const skip = page.locator('a.fc-skip-link');
   await skip.waitFor({ state: 'attached' });
   await page.evaluate(() => {
-    if (document.activeElement && document.activeElement !== document.body) {
-      document.activeElement.blur();
-    }
+    document.body.setAttribute('tabindex', '-1');
+    document.body.focus();
     window.scrollTo(0, 0);
   });
   await page.keyboard.press('Tab');
   const firstTabTarget = await page.evaluate(() => ({
     tag: document.activeElement?.tagName || '',
     id: document.activeElement?.id || '',
-    className: typeof document.activeElement?.className === 'string' ? document.activeElement.className : ''
+    classList: Array.from(document.activeElement?.classList || [])
   }));
-  assert.equal(firstTabTarget.className.split(/\\s+/).includes('fc-skip-link'), true,
+  assert.equal(firstTabTarget.classList.includes('fc-skip-link'), true,
     'First Tab from the page body must focus the skip-to-content link; actual=' + JSON.stringify(firstTabTarget));
   await page.keyboard.press('Enter');
   const mainFocus = await page.evaluate(() => ({
@@ -130,8 +129,8 @@ async function testKeyboardFlow(page) {
     const response = await page.goto(origin + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert.ok(response && response.ok(), 'Homepage must load in WebKit mobile viewport');
     await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 30000 });
-    await testKeyboardFlow(page);
     await runAxe(page, 'homepage / WebKit 390x844');
+    await testKeyboardFlow(page);
 
     for (const [route, label] of [
       ['/calculator/site-directory.html', 'calculator directory'],
