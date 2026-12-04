@@ -1328,10 +1328,14 @@ test('hours-to-minutes page includes an unambiguous worked example and payroll l
   assert.match(page, /does not calculate overtime/);
 });
 
-test('Bengali and Tamil concrete calculators preserve the published material-estimate formula', () => {
+test('Bengali and Tamil concrete calculator drafts preserve the material-estimate formula while remaining noindex', () => {
   for (const locale of ['bn', 'ta']) {
+    const concreteUrl = 'https://friendlycalculator.in/' + locale + '/calculators/concrete-calculator.html';
     const html = fs.readFileSync(path.join(root, locale, 'calculators/concrete-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
+    assert.ok(robotsNoindex(html), locale + ' concrete calculator remains a noindex draft');
+    assert.doesNotMatch(html, /<link\\b[^>]*rel=["']alternate["']/i);
+    assertExcludedFromEverySitemap(concreteUrl, locale + ' concrete calculator draft');
     for (const id of ['length', 'width', 'thickness', 'cement', 'sand', 'aggregate', 'calc-form', 'result']) {
       assert.ok(html.includes('id="' + id + '"'), locale + ' missing ' + id);
     }
@@ -1339,16 +1343,15 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /dry=wet\*1\.54/);
     assert.match(html, /cv=dry\*c\/sum/);
     assert.match(html, /cv\*1440\/50/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    // The draft is intentionally noindex and must not advertise search alternates.
     assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
   }
   const english = fs.readFileSync(path.join(root, 'calculators/concrete-calculator.html'), 'utf8');
-  assert.match(english, /hreflang="bn"/);
-  assert.match(english, /hreflang="ta"/);
+  assert.ok(robotsNoindex(english));
+  assert.doesNotMatch(english, /<link\\b[^>]*rel=["']alternate["']/i);
+  assertExcludedFromEverySitemap('https://friendlycalculator.in/calculators/concrete-calculator.html', 'English concrete calculator draft');
 });
 test('working-days page documents inclusive dates, weekends, custom holidays and range limit', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/working-days-calculator.html'), 'utf8');
@@ -1484,53 +1487,56 @@ test('display settings provide only Normal Mode and Dark Mode', () => {
 });
 
 
-test('Bengali and Tamil Bigha calculator pages are fully localized and cross-linked', () => {
+test('Bengali and Tamil Bigha calculator drafts preserve local-unit calculations while remaining noindex', () => {
   for (const locale of ['bn', 'ta']) {
     const pagePath = path.join(root, locale, 'calculators', 'bigha-to-sq-ft-calculator.html');
     const html = fs.readFileSync(pagePath, 'utf8');
+    const bighaUrl = 'https://friendlycalculator.in/' + locale + '/calculators/bigha-to-sq-ft-calculator.html';
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
+    assert.ok(robotsNoindex(html), locale + ' Bigha calculator remains a noindex draft');
+    assert.doesNotMatch(html, /<link\\b[^>]*rel=["']alternate["']/i);
+    assertExcludedFromEverySitemap(bighaUrl, locale + ' Bigha calculator draft');
     assert.match(html, /id="bighaForm"/);
     assert.match(html, /id="factor"/);
     assert.match(html, /0\.09290304/);
     assert.match(html, /43,560/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    // No hreflang is published for noindex drafts.
     assert.match(html, /aria-live="polite"/);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
   }
   for (const locale of ['en', 'hi']) {
     const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+    assert.ok(robotsNoindex(html));
+    assert.doesNotMatch(html, /<link\\b[^>]*rel=["']alternate["']/i);
+    assertExcludedFromEverySitemap('https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/bigha-to-sq-ft-calculator.html', 'Bigha draft ' + locale);
   }
 });
 
 
-test('Bengali and Tamil aspect-ratio pages preserve the shared formula and reciprocal locale links', () => {
+test('Bengali and Tamil aspect-ratio drafts preserve the shared formula while remaining noindex', () => {
   const en = fs.readFileSync(path.join(root, 'calculators/aspect-ratio-calculator.html'), 'utf8');
   const hi = fs.readFileSync(path.join(root, 'hi/calculators/aspect-ratio-calculator.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
     const html = fs.readFileSync(path.join(root, locale, 'calculators/aspect-ratio-calculator.html'), 'utf8');
+    const aspectUrl = 'https://friendlycalculator.in/' + locale + '/calculators/aspect-ratio-calculator.html';
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
+    assert.ok(robotsNoindex(html), locale + ' aspect-ratio page remains a noindex draft');
+    assert.doesNotMatch(html, /<link\\b[^>]*rel=["']alternate["']/i);
+    assertExcludedFromEverySitemap(aspectUrl, locale + ' aspect-ratio draft');
     assert.match(html, /data-calculator="aspect-ratio"/);
     assert.match(html, /id="fcNewCalc"/);
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /hreflang="x-default"/);
+    // Hreflang is withheld until the localized pages are reviewed and indexable.
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
-  for (const html of [en, hi]) {
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+  for (const [locale, html] of [['en', en], ['hi', hi]]) {
+    assert.ok(robotsNoindex(html), locale + ' aspect-ratio page remains noindex');
+    assert.doesNotMatch(html, /<link\\b[^>]*rel=["']alternate["']/i);
+    assertExcludedFromEverySitemap('https://friendlycalculator.in/' + (locale === 'en' ? '' : 'hi/') + 'calculators/aspect-ratio-calculator.html', 'Aspect-ratio draft ' + locale);
   }
 });
 
