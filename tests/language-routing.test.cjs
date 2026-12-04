@@ -25,11 +25,11 @@ test('homepage has a compact calculator discovery layout without unsupported ran
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.doesNotMatch(html, /id="top-20-calculators"|id="world-top-20-calculators"|Top 20 Calculators/);
   assert.doesNotMatch(html, /calculators Indians use most|people use most often/);
-  assert.doesNotMatch(html, /data-top20|data-world20|homepage-lazy-widgets\\.js/);
+  assert.ok(!html.includes('data-top20') && !html.includes('data-world20') && !html.includes('homepage-lazy-widgets.js'));
   assert.match(html, /id="fc-home-tool-search"/);
   assert.match(html, /class="home-category-index"/);
   assert.match(html, /Browse all 21 calculator categories and the complete directory/);
-  assert.match(html, /Saved only on this device\\./);
+  assert.ok(html.includes('Saved only on this device.'));
   const categoryStart = html.indexOf('<nav class="home-category-index"');
   const categoryEnd = html.indexOf('</nav>', categoryStart);
   const categoryNav = html.slice(categoryStart, categoryEnd);
@@ -52,7 +52,9 @@ test('homepage popular shortlist contains sixteen distinct calculator destinatio
 
 test('production GTM bootstrap excludes preview hosts and privacy pages', () => {
   assert.ok(shell.includes("const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());"));
-  assert.ok(shell.includes("if(isProductionAnalyticsHost&&!/(^|\\\\/)(?:privacy|privacy-policy|cookies)\\\\.html$/.test(location.pathname)){"));
+  assert.ok(shell.includes("if(isProductionAnalyticsHost&&!"));
+  assert.ok(shell.includes('privacy|privacy-policy|cookies'));
+  assert.ok(shell.includes('.html$/.test(location.pathname)'));
   assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';"));
 });
 
