@@ -41,3 +41,15 @@ test('source code license is MIT and does not claim editorial content or brand a
   assert.match(readme, /CC BY 4\.0/i);
   assert.match(readme, /Logos, trademarks, brand illustrations, third-party assets/i);
 });
+
+
+test('daily News Brief has complete canonical Open Graph and Twitter metadata', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'news', 'daily.html'), 'utf8');
+  assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/news\/daily\.html"/);
+  assert.match(html, /<meta property="og:type" content="website"/);
+  assert.match(html, /<meta property="og:title" content="Daily News Brief \| Friendly Calculator"/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/friendlycalculator\.in\/news\/daily\.html"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/friendlycalculator\.in\/og-friendly-calculator\.png"/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/friendlycalculator\.in\/og-friendly-calculator\.png"/);
+});
