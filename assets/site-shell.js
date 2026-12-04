@@ -1968,6 +1968,14 @@ if (isProductionAnalyticsHost) {
     }
   }
 
+  /* ---------- A2. Accessibility enhancements (skip link, live result regions) ---------- */
+  if (!document.querySelector('script[src*="a11y-enhance.js"]')) {
+    const a11y = document.createElement('script');
+    a11y.src = '/assets/a11y-enhance.js';
+    a11y.defer = true;
+    document.head.appendChild(a11y);
+  }
+
   /* ---------- B. Indexability is handled by adsense-curate.js. ---------- */
   /* ---------- C. De-duplicate repeated template blocks ---------- */
   const tidy = () => {

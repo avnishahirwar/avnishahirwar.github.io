@@ -1945,3 +1945,14 @@ html body footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.f
     overflow-wrap:anywhere!important;
   }
 }
+
+/* ===== Accessibility and mobile touch fixes (sitewide) ===== */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.eyebrow{color:#7a5f2c!important}
+@media (max-width:900px){
+  /* 16px or larger stops iOS Safari from zooming the page when a field is focused */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  .fc-global-nav a:not(.fc-global-brand),.fc-footer-links a,header nav a:not(.fc-global-brand),footer nav a{display:inline-flex;align-items:center;min-height:44px}
+  nav.fc-links a,nav.foot a,.home-category-index a{display:inline-flex;align-items:center;min-height:44px}
+  #fc-language-select,select#categoryFilter,#fc-home-tool-search{min-height:44px}
+}
