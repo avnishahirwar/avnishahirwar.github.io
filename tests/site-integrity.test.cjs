@@ -2563,17 +2563,17 @@ test('homepage and salary analytics use the shared GTM bootstrap gated to canoni
 
   // Public pages must not bypass the one shared analytics bootstrap with stale direct GA4 tags.
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-[A-Z0-9]+/, name + ' must not load a direct GA4 script');
-    assert.doesNotMatch(html, /gtag\\(['"]config['"]/, name + ' must not initialize a separate direct GA4 destination');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, name + ' must not load a direct GA4 script');
+    assert.doesNotMatch(html, /gtag\(['"]config['"]/, name + ' must not initialize a separate direct GA4 destination');
   }
 
   const gate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
   const start = shell.indexOf(gate);
-  const end = shell.indexOf("\\nconst p=location.pathname", start);
+  const end = shell.indexOf("\nconst p=location.pathname", start);
   assert.ok(start >= 0 && end > start, 'shared analytics bootstrap is bounded before the locale/runtime section');
   const analyticsBlock = shell.slice(start, end);
-  assert.match(analyticsBlock, /if\\(isProductionAnalyticsHost\\s*&&/, 'analytics loading is gated to canonical production hosts');
-  assert.match(analyticsBlock, /gtmScript\\.src='https:\\/\\/www\\.googletagmanager\\.com\\/gtm\\.js\\?id=GTM-MGJQH4DB'/, 'the shared GTM container is loaded once by the production-gated bootstrap');
-  assert.match(analyticsBlock, /window\\.__fcGtmContainerLoaded/, 'the shared GTM container is protected against duplicate injection');
+  assert.match(analyticsBlock, /if\(isProductionAnalyticsHost\s*&&/, 'analytics loading is gated to canonical production hosts');
+  assert.match(analyticsBlock, /gtmScript\.src='https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MGJQH4DB'/, 'the shared GTM container is loaded once by the production-gated bootstrap');
+  assert.match(analyticsBlock, /window\.__fcGtmContainerLoaded/, 'the shared GTM container is protected against duplicate injection');
   assert.doesNotMatch(analyticsBlock, /G-QVWQSEDRGL/, 'the retired direct GA4 measurement ID is not reintroduced by page templates');
 });
