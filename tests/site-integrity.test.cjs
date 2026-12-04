@@ -45,10 +45,11 @@ function assertCatalogueVisibility(pageHtml, route, directoryHtml, aboutHtml, se
     .find(tag => /\brel=["']canonical["']/i.test(tag));
   const canonicalHref = canonicalTag ? (canonicalTag.match(/\bhref=["']([^"']+)["']/i) || [,''])[1] : '';
   const canonicalPath = canonicalHref ? new URL(canonicalHref, 'https://friendlycalculator.in').pathname : route;
-  const shouldPublish = (!noindex || thin) && canonicalPath === route;
-  assert.equal(directoryHtml.includes('href="' + route + '"'), shouldPublish, route + ' directory visibility must match publication policy');
-  assert.equal(aboutHtml.includes('href="' + route + '"'), shouldPublish, route + ' About visibility must match publication policy');
-  assert.equal(searchIndex.some(item => item.url === route), shouldPublish, route + ' search visibility must match publication policy');
+  const shouldBeIndexable = !noindex && canonicalPath === route;
+  const shouldBeSearchable = (!noindex || thin) && canonicalPath === route;
+  assert.equal(directoryHtml.includes('href="' + route + '"'), shouldBeIndexable, route + ' directory visibility must match indexability');
+  assert.equal(aboutHtml.includes('href="' + route + '"'), shouldBeIndexable, route + ' About visibility must match indexability');
+  assert.equal(searchIndex.some(item => item.url === route), shouldBeSearchable, route + ' search visibility must match publication policy');
 }
 
 function localFile(url, baseFile = 'index.html') {
