@@ -164,7 +164,9 @@ function build() {
   // Google does not support nested sitemap indexes. Keep the historical
   // sitemap-locales.xml file for existing Search Console submissions, but
   // advertise its individual URL-set children directly from the root index.
-  const localeSitemapFiles = [...outputs.keys()].sort();
+  const localeSitemapFiles = [...outputs.keys()]
+    .filter(file => /^sitemap-[a-z]{2,3}\\.xml$/.test(file))
+    .sort();
   const topLevelFiles = [
     'sitemap.xml',
     'sitemap-uk-us.xml',
