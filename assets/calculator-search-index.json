@@ -28441,5 +28441,12 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "Monthly Budget Planner",
+    "url": "/calculators/monthly-budget-planner.html",
+    "category": "Finance & Budget",
+    "keywords": "monthly budget planner;budget worksheet;income;expenses;monthly spending;budget categories;personal finance",
+    "description": "Compare monthly income and spending categories in a private browser-based budget worksheet."
   }
 ]
