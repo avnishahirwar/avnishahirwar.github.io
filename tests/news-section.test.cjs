@@ -52,7 +52,7 @@ test('News metadata passes the artifact and completeness lint', () => {
 test('News hub keeps Friendly Calculator calculator-first and exposes requested categories', () => {
   const hub = readArticle('index.html');
   assert.ok(hub.includes('<link rel="canonical" href="https://friendlycalculator.in/news/">'));
-  assert.ok(hub.includes('<h1>Friendly Calculator News</h1>'));
+  assert.ok(hub.includes('<h1>Calculator News India: Finance, Tax &amp; Money Updates</h1>'));
   assert.ok(hub.includes('id="newsroom-scope-heading"'));
   assert.ok(hub.includes('AI-assisted tools may help with drafting or technical checks'));
   assert.ok(hub.includes('Material corrections are reviewed'));
