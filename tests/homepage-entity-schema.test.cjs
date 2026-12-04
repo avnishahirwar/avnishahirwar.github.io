@@ -36,3 +36,22 @@ test('homepage title and description accurately describe India and global covera
   assert.match(html, /<title>Free Online Calculators for India &amp; Worldwide \| Friendly Calculator<\/title>/);
   assert.match(html, /2,461 free online calculators for India and worldwide/);
 });
+
+test('AI integration guide references the same canonical publisher and website entities', () => {
+  const guide = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'ai-integration.html'), 'utf8');
+  const open = '<script type="application/ld+json">';
+  const close = '</script>';
+  const start = guide.indexOf(open);
+  assert.notEqual(start, -1);
+  const end = guide.indexOf(close, start);
+  assert.notEqual(end, -1);
+  const graph = JSON.parse(guide.slice(start + open.length, end));
+  const organization = graph['@graph'].find((item) => item['@type'] === 'Organization');
+  const website = graph['@graph'].find((item) => item['@type'] === 'WebSite');
+  const webpage = graph['@graph'].find((item) => item['@type'] === 'WebPage');
+  assert.equal(organization['@id'], 'https://friendlycalculator.in/#organization');
+  assert.equal(website['@id'], 'https://friendlycalculator.in/#website');
+  assert.equal(website.publisher['@id'], organization['@id']);
+  assert.equal(webpage.isPartOf['@id'], website['@id']);
+  assert.equal(webpage.about['@id'], organization['@id']);
+});
