@@ -145,7 +145,7 @@ test('localized basic calculators preserve their translated content and follow t
 
 test('All configured locale routes enforce their document language and writing direction', () => {
   assert.ok(shell.includes("const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();"));
-  assert.ok(shell.includes('document.documentElement.lang=declaredDocumentLang||routeLocale;'));
+  assert.ok(shell.includes("document.documentElement.lang=isEnglishUkMarketPath?'en-GB':(routeLocale||declaredDocumentLang||'en')"));
   assert.ok(shell.includes("document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';"));
   const routeMatch = shell.match(/const fcRouteLocaleMatch=([^;]+);/);
   assert.ok(routeMatch, 'Expected route locale detection');
