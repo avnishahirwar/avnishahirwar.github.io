@@ -6,7 +6,14 @@
 <description>Newly added free online calculators from Friendly Calculator: finance, tax, loans, education and more, with formulas and worked examples.</description>
 <language>en</language>
 <atom:link href="https://friendlycalculator.in/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 03 Dec 2026 06:30:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 05:04:33 GMT</lastBuildDate>
+<item>
+<title>Monthly Budget Planner</title>
+<link>https://friendlycalculator.in/calculators/monthly-budget-planner.html</link>
+<guid isPermaLink="true">https://friendlycalculator.in/calculators/monthly-budget-planner.html</guid>
+<pubDate>Fri, 04 Dec 2026 05:04:33 GMT</pubDate>
+<description>Compare monthly income and common spending categories with a private worksheet that calculates in your browser only.</description>
+</item>
 <item>
 <title>RBI Repo Rate Decision on 4 December: What a 25 bps Move Could Mean for a ₹20 Lakh Home Loan</title>
 <link>https://friendlycalculator.in/news/rbi-repo-rate-home-loan-emi-december-2026.html</link>
@@ -349,13 +356,6 @@
 <guid isPermaLink="true">https://friendlycalculator.in/calculators/acre-to-are-conversion.html</guid>
 <pubDate>Fri, 27 Nov 2026 08:17:01 GMT</pubDate>
 <description>Convert acre to are using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.</description>
-</item>
-<item>
-<title>Acres to Hectares Converter</title>
-<link>https://friendlycalculator.in/calculators/acres-to-hectares-converter.html</link>
-<guid isPermaLink="true">https://friendlycalculator.in/calculators/acres-to-hectares-converter.html</guid>
-<pubDate>Fri, 27 Nov 2026 08:17:01 GMT</pubDate>
-<description>Convert acres into hectares and square metres Use your own inputs and review the method before relying on the estimate.</description>
 </item>
 </channel>
 </rss>
