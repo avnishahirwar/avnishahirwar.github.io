@@ -20,7 +20,7 @@ function assertPublishedSearchRoutesIndexed(searchIndex) {
 
 function assertIndexabilityMatchesPublicationPolicy({ html, route, directory, about, searchIndex }) {
   const robots = html.match(/<meta[^>]*name=["']robots["'][^>]*content=["']([^"']*)/i)?.[1] || 'index,follow';
-  const noindex = /\\bnoindex\\b/i.test(robots);
+  const noindex = /\bnoindex\b/i.test(robots);
   const qualityPass = html.includes('data-quality-pass="thin"');
   const published = !noindex || qualityPass;
   if (published) {
