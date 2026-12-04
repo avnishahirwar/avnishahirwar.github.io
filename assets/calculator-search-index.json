@@ -28441,5 +28441,75 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "ai inference cost calculator token pricing llm api input tokens output tokens",
+    "description": "Estimate language-model API inference cost from token volume, request count and per-million-token pricing."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "api rate limit calculator requests per second rpm throughput batch processing",
+    "description": "Estimate API request throughput, daily capacity and time required to process a batch within a rate limit."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "cidr subnet calculator ipv4 network subnet mask hosts prefix",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate usable hosts per subnet."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "cpu performance calculator processor cores clock speed utilization comparison",
+    "description": "Compare normalized CPU performance estimates from core count, clock speed and utilization."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "ipv4 address calculator subnet hosts network prefix address capacity",
+    "description": "Calculate IPv4 address capacity and estimated usable hosts from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "network latency bandwidth product calculator bdp data in flight tcp",
+    "description": "Estimate the amount of data in flight from network bandwidth and one-way or round-trip latency."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "neural network parameter calculator trainable weights dense layer machine learning",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Physics",
+    "keywords": "robot battery runtime calculator voltage capacity load discharge runtime",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Physics",
+    "keywords": "robot gear ratio calculator output speed torque drivetrain gear train",
+    "description": "Calculate drivetrain gear ratio, output speed and ideal torque multiplication for a robot."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Business",
+    "keywords": "uptime sla downtime calculator service availability monthly annual downtime",
+    "description": "Convert a service availability percentage into allowable downtime over a day, month or year."
   }
 ]
