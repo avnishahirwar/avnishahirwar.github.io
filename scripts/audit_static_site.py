@@ -25,6 +25,7 @@ REQUIRED_PATHS = (
     "assets/site-shell.css",
 )
 EXPECTED_HOST = "friendlycalculator.in"
+EXCLUDED_PREFIXES = ("admin/", "tests/")
 
 
 def _local_name(tag: str) -> str:
@@ -168,8 +169,8 @@ def _scan_html_inventory(root: Path, sitemap_urls: set[str]) -> dict:
     duplicate_canonical_groups = sum(1 for count in canonical_counts.values() if count > 1)
     return {
         "html_files_scanned": len(html_files),
-        "eligible_public_html_files": public_files,
-        "noindex_or_excluded_html_files": excluded_files,
+        "html_files_without_noindex_directive": public_files,
+        "html_files_noindex_or_excluded": excluded_files,
         "pages_with_title": metrics["pages_with_title"],
         "pages_missing_title": metrics["pages_missing_title"],
         "pages_with_description": metrics["pages_with_description"],
@@ -182,8 +183,8 @@ def _scan_html_inventory(root: Path, sitemap_urls: set[str]) -> dict:
         "pages_with_jsonld": metrics["pages_with_jsonld"],
         "pages_with_hreflang": metrics["pages_with_hreflang"],
         "hreflang_alternates": metrics["hreflang_alternates"],
-        "indexable_pages_in_sitemap": metrics["indexable_pages_in_sitemap"],
-        "indexable_pages_missing_from_sitemap": metrics["indexable_pages_missing_from_sitemap"],
+        "candidate_pages_in_sitemap": metrics["indexable_pages_in_sitemap"],
+        "candidate_pages_missing_from_sitemap": metrics["indexable_pages_missing_from_sitemap"],
         "duplicate_title_groups": duplicate_title_groups,
         "duplicate_canonical_groups": duplicate_canonical_groups,
     }
