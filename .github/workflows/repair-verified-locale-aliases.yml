@@ -7,6 +7,13 @@ on:
       - ".github/workflows/repair-verified-locale-aliases.yml"
       - "scripts/repair-verified-locale-aliases.cjs"
       - "tests/repair-verified-locale-aliases.test.cjs"
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+    paths:
+      - ".github/workflows/repair-verified-locale-aliases.yml"
+      - "scripts/repair-verified-locale-aliases.cjs"
+      - "tests/repair-verified-locale-aliases.test.cjs"
 permissions:
   contents: write
 concurrency:
