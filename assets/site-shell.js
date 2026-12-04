@@ -1944,7 +1944,16 @@ if (isProductionAnalyticsHost) {
   // placement review; the current navigation and calculator pages remain ad-free.
   const isProductionAdHost = String(window.location.hostname || '').toLowerCase() === 'friendlycalculator.in';
   const adsOptedIn = document.documentElement.dataset.fcEnableAutoAds === 'true';
-  if (isProductionAdHost && adsOptedIn && !document.querySelector('script[src*="adsbygoogle.js"]')) {
+  // Never show ads on noindex pages or on pages with too little original text.
+  const adContentEligible = () => {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
+    const main = document.querySelector('main');
+    if (!main) return true;
+    const words = String(main.innerText || main.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+    return words >= 400;
+  };
+  if (isProductionAdHost && adsOptedIn && adContentEligible() && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const a = document.createElement('script');
     a.async = true;
     a.crossOrigin = 'anonymous';
