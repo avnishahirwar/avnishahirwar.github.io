@@ -1949,6 +1949,7 @@ if (isProductionAnalyticsHost) {
     a.async = true;
     a.crossOrigin = 'anonymous';
     a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404';
+    a.setAttribute('data-overlays', 'bottom');
     document.head.appendChild(a);
   }
 

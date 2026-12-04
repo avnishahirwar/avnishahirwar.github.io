@@ -58,8 +58,9 @@ test('AdSense publisher script loads only on the canonical production hostname',
   function injectedScripts(hostname) {
     const inserted = [];
     const document = {
+      documentElement: { dataset: { fcEnableAutoAds: 'true' } },
       querySelector: () => null,
-      createElement: tag => ({ tagName: tag.toUpperCase() }),
+      createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
     vm.runInNewContext(gate, { window: { location: { hostname } }, document });
@@ -69,6 +70,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
   assert.equal(production.length, 1);
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
+  assert.equal(production[0].attributes['data-overlays'], 'bottom');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }

@@ -9,13 +9,14 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-dom
 assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
+assert.match(source, /setAttribute\('data-overlays',\s*'bottom'\)/, 'anchor overlays are restricted to the bottom');
 
 function injectedScripts(hostname, optIn = false) {
   const inserted = [];
   const document = {
     documentElement: { dataset: optIn ? { fcEnableAutoAds: 'true' } : {} },
     querySelector: () => null,
-    createElement: tag => ({ tagName: tag.toUpperCase() }),
+    createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
     head: { appendChild: script => inserted.push(script) }
   };
   vm.runInNewContext(source, { window: { location: { hostname } }, document });
@@ -26,6 +27,7 @@ const production = injectedScripts('friendlycalculator.in', true);
 assert.equal(production.length, 1, 'production opt-in pages load one publisher script');
 assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
 assert.equal(production[0].crossOrigin, 'anonymous');
+assert.equal(production[0].attributes['data-overlays'], 'bottom');
 assert.equal(injectedScripts('friendlycalculator.in', false).length, 0, 'production pages stay opt-in');
 for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
   assert.equal(injectedScripts(hostname, true).length, 0, hostname + ' must not load publisher ads');

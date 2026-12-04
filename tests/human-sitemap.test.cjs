@@ -8,7 +8,7 @@ const html=fs.readFileSync(path.join(root,'sitemap.html'),'utf8');
 const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
 const client=fs.readFileSync(path.join(root,'assets/human-sitemap.js'),'utf8');
 const { renderHumanSitemap } = require('../scripts/generate-human-sitemap.cjs');
-const { publishedCalculatorEntries } = require('../scripts/sync-calculator-counts.cjs');
+const { publishedCalculatorEntries, catalogueCount } = require('../scripts/sync-calculator-counts.cjs');
 const canonicalEntries = publishedCalculatorEntries();
 
 test('human sitemap lists every public calculator catalogue URL exactly once',()=>{
@@ -48,4 +48,14 @@ test('human sitemap initializes its visible total from the generated catalogue o
  assert.ok(client.includes("const total=Number(document.querySelector('[data-sitemap-total]')?.dataset.sitemapTotal||0);"));
  assert.ok(client.lastIndexOf('filter();') > client.indexOf("document.querySelectorAll('.sitemap-category-index a')"), 'The initial count refresh must run after event listeners are registered');
  assert.ok(client.includes("status.textContent=query?visible.toLocaleString()+' matching calculator entries.':total.toLocaleString()+' entries across '+groups.length+' categories.';"));
+});
+
+test('homepage, sitemap and English/Hindi Founder pages show one canonical catalogue total', () => {
+ const total = catalogueCount().toLocaleString('en-US');
+ const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+ const englishFounder = fs.readFileSync(path.join(root, 'calculator/founder.html'), 'utf8');
+ const hindiFounder = fs.readFileSync(path.join(root, 'hi/calculator/founder.html'), 'utf8');
+ assert.ok(homepage.includes(`Total catalogue: ${total} entries.`));
+ assert.ok(html.includes(`<strong>${total}</strong> public catalogue entries`));
+ for (const page of [englishFounder, hindiFounder]) assert.ok(page.includes(`<strong>${total} canonical catalogue entries</strong>`));
 });

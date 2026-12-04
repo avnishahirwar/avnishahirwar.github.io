@@ -303,7 +303,7 @@ function transformedFiles() {
   const englishFiles = [
     'index.html', 'calculator/about.html', 'calculator/api.html',
     'calculator/site-directory.html', 'calculators/gst-calculator.html', 'calculators/salary-calculator.html',
-    'hi/calculator/about.html', 'hi/calculator/site-directory.html', 'calculator/founder.html'
+    'hi/calculator/about.html', 'hi/calculator/site-directory.html', 'calculator/founder.html', 'hi/calculator/founder.html'
   ];
   for (const relative of englishFiles) {
     const absolute = path.join(ROOT, relative);
@@ -311,7 +311,7 @@ function transformedFiles() {
     let html = fs.readFileSync(absolute, 'utf8');
     if (relative === 'index.html') html = updateHomepage(html, total, false, core, sectionCardCounts(fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8')));
     else if (DIRECTORY_FILES.includes(relative)) html = updateDirectoryCounters(html, total);
-    else if (relative === 'calculator/founder.html') html = updateFounder(html, total);
+    else if (relative.endsWith('/founder.html')) html = updateFounder(html, total);
     else if (relative === 'calculator/about.html') html = updateAboutCatalogue(updateGlobalText(html, total, core, international), entries);
     else html = updateGlobalText(html, total, core, international);
     result.set(relative, html);
