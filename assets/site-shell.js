@@ -351,6 +351,38 @@ setMeta('meta[property="og:image:height"]','content','630');
 setMeta('meta[name="twitter:card"]','content','summary_large_image');
 setMeta('meta[name="twitter:image"]','content','https://friendlycalculator.in/og-friendly-calculator.png');
 
+// Improve formula readability without rewriting calculator code or URL/query text.
+// Only text nodes inside formula-labelled containers are transformed, so expressions
+// used by scripts and input values remain unchanged.
+const renderFormulaSuperscripts=()=>{
+  document.querySelectorAll('.formula,[class*="formula"]').forEach(container=>{
+    if(container.dataset.fcFormulaRendered==='1')return;
+    const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(node.parentElement?.closest('script,style,textarea,input,select,sup'))continue;
+      if(/\^\s*\{?[A-Za-z0-9]+\}?/.test(node.nodeValue||''))nodes.push(node);
+    }
+    nodes.forEach(node=>{
+      const fragment=document.createDocumentFragment();
+      const parts=(node.nodeValue||'').split(/(\^\s*\{?[A-Za-z0-9]+\}?)/g);
+      parts.forEach(part=>{
+        const match=part.match(/^\^\s*\{?([A-Za-z0-9]+)\}?$/);
+        if(!match){fragment.appendChild(document.createTextNode(part));return;}
+        const sup=document.createElement('sup');
+        sup.textContent=match[1];
+        sup.setAttribute('aria-label','to the power of '+match[1]);
+        fragment.appendChild(sup);
+      });
+      node.replaceWith(fragment);
+    });
+    container.dataset.fcFormulaRendered='1';
+  });
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',renderFormulaSuperscripts,{once:true});
+else renderFormulaSuperscripts();
+
 
 // Ad placements stay absent until approved ad units are configured and serving.
 if(p.includes('/calculators/compound-interest-calculator.html')&&p.split('/').length>3){document.getElementById('v3')?.closest('label')?.remove();}
