@@ -2572,8 +2572,8 @@ test('homepage and salary analytics load only through the canonical-host-gated s
   assert.ok(shell.includes(analyticsGate), 'shared shell must keep analytics off privacy and consent-review pages');
   assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB'"), 'shared shell must load the single configured GTM container');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.match(html, /<script src="\\/assets\\/site-shell\\.js[^"]*" defer><\\/script>/, name + ' must use the shared analytics-gated shell');
-    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-[A-Z0-9]+/, name + ' must not add a duplicate direct GA4 loader');
+    assert.match(html, /<script src="\/assets\/site-shell\.js[^"]*" defer><\/script>/, name + ' must use the shared analytics-gated shell');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, name + ' must not add a duplicate direct GA4 loader');
   }
-  assert.match(salary, /gtag\\('event','calculator_used'/, 'salary calculator may emit its non-sensitive engagement event through the shared gtag adapter');
+  assert.match(salary, /gtag\('event','calculator_used'/, 'salary calculator may emit its non-sensitive engagement event through the shared gtag adapter');
 });
