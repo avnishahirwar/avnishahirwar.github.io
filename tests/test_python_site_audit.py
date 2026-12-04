@@ -42,6 +42,41 @@ class StaticSiteAuditTests(unittest.TestCase):
             self.assertEqual(result["summary"]["page_urls_scanned"], 2)
             self.assertEqual(result["summary"]["missing_local_html_routes"], 0)
 
+
+    def test_nested_sitemap_index_is_followed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_site(root)
+            nested_dir = root / "sitemaps"
+            nested_dir.mkdir()
+            (root / "calculators" / "hindi-sample.html").write_text(
+                "<!doctype html><title>Hindi sample</title>", encoding="utf-8"
+            )
+            (nested_dir / "locale-index.xml").write_text(
+                '<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                '<sitemap><loc>https://friendlycalculator.in/sitemaps/hi.xml</loc></sitemap>'
+                '</sitemapindex>',
+                encoding="utf-8",
+            )
+            (nested_dir / "hi.xml").write_text(
+                '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                '<url><loc>https://friendlycalculator.in/calculators/hindi-sample.html</loc></url>'
+                '</urlset>',
+                encoding="utf-8",
+            )
+            index = root / "sitemap-index.xml"
+            content = index.read_text(encoding="utf-8").replace(
+                "</sitemapindex>",
+                '<sitemap><loc>https://friendlycalculator.in/sitemaps/locale-index.xml</loc></sitemap></sitemapindex>',
+            )
+            index.write_text(content, encoding="utf-8")
+
+            result = run_audit(root)
+            self.assertEqual(result["summary"]["page_urls_scanned"], 3)
+            self.assertEqual(result["summary"]["sitemap_files_discovered"], 4)
+            self.assertEqual(result["summary"]["missing_local_html_routes"], 0)
+
+
     def test_duplicate_url_is_reported_as_warning(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
