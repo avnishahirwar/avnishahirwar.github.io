@@ -2588,7 +2588,8 @@ test('shared-shell GTM analytics are restricted to canonical production hosts wi
   assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]/);
   assert.match(shell, /if\(isProductionAnalyticsHost&&!/);
   assert.match(shell, /gtmScript\.src='https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MGJQH4DB'/);
-  assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
+  assert.match(shell, /GA4 is configured through GTM-MGJQH4DB only/);
+  assert.match(homepage, /\/assets\/site-shell\.js/);
   assert.match(salary, /\/assets\/site-shell\.js/);
   assert.doesNotMatch(homepage, /gtag\(['"]config['"],['"]G-[^'"]+['"]\)/);
   assert.doesNotMatch(salary, /gtag\(['"]config['"],['"]G-[^'"]+['"]\)/);
