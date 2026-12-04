@@ -1358,7 +1358,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v17/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -2559,19 +2559,29 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared GTM bootstrap gated to canonical production hosts', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, name + ' must not load a direct GA4 script');
+    assert.doesNotMatch(html, /gtag\(['"]config['"]/, name + ' must not initialize a separate direct GA4 destination');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+
+  const gate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const start = shell.indexOf(gate);
+  const end = shell.indexOf("\nconst p=location.pathname", start);
+  assert.ok(start >= 0 && end > start, 'shared analytics bootstrap is bounded before the locale/runtime section');
+  const analyticsBlock = shell.slice(start, end);
+  assert.match(analyticsBlock, /if\(isProductionAnalyticsHost\s*&&/, 'analytics loading is gated to canonical production hosts');
+  assert.match(analyticsBlock, /gtmScript\.src='https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MGJQH4DB'/, 'the shared GTM container is loaded once by the production-gated bootstrap');
+  assert.match(analyticsBlock, /window\.__fcGtmContainerLoaded/, 'the shared GTM container is protected against duplicate injection');
+  assert.doesNotMatch(analyticsBlock, /G-QVWQSEDRGL/, 'the retired direct GA4 measurement ID is not reintroduced by page templates');
+});
+
+test('UK business page points to the canonical root payment-test information page', () => {
+  const html = fs.readFileSync(path.join(root, 'uk/calculator/business.html'), 'utf8');
+  assert.match(html, /href="\/calculator\/payment-test\.html"/);
+  assert.doesNotMatch(html, /href="payment-test\.html"/);
 });

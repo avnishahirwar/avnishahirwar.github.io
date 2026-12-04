@@ -47,3 +47,9 @@ test('locale sitemap generator preserves the newsroom sitemap in the top-level i
   assert.ok(generator.includes("length !== 6"), 'Generator must validate all six top-level sitemap entries');
   assert.ok(generator.includes("exactly six sitemap entries"), 'Generator error message must match the six-entry contract');
 });
+
+test('site directory generator refreshes locale sitemap segments after route repairs', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/generate-site-directory.yml'), 'utf8');
+  assert.match(workflow, /node scripts\/generate-sitemaps\.cjs && node scripts\/generate-locale-sitemaps\.cjs/);
+  assert.match(workflow, /git add -A/);
+});
