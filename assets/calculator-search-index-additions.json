@@ -5864,5 +5864,68 @@
     "category": "Finance",
     "keywords": "credit card interest calculator billing cycle and 12 month cost estimate the interest on a credit card balance for one billing cycle and the cost of carrying that balance for a year at your annual rate",
     "description": "Estimate the interest on a credit card balance for one billing cycle and the cost of carrying that balance for a year at your annual rate."
+  },
+  {
+    "name": "KCC Interest Calculator (Kisan Credit Card Interest and Subvention)",
+    "url": "/calculators/kcc-interest-calculator.html",
+    "category": "Finance",
+    "keywords": "kcc interest calculator kisan credit card interest and subvention estimate kisan credit card interest for a chosen period and see the effect of an interest subvention and a prompt repayment incentive on the effective rate",
+    "description": "Estimate Kisan Credit Card interest for a chosen period, and see the effect of an interest subvention and a prompt repayment incentive on the effective rate."
+  },
+  {
+    "name": "Solution Dilution Calculator (C1V1 = C2V2)",
+    "url": "/calculators/solution-dilution-calculator.html",
+    "category": "Physics",
+    "keywords": "solution dilution calculator c1v1 c2v2 find how much stock solution and how much diluent you need to make a chosen volume at a lower concentration using c1v1 c2v2",
+    "description": "Find how much stock solution and how much diluent you need to make a chosen volume at a lower concentration, using C1V1 = C2V2."
+  },
+  {
+    "name": "Mixing Ratio Calculator (Parts A to B for Any Total Volume)",
+    "url": "/calculators/mixing-ratio-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "mixing ratio calculator parts a to b for any total volume split a total volume into two components for any mixing ratio such as 1 4 2 1 or 50 1 for fuel mixes paint concentrates concrete and cleaning solutions",
+    "description": "Split a total volume into two components for any mixing ratio such as 1:4, 2:1 or 50:1, for fuel mixes, paint, concentrates, concrete and cleaning solutions."
+  },
+  {
+    "name": "Mileage Reimbursement Calculator (Distance × Rate + Extras)",
+    "url": "/calculators/mileage-reimbursement-calculator.html",
+    "category": "Finance",
+    "keywords": "mileage reimbursement calculator distance rate extras work out a travel reimbursement from the distance driven the rate per mile or kilometre set by your employer or tax authority and extra costs such as tolls and parking",
+    "description": "Work out a travel reimbursement from the distance driven, the rate per mile or kilometre set by your employer or tax authority, and extra costs such as tolls and parking."
+  },
+  {
+    "name": "Meter Converter (m to km, cm, mm, feet, inches, yards and miles)",
+    "url": "/calculators/meter-converter.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "meter converter m to km cm mm feet inches yards and miles convert metres into kilometres centimetres millimetres feet inches yards and miles in one step with the conversion factors shown",
+    "description": "Convert metres into kilometres, centimetres, millimetres, feet, inches, yards and miles in one step, with the conversion factors shown."
+  },
+  {
+    "name": "Mileage Calculator (km per Litre, Litres per 100 km, MPG and Cost per km)",
+    "url": "/calculators/mileage-calculator.html",
+    "category": "Finance",
+    "keywords": "mileage calculator km per litre litres per 100 km mpg and cost per km calculate your vehicle mileage from distance and fuel used in km per litre litres per 100 km and miles per gallon plus the fuel cost per kilometre",
+    "description": "Calculate your vehicle mileage from distance and fuel used, in km per litre, litres per 100 km and miles per gallon, plus the fuel cost per kilometre."
+  },
+  {
+    "name": "Balance Transfer Savings Calculator (Interest Saved After Fees)",
+    "url": "/calculators/balance-transfer-savings-calculator.html",
+    "category": "Finance",
+    "keywords": "balance transfer savings calculator interest saved after fees compare the interest on your current card or loan with a lower rate balance transfer offer subtract the transfer fee and see your net saving",
+    "description": "Compare the interest on your current card or loan with a lower-rate balance transfer offer, subtract the transfer fee and see your net saving."
+  },
+  {
+    "name": "Steps to Km Calculator (Steps to Distance, Miles and Walking Time)",
+    "url": "/calculators/steps-to-km-calculator.html",
+    "category": "Health",
+    "keywords": "steps to km calculator steps to distance miles and walking time convert your step count to kilometres and miles using your own stride length and estimate the walking time at your usual speed",
+    "description": "Convert your step count to kilometres and miles using your own stride length, and estimate the walking time at your usual speed."
+  },
+  {
+    "name": "Stock Average Calculator (Average Buy Price After Multiple Purchases)",
+    "url": "/calculators/stock-average-calculator.html",
+    "category": "Finance",
+    "keywords": "stock average calculator average buy price after multiple purchases work out your average buy price total quantity and total investment after buying the same stock in up to three lots at different prices",
+    "description": "Work out your average buy price, total quantity and total investment after buying the same stock in up to three lots at different prices."
   }
 ]
