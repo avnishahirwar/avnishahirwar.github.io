@@ -31,11 +31,9 @@ async function testKeyboardFlow(page) {
   const skip = page.locator('a.fc-skip-link');
   await skip.waitFor({ state: 'attached' });
   await page.evaluate(() => {
-    const active = document.activeElement;
-    if (active && active !== document.body) active.blur();
-    document.body.setAttribute('tabindex', '-1');
-    document.body.focus();
-    document.body.removeAttribute('tabindex');
+    if (document.activeElement && document.activeElement !== document.body) {
+      document.activeElement.blur();
+    }
     window.scrollTo(0, 0);
   });
   await page.keyboard.press('Tab');
