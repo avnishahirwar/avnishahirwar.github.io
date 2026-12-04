@@ -21,6 +21,25 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('locale URL prefix wins over an incorrect English document lang and explicit fallback persists', () => {
+  assert.match(shell, /const currentLocale=p==='\/'\?\(requestedLocale\|\|preferredUiLocale\):\(isUkrainianCalculatorPath\?'uk':\(pathLocale/);
+  assert.match(shell, /const requestedLocale=requestedUiLocale&&Object\.hasOwn\(supportedUiLocales,requestedUiLocale\)\?requestedUiLocale:null/);
+  assert.match(shell, /const pathLocale=\(\/\^\\\//);
+  assert.match(shell, /if\(requestedLocale&&requestedLocale!==currentDocumentLocale\)/);
+  assert.match(shell, /localStorage\.setItem\('fc-language-preference',requestedLocale\)/);
+  assert.match(shell, /if\(p==='\/'&&currentLocale!=='en'\)location\.replace\(localeHome\[currentLocale\]/);
+});
+
+test('homepage uses one primary calculator search rather than duplicating the shared header search', () => {
+  assert.match(shell, /if \(!row \|\| \(location\.pathname==='\/' && document\.getElementById\('fc-home-tool-search'\)\)\) return;/);
+  const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(homepage, /id="fc-home-tool-search"/);
+  assert.doesNotMatch(homepage, /id="top-20-calculators"|id="world-top-20-calculators"/);
+  assert.doesNotMatch(homepage, /The calculators Indians use most|Top 20 Calculators in the World/);
+  assert.match(homepage, /Saved only on this device\./);
+  assert.doesNotMatch(homepage, /Use Friendly Calculator in your own work/);
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
