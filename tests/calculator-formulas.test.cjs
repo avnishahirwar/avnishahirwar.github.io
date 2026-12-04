@@ -766,8 +766,8 @@ test('About and Contact pages show consistent ownership, catalogue count and the
 test('Privacy policy does not claim Google CMP is live before account-side publication', () => {
   const privacy = fs.readFileSync(new URL('../calculator/privacy.html', 'file://' + __filename), 'utf8');
   assert.match(privacy, /Google <strong>Privacy &amp; messaging<\/strong>/);
-  assert.match(privacy, /message has not yet been published/);
-  assert.match(privacy, /does not claim that a Google-certified CMP is already active/);
+  assert.match(privacy, /message is not treated as active/);
+  assert.match(privacy, /this website makes no claim that a Google-certified CMP is live/);
 });
 
 
@@ -783,8 +783,13 @@ test('Hindi Income Tax uses its reviewed localized model while other translated 
     const html = fs.readFileSync(new URL('../' + locale + '/calculators/income-tax-calculator.html', 'file://' + __filename), 'utf8');
     assert.match(html, /id="localized-tax-review-note"/, locale + ' has a review notice');
     assert.match(html, /calculators\/income-tax-calculator\.html/, locale + ' links to the reviewed English model');
-    assert.ok((html.match(/aria-hidden="true"/g) || []).length >= 3, locale + ' hides the old form, result and legacy explanation panels');
     assert.doesNotMatch(html, /function run\(\)/, locale + ' no longer executes the retired simplified model');
+    if (locale === 'ta') {
+      assert.match(html, /name="robots" content="noindex,follow/, 'The untranslated Tamil page remains noindex until localization review');
+      assert.doesNotMatch(html, /hreflang=/, 'The unreviewed Tamil page must not claim language alternates');
+    } else {
+      assert.ok((html.match(/aria-hidden="true"/g) || []).length >= 3, locale + ' keeps retired calculator panels hidden');
+    }
   }
 });
 
