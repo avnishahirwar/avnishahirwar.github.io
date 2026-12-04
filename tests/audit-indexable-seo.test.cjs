@@ -31,7 +31,7 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
     title: 'Friendly Calculator Home',
     description: 'Free calculators for everyday planning and clear calculations.',
     h1: 'Friendly Calculator',
-    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/">'
+    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/"><link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/">'
   }));
   write(root, 'hi/index.html', page({
     lang: 'hi',
@@ -39,7 +39,7 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
     title: 'मुफ़्त कैलकुलेटर',
     description: 'रोज़मर्रा की गणना के लिए मुफ़्त कैलकुलेटर।',
     h1: 'मुफ़्त कैलकुलेटर',
-    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">'
+    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/"><link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/">'
   }));
   write(root, 'calculators/solar-panel-size-calculator.html', page({
     canonical: 'https://friendlycalculator.in/calculators/solar-panel-size-calculator.html',
@@ -70,6 +70,8 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
   assert.equal(report.totals.noindexPagesExcluded, 1);
   assert.equal(report.totals.selfCanonicalIndexablePages, 4);
   assert.equal(report.totals.hreflangVerifiedReciprocalLinks, 2);
+  assert.equal(report.totals.xDefaultLinksExamined, 2);
+  assert.equal(report.totals.xDefaultVerifiedLinks, 2);
   assert.equal(report.totals.sitemapMissingFiles, 0);
   assert.equal(report.totals.calculatorPagesMissingFromSearchIndex, 0);
   assert.ok(report.totals.brokenInternalLinks >= 1);
