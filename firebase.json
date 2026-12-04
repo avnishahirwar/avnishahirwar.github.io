@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "site": "friendlycalculatorin",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      ".github/**",
+      "tests/**",
+      "scripts/**",
+      "functions/**",
+      "supabase/**",
+      "workers/**",
+      "mcp-server/**",
+      "tools_generate_converters.py",
+      "**/*.md",
+      "LICENSE",
+      "CNAME",
+      "OneSignalSDK-v16-ServiceWorker.zip"
+    ]
+  }
+}
