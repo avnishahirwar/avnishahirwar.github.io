@@ -22,9 +22,11 @@ test('global language selector supports all configured locales', () => {
 });
 
 test('published locale routes override stale document language and saved choice covers English fallbacks', () => {
-  assert.ok(shell.includes("const routeLocaleCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en')"));
-  assert.ok(shell.includes("const routeLocaleMatch=new RegExp"));
-  assert.ok(shell.includes("const pathLocale=routeLocaleMatch?"));
+  assert.ok(shell.includes("const fcRouteLocaleCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en')"));
+  assert.ok(shell.includes("const fcRouteLocaleMatch=new RegExp"));
+  assert.ok(shell.includes("document.documentElement.lang=isEnglishUkMarketPath?'en-GB':(routeLocale||declaredDocumentLang||'en')"));
+  assert.ok(shell.includes("const effectiveLocale=isEnglishUkMarketPath?'en':(routeLocale||declaredLocale||'en')"));
+  assert.ok(shell.includes("const pathLocale=fcRouteLocaleMatch?"));
   assert.ok(shell.includes("currentDocumentLocale!=='en'&&Object.hasOwn(supportedUiLocales,currentDocumentLocale)"));
   assert.ok(shell.includes("const localePrefixPattern=new RegExp"));
   assert.ok(shell.includes("const normalizedPath=p.replace(localePrefixPattern,'')"));
@@ -145,7 +147,7 @@ test('All configured locale routes enforce their document language and writing d
   assert.ok(shell.includes("const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();"));
   assert.ok(shell.includes('document.documentElement.lang=declaredDocumentLang||routeLocale;'));
   assert.ok(shell.includes("document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';"));
-  const routeMatch = shell.match(/const routeLocaleMatch=([^;]+);/);
+  const routeMatch = shell.match(/const fcRouteLocaleMatch=([^;]+);/);
   assert.ok(routeMatch, 'Expected route locale detection');
   assert.doesNotMatch(routeMatch[1], /(?:^|\|)uk(?:\||\))/,
     '/uk/ is an English-GB market hub, not a Ukrainian language route');
