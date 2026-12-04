@@ -1814,6 +1814,8 @@ const mountSettingsQuickActions=()=>{
   trigger.textContent=(language==='hi'?'सेटिंग्स':language==='es'?'Ajustes':language==='fr'?'Paramètres':language==='de'?'Einstellungen':language==='ja'?'設定':language==='ru'?'Настройки':'Settings');
   trigger.setAttribute('aria-label',panel.getAttribute('aria-label')||'Settings & Accessibility');
   trigger.classList.add('fc-settings-hub-trigger','fc-footer-settings-link');
+  trigger.style.setProperty('color','#ffffff','important');
+  trigger.style.setProperty('background','transparent','important');
   document.getElementById('fc-settings-hub')?.remove();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSettingsQuickActions,{once:true});
