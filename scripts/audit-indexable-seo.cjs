@@ -50,6 +50,17 @@ function contentTags(html, name) {
   return [...html.matchAll(new RegExp('<' + name + '\\b[^>]*>([\\s\\S]*?)<\\/' + name + '>', 'gi'))]
     .map(match => cleanText(match[1]));
 }
+function firstMeaningfulParagraph(html) {
+  const main = (String(html || '').match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i) || [])[1] || html;
+  return contentTags(main, 'p').find(value => value.length >= 40)?.toLowerCase().replace(/\\s+/g, ' ').trim() || '';
+}
+function hasSameVisibleCopy(source, target) {
+  const sourceH1 = (source.h1[0] || '').toLowerCase().replace(/\\s+/g, ' ').trim();
+  const targetH1 = (target.h1[0] || '').toLowerCase().replace(/\\s+/g, ' ').trim();
+  const sourceIntro = firstMeaningfulParagraph(source.html);
+  const targetIntro = firstMeaningfulParagraph(target.html);
+  return Boolean(sourceH1 && sourceIntro && sourceH1 === targetH1 && sourceIntro === targetIntro);
+}
 function getMeta(html, name) {
   return tags(html, 'meta').filter(tag => attribute(tag, 'name').toLowerCase() === name.toLowerCase())
     .map(tag => attribute(tag, 'content'));
@@ -252,7 +263,7 @@ function audit(root) {
   const duplicateH1 = duplicateGroups(indexable, 'h1');
 
   const allUrlMap = new Map(pages.map(page => [samePageUrl(page.url), page]));
-  const hreflang = { links: 0, verifiedReciprocal: 0, manualReview: 0, missingTarget: 0, nonIndexableTarget: 0, languageMismatch: 0, nonReciprocal: 0, wrongConceptPath: 0 };
+  const hreflang = { links: 0, verifiedReciprocal: 0, manualReview: 0, missingTarget: 0, nonIndexableTarget: 0, languageMismatch: 0, nonReciprocal: 0, wrongConceptPath: 0, untranslatedContentMatch: 0 };
   const hreflangExamples = [];
   for (const source of indexable) {
     for (const link of source.alternates) {
@@ -293,6 +304,14 @@ function audit(root) {
         hreflang.wrongConceptPath++;
         hreflang.manualReview++;
         if (hreflangExamples.length < 200) hreflangExamples.push({ type: 'manual-review-different-route', source: source.path, target: target.path, hreflang: declaredLang });
+        continue;
+      }
+      if (hasSameVisibleCopy(source, target)) {
+        hreflang.untranslatedContentMatch++;
+        hreflang.manualReview++;
+        if (hreflangExamples.length < 200) hreflangExamples.push({
+          type: 'untranslated-visible-copy', source: source.path, target: target.path, hreflang: declaredLang
+        });
         continue;
       }
       hreflang.verifiedReciprocal++;
@@ -459,6 +478,7 @@ function audit(root) {
       hreflangLanguageMismatches: hreflang.languageMismatch,
       hreflangNonReciprocal: hreflang.nonReciprocal,
       hreflangWrongConceptPath: hreflang.wrongConceptPath,
+      hreflangUntranslatedContentMatches: hreflang.untranslatedContentMatch,
       schemaScripts: schemaStats.scripts,
       invalidJsonLd: schemaStats.invalidJson,
       jsonLdMissingContext: schemaStats.missingContext,
