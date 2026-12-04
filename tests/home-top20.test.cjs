@@ -110,15 +110,25 @@ test('SWP and loan eligibility', () => {
   close(e.loan, 40000 * (1 - Math.pow(1 + 8.5 / 1200, -240)) / (8.5 / 1200), 0.5);
 });
 
-test('homepage places the Top 20 section above the catalogue search and keeps a crawlable link list', () => {
+test('homepage exposes a compact popular shortlist without retired Top-20 sections', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const top = html.indexOf('id="top-20-calculators"');
-  assert.ok(top > 0, 'Top 20 section is present');
-  assert.ok(top < html.indexOf('id="home-tool-search-title"'), 'Top 20 comes before the search block');
-  assert.ok(html.includes('data-top20'));
-  const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
-  assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
-  assert.ok(lazyLoader.includes('/assets/home-top20.js'));
-  const section = html.slice(top, html.indexOf('</section>', top));
-  for (const c of T.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' link in static list');
+  assert.doesNotMatch(html, /Top 20 Calculators|id="top-20-calculators"|id="world-top-20-calculators"/);
+  assert.doesNotMatch(html, /data-top20|data-world20|homepage-lazy-widgets\.js/);
+  const first = html.indexOf('<nav class="home-popular-tools"');
+  const firstEnd = html.indexOf('</nav>', first);
+  const more = html.indexOf('<details class="fc-popular-more">', first);
+  const moreNav = html.indexOf('<nav class="home-popular-tools"', more);
+  const moreEnd = html.indexOf('</nav>', moreNav);
+  assert.ok(first >= 0 && firstEnd > first && moreNav > more && moreEnd > moreNav);
+  const routes = [
+    ...[...html.slice(first, firstEnd).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]),
+    ...[...html.slice(moreNav, moreEnd).matchAll(/<a href="([^"]+)"/g)].map(match => match[1])
+  ];
+  assert.equal(routes.length, 16);
+  assert.equal(new Set(routes).size, 16, 'popular destinations must not repeat');
+  for (const route of routes) assert.ok(fs.existsSync(path.join(root, route.slice(1))), route + ' must remain an existing page');
+  assert.ok(html.includes('Browse all 21 calculator categories and the complete directory'));
+  assert.ok(html.includes('href="/calculator/physics-calculators.html"'));
+});
+
 });
