@@ -25,6 +25,7 @@ test('published locale routes override stale document language and saved choice 
   assert.ok(shell.includes("const routeLocaleCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en')"));
   assert.ok(shell.includes("const routeLocaleMatch=new RegExp"));
   assert.ok(shell.includes("const pathLocale=routeLocaleMatch?"));
+  assert.ok(shell.includes("currentDocumentLocale!=='en'&&Object.hasOwn(supportedUiLocales,currentDocumentLocale)"));
   assert.ok(shell.includes("const localePrefixPattern=new RegExp"));
   assert.ok(shell.includes("const normalizedPath=p.replace(localePrefixPattern,'')"));
   assert.ok(shell.includes("const englishPath=p.replace(localePrefixPattern,'')"));
