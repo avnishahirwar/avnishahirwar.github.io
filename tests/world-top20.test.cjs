@@ -25,7 +25,7 @@ test('homepage no longer renders a separate worldwide Top-20 widget section', ()
   assert.doesNotMatch(html, /data-top20|data-world20|homepage-lazy-widgets\\.js/);
   assert.match(html, /id="fc-home-tool-search"/);
   assert.match(html, /Browse all 21 calculator categories and the complete directory/);
-  assert.match(html, /href="\\/calculator\\/physics-calculators\\.html"/);
+  assert.ok(html.includes('href="/calculator/physics-calculators.html"'));
   const first = html.indexOf('<nav class="home-popular-tools"');
   const firstEnd = html.indexOf('</nav>', first);
   const more = html.indexOf('<details class="fc-popular-more">', first);
