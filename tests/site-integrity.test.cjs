@@ -378,7 +378,10 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  assert.ok(hindiSitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  assert.equal(hindiSitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 1);
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
@@ -1357,7 +1360,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v17/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -2558,19 +2561,60 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared GTM bootstrap gated to canonical production hosts', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+
+  // Public pages must not bypass the one shared analytics bootstrap with stale direct GA4 tags.
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, name + ' must not load a direct GA4 script');
+    assert.doesNotMatch(html, /gtag\(['"]config['"]/, name + ' must not initialize a separate direct GA4 destination');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+
+  const gate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const start = shell.indexOf(gate);
+  const end = shell.indexOf("\nconst p=location.pathname", start);
+  assert.ok(start >= 0 && end > start, 'shared analytics bootstrap is bounded before the locale/runtime section');
+  const analyticsBlock = shell.slice(start, end);
+  assert.match(analyticsBlock, /if\(isProductionAnalyticsHost\s*&&/, 'analytics loading is gated to canonical production hosts');
+  assert.match(analyticsBlock, /gtmScript\.src='https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MGJQH4DB'/, 'the shared GTM container is loaded once by the production-gated bootstrap');
+  assert.match(analyticsBlock, /window\.__fcGtmContainerLoaded/, 'the shared GTM container is protected against duplicate injection');
+  assert.doesNotMatch(analyticsBlock, /G-QVWQSEDRGL/, 'the retired direct GA4 measurement ID is not reintroduced by page templates');
+});
+
+
+test('untranslated AHI, BAI and FFMI locale placeholders are noindexed and excluded from sitemaps', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'config/language-catalogue.json'), 'utf8'));
+  const locales = config.locales.map(locale => locale.code).filter(code => code !== 'en');
+  const slugs = [
+    'ahi-calculator-apnea-hypopnea-index.html',
+    'bai-calculator-body-adiposity-index.html',
+    'ffmi-calculator-fat-free-mass-index.html'
+  ];
+  const mainSitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+
+  for (const locale of locales) {
+    const localeSitemapPath = path.join(root, 'sitemap-' + locale + '.xml');
+    const localeSitemap = fs.existsSync(localeSitemapPath)
+      ? fs.readFileSync(localeSitemapPath, 'utf8')
+      : '';
+    for (const slug of slugs) {
+      const relative = locale + '/calculators/' + slug;
+      const file = path.join(root, relative);
+      assert.ok(fs.existsSync(file), 'Expected locale placeholder route: ' + relative);
+      const html = fs.readFileSync(file, 'utf8');
+      assert.match(html, /<meta name="robots" content="noindex,follow" data-fc-translation-status="pending">/);
+      assert.ok(html.includes('<link rel="canonical" href="https://friendlycalculator.in/calculators/' + slug + '">'));
+      assert.ok(html.includes('<meta property="og:url" content="https://friendlycalculator.in/calculators/' + slug + '">'));
+      assert.doesNotMatch(html, /hreflang=/i, 'Unreviewed duplicate copy must not claim a language alternate: ' + relative);
+      const badUrl = 'https://friendlycalculator.in/' + relative;
+      assert.equal((mainSitemap + localeSitemap).includes(badUrl), false, 'Noindex locale placeholder must be absent from sitemaps: ' + relative);
+    }
+  }
+
+  for (const slug of slugs) {
+    const source = fs.readFileSync(path.join(root, 'calculators', slug), 'utf8');
+    assert.doesNotMatch(source, /hreflang=/i, 'English source must not advertise unreviewed locale duplicates');
+  }
 });

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://friendlycalculator.in/hi/about.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/ae/</loc></url>
   <url><loc>https://friendlycalculator.in/hi/affiliate-disclosure.html</loc></url>
@@ -162,7 +162,6 @@
   <url><loc>https://friendlycalculator.in/hi/calculators/age-in-weeks-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/age-in-years-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/age-in-years-months-and-days-calculator.html</loc></url>
-  <url><loc>https://friendlycalculator.in/hi/calculators/ahi-calculator-apnea-hypopnea-</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/airline-passenger-load-factor-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/alabama-tax-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/albumin-globulin-ratio-calculator.html</loc></url>
@@ -195,7 +194,6 @@
   <url><loc>https://friendlycalculator.in/hi/calculators/baby-age-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/back-to-school-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/bag-footprint-calculator.html</loc></url>
-  <url><loc>https://friendlycalculator.in/hi/calculators/bai-calculator-body-adiposity-</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/baker-s-percentage-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/bar-to-psi-conversion.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/basel-leverage-ratio-calculator.html</loc></url>
@@ -373,7 +371,6 @@
   <url><loc>https://friendlycalculator.in/hi/calculators/feet-to-miles-converter.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/feet-to-yards-conversion.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/fertility-window-calculator.html</loc></url>
-  <url><loc>https://friendlycalculator.in/hi/calculators/ffmi-calculator-fat-free-mass-</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/fielding-percentage-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/fip-calculator-fielding-independent-pitching.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/calculators/floor-area-ratio-calculator.html</loc></url>
@@ -881,7 +878,7 @@
   <url><loc>https://friendlycalculator.in/hi/guides/index.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/guides/sip-5000-10-years.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/in/</loc></url>
-  <url><loc>https://friendlycalculator.in/hi/index.html</loc></url>
+  <url><loc>https://friendlycalculator.in/hi/index.html</loc><image:image><image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc></image:image></url>
   <url><loc>https://friendlycalculator.in/hi/india-tools/land-record-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/india-tools/rgpv-cgpa-calculator.html</loc></url>
   <url><loc>https://friendlycalculator.in/hi/india-tools/rooftop-solar-calculator.html</loc></url>
