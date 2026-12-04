@@ -39,6 +39,16 @@ function evaluateScientificExpression(input,mode='deg',variable=null,trace=null)
  if(!t.length)throw new Error('Enter an expression');const value=expression();if(p!==t.length)throw new Error('Unexpected token: '+peek().value);if(!Number.isFinite(value))throw new Error('Expression is outside the supported real-number domain');return value;
 }
 function format(n){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:8}).format(n)}
+function isHindi(){return (document.documentElement.lang||'').toLowerCase().split('-')[0]==='hi'}
+function localizeMessage(message){
+ if(!isHindi())return message;
+ if(message.startsWith('Unsupported character: '))return 'असमर्थित चिह्न: '+message.slice('Unsupported character: '.length);
+ if(message.startsWith('Expected '))return 'अपेक्षित चिह्न: '+message.slice('Expected '.length);
+ if(message.startsWith('Unknown function or constant: '))return 'अज्ञात फलन या स्थिरांक: '+message.slice('Unknown function or constant: '.length);
+ if(message.startsWith('Unexpected token: '))return 'अप्रत्याशित चिह्न: '+message.slice('Unexpected token: '.length);
+ return ({'Enter an expression':'गणितीय व्यंजक दर्ज करें।','Use x only in graph mode':'चर x का उपयोग केवल ग्राफ़ मोड में करें।','Expression is outside the supported real-number domain':'यह व्यंजक समर्थित वास्तविक-संख्या क्षेत्र के बाहर है।'})[message]||message;
+}
+function localizeStep(label){if(!isHindi())return label;return ({'Apply unary minus':'ऋण चिह्न लागू करें','Evaluate power':'घात की गणना','Multiply':'गुणा','Divide':'भाग','Add':'जोड़','Subtract':'घटाव'})[label]||label}
 window.FCScientific={evaluate:evaluateScientificExpression};
 document.addEventListener('DOMContentLoaded',()=>{
  const input=document.getElementById('expression'),result=document.getElementById('result'),status=document.getElementById('status'),mode=document.getElementById('angleMode'),keys=document.getElementById('keys');
@@ -46,10 +56,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  const calculate=()=>{
   try{
    const trace=[],value=evaluateScientificExpression(input.value,mode.value,null,trace);
-   result.textContent=format(value);status.textContent='Evaluated in '+(mode.value==='deg'?'degree':'radian')+' mode.';
-   if(steps){steps.replaceChildren();const intro=document.createElement('li');intro.textContent='Start with: '+input.value;steps.appendChild(intro);trace.forEach(item=>{const li=document.createElement('li');li.textContent=item.label+' → '+format(item.value);steps.appendChild(li)});const final=document.createElement('li');final.textContent='Final result = '+format(value);steps.appendChild(final)}
-   if(typeof window.gtag==='function')window.gtag('event','calculator_calculate',{calculator_name:'Scientific Calculator',calculator_path:location.pathname});
-  }catch(e){result.textContent='—';status.textContent=e.message;if(steps)steps.replaceChildren()}
+   const hindi=isHindi();result.textContent=format(value);status.textContent=hindi?'गणना '+(mode.value==='deg'?'डिग्री':'रेडियन')+' मोड में हुई।':'Evaluated in '+(mode.value==='deg'?'degree':'radian')+' mode.';
+   if(steps){steps.replaceChildren();const intro=document.createElement('li');intro.textContent=(hindi?'आरंभिक व्यंजक: ':'Start with: ')+input.value;steps.appendChild(intro);trace.forEach(item=>{const li=document.createElement('li');li.textContent=localizeStep(item.label)+' → '+format(item.value);steps.appendChild(li)});const final=document.createElement('li');final.textContent=(hindi?'अंतिम परिणाम = ':'Final result = ')+format(value);steps.appendChild(final)}
+   if(typeof window.gtag==='function')window.gtag('event','calculator_calculate',{calculator_name:hindi?'वैज्ञानिक कैलकुलेटर':'Scientific Calculator',calculator_path:location.pathname});
+  }catch(e){result.textContent='—';status.textContent=localizeMessage(e.message);if(steps)steps.replaceChildren()}
   drawGraph();
  };
  function drawGraph(){
@@ -62,11 +72,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   ctx.strokeStyle='#b68b3d';ctx.lineWidth=2.5;ctx.beginPath();let pen=false;
   for(let px=0;px<=w;px+=2){const x=xmin+(px/w)*(xmax-xmin);let y;try{y=evaluateScientificExpression(input.value,mode.value,x)}catch(e){pen=false;continue}
    if(!Number.isFinite(y)||Math.abs(y)>100){pen=false;continue}const py=Y(y);if(!pen){ctx.moveTo(px,py);pen=true}else ctx.lineTo(px,py)}
-  ctx.stroke();if(graphStatus)graphStatus.textContent='Graph of y = '+input.value+' for x from −10 to 10; y-axis clipped to −10 to 10.';
+  ctx.stroke();if(graphStatus)graphStatus.textContent=isHindi()?'y = '+input.value+' का ग्राफ़; x का परास −10 से 10 और y का प्रदर्शित परास −10 से 10 है।':'Graph of y = '+input.value+' for x from −10 to 10; y-axis clipped to −10 to 10.';
  }
  document.getElementById('calculate').addEventListener('click',calculate);
- document.getElementById('clear').addEventListener('click',()=>{input.value='';result.textContent='—';status.textContent='Enter a mathematical expression.';if(steps)steps.replaceChildren();if(graphStatus)graphStatus.textContent='Enter an expression containing x to graph it.';if(graph){const c=graph.getContext('2d');c&&c.clearRect(0,0,graph.width,graph.height)}input.focus()});
- keys.addEventListener('click',e=>{const b=e.target.closest('button[data-key]');if(!b)return;const k=b.dataset.key;if(k==='AC'){input.value=''}else if(k==='⌫'){input.value=input.value.slice(0,-1)}else if(k==='='){calculate();return}else input.value+=k;input.focus()});
+ document.getElementById('clear').addEventListener('click',()=>{input.value='';result.textContent='—';status.textContent=isHindi()?'गणितीय व्यंजक दर्ज करें।':'Enter a mathematical expression.';if(steps)steps.replaceChildren();if(graphStatus)graphStatus.textContent=isHindi()?'ग्राफ़ बनाने के लिए x वाला व्यंजक दर्ज करें।':'Enter an expression containing x to graph it.';if(graph){const c=graph.getContext('2d');c&&c.clearRect(0,0,graph.width,graph.height)}input.focus()});
+ keys.addEventListener('click',e=>{const b=e.target.closest('button[data-key]');if(!b)return;const k=b.dataset.key;if(k==='AC'){input.value=''}else if(k==='⌫'){input.value=input.value.slice(0,-1)}else if(k==='='){calculate();return}else input.value+=({'×':'*','÷':'/','−':'-'})[k]||k;input.focus()});
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calculate()}});
  calculate();
 });

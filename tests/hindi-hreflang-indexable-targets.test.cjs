@@ -10,7 +10,7 @@ const slugs = [
   'break-even-calculator', 'business-loan-emi-calculator',
   'date-difference-calculator', 'discount-calculator', 'fuel-cost-calculator',
   'gold-loan-calculator', 'home-loan-emi-calculator', 'percentage-calculator',
-  'profit-loss-calculator', 'simple-interest-calculator',
+  'profit-loss-calculator', 'simple-interest-calculator', 'scientific-calculator',
   'cagr-calculator', 'compound-interest-calculator', 'inflation-calculator',
   'lumpsum-investment-calculator', 'swp-calculator', 'dividend-yield-calculator',
   'loan-emi-calculator', 'car-loan-calculator', 'personal-loan-eligibility-calculator',
