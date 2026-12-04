@@ -1,6 +1,6 @@
-// Regression coverage for the canonical 20-category directory and its sitemap-backed catalogue.
-// Match card links regardless of attribute order; generated pages must be refreshed before CI checks.
-// The catalogue and all 20 category sections must remain duplicate-free.
+// Regression coverage for the canonical 21-category directory and its sitemap-backed catalogue.
+// The homepage exposes a curated subset; the full directory remains canonical.
+// Verify featured category counts against their matching directory sections.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -76,18 +76,28 @@ test('homepage header search count uses the canonical published catalogue total'
   assert.equal(shell.includes('const count = new Set(items.filter'), false, 'raw search-index rows must not determine the public calculator total');
 });
 
-test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
+test('featured homepage category totals match their full directory sections', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const {sections, links} = directoryCategoryLinks(directory);
   const navStart = homepage.indexOf('<nav class="home-category-index"');
+  assert.notEqual(navStart, -1, 'Homepage should expose featured category navigation');
   const nav = homepage.slice(navStart, homepage.indexOf('</nav>', navStart));
-  const navCounts = [...nav.matchAll(/<span>([\d,]+) calculator(?:s)?<\/span>/g)].map(match => Number(match[1].replace(/,/g, '')));
-  const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
-  assert.equal(navCounts.length, 21);
-  assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
-  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every canonical calculator route is counted exactly once');
-  assert.equal(links.length, sitemapCalculatorUrls().length);
+  const navItems = [...nav.matchAll(/<a href="\/calculator\/site-directory\.html#([^"]+)">([\s\S]*?)<span>([\d,]+) calculator(?:s)?<\/span>/g)];
+  const directoryCounts = new Map(sections.map(section => [
+    section[1],
+    [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length
+  ]));
+  assert.equal(navItems.length, 9, 'Homepage should keep nine featured category cards');
+  assert.equal(new Set(navItems.map(item => item[1])).size, 9, 'Featured category destinations must be unique');
+  for (const item of navItems) {
+    const sectionCount = directoryCounts.get(item[1]);
+    assert.notEqual(sectionCount, undefined, 'Featured category must exist in the full directory: ' + item[1]);
+    assert.equal(Number(item[3].replace(/,/g, '')), sectionCount, 'Featured count must match ' + item[1]);
+  }
+  assert.ok(homepage.includes('Browse all 21 calculator categories and the complete directory'));
+  assert.equal(sections.length, 21, 'All 21 categories remain in the full directory');
+  assert.equal(links.length, sitemapCalculatorUrls().length, 'All canonical calculator routes remain represented in the full directory');
 });
 
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
