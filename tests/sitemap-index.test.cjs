@@ -11,30 +11,30 @@ const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
 const generator = fs.readFileSync(path.join(root, 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
 
 test('top-level sitemap index directly lists URL-set files and never nests the locale index', () => {
-  assert.match(index, /^<\\?xml version="1\\.0" encoding="UTF-8"\\?>/);
-  assert.match(index, /<sitemapindex\\s+xmlns="http:\\/\\/www\\.sitemaps\\.org\\/schemas\\/sitemap\\/0\\.9">/);
-  const urls = [...index.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
-  const localeUrls = [...localeIndex.matchAll(/<loc>([^<]+)<\\/loc>/g)]
+  assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(index, /<sitemapindex\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  const urls = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  const localeUrls = [...localeIndex.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => match[1]).filter(url => !url.endsWith('/sitemap-en.xml'));
   const expected = [
-    `${origin}/sitemap.xml`,
-    `${origin}/sitemap-uk-us.xml`,
-    `${origin}/sitemap-architecture.xml`,
-    `${origin}/sitemap-news.xml`,
-    `${origin}/sitemap-newsroom.xml`,
+    \`\${origin}/sitemap.xml\`,
+    \`\${origin}/sitemap-uk-us.xml\`,
+    \`\${origin}/sitemap-architecture.xml\`,
+    \`\${origin}/sitemap-news.xml\`,
+    \`\${origin}/sitemap-newsroom.xml\`,
     ...localeUrls
   ];
   assert.deepEqual(urls, expected);
-  assert.ok(!urls.includes(`${origin}/sitemap-locales.xml`), 'Root index must not reference a nested sitemap index.');
+  assert.ok(!urls.includes(\`\${origin}/sitemap-locales.xml\`), 'Root index must not reference a nested sitemap index.');
   assert.equal(new Set(urls).size, urls.length, 'Every sitemap URL must be unique.');
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);
     const xml = fs.readFileSync(path.join(root, filename), 'utf8');
-    assert.match(xml, /<urlset\\b/, 'Referenced target must be a URL-set: ' + filename);
-    assert.doesNotMatch(xml, /<sitemapindex\\b/, 'Nested sitemap indexes are unsupported: ' + filename);
+    assert.match(xml, /<urlset\b/, 'Referenced target must be a URL-set: ' + filename);
+    assert.doesNotMatch(xml, /<sitemapindex\b/, 'Nested sitemap indexes are unsupported: ' + filename);
   }
   // Keep the legacy locale index file for backward compatibility.
-  assert.match(localeIndex, /<sitemapindex\\b/);
+  assert.match(localeIndex, /<sitemapindex\b/);
   assert.ok(localeUrls.length > 0, 'Locale index retains language URL-set children.');
 });
 
