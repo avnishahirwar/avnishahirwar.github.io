@@ -195,7 +195,16 @@ function duplicateGroups(records, field) {
 function tokenSet(page) {
   const raw = [page.title[0], page.h1[0], page.description[0]].join(' ')
     .toLowerCase().replace(/<[^>]*>/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ');
-  return new Set(raw.split(/\s+/).filter(word => word.length > 2 && !STOP_WORDS.has(word)));
+  const tokens = new Set(raw.split(/\s+/).filter(word => word.length > 2 && !STOP_WORDS.has(word)));
+  // Preserve conversion direction so inverse converters are not treated as duplicates.
+  const slug = path.basename(new URL(page.url).pathname, '.html').toLowerCase();
+  const direction = slug.match(/^(.+?)-to-(.+?)-(?:converter|conversion|calculator)$/);
+  if (direction) {
+    tokens.add('route-from:' + direction[1]);
+    tokens.add('route-to:' + direction[2]);
+    tokens.add('route-direction:' + direction[1] + '>' + direction[2]);
+  }
+  return tokens;
 }
 function nearDuplicateCalculatorPairs(records, limit = 250) {
   const pages = records.filter(page =>
@@ -230,11 +239,13 @@ function audit(root) {
   const invalidCanonical = pages.filter(page => !page.noindex && page.canonical.count > 0 && !page.canonical.valid);
   const multipleCanonical = pages.filter(page => !page.noindex && page.canonical.count > 1);
   const indexable = pages.filter(page => !page.noindex && !page.redirectOnly && page.selfCanonical);
+  const isPlaceholder = value => !String(value || '').trim() ||
+    /^(?:undefined|null|n\/?a|todo|tbd|placeholder)$/i.test(String(value).trim());
   const missingMetadata = [];
   for (const page of indexable) {
-    if (page.title.length !== 1 || !page.title[0]) missingMetadata.push({ path: page.path, field: 'title', count: page.title.length });
-    if (page.description.length !== 1 || !page.description[0]) missingMetadata.push({ path: page.path, field: 'description', count: page.description.length });
-    if (page.h1.length !== 1 || !page.h1[0]) missingMetadata.push({ path: page.path, field: 'h1', count: page.h1.length });
+    if (page.title.length !== 1 || isPlaceholder(page.title[0])) missingMetadata.push({ path: page.path, field: 'title', count: page.title.length, value: page.title[0] || '' });
+    if (page.description.length !== 1 || isPlaceholder(page.description[0])) missingMetadata.push({ path: page.path, field: 'description', count: page.description.length, value: page.description[0] || '' });
+    if (page.h1.length !== 1 || isPlaceholder(page.h1[0])) missingMetadata.push({ path: page.path, field: 'h1', count: page.h1.length, value: page.h1[0] || '' });
   }
   const duplicateTitles = duplicateGroups(indexable, 'title');
   const duplicateDescriptions = duplicateGroups(indexable, 'description');
@@ -292,6 +303,7 @@ function audit(root) {
   const sitemapEntries = [];
   const sitemapMissingFiles = [];
   const sitemapDuplicateLocs = [];
+  const sitemapOverlapsAcrossFiles = [];
   const seenSitemapLocs = new Map();
   for (const name of sitemapFiles) {
     const xml = readText(path.join(root, name)) || '';
@@ -300,10 +312,15 @@ function audit(root) {
       const loc = decodeEntities(match[1].trim());
       sitemapEntries.push({ loc, sitemap: name });
       const key = samePageUrl(loc);
-      if (seenSitemapLocs.has(key)) sitemapDuplicateLocs.push({
-        url: loc, firstSitemap: seenSitemapLocs.get(key), duplicateSitemap: name
-      });
-      else seenSitemapLocs.set(key, name);
+      const seen = seenSitemapLocs.get(key);
+      if (seen && seen.files.has(name)) {
+        sitemapDuplicateLocs.push({ url: loc, sitemap: name });
+      } else if (seen) {
+        sitemapOverlapsAcrossFiles.push({ url: loc, firstSitemap: seen.firstSitemap, duplicateSitemap: name });
+        seen.files.add(name);
+      } else {
+        seenSitemapLocs.set(key, { firstSitemap: name, files: new Set([name]) });
+      }
       const local = localFile(root, loc);
       if (!local || !fs.existsSync(local)) sitemapMissingFiles.push({ url: loc, sitemap: name });
     }
@@ -324,6 +341,7 @@ function audit(root) {
   }
 
   const brokenLinks = [];
+  let brokenInternalLinkCount = 0;
   const relatedLinksMissing = [];
   let internalLinksChecked = 0;
   const calculatorPages = indexable.filter(page => /^\/calculators\/[^/]+\.html$/i.test(new URL(page.url).pathname));
@@ -340,6 +358,7 @@ function audit(root) {
       internalLinksChecked++;
       const target = localFile(root, parsed.href);
       if (!target || !fs.existsSync(target)) {
+        brokenInternalLinkCount++;
         if (brokenLinks.length < 500) brokenLinks.push({ source: page.path, href: ref });
       }
     }
@@ -427,7 +446,8 @@ function audit(root) {
       sitemapFilesScanned: sitemapFiles.length,
       sitemapUrlEntries: sitemapEntries.length,
       uniqueSitemapUrls: sitemapSet.size,
-      duplicateSitemapLocs: sitemapDuplicateLocs.length,
+      duplicateSitemapLocsWithinFile: sitemapDuplicateLocs.length,
+      sitemapOverlapsAcrossFiles: sitemapOverlapsAcrossFiles.length,
       sitemapMissingFiles: sitemapMissingFiles.length,
       indexablePagesMissingFromSitemap: indexableMissingFromSitemap.length,
       sitemapNonIndexableTargets: sitemapIndexableMismatch.length,
@@ -445,7 +465,7 @@ function audit(root) {
       jsonLdMissingType: schemaStats.missingType,
       pagesWithoutJsonLd: schemaStats.pagesWithoutJsonLd,
       internalLinksChecked,
-      brokenInternalLinks: brokenLinks.length,
+      brokenInternalLinks: brokenInternalLinkCount,
       calculatorPages: calculatorQuality.pages,
       calculatorPagesWithFormulaCue: calculatorQuality.withFormulaCue,
       calculatorPagesWithAssumptionsCue: calculatorQuality.withAssumptionsCue,
@@ -461,10 +481,12 @@ function audit(root) {
     },
     samples: {
       metadataIssues: missingMetadata.slice(0, 300),
+      pagesWithoutCanonical: missingCanonical.slice(0, 300).map(page => page.path),
       duplicateTitles: duplicateTitles.slice(0, 100),
       duplicateDescriptions: duplicateDescriptions.slice(0, 100),
       duplicateH1: duplicateH1.slice(0, 100),
       sitemapDuplicateLocs: sitemapDuplicateLocs.slice(0, 100),
+      sitemapOverlapsAcrossFiles: sitemapOverlapsAcrossFiles.slice(0, 200),
       sitemapMissingFiles: sitemapMissingFiles.slice(0, 200),
       indexablePagesMissingFromSitemap: indexableMissingFromSitemap.slice(0, 300),
       sitemapNonIndexableTargets: sitemapIndexableMismatch.slice(0, 200),
@@ -495,9 +517,9 @@ function markdown(report) {
     '',
     '## Important interpretation',
     '',
-    '- Hreflang links are treated as fully verified only when both pages are indexable, self-canonical, the target language matches the hreflang value, the reciprocal link exists, and both routes share the same locale-neutral path. Different route slugs are placed in manual review; no tags are added automatically.',
+    '- Hreflang verification is a technical check only: it confirms indexability, canonical targets, language-code compatibility, reciprocal references and matching locale-neutral paths. It does not certify that the visible page copy is actually translated. Different route slugs are placed in manual review; no tags are added automatically.',
     '- Formula, assumptions, worked-example and related-calculator metrics are content-presence signals. They do not prove mathematical correctness or editorial quality; calculator regression tests and manual source review are still required.',
-    '- Near-duplicate calculator pairs are conservative candidates based on Jaccard similarity of normalized title, H1 and description tokens. They require human review; no calculator is removed, merged, redirected or de-indexed.',
+    '- Near-duplicate calculator pairs are conservative candidates based on Jaccard similarity of normalized title, H1, description and route-direction tokens. Inverse converters are kept distinct. Candidates require human review; no calculator is removed, merged, redirected or de-indexed.',
     '',
     '## Sample findings',
     '',
