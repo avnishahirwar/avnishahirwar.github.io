@@ -33,5 +33,11 @@ test('shared rural calculator runtime translates field and result labels for Hin
 
 test('sitemap includes every newly localized Hindi calculator', () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  for (const slug of slugs) assert.ok(sitemap.includes('/hi/calculators/' + slug + '.html'));
+  for (const slug of slugs) {
+    const html = fs.readFileSync(path.join(root, 'hi', 'calculators', slug + '.html'), 'utf8');
+    const head = html.slice(0, html.indexOf('</head>'));
+    const noindex = /<meta\s+name="robots"\s+content="noindex/i.test(head);
+    const included = sitemap.includes('/hi/calculators/' + slug + '.html');
+    assert.equal(included, !noindex, `${slug}: sitemap inclusion must match its robots directive`);
+  }
 });
