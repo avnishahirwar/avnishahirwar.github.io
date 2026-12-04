@@ -1,0 +1,53 @@
+name: Mobile WebKit keyboard and accessibility audit
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/mobile-accessibility.yml"
+      - "tests/mobile-accessibility-smoke.cjs"
+      - "assets/site-shell.js"
+      - "assets/site-shell.css"
+      - "index.html"
+      - "calculator/site-directory.html"
+      - "calculators/salary-breakup-calculator.html"
+      - "calculators/compound-interest-calculator.html"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mobile-accessibility.yml"
+      - "tests/mobile-accessibility-smoke.cjs"
+      - "assets/site-shell.js"
+      - "assets/site-shell.css"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  webkit-mobile-accessibility:
+    name: "WebKit mobile viewport, keyboard and axe WCAG"
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright WebKit and axe-core
+        run: |
+          npm init -y
+          npm install --no-save playwright axe-core
+          npx playwright install webkit
+      - name: Serve the pull-request build locally for browser tests
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/fc-mobile-site.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null
+          FC_SITE_ORIGIN=http://127.0.0.1:4173 node tests/mobile-accessibility-smoke.cjs

@@ -438,11 +438,11 @@ if(embedMode){
   }
 }
 
-if(main&&!main.id)main.id='fc-main-content';
+if(main){if(!main.id)main.id='fc-main-content';if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');}
 const shellLocaleForSkip=p.startsWith('/hi/')?'hi':(/^\/(de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)\//.exec(p)||[])[1]||'en';
 const shellSkipLabels={gu:'મુખ્ય સામગ્રી પર જાઓ',kn:'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ',de:'Zum Hauptinhalt springen',hi:'मुख्य सामग्री पर जाएँ',es:'Saltar al contenido principal',fr:'Aller au contenu principal',pt:'Ir para o conteúdo principal',ar:'انتقل إلى المحتوى الرئيسي',id:'Lewati ke konten utama',bn:'মূল বিষয়বস্তুতে যান',ta:'முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்',ja:'メインコンテンツへ',ru:'Перейти к основному содержимому',mr:'मुख्य मजकुराकडे जा',vi:'Bỏ qua đến nội dung chính',te:'ప్రధాన విషయానికి వెళ్లండి'};
 if(main&&!document.querySelector('.fc-skip-link')){
-  const skip=document.createElement('a');skip.className='fc-skip-link';skip.href='#fc-main-content';skip.textContent=shellSkipLabels[shellLocaleForSkip]||'Skip to main content';document.body.prepend(skip);
+  const skip=document.createElement('a');skip.className='fc-skip-link';skip.tabIndex=0;skip.href='#fc-main-content';skip.textContent=shellSkipLabels[shellLocaleForSkip]||'Skip to main content';document.body.prepend(skip);
 }
 const h=document.createElement('header');h.className='fc-global-header';
 const localeNames={en:'English',zh:'中文（普通话）',hi:'हिन्दी',es:'Español',ar:'العربية',fr:'Français',bn:'বাংলা',pt:'Português',id:'Bahasa Indonesia',ur:'اردو',ru:'Русский',de:'Deutsch',ja:'日本語',pcm:'Naijá',arz:'مصري',mr:'मराठी',vi:'Tiếng Việt',te:'తెలుగు',sw:'Kiswahili',ha:'Harshen Hausa',tr:'Türkçe',pa:'ਪੰਜਾਬੀ',fil:'Filipino',ta:'தமிழ்',yue:'粵語',wuu:'吴语',fa:'فارسی',ko:'한국어',am:'አማርኛ',th:'ไทย',jv:'Basa Jawa',it:'Italiano',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',yo:'Yorùbá',bho:'भोजपुरी',nl:'Nederlands',pl:'Polski',ml:'മലയാളം',or:'ଓଡ଼ିଆ',ne:'नेपाली',si:'සිංහල',uk:'Українська',uz:'Oʻzbekcha',ps:'پښتو',so:'Soomaali',he:'עברית',my:'မြန်မာ',ro:'Română',sd:'سنڌي'};
@@ -526,7 +526,7 @@ const moreCategoryLinks=[
 ];
 const moreLinks=[links[1],...productLinks,[nav.global,globalCalculatorsUrl],...moreCategoryLinks,links[4],links[5],['Industry',r+'industry-calculators.html'],['Manufacturing',r+'manufacturing-calculators.html'],[nav.embed,'/embed/'],['Developers','/developers/']];
 const navLink=([name,url])=>'<a'+(url===r+'site-directory.html'?' class="fc-all-calculators-link"':url===r+'dashboard.html'?' class="fc-login-link"':'')+' href="'+url+'"'+(p===url?' aria-current="page"':'')+'>'+name+'</a>';
-h.innerHTML='<div class="fc-global-nav"><div class="fc-top-row"><a class="fc-global-brand" href="'+localeHome[currentLocale]+'" aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="46" height="46" alt="Friendly Calculator logo" decoding="async"><span class="fc-brand-copy"><span>FRIENDLY <b>CALCULATOR</b></span><small>Free tools. Clear calculations.</small></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="'+(navigationNames[currentLocale]||navigationNames.en)+'">'+primaryLinks.map(navLink).join('')+'<details class="fc-more-navigation"><summary>'+moreLabel+'</summary><div class="fc-more-menu">'+moreLinks.map(navLink).join('')+'</div></details>'+navLink(links[6])+'<span class="fc-header-language-slot">'+languageControl+'</span></nav></div></div>';
+h.innerHTML='<div class="fc-global-nav"><div class="fc-top-row"><a class="fc-global-brand" href="'+localeHome[currentLocale]+'" ><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="46" height="46" alt="Friendly Calculator logo" decoding="async"><span class="fc-brand-copy"><span>FRIENDLY <b>CALCULATOR</b></span><small>Free tools. Clear calculations.</small></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="'+(navigationNames[currentLocale]||navigationNames.en)+'">'+primaryLinks.map(navLink).join('')+'<details class="fc-more-navigation"><summary>'+moreLabel+'</summary><div class="fc-more-menu">'+moreLinks.map(navLink).join('')+'</div></details>'+navLink(links[6])+'<span class="fc-header-language-slot">'+languageControl+'</span></nav></div></div>';
 const reservedHeader=document.getElementById('fc-header-reservation');
 const existingHeader=[...document.body.children].find(e=>e.tagName==='HEADER');
 const existingHeaderIsNavigation=!!(existingHeader&&(existingHeader.querySelector('.fc-brand,.fc-global-brand')||existingHeader.querySelector('nav[aria-label="Main navigation"]')));
@@ -1611,9 +1611,10 @@ if(!document.querySelector('#fc-ai-lazy-launch')&&!document.querySelector('scrip
     if(panel.hidden)return;
     if(event.key==='Escape'){closePanel();open.focus();return;}
     if(event.key==='Tab'){
-      const focusable=Array.from(panel.querySelectorAll('button:not([disabled]),select:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden&&el.getClientRects().length>0);
+      const focusable=Array.from(panel.querySelectorAll('a[href],area[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[contenteditable="true"],[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden&&el.getAttribute('aria-hidden')!=='true'&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden');
       if(!focusable.length){event.preventDefault();return;}
       const first=focusable[0],last=focusable[focusable.length-1];
+      if(!panel.contains(document.activeElement)){event.preventDefault();(event.shiftKey?last:first).focus();return;}
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     }
@@ -1813,6 +1814,8 @@ const mountSettingsQuickActions=()=>{
   trigger.textContent=(language==='hi'?'सेटिंग्स':language==='es'?'Ajustes':language==='fr'?'Paramètres':language==='de'?'Einstellungen':language==='ja'?'設定':language==='ru'?'Настройки':'Settings');
   trigger.setAttribute('aria-label',panel.getAttribute('aria-label')||'Settings & Accessibility');
   trigger.classList.add('fc-settings-hub-trigger','fc-footer-settings-link');
+  trigger.style.setProperty('color','#ffffff','important');
+  trigger.style.setProperty('background','transparent','important');
   document.getElementById('fc-settings-hub')?.remove();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountSettingsQuickActions,{once:true});

@@ -1,31 +1,32 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Merge pending additions into assets/calculator-search-index.json.
- * The committed additions file is retained as source history; this script is
- * deterministic and idempotent, and only indexes calculator pages that exist.
+ * Rebuild the searchable catalogue from the same publication policy used by
+ * the human sitemap, directory, About page and public calculator counts.
+ *
+ * Thin pages explicitly marked data-quality-pass="thin" remain discoverable
+ * in the public catalogue while staying noindex. Other noindex pages,
+ * canonical aliases and missing files are excluded from search.
+ *
  * Usage: node scripts/merge-search-index.cjs [--check]
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { publishedCalculatorEntries } = require('./sync-calculator-counts.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const INDEX = path.join(ROOT, 'assets', 'calculator-search-index.json');
 const ADDITIONS = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
 const CHECK = process.argv.includes('--check');
 
-const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+const current = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const additions = JSON.parse(fs.readFileSync(ADDITIONS, 'utf8'));
 
-if (!Array.isArray(index) || !Array.isArray(additions)) {
+if (!Array.isArray(current) || !Array.isArray(additions)) {
   throw new Error('Expected both files to be JSON arrays');
 }
 
-const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean));
 const missingPages = [];
-let added = 0;
-let duplicateEntries = 0;
-
 for (const entry of additions) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
       typeof entry.url !== 'string' || !entry.url.startsWith('/calculators/') ||
@@ -33,47 +34,38 @@ for (const entry of additions) {
       entry.url.includes('#') || entry.url.split('/').includes('..')) {
     throw new Error('Addition must have a valid calculator name and local /calculators/*.html URL');
   }
-
-  if (existing.has(entry.url)) {
-    duplicateEntries += 1;
-    continue;
-  }
-
   const page = path.resolve(ROOT, entry.url.slice(1));
   const calculatorRoot = path.join(ROOT, 'calculators') + path.sep;
   if (!page.startsWith(calculatorRoot) || !fs.existsSync(page) || !fs.statSync(page).isFile()) {
     missingPages.push(entry.url);
-    continue;
   }
-
-  index.push({
-    name: entry.name.trim(),
-    url: entry.url,
-    category: entry.category || 'Everyday Life',
-    keywords: entry.keywords || entry.name.toLowerCase(),
-    description: entry.description || ''
-  });
-  existing.add(entry.url);
-  added += 1;
 }
 
-if (missingPages.length) {
-  console.warn('Skipped ' + missingPages.length + ' addition(s) without a published HTML page: ' + missingPages.join(', '));
-}
+// This shared policy filters non-thin noindex pages and canonical aliases,
+// while retaining approved thin pages in the public search catalogue.
+const published = publishedCalculatorEntries();
+const publishedRoutes = new Set(published.map(entry => entry.url));
+const currentRoutes = new Set(current.map(entry => entry && entry.url).filter(Boolean));
+const added = [...publishedRoutes].filter(url => !currentRoutes.has(url));
+const removed = [...currentRoutes].filter(url => !publishedRoutes.has(url));
+const duplicateEntries = additions.filter(entry => currentRoutes.has(entry.url)).length;
 
 console.log(
-  'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
-  ' entries (added ' + added + ', already indexed ' + duplicateEntries +
-  ', missing page ' + missingPages.length + ')'
+  'calculator-search-index: ' + current.length + ' -> ' + published.length +
+  ' entries (added ' + added.length + ', removed unpublished/canonical aliases ' + removed.length +
+  ', already indexed additions ' + duplicateEntries + ', missing addition pages ' + missingPages.length + ')'
 );
-
-if (CHECK) {
-  if (added === 0 && missingPages.length === 0) {
-    console.log('Search index is already up to date.');
-  }
-  process.exit(0);
+if (missingPages.length) {
+  console.warn('Skipped additions without an HTML page: ' + missingPages.join(', '));
 }
 
-if (added > 0) {
-  fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
+if (CHECK) {
+  if (added.length || removed.length || missingPages.length) {
+    console.error('Search index differs from the published catalogue. Run node scripts/merge-search-index.cjs');
+    process.exitCode = 1;
+  } else {
+    console.log('Search index matches the published catalogue.');
+  }
+} else if (added.length || removed.length) {
+  fs.writeFileSync(INDEX, JSON.stringify(published, null, 2) + '\n');
 }
