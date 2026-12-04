@@ -34,7 +34,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- '*.html' 'sitemap*.xml'
           if ! git diff --cached --quiet; then
-            git commit -m "seo: canonicalize untranslated locale calculator aliases [skip ci]"
+            git commit -m "seo: canonicalize untranslated locale aliases and clean sitemaps"
             git push origin HEAD:audit/mobile-accessibility-and-seo-2026-12-04
           else
             echo "No qualifying locale aliases or sitemap entries needed repair."
