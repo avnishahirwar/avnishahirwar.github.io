@@ -8,6 +8,7 @@ const notFound = fs.readFileSync(path.join(__dirname, '../404.html'), 'utf8');
 
 test('GitHub Pages 404 fallback routes old singular calculator and partnership URLs', () => {
   for (const [route, destination] of [
+    ['/emi-calculator.html', '/calculators/loan-emi-calculator.html'],
     ['/calculator/emi-calculator.html', '/calculators/loan-emi-calculator.html'],
     ['/calculator/sip-calculator.html', '/calculators/sip-calculator.html'],
     ['/calculator/partner.html', '/business/partnerships.html'],
