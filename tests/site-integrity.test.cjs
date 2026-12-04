@@ -28,6 +28,19 @@ function localFile(url, baseFile = 'index.html') {
   return target;
 }
 
+function robotsNoindex(html) {
+  const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
+  return /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head);
+}
+
+function assertExcludedFromEverySitemap(url, context) {
+  const files = fs.readdirSync(root).filter(name => /^sitemap.*\.xml$/i.test(name));
+  for (const name of files) {
+    const xml = fs.readFileSync(path.join(root, name), 'utf8');
+    assert.ok(!xml.includes('<loc>' + url + '</loc>'), context + ' must not appear in ' + name);
+  }
+}
+
 test('international hub hero links meet the dark-header contrast style', () => {
   const html = fs.readFileSync(path.join(root, 'international/index.html'), 'utf8');
   assert.match(html, /\.hero\s+\.links\s+a\s*\{[^}]*color:\s*#e6d6b2/i);
@@ -702,34 +715,13 @@ test('Electricity bill calculator is localized in all nine languages with recipr
 test('LCM and HCF calculator is localized in all nine languages and preserves Euclidean GCD and LCM calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/lcm-hcf-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/lcm-hcf-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing LCM/HCF locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['numbers','calculate','clear','hcf','lcm','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('gcd=(a,b)=>{while(b)'));assert.ok(html.includes('l=(l/gcd(l,n))*n'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
 
-test('Split bill calculator is localized in all nine languages with reciprocal hreflang and preserved equal-split tip formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/split-bill-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/split-bill-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing split-bill locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['bill','people','tip','calculate','total','share','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('bill*(1+tip/100)'));assert.ok(html.includes('share=total/people'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Split bill calculator preserves its formula while noindex locale drafts stay out of search sitemaps',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/split-bill-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/split-bill-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing split-bill locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(robotsNoindex(html),locale+' remains deliberately noindex until publication review');assert.doesNotMatch(html,/<link\b[^>]*rel=["']alternate["']/i,locale+' noindex draft must not advertise a hreflang alternate');assertExcludedFromEverySitemap(url,'Split-bill noindex draft '+locale);for(const id of ['bill','people','tip','calculate','total','share','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('bill*(1+tip/100)'));assert.ok(html.includes('share=total/people'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
+test('Square root calculator preserves its principal-root formula while noindex locale drafts stay out of search sitemaps',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/square-root-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/square-root-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing square-root locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(robotsNoindex(html),locale+' remains deliberately noindex until publication review');assert.doesNotMatch(html,/<link\b[^>]*rel=["']alternate["']/i,locale+' noindex draft must not advertise a hreflang alternate');assertExcludedFromEverySitemap(url,'Square-root noindex draft '+locale);if(locale!=='en'){for(const id of ['number','calculate','root','check'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('Math.sqrt(n)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
-test('Square root calculator is localized in all nine languages with reciprocal hreflang and principal square root formula',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/square-root-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/square-root-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing square-root locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));if(locale!=='en'){for(const id of ['number','calculate','root','check'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('Math.sqrt(n)'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
+test('Work hours calculator preserves overnight-shift math and distinguishes indexable locales from paused drafts',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];const indexable=new Set(['hi','es','fr','pt']);for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/work-hours-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/work-hours-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing work-hours locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));if(indexable.has(locale)){assert.ok(!robotsNoindex(html),locale+' is an indexable published locale page');assert.ok(html.includes('hreflang="'+locale+'"'),locale+' includes its own language alternate');}else{assert.ok(robotsNoindex(html),locale+' remains noindex pending publication review');assert.doesNotMatch(html,/<link\b[^>]*rel=["']alternate["']/i,locale+' noindex draft must not advertise a hreflang alternate');assertExcludedFromEverySitemap(url,'Work-hours noindex draft '+locale);}for(const id of ['start','end','break','days','calculate','net','total','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('if(elapsed<=0)elapsed+=1440'));assert.ok(html.includes('const net=elapsed-br,total=net*days'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
 
-
-test('Work hours calculator is localized in all nine languages with reciprocal hreflang and overnight shift calculation',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/work-hours-calculator.html':'https://friendlycalculator.in/'+locale+'/calculators/work-hours-calculator.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing work-hours locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(html.includes('hreflang="x-default"'));for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));assert.ok(sitemap.includes(url));for(const id of ['start','end','break','days','calculate','net','total','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en'){assert.ok(html.includes('if(elapsed<=0)elapsed+=1440'));assert.ok(html.includes('const net=elapsed-br,total=net*days'));}if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}});
-
-
-test('Unit converter is available in all nine languages with reciprocal hreflang and working conversion controls',()=>{
-  const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];
-  for(const locale of locales){
-    const url=locale==='en'?'https://friendlycalculator.in/calculators/unit-converter.html':'https://friendlycalculator.in/'+locale+'/calculators/unit-converter.html';
-    const file=localFile(url);
-    assert.ok(file&&fs.existsSync(file),'Missing unit-converter locale: '+url);
-    const html=fs.readFileSync(file,'utf8');
-    assert.match(html,new RegExp('<html lang="'+locale+'"'));
-    assert.ok(html.includes('hreflang="x-default"'));
-    for(const alt of locales)assert.ok(html.includes('hreflang="'+alt+'"'));
-    assert.ok(sitemap.includes(url));
-    for(const id of ['category','amount','from','to','convert','swap','result','status'])assert.ok(html.includes('id="'+id+'"'));
-    if(locale!=='en')assert.ok(html.includes('/assets/unit-converter-localized.js'));
-    if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);
-  }
-  const script=fs.readFileSync(path.join(root,'calculators/unit-converter.html'),'utf8');
-  for(const formula of ['.0254','.45359237','3.785411784','(n-32)*5/9','c*9/5+32'])assert.ok(script.includes(formula),'Missing conversion constant/formula: '+formula);
-});
-
+test('Unit converter preserves conversion controls while noindex locale drafts stay out of search sitemaps',()=>{const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];for(const locale of locales){const url=locale==='en'?'https://friendlycalculator.in/calculators/unit-converter.html':'https://friendlycalculator.in/'+locale+'/calculators/unit-converter.html';const file=localFile(url);assert.ok(file&&fs.existsSync(file),'Missing unit-converter locale: '+url);const html=fs.readFileSync(file,'utf8');assert.match(html,new RegExp('<html lang="'+locale+'"'));assert.ok(robotsNoindex(html),locale+' remains deliberately noindex until publication review');assert.doesNotMatch(html,/<link\b[^>]*rel=["']alternate["']/i,locale+' noindex draft must not advertise a hreflang alternate');assertExcludedFromEverySitemap(url,'Unit-converter noindex draft '+locale);for(const id of ['category','amount','from','to','convert','swap','result','status'])assert.ok(html.includes('id="'+id+'"'));if(locale!=='en')assert.ok(html.includes('/assets/unit-converter-localized.js'));if(locale==='ar')assert.match(html,/<html lang="ar" dir="rtl">/);}const script=fs.readFileSync(path.join(root,'calculators/unit-converter.html'),'utf8');for(const formula of ['.0254','.45359237','3.785411784','(n-32)*5/9','c*9/5+32'])assert.ok(script.includes(formula),'Missing conversion constant/formula: '+formula);});
 
 test('Dividend yield and markup margin calculators are localized in all nine languages',()=>{
   const locales=['en','hi','es','fr','pt','ar','id','bn','ta'];
