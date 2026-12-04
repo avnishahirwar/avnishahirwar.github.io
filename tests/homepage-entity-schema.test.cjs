@@ -55,3 +55,13 @@ test('AI integration guide references the same canonical publisher and website e
   assert.equal(webpage.isPartOf['@id'], website['@id']);
   assert.equal(webpage.about['@id'], organization['@id']);
 });
+
+
+test('homepage uses curated labels rather than unsupported popularity rankings', () => {
+  assert.match(html, /Featured 20 Calculators in India/);
+  assert.match(html, /A curated selection of useful calculators/);
+  assert.match(html, /Featured 20 Calculators Worldwide/);
+  assert.match(html, /Featured calculators worldwide/);
+  assert.match(html, /Quick access to frequently featured calculators/);
+  assert.doesNotMatch(html, /Top 20 Calculators in India|Top 20 Calculators in the World|Indians use most|people use most often|All top 20/);
+});
