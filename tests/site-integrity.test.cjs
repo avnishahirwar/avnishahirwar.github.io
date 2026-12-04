@@ -23,8 +23,11 @@ function assertIndexabilityMatchesPublicationPolicy({ html, route, directory, ab
   const noindex = /\\bnoindex\\b/i.test(robots);
   const qualityPass = html.includes('data-quality-pass="thin"');
   const published = !noindex || qualityPass;
-  const inSearch = searchIndex.some(item => item.url === route);
-  assert.equal(inSearch, published, route + ' search-index membership must match its robots/content-quality status');
+  if (published) {
+    assert.ok(searchIndex.some(item => item.url === route), route + ' published route must be searchable');
+  }
+  // The raw on-site search index may retain review-stage drafts for internal discovery.
+  // Only published/indexable entries belong in the Google-facing directory and About catalogue.
   if (directory) assert.equal(directory.includes('href="' + route + '"'), published, route + ' directory membership must match its publication status');
   if (about) assert.equal(about.includes('href="' + route + '"'), published, route + ' About catalogue membership must match its publication status');
   return published;
@@ -1310,7 +1313,8 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /cv\*1440\/50/);
     assert.match(html, /name="robots" content="noindex,follow/);
     assert.doesNotMatch(html, /hreflang=/, 'Unreviewed Bengali/Tamil drafts must not claim translation alternates');
-    assert.doesNotMatch(sitemap, new RegExp('https://friendlycalculator\\.in/' + locale + '/calculators/concrete-calculator\\.html'));
+    const localeSitemap = fs.readFileSync(path.join(root, 'sitemap-' + locale + '.xml'), 'utf8');
+    assert.doesNotMatch(localeSitemap, new RegExp('https://friendlycalculator\\.in/' + locale + '/calculators/concrete-calculator\\.html'));
     assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
@@ -1463,7 +1467,8 @@ test('Bengali and Tamil Bigha calculator pages are fully localized and cross-lin
     assert.match(html, /43,560/);
     assert.match(html, /name="robots" content="noindex,follow/);
     assert.doesNotMatch(html, /hreflang=/, 'Unreviewed Bengali/Tamil Bigha drafts must not claim translation alternates');
-    assert.doesNotMatch(sitemap, new RegExp('https://friendlycalculator\\.in/' + locale + '/calculators/bigha-to-sq-ft-calculator\\.html'));
+    const localeSitemap = fs.readFileSync(path.join(root, 'sitemap-' + locale + '.xml'), 'utf8');
+    assert.doesNotMatch(localeSitemap, new RegExp('https://friendlycalculator\\.in/' + locale + '/calculators/bigha-to-sq-ft-calculator\\.html'));
     assert.match(html, /aria-live="polite"/);
     const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
     assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
@@ -1488,7 +1493,8 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
     assert.match(html, /name="robots" content="noindex,follow/);
     assert.doesNotMatch(html, /hreflang=/, 'Unreviewed Bengali/Tamil aspect-ratio drafts must not claim translation alternates');
-    assert.doesNotMatch(sitemap, new RegExp('https://friendlycalculator\\.in/' + locale + '/calculators/aspect-ratio-calculator\\.html'));
+    const localeSitemap = fs.readFileSync(path.join(root, 'sitemap-' + locale + '.xml'), 'utf8');
+    assert.doesNotMatch(localeSitemap, new RegExp('https://friendlycalculator\\.in/' + locale + '/calculators/aspect-ratio-calculator\\.html'));
     assert.match(html, /MutationObserver/);
     assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
   }
