@@ -5808,5 +5808,19 @@
     "category": "BANKING & FINANCIAL INSTITUTIONS",
     "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
     "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
+    "name": "Bond Yield Calculator (Current Yield and Yield to Maturity)",
+    "url": "/calculators/bond-yield-calculator.html",
+    "category": "Finance",
+    "keywords": "bond yield calculator current yield and yield to maturity work out a bond s current yield and yield to maturity ytm from its price face value coupon rate years left and coupon frequency",
+    "description": "Work out a bond’s current yield and yield to maturity (YTM) from its price, face value, coupon rate, years left and coupon frequency."
+  },
+  {
+    "name": "Bond Price Calculator (Price from Yield to Maturity)",
+    "url": "/calculators/bond-price-calculator.html",
+    "category": "Finance",
+    "keywords": "bond price calculator price from yield to maturity find the fair price of a bond from its face value coupon rate required yield years to maturity and coupon frequency and see whether it trades at a premium or discount",
+    "description": "Find the fair price of a bond from its face value, coupon rate, required yield, years to maturity and coupon frequency, and see whether it trades at a premium or discount."
   }
 ]
