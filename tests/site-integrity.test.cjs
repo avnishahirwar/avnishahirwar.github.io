@@ -1818,8 +1818,6 @@ test('five informational calculator pages preserve working calculations and obey
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    const robots = html.match(/<meta[^>]*name=["']robots["'][^>]*content=["']([^"']*)/i)?.[1] || 'index,follow';
-    const indexable = !/\\bnoindex\\b/i.test(robots) || html.includes('data-quality-pass="thin"');
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1828,7 +1826,6 @@ test('five informational calculator pages preserve working calculations and obey
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
     assertIndexabilityMatchesPublicationPolicy({html, route: '/calculators/' + slug + '.html', directory, about, searchIndex});
-    assert.equal(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), indexable, slug + ' search entry must match its publication gate');
   }
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
