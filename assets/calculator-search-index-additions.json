@@ -5927,5 +5927,12 @@
     "category": "Finance",
     "keywords": "stock average calculator average buy price after multiple purchases work out your average buy price total quantity and total investment after buying the same stock in up to three lots at different prices",
     "description": "Work out your average buy price, total quantity and total investment after buying the same stock in up to three lots at different prices."
+  },
+  {
+    "name": "Monthly Budget Planner",
+    "url": "/calculators/monthly-budget-planner.html",
+    "category": "Finance & Budget",
+    "keywords": "monthly budget planner;budget worksheet;income;expenses;monthly spending;budget categories;personal finance",
+    "description": "Compare monthly income and spending categories in a private browser-based budget worksheet."
   }
 ]
