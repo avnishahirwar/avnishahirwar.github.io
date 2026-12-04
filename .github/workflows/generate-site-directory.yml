@@ -17,6 +17,8 @@ on:
       - 'hi/calculator/site-directory.html'
       - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
+      - 'scripts/repair_index_suffix_canonicals.py'
+      - 'tests/test_repair_index_suffix_canonicals.py'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
       - '.github/workflows/generate-site-directory.yml'
@@ -33,6 +35,8 @@ on:
       - 'assets/calculator-search-index-additions.json'
       - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
+      - 'scripts/repair_index_suffix_canonicals.py'
+      - 'tests/test_repair_index_suffix_canonicals.py'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
       - '.github/workflows/generate-site-directory.yml'
@@ -53,6 +57,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and verify localized canonical route repair
+        run: python3 -m unittest discover -s tests -p 'test_repair_index_suffix_canonicals.py' && python3 scripts/repair_index_suffix_canonicals.py --check
       - name: Rebuild generated catalogue outputs in dependency order
         run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
       - name: Verify generated catalogue outputs are committed
@@ -69,6 +78,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and repair malformed localized canonical, hreflang and internal URLs
+        run: python3 -m unittest discover -s tests -p 'test_repair_index_suffix_canonicals.py' && python3 scripts/repair_index_suffix_canonicals.py --write
       - name: Merge current search-index additions
         run: node scripts/merge-search-index.cjs
       - name: Generate the current canonical XML sitemap before building the directory
