@@ -52,8 +52,10 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
 });
 
-test('locale sitemap generator preserves the newsroom sitemap in the top-level index', () => {
+test('locale sitemap generator publishes URL sets directly and preserves legacy locale index', () => {
   assert.ok(generator.includes("'sitemap-newsroom.xml'"), 'Generator must include the newsroom sitemap');
-  assert.ok(generator.includes("length !== 6"), 'Generator must validate all six top-level sitemap entries');
-  assert.ok(generator.includes("exactly six sitemap entries"), 'Generator error message must match the six-entry contract');
+  assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
+  assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
+  assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-index\.xml/);
 });
