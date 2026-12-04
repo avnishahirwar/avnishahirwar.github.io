@@ -2578,3 +2578,10 @@ test('homepage and salary analytics use the shared GTM bootstrap gated to canoni
   assert.match(analyticsBlock, /window\.__fcGtmContainerLoaded/, 'the shared GTM container is protected against duplicate injection');
   assert.doesNotMatch(analyticsBlock, /G-QVWQSEDRGL/, 'the retired direct GA4 measurement ID is not reintroduced by page templates');
 });
+
+
+test('Ukrainian business page points to the canonical root payment-test information page', () => {
+  const html = fs.readFileSync(path.join(root, 'uk/calculator/business.html'), 'utf8');
+  assert.match(html, /href="\/calculator\/payment-test\.html"/);
+  assert.doesNotMatch(html, /href="payment-test\.html"/);
+});
