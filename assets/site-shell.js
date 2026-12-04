@@ -423,7 +423,10 @@ const pathLocale=(/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|h
 const currentDocumentLocale=(document.documentElement.lang||'').toLowerCase().split('-')[0];
 const requestedLocale=requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:null;
 const isUkrainianCalculatorPath=/^\/uk\/calculators\//i.test(p)&&currentDocumentLocale==='uk';
-const currentLocale=p==='/'?(requestedLocale||preferredUiLocale):(isUkrainianCalculatorPath?'uk':(pathLocale||(requestedLocale|| (Object.hasOwn(supportedUiLocales,currentDocumentLocale)?currentDocumentLocale:'en'))));
+const translatedDocumentLocale=Object.hasOwn(supportedUiLocales,currentDocumentLocale)&&currentDocumentLocale!=='en'?currentDocumentLocale:null;
+// Explicit locale routes remain authoritative. On English fallback routes, retain
+// the visitor's saved language preference instead of reverting to English.
+const currentLocale=p==='/'?(requestedLocale||preferredUiLocale):(isUkrainianCalculatorPath?'uk':(pathLocale||requestedLocale||translatedDocumentLocale||preferredUiLocale));
 const localeHome={en:'/',zh:'/zh/index.html',hi:'/hi/index.html',es:'/es/index.html',ar:'/ar/index.html',fr:'/fr/index.html',bn:'/bn/index.html',pt:'/pt/index.html',id:'/id/index.html',ur:'/ur/index.html',ru:'/ru/index.html',de:'/de/index.html',ja:'/ja/index.html',pcm:'/pcm/index.html',arz:'/arz/index.html',mr:'/mr/index.html',vi:'/vi/index.html',te:'/te/index.html',sw:'/sw/index.html',ha:'/ha/index.html',tr:'/tr/index.html',pa:'/pa/index.html',fil:'/fil/index.html',ta:'/ta/index.html',yue:'/yue/index.html',wuu:'/wuu/index.html',fa:'/fa/index.html',ko:'/ko/index.html',am:'/am/index.html',th:'/th/index.html',jv:'/jv/index.html',it:'/it/index.html',gu:'/gu/index.html',kn:'/kn/index.html',yo:'/yo/index.html',bho:'/bho/index.html',nl:'/nl/index.html',pl:'/pl/index.html',ml:'/ml/index.html',or:'/or/index.html',ne:'/ne/index.html',si:'/si/index.html',uk:'/uk/index.html',uz:'/uz/index.html',ps:'/ps/index.html',so:'/so/index.html',he:'/he/index.html',my:'/my/index.html',ro:'/ro/index.html',sd:'/sd/index.html'};
 if(requestedLocale&&requestedLocale!==currentDocumentLocale){
   document.documentElement.lang=requestedLocale;
@@ -756,11 +759,12 @@ else ensurePwaInstallUi();
   const anchor=[...main.querySelectorAll('h2')].find(h=>/related calculators|related tools|frequently asked questions/i.test(h.textContent||''));
   if(anchor&&anchor.closest('section'))anchor.closest('section').before(box);else main.append(box);
 })();
+const localePrefixCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en'&&(code!=='uk'||isUkrainianCalculatorPath));
+const localePrefixPattern=new RegExp('^/(?:'+localePrefixCodes.join('|')+'|uk-UA)(?=/)','i');
 const buildLocaleTarget=next=>{
-  // Preserve the current page path when an equivalent translation exists.
-  // Special English/Hindi pages use their established route aliases.
-  // Locale-specific route aliases are not assumed; test the equivalent URL below.
-  const normalizedPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+  // Keep the current path while switching between configured locale editions.
+  // The UK market hub /uk/ is not a Ukrainian locale route; /uk/calculators/* is.
+  const normalizedPath=p.replace(localePrefixPattern,'');
   if(next==='en')return normalizedPath==='/index.html'?'/':normalizedPath;
   if(normalizedPath==='/'||normalizedPath==='/index.html')return localeHome[next];
   return '/'+next+(normalizedPath.startsWith('/')?normalizedPath:'/'+normalizedPath);
@@ -773,7 +777,7 @@ if(languageSelect){
     try{localStorage.setItem('fc-language-preference',next);localStorage.setItem('fc-language-source','manual')}catch(_){}
     if(next===currentLocale)return;
     const target=buildLocaleTarget(next);
-    const englishPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+    const englishPath=p.replace(localePrefixPattern,'');
     // Use GET for static hosts/CDNs that do not implement HEAD consistently.
     // Cancel the body as soon as headers arrive to avoid downloading the full page twice.
     const fallbackToEnglishPage=()=>{
