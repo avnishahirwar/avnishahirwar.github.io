@@ -31,7 +31,7 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
     title: 'Friendly Calculator Home',
     description: 'Free calculators for everyday planning and clear calculations.',
     h1: 'Friendly Calculator',
-    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/">'
+    extraHead: '<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/index.html">'
   }));
   write(root, 'hi/index.html', page({
     lang: 'hi',
@@ -39,7 +39,7 @@ test('sitewide audit distinguishes indexable pages, noindex routes and verified 
     title: 'मुफ़्त कैलकुलेटर',
     description: 'रोज़मर्रा की गणना के लिए मुफ़्त कैलकुलेटर।',
     h1: 'मुफ़्त कैलकुलेटर',
-    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/">'
+    extraHead: '<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/index.html">'
   }));
   write(root, 'calculators/solar-panel-size-calculator.html', page({
     canonical: 'https://friendlycalculator.in/calculators/solar-panel-size-calculator.html',
