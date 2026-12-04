@@ -263,7 +263,7 @@ function audit(root) {
   const duplicateH1 = duplicateGroups(indexable, 'h1');
 
   const allUrlMap = new Map(pages.map(page => [samePageUrl(page.url), page]));
-  const hreflang = { links: 0, verifiedReciprocal: 0, manualReview: 0, missingTarget: 0, nonIndexableTarget: 0, languageMismatch: 0, nonReciprocal: 0, wrongConceptPath: 0, untranslatedContentMatch: 0 };
+  const hreflang = { links: 0, verifiedReciprocal: 0, manualReview: 0, missingTarget: 0, nonIndexableTarget: 0, nonCanonicalTarget: 0, languageMismatch: 0, nonReciprocal: 0, wrongConceptPath: 0, untranslatedContentMatch: 0 };
   const hreflangExamples = [];
   for (const source of indexable) {
     for (const link of source.alternates) {
@@ -282,6 +282,12 @@ function audit(root) {
         if (hreflangExamples.length < 200) hreflangExamples.push({ type: 'non-indexable-target', source: source.path, href });
         continue;
       }
+      if (target.canonical.url && href !== target.canonical.url) {
+        hreflang.nonCanonicalTarget++;
+        hreflang.manualReview++;
+        if (hreflangExamples.length < 200) hreflangExamples.push({ type: 'non-canonical-target', source: source.path, target: target.path, href, canonical: target.canonical.url });
+        continue;
+      }
       const targetLang = target.lang.toLowerCase();
       const declaredLang = link.lang.toLowerCase();
       if (targetLang !== declaredLang && !targetLang.startsWith(declaredLang + '-') && !declaredLang.startsWith(targetLang + '-')) {
@@ -293,7 +299,7 @@ function audit(root) {
       const sourceBase = sourceLang.split('-')[0];
       const reciprocal = target.alternates.some(item => {
         if (item.lang.toLowerCase() !== sourceLang && item.lang.toLowerCase() !== sourceBase) return false;
-        try { return samePageUrl(item.href) === samePageUrl(source.url); } catch { return false; }
+        try { return new URL(item.href, ORIGIN).href === (source.canonical.url || source.url); } catch { return false; }
       });
       if (!reciprocal) {
         hreflang.nonReciprocal++;
@@ -344,18 +350,18 @@ function audit(root) {
       if (!local || !fs.existsSync(local)) sitemapMissingFiles.push({ url: loc, sitemap: name });
     }
   }
-  const sitemapSet = new Set(sitemapEntries.map(entry => samePageUrl(entry.loc)));
+  const sitemapSet = new Set(sitemapEntries.map(entry => entry.loc));
   const indexableMissingFromSitemap = indexable.filter(page => {
     const pathname = new URL(page.url).pathname;
-    return !sitemapSet.has(samePageUrl(page.url)) &&
+    return !sitemapSet.has(page.canonical.url || page.url) &&
       !EXCLUDED_PATHS.has(page.path) &&
       !/(?:^|\/)(?:admin|avnish-ai|tests|artifacts|extension)\//.test(pathname);
   }).map(page => page.path);
   const sitemapIndexableMismatch = [];
   for (const entry of sitemapEntries) {
     const page = allUrlMap.get(samePageUrl(entry.loc));
-    if (page && (page.noindex || !page.selfCanonical)) sitemapIndexableMismatch.push({
-      url: entry.loc, sitemap: entry.sitemap, reason: page.noindex ? 'noindex' : 'canonical-alias'
+    if (page && (page.noindex || !page.selfCanonical || (page.canonical.url && entry.loc !== page.canonical.url))) sitemapIndexableMismatch.push({
+      url: entry.loc, sitemap: entry.sitemap, reason: page.noindex ? 'noindex' : !page.selfCanonical ? 'canonical-alias' : 'non-canonical-url'
     });
   }
 
@@ -410,9 +416,12 @@ function audit(root) {
   let searchIndexDuplicateRoutes = 0;
   let calculatorMissingFromSearchIndex = [];
   let searchIndexMissingFiles = [];
+  let searchIndexNonPublishedEntries = [];
+  let publishedCalculatorPagesMissingFromSearchIndex = [];
   try {
     const searchIndex = JSON.parse(readText(path.join(root, 'assets/calculator-search-index.json')) || '[]');
     const routeSet = new Set();
+    const pageByPath = new Map(pages.map(page => [page.path.replace(/\\/g, '/'), page]));
     for (const item of searchIndex) {
       if (!item || !item.url) continue;
       searchIndexCount++;
@@ -420,10 +429,21 @@ function audit(root) {
       routeSet.add(item.url);
       const target = localFile(root, item.url);
       if (!target || !fs.existsSync(target)) searchIndexMissingFiles.push(item.url);
+      const page = pageByPath.get(String(item.url).replace(/^\\/+/, ''));
+      if (!page) searchIndexNonPublishedEntries.push({url:item.url,reason:'missing-file'});
+      else {
+        const thin = /data-quality-pass=[\"']thin[\"']/i.test(page.html);
+        if (!page.selfCanonical) searchIndexNonPublishedEntries.push({url:item.url,reason:'canonical-alias'});
+        else if (page.noindex && !thin) searchIndexNonPublishedEntries.push({url:item.url,reason:'noindex-non-thin'});
+      }
     }
     calculatorMissingFromSearchIndex = calculatorPages.filter(page => {
       const pathname = new URL(page.url).pathname;
       return pathname.startsWith('/calculators/') && !routeSet.has(pathname);
+    }).map(page => page.path);
+    publishedCalculatorPagesMissingFromSearchIndex = pages.filter(page => /^calculators\\/[^/]+\\.html$/i.test(page.path)).filter(page => {
+      const thin = /data-quality-pass=[\"']thin[\"']/i.test(page.html);
+      return page.selfCanonical && (!page.noindex || thin) && !routeSet.has('/' + page.path.replace(/\\/g, '/'));
     }).map(page => page.path);
   } catch (error) {
     searchIndexMissingFiles.push('Unable to parse calculator search index: ' + error.message);
@@ -470,11 +490,13 @@ function audit(root) {
       sitemapMissingFiles: sitemapMissingFiles.length,
       indexablePagesMissingFromSitemap: indexableMissingFromSitemap.length,
       sitemapNonIndexableTargets: sitemapIndexableMismatch.length,
+      sitemapNonCanonicalTargets: sitemapIndexableMismatch.filter(item => item.reason === 'non-canonical-url').length,
       hreflangLinksExamined: hreflang.links,
       hreflangVerifiedReciprocalLinks: hreflang.verifiedReciprocal,
       hreflangManualReviewLinks: hreflang.manualReview,
       hreflangMissingTargets: hreflang.missingTarget,
       hreflangNonIndexableTargets: hreflang.nonIndexableTarget,
+      hreflangNonCanonicalTargets: hreflang.nonCanonicalTarget,
       hreflangLanguageMismatches: hreflang.languageMismatch,
       hreflangNonReciprocal: hreflang.nonReciprocal,
       hreflangWrongConceptPath: hreflang.wrongConceptPath,
@@ -492,6 +514,8 @@ function audit(root) {
       calculatorPagesWithWorkedExampleCue: calculatorQuality.withWorkedExampleCue,
       calculatorPagesWithoutRelatedCalculatorLink: calculatorQuality.withoutRelatedCalculatorLink,
       searchIndexEntries: searchIndexCount,
+      searchIndexEntriesNotInPublishedCatalogue: searchIndexNonPublishedEntries.length,
+      publishedCalculatorPagesMissingFromSearchIndex: publishedCalculatorPagesMissingFromSearchIndex.length,
       searchIndexDuplicateRoutes,
       searchIndexMissingFiles: searchIndexMissingFiles.length,
       calculatorPagesMissingFromSearchIndex: calculatorMissingFromSearchIndex.length,
@@ -514,6 +538,8 @@ function audit(root) {
       brokenInternalLinks: brokenLinks,
       calculatorsWithoutRelatedCalculatorLinks: relatedLinksMissing,
       searchIndexMissingFiles: searchIndexMissingFiles.slice(0, 200),
+      searchIndexNonPublishedEntries: searchIndexNonPublishedEntries.slice(0, 300),
+      publishedCalculatorPagesMissingFromSearchIndex: publishedCalculatorPagesMissingFromSearchIndex.slice(0, 300),
       calculatorPagesMissingFromSearchIndex: calculatorMissingFromSearchIndex.slice(0, 300),
       duplicateCalculatorTitles,
       duplicateCalculatorH1,
