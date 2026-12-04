@@ -67,10 +67,11 @@ test('AdSense publisher script loads only on the canonical production hostname',
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
-  assert.equal(production.length, 1);
+  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard');
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
-  assert.equal(production[0].attributes['data-overlays'], 'bottom');
+  assert.equal(production[0].attributes['data-overlays'], undefined, 'no bottom overlay or anchor ads');
+  assert.equal(production[1].src, '/assets/ad-safety.js');
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }
