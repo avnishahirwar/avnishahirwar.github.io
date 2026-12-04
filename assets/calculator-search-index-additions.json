@@ -5864,5 +5864,12 @@
     "category": "Finance",
     "keywords": "credit card interest calculator billing cycle and 12 month cost estimate the interest on a credit card balance for one billing cycle and the cost of carrying that balance for a year at your annual rate",
     "description": "Estimate the interest on a credit card balance for one billing cycle and the cost of carrying that balance for a year at your annual rate."
+  },
+  {
+    "name": "Monthly Budget Planner",
+    "url": "/calculators/monthly-budget-planner.html",
+    "category": "Finance",
+    "keywords": "monthly budget planner monthly income expenses spending categories cash flow budget worksheet",
+    "description": "Compare monthly income and common spending categories with a private worksheet that calculates in your browser only."
   }
 ]
