@@ -1598,8 +1598,8 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.ok(categoryNavStart >= 0 && categoryNavEnd > categoryNavStart, 'Homepage category cards must exist');
   const categoryNav = homepage.slice(categoryNavStart, categoryNavEnd);
   const categoryLinks = [...categoryNav.matchAll(/href="\/calculator\/site-directory\.html#([^"]+)"/g)].map(match => match[1]);
-  assert.equal(categoryLinks.length, 20, 'All 20 category cards must link to the full directory');
-  assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
+  assert.equal(categoryLinks.length, 21, 'All 21 category cards must link to the full directory');
+  assert.equal(new Set(categoryLinks).size, 21, 'Category card destinations must be unique');
 
   assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
