@@ -21,6 +21,39 @@ test('global language selector supports all configured locales', () => {
   assert.deepEqual(new Set(enabled), new Set(catalogue.locales.map(locale => locale.code)));
 });
 
+test('locale URL prefix wins over an incorrect English document lang and explicit fallback persists', () => {
+  assert.match(shell, /const currentLocale=p==='\/'\?\(requestedLocale\|\|preferredUiLocale\):\(isUkrainianCalculatorPath\?'uk':\(pathLocale/);
+  assert.match(shell, /const requestedLocale=requestedUiLocale&&Object\.hasOwn\(supportedUiLocales,requestedUiLocale\)\?requestedUiLocale:null/);
+  assert.match(shell, /const pathLocale=\(\/\^\\\//);
+  assert.match(shell, /if\(requestedLocale&&requestedLocale!==currentDocumentLocale\)/);
+  assert.match(shell, /localStorage\.setItem\('fc-language-preference',requestedLocale\)/);
+  assert.match(shell, /if\(p==='\/'&&currentLocale!=='en'\)location\.replace\(localeHome\[currentLocale\]/);
+});
+
+test('homepage uses one primary calculator search rather than duplicating the shared header search', () => {
+  assert.match(shell, /if \(!row \|\| \(location\.pathname==='\/' && document\.getElementById\('fc-home-tool-search'\)\)\) return;/);
+  const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(homepage, /id="fc-home-tool-search"/);
+  assert.doesNotMatch(homepage, /id="top-20-calculators"|id="world-top-20-calculators"/);
+  assert.doesNotMatch(homepage, /The calculators Indians use most|Top 20 Calculators in the World/);
+  assert.match(homepage, /Saved only on this device\./);
+  assert.doesNotMatch(homepage, /Use Friendly Calculator in your own work/);
+});
+
+test('saved language preference remains active on unprefixed English fallback pages', () => {
+  assert.match(shell, /const translatedDocumentLocale=Object\.hasOwn\(supportedUiLocales,currentDocumentLocale\)&&currentDocumentLocale!=='en'\?currentDocumentLocale:null/);
+  assert.match(shell, /const currentLocale=p==='\/'\?\(requestedLocale\|\|preferredUiLocale\):\(isUkrainianCalculatorPath\?'uk':\(pathLocale\|\|requestedLocale\|\|translatedDocumentLocale\|\|preferredUiLocale\)\)/);
+  assert.match(shell, /localStorage\.setItem\('fc-language-preference',requestedLocale\)/);
+});
+
+test('language switching strips every configured locale route prefix', () => {
+  assert.match(shell, /const localePrefixCodes=Object\.keys\(supportedUiLocales\)\.filter/);
+  assert.match(shell, /const localePrefixPattern=new RegExp/);
+  assert.match(shell, /const normalizedPath=p\.replace\(localePrefixPattern,''\)/);
+  assert.match(shell, /const englishPath=p\.replace\(localePrefixPattern,''\)/);
+  assert.match(shell, /uk\/calculators/);
+});
+
 test('language switching preserves the current route when its translation exists', () => {
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
