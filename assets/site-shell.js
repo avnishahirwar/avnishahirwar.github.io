@@ -296,14 +296,15 @@ if(!window.__fcGtmContainerLoaded){
 const p=location.pathname;
 // The locale prefix is authoritative for document language and writing direction.
 // This also repairs older localized templates that omitted or misstated lang/dir metadata.
-const routeLocaleMatch=/^\/(zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\//.exec(p);
+const routeLocaleMatch=/^\/(uk-UA|uk|zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)(?=\/|$)/i.exec(p);
 const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();
 const declaredLocale=declaredDocumentLang.toLowerCase().split('-')[0];
-const routeLocale=routeLocaleMatch?routeLocaleMatch[1]:'en';
-const effectiveLocale=declaredLocale||routeLocale;
-document.documentElement.lang=declaredDocumentLang||routeLocale;
+const isEnglishUkMarketPath=/^\/uk(?:\/|$)/i.test(p)&&declaredDocumentLang.toLowerCase()==='en-gb';
+const routeLocale=routeLocaleMatch?(routeLocaleMatch[1].toLowerCase()==='uk-ua'?'uk':routeLocaleMatch[1].toLowerCase()):null;
+const effectiveLocale=isEnglishUkMarketPath?'en':(routeLocale||declaredLocale||'en');
+document.documentElement.lang=isEnglishUkMarketPath?'en-GB':(routeLocale||declaredDocumentLang||'en');
 document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';
-const isCalculatorRoute=/^\/(?:(?:zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\/)?calculators\//.test(p);
+const isCalculatorRoute=/^\/(?:(?:uk-UA|uk|zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uz|ps|so|he|my|ro|sd)\/)?calculators\//.test(p);
 const hi=p.startsWith('/hi/');
 // Keep category navigation inside the selected locale. A localized category card
 // links to its own anchor; on other localized pages it returns to that locale's hub.
@@ -451,9 +452,9 @@ const supportedUiLocales={en:1,zh:1,hi:1,es:1,ar:1,fr:1,bn:1,pt:1,id:1,ur:1,ru:1
 const savedUiLocale=(()=>{try{return localStorage.getItem('fc-language-preference')||'';}catch(_){return '';}})();
 const browserUiLocale=(()=>{try{return (navigator.languages||[navigator.language||'']).map(value=>String(value).split('-')[0].toLowerCase()).find(value=>Object.hasOwn(supportedUiLocales,value))||'en';}catch(_){return 'en';}})();
 const preferredUiLocale=Object.hasOwn(supportedUiLocales,savedUiLocale)?savedUiLocale:browserUiLocale;
-const routeLocaleCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en');
-const routeLocaleMatch=new RegExp('^/(uk-UA|'+routeLocaleCodes.join('|')+')(?=/|$)','i').exec(p);
-const pathLocale=routeLocaleMatch?(routeLocaleMatch[1].toLowerCase()==='uk-ua'?'uk':routeLocaleMatch[1].toLowerCase()):null;
+const fcRouteLocaleCodes=Object.keys(supportedUiLocales).filter(code=>code!=='en');
+const fcRouteLocaleMatch=new RegExp('^/(uk-UA|'+fcRouteLocaleCodes.join('|')+')(?=/|$)','i').exec(p);
+const pathLocale=fcRouteLocaleMatch?(fcRouteLocaleMatch[1].toLowerCase()==='uk-ua'?'uk':fcRouteLocaleMatch[1].toLowerCase()):null;
 const currentDocumentLocale=(document.documentElement.lang||'').toLowerCase().split('-')[0];
 const requestedLocale=requestedUiLocale&&Object.hasOwn(supportedUiLocales,String(requestedUiLocale).toLowerCase())?String(requestedUiLocale).toLowerCase():null;
 const isEnglishUkMarketPath=/^\/uk(?:\/|$)/i.test(p)&&document.documentElement.lang.toLowerCase()==='en-gb';
@@ -784,7 +785,7 @@ else ensurePwaInstallUi();
   const anchor=[...main.querySelectorAll('h2')].find(h=>/related calculators|related tools|frequently asked questions/i.test(h.textContent||''));
   if(anchor&&anchor.closest('section'))anchor.closest('section').before(box);else main.append(box);
 })();
-const localePrefixCodes=routeLocaleCodes.filter(code=>code!=='uk'||!isEnglishUkMarketPath);
+const localePrefixCodes=fcRouteLocaleCodes.filter(code=>code!=='uk'||!isEnglishUkMarketPath);
 const localePrefixPattern=new RegExp('^/(?:'+localePrefixCodes.join('|')+'|uk-UA)(?=/|$)','i');
 const buildLocaleTarget=next=>{
   // Preserve the current path when a corresponding locale route is available.
