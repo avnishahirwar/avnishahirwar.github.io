@@ -392,6 +392,16 @@ if(p.startsWith('/calculators/')&&!document.querySelector('[data-fc-native-calcu
     const calcScript=document.createElement('script');calcScript.src='/assets/page-calculators.js';calcScript.defer=true;document.head.appendChild(calcScript);
   }
 }
+// Add consistent visual reporting to every calculator output without changing
+// the underlying formula runtime. The observer enhances native, generated and
+// custom calculators as soon as a result is rendered.
+if(isCalculatorRoute&&!document.querySelector('script[data-fc-visual-report]')){
+  const reportScript=document.createElement('script');
+  reportScript.src='/assets/calculator-visual-report.js?v=20261205-visual-report-v1';
+  reportScript.defer=true;
+  reportScript.setAttribute('data-fc-visual-report','1');
+  document.head.appendChild(reportScript);
+}
 const main=document.querySelector('main,[role="main"]');
 const embedMode=new URLSearchParams(location.search).get('embed')==='1';
 if(embedMode){
