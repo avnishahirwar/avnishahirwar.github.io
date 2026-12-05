@@ -293,6 +293,8 @@ function updateGlobalText(html, total, core = total, international = Math.max(0,
     (_, count, suffix) => coreFormatted + suffix);
   html = html.replace(/[\d,]+ public calculator pages, including international tools/gi,
     `${coreFormatted} public calculators in the core catalogue plus ${internationalFormatted} international calculators (${formatted} calculator pages total)`);
+  html = html.replace(/[\d,]+ public calculators in the core catalogue plus [\d,]+ international calculator entries \([\d,]+ catalogue pages total\)/gi,
+    `${coreFormatted} public calculators in the core catalogue plus ${internationalFormatted} international calculator entries (${formatted} catalogue pages total)`);
   // The About-page directory count is intentionally distinct from XML-sitemap core routes.
   html = html.replace(/(\b(?:Available\s+)?calculators\s*\()[\d,]+(\s+tools?\))/gi, (_, a, b) => `${a}${coreFormatted}${b}`);
   html = html.replace(/(offering\s+)[\d,]+(\s+public\s+calculators)/gi, (_, a, b) => `${a}${formatted}${b}`);
