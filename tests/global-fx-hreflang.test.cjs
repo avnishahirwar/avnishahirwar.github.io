@@ -4,8 +4,10 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
+const catalogue=require('../config/language-catalogue.json');
 const origin='https://friendlycalculator.in';
 const locales=['hi','es','fr','pt','ar','id','bn','ta'];
+const allLocales=['en',...catalogue.locales.map(item=>item.code).filter(code=>code!=='en')];
 const headOf=html=>html.slice(0,html.toLowerCase().indexOf('</head>'));
 const noindexOf=html=>[...headOf(html).matchAll(/<meta\b[^>]*>/gi)].some(match=>{
  const tag=match[0];
@@ -34,13 +36,13 @@ test('all existing localized currency converters load the shared reference-rate 
  }
 });
 
-test('English currency converter and German page carry no hreflang cross-links',()=>{
+test('English currency converter and German page carry reciprocal hreflang cross-links',()=>{
  const route='currency-converter-calculator.html';
  const english=fs.readFileSync(pageFor('en',route),'utf8');
  const german=fs.readFileSync(pageFor('de',route),'utf8');
  assert.ok(!noindexOf(german),'German currency page is indexable');
- assert.deepEqual(alternatesOf(german),[],'German page does not carry hreflang yet');
- assert.doesNotMatch(english,/hreflang="de"/,'English page does not target German until reciprocal hreflang exists');
+ assert.match(german,/hreflang="en"/,'German page must target English');
+ assert.match(english,/hreflang="de"/,'English page must target German');
  assert.match(english,/hreflang="x-default"/);
  for(const html of [english,german]) assert.match(html,/\/assets\/currency-converter-live\.js/);
 });
@@ -60,7 +62,7 @@ test('generated sitemap check includes hreflang clusters',()=>{
 
 test('percentage calculator hreflang cluster contains only indexable published language pages',()=>{
  const route='percentage-calculator.html';
- const candidates=['en','hi','de','es','fr','pt','ar','id','bn','ta','ja','ru'];
+ const candidates=allLocales;
  const expected=expectedPairs(indexableLocales(candidates,route),route);
  for(const locale of candidates){
   const file=pageFor(locale,route);
@@ -74,7 +76,7 @@ test('percentage calculator hreflang cluster contains only indexable published l
 
 test('simple-interest English and Bengali hreflang alternates match indexable published translations',()=>{
  const route='simple-interest-calculator.html';
- const candidates=['en','bn','ar','es','fr','hi','id','pt','ta'];
+ const candidates=allLocales;
  const expected=expectedPairs(indexableLocales(candidates,route),route);
  for(const locale of ['en','bn']){
   const file=pageFor(locale,route);
@@ -96,8 +98,8 @@ test('priority calculator hreflang clusters are complete and reciprocal across i
   'discount-calculator.html',
   'ppf-calculator.html'
  ];
- const baseLocales=['en','hi','es','fr','pt','ar','id','bn','ta'];
- const expandedLocales=[...baseLocales,'de','ja','ru','vi','te','gu','kn'];
+ const baseLocales=allLocales;
+ const expandedLocales=allLocales;
  for(const route of routes){
   const candidates=route==='basic-calculator.html'?expandedLocales:baseLocales;
   const expected=expectedPairs(indexableLocales(candidates,route),route);
