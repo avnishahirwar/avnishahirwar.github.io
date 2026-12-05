@@ -52,6 +52,19 @@ test('simple interest page includes a numeric worked example and uses shared hos
   assert.ok(shell.includes('if(isProductionAnalyticsHost'));
 });
 
+test('generic calculator resolves canonical URL slugs before falling back to the page heading', () => {
+  assert.match(source, /const slugKey=normalizedPath\.split\("\/"\)\.pop\(\)\.replace\(\/\\\.html\$\/i,""\)\.replace\(\/-\/g," "\)/);
+  assert.match(source, /definitions\[slugKey\]\?slugKey/);
+});
+
+test('generic calculator catches formula exceptions and rejects empty or non-finite result rows', () => {
+  assert.match(source, /try\{rows=def\.calc\(values\);\}catch\(error\)/);
+  assert.match(source, /!Array\.isArray\(rows\)\|\|rows\.length===0/);
+  assert.match(source, /Number\.isFinite\(row\[1\]\)/);
+  assert.match(source, /This calculator could not complete the calculation/);
+  assert.match(source, /The calculator returned an invalid result/);
+});
+
 test('calculator engine validates input and safely renders result text', () => {
   assert.match(source, /Number\.isFinite/);
   assert.match(source, /Please enter valid non-negative values/);
