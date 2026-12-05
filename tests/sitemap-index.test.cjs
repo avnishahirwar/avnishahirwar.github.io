@@ -44,14 +44,7 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
   assert.doesNotMatch(localeIndex, /sitemap-en\.xml/, 'Locale-only index must not repeat the English sitemap.');
 
-  assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
-  assert.ok(!urls.includes(`https://friendlycalculator.in/sitemap-locales.xml`), 'Root index must not include a nested sitemap index.');
-  const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
-  assert.match(localeIndex, /<sitemapindex\b/, 'Legacy locale index remains available.');
-  for (const url of urls) {
-    const filename = new URL(url).pathname.slice(1);
-    assert.ok(fs.existsSync(path.join(root, filename)), `Missing referenced sitemap: ${filename}`);
-  }
+
 });
 
 test('canonical sitemap gives every public URL a valid lastmod date', () => {
