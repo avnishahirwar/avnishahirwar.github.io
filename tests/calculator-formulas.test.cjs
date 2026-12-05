@@ -240,6 +240,8 @@ function makeTestDom(values = {}) {
       this.tagName = tag.toUpperCase(); this.children = []; this.style = {};
       this.dataset = {}; this.listeners = {}; this._text = ''; this.value = values[this.id] ?? '';
     }
+    get value() { return this._value; }
+    set value(value) { this._value = String(value ?? ''); }
     set textContent(value) { this._text = String(value); this.children = []; }
     get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
     append(...nodes) { this.children.push(...nodes); }
