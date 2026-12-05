@@ -30,8 +30,8 @@ jobs:
         run: node scripts/sync-calculator-counts.cjs --check && node scripts/generate-human-sitemap.cjs --check && node --test tests/calculator-counts.test.cjs
       - name: Validate physics calculator directory
         run: node scripts/generate-physics-calculator-directory.cjs --check && node --test tests/physics-calculator-directory.test.cjs
-      - name: Verify current sitemap for repository QA
-        run: node scripts/generate-sitemaps.cjs --check
+      - name: Regenerate locale URL sets and verify sitemap for repository QA
+        run: node scripts/generate-locale-sitemaps.cjs && node scripts/generate-sitemaps.cjs --check
       - name: Validate Friendly Calculator News editorial sources, schema, sitemap and taxonomy
         run: node --test tests/news-section.test.cjs
       - name: Generate curated programmatic SEO pages
