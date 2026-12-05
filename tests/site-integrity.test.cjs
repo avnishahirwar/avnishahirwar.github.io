@@ -840,10 +840,12 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    const noindex = /<meta\\b[^>]*\\bname=["']robots["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(html);
+    if (noindex) assert.ok(!urls.includes(url), 'Noindex calculator must stay out of XML sitemaps: ' + url);
+    else assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
