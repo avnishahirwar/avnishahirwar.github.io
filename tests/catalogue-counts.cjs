@@ -27,15 +27,17 @@ module.exports = function getCatalogueCounts(root) {
     '/international/uk-student-loan-calculator.html',
     '/international/us-home-affordability-calculator.html'
   ];
-  const assignedDirectoryRoutes = require('../config/site-directory-category-assignments.json').categories
-    .flatMap(category => category.urls)
-    .filter(url => url.startsWith('/calculators/'));
-  const publishedDirectoryRoutes = require('../scripts/sync-calculator-counts.cjs').publishedCalculatorEntries()
-    .map(entry => entry.url);
+  const supplementalPhysicsRoutes = [
+    '/calculators/current-divider-calculator.html',
+    '/calculators/elastic-constants-calculator.html',
+    '/calculators/impulse-and-momentum-calculator.html',
+    '/calculators/light-year-conversion.html',
+    '/calculators/projectile-time-of-flight-calculator.html'
+  ];
   const expectedSearchIndexUrls = [...new Set([
-    ...assignedDirectoryRoutes,
-    ...publishedDirectoryRoutes,
+    ...canonicalCalculatorUrls.filter(url => !qualityReviewRoutes.has(url)),
     ...architectureCalculatorUrls,
+    ...supplementalPhysicsRoutes,
     ...searchableInternationalPaths.filter(pathname =>
       sitemapUrls.some(url => new URL(url).pathname === pathname))
   ])].sort();
@@ -49,10 +51,6 @@ module.exports = function getCatalogueCounts(root) {
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
   const homepageCoreCalculatorCount = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0) - qualityReviewRoutes.size;
-  const assignedCoreCalculatorUrls = [...new Set(require('../config/site-directory-category-assignments.json').categories
-    .filter(category => !qualityReviewCategoryIds.has(category.id))
-    .flatMap(category => category.urls)
-    .filter(url => url.startsWith('/calculators/')))];
-  const expectedCoreCalculatorCount = assignedCoreCalculatorUrls.length;
+  const expectedCoreCalculatorCount = new Set([...sitemapCalculatorUrls, ...architectureCalculatorUrls]).size;
   return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, architectureCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength: expectedSearchIndexUrls.length, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount };
 };
