@@ -35,7 +35,7 @@ test('official updates HTML renders clean card separators, decodes entities, and
  assert.equal(rows.length,2);
  const html=renderPage(rows,'2026-12-05T12:00:00Z');
  assert.equal((html.match(/<article class="item"/g)||[]).length,2);
- assert.doesNotMatch(html,/\\\\n<article/);
+ assert.doesNotMatch(html,/\\n<article/);
  assert.match(html,/Notice – “Bank” &amp; finance/);
  assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;|&amp;amp;/);
  assert.ok(html.includes('<h3>Banking update</h3>'));
