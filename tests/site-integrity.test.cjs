@@ -2578,19 +2578,19 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary use the shared production-host-gated GTM analytics loader', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  const gate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const start = shell.indexOf(gate);
+  const end = shell.indexOf('\\n}\\nconst p=location.pathname;', start);
+  assert.ok(start >= 0 && end > start, 'shared analytics loader must be enclosed by the production-host gate');
+  const code = shell.slice(start, end);
+  assert.ok(code.includes('window.dataLayer=window.dataLayer||[];'), 'GTM data layer is initialized only inside the host gate');
+  assert.ok(code.includes('gtm.js?id=GTM-MGJQH4DB'), 'the approved GTM container is loaded by the shared shell');
+  assert.ok(homepage.includes('/assets/site-shell.js'), 'homepage uses the shared shell');
+  assert.ok(salary.includes('/assets/site-shell.js'), 'salary calculator uses the shared shell');
+  assert.doesNotMatch(homepage + salary, /googletagmanager\\.com\\/gtag\\/js\\?id=G-[A-Z0-9]+/, 'pages must not inject a second direct GA4 library');
+  assert.match(salary, /if\\(!button\\|\\|typeof gtag!=='function'\\)return;/, 'salary engagement events are guarded when analytics is unavailable');
 });
