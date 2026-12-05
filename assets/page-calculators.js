@@ -373,5 +373,6 @@
       output.style.display="block";if(!localeRefresh&&typeof window.gtag==="function")window.gtag("event","calculator_used",{calculator_name:def.title,calculator_page:location.pathname})});
     panel.append(form,output);panel.removeAttribute("aria-busy");if(!existingPanel){const header=h1.closest("header");if(header&&header.parentNode)header.insertAdjacentElement("afterend",panel);else h1.insertAdjacentElement("afterend",panel);}
   }
-  function start(){if(window.FriendlyFinanceBreakdown){init();return;}const script=document.createElement("script");script.src="/assets/finance-breakdown.js";script.onload=init;script.onerror=init;(document.head||document.documentElement).appendChild(script);}\n  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+  function start(){if(window.FriendlyFinanceBreakdown){init();return;}const script=document.createElement("script");script.src="/assets/finance-breakdown.js";script.onload=init;script.onerror=init;(document.head||document.documentElement).appendChild(script);}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
