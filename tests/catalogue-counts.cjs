@@ -35,6 +35,10 @@ module.exports = function getCatalogueCounts(root) {
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
   const homepageCoreCalculatorCount = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0) - qualityReviewRoutes.size;
-  const expectedCoreCalculatorCount = canonicalCalculatorUrls.filter(url => url.startsWith('/calculators/')).length;
+  const assignedCoreCalculatorUrls = [...new Set(require('../config/site-directory-category-assignments.json').categories
+    .filter(category => !qualityReviewCategoryIds.has(category.id))
+    .flatMap(category => category.urls)
+    .filter(url => url.startsWith('/calculators/')))];
+  const expectedCoreCalculatorCount = assignedCoreCalculatorUrls.length;
   return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength: expectedSearchIndexUrls.length, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount };
 };
