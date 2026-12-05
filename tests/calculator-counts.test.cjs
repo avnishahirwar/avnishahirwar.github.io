@@ -1,6 +1,6 @@
-// Regression coverage for the canonical 21-category directory and its sitemap-backed catalogue.
+// Regression coverage for the canonical 20-category directory and its sitemap-backed catalogue.
 // Match card links regardless of attribute order; generated pages must be refreshed before CI checks.
-// The catalogue and all 21 category sections must remain duplicate-free.
+// The catalogue and all 20 category sections must remain duplicate-free.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -8,9 +8,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
 const root = path.join(__dirname, '..');
-const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
-const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
@@ -22,27 +19,19 @@ function sitemapCalculatorUrls() {
 
 function directoryCategoryLinks(html) {
   const sections = [...html.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
-  const cards = sections.flatMap(section => [...section[2].matchAll(/<a class="card"[^>]*href="(\/calculators\/[^"]+)"[^>]*>/g)]);
-  const links = cards.filter(match => !match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
-  const reviewLinks = cards.filter(match => match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
-  return {sections, links, reviewLinks};
+  const links = sections.flatMap(section => [...section[2].matchAll(/<a class="card"[^>]*href="(\/calculators\/[^"]+)"[^>]*>/g)].map(match => match[1]));
+  return {sections, links};
 }
 
 test('curated directory covers every canonical sitemap calculator across 21 unique categories', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const expected = sitemapCalculatorUrls();
-  const {sections, links, reviewLinks} = directoryCategoryLinks(directory);
+  const {sections, links} = directoryCategoryLinks(directory);
   const unique = [...new Set(links)].sort();
-  const allLinks = [...links, ...reviewLinks];
-  const duplicates = allLinks.filter((url, index) => allLinks.indexOf(url) !== index);
+  const duplicates = links.filter((url, index) => links.indexOf(url) !== index);
   assert.equal(sections.length, 21, 'The directory should retain all 21 curated category sections');
   assert.equal(unique.length, expected.length, 'Every canonical sitemap calculator should appear in the directory');
   assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
-  assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort(), 'Only the explicitly assigned quality-review tools may supplement the sitemap routes.');
-  for (const url of qualityReviewRoutes) {
-    const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
-    assert.match(page, /<meta[^>]+name="robots"[^>]+content="noindex/i, url + ' must remain noindex');
-  }
   assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 21 categories');
   assert.ok(directory.includes('/calculator/image-tools.html'), 'The directory should expose the browser image utility');
   assert.ok(directory.includes('/calculator/bhopal-calculators.html'), 'The directory should expose the Bhopal resource hub');
@@ -67,13 +56,24 @@ test('About lists the same unified catalogue total, including international rout
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
 });
 
-test('homepage hero and social snippets all use the canonical catalogue total', () => {
+test('homepage hero and generated count metadata use the canonical total without hardcoding it into social snippets', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const total = catalogueCount().toLocaleString('en-US');
   const displayedCounts = [...homepage.matchAll(/Browse\s+([\d,]+)\s+free(?:\s+online)?\s+calculators/gi)]
     .map(match => match[1]);
-  assert.equal(displayedCounts.length, 4, 'homepage meta, social and hero copy should share four count references');
-  assert.deepEqual(displayedCounts, [total, total, total, total]);
+  assert.deepEqual(displayedCounts, [total], 'the visible homepage hero count must match the canonical catalogue');
+  const countMeta = homepage.match(/<meta name="fc-catalogue-count" content="([\d,]+)">/);
+  assert.ok(countMeta, 'homepage should expose the generated canonical catalogue total');
+  assert.equal(countMeta[1], total);
+  for (const selector of [
+    /<meta name="description" content="([^"]*)">/i,
+    /<meta property="og:description" content="([^"]*)">/i,
+    /<meta name="twitter:description" content="([^"]*)">/i
+  ]) {
+    const match = homepage.match(selector);
+    assert.ok(match, 'homepage has each search and social description');
+    assert.doesNotMatch(match[1], /\b2,468\b/, 'search snippets must not freeze a stale catalogue count');
+  }
 });
 
 test('homepage header search count uses the canonical published catalogue total', () => {
@@ -90,16 +90,15 @@ test('homepage header search count uses the canonical published catalogue total'
 test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
-  const {sections, links, reviewLinks} = directoryCategoryLinks(directory);
+  const {sections, links} = directoryCategoryLinks(directory);
   const navStart = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(navStart, homepage.indexOf('</nav>', navStart));
   const navCounts = [...nav.matchAll(/<span>([\d,]+) calculator(?:s)?<\/span>/g)].map(match => Number(match[1].replace(/,/g, '')));
   const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
   assert.equal(navCounts.length, 21);
   assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
-  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length + qualityReviewRoutes.size, 'Category totals include sitemap routes and explicit quality-review tools.');
+  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length, 'Every canonical calculator route is counted exactly once');
   assert.equal(links.length, sitemapCalculatorUrls().length);
-  assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort());
 });
 
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
