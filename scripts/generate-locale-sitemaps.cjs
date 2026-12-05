@@ -129,7 +129,7 @@ function build() {
     seen.add(loc);
     const locale = localeFor(file);
     if (!groups.has(locale)) groups.set(locale, []);
-    const brandImage = /<img\\b(?=[^>]*\\bsrc=["']\\/assets\\/friendly-calculator-brand-illustration\\.svg["'])(?=[^>]*\\balt=["'][^"']+["'])[^>]*>/i.test(html);
+    const brandImage = /<img\b(?=[^>]*\bsrc=["']\/assets\/friendly-calculator-brand-illustration\.svg["'])(?=[^>]*\balt=["'][^"']+["'])[^>]*>/i.test(html);
     groups.get(locale).push({ loc, lastmod: lastmodFor(file), brandImage });
   }
 
