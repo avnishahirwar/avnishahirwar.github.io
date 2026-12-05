@@ -838,7 +838,7 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculators respect indexability and their published runtimes', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
@@ -858,14 +858,26 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
-    assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
-    assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
-    assert.ok(html.includes('id="embedCode"'), 'Missing embed code UI: ' + slug);
+    if (slug === 'kcc-interest-calculator') {
+      assert.ok(urls.includes(url), 'The reviewed KCC calculator must be in the sitemap');
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'The reviewed KCC calculator must be in the directory');
+      assert.ok(html.includes('<form id="calcForm"'), 'KCC keeps its native form');
+      assert.ok(html.includes('xeff'), 'KCC keeps its custom interest calculation');
+    } else {
+      assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
+      assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
+      assert.ok(html.includes('id="embedCode"'), 'Missing embed code UI: ' + slug);
+      if (/name="robots" content="noindex/i.test(html)) {
+        assert.ok(!urls.includes(url), 'Noindex rural calculator must stay out of XML sitemap: ' + slug);
+        assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex rural calculator must stay out of searchable directory: ' + slug);
+      } else {
+        assert.ok(urls.includes(url), 'Indexable rural calculator must be in the sitemap: ' + slug);
+        assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Indexable rural calculator must be in the directory: ' + slug);
+      }
+    }
   }
   assert.ok(engine.includes("configs['fd-rd-sip']"), 'FD vs RD vs SIP comparison model is missing');
 });
