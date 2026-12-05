@@ -37,9 +37,9 @@ test('locale sitemap index ignores unrelated paths', () => {
   assert.deepEqual(names, ['sitemap-hi.xml', 'sitemap-fr.xml']);
 });
 
-test('daily workflow schedules for 05:00 IST and uses existing repository generators', () => {
+test('daily workflow schedules for 04:00 IST and stages generated calculator metadata', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'daily.yml'), 'utf8');
-  assert.ok(workflow.includes("cron: '30 23 * * *'"));
+  assert.ok(workflow.includes("cron: '30 22 * * *'"));
   assert.ok(workflow.includes('push:'), 'generator changes on main trigger an immediate end-to-end run');
   assert.ok(workflow.includes("'scripts/generate-sitemaps.cjs'"));
   assert.ok(workflow.includes('scripts/generate-sitemaps.cjs'));
@@ -47,6 +47,7 @@ test('daily workflow schedules for 05:00 IST and uses existing repository genera
   assert.ok(workflow.includes('scripts/generate-news-sitemap.cjs'));
   assert.ok(workflow.includes('scripts/generate-rss.py'));
   assert.ok(workflow.includes('scripts/daily-site-report.cjs'));
+  assert.ok(workflow.includes('git add -u -- calculators/'), 'tracked calculator pages updated by the trust-block generator are committed');
   assert.ok(!workflow.includes('scripts/generate.mjs'));
   assert.ok(!workflow.includes('upload-artifact@v4'), 'daily reports are committed to the repository without duplicate artifact storage');
 });
