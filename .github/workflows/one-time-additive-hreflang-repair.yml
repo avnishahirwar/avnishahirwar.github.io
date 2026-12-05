@@ -1,16 +1,17 @@
 name: One-time additive hreflang repair
 
 on:
-  push:
+  pull_request:
+    types: [opened]
     branches:
-      - seo/additive-hreflang-reciprocals-20261205
+      - fix/firefox-social-metadata-news-sitemap-20261205
 
 permissions:
   contents: write
 
 jobs:
   additive-repair:
-    if: github.ref == 'refs/heads/seo/additive-hreflang-reciprocals-20261205'
+    if: github.event.pull_request.head.ref == 'seo/additive-hreflang-reciprocals-20261205'
     runs-on: ubuntu-latest
     steps:
       - name: Check out approved branch
