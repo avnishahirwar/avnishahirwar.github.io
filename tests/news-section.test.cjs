@@ -137,7 +137,15 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
     assert.ok(article.mainEntityOfPage?.['@id']?.endsWith('/news/' + file));
     assert.ok(article.headline && article.headline.length <= 110, file + ' headline must be within the 110-character target');
     assert.ok(article.datePublished && Number.isFinite(Date.parse(article.datePublished)));
-    assert.equal(article.datePublished, article.dateModified, 'Initial publication and modification timestamps should match');
+    assert.ok(article.dateModified && Number.isFinite(Date.parse(article.dateModified)));
+    if (file === 'rbi-repo-rate-home-loan-emi-december-2026.html') {
+      assert.equal(article.datePublished, '2026-12-03T12:00:00+05:30', 'RBI update must preserve the original publication timestamp');
+      assert.ok(Date.parse(article.dateModified) > Date.parse(article.datePublished), 'RBI update must advance dateModified without changing datePublished');
+      assert.ok(html.includes('Published 3 December 2026, 12:00 pm IST'), 'RBI update must retain the visible original publication date');
+      assert.ok(html.includes('Updated 4 December 2026, 12:46 pm IST'), 'RBI update must expose a visible updated timestamp');
+    } else {
+      assert.equal(article.datePublished, article.dateModified, 'Initial publication and modification timestamps should match for unchanged articles');
+    }
     assert.equal(article.author?.name, 'Avnish Ahirwar');
     assert.ok(article.author?.url);
     assert.equal(article.publisher?.name, 'Friendly Calculator');
