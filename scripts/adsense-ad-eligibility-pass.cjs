@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+'use strict';
+/**
+ * Static ad eligibility guard. Ads remain opt-in, and this pass makes the
+ * opt-in explicit: only substantive, indexable pages with >=400 visible main
+ * words retain data-fc-enable-auto-ads="true". All other pages are set to
+ * false so a future template change cannot accidentally load ads.
+ *
+ * Usage: node scripts/adsense-ad-eligibility-pass.cjs [--dry-run]
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const ROOT = path.resolve(__dirname, '..');
+const DRY = process.argv.includes('--dry-run');
+const SKIP = new Set(['.git','node_modules','tests','artifacts','docs','admin','config','_data','avnish-ai']);
+const attrRe = /data-fc-enable-auto-ads\s*=\s*(["'])true\1/i;
+function visibleMainWords(html) {
+  let s = html.replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, ' ');
+  const main = s.match(/<main\b[\s\S]*?<\/main\s*>/i);
+  if (!main) return 0;
+  return main[0].replace(/<[^>]+>/g, ' ').replace(/&[^;]+;/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+}
+function isIneligible(html) {
+  if (!/<main\b/i.test(html)) return true;
+  if (/<meta\b[^>]*name=["'](?:robots|googlebot)["'][^>]*content=["'][^"']*noindex/i.test(html) || /<meta\b[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["'](?:robots|googlebot)["']/i.test(html)) return true;
+  if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) return true;
+  return visibleMainWords(html) < 400;
+}
+function walk(dir, out=[]) {
+  for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
+    if (SKIP.has(ent.name)) continue;
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) walk(p, out);
+    else if (ent.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+let eligible=0, suppressed=0, alreadyFalse=0, candidates=0;
+const changed=[];
+function run() {
+for (const file of walk(ROOT)) {
+  const html = fs.readFileSync(file, 'utf8');
+  if (!/<html\b/i.test(html)) continue;
+  const ineligible = isIneligible(html);
+  if (ineligible) {
+    if (attrRe.test(html)) {
+      candidates++;
+      const next = html.replace(attrRe, 'data-fc-enable-auto-ads="false"');
+      if (!DRY) fs.writeFileSync(file, next);
+      changed.push(file);
+      suppressed++;
+    } else if (/data-fc-enable-auto-ads\s*=\s*["']false["']/i.test(html)) alreadyFalse++;
+  } else if (/data-fc-enable-auto-ads\s*=\s*["']true["']/i.test(html)) eligible++;
+}
+console.log(JSON.stringify({dryRun:DRY, eligible, suppressed, alreadyFalse, candidates, changed:changed.length}, null, 2));
+}
+if (require.main === module) run();
+module.exports = {visibleMainWords, isIneligible};
