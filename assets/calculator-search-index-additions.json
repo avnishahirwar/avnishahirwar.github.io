@@ -6039,5 +6039,12 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "advanced math calculator graphing functions numerical derivatives definite integrals quadratic roots matrix calculations",
     "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "Trigonometry Calculator",
+    "url": "/calculators/trig-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "trigonometry calculator sine cosine tangent cotangent secant cosecant degrees radians right triangle solver",
+    "description": "Calculate sine, cosine, tangent and reciprocal trigonometric functions in degrees or radians, with a right-triangle solver."
   }
 ]
