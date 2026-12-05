@@ -1,0 +1,103 @@
+name: Deploy Free Static Hosting Mirrors
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: free-static-hosting-production
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare public static site files
+        shell: bash
+        run: |
+          mkdir -p site-dist
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/site-dist/' \
+            --exclude='/.firebaserc' \
+            --exclude='/firebase.json' \
+            --exclude='/CNAME' \
+            --exclude='**/.*' \
+            --exclude='**/node_modules/**' \
+            --exclude='/tests/**' \
+            --exclude='/scripts/**' \
+            --exclude='/functions/**' \
+            --exclude='/supabase/**' \
+            --exclude='/workers/**' \
+            --exclude='/mcp-server/**' \
+            --exclude='/tools_generate_converters.py' \
+            --exclude='*.md' \
+            --exclude='/LICENSE' \
+            --exclude='/OneSignalSDK-v16-ServiceWorker.zip' \
+            ./ site-dist/
+          test -f site-dist/index.html
+
+      - name: Upload static site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendlycalculator-static-site
+          path: site-dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy-cloudflare-pages:
+    needs: prepare
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Download static site
+        uses: actions/download-artifact@v4
+        with:
+          name: friendlycalculator-static-site
+          path: site-dist
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./site-dist --project-name=friendlycalculator --branch=main
+
+      - name: Explain skipped Cloudflare deployment
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' }}
+        run: echo "Cloudflare deployment skipped. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID GitHub Actions secrets."
+
+  deploy-netlify:
+    needs: prepare
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - name: Download static site
+        uses: actions/download-artifact@v4
+        with:
+          name: friendlycalculator-static-site
+          path: site-dist
+
+      - name: Deploy to Netlify
+        if: ${{ env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != '' }}
+        run: npx --yes netlify-cli@latest deploy --prod --dir=./site-dist --site="$NETLIFY_SITE_ID"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ env.NETLIFY_AUTH_TOKEN }}
+
+      - name: Explain skipped Netlify deployment
+        if: ${{ env.NETLIFY_AUTH_TOKEN == '' || env.NETLIFY_SITE_ID == '' }}
+        run: echo "Netlify deployment skipped. Add NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID GitHub Actions secrets."
