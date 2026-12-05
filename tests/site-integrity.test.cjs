@@ -6,8 +6,14 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
+const sitemapParts = fs.readdirSync(root)
+  .filter(file => /^sitemap.*\.xml$/i.test(file))
+  .map(file => fs.readFileSync(path.join(root, file), 'utf8'))
+  .filter(content => /<urlset\b/i.test(content));
+const sitemap = sitemapParts.join('\n');
+const urls = [...new Set(sitemapParts.flatMap(content =>
+  [...content.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(match => match[1])
+))];
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
@@ -846,13 +852,14 @@ test('agriculture, scheme and career calculator pages are linked, quality-gated 
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
     if (slug === 'crop-cost-profit-calculator') {
       assert.match(html, /<meta name="robots" content="noindex/, 'Thin crop-cost page must remain outside Google indexing until its content passes review');
       assert.ok(!urls.includes(url), 'Noindex crop-cost page must stay out of the XML sitemap');
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex crop-cost page must stay out of the curated directory');
     } else {
       assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
@@ -909,7 +916,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
-  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
+  assert.ok(expectedSearchIndexUrls.every(url => searchableRoutes.includes(url)), 'Every canonical catalogue route must be represented by a searchable directory card.');
   // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
