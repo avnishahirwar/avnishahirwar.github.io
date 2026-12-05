@@ -30,13 +30,13 @@ test('official updates page keeps India and global coverage in distinct sections
 
 test('official updates HTML renders clean card separators and decodes common HTML entities',()=>{
  const source=SOURCES[0],now=Date.parse('2026-12-05T12:00:00Z');
- const xml='<rss><channel><item><title>Banking update</title><link>https://pib.gov.in/example</link><description>Notice&nbsp;&ndash; &ldquo;Bank&rdquo; &amp; finance</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item></channel></rss>';
+ const xml='<rss><channel><item><title>Banking update</title><link>https://pib.gov.in/example</link><description>Notice&nbsp;&ndash; &ldquo;Bank&rdquo; &amp; finance</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item><item><title>Tax banking update</title><link>https://pib.gov.in/example-2</link><description>Rates and tax</description><pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>';
  const rows=parseFeed(xml,source,now);
  assert.equal(rows.length,1);
  const html=renderPage(rows,'2026-12-05T12:00:00Z');
  assert.doesNotMatch(html,/\\n<article/);
  assert.match(html,/Notice – “Bank” &amp; finance/);
- assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;/);
+ assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;|&amp;amp;/);\n assert.ok(html.includes('Notice – “Bank” &amp; finance'));
  assert.ok(html.includes('<h3>Banking update</h3>'));
  assert.ok(html.includes('Original publication: Press Information Bureau'));
  assert.doesNotMatch(html,/href="https:\/\/pib\.gov\.in/);
