@@ -11,6 +11,9 @@ const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
+const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
+const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
+  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
 function assertPublishedSearchRoutesIndexed(searchIndex) {
   const routes = searchIndex.map(item => item.url);
   assert.equal(new Set(routes).size, routes.length, 'Search index routes must be unique');
@@ -338,10 +341,18 @@ test('calculator directory exposes its curated core catalogue and keeps business
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const categorySections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
   const links = categorySections.flatMap(section => [...section[2].matchAll(/href="(\/calculators\/[^"]+)"/g)].map(m => m[1]));
+  const listedReviewRoutes = new Set([...directory.matchAll(/<a\b[^>]*data-indexing-status="quality-review"[^>]*>/g)]
+    .map(match => match[0].match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean));
   const duplicateLinks = links.filter((url, index) => links.indexOf(url) !== index);
   assert.deepEqual(duplicateLinks, [], 'The directory must not repeat calculator routes across categories.');
-  assert.equal(new Set(links).size, expectedCoreCalculatorCount);
-  assert.ok(links.every(url => canonicalCalculatorUrls.includes(url)));
+  assert.equal(new Set(links).size, expectedCoreCalculatorCount + qualityReviewRoutes.size);
+  assert.ok(links.every(url => canonicalCalculatorUrls.includes(url) || qualityReviewRoutes.has(url)));
+  assert.deepEqual([...listedReviewRoutes].sort(), [...qualityReviewRoutes].sort());
+  for (const url of qualityReviewRoutes) {
+    const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
+    assert.match(page, /<meta[^>]+name="robots"[^>]+content="noindex/i, url + ' must remain noindex during quality review');
+    assert.ok(page.includes('href="https://friendlycalculator.in' + url + '"'), url + ' must retain its self-canonical URL');
+  }
   assert.equal(coreCalculatorUrls.length, expectedCoreCalculatorCount);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
   assert.ok(coreCalculatorUrls.every(url => links.includes(url)));
@@ -902,10 +913,10 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
-  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url)));
+  assert.ok([...directoryLinks].every(url => canonicalCalculatorUrls.includes(url) || qualityReviewRoutes.has(url)));
   assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
-  assert.equal(navCalculatorTotal, expectedCoreCalculatorCount, 'Homepage category totals must match the duplicate-free core catalogue.');
+  assert.equal(navCalculatorTotal, expectedCoreCalculatorCount + qualityReviewRoutes.size, 'Homepage category totals include the explicitly labeled quality-review supplements.');
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
   assert.doesNotMatch(homepage, /class="search-panel"/);
   assert.ok(shell.includes('fc-all-calculators-link') && shell.includes('nav.all') && shell.includes("r+'site-directory.html'") && shell.includes('globalCalculatorsUrl'), 'The header must expose the site directory and global calculators as direct links.');
@@ -916,13 +927,13 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(directory.includes('This searchable directory includes all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
   assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.ok(directory.includes('Showing all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
-  assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
+  assert.equal(categoryCount, 21, 'Expected 21 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
   const directoryIndex = directory.slice(directoryIndexStart, directoryIndexEnd);
   const cards = [...directoryIndex.matchAll(/<a class="quick" href="#([^"]+)"[\s\S]*?<span>(\d+) calculator(?:s)?<\/span>/g)];
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
-  assert.equal(cards.length, 20);
+  assert.equal(cards.length, 21);
   assert.deepEqual(cards.map(m => m[1]), sections.map(m => m[1]));
   const counts = new Map();
   for (const section of sections) {
@@ -936,7 +947,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
     assert.ok(Number(card[2]) > 0, 'Homepage category must declare a positive count: ' + card[1]);
     assert.ok(counts.has(card[1]), 'Directory must expose the homepage category: ' + card[1]);
   }
-  assert.equal(navCategoryCount, 20);
+  assert.equal(navCategoryCount, 21);
   const mathSection = sections.find(section => section[1] === 'math-statistics');
   const mathCount = mathSection ? [...mathSection[2].matchAll(/href="\/calculators\//g)].length : 0;
   assert.ok(mathCount > 0, 'Mathematics category must contain calculator links');

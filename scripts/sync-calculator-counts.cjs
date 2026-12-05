@@ -121,6 +121,9 @@ function sectionCardCounts(html) {
   }
   return counts;
 }
+function qualityReviewCount(html) {
+  return new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\bdata-indexing-status="quality-review"[^>]*>/g)].map(match => match[1])).size;
+}
 
 function ensureDirectoryControls(html, total, hindi) {
   if (!/<section\b[^>]*class=["'][^"']*search-panel[^"']*["'][^>]*>[\s\S]*?<\/section>/i.test(html)) return html;
@@ -160,21 +163,21 @@ const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.orig
 const groupLabels=new Map();
 groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\\s+/g,' ').trim();groupLabels.set(group.id,label);});
 cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-catalog-calculators');card.dataset.directoryCategory=group?.id||'resources';});
-function filter(){
- const query=normalize(input.value),category=categoryFilter.value,calculatorRoutes=new Set(),resourceRoutes=new Set();
+	function filter(){
+	 const query=normalize(input.value),category=categoryFilter.value,calculatorRoutes=new Set(),reviewRoutes=new Set(),resourceRoutes=new Set();
  for(const card of cards){
   const matchesText=!query||normalize((card.textContent||'')+' '+(card.dataset.search||'')).includes(query);
   const matchesCategory=!category||card.dataset.directoryCategory===category;
   const matches=matchesText&&matchesCategory; card.hidden=!matches;
-  if(matches&&(query||category)){const path=routeFor(card);if(card.dataset.type==='calculator'||/^\\/(?:calculators|international)\\//.test(path))calculatorRoutes.add(path);else resourceRoutes.add(path);}
+	  if(matches&&(query||category)){const path=routeFor(card);if(card.dataset.indexingStatus==='quality-review')reviewRoutes.add(path);else if(card.dataset.type==='calculator'||/^\\/(?:calculators|international)\\//.test(path))calculatorRoutes.add(path);else resourceRoutes.add(path);}
  }
  for(const group of groups){const visible=[...group.querySelectorAll('a.card[data-search]')].some(card=>!card.hidden);group.hidden=!!(query||category)&&!visible;}
  if(index)index.hidden=!!(query||category);
- const total=calculatorRoutes.size+resourceRoutes.size;
+	 const total=calculatorRoutes.size+reviewRoutes.size+resourceRoutes.size;
  if(no)no.style.display=(query||category)&&total===0?'block':'none';
  if(!query&&!category){status.textContent=${JSON.stringify(statusText)};return;}
  const categoryText=category?(groupLabels.get(category)||'selected category'):'all categories';
- status.textContent='${hindi ? "मिले" : "Found"} '+calculatorRoutes.size+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "unique catalog calculators"} in '+categoryText+(resourceRoutes.size?' · '+resourceRoutes.size+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.';
+	 status.textContent='${hindi ? "मिले" : "Found"} '+calculatorRoutes.size+' ${hindi ? "अलग कैटलॉग कैलकुलेटर" : "unique catalog calculators"}'+(reviewRoutes.size?' + '+reviewRoutes.size+' ${hindi ? "समीक्षाधीन टूल" : "quality-review tools"}':'')+' in '+categoryText+(resourceRoutes.size?' · '+resourceRoutes.size+' ${hindi ? "वेबसाइट लिंक" : "website links"}':'')+'.';
 }
 input.addEventListener('input',filter);input.addEventListener('search',filter);input.addEventListener('change',filter);categoryFilter.addEventListener('change',filter);filter();
 })();`;
@@ -183,14 +186,17 @@ input.addEventListener('input',filter);input.addEventListener('search',filter);i
 function updateDirectoryCounters(html, total, entries = publishedCalculatorEntries()) {
   html = addUnlistedCatalogPages(html, entries);
   const counts = sectionCardCounts(html);
-  const groupedTotal = [...counts.values()].reduce((sum, n) => sum + n, 0);
+  const reviewCount = qualityReviewCount(html);
+  const groupedTotal = Math.max(0, [...counts.values()].reduce((sum, n) => sum + n, 0) - reviewCount);
   const extraSection = html.match(/<section\b[^>]*\bid="additional-catalog-calculators"[^>]*>[\s\S]*?<\/section>/i);
   const additionalCount = extraSection ? directoryRoutes(extraSection[0]).size : 0;
   const hindi = /<html\b[^>]*\blang="hi"/i.test(html);
   const categoryLinkedCount = Math.max(0, total - additionalCount);
+  const reviewSummary = reviewCount ? ` plus ${reviewCount.toLocaleString('en-US')} non-indexed quality-review tools` : '';
+  const reviewHindi = reviewCount ? ` और ${reviewCount.toLocaleString('en-US')} गैर-इंडेक्स किए गए समीक्षाधीन टूल` : '';
   const status = hindi
-    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज), साथ में वेबसाइट संसाधन।`
-    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages), plus website resources.`;
+    ? `कैटलॉग के सभी ${total.toLocaleString('en-US')} कैलकुलेटर दिखाए जा रहे हैं (${categoryLinkedCount.toLocaleString('en-US')} श्रेणी में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज)${reviewHindi}, साथ में वेबसाइट संसाधन।`
+    : `Showing all ${total.toLocaleString('en-US')} catalog calculators (${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages)${reviewSummary}, plus website resources.`;
   const starts = [...html.matchAll(/<section\b[^>]*\bclass="[^"]*calculator-category[^"]*"[^>]*\bid="([^"]+)"[^>]*>/g)];
   for (let i = starts.length - 1; i >= 0; i--) {
     const start = starts[i].index;
@@ -216,22 +222,22 @@ function updateDirectoryCounters(html, total, entries = publishedCalculatorEntri
   html = ensureDirectoryControls(html, total, hindi);
   html = updateDirectorySearch(html, status, hindi);
   html = html.replace(/(?:The\s+catalogue\s+(?:currently\s+)?contains\s+[\d,]+\s+(?:core calculator pages and selected international tools|verified calculator pages);\s*this directory lists\s+[\d,]+\s+calculator links\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links\. Search by tool name or topic\.)/i,
-    `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links. Search by tool name or topic.`);
+    `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links${reviewSummary}. Search by tool name or topic.`);
   html = html.replace(/(?:Browse all\s+[\d,]+\s+calculator tools, business services and website information from one organized directory\. Search by tool name or topic\.|The\s+search\s+catalogue\s+contains\s+[\d,]+\s+entries;\s*this directory lists\s+[\d,]+\s+canonical English calculator links,\s+alongside business services and website information\.)/i,
-    `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links, alongside business services and website information.`);
+    `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links${reviewSummary}, alongside business services and website information.`);
   html = html.replace(/(<h1>)[^<]*(<\/h1>)/i, hindi
     ? `$1${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें$2`
     : `$1${total.toLocaleString('en-US')} catalog calculators$2`);
   const heroCopy = hindi
-    ? `यह खोज योग्य निर्देशिका कैटलॉग के सभी ${total.toLocaleString('en-US')} सत्यापित कैलकुलेटर पेज शामिल करती है। इनमें ${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज हैं। नाम या विषय से खोजें।`
-    : `This searchable directory includes all ${total.toLocaleString('en-US')} verified calculator pages in the catalog: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages. Search by tool name or topic.`;
+    ? `यह खोज योग्य निर्देशिका कैटलॉग के सभी ${total.toLocaleString('en-US')} सत्यापित कैलकुलेटर पेज शामिल करती है। इनमें ${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज${reviewHindi} हैं। नाम या विषय से खोजें।`
+    : `This searchable directory includes all ${total.toLocaleString('en-US')} verified calculator pages in the catalog: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages${reviewSummary}. Search by tool name or topic.`;
   html = html.replace(/(<(?:header|section)\b[^>]*class="hero"[^>]*>[\s\S]*?<h1>[^<]*<\/h1>\s*<p>)[\s\S]*?(<\/p>)/i, `$1${heroCopy}$2`);
   const pageTitle = hindi
     ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर | Friendly Calculator`
     : `${total.toLocaleString('en-US')} Calculator Pages | Friendly Calculator`;
   const pageDescription = hindi
-    ? `Friendly Calculator के पूरे ${total.toLocaleString('en-US')} सत्यापित कैटलॉग कैलकुलेटर खोजें—${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध, ${additionalCount.toLocaleString('en-US')} अतिरिक्त। नाम या विषय से खोजें।`
-    : `Search all ${total.toLocaleString('en-US')} verified calculators: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages and ${additionalCount.toLocaleString('en-US')} additional catalog pages. Find tools by name or topic.`;
+    ? `Friendly Calculator के पूरे ${total.toLocaleString('en-US')} सत्यापित कैटलॉग कैलकुलेटर खोजें—${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त${reviewHindi}।`
+    : `Search all ${total.toLocaleString('en-US')} verified calculators: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages and ${additionalCount.toLocaleString('en-US')} additional catalog pages${reviewSummary}.`;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${pageTitle}</title>`);
   html = html.replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i, tag =>
     tag.replace(/\bcontent=(["'])[\s\S]*?\1/i, `content="${pageDescription}"`));

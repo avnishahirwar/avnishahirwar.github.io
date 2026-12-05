@@ -23,6 +23,11 @@ const SUPPLEMENTAL_PHYSICS_ROUTES = new Set([
   '/calculators/light-year-conversion.html',
   '/calculators/projectile-time-of-flight-calculator.html'
 ]);
+const QUALITY_REVIEW_CATEGORY_IDS = new Set([
+  'astrology-numerology',
+  'government-schemes',
+  'technology-computing-ai'
+]);
 
 const HUBS = [
   ['/calculator/finance-calculators.html', 'Finance'],
@@ -63,9 +68,21 @@ function readCanonicalCalculatorUrls() {
       throw new Error('Supplemental Physics route must keep its self-canonical URL: ' + url);
     }
   }
-  // Keep the 20-category directory in exact parity with the indexable sitemap.
-  // The four noindex supplements are emitted in a separate subject-hub section below.
+  // Keep sitemap-backed directory routes in exact parity with the indexable sitemap.
+  // Noindex review supplements are not part of this canonical route set.
   return sitemapRoutes.sort();
+}
+function isQualityReviewSupplement(url) {
+  if (!url.startsWith('/calculators/')) return false;
+  const file = path.join(ROOT, url.slice(1));
+  if (!fs.existsSync(file)) return false;
+  const html = fs.readFileSync(file, 'utf8');
+  const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i);
+  const canonical = canonicalTag && canonicalTag[0].match(/\bhref=["']([^"']+)["']/i);
+  const robotsTag = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i);
+  const robots = robotsTag && robotsTag[0].match(/\bcontent=["']([^"']+)["']/i);
+  return !!canonical && canonical[1] === 'https://friendlycalculator.in' + url &&
+    !!robots && /\bnoindex\b/i.test(robots[1]);
 }
 function readPageEntry(url, indexByUrl) {
   const file = path.join(ROOT, url.slice(1));
@@ -143,7 +160,10 @@ function build() {
   const categories = ASSIGNMENTS.categories.map(category => ({
     ...category,
     title: decodeEntities(category.title),
-    urls: category.urls.filter(url => entries.has(url) && !SUPPLEMENTAL_PHYSICS_ROUTES.has(url))
+    urls: category.urls.filter(url => entries.has(url) && !SUPPLEMENTAL_PHYSICS_ROUTES.has(url)),
+    reviewUrls: QUALITY_REVIEW_CATEGORY_IDS.has(category.id)
+      ? category.urls.filter(url => !entries.has(url) && !SUPPLEMENTAL_PHYSICS_ROUTES.has(url) && isQualityReviewSupplement(url))
+      : []
   }));
   const assigned = new Set(categories.flatMap(category => category.urls));
   const missing = routes.filter(url => !assigned.has(url));
@@ -177,18 +197,27 @@ function build() {
   if (expectedDuplicate !== 0) throw new Error('Directory routes must be unique; found ' + expectedDuplicate + ' duplicate links');
 
   const categoryEntries = categories.map(category => {
-    const cards = category.urls.map(url => {
-      const item = entries.get(url);
+    const cards = [
+      ...category.urls.map(url => ({url, item: entries.get(url), review: false})),
+      ...category.reviewUrls.map(url => ({url, item: readPageEntry(url, indexByUrl), review: true}))
+    ].map(({url, item, review}) => {
       const search = esc(normalize([item.title, item.category, item.description, item.keywords].join(' ')));
-      return '<a class="card" href="' + esc(url) + '" data-search="' + search + '" data-type="calculator"><strong>' + esc(item.title) + '</strong><span>' + esc(item.description || item.title + ' calculator') + '</span></a>';
+      const reviewMarker = review ? ' data-indexing-status="quality-review"' : '';
+      return '<a class="card" href="' + esc(url) + '"' + reviewMarker + ' data-search="' + search + '" data-type="' + (review ? 'quality-review' : 'calculator') + '"><strong>' + esc(item.title) + '</strong><span>' + esc(item.description || item.title + ' calculator') + '</span></a>';
     }).join('\n');
-    const count = category.urls.length;
+    const count = category.urls.length + category.reviewUrls.length;
     const cleanDescription = category.description.replace(/\s+\d[\d,]*\s+tools?\b/gi, '').trim();
     const desktopSize = Math.max(900, 280 + Math.ceil(count / 4) * 140);
     const mobileSize = Math.max(900, 280 + count * 120);
-    return '<section class="section calculator-category" id="' + esc(category.id) + '" style="--fc-directory-section-size:' + desktopSize + 'px;--fc-directory-section-size-mobile:' + mobileSize + 'px"><div class="section-head"><div><h2>' + esc(category.title) + '</h2><p>' + esc(cleanDescription) + ' <strong>' + count.toLocaleString('en-US') + (count === 1 ? ' tool' : ' tools') + '</strong></p></div></div><div class="grid">' + cards + '</div></section>';
+    const reviewNote = category.reviewUrls.length
+      ? ' <span class="quality-review-note">Includes ' + category.reviewUrls.length.toLocaleString('en-US') + ' non-indexed tools kept visible while their content is under review; these are not included in the sitemap or catalogue total.</span>'
+      : '';
+    return '<section class="section calculator-category" id="' + esc(category.id) + '" style="--fc-directory-section-size:' + desktopSize + 'px;--fc-directory-section-size-mobile:' + mobileSize + 'px"><div class="section-head"><div><h2>' + esc(category.title) + '</h2><p>' + esc(cleanDescription) + ' <strong>' + count.toLocaleString('en-US') + (count === 1 ? ' tool' : ' tools') + '</strong>' + reviewNote + '</p></div></div><div class="grid">' + cards + '</div></section>';
   });
-  const quickLinks = categories.map(category => '<a class="quick" href="#' + esc(category.id) + '"><strong>' + esc(category.title) + '</strong><span>' + category.urls.length.toLocaleString('en-US') + (category.urls.length === 1 ? ' calculator' : ' calculators') + '</span></a>').join('\n');
+  const quickLinks = categories.map(category => {
+    const count = category.urls.length + category.reviewUrls.length;
+    return '<a class="quick" href="#' + esc(category.id) + '"><strong>' + esc(category.title) + '</strong><span>' + count.toLocaleString('en-US') + (count === 1 ? ' calculator' : ' calculators') + '</span></a>';
+  }).join('\n');
   const total = allLinks.toLocaleString('en-US');
   const hubLinks = HUBS.map(([url, label]) => '<a href="' + esc(url) + '">' + esc(label) + '</a>').join(' · ');
   const catalogueEntries = require('./sync-calculator-counts.cjs').catalogueCount();
