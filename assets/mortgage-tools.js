@@ -344,7 +344,7 @@
       const annualRows=[];
       for(let month=1;month<=totalMonths;month+=1){
         const opening=balance,interest=opening*monthlyRate;
-        const principalPaid=month<=ioMonths?0:(remaining===0?(month===totalMonths?balance:0):Math.min(balance,Math.max(0,regularPayment-interest)));
+        const principalPaid=remaining===0?(month===totalMonths?balance:0):(month<=ioMonths?0:Math.min(balance,Math.max(0,regularPayment-interest)));
         balance=Math.max(0,balance-principalPaid);if(balance<0.000001&&remaining>0)balance=0;
         totalInterest+=interest;
         if(!bucket)bucket={year:Math.ceil(month/12),opening,principal:0,interest:0,closing:opening};
@@ -388,10 +388,10 @@
       return;
     }
     if(type==='rate'){
-      const b=base(v,12),annualRate=rows&&rows[0]&&Number(rows[0].value),months=b.years*12;
-      if(Number.isFinite(annualRate)){
+      const principal=Number(v.loanAmount),months=Math.round(Number(v.termYears)*12),annualRate=rows&&rows[0]&&Number(rows[0].value);
+      if(Number.isFinite(principal)&&principal>0&&Number.isFinite(months)&&months>0&&Number.isFinite(annualRate)){
         const impliedRate=periodicRate(annualRate,12,12);
-        addLoan('Implied mortgage rate: principal vs interest',b.principal,impliedRate,months,12,v.targetPayment,0,'The annual rate solved from the entered target monthly payment is used for this schedule.');
+        addLoan('Implied mortgage rate: principal vs interest',principal,impliedRate,months,12,v.targetPayment,0,'The annual rate solved from the entered target monthly payment is used for this schedule.');
       }
       return;
     }
