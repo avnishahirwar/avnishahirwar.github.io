@@ -129,7 +129,8 @@ function build() {
     seen.add(loc);
     const locale = localeFor(file);
     if (!groups.has(locale)) groups.set(locale, []);
-    groups.get(locale).push({ loc, lastmod: lastmodFor(file) });
+    const brandImage = /<img\\b(?=[^>]*\\bsrc=["']\\/assets\\/friendly-calculator-brand-illustration\\.svg["'])(?=[^>]*\\balt=["'][^"']+["'])[^>]*>/i.test(html);
+    groups.get(locale).push({ loc, lastmod: lastmodFor(file), brandImage });
   }
 
   if (!groups.has('en') || !groups.get('en').some(item => item.loc === ORIGIN + '/')) {
@@ -143,10 +144,11 @@ function build() {
     const body = entries.map(item =>
       '  <url><loc>' + xmlEscape(item.loc) + '</loc>' +
       (item.lastmod ? '<lastmod>' + item.lastmod + '</lastmod>' : '') +
+      (item.brandImage ? '<image:image><image:loc>' + ORIGIN + '/assets/friendly-calculator-brand-illustration.svg</image:loc></image:image>' : '') +
       '</url>'
     ).join('\n');
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
       body + '\n</urlset>\n';
     if (Buffer.byteLength(xml, 'utf8') > MAX_BYTES) throw new Error(locale + ' sitemap exceeds 50 MB.');
     outputs.set('sitemap-' + locale + '.xml', xml);
