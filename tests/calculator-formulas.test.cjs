@@ -68,7 +68,7 @@ test('generic calculator catches formula exceptions and rejects empty or non-fin
 
 test('calculator engine validates input and safely renders result text', () => {
   assert.match(source, /Number\.isFinite/);
-  assert.match(source, /Please enter valid non-negative values/);
+  assert.match(source, /Please enter valid values in every field/);
   assert.match(source, /textContent/);
   assert.match(source, /replaceChildren/);
 });
@@ -1445,10 +1445,69 @@ test('generic calculator applies the 100 ceiling only to percentage rate fields'
   assert.ok(source.includes('def.fields.some(([id,label])=>id==="rate"&&label.includes("%"))&&values.rate>100'));
 });
 
-test("generic calculator accepts signed values only for formulas that support negative inputs",()=>{
-  const policies=["modulo calculator","rounding calculator","significant figures calculator","scientific notation converter","decimal to fraction calculator","mixed number calculator","arithmetic progression calculator","geometric progression calculator","long division calculator","time zone converter"];
-  for(const key of policies) assert.ok(source.includes('"'+key+'"'),"Missing signed-input policy for "+key);
-  assert.ok(source.includes("values[id]<0&&!signedNumericFields.has(id)"));
-  assert.ok(source.includes('"sourceOffset","targetOffset"'));
-  assert.ok(source.includes('"dividend","divisor"'));
+function runGenericCalculator(slug, values = {}) {
+  class GenericNode {
+    constructor(tag = 'div') {
+      this.tagName = tag.toUpperCase(); this.children = []; this.style = {};
+      this.dataset = {}; this.listeners = {}; this.attributes = {}; this._text = '';
+      this.value = ''; this.childNodes = [];
+      if (tag === 'form') this.elements = { namedItem: name => {
+        const visit = node => {
+          if (node.name === name) return node;
+          for (const child of node.children || []) { const found = visit(child); if (found) return found; }
+          return null;
+        };
+        return visit(this);
+      }};
+    }
+    set textContent(value) { this._text = String(value); this.children = []; }
+    get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
+    append(...nodes) { this.children.push(...nodes); }
+    appendChild(node) { this.children.push(node); return node; }
+    replaceChildren(...nodes) { this.children = nodes; this._text = ''; }
+    addEventListener(name, fn) { this.listeners[name] = fn; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    removeAttribute(name) { delete this.attributes[name]; }
+    querySelectorAll() { return []; }
+    closest() { return null; }
+    insertAdjacentElement(_where, node) { this.children.push(node); }
+  }
+  const heading = new GenericNode('h1');
+  heading.textContent = slug.replace(/-calculator$/, '').replace(/-/g, ' ') + ' calculator';
+  let form, output;
+  const document = {
+    readyState: 'complete',
+    querySelector(selector) { return selector === '[data-fc-native-calculator]' ? null : heading; },
+    getElementById() { return null; },
+    createElement(tag) {
+      const node = new GenericNode(tag);
+      if (tag === 'form') form = node;
+      return node;
+    },
+    addEventListener() {}
+  };
+  const window = { addEventListener() {} };
+  const location = { pathname: '/calculators/' + slug + '.html' };
+  vm.runInNewContext(source, { document, window, location, Number, Math, Date, Intl });
+  if (!form) throw new Error('Generic calculator form was not created for ' + slug);
+  for (const [name, value] of Object.entries(values)) {
+    const input = form.elements.namedItem(name);
+    if (!input) throw new Error('Missing field ' + name + ' for ' + slug);
+    input.value = String(value);
+  }
+  output = form.children.length ? form.children[form.children.length - 1] : null;
+  if (!output) throw new Error('Generic calculator output was not created for ' + slug);
+  form.listeners.submit({ preventDefault() {} });
+  return output.textContent;
+}
+
+test('generic calculator accepts signed inputs where mathematically valid and preserves percentage limits', () => {
+  const overtime = runGenericCalculator('overtime-pay-calculator', { rate: 200 });
+  assert.match(overtime, /9,500/);
+  const discount = runGenericCalculator('discount-calculator', { rate: 101 });
+  assert.match(discount, /allowed ranges/i);
+  const modulo = runGenericCalculator('modulo-calculator', { dividend: -17, divisor: 5 });
+  assert.match(modulo, /-2/);
+  const timezone = runGenericCalculator('time-zone-converter', { sourceOffset: -5, targetOffset: 5 });
+  assert.match(timezone, /22:00/);
 });
