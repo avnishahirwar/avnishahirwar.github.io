@@ -1940,7 +1940,7 @@ test('four chemistry batch calculators remain noindex during content review', ()
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
 
@@ -1972,7 +1972,7 @@ test('ten chemistry batch 03 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2005,7 +2005,7 @@ test('ten chemistry batch 04 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2038,7 +2038,7 @@ test('ten chemistry batch 05 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2071,7 +2071,7 @@ test('ten chemistry batch 06 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2104,7 +2104,7 @@ test('ten chemistry batch 07 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2137,7 +2137,7 @@ test('ten chemistry batch 08 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2170,7 +2170,7 @@ test('ten chemistry batch 09 calculators remain noindex during content review', 
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2200,7 +2200,7 @@ test('seven chemistry batch 10 calculators remain noindex during content review'
     assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
 
     assert.ok(index.some(item => item.url === route));
@@ -2217,7 +2217,7 @@ test('three remaining chemistry calculators remain noindex during content review
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
  for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));
- assertChemistryPageIndexingState(slug,page,route,directory,about);assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ assertChemistryPageIndexingState(slug,page,route,directory,about);assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
