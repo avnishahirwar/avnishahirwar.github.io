@@ -994,12 +994,12 @@ if(isCalculatorRoute&&main&&!document.querySelector('.fc-share-panel')){
   const intro=document.createElement('p');intro.textContent='Found this tool useful? Share the calculator page with someone who may need it.';
   const actions=document.createElement('div');actions.className='fc-share-actions';
   shareItems.forEach(([label,href])=>{
-    const a=document.createElement('a');a.className='fc-share-link';a.href=href;a.textContent=label;
+    const a=document.createElement('a');a.className='fc-share-link';a.href=href;a.textContent=label;a.setAttribute('aria-label',label+' — share this calculator');
     if(!href.startsWith('mailto:')){a.target='_blank';a.rel='noopener noreferrer'}
     a.addEventListener('click',()=>{if(typeof window.gtag==='function')window.gtag('event','share_click',{method:label,content_type:'calculator',item_id:p})});
     actions.append(a);
   });
-  const copy=document.createElement('button');copy.className='fc-share-copy';copy.type='button';copy.textContent='Copy link';
+  const copy=document.createElement('button');copy.className='fc-share-copy';copy.type='button';copy.textContent='Copy link';copy.setAttribute('aria-label','Copy calculator link');
   copy.addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText(shareUrl);copy.textContent='Link copied';if(typeof window.gtag==='function')window.gtag('event','share_click',{method:'copy_link',content_type:'calculator',item_id:p});}
     catch(_){copy.textContent='Copy unavailable';}
@@ -2062,6 +2062,7 @@ if (isProductionAnalyticsHost) {
 .fc-header-search input{flex:1;min-width:0;height:38px;border:0;background:transparent;color:#fff;font:600 .88rem/1.2 system-ui,sans-serif}
 .fc-header-search input::placeholder{color:#a9b7c5;font-weight:500}
 .fc-header-search input:focus{outline:none}
+.fc-header-search input:focus-visible{outline:3px solid #d8bd82;outline-offset:2px;border-radius:4px}
 .fc-header-search-submit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:#d8bd82;color:#101c2c;cursor:pointer}
 .fc-header-search-submit svg{width:16px;height:16px;display:block}
 .fc-header-search-submit:hover{background:#f0dfb5}
@@ -2203,7 +2204,7 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   form.innerHTML =
     '<label class="fc-header-search-field">' +
       '<span class="fc-visually-hidden">Search all calculators</span>' +
-      '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en).replace('{count}', 'calculators') + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
+      '<input type="search" name="q" placeholder="' + (PH[LANG] || PH.en).replace('{count}', 'calculators') + '" aria-label="Search calculators" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fc-header-search-list">' +
       '<button type="submit" class="fc-header-search-submit" aria-label="Search calculators">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.2-4.2"></path></svg>' +
       '</button></label>' +
