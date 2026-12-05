@@ -845,11 +845,14 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('reviewed agriculture, scheme and career calculator pages are indexed and use the shared rural runtime', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
+  const cropPage = fs.readFileSync(path.join(root, 'calculators/crop-cost-profit-calculator.html'), 'utf8');
+  assert.match(cropPage, /<meta name="robots" content="noindex/i, 'Crop cost page remains excluded until its content review is complete');
+  assert.ok(!urls.includes('https://friendlycalculator.in/calculators/crop-cost-profit-calculator.html'));
+  assert.ok(!directory.includes('href="/calculators/crop-cost-profit-calculator.html"'));
   const pages = [
-    ['crop-cost-profit-calculator', 'crop-cost-profit'],
     ['kcc-interest-calculator', 'kcc-interest'],
     ['livestock-cost-profit-calculator', 'livestock-profit'],
     ['crop-yield-sale-value-calculator', 'crop-yield-value'],
