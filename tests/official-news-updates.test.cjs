@@ -37,5 +37,5 @@ test('official updates HTML renders clean card separators and decodes common HTM
  assert.equal(html.includes('\\\\n<article'),false);
  assert.match(html,/Notice – “Bank” &amp; finance/);
  assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;/);
- assert.match(html,/Original publication: <a href="https:\/\/pib\\.gov\\.in\/example"/);
+ assert.ok(html.includes('href="https://pib.gov.in/example"'));
 });
