@@ -16,3 +16,6 @@
 - [ ] About 45 older tests still fail (chemistry batch pages, reproducible directory pages, hreflang clusters); triage separately.
 - [ ] Human review of translations and final live CDN/cache propagation remains outside this static code change.
 - [x] Add an astrology chart element-balance calculator (page, asset and sitemap entries live; updated 2026-12-05).
+
+- [x] Add unique 300+ word guide content (formula, worked example, usage, FAQs) to all 57 calculator pages linked from the English homepage (50 on 2026-12-05, 7 more on 2026-12-05) — verified by word-count script.
+- [x] Fix missing <title> brand suffix on friendship-calculator and scientific-calculator (2026-12-05).
