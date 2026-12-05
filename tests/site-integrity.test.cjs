@@ -942,7 +942,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'UK Student Loan Calculator' && item.url === '/international/uk-student-loan-calculator.html'));
   assert.ok(searchIndex.some(item => item.name === 'US Home Affordability Calculator' && item.url === '/international/us-home-affordability-calculator.html'));
-  assert.ok([...directoryLinks].every(url => expectedSearchIndexUrls.includes(url)), 'Every directory card must be present in the searchable catalogue');
+  assert.ok([...directoryLinks].every(url => expectedSearchIndexUrls.includes(url) || qualityReviewRoutes.has(url)), 'Every directory card must be searchable or explicitly marked for quality review');
   assert.deepEqual(aboutLinks, canonicalCalculatorUrls);
   assert.ok(coreCalculatorUrls.every(url => directoryLinks.has(url)));
   assert.equal(navCalculatorTotal, expectedCoreCalculatorCount + qualityReviewRoutes.size, 'Homepage category totals include the explicitly labeled quality-review supplements.');
