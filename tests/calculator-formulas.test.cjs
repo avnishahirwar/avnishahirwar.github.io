@@ -1439,3 +1439,8 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   assert.equal(dom.get('result-value').textContent, '—');
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
 });
+
+
+test('generic calculator applies the 100 ceiling only to percentage rate fields', () => {
+  assert.ok(source.includes('def.fields.some(([id,label])=>id==="rate"&&label.includes("%"))&&values.rate>100'));
+});
