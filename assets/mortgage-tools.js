@@ -396,7 +396,7 @@
       return;
     }
 
-    const b=base(v),scheduled=payment(b.principal,b.rate,b.periods);
+    const b=base(v,type==='simple'?FREQUENCIES[v.paymentFrequency||'monthly']:12),scheduled=payment(b.principal,b.rate,b.periods);
     if(type==='home'||type==='taxes-insurance'||type==='simple'||type==='interest'){
       addLoan('Mortgage principal vs interest',b.principal,b.rate,b.periods,b.frequency,scheduled,0,'Uses the selected compounding and payment-frequency assumptions. Property tax, insurance and maintenance are excluded from this principal/interest split.');
     }
