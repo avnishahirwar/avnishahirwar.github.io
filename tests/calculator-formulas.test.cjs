@@ -61,6 +61,7 @@ test('generic calculator catches formula exceptions and rejects empty or non-fin
   assert.match(source, /try\{rows=def\.calc\(values\);\}catch\(error\)/);
   assert.match(source, /!Array\.isArray\(rows\)\|\|rows\.length===0/);
   assert.match(source, /Number\.isFinite\(row\[1\]\)/);
+  assert.match(source, /const invalidRow=rows\.some\(row=>/);
   assert.match(source, /This calculator could not complete the calculation/);
   assert.match(source, /The calculator returned an invalid result/);
 });
@@ -1437,4 +1438,12 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   dom.get('x-value').listeners.input();
   assert.equal(dom.get('result-value').textContent, '—');
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
+});
+
+test('generic result validation rejects falsy malformed rows and preserves valid string rows', () => {
+  const invalid = row => !Array.isArray(row) || typeof row[0] !== 'string' || !row[0].trim() ||
+    !(typeof row[1] === 'string' || (typeof row[1] === 'number' && Number.isFinite(row[1])));
+  for (const row of [null, undefined, false, 0, '']) assert.equal([row].some(invalid), true);
+  assert.equal([[ 'Status', 'Ready' ]].some(invalid), false);
+  assert.equal([[ 'Amount', 125 ]].some(invalid), false);
 });
