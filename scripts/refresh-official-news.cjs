@@ -19,10 +19,10 @@ const SOURCES = [
   {name:'US Bureau of Labor Statistics', host:'bls.gov', url:'https://www.bls.gov/feed/bls_latest.rss', region:'International & Global', category:'Global Inflation, Jobs & Economic Data'}
 ];
 function decode(s){
- let value=String(s||'').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,'$1');
+ let value=String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1');
  const named={nbsp:' ',ndash:'–',mdash:'—',lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',hellip:'…',bull:'•',middot:'·',copy:'©',reg:'®',trade:'™',euro:'€',pound:'£',yen:'¥',times:'×',divide:'÷'};
  for(let i=0;i<3;i++){
-  const next=value.replace(/&(#x[\\da-f]+|#\\d+|[a-z][a-z0-9]+);/gi,(entity,code)=>{
+  const next=value.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z0-9]+);/gi,(entity,code)=>{
    if(code[0]==='#'){const n=code[1].toLowerCase()==='x'?parseInt(code.slice(2),16):parseInt(code.slice(1),10);return Number.isFinite(n)&&n>=0&&n<=0x10ffff?String.fromCodePoint(n):' ';}
    return Object.prototype.hasOwnProperty.call(named,code.toLowerCase())?named[code.toLowerCase()]:entity;
   });
