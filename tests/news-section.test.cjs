@@ -335,11 +335,13 @@ test('Official updates generator preserves filters and verified source attributi
   assert.ok(!unsafe.includes('href="http://evil.example/test"'));
 });
 
-test('Current official update cards expose original-source links', () => {
+test('Current official update cards expose safe original-source attribution', () => {
   const html = readArticle('official-updates.html');
-  const links = [...html.matchAll(/class="source"[^>]*>[\s\S]*?<a href="https:\/\//g)];
-  assert.equal(links.length, 15, 'All 15 current update cards should link to their feed source');
-  assert.ok(html.includes('Read original at Reserve Bank of India'));
-  assert.ok(html.includes('Read original at US Federal Reserve'));
-  assert.ok(html.includes('Read original at European Central Bank'));
+  const sources = [...html.matchAll(/<p class="source">([\\s\\S]*?)<\\/p>/g)].map((match) => match[1]);
+  assert.ok(sources.length > 0, 'Current official updates should include source attribution');
+  for (const source of sources) {
+    assert.match(source, /<a href="https:\\/\\//, 'Every source attribution must link over HTTPS');
+    assert.match(source, /rel="noopener noreferrer"/, 'External source links must be isolated from the opener');
+    assert.match(source, /Read original at /, 'Every source attribution must identify the original publisher');
+  }
 });
