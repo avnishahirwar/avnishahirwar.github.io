@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    paths:
+      - '.github/workflows/free-static-hosting.yml'
+      - 'docs/free-hosting-setup.md'
   workflow_dispatch:
 
 permissions:
@@ -16,6 +20,9 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    outputs:
+      cloudflare_eligible: ${{ steps.file_count.outputs.cloudflare_eligible }}
+      static_file_count: ${{ steps.file_count.outputs.static_file_count }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -46,6 +53,20 @@ jobs:
             ./ site-dist/
           test -f site-dist/index.html
 
+      - name: Check static file count against Cloudflare Pages Free limit
+        id: file_count
+        shell: bash
+        run: |
+          FILE_COUNT="$(find site-dist -type f | wc -l | tr -d ' ')"
+          echo "static_file_count=$FILE_COUNT" >> "$GITHUB_OUTPUT"
+          if [ "$FILE_COUNT" -le 20000 ]; then
+            echo "cloudflare_eligible=true" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare Pages Free file limit check passed: $FILE_COUNT files."
+          else
+            echo "cloudflare_eligible=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Cloudflare Pages Free supports up to 20,000 files per site; this artifact has $FILE_COUNT files. Cloudflare deployment will be skipped to avoid a guaranteed failed deploy."
+          fi
+
       - name: Upload static site artifact
         uses: actions/upload-artifact@v4
         with:
@@ -56,6 +77,7 @@ jobs:
 
   deploy-cloudflare-pages:
     needs: prepare
+    if: ${{ github.event_name != 'pull_request' && needs.prepare.outputs.cloudflare_eligible == 'true' }}
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -81,6 +103,7 @@ jobs:
 
   deploy-netlify:
     needs: prepare
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     env:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
