@@ -6,8 +6,11 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
+const localeSitemapFiles = fs.readdirSync(root).filter(file => /^sitemap-(?!en$)[a-z]{2,3}\\.xml$/.test(file));
+const sitemap = ['sitemap.xml', 'sitemap-architecture.xml', ...localeSitemapFiles]
+  .filter(file => fs.existsSync(path.join(root, file)))
+  .map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\\n');
+const urls = [...sitemap.matchAll(/<loc>(https:\\/\\/\\/friendlycalculator\\.in[^<]*)<\\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
@@ -379,7 +382,7 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);\n  assert.ok(fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8').includes('https://friendlycalculator.in/hi/index.html'));
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
