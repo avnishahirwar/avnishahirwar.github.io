@@ -78,7 +78,7 @@ if (missingPages.length) {
 }
 
 console.log(
-  'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
+  'calculator-search-index: ' + originalIndexLength + ' -> ' + index.length +
   ' entries (added ' + added + ', removed redirect aliases ' + removedRedirectAliases + ', already indexed ' + duplicateEntries +
   ', missing page ' + missingPages.length + ')'
 );
