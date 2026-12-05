@@ -195,7 +195,7 @@ test('News sitemap includes only valid NewsArticle URLs published within the las
   assert.ok(expired.xml.includes('</urlset>'));
 });
 
-test('Committed News sitemap is current and robots plus sitemap index expose it', () => {
+test('Committed News sitemap is current and discovery references match the eligible article set', () => {
   const result = spawnSync(process.execPath, [
     path.join(ROOT, 'scripts', 'generate-news-sitemap.cjs'), '--check',
   ], { cwd: ROOT, encoding: 'utf8', timeout: 15000 });
@@ -203,9 +203,9 @@ test('Committed News sitemap is current and robots plus sitemap index expose it'
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   const index = fs.readFileSync(path.join(ROOT, 'sitemap-index.xml'), 'utf8');
-  assert.ok(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-news.xml'));
+  const hasRecentArticles = buildNewsSitemap({ root: ROOT }).entries.length > 0;\n  assert.equal(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-news.xml'), hasRecentArticles);
   assert.ok(/User-agent:\s*Googlebot-News[\s\S]*?Allow:\s*\//i.test(robots));
-  assert.ok(index.includes('<loc>https://friendlycalculator.in/sitemap-news.xml</loc>'));
+  assert.equal(index.includes('<loc>https://friendlycalculator.in/sitemap-news.xml</loc>'), hasRecentArticles);
 });
 
 test('News is discoverable from the homepage and generated shared navigation/footer', () => {
