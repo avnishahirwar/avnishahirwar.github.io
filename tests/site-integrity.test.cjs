@@ -1033,7 +1033,7 @@ test('open editorial content licence requires attribution and excludes software 
 });
 
 
-test('Hindi decimal-to-percent converter is localized, reciprocal and indexed', () => {
+test('Hindi decimal-to-percent converter remains localized but noindex pending review', () => {
   const hindiPath = path.join(root, 'hi/calculators/decimal-to-percent-converter.html');
   const englishPath = path.join(root, 'calculators/decimal-to-percent-converter.html');
   assert.ok(fs.existsSync(hindiPath), 'Hindi converter page must exist');
@@ -1049,7 +1049,7 @@ test('Hindi decimal-to-percent converter is localized, reciprocal and indexed', 
 });
 
 
-test('Hindi utility calculator pages are localized, reciprocal and indexed', () => {
+test('Hindi utility calculator pages remain localized but noindex pending review', () => {
   const pages = [
     ['aspect-ratio-calculator', 'आस्पेक्ट रेशियो कैलकुलेटर', 'आस्पेक्ट रेशियो = चौड़ाई : ऊँचाई।', ['चौड़ाई','ऊँचाई','विकर्ण']],
     ['words-per-minute-calculator', 'शब्द प्रति मिनट कैलकुलेटर', 'कुल WPM = कुल शब्द ÷ मिनट।', ['टाइप किए गए शब्द','शुद्ध टाइपिंग गति','सटीकता']],
@@ -1074,7 +1074,7 @@ test('Hindi utility calculator pages are localized, reciprocal and indexed', () 
 });
 
 
-test('Hindi median and mode calculator pages are localized, reciprocal and indexed', () => {
+test('Hindi median and mode calculator pages remain localized but noindex pending review', () => {
   for (const [slug, title, formula, phrases] of [
     ['median', 'माध्यिका कैलकुलेटर', 'विषम संख्या में मान हों तो बीच का मान माध्यिका होता है।', ['संख्याएँ','क्रमबद्ध मान','माध्यिका']],
     ['mode', 'बहुलक कैलकुलेटर', 'बहुलक वह मान या मान हैं जिनकी आवृत्ति डेटा सेट में सबसे अधिक होती है।', ['संख्याएँ','अधिकतम आवृत्ति','बहुलक']]
@@ -1110,7 +1110,7 @@ test('Hindi homepage links to the recently added calculator pages', () => {
 });
 
 
-test('Hindi percentage change, fraction-to-percent and cube-root pages are localized, reciprocal and indexed', () => {
+test('Hindi percentage change, fraction-to-percent and cube-root pages remain noindex pending review', () => {
   const cases = [
     ['percentage-change-calculator', 'percentage-change', 'प्रतिशत परिवर्तन कैलकुलेटर', 'प्रतिशत परिवर्तन = ((नया मान − प्रारंभिक मान) ÷ |प्रारंभिक मान|) × 100।', ['प्रारंभिक मान', 'नया मान', 'वृद्धि', 'कमी']],
     ['fraction-to-percent-calculator', 'fraction-to-percent', 'भिन्न से प्रतिशत कैलकुलेटर', 'प्रतिशत = (अंश ÷ हर) × 100।', ['अंश', 'हर', 'दशमलव मान', 'प्रतिशत']],
@@ -1137,7 +1137,7 @@ test('Hindi percentage change, fraction-to-percent and cube-root pages are local
 });
 
 
-test('Hindi percentage increase, decrease, difference and percentage-point pages are localized and indexed', () => {
+test('Hindi percentage increase, decrease, difference and percentage-point pages remain noindex pending review', () => {
   const cases = [
     ['percentage-increase-calculator', 'percentage-increase', 'प्रतिशत वृद्धि कैलकुलेटर', 'वृद्धि = मूल मान × वृद्धि दर ÷ 100। नया मान = मूल मान + वृद्धि।', ['मूल मान', 'वृद्धि (%)', 'वृद्धि राशि', 'नया मान']],
     ['percentage-decrease-calculator', 'percentage-decrease', 'प्रतिशत कमी कैलकुलेटर', 'कमी = मूल मान × कमी दर ÷ 100। नया मान = मूल मान − कमी।', ['मूल मान', 'कमी (%)', 'कमी राशि', 'नया मान']],
@@ -1165,7 +1165,7 @@ test('Hindi percentage increase, decrease, difference and percentage-point pages
 });
 
 
-test('Hindi average percentage, percentage-of-percentage and percent-error pages are localized and indexed', () => {
+test('Hindi average percentage, percentage-of-percentage and percent-error pages remain noindex pending review', () => {
   const cases = [
     ['average-percentage-calculator', 'average-percentage', 'औसत प्रतिशत कैलकुलेटर', 'औसत प्रतिशत = सभी दर्ज प्रतिशत मानों का योग ÷ मानों की संख्या।', ['प्रतिशत 1', 'प्रतिशत 2', 'औसत प्रतिशत', 'मानों की संख्या']],
     ['percentage-of-percentage-calculator', 'percentage-of-percentage', 'प्रतिशत का प्रतिशत कैलकुलेटर', 'संयुक्त प्रतिशत = पहला प्रतिशत × दूसरा प्रतिशत ÷ 100।', ['आधार राशि', 'पहला प्रतिशत', 'दूसरा प्रतिशत', 'संयुक्त प्रतिशत']],
@@ -1192,7 +1192,7 @@ test('Hindi average percentage, percentage-of-percentage and percent-error pages
 });
 
 
-test('Hindi digital root, divisibility test and reciprocal pages are localized and indexed', () => {
+test('Hindi digital root, divisibility test and reciprocal pages remain noindex pending review', () => {
   const cases = [
     ['digital-root-calculator', 'digital-root', 'डिजिटल रूट कैलकुलेटर', 'डिजिटल रूट: शून्य के लिए 0; अन्य पूर्णांकों के लिए 1 + ((|n| − 1) mod 9)।', ['पूर्णांक', 'अंकों का योग', 'डिजिटल रूट']],
     ['divisibility-test-calculator', 'divisibility-test', 'विभाज्यता जाँच कैलकुलेटर', 'यदि संख्या ÷ भाजक का शेषफल 0 हो, तो संख्या भाजक से पूर्णतः विभाजित होती है।', ['जाँची जाने वाली पूर्णांक संख्या', 'भाजक', 'शेषफल', 'विभाजित होता है']],
@@ -1219,7 +1219,7 @@ test('Hindi digital root, divisibility test and reciprocal pages are localized a
 });
 
 
-test('Hindi percentile, prime number, scientific notation and completing-square pages are localized and indexed', () => {
+test('Hindi percentile, prime number, scientific notation and completing-square pages remain noindex pending review', () => {
   const cases = [
     ['percentile-rank-calculator', 'percentile-rank', 'प्रतिशतक रैंक कैलकुलेटर', 'प्रतिशतक रैंक = (लक्ष्य से कम मानों की संख्या + 0.5 × लक्ष्य के बराबर मानों की संख्या) ÷ कुल मान × 100।', ['डेटा मान', 'लक्ष्य मान', 'कुल मानों की संख्या', 'Tie-adjusted प्रतिशतक रैंक']],
     ['prime-number-calculator', 'prime-number', 'अभाज्य संख्या कैलकुलेटर', 'अभाज्य संख्या वह पूर्णांक है जो 1 से बड़ा हो और जिसके धनात्मक गुणनखंड केवल 1 तथा स्वयं वह संख्या हों।', ['जाँचने के लिए पूर्णांक', 'अभाज्य स्थिति', 'सबसे छोटा गुणनखंड']],
@@ -1247,7 +1247,7 @@ test('Hindi percentile, prime number, scientific notation and completing-square 
 });
 
 
-test('Hindi quartile, coefficient of variation, complex conjugate and discriminant pages are localized and indexed', () => {
+test('Hindi quartile, coefficient of variation, complex conjugate and discriminant pages remain noindex pending review', () => {
   const cases = [
     ['quartile-calculator', 'quartile', 'चतुर्थक कैलकुलेटर', 'IQR = Q3 − Q1।', ['डेटा मान', 'प्रथम चतुर्थक (Q1)', 'माध्यिका (Q2)', 'तृतीय चतुर्थक (Q3)', 'अंतर-चतुर्थक परास (IQR)']],
     ['coefficient-of-variation-calculator', 'coefficient-of-variation', 'परिवर्तन गुणांक कैलकुलेटर', 'परिवर्तन गुणांक = population standard deviation ÷ |औसत| × 100%।', ['डेटा मान', 'औसत', 'जनसंख्या मानक विचलन', 'परिवर्तन गुणांक']],
@@ -1275,7 +1275,7 @@ test('Hindi quartile, coefficient of variation, complex conjugate and discrimina
 });
 
 
-test('Hindi appliance energy cost page is localized, linked and included in sitemap', () => {
+test('Hindi appliance energy cost page remains localized and linked but noindex pending review', () => {
   const page = fs.readFileSync(path.join(root, 'hi/calculators/appliance-energy-cost-calculator.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/keyword-calculators.js'), 'utf8');
   const hindiHome = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
