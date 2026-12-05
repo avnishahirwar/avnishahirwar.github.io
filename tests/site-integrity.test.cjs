@@ -41,6 +41,15 @@ test('sitemap is valid XML-shaped content with unique canonical URLs', () => {
   assert.ok(urls.length >= 20, 'Expected public site pages in sitemap');
   assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
 });
+ 
+test('each individual URL-set sitemap contains no duplicate canonical URLs', () => {
+  for (const file of sitemapFiles) {
+    const xml = fs.readFileSync(path.join(root, file), 'utf8');
+    const fileUrls = [...xml.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(match => match[1]);
+    assert.equal(fileUrls.length, new Set(fileUrls).size, file + ' must not repeat URLs internally');
+  }
+});
+
 
 test('AdSense publisher loader is not duplicated and configured ad slots have a loader', () => {
   // Ad spaces remain hidden until AdSense is approved and configured.
