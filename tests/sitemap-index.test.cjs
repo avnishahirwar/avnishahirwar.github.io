@@ -18,15 +18,15 @@ test('top-level sitemap index directly lists URL-set files and never nests the l
   const localeUrls = [...localeIndex.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(match => match[1]).filter(url => !url.endsWith('/sitemap-en.xml'));
   const expected = [
-    \`\${origin}/sitemap.xml\`,
-    \`\${origin}/sitemap-uk-us.xml\`,
-    \`\${origin}/sitemap-architecture.xml\`,
-    \`\${origin}/sitemap-news.xml\`,
-    \`\${origin}/sitemap-newsroom.xml\`,
+    origin + '/sitemap.xml',
+    origin + '/sitemap-uk-us.xml',
+    origin + '/sitemap-architecture.xml',
+    origin + '/sitemap-news.xml',
+    origin + '/sitemap-newsroom.xml',
     ...localeUrls
   ];
   assert.deepEqual(urls, expected);
-  assert.ok(!urls.includes(\`\${origin}/sitemap-locales.xml\`), 'Root index must not reference a nested sitemap index.');
+  assert.ok(!urls.includes(origin + '/sitemap-locales.xml'), 'Root index must not reference a nested sitemap index.');
   assert.equal(new Set(urls).size, urls.length, 'Every sitemap URL must be unique.');
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);
