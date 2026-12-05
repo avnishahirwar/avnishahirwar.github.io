@@ -100,6 +100,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sitemap.xml sitemap-index.xml sitemap-locales.xml sitemap-*.xml rss.xml news/daily.html reports/daily-site/
+          # The trust-block generator edits only existing tracked files in calculators/.
+          # Stage only those modifications; do not add new/unrelated calculator files.
+          git add -u -- calculators/
           if ! git diff --cached --quiet; then
             git commit -m "chore(automation): daily sitemaps, RSS and SEO report ${REPORT_DATE}"
             git pull --rebase origin main
