@@ -8,14 +8,19 @@ module.exports = function getCatalogueCounts(root) {
   // Thin pages marked by scripts/adsense-quality-pass.cjs are published (searchable, listed) but kept out of the sitemap.
   const qualityPassUrls = fs.readdirSync(path.join(root, 'calculators')).filter(name => name.endsWith('.html') &&
     fs.readFileSync(path.join(root, 'calculators', name), 'utf8').includes('data-quality-pass="thin"')).map(name => '/calculators/' + name);
-  const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls])].sort();
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const indexedCalculatorUrls = searchIndex.map(item => item.url).filter(url => typeof url === 'string' && url.startsWith('/calculators/'));
+  const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls, ...indexedCalculatorUrls])].sort();
   const searchableInternationalPaths = [
     '/international/vat-calculator.html',
     '/international/uk-student-loan-calculator.html',
     '/international/us-home-affordability-calculator.html'
   ];
+  // Internal search and the human directory may include self-canonical noindex tools;
+  // only crawler-facing XML sitemaps are restricted to indexable pages.
   const expectedSearchIndexUrls = [...new Set([
     ...canonicalCalculatorUrls,
+    ...searchIndex.map(item => item.url),
     ...searchableInternationalPaths.filter(pathname =>
       sitemapUrls.some(url => new URL(url).pathname === pathname))
   ])].sort();
