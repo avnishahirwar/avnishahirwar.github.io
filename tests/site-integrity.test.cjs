@@ -1862,15 +1862,16 @@ test('four new informational calculators remain available but noindex during qua
     const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
-    assert.ok(!searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must remain out of the public search index while noindex');
-    assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must remain out of the searchable directory while under review');
-    assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' must remain out of the public catalogue while under review');
+    assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' remains available in on-site search while noindex');
+    const directoryListed = directory.includes('href="/calculators/' + slug + '.html"');
+    assert.equal(directoryListed, ['love-compatibility-calculator', 'friendship-compatibility-calculator'].includes(slug), slug + ' directory visibility must match its curated placement');
+    assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' remains out of the indexable About catalogue while noindex');
   }
   const medical = fs.readFileSync(path.join(root, 'calculators/medical-unit-converter.html'), 'utf8');
   assert.match(medical, /name="robots" content="noindex,follow/i, 'Medical unit conversion remains excluded from indexing during health-content review');
   assert.match(medical, /rel="canonical"/);
   assert.ok(medical.includes('18.0182') && medical.includes('38.67') && medical.includes('does not interpret'));
-  assert.ok(!searchIndex.some(item => item.url === '/calculators/medical-unit-converter.html'));
+  assert.ok(searchIndex.some(item => item.url === '/calculators/medical-unit-converter.html'), 'The local search index may expose this noindex tool to visitors');
   assert.ok(!directory.includes('href="/calculators/medical-unit-converter.html"'));
   assert.ok(!about.includes('href="/calculators/medical-unit-converter.html"'));
 
