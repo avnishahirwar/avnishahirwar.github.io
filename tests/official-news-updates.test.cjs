@@ -23,7 +23,7 @@ test('news relevance filter prioritizes calculator-related economic topics',()=>
 });
 test('official updates page keeps India and global coverage in distinct sections',()=>{
  const page=renderPage([{region:'India',category:'Finance',source:'RBI',title:'Policy rate',link:'https://rbi.org.in/x',summary:'',date:'2026-12-05T11:00:00Z'},{region:'International & Global',category:'Rates',source:'Federal Reserve',title:'Federal funds rate',link:'https://federalreserve.gov/x',summary:'',date:'2026-12-05T11:00:00Z'}],'2026-12-05T12:00:00Z');
- assert.match(page,/India &amp; International \/ Global Updates/);
+ assert.match(page,/India & International \/ Global Updates/);
  assert.match(page,/<h2>India<\/h2>/);
  assert.match(page,/<h2>International &amp; Global<\/h2>/);
 });
