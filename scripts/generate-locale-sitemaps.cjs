@@ -163,12 +163,24 @@ function build() {
     indexEntries + '\n</sitemapindex>\n';
   if (Buffer.byteLength(index, 'utf8') > MAX_BYTES) throw new Error('Locale sitemap index exceeds 50 MB.');
   outputs.set('sitemap-locales.xml', index);
-  // Publish the standard top-level index requested by search engines. The
-  // locale index fans out to its individual locale segments; the rolling News
-  // sitemap is included here and is also declared directly in robots.txt.
-  const topLevelFiles = ['sitemap.xml', 'sitemap-locales.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml', 'sitemap-news.xml', 'sitemap-newsroom.xml'];
+  // Google does not support nested sitemap indexes. Keep the historical
+  // sitemap-locales.xml file for existing Search Console submissions, but
+  // advertise its individual URL-set children directly from the root index.
+  const localeSitemapFiles = [...outputs.keys()]
+    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file))
+    .sort();
+  const topLevelFiles = [
+    'sitemap.xml',
+    'sitemap-uk-us.xml',
+    'sitemap-architecture.xml',
+    'sitemap-news.xml',
+    'sitemap-newsroom.xml',
+    ...localeSitemapFiles
+  ];
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
-  outputs.set('sitemap-index.xml', '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n' + topLevelEntries + '\n</sitemapindex>\n');
+  outputs.set('sitemap-index.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    topLevelEntries + '\n</sitemapindex>\n');
   return { outputs, groups, fileCount: files.length };
 }
 
@@ -181,13 +193,29 @@ function main() {
       }
     }
     const topIndex = outputs.get('sitemap-index.xml');
-    for (const file of ['sitemap.xml', 'sitemap-locales.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml', 'sitemap-news.xml', 'sitemap-newsroom.xml']) {
+    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file)).sort();
+    const expectedTopLevelFiles = [
+      'sitemap.xml',
+      'sitemap-uk-us.xml',
+      'sitemap-architecture.xml',
+      'sitemap-news.xml',
+      'sitemap-newsroom.xml',
+      ...localeFiles
+    ];
+    if (topIndex.includes(ORIGIN + '/sitemap-locales.xml')) {
+      throw new Error('Top-level sitemap index must not reference a nested sitemap index.');
+    }
+    for (const file of expectedTopLevelFiles) {
       if (!topIndex.includes('<loc>' + ORIGIN + '/' + file + '</loc>')) {
         throw new Error('Top-level sitemap index is missing ' + file);
       }
+      const xml = outputs.get(file) || fs.readFileSync(path.join(ROOT, file), 'utf8');
+      if (!xml.includes('<urlset') || xml.includes('<sitemapindex')) {
+        throw new Error('Top-level sitemap target must be a URL-set, not a sitemap index: ' + file);
+      }
     }
-    if ((topIndex.match(/<sitemap>/g) || []).length !== 6) {
-      throw new Error('Top-level sitemap index must contain exactly six sitemap entries.');
+    if ((topIndex.match(/<sitemap>/g) || []).length !== expectedTopLevelFiles.length) {
+      throw new Error('Top-level sitemap index must directly list every URL-set sitemap exactly once.');
     }
     const counts = [...groups.entries()].map(([locale, entries]) => locale + '=' + entries.length).join(', ');
     console.log('Locale sitemap check passed: ' + [...groups.values()].reduce((n, items) => n + items.length, 0) +

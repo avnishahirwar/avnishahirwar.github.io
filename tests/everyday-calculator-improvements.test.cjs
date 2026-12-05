@@ -88,7 +88,8 @@ test('indexable English and Hindi pages are listed in their generated sitemap fi
   const hindiSitemap = read('sitemap-hi.xml');
   const sitemapIndex = read('sitemap-index.xml');
   const localeSitemapIndex = read('sitemap-locales.xml');
-  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-locales.xml'));
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
+  assert.ok(!sitemapIndex.includes('https://friendlycalculator.in/sitemap-locales.xml'));
   assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
   for (const url of [
     '/calculators/age-calculator.html',
