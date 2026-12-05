@@ -7,6 +7,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { buildNewsSitemap, MAX_AGE_MS } = require('../scripts/generate-news-sitemap.cjs');
 const { lintNews } = require('../scripts/lint-news-metadata.cjs');
+const { renderPage } = require('../scripts/refresh-official-news.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const NEWS = path.join(ROOT, 'news');
@@ -310,6 +311,26 @@ test('Official updates page provides accessible client-side search and region/to
   assert.ok(script.includes("addEventListener('change',apply)"));
   assert.ok(script.includes("addEventListener('click'"));
   assert.ok(script.includes('Showing '));
-  assert.ok(script.includes("item.region===r"));
-  assert.ok(script.includes("item.category===t"));
+  assert.ok(script.includes("x.region===r"));
+  assert.ok(script.includes("x.category===t"));
+});
+
+test('Official updates generator preserves filters and verified source attribution', () => {
+  const html = renderPage([{
+    title: 'Verified test update',
+    link: 'https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132',
+    summary: 'A source-backed update about banking policy.',
+    date: '2026-12-04T00:00:00.000Z',
+    source: 'Reserve Bank of India',
+    region: 'India',
+    category: 'Finance, Banking & Interest Rates',
+  }], '2026-12-05T00:00:00.000Z');
+  for (const id of ['news-search', 'news-region', 'news-topic', 'news-reset', 'news-results']) assert.ok(html.includes('id="' + id + '"'));
+  assert.ok(html.includes('official-updates.js?v=1'));
+  assert.ok(html.includes('https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132'));
+  assert.ok(html.includes('Read original at Reserve Bank of India'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(html.includes('@media(max-width:740px)'));
+  const unsafe = renderPage([{title:'Unsafe',link:'http://evil.example/test',summary:'x',date:'2026-12-04',source:'Unknown',region:'India',category:'Other'}], '2026-12-05');
+  assert.ok(!unsafe.includes('href="http://evil.example/test"'));
 });
