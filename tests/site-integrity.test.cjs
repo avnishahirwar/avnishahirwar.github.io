@@ -2570,6 +2570,6 @@ test('homepage and salary analytics load through the canonical-host-gated GTM co
   assert.ok(shell.includes(gtmLoader), 'shared analytics must load the configured GTM container');
   assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.doesNotMatch(html, /gtag\\s*\\(\\s*['"]config['"]\\s*,\\s*['"]G-QVWQSEDRGL['"]/i, name + ' must not bypass the shared GTM configuration');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must not bypass the shared GTM configuration');
   }
 });
