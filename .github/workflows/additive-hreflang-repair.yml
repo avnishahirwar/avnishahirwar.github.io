@@ -9,12 +9,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: additive-hreflang-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   add-only-reciprocals:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: fix/calculator-engine-errors-and-route-matching-20261205
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
