@@ -34,7 +34,7 @@ test('official updates HTML renders clean card separators and decodes common HTM
  const rows=parseFeed(xml,source,now);
  assert.equal(rows.length,1);
  const html=renderPage(rows,'2026-12-05T12:00:00Z');
- assert.equal(html.includes(String.raw`\\n<article`),false);
+ assert.doesNotMatch(html,/\\n<article/);
  assert.match(html,/Notice – “Bank” &amp; finance/);
  assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;/);
  assert.ok(html.includes('href="https://pib.gov.in/example" target="_blank"'));
