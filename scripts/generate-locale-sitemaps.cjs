@@ -11,6 +11,7 @@ const ROOT = process.cwd();
 const ORIGIN = 'https://friendlycalculator.in';
 const MAX_URLS = 50000;
 const MAX_BYTES = 50 * 1024 * 1024;
+const BRAND_IMAGE_URL = ORIGIN + '/assets/friendly-calculator-brand-illustration.svg';
 const LOCALES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
 const EXCLUDED_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts', 'extension']);
 const EXCLUDED_FILES = new Set(['404.html', 'offline.html']);
@@ -93,7 +94,7 @@ function loadLastmodMap() {
       timeout: 120000
     });
     let currentDate = '';
-    for (const line of history.split(/\\r?\\n/)) {
+    for (const line of history.split(/\r?\n/)) {
       if (line.startsWith('@@')) {
         currentDate = line.slice(2).trim();
       } else if (currentDate && line && !lastmodByFile.has(line)) {
@@ -143,10 +144,14 @@ function build() {
     const body = entries.map(item =>
       '  <url><loc>' + xmlEscape(item.loc) + '</loc>' +
       (item.lastmod ? '<lastmod>' + item.lastmod + '</lastmod>' : '') +
+      (locale === 'hi' && item.loc === ORIGIN + '/hi/'
+        ? '<image:image><image:loc>' + xmlEscape(BRAND_IMAGE_URL) + '</image:loc></image:image>'
+        : '') +
       '</url>'
     ).join('\n');
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" ' +
+      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
       body + '\n</urlset>\n';
     if (Buffer.byteLength(xml, 'utf8') > MAX_BYTES) throw new Error(locale + ' sitemap exceeds 50 MB.');
     outputs.set('sitemap-' + locale + '.xml', xml);

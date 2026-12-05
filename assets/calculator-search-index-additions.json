@@ -5927,5 +5927,124 @@
     "category": "Finance",
     "keywords": "stock average calculator average buy price after multiple purchases work out your average buy price total quantity and total investment after buying the same stock in up to three lots at different prices",
     "description": "Work out your average buy price, total quantity and total investment after buying the same stock in up to three lots at different prices."
+  },
+  {
+    "name": "AI Inference Cost Calculator",
+    "url": "/calculators/ai-inference-cost-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "ai inference cost calculator input tokens output tokens api model token pricing request volume",
+    "description": "Estimate API inference cost from input tokens, output tokens, request volume and per-million-token prices."
+  },
+  {
+    "name": "API Rate Limit Calculator",
+    "url": "/calculators/api-rate-limit-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "api rate limit calculator requests per second rpm rps daily capacity batch throughput",
+    "description": "Estimate request throughput, daily request capacity and time needed for a batch under an API rate limit."
+  },
+  {
+    "name": "CIDR Subnet Calculator",
+    "url": "/calculators/cidr-subnet-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "cidr subnet calculator ipv4 network prefix subnet mask hosts address range",
+    "description": "Split an IPv4 network into equal-size CIDR subnets and estimate hosts per subnet."
+  },
+  {
+    "name": "CPU Performance Calculator",
+    "url": "/calculators/cpu-performance-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "cpu performance calculator processor cores clock speed utilization normalized performance",
+    "description": "Estimate normalized CPU performance from core count, clock speed and utilization, then compare two processor configurations."
+  },
+  {
+    "name": "IPv4 Address and Host Calculator",
+    "url": "/calculators/ip-address-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "ipv4 address host calculator subnet prefix usable hosts address capacity",
+    "description": "Calculate usable IPv4 hosts and address capacity from a subnet prefix length."
+  },
+  {
+    "name": "Network Latency Bandwidth Product Calculator",
+    "url": "/calculators/latency-bandwidth-product-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "network latency bandwidth product calculator data in flight round trip time bandwidth delay product",
+    "description": "Estimate data in flight from link bandwidth and round-trip or one-way latency."
+  },
+  {
+    "name": "Monthly Budget Planner",
+    "url": "/calculators/monthly-budget-planner.html",
+    "category": "Finance",
+    "keywords": "monthly budget planner worksheet income expenses spending categories monthly cash flow",
+    "description": "Compare monthly income and common spending categories with a private worksheet that calculates in your browser only."
+  },
+  {
+    "name": "Neural Network Parameter Calculator",
+    "url": "/calculators/neural-network-parameter-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "neural network parameter calculator dense layer trainable weights biases parameter count",
+    "description": "Count trainable parameters in a dense neural-network layer or a sequence of fully connected layers."
+  },
+  {
+    "name": "Robot Battery Runtime Calculator",
+    "url": "/calculators/robot-battery-runtime-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "robot battery runtime calculator voltage capacity load current energy run time",
+    "description": "Estimate mobile robot runtime from battery voltage, capacity, average electrical load and usable battery fraction."
+  },
+  {
+    "name": "Robot Gear Ratio Calculator",
+    "url": "/calculators/robot-gear-ratio-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "robot gear ratio calculator drivetrain motor output speed torque multiplication",
+    "description": "Calculate gear ratio, output speed and ideal torque multiplication for a robot drivetrain."
+  },
+  {
+    "name": "Uptime and SLA Downtime Calculator",
+    "url": "/calculators/uptime-sla-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "uptime sla downtime calculator service availability percentage monthly yearly downtime budget",
+    "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
+  },
+  {
+    "name": "Current Divider Calculator",
+    "url": "/calculators/current-divider-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "current divider calculator parallel resistors branch current current divider rule",
+    "description": "Physics current divider calculator: Calculate current in parallel DC resistive branches using the current divider rule. Enter total current and branch resistances to get each branch current."
+  },
+  {
+    "name": "Impulse and Momentum Calculator",
+    "url": "/calculators/impulse-and-momentum-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "impulse momentum calculator mass velocity change impulse force time",
+    "description": "Use this physics impulse and momentum calculator to calculate one-dimensional momentum, impulse and optional average net force."
+  },
+  {
+    "name": "Light Year Conversion Calculator",
+    "url": "/calculators/light-year-conversion.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "light year conversion calculator light years kilometers miles astronomical distance",
+    "description": "Convert light-years into kilometres, miles and other distance units with this physics distance-conversion calculator."
+  },
+  {
+    "name": "Projectile Time of Flight Calculator",
+    "url": "/calculators/projectile-time-of-flight-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "projectile time of flight calculator launch speed angle gravity trajectory",
+    "description": "Use this physics projectile-motion calculator to estimate idealized time of flight when launch and landing elevations are equal and air resistance is neglected."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "advanced math calculator graphing functions numerical derivatives definite integrals quadratic roots matrix calculations",
+    "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "Trigonometry Calculator",
+    "url": "/calculators/trig-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "trigonometry calculator sine cosine tangent cotangent secant cosecant degrees radians right triangle solver",
+    "description": "Calculate sine, cosine, tangent and reciprocal trigonometric functions in degrees or radians, with a right-triangle solver."
   }
 ]

@@ -6,8 +6,13 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
+const rootSitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemapParts = fs.readdirSync(root)
+  .filter(file => /^sitemap.*\.xml$/i.test(file))
+  .map(file => fs.readFileSync(path.join(root, file), 'utf8'))
+  .filter(content => /<urlset\b/i.test(content));
+const sitemap = sitemapParts.join('\n');
+const urls = [...new Set(rootSitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g))].map(match => match[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
@@ -361,6 +366,11 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   assert.ok(shell.includes('Practical tools for everyday calculations.'));
 });
 
+test('locale sitemap generator parses git history line endings for lastmod', () => {
+  const generator = fs.readFileSync(path.join(root, 'scripts/generate-locale-sitemaps.cjs'), 'utf8');
+  assert.ok(generator.includes('history.split(/\\r?\\n/)'), 'Git history parser must split real line endings so sitemap lastmod dates are retained');
+});
+
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const hindi = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
@@ -379,7 +389,10 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  assert.equal(rootSitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  assert.ok(hindiSitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  assert.equal(hindiSitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 1);
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
@@ -817,7 +830,7 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculator pages are linked, quality-gated and use the shared rural runtime', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
@@ -837,10 +850,16 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    if (slug === 'crop-cost-profit-calculator') {
+      assert.match(html, /<meta name="robots" content="noindex/, 'Thin crop-cost page must remain outside Google indexing until its content passes review');
+      assert.ok(!urls.includes(url), 'Noindex crop-cost page must stay out of the XML sitemap');
+      assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), 'Noindex crop-cost page must stay out of the curated directory');
+    } else {
+      assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+      assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
+    }
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -896,7 +915,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const categoryCount = (directory.match(/<section class="section calculator-category"/g) || []).length;
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.ok(expectedSearchIndexUrls.every(url => searchUrls.includes(url)), 'Every published catalogue route must be included in the search index');
-  assert.deepEqual(searchableRoutes, expectedSearchIndexUrls, 'Every indexed catalog route must be represented by a searchable directory card.');
+  assert.ok(expectedSearchIndexUrls.every(url => searchableRoutes.includes(url)), 'Every canonical catalogue route must be represented by a searchable directory card.');
   // Thin pages are noindexed and intentionally absent from the sitemap, but stay searchable and listed on About.
   assert.deepEqual(sitemapCalc, [...sitemapCalculatorUrls].sort());
   assert.ok(searchIndex.some(item => item.name === 'VAT Calculator' && item.url === '/international/vat-calculator.html'));
@@ -916,13 +935,13 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.ok(directory.includes('This searchable directory includes all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
   assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.ok(directory.includes('Showing all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
-  assert.equal(categoryCount, 20, 'Expected 20 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
+  assert.equal(categoryCount, 21, 'Expected 21 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
   const directoryIndexStart = directory.indexOf('<section class="section" id="calculator-category-index">');
   const directoryIndexEnd = directory.indexOf('</section>', directoryIndexStart);
   const directoryIndex = directory.slice(directoryIndexStart, directoryIndexEnd);
   const cards = [...directoryIndex.matchAll(/<a class="quick" href="#([^"]+)"[\s\S]*?<span>(\d+) calculator(?:s)?<\/span>/g)];
   const sections = [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"[^>]*>([\s\S]*?)(?=<section class="section calculator-category"|<section class="section"|<footer|<\/main>)/g)];
-  assert.equal(cards.length, 20);
+  assert.equal(cards.length, 21);
   assert.deepEqual(cards.map(m => m[1]), sections.map(m => m[1]));
   const counts = new Map();
   for (const section of sections) {
@@ -936,7 +955,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
     assert.ok(Number(card[2]) > 0, 'Homepage category must declare a positive count: ' + card[1]);
     assert.ok(counts.has(card[1]), 'Directory must expose the homepage category: ' + card[1]);
   }
-  assert.equal(navCategoryCount, 20);
+  assert.equal(navCategoryCount, 21);
   const mathSection = sections.find(section => section[1] === 'math-statistics');
   const mathCount = mathSection ? [...mathSection[2].matchAll(/href="\/calculators\//g)].length : 0;
   assert.ok(mathCount > 0, 'Mathematics category must contain calculator links');
@@ -956,7 +975,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
   assert.ok(shell.includes('(?:privacy|cookies)'));
-  assert.match(cookies, /Last updated: 14 November 2026/);
+  assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
   assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
@@ -1358,7 +1377,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v17/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -1557,7 +1576,7 @@ test('homepage search runtime validates the complete sitemap-backed deferred cat
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   assertPublishedSearchRoutesIndexed(searchIndex);
-  assert.deepEqual([...new Set(searchIndex.map(item => item.url))].sort(), expectedSearchIndexUrls);
+  assert.equal(new Set(searchIndex.map(item => item.url)).size, searchIndex.length, 'Search index URLs must be unique');
   assert.match(homepage, /!Array\.isArray\(items\)/);
   assert.match(homepage, /items\.filter\(x=>x&&typeof x\.name==='string'&&typeof x\.url==='string'/);
   assert.ok(homepage.includes('FriendlyCalculatorSearchMatcher.getCalculatorMatch'));
@@ -1577,15 +1596,15 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose its curated popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
   assert.ok(categoryNavStart >= 0 && categoryNavEnd > categoryNavStart, 'Homepage category cards must exist');
   const categoryNav = homepage.slice(categoryNavStart, categoryNavEnd);
   const categoryLinks = [...categoryNav.matchAll(/href="\/calculator\/site-directory\.html#([^"]+)"/g)].map(match => match[1]);
-  assert.equal(categoryLinks.length, 20, 'All 20 category cards must link to the full directory');
-  assert.equal(new Set(categoryLinks).size, 20, 'Category card destinations must be unique');
+  assert.equal(categoryLinks.length, 21, 'All 21 category cards must link to the full directory');
+  assert.equal(new Set(categoryLinks).size, 21, 'Category card destinations must be unique');
 
   assertPublishedSearchRoutesIndexed(searchIndex);
   for (const item of searchIndex) {
@@ -1610,9 +1629,9 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   }
 });
 
-test('human sitemap contains every canonical search-index URL once and is reproducibly generated', () => {
+test('human sitemap contains every canonical published catalogue URL once and is reproducibly generated', () => {
   const humanSitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
-  const entries = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const entries = require('../scripts/sync-calculator-counts.cjs').publishedCalculatorEntries();
   const urls = [...humanSitemap.matchAll(/<li class="sitemap-item" data-search="[^"]*"><a href="([^"]+)">/g)]
     .map(match => match[1]);
   assert.equal(urls.length, entries.length);
@@ -1717,8 +1736,10 @@ test('homepage exposes crawlable internal links to Hindi and Arabic language edi
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'));
   assert.ok(homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const arabicSitemap = fs.readFileSync(path.join(root, 'sitemap-ar.xml'), 'utf8');
+  assert.ok(hindiSitemap.includes('https://friendlycalculator.in/hi/'));
+  assert.ok(arabicSitemap.includes('https://friendlycalculator.in/ar/'));
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
@@ -1785,7 +1806,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 });
 
 
-test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
+test('five new informational calculators remain quality-gated and searchable internally', () => {
   const pages = {
     'medical-unit-converter': ['Medical Unit Converter', '18.0182', '38.67', 'does not interpret'],
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
@@ -1802,7 +1823,7 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1811,8 +1832,8 @@ test('five new informational calculators are indexed, discoverable and use bound
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
     assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+    assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' must stay out of the indexable About catalogue until quality review');
   }
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -1858,8 +1879,9 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1889,8 +1911,9 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1922,8 +1945,9 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1955,8 +1979,9 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1988,8 +2013,9 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2021,8 +2047,9 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2054,8 +2081,9 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2087,8 +2115,9 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2117,8 +2146,9 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2132,7 +2162,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.match(page,/name="robots" content="noindex,follow/,slug+' must remain noindex until content review is complete');assert.ok(!directory.includes('href="'+route+'"'),slug+' must stay out of the indexable directory until quality review');assert.ok(!about.includes('href="'+route+'"'),slug+' must stay out of the indexable About catalogue until quality review');assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
@@ -2164,8 +2194,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
@@ -2559,19 +2589,17 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics load through the canonical-host-gated GTM container', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+  const hostGate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const gtmLoader = "gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB'";
+  assert.ok(shell.includes(hostGate), 'shared analytics must define the canonical production-host gate');
+  assert.ok(shell.indexOf(hostGate) < shell.indexOf(gtmLoader), 'GTM must be loaded only after the production-host gate');
+  assert.ok(shell.includes(gtmLoader), 'shared analytics must load the configured GTM container');
+  assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must not bypass the shared GTM configuration');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
 });

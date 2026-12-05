@@ -4,9 +4,14 @@ on:
   push:
     branches:
       - seo/additive-hreflang-reciprocals-2026-11-16
+      - fix/calculator-engine-errors-and-route-matching-20261205
 
 permissions:
   contents: write
+
+concurrency:
+  group: additive-hreflang-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   add-only-reciprocals:
@@ -14,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: fix/calculator-engine-errors-and-route-matching-20261205
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -30,7 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- '*.html'
           if ! git diff --cached --quiet; then
-            git commit -m "seo: add missing hreflang reciprocals [skip ci]"
+            git commit -m "seo: add missing hreflang reciprocals"
             git push
           else
             echo "No safe additive reciprocal links were missing."

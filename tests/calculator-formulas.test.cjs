@@ -52,6 +52,20 @@ test('simple interest page includes a numeric worked example and uses shared hos
   assert.ok(shell.includes('if(isProductionAnalyticsHost'));
 });
 
+test('generic calculator resolves canonical URL slugs before falling back to the page heading', () => {
+  assert.match(source, /const slugKey=normalizedPath\.split\("\/"\)\.pop\(\)\.replace\(\/\\\.html\$\/i,""\)\.replace\(\/-\/g," "\)/);
+  assert.match(source, /definitions\[slugKey\]\?slugKey/);
+});
+
+test('generic calculator catches formula exceptions and rejects empty or non-finite result rows', () => {
+  assert.match(source, /try\{rows=def\.calc\(values\);\}catch\(error\)/);
+  assert.match(source, /!Array\.isArray\(rows\)\|\|rows\.length===0/);
+  assert.match(source, /Number\.isFinite\(row\[1\]\)/);
+  assert.match(source, /const invalidRow=rows\.some\(row=>/);
+  assert.match(source, /This calculator could not complete the calculation/);
+  assert.match(source, /The calculator returned an invalid result/);
+});
+
 test('calculator engine validates input and safely renders result text', () => {
   assert.match(source, /Number\.isFinite/);
   assert.match(source, /Please enter valid non-negative values/);
@@ -766,8 +780,8 @@ test('About and Contact pages show consistent ownership, catalogue count and the
 test('Privacy policy does not claim Google CMP is live before account-side publication', () => {
   const privacy = fs.readFileSync(new URL('../calculator/privacy.html', 'file://' + __filename), 'utf8');
   assert.match(privacy, /Google <strong>Privacy &amp; messaging<\/strong>/);
-  assert.match(privacy, /message has not yet been published/);
-  assert.match(privacy, /does not claim that a Google-certified CMP is already active/);
+  assert.match(privacy, /message is not treated as active/);
+  assert.match(privacy, /this website makes no claim that a Google-certified CMP is live/);
 });
 
 
@@ -1424,4 +1438,12 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   dom.get('x-value').listeners.input();
   assert.equal(dom.get('result-value').textContent, '—');
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
+});
+
+test('generic result validation rejects falsy malformed rows and preserves valid string rows', () => {
+  const invalid = row => !Array.isArray(row) || typeof row[0] !== 'string' || !row[0].trim() ||
+    !(typeof row[1] === 'string' || (typeof row[1] === 'number' && Number.isFinite(row[1])));
+  for (const row of [null, undefined, false, 0, '']) assert.equal([row].some(invalid), true);
+  assert.equal([[ 'Status', 'Ready' ]].some(invalid), false);
+  assert.equal([[ 'Amount', 125 ]].some(invalid), false);
 });

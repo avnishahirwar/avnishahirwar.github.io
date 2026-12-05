@@ -5,7 +5,7 @@ const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
 const origin='https://friendlycalculator.in';
-const locales=['hi','es','fr','pt','ar','id','bn','ta'];
+const locales=['hi','es','fr','pt','ar','id','bn','ta','de'];
 const headOf=html=>html.slice(0,html.toLowerCase().indexOf('</head>'));
 const noindexOf=html=>[...headOf(html).matchAll(/<meta\b[^>]*>/gi)].some(match=>{
  const tag=match[0];
@@ -34,13 +34,14 @@ test('all existing localized currency converters load the shared reference-rate 
  }
 });
 
-test('English currency converter and German page carry no hreflang cross-links',()=>{
+test('English currency converter and German page publish reciprocal hreflang links',()=>{
  const route='currency-converter-calculator.html';
  const english=fs.readFileSync(pageFor('en',route),'utf8');
  const german=fs.readFileSync(pageFor('de',route),'utf8');
+ assert.ok(!noindexOf(english),'English currency page is indexable');
  assert.ok(!noindexOf(german),'German currency page is indexable');
- assert.deepEqual(alternatesOf(german),[],'German page does not carry hreflang yet');
- assert.doesNotMatch(english,/hreflang="de"/,'English page does not target German until reciprocal hreflang exists');
+ assert.ok(alternatesOf(english).some(([lang,url])=>lang==='de'&&url===origin+'/de/calculators/'+route),'English page must link to the published German edition');
+ assert.ok(alternatesOf(german).some(([lang,url])=>lang==='en'&&url===origin+'/calculators/'+route),'German page must link back to the English edition');
  assert.match(english,/hreflang="x-default"/);
  for(const html of [english,german]) assert.match(html,/\/assets\/currency-converter-live\.js/);
 });
