@@ -2578,19 +2578,20 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared production-host-gated GTM bootstrap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.ok(html.includes('/assets/site-shell.js'), name + ' must load the shared analytics shell');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  const gate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const start = shell.indexOf(gate);
+  const end = shell.indexOf('\n}\nconst p=location.pathname', start);
+  assert.ok(start >= 0 && end > start, 'shared analytics bootstrap must have a bounded production-host gate');
+  const code = shell.slice(start, end);
+  assert.ok(code.includes('if(isProductionAnalyticsHost&&'), 'analytics must load only on canonical production hosts and outside privacy-review pages');
+  assert.ok(code.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB'"), 'shared shell must load the configured GTM container');
+  assert.ok(code.includes('window.__fcGtmContainerLoaded'), 'GTM must be injected only once');
+  assert.doesNotMatch(homepage + salary, /G-QVWQSEDRGL/, 'legacy direct GA4 configuration must not be reintroduced in page markup');
 });
