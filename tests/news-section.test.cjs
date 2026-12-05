@@ -7,6 +7,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { buildNewsSitemap, MAX_AGE_MS } = require('../scripts/generate-news-sitemap.cjs');
 const { lintNews } = require('../scripts/lint-news-metadata.cjs');
+const { renderPage } = require('../scripts/refresh-official-news.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const NEWS = path.join(ROOT, 'news');
@@ -296,4 +297,51 @@ test('Global factory activity article links to the regional Reuters reports behi
   assert.ok(article.includes('Read the Asia report'));
   assert.ok(article.includes('Read the euro-area report'));
   assert.ok(article.includes('Read the US report'));
+});
+
+test('Official updates page provides accessible client-side search and region/topic filters', () => {
+  const html = readArticle('official-updates.html');
+  const script = readArticle('official-updates.js');
+  for (const id of ['news-search', 'news-region', 'news-topic', 'news-reset', 'news-results']) {
+    assert.ok(html.includes('id="' + id + '"'), 'Official updates must expose ' + id);
+  }
+  assert.ok(html.includes('aria-live="polite"'));
+  assert.ok(html.includes('/news/official-updates.js?v=1'));
+  assert.ok(script.includes("addEventListener('input',apply)"));
+  assert.ok(script.includes("addEventListener('change',apply)"));
+  assert.ok(script.includes("addEventListener('click'"));
+  assert.ok(script.includes('Showing '));
+  assert.ok(script.includes("x.region===r"));
+  assert.ok(script.includes("x.category===t"));
+});
+
+test('Official updates generator preserves filters and verified source attribution', () => {
+  const html = renderPage([{
+    title: 'Verified test update',
+    link: 'https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132',
+    summary: 'A source-backed update about banking policy.',
+    date: '2026-12-04T00:00:00.000Z',
+    source: 'Reserve Bank of India',
+    region: 'India',
+    category: 'Finance, Banking & Interest Rates',
+  }], '2026-12-05T00:00:00.000Z');
+  for (const id of ['news-search', 'news-region', 'news-topic', 'news-reset', 'news-results']) assert.ok(html.includes('id="' + id + '"'));
+  assert.ok(html.includes('official-updates.js?v=1'));
+  assert.ok(html.includes('https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132'));
+  assert.ok(html.includes('Read original at Reserve Bank of India'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(html.includes('@media(max-width:740px)'));
+  const unsafe = renderPage([{title:'Unsafe',link:'http://evil.example/test',summary:'x',date:'2026-12-04',source:'Unknown',region:'India',category:'Other'}], '2026-12-05');
+  assert.ok(!unsafe.includes('href="http://evil.example/test"'));
+});
+
+test('Current official update cards expose safe original-source attribution', () => {
+  const html = readArticle('official-updates.html');
+  const sources = html.split('<p class="source">').slice(1).map((part) => part.split('</p>')[0]);
+  assert.ok(sources.length > 0, 'Current official updates should include source attribution');
+  for (const source of sources) {
+    assert.ok(source.includes('href="https://'), 'Every source attribution must link over HTTPS');
+    assert.ok(source.includes('rel="noopener noreferrer"'), 'External source links must be isolated from the opener');
+    assert.ok(source.includes('Read original at '), 'Every source attribution must identify the original publisher');
+  }
 });
