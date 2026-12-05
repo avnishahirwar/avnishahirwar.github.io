@@ -646,9 +646,5 @@ Disallow: /admin/
 Disallow: /tests/
 Disallow: /avnish-ai/
 
-# Keep the standard sitemap index, all-pages sitemap, and additive locale indexes discoverable.
+# Use one canonical sitemap discovery entry point; it references the main and locale URL sets.
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
-Sitemap: https://friendlycalculator.in/sitemap.xml
-Sitemap: https://friendlycalculator.in/sitemap-uk-us.xml
-Sitemap: https://friendlycalculator.in/sitemap-architecture.xml
-Sitemap: https://friendlycalculator.in/sitemap-daily-2026-12-01.xml
