@@ -6,7 +6,17 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+// The canonical sitemap is intentionally compact; localized routes live in
+// per-locale sitemap-*.xml URL sets. Aggregate those URL sets for cross-locale
+// integrity checks without treating sitemap-index <loc> entries as page URLs.
+const sitemapDocuments = [
+  fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'),
+  ...fs.readdirSync(root)
+    .filter(name => /^sitemap-[a-z]{2,3}\.xml$/i.test(name))
+    .map(name => fs.readFileSync(path.join(root, name), 'utf8'))
+    .filter(xml => /<urlset\b/.test(xml))
+];
+const sitemap = sitemapDocuments.join('\n');
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
@@ -1623,7 +1633,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
 
 test('human sitemap contains every canonical search-index URL once and is reproducibly generated', () => {
   const humanSitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
-  const entries = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const entries = require('../scripts/sync-calculator-counts.cjs').publishedCalculatorEntries();
   const urls = [...humanSitemap.matchAll(/<li class="sitemap-item" data-search="[^"]*"><a href="([^"]+)">/g)]
     .map(match => match[1]);
   assert.equal(urls.length, entries.length);
