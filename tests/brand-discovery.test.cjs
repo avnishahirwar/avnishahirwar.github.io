@@ -17,10 +17,10 @@ test('homepage presents Friendly Calculator consistently as an India and worldwi
  // The homepage no longer links to the brand page; the page itself must stay valid (checked below).
 });
 test('brand discovery page targets regional and multilingual intent without unsupported popularity claims',()=>{
- assert.ok(page.includes('<title>A Calculator Website for India, Madhya Pradesh &amp; Worldwide</title>'));
+ assert.ok(page.includes('<title>Worldwide Online Calculators | Friendly Calculator</title>'));
  assert.match(page,/canonical" href="https:\/\/friendlycalculator\.in\/calculator\/why-friendly-calculator\.html"/);
- for(const term of ['Indian top calculator website','world top calculator website','Madhya Pradesh top calculator website','most popular calculator website','top calculator website','multiple language support calculator'])assert.ok(page.toLowerCase().includes(term.toLowerCase()),'Missing query theme: '+term);
- assert.match(page,/does not claim to be No\. 1 or the most popular/);
+ for(const term of ['free online calculators','India and worldwide','international calculators','language editions'])assert.ok(page.toLowerCase().includes(term.toLowerCase()),'Missing query theme: '+term);
+ assert.match(page,/does not claim to be No\. 1 or the most popular platform without independent, current evidence/i);
  assert.match(page,/site-shell\.js/);
  assert.match(page,/professional-tax-calculator\.html/);
  assert.match(page,/electricity-bill-calculator\.html/);
