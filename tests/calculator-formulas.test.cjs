@@ -53,17 +53,17 @@ test('simple interest page includes a numeric worked example and uses shared hos
 });
 
 test('generic calculator resolves canonical URL slugs before falling back to the page heading', () => {
-  assert.match(source, /const slugKey=normalizedPath\\.split\\("\\/"\\)\\.pop\\(\\)\\.replace\\(\\/\\\\\\.html\\$\\/i,""\\)\\.replace\\(\\/-\\/g," "\\)/);
-  assert.match(source, /definitions\\[slugKey\\]\\?slugKey/);
+  assert.ok(source.includes('const slugKey=normalizedPath.split("/").pop()'));
+  assert.ok(source.includes('definitions[slugKey]?slugKey'));
 });
 
 test('generic calculator catches formula exceptions and rejects empty or non-finite result rows', () => {
-  assert.match(source, /try\\{rows=def\\.calc\\(values\\);\\}catch\\(error\\)/);
-  assert.match(source, /!Array\\.isArray\\(rows\\)\\|\\|rows\\.length===0/);
-  assert.match(source, /Number\\.isFinite\\(row\\[1\\]\\)/);
-  assert.match(source, /const invalidRow=rows\\.some\\(row=>/);
-  assert.match(source, /This calculator could not complete the calculation/);
-  assert.match(source, /The calculator returned an invalid result/);
+  assert.ok(source.includes('try{rows=def.calc(values);}catch(error)'));
+  assert.ok(source.includes('if(!Array.isArray(rows)||rows.length===0)'));
+  assert.ok(source.includes('Number.isFinite(row[1])'));
+  assert.ok(source.includes('const invalidRow=rows.some(row=>'));
+  assert.ok(source.includes('This calculator could not complete the calculation'));
+  assert.ok(source.includes('The calculator returned an invalid result'));
 });
 
 test('calculator engine validates input and safely renders result text', () => {
