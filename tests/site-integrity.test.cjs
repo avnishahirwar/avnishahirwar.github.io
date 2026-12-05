@@ -2594,3 +2594,19 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('Firefox extension landing page is linked from the homepage, shared footer and sitemap', () => {
+  const extension = fs.readFileSync(path.join(root, 'firefox-extension/index.html'), 'utf8');
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+
+  assert.match(extension, /<title>Friendly Calculator Firefox Extension/);
+  assert.match(extension, /rel="canonical" href="https:\/\/friendlycalculator\.in\/firefox-extension\//);
+  assert.match(extension, /https:\/\/addons\.mozilla\.org\/addon\/friendly-calculator\//);
+  assert.match(extension, /assets\/site-shell\.js/);
+  assert.match(homepage, /href="\/firefox-extension\//);
+  assert.match(shell, /\['Firefox Extension','\/firefox-extension\/'\]/);
+  assert.match(sitemap, /<loc>https:\/\/friendlycalculator\.in\/firefox-extension\/<\/loc>/);
+});
