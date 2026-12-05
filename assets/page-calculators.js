@@ -149,38 +149,141 @@
         output.appendChild(chart);
       }
       if(key==="age calculator"&&numeric.length===0){const match=String(rows[0]&&rows[0][1]||"").match(/(\d+) years, (\d+) months, (\d+) days/);if(match){const chart=document.createElement("section");chart.className="fc-result-chart";const title=document.createElement("h3");title.textContent="Age breakdown";chart.appendChild(title);[["Years",match[1]],["Months",match[2]],["Days",match[3]]].forEach(([label,value])=>{const item=document.createElement("div");item.className="fc-chart-item";const top=document.createElement("div");top.className="fc-chart-label";const name=document.createElement("span"),amount=document.createElement("strong");name.textContent=label;amount.textContent=value;top.append(name,amount);item.appendChild(top);chart.appendChild(item)});output.appendChild(chart)}}
-      // Build a true month-by-month reducing-balance schedule for common EMI tools.
-      // This supplements the result summary table; it does not replace calculator output.
+      // Finance breakdowns supplement the existing result table; they never replace it.
+      const finance=window.FriendlyFinanceBreakdown;
+      const renderLoanSchedule=(parent,config)=>{
+        const principalAmount=config.principal,months=config.months,monthlyRate=config.rate/1200;
+        if(!(principalAmount>0&&months>0&&months<=1200))return null;
+        const regularPayment=config.payment||(monthlyRate===0?principalAmount/months:principalAmount*monthlyRate*Math.pow(1+monthlyRate,months)/(Math.pow(1+monthlyRate,months)-1));
+        let balance=principalAmount,totalInterest=0,annualBucket=null;
+        const annualRows=[],monthlyTable=document.createElement("table");
+        monthlyTable.className="fc-result-table";
+        monthlyTable.style.cssText="width:100%;min-width:720px;border-collapse:collapse";
+        const thead=document.createElement("thead"),headRow=document.createElement("tr");
+        ["Payment","Opening balance","EMI / payment","Principal","Interest","Closing balance"].forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;th.style.cssText="position:sticky;top:0;background:#edf3f7;z-index:1;padding:9px;text-align:right";headRow.appendChild(th)});
+        thead.appendChild(headRow);monthlyTable.appendChild(thead);
+        const tbody=document.createElement("tbody");
+        const money=value=>window.FriendlyFinanceBreakdown?window.FriendlyFinanceBreakdown.money(value):formatResult(value);
+        for(let month=1;month<=months;month++){
+          const opening=balance,interest=opening*monthlyRate,actualPayment=Math.min(regularPayment,opening+interest);
+          const principalPaid=Math.min(opening,Math.max(0,actualPayment-interest));
+          balance=Math.max(0,opening-principalPaid);if(month===months||balance<0.005)balance=0;
+          totalInterest+=interest;
+          const year=Math.ceil(month/12);
+          if(!annualBucket)annualBucket={year,opening,principal:0,interest:0,closing:opening};
+          annualBucket.principal+=principalPaid;annualBucket.interest+=interest;annualBucket.closing=balance;
+          if(month%12===0||month===months){annualRows.push(annualBucket);annualBucket=null;}
+          const tr=document.createElement("tr");
+          [String(month),money(opening),money(actualPayment),money(principalPaid),money(interest),money(balance)].forEach((value,index)=>{const cell=document.createElement(index===0?"th":"td");if(index===0)cell.scope="row";cell.textContent=value;cell.style.cssText="padding:8px;border-bottom:1px solid #e7edf2;text-align:right;white-space:nowrap";tr.appendChild(cell)});
+          tbody.appendChild(tr);
+        }
+        monthlyTable.appendChild(tbody);
+        const section=document.createElement("section");section.className="fc-amortization";
+        section.style.cssText="margin-top:18px;padding:14px;background:#fff;border:1px solid #d9e2ea;border-radius:10px";
+        const heading=document.createElement("h3");heading.textContent=config.heading||"Loan repayment breakdown";section.appendChild(heading);
+        const note=document.createElement("p");note.textContent=config.note||"Illustrative schedule using a constant rate and regular payments. Actual lender statements may differ.";section.appendChild(note);
+        if(finance)finance.render(section,{title:config.chartTitle||"Principal vs interest",principal:principalAmount,interest:totalInterest,principalLabel:"Principal repaid",interestLabel:"Total interest",principalColumnLabel:"Principal repaid",annualRows,tableTitle:"Year-by-year repayment schedule",note:"Annual totals are aggregated from the same monthly reducing-balance calculation shown below."});
+        if(config.showMonthly!==false){
+          const details=document.createElement("details");details.style.marginTop="12px";
+          const summary=document.createElement("summary");summary.textContent="View monthly amortization schedule";summary.style.cssText="cursor:pointer;font-weight:700;padding:8px 0";details.appendChild(summary);
+          const scroller=document.createElement("div");scroller.style.cssText="overflow:auto;max-height:460px;border:1px solid #e1e7ed;border-radius:8px";scroller.appendChild(monthlyTable);details.appendChild(scroller);section.appendChild(details);
+        }
+        parent.appendChild(section);
+        return {principal:principalAmount,interest:totalInterest,annualRows};
+      };
+      const renderAccumulation=(parent,config)=>{
+        if(finance)finance.render(parent,config);
+      };
+      const buildMonthlySavings=(monthlyContribution,rate,months,initial=0)=>{
+        const r=rate/1200;let balance=initial,principalTotal=initial,annualBucket=null;const annualRows=[];
+        for(let month=1;month<=months;month++){
+          const opening=balance,interest=opening*r;
+          balance=opening+interest+monthlyContribution;principalTotal+=monthlyContribution;
+          const year=Math.ceil(month/12);
+          if(!annualBucket)annualBucket={year,opening,principal:0,interest:0,closing:opening};
+          annualBucket.principal+=monthlyContribution;annualBucket.interest+=interest;annualBucket.closing=balance;
+          if(month%12===0||month===months){annualRows.push(annualBucket);annualBucket=null;}
+        }
+        return {balance,principalTotal,interest:balance-principalTotal,annualRows};
+      };
       const amortizationKeys=new Set(["loan emi calculator","car loan calculator","bike loan calculator","education loan calculator","loan against property calculator"]);
       if(amortizationKeys.has(lookupKey)&&["principal","rate","years"].every(id=>id in values)){
-        const months=Math.round(values.years*12),monthlyRate=values.rate/1200;let principalAmount=values.principal;if(lookupKey==="education loan calculator"&&Number.isFinite(values.months)&&values.months>0)principalAmount+=values.principal*values.rate/100*values.months/12;
+        const months=Math.round(values.years*12),monthlyRate=values.rate/1200;
+        let principalAmount=values.principal;
+        if(lookupKey==="education loan calculator"&&Number.isFinite(values.months)&&values.months>0)principalAmount+=values.principal*values.rate/100*values.months/12;
         if(months>0&&months<=600&&principalAmount>0){
-          const paymentRow=rows.find(row=>/monthly emi/i.test(row[0]));
-          const regularPayment=paymentRow&&typeof paymentRow[1]==="number"?paymentRow[1]:(monthlyRate===0?principalAmount/months:principalAmount*monthlyRate*Math.pow(1+monthlyRate,months)/(Math.pow(1+monthlyRate,months)-1));
-          let balance=principalAmount,totalInterest=0;
-          const schedule=document.createElement("section");schedule.className="fc-amortization";
-          schedule.style.cssText="margin-top:18px;padding:14px;background:#fff;border:1px solid #d9e2ea;border-radius:10px";
-          const heading=document.createElement("h3");heading.textContent="Monthly loan amortization schedule";schedule.appendChild(heading);
-          const intro=document.createElement("p");intro.textContent="Each row separates the monthly payment into principal and interest and shows the remaining loan balance. Assumes a constant rate and monthly payments.";schedule.appendChild(intro);
-          const scroller=document.createElement("div");scroller.style.cssText="overflow:auto;max-height:460px;border:1px solid #e1e7ed;border-radius:8px";
-          const scheduleTable=document.createElement("table");scheduleTable.className="fc-result-table";scheduleTable.style.cssText="width:100%;min-width:720px;border-collapse:collapse";
-          const scheduleHead=document.createElement("thead"),scheduleHeadRow=document.createElement("tr");
-          ["Payment","Opening balance","EMI","Principal","Interest","Closing balance"].forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;th.style.cssText="position:sticky;top:0;background:#edf3f7;z-index:1;padding:9px;text-align:right";scheduleHeadRow.appendChild(th)});
-          scheduleHead.appendChild(scheduleHeadRow);scheduleTable.appendChild(scheduleHead);
-          const scheduleBody=document.createElement("tbody");
-          const money=value=>window.FCLocale?window.FCLocale.formatCurrency(value,window.FCLocale.getCurrency(),{minimumFractionDigits:2,maximumFractionDigits:2}):"₹"+value.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-          for(let month=1;month<=months;month++){
-            const opening=balance,interest=opening*monthlyRate,actualPayment=Math.min(regularPayment,opening+interest),principalPaid=Math.min(opening,Math.max(0,actualPayment-interest));
-            balance=Math.max(0,opening-principalPaid);if(month===months||balance<0.005)balance=0;
-            totalInterest+=interest;
-            const tr=document.createElement("tr");
-            [String(month),money(opening),money(actualPayment),money(principalPaid),money(interest),money(balance)].forEach((value,index)=>{const cell=document.createElement(index===0?"th":"td");if(index===0)cell.scope="row";cell.textContent=value;cell.style.cssText="padding:8px;border-bottom:1px solid #e7edf2;text-align:right;white-space:nowrap";tr.appendChild(cell)});
-            scheduleBody.appendChild(tr);
-          }
-          scheduleTable.appendChild(scheduleBody);scroller.appendChild(scheduleTable);schedule.appendChild(scroller);
-          const note=document.createElement("p");note.className="fc-muted";note.textContent="Illustrative schedule only. Lender fees, payment-date conventions, rate resets, prepayments and rounding policies may change the actual statement.";schedule.appendChild(note);
-          output.appendChild(schedule);
+          renderLoanSchedule(output,{principal:principalAmount,rate:values.rate,months,heading:"Monthly and annual loan repayment",note:lookupKey==="education loan calculator"?"The repayment principal includes the calculator's separately estimated simple-interest moratorium amount. The repayment schedule then uses a constant monthly rate.":"The schedule assumes a constant rate and regular monthly payments; lender fees, rate resets, prepayments and rounding policies may change the actual statement."});
         }
+      }
+      if(lookupKey==="gold loan calculator"&&values.principal>0&&Number.isInteger(values.months)&&values.months>0&&values.months<=120){
+        const months=values.months,rate=values.rate,monthlyRate=rate/1200;
+        if(String(values.mode).startsWith("Monthly")){
+          const annualRows=[];let totalInterest=0,balance=values.principal,bucket=null;
+          for(let month=1;month<=months;month++){
+            const year=Math.ceil(month/12),opening=balance,interest=opening*monthlyRate;
+            totalInterest+=interest;
+            if(!bucket)bucket={year,opening,principal:0,interest:0,closing:opening};
+            bucket.interest+=interest;
+            if(month===months){bucket.principal+=balance;balance=0;}
+            bucket.closing=balance;
+            if(month%12===0||month===months){annualRows.push(bucket);bucket=null;}
+          }
+          const section=document.createElement("section");section.className="fc-amortization";section.style.cssText="margin-top:18px;padding:14px;background:#fff;border:1px solid #d9e2ea;border-radius:10px";
+          const heading=document.createElement("h3");heading.textContent="Gold loan principal and interest breakdown";section.appendChild(heading);
+          if(finance)finance.render(section,{title:"Principal vs interest",principal:values.principal,interest:totalInterest,principalLabel:"Principal due at maturity",interestLabel:"Interest paid",principalColumnLabel:"Principal repaid",annualRows,tableTitle:"Year-by-year interest and maturity schedule",note:"This schedule reflects monthly interest payments with the full principal due in the final month, as selected above."});
+          output.appendChild(section);
+        }else{
+          const emi=monthlyRate===0?values.principal/months:values.principal*monthlyRate*Math.pow(1+monthlyRate,months)/(Math.pow(1+monthlyRate,months)-1);
+          renderLoanSchedule(output,{principal:values.principal,rate,months,payment:emi,heading:"Gold loan EMI repayment breakdown"});
+        }
+      }
+      if(lookupKey==="loan comparison calculator"&&values.principal>0){
+        [["A",values.rateA,values.yearsA],["B",values.rateB,values.yearsB]].forEach(([label,rate,years])=>{
+          const months=Math.round(years*12);
+          if(months>0&&months<=600)renderLoanSchedule(output,{principal:values.principal,rate,months,heading:"Option "+label+" loan repayment breakdown",chartTitle:"Option "+label+": principal vs interest",showMonthly:false});
+        });
+      }
+      if(lookupKey==="personal loan eligibility calculator"){
+        const principalRow=rows.find(row=>row[0]==="Indicative loan amount"),paymentRow=rows.find(row=>row[0]==="Indicative maximum EMI capacity");
+        const months=Math.round(values.years*12);
+        if(principalRow&&paymentRow&&principalRow[1]>0&&months>0&&months<=600)renderLoanSchedule(output,{principal:principalRow[1],rate:values.rate,months,payment:paymentRow[1],heading:"Illustrative repayment of the estimated loan amount",chartTitle:"Indicative principal vs interest",showMonthly:false,note:"This is a mathematical repayment illustration based on the estimated EMI capacity, not a lender approval or offer."});
+      }
+      if(lookupKey==="fixed deposit calculator"&&values.principal>0&&values.years>0){
+        const frequency=Number(values.frequency),yearCount=Math.ceil(values.years),annualRows=[];let opening=values.principal;
+        for(let year=1;year<=yearCount;year++){
+          const elapsed=Math.min(year,values.years),periods=frequency*(elapsed-(year-1));
+          const closing=values.principal*Math.pow(1+values.rate/(100*frequency),frequency*elapsed);
+          const interest=closing-opening;annualRows.push({year,opening,principal:0,interest,closing});opening=closing;
+        }
+        const maturity=values.principal*Math.pow(1+values.rate/(100*frequency),frequency*values.years);
+        renderAccumulation(output,{title:"Initial principal vs compound interest",principal:values.principal,interest:maturity-values.principal,principalLabel:"Initial principal",interestLabel:"Interest earned",principalColumnLabel:"Additional deposits",annualRows,tableTitle:"Year-by-year FD growth",note:"The table uses the same compounding frequency and fixed-rate assumption as the displayed maturity estimate. It excludes tax, TDS and premature-closure penalties."});
+      }
+      if(lookupKey==="savings account interest calculator"&&values.principal>0&&values.days>0){
+        const years=values.days/365,yearCount=Math.ceil(years),annualRows=[];let cumulativeInterest=0;
+        for(let year=1;year<=yearCount;year++){
+          const days=Math.min(365,values.days-(year-1)*365),opening=values.principal+cumulativeInterest,interest=values.principal*values.rate/100*days/365;
+          cumulativeInterest+=interest;annualRows.push({year,opening,principal:0,interest,closing:values.principal+cumulativeInterest});
+        }
+        renderAccumulation(output,{title:"Starting balance vs simple interest",principal:values.principal,interest:cumulativeInterest,principalLabel:"Starting balance",interestLabel:"Interest earned",principalColumnLabel:"Additional deposits",annualRows,tableTitle:"Year-by-year balance and interest",note:"Simple interest is calculated on the entered average balance over the selected number of days; partial years are shown in the final row."});
+      }
+      if(lookupKey==="epf / pf calculator"&&values.monthly>0&&values.years>0){
+        const months=Math.round(values.years*12),projection=buildMonthlySavings(values.monthly,values.rate,months);
+        renderAccumulation(output,{title:"Employee contributions vs accumulated interest",principal:projection.principalTotal,interest:projection.interest,principalLabel:"Employee contributions",interestLabel:"Interest earned",principalColumnLabel:"New contributions",annualRows:projection.annualRows,tableTitle:"Year-by-year EPF balance and interest",note:"This is an illustrative monthly contribution model at the entered annual rate; official EPFO crediting rules and employer contributions may differ."});
+      }
+      if(lookupKey==="mutual fund return calculator"&&values.principal>=0&&values.monthly>=0&&values.years>0){
+        const months=Math.round(values.years*12),projection=buildMonthlySavings(values.monthly,values.rate,months,values.principal);
+        renderAccumulation(output,{title:"Total invested vs illustrative growth",principal:projection.principalTotal,interest:projection.interest,principalLabel:"Initial plus monthly contributions",interestLabel:"Illustrative gain / loss",principalColumnLabel:"New monthly contributions",annualRows:projection.annualRows,tableTitle:"Year-by-year mutual fund projection",note:"The calculation uses a constant assumed monthly rate and end-of-month contributions. Actual NAV movements, fees, taxes and inflation are not modelled; returns are not guaranteed."});
+      }
+      if(lookupKey==="fd rd sip comparison calculator"&&values.years>0){
+        const years=values.years,months=Math.round(years*12),periods=Math.ceil(years);
+        const fdRows=[];let fdOpening=values.fdAmount;
+        for(let year=1;year<=periods;year++){const elapsed=Math.min(year,years),closing=values.fdAmount*Math.pow(1+values.fdRate/400,4*elapsed);fdRows.push({year,opening:fdOpening,principal:0,interest:closing-fdOpening,closing});fdOpening=closing;}
+        const fdMaturity=values.fdAmount*Math.pow(1+values.fdRate/400,4*years);
+        renderAccumulation(output,{title:"FD: initial deposit vs interest",principal:values.fdAmount,interest:fdMaturity-values.fdAmount,principalLabel:"FD deposit",interestLabel:"Estimated FD interest",principalColumnLabel:"Additional deposits",annualRows:fdRows,tableTitle:"FD year-by-year projection",note:"Assumed quarterly compounding; no tax or early-closure adjustment."});
+        const rdMonthlyRate=Math.pow(1+values.rdRate/400,1/3)-1,rd=buildMonthlySavings(values.rdMonthly,rdMonthlyRate*1200,months);
+        renderAccumulation(output,{title:"RD: total instalments vs interest",principal:rd.principalTotal,interest:rd.interest,principalLabel:"RD instalments",interestLabel:"Estimated RD interest",principalColumnLabel:"Monthly instalments",annualRows:rd.annualRows,tableTitle:"RD year-by-year projection",note:"End-of-month instalments using the same monthly-equivalent rate as the RD estimate."});
+        const sip=buildMonthlySavings(values.sipMonthly,values.sipRate,months);
+        renderAccumulation(output,{title:"SIP: contributions vs illustrative growth",principal:sip.principalTotal,interest:sip.interest,principalLabel:"SIP contributions",interestLabel:"Illustrative gain / loss",principalColumnLabel:"Monthly contributions",annualRows:sip.annualRows,tableTitle:"SIP year-by-year projection",note:"Assumed constant monthly rate only; this is not a return forecast or guarantee."});
       }
       const solution=document.createElement("section");solution.className="fc-calculation-solution";solution.style.cssText="margin-top:18px;padding:14px;background:#fff;border:1px solid #d9e2ea;border-radius:10px";
       const solutionTitle=document.createElement("h3");solutionTitle.textContent="How this result was calculated";solution.appendChild(solutionTitle);
@@ -270,5 +373,5 @@
       output.style.display="block";if(!localeRefresh&&typeof window.gtag==="function")window.gtag("event","calculator_used",{calculator_name:def.title,calculator_page:location.pathname})});
     panel.append(form,output);panel.removeAttribute("aria-busy");if(!existingPanel){const header=h1.closest("header");if(header&&header.parentNode)header.insertAdjacentElement("afterend",panel);else h1.insertAdjacentElement("afterend",panel);}
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  function start(){if(window.FriendlyFinanceBreakdown){init();return;}const script=document.createElement("script");script.src="/assets/finance-breakdown.js";script.onload=init;script.onerror=init;(document.head||document.documentElement).appendChild(script);}\n  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
