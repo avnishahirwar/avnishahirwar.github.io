@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://friendlycalculator.in';
 const index = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
@@ -58,4 +59,12 @@ test('locale sitemap generator publishes direct URL sets and rejects nested site
   assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap indexes.');
   assert.ok(generator.includes("file !== 'sitemap-en.xml'"), 'Generator must avoid duplicating the English sitemap.');
+});
+
+test('locale sitemap generator --check accepts the generated flat index', () => {
+  execFileSync(process.execPath, [path.join(root, 'scripts', 'generate-locale-sitemaps.cjs'), '--check'], {
+    cwd: root,
+    stdio: 'pipe',
+    timeout: 120000
+  });
 });
