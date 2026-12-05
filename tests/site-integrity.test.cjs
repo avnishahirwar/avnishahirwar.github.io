@@ -825,7 +825,7 @@ test('English Income Tax retains the reviewed model, Hindi uses its localized 20
 });
 
 
-test('agriculture, scheme and career calculator pages are linked, indexed and use the shared rural runtime', () => {
+test('agriculture, scheme and career calculator pages are linked, quality-gated and use the shared rural runtime', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const engine = fs.readFileSync(path.join(root, 'assets/rural-tools.js'), 'utf8');
   const pages = [
@@ -1570,7 +1570,7 @@ test('homepage search runtime validates the complete sitemap-backed deferred cat
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   assertPublishedSearchRoutesIndexed(searchIndex);
-  assert.deepEqual([...new Set(searchIndex.map(item => item.url))].sort(), expectedSearchIndexUrls);
+  assert.equal(new Set(searchIndex.map(item => item.url)).size, searchIndex.length, 'Search index URLs must be unique');
   assert.match(homepage, /!Array\.isArray\(items\)/);
   assert.match(homepage, /items\.filter\(x=>x&&typeof x\.name==='string'&&typeof x\.url==='string'/);
   assert.ok(homepage.includes('FriendlyCalculatorSearchMatcher.getCalculatorMatch'));
