@@ -337,11 +337,11 @@ test('Official updates generator preserves filters and verified source attributi
 
 test('Current official update cards expose safe original-source attribution', () => {
   const html = readArticle('official-updates.html');
-  const sources = [...html.matchAll(/<p class="source">([\\s\\S]*?)<\\/p>/g)].map((match) => match[1]);
+  const sources = html.split('<p class="source">').slice(1).map((part) => part.split('</p>')[0]);
   assert.ok(sources.length > 0, 'Current official updates should include source attribution');
   for (const source of sources) {
-    assert.match(source, /<a href="https:\\/\\//, 'Every source attribution must link over HTTPS');
-    assert.match(source, /rel="noopener noreferrer"/, 'External source links must be isolated from the opener');
-    assert.match(source, /Read original at /, 'Every source attribution must identify the original publisher');
+    assert.ok(source.includes('href="https://'), 'Every source attribution must link over HTTPS');
+    assert.ok(source.includes('rel="noopener noreferrer"'), 'External source links must be isolated from the opener');
+    assert.ok(source.includes('Read original at '), 'Every source attribution must identify the original publisher');
   }
 });
