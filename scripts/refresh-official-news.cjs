@@ -13,7 +13,7 @@ const SOURCES = [
   {name:'Press Information Bureau', host:'pib.gov.in', url:'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1', category:'India & Government'},
   {name:'Reserve Bank of India', host:'rbi.org.in', url:'https://rbi.org.in/pressreleases_rss.xml', category:'Finance & Banking'},
   {name:'SEBI', host:'sebi.gov.in', url:'https://www.sebi.gov.in/sebirss.xml', category:'Markets & Regulation'},
-  {name:'Income Tax Department', host:'incometaxindia.gov.in', url:'https://wm.incometax.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss', category:'Tax & GST'}
+  {name:'Income Tax Department', host:'incometaxindia.gov.in', url:'https://wm.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss', category:'Tax & GST'}
 ];
 function decode(s){return String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([\da-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)));}
 function plain(s){return decode(s).replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();}
