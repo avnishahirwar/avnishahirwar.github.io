@@ -1466,7 +1466,7 @@ function runGenericCalculator(slug, values = {}) {
     appendChild(node) { this.children.push(node); return node; }
     replaceChildren(...nodes) { this.children = nodes; this._text = ''; }
     addEventListener(name, fn) { this.listeners[name] = fn; }
-    setAttribute(name, value) { this.attributes[name] = String(value); }
+    setAttribute(name, value) { this.attributes[name] = String(value); if (name === "aria-live") output = this; }
     removeAttribute(name) { delete this.attributes[name]; }
     querySelectorAll() { return []; }
     closest() { return null; }
@@ -1495,7 +1495,6 @@ function runGenericCalculator(slug, values = {}) {
     if (!input) throw new Error('Missing field ' + name + ' for ' + slug);
     input.value = String(value);
   }
-  output = form.children.length ? form.children[form.children.length - 1] : null;
   if (!output) throw new Error('Generic calculator output was not created for ' + slug);
   form.listeners.submit({ preventDefault() {} });
   return output.textContent;
