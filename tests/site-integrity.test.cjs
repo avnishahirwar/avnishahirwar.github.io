@@ -6,14 +6,13 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
+const rootSitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const sitemapParts = fs.readdirSync(root)
   .filter(file => /^sitemap.*\.xml$/i.test(file))
   .map(file => fs.readFileSync(path.join(root, file), 'utf8'))
   .filter(content => /<urlset\b/i.test(content));
 const sitemap = sitemapParts.join('\n');
-const urls = [...new Set(sitemapParts.flatMap(content =>
-  [...content.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(match => match[1])
-))];
+const urls = [...new Set(rootSitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g))].map(match => match[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
