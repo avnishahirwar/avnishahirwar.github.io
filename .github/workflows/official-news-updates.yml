@@ -48,6 +48,7 @@ jobs:
           git add news/official-updates.html news/official-updates.xml
           if ! git diff --cached --quiet; then
             git commit -m "chore(news): refresh official source roundup"
+            git pull --rebase origin main
             git push
           else
             echo "Official updates are already current."
