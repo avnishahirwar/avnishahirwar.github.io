@@ -361,6 +361,11 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   assert.ok(shell.includes('Practical tools for everyday calculations.'));
 });
 
+test('locale sitemap generator parses git history line endings for lastmod', () => {
+  const generator = fs.readFileSync(path.join(root, 'scripts/generate-locale-sitemaps.cjs'), 'utf8');
+  assert.ok(generator.includes('history.split(/\\r?\\n/)'), 'Git history parser must split real line endings so sitemap lastmod dates are retained');
+});
+
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const hindi = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
