@@ -15,6 +15,13 @@ module.exports = function getCatalogueCounts(root) {
   const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
   const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
     .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+  const architectureSitemap = fs.existsSync(path.join(root, 'sitemap-architecture.xml'))
+    ? fs.readFileSync(path.join(root, 'sitemap-architecture.xml'), 'utf8') : '';
+  const architectureCalculatorUrls = [...new Set(
+    [...architectureSitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
+      .map(match => new URL(match[1]).pathname)
+      .filter(url => url.startsWith('/calculators/'))
+  )].sort();
   const searchableInternationalPaths = [
     '/international/vat-calculator.html',
     '/international/uk-student-loan-calculator.html',
@@ -22,6 +29,7 @@ module.exports = function getCatalogueCounts(root) {
   ];
   const expectedSearchIndexUrls = [...new Set([
     ...canonicalCalculatorUrls.filter(url => !qualityReviewRoutes.has(url)),
+    ...architectureCalculatorUrls,
     ...searchableInternationalPaths.filter(pathname =>
       sitemapUrls.some(url => new URL(url).pathname === pathname))
   ])].sort();
@@ -40,5 +48,5 @@ module.exports = function getCatalogueCounts(root) {
     .flatMap(category => category.urls)
     .filter(url => url.startsWith('/calculators/')))];
   const expectedCoreCalculatorCount = assignedCoreCalculatorUrls.length;
-  return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength: expectedSearchIndexUrls.length, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount };
+  return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, architectureCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength: expectedSearchIndexUrls.length, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount };
 };
