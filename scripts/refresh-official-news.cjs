@@ -15,7 +15,7 @@ const SOURCES = [
   {name:'SEBI', host:'sebi.gov.in', url:'https://www.sebi.gov.in/sebirss.xml', region:'India', category:'Markets & Regulation'},
   {name:'Income Tax Department', host:'incometaxindia.gov.in', url:'https://wm.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss', region:'India', category:'Tax & GST'},
   {name:'US Federal Reserve', host:'federalreserve.gov', url:'https://www.federalreserve.gov/feeds/press_all.xml', region:'International & Global', category:'Global Finance & Monetary Policy'},
-  {name:'European Central Bank', host:'ecb.europa.eu', url:'https://mid.ecb.europa.eu/rss/mid.xml', region:'International & Global', category:'Global Finance, Rates & Currency'},
+  {name:'European Central Bank', host:'ecb.europa.eu', url:'https://www.ecb.europa.eu/rss/press.html', region:'International & Global', category:'Global Finance, Rates & Currency'},
   {name:'US Bureau of Labor Statistics', host:'bls.gov', url:'https://www.bls.gov/feed/bls_latest.rss', region:'International & Global', category:'Global Inflation, Jobs & Economic Data'}
 ];
 function decode(s){return String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/&#x([\da-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)));}
