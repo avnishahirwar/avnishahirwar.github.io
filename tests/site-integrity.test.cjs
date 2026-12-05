@@ -1806,7 +1806,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 });
 
 
-test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
+test('four new informational calculators remain available but noindex during quality review', () => {
   const pages = {
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
     'love-compatibility-calculator': ['Love Compatibility Calculator', 'respect', 'communication', 'not a prediction'],
@@ -1822,7 +1822,7 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow/i, slug + ' remains excluded from search indexing during content review');
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1830,9 +1830,9 @@ test('five new informational calculators are indexed, discoverable and use bound
     const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
-    assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+    assert.ok(!searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must remain out of the public search index while noindex');
+    assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must remain out of the searchable directory while under review');
+    assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' must remain out of the public catalogue while under review');
   }
   const medical = fs.readFileSync(path.join(root, 'calculators/medical-unit-converter.html'), 'utf8');
   assert.match(medical, /name="robots" content="noindex,follow/i, 'Medical unit conversion remains excluded from indexing during health-content review');
