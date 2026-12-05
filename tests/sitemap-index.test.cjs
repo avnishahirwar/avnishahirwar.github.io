@@ -15,8 +15,9 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(index, /<sitemapindex\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const urls = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  const localeFiles = fs.readdirSync(root)
-    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml')
+  const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
+  const localeFiles = [...localeIndex.matchAll(/<loc>https:\/\/friendlycalculator\.in\/(sitemap-[a-z]{2,3}\.xml)<\/loc>/g)]
+    .map(match => match[1])
     .sort();
   const expectedFiles = [
     'sitemap.xml',
@@ -41,7 +42,6 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   }
   const englishSitemap = fs.readFileSync(path.join(root, 'sitemap-en.xml'), 'utf8');
   assert.doesNotMatch(englishSitemap, /google09d3278d6d57b1a4\.html/, 'Google verification file must not be listed.');
-  const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
   assert.doesNotMatch(localeIndex, /sitemap-en\.xml/, 'Locale-only index must not repeat the English sitemap.');
 
 
