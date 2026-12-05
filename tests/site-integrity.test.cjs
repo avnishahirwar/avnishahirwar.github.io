@@ -1807,7 +1807,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 });
 
 
-test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
+test('five new informational calculators remain quality-gated and searchable internally', () => {
   const pages = {
     'medical-unit-converter': ['Medical Unit Converter', '18.0182', '38.67', 'does not interpret'],
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
@@ -1824,7 +1824,7 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1833,8 +1833,8 @@ test('five new informational calculators are indexed, discoverable and use bound
     assert.ok(inlineScripts.length >= 1, slug + ' must include its calculation logic');
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
     assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' must be in search index');
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
-    assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
+    assert.ok(!directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' must stay out of the indexable About catalogue until quality review');
   }
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
@@ -1880,8 +1880,9 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1911,8 +1912,9 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1944,8 +1946,9 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1977,8 +1980,9 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2010,8 +2014,9 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2043,8 +2048,9 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2076,8 +2082,9 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2109,8 +2116,9 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2139,8 +2147,9 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(directory.includes('href="' + route + '"'));
-    assert.ok(about.includes('href="' + route + '"'));
+    assert.match(page, /name="robots" content="noindex,follow/, slug + ' must remain noindex until content review is complete');
+    assert.ok(!directory.includes('href="' + route + '"'), slug + ' must stay out of the indexable directory until quality review');
+    assert.ok(!about.includes('href="' + route + '"'), slug + ' must stay out of the indexable About catalogue until quality review');
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2154,7 +2163,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.match(page,/name="robots" content="noindex,follow/,slug+' must remain noindex until content review is complete');assert.ok(!directory.includes('href="'+route+'"'),slug+' must stay out of the indexable directory until quality review');assert.ok(!about.includes('href="'+route+'"'),slug+' must stay out of the indexable About catalogue until quality review');assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
