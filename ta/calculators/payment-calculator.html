@@ -21,7 +21,7 @@
 
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/ta/index.html">அனைத்து</a> / <a href="/calculator/site-directory.html">அனைத்து கணிப்பான்கள்</a> / கட்டணக் கணிப்பான்</nav>
+<nav aria-label="Breadcrumb"><a href="/ta/index.html">அனைத்து</a> / <a href="/ta/calculator/site-directory.html">அனைத்து கணிப்பான்கள்</a> / கட்டணக் கணிப்பான்</nav>
 <header class="hero"><p class="muted">நிதிக் கணிப்பான்</p><h1>கட்டணக் கணிப்பான்</h1><p class="muted">நிதியளிக்கப்பட்ட வாங்குதலுக்கான வழக்கமான தவணையை மதிப்பிடுங்கள். கட்டண இடைவெளியைத் தேர்ந்தெடுத்து நிதியளிக்கப்பட்ட தொகை, வட்டி மற்றும் மொத்தச் செலவைப் பாருங்கள்.</p></header>
 <section class="panel" id="payment-tool"><h2>கட்டணத்தைக் கணக்கிடு</h2>
 <form id="paymentForm" novalidate><div class="fields">
@@ -45,4 +45,4 @@ const rate=apr/100/frequency,payment=rate===0?financed/n:financed*rate/(1-Math.p
 const rows=[["வழக்கமான தவணை",money(payment)],["தவணைகளின் எண்ணிக்கை",n.toLocaleString('ta-IN')],["நிதியளிக்கப்பட்ட தொகை",money(financed)],["மொத்த திட்டமிட்ட கட்டணங்கள்",money(total)],["மதிப்பிடப்பட்ட வட்டி",money(interest)],["முன்பணத்துடன் மொத்தச் செலவு",money(outlay)]];
 const table=document.createElement('table'),body=document.createElement('tbody');rows.forEach(([label,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;tr.append(th,td);body.appendChild(tr)});table.appendChild(body);out.replaceChildren(table);out.style.display='block';
 if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_name:'payment-calculator',calculator_page:location.pathname});});})();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

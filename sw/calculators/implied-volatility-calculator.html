@@ -74,7 +74,7 @@
 <link rel="alternate" hreflang="sd" href="https://friendlycalculator.in/sd/calculators/implied-volatility-calculator.html">
 </head><body>
 <main class="wrap">
-<nav class="foot"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Implied Volatility Calculator</nav>
+<nav class="foot"><a href="/sw/index.html">Home</a> / <a href="/sw/calculator/site-directory.html">All calculators</a> / Implied Volatility Calculator</nav>
 <header class="hero"><div class="eyebrow">Free online calculator · Options trading</div>
 <h1>Implied Volatility Calculator</h1>
 <p>Enter an option's market premium and the model inputs; the calculator reverses Black-Scholes with bisection and reports the annualised implied volatility (IV). Results update instantly as you type.</p></header>
@@ -101,7 +101,7 @@ timate of price movement, expressed as one annualised percentage. Unlike histori
 <section class="panel"><h2>Method: inverting Black-Scholes by bisection</h2>
 <p>There is no closed-form formula for IV, so the calculator solves numerically. It defines f(σ) = Black-Scholes price(σ) − market premium, evaluates f at 0.01% and 500% volatility, and, when the premium lies between those bounds, bisects the interval 200 times — halving it each step until the model price matches the premium to several decimal places.</p>
 <h3>Worked example</h3>
-<p>With S = 100, K = 100, 30 days to expiry, r = 6% and a call premium of 3, the bisection converges to an IV of about 24.1% per year. Verify it on the <a href="/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> by entering that volatility: the theoretical price should reproduce your premium.</p></section>
+<p>With S = 100, K = 100, 30 days to expiry, r = 6% and a call premium of 3, the bisection converges to an IV of about 24.1% per year. Verify it on the <a href="/sw/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> by entering that volatility: the theoretical price should reproduce your premium.</p></section>
 
 <section class="panel"><h2>How was this calculation performed?</h2>
 <p>After every input change, the step list under the results table records your inputs, the year-fraction conversion, the model prices at the search bounds, and the converged volatility with a verification row. If no solution exists in the search range — for example, when the premium is below intrinsic value — the calculator says so instead of returning a misleading number.</p></section>
@@ -122,11 +122,11 @@ dent.</li>
 
 <section class="panel"><h2>Related calculators</h2>
 <ul>
-<li><a href="/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — price and Greeks at a given volatility.</li>
+<li><a href="/sw/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — price and Greeks at a given volatility.</li>
 <li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — the forward direction of this inversion.</li>
-<li><a href="/calculators/options-profit-calculator.html">Options Profit Calculator</a> — payoff and break-even.</li>
+<li><a href="/sw/calculators/options-profit-calculator.html">Options Profit Calculator</a> — payoff and break-even.</li>
 </ul></section>
-<p class="foot">Founded by <a href="/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
+<p class="foot">Founded by <a href="/sw/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/sw/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
 </main>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -162,5 +162,5 @@ $('iCalc').addEventListener('click',calc);
 $('iType').addEventListener('change',calc);
 calc();
 })();</script>
-<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
 </body></html>

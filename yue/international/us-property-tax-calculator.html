@@ -73,7 +73,7 @@ body{margin:0;background:#f5f7f9;color:#172638;font:16px/1.7 system-ui,sans-seri
 <link rel="alternate" hreflang="sd" href="https://friendlycalculator.in/sd/international/us-property-tax-calculator.html">
 </head>
 <body><main>
-<nav><a href="/">Home</a> / <a href="/us/">United States</a> / Property Tax</nav>
+<nav><a href="/yue/index.html">Home</a> / <a href="/yue/us/">United States</a> / Property Tax</nav>
 <header class="hero"><p>UNITED STATES · USD</p><h1>US Property Tax Calculator</h1><p>Estimate annual property tax from the assessed value, local tax rate and exemptions you enter.</p></header>
 <section class="panel"><h2>Estimate property tax</h2>
 <form id="propertyTaxForm" novalidate><div class="fields">
@@ -90,5 +90,5 @@ body{margin:0;background:#f5f7f9;color:#172638;font:16px/1.7 system-ui,sans-seri
 <script>
 (function(){const form=document.getElementById('propertyTaxForm'),out=document.getElementById('result'),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);form.addEventListener('submit',function(e){e.preventDefault();const market=Number(document.getElementById('marketValue').value),ratio=Number(document.getElementById('assessmentRatio').value),exemption=Number(document.getElementById('exemption').value),rate=Number(document.getElementById('taxRate').value);if(!Number.isFinite(market)||market<=0||!Number.isFinite(ratio)||ratio<0||ratio>100||!Number.isFinite(exemption)||exemption<0||!Number.isFinite(rate)||rate<0||rate>100){out.innerHTML='<p class="error">Enter a property value greater than zero, an assessment ratio from 0% to 100%, a non-negative exemption and a tax rate from 0% to 100%.</p>';return;}const assessed=market*ratio/100,taxable=Math.max(0,assessed-exemption),annual=taxable*rate/100;out.innerHTML='<h3>Estimated property tax</h3><p><strong>Annual tax: '+money(annual)+'</strong></p><p>Monthly equivalent: '+money(annual/12)+'</p><p>Assessed value: '+money(assessed)+'</p><p>Estimated taxable value: '+money(taxable)+'</p>';});})();
 </script>
-<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
 </body></html>

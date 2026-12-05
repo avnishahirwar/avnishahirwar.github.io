@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/add-days-to-date-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/add-days-to-date-calculator.html">
 </head><body><main class="fc-wrap">
-<nav aria-label="Breadcrumb"><a href="/hi/index.html">होम</a> / <a href="/calculator/site-directory.html">सभी कैलकुलेटर</a> / तारीख में दिन जोड़ने का कैलकुलेटर</nav>
+<nav aria-label="Breadcrumb"><a href="/hi/index.html">होम</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / तारीख में दिन जोड़ने का कैलकुलेटर</nav>
 <header class="fc-hero"><p class="fc-muted">तारीख और समय कैलकुलेटर</p><h1>तारीख में दिन जोड़ने का कैलकुलेटर</h1><p class="fc-muted">शुरुआती तारीख चुनें और दिनों की संख्या जोड़कर नई कैलेंडर तारीख निकालें।</p></header>
 <section class="fc-content" aria-labelledby="form-title"><h2 id="form-title">गणना के लिए जानकारी</h2><div class="fc-fields">
 <div class="fc-field"><label for="start-date">शुरुआती तारीख</label><input id="start-date" type="date" required></div>
@@ -36,4 +36,4 @@ const today=new Date(),localToday=new Date(today.getTime()-today.getTimezoneOffs
 function calculate(){const raw=dateInput.value,n=Number(daysInput.value);error.textContent='';result.textContent='—';if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)||!Number.isInteger(n)||n<0||n>365000){error.textContent="कृपया सही तारीख और 0 से 365,000 के बीच पूर्ण दिनों की संख्या दर्ज करें।";return;}const [y,m,d]=raw.split('-').map(Number),start=new Date(Date.UTC(y,m-1,d));if(start.getUTCFullYear()!==y||start.getUTCMonth()!==m-1||start.getUTCDate()!==d){error.textContent="कृपया सही तारीख और 0 से 365,000 के बीच पूर्ण दिनों की संख्या दर्ज करें।";return;}const target=new Date(Date.UTC(y,m-1,d+n));if(!Number.isFinite(target.getTime())){error.textContent="कृपया सही तारीख और 0 से 365,000 के बीच पूर्ण दिनों की संख्या दर्ज करें।";return;}result.textContent=new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'}).format(target);if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});}
 document.getElementById('calculate').addEventListener('click',calculate);document.getElementById('reset').addEventListener('click',()=>{dateInput.value=localToday;daysInput.value='30';error.textContent='';calculate();});dateInput.addEventListener('change',calculate);daysInput.addEventListener('input',calculate);calculate();
 })();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

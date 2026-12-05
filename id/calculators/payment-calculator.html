@@ -79,7 +79,7 @@
 <link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/calculators/payment-calculator.html">
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/id/index.html">Semua</a> / <a href="/calculator/site-directory.html">Semua kalkulator</a> / Kalkulator pembayaran</nav>
+<nav aria-label="Breadcrumb"><a href="/id/index.html">Semua</a> / <a href="/id/calculator/site-directory.html">Semua kalkulator</a> / Kalkulator pembayaran</nav>
 <header class="hero"><p class="muted">Kalkulator keuangan</p><h1>Kalkulator pembayaran</h1><p class="muted">Perkirakan cicilan berkala untuk pembelian yang dibiayai. Pilih frekuensi pembayaran dan tinjau jumlah pembiayaan, bunga, serta total pengeluaran.</p></header>
 <section class="panel" id="payment-tool"><h2>Hitung pembayaran</h2>
 <form id="paymentForm" novalidate><div class="fields">
@@ -103,4 +103,4 @@ const rate=apr/100/frequency,payment=rate===0?financed/n:financed*rate/(1-Math.p
 const rows=[["Pembayaran berkala",money(payment)],["Jumlah pembayaran",n.toLocaleString('id-ID')],["Jumlah pembiayaan",money(financed)],["Total pembayaran terjadwal",money(total)],["Perkiraan bunga",money(interest)],["Total pengeluaran termasuk uang muka",money(outlay)]];
 const table=document.createElement('table'),body=document.createElement('tbody');rows.forEach(([label,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;tr.append(th,td);body.appendChild(tr)});table.appendChild(body);out.replaceChildren(table);out.style.display='block';
 if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_name:'payment-calculator',calculator_page:location.pathname});});})();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

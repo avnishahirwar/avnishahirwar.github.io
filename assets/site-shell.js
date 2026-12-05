@@ -325,6 +325,49 @@ if(localeCodes.includes(locale)){
   }
 }
 
+// Locale-sticky chrome: keep shell-injected header/footer links inside the
+// active language so visitors never fall back to English while browsing.
+const codeSetLocal=new Set(localeCodes);
+const fcLocaleFirstSegment=href=>{const m=/^\/([^/?#]+)/.exec(href||'');return m?m[1]:'';};
+const fcLocaleDenied=href=>['calculator/admin.html','calculator/dashboard.html'].includes((href||'').replace(/^\//,''))||/^\/(assets|embed|api|config|data|schema|admin|cdn-cgi|\.well-known)\//.test(href||'');
+const fcLocalePrefixHref=href=>{
+  if(href==='/'||href==='/index.html')return '/'+effectiveLocale+'/index.html';
+  if(!/^\/[^/]/.test(href))return href;
+  if(codeSetLocal.has(fcLocaleFirstSegment(href)))return href;
+  if(fcLocaleDenied(href))return href;
+  return '/'+effectiveLocale+href;
+};
+if(effectiveLocale!=='en'){
+  document.querySelectorAll('.fc-global-header a[href], .fc-global-footer a[href]').forEach(link=>{
+    link.setAttribute('href',fcLocalePrefixHref(link.getAttribute('href')||''));
+  });
+  // Delegated safety net: any dynamically injected internal link (search
+  // results, related tools, launchers) is tried in the active language first;
+  // if no translation exists the original English href is used unchanged.
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const link=event.target&&event.target.closest?event.target.closest('a[href]'):null;
+    if(!link||!link.isConnected)return;
+    const raw=link.getAttribute('href')||'';
+    if(!raw.startsWith('/')||raw.startsWith('//'))return;
+    if(fcLocaleDenied(raw))return;
+    if(codeSetLocal.has(fcLocaleFirstSegment(raw)))return;
+    const qm=raw.match(/^([^?#]*)([?#].*)?$/);
+    const base=qm[1];
+    let target;
+    if(base==='/')target='/'+effectiveLocale+'/index.html';
+    else if(/\/$/.test(base))target='/'+effectiveLocale+base+'index.html';
+    else if(/\.html?$/.test(base))target='/'+effectiveLocale+base;
+    else return;
+    if(target===raw)return;
+    event.preventDefault();
+    fetch(target,{method:'GET',cache:'no-store',credentials:'same-origin'}).then(response=>{
+      if(response.ok){response.body&&response.body.cancel();location.href=target+(qm[2]||'');return;}
+      response.body&&response.body.cancel();location.href=raw;
+    }).catch(()=>{location.href=raw;});
+  },true);
+}
+
 const r='/calculator/';
 // The admin route is owner-only. Never expose it through the public shared shell.
 const isAdminRouteLink=link=>{
@@ -468,6 +511,19 @@ const localeHome={en:'/',zh:'/zh/index.html',hi:'/hi/index.html',es:'/es/index.h
 // A saved visitor choice wins; otherwise use the browser's supported language.
 // Only the root entry point auto-selects a language; explicit page routes remain authoritative.
 if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash);
+// Sticky language on inner English pages: a manually saved choice redirects to
+// the same page's published translation when it exists (fetch-verified; the
+// explicit "English" option and locale routes are never overridden).
+try{
+  if(p!=='/'&&currentLocale==='en'&&savedUiLocale&&savedUiLocale!=='en'&&localeHome[savedUiLocale]&&!sessionStorage.getItem('fc-language-redirected')){
+    const stickyBase=p==='/index.html'?'/':p;
+    const stickyTarget='/'+savedUiLocale+stickyBase+(stickyBase.endsWith('/')?'index.html':'');
+    fetch(stickyTarget,{method:'GET',cache:'no-store',credentials:'same-origin'}).then(response=>{
+      if(response.ok){response.body&&response.body.cancel();sessionStorage.setItem('fc-language-redirected','1');location.replace(stickyTarget+location.search+location.hash);return;}
+      response.body&&response.body.cancel();
+    }).catch(()=>{});
+  }
+}catch(_){}
 
 const chrome={
 de:{home:'Startseite',login:'Anmelden',all:'Verzeichnis (Englisch)',search:'Rechner suchen',finance:'Finanzen',tax:'Steuern (Englisch)',business:'Business-Tools (Englisch)',global:'Globale Rechner (Englisch)',everyday:'Alltag (Englisch)',blog:'Blog (Englisch)',embed:'Einbetten',forBusiness:'Für Unternehmen',api:'API',plans:'Tarife',about:'Über uns',contact:'Kontakt',admin:'Admin',language:'Sprache',choose:'Website-Sprache auswählen',change:'Sprache ändern',footer:['Startseite','Finanzen','Steuern','Business','Alltag','Für Unternehmen','API','Tarife','Premium-Warteliste','Über uns','Methodik','Datenschutz','Nutzungsbedingungen','Haftungsausschluss','Kontakt']},
@@ -816,7 +872,7 @@ const buildLocaleTarget=next=>{
   // Preserve the current page path when an equivalent translation exists.
   // Special English/Hindi pages use their established route aliases.
   // Locale-specific route aliases are not assumed; test the equivalent URL below.
-  const normalizedPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+  const normalizedPath=currentLocale==='en'?p:p.replace(new RegExp('^\\/(?:'+localeCodes.join('|')+')(?=\\/)'),'');
   if(next==='en')return normalizedPath==='/index.html'?'/':normalizedPath;
   if(normalizedPath==='/'||normalizedPath==='/index.html')return localeHome[next];
   return '/'+next+(normalizedPath.startsWith('/')?normalizedPath:'/'+normalizedPath);
@@ -829,7 +885,7 @@ if(languageSelect){
     try{localStorage.setItem('fc-language-preference',next);localStorage.setItem('fc-language-source','manual');document.cookie='fc-language-preference='+encodeURIComponent(next)+'; Max-Age=31536000; Path=/; SameSite=Lax'}catch(_){}
     if(next===currentLocale)return;
     const target=buildLocaleTarget(next);
-    const englishPath=currentLocale==='en'?p:p.replace(/^\/(?:hi|de|es|fr|pt|ar|id|bn|ta|ja|ru|mr|vi|te|gu|kn)(?=\/)/,'');
+    const englishPath=currentLocale==='en'?p:p.replace(new RegExp('^\\/(?:'+localeCodes.join('|')+')(?=\\/)'),'');
     // Use GET for static hosts/CDNs that do not implement HEAD consistently.
     // Cancel the body as soon as headers arrive to avoid downloading the full page twice.
     const fallbackToEnglishPage=()=>{

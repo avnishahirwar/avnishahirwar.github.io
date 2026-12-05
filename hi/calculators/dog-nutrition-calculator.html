@@ -34,7 +34,7 @@
 </head>
 <body>
 <main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/hi/calculator/site-directory.html">All Calculators</a> / Dog Nutrition Calculator</nav>
+<nav aria-label="Breadcrumb"><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All Calculators</a> / Dog Nutrition Calculator</nav>
 <header class="hero"><p class="eyebrow">BIOLOGY · EVIDENCE-GUIDED TOOL</p><h1>Dog Nutrition Calculator</h1><p>Estimate resting energy needs and an approximate daily calorie range for a healthy adult dog. This does not assess diet quality or replace an individualized veterinary plan.</p></header>
 <section class="panel"><h2>Enter values</h2><form id="biology-form" class="fields" data-biology-form="dog-nutrition"><label for="weightKg">Body weight <span>(kg; use veterinarian-assessed target weight for weight management)</span></label><input id="weightKg" name="weightKg" type="number" min="0.1" max="150" step="0.1" required><label for="status">Adult category</label><select id="status" name="status"><option value="neutered">Neutered adult (factor 1.4–1.6)</option><option value="intact">Intact adult (factor 1.6–1.8)</option><option value="inactive">Inactive or obesity-prone adult (factor 1.0–1.2)</option><option value="weightLoss">Weight-management starting estimate (factor 1.0)</option></select><label for="foodKcalPer100g">Food energy density <span>(optional; kcal per 100 g from package label)</span></label><input id="foodKcalPer100g" name="foodKcalPer100g" type="number" min="1" max="10000" step="1"></form><button type="submit" form="biology-form">Calculate</button><div id="biology-output" class="out" aria-live="polite" hidden></div></section>
 <section class="content"><h2>How the calculation works</h2><p>RER = 70 × body weight (kg)^0.75. Estimated maintenance energy = RER × selected AAHA adult factor (range varies by category).</p><p>AAHA provides the RER formula and adult multipliers. Ohio State emphasizes these are crude starting estimates and individual calorie needs vary.</p></section>
@@ -45,5 +45,5 @@
 <li><a href="https://vmc.vet.osu.edu/services/companion-animal-nutrition-support-service" target="_blank" rel="noopener noreferrer">Companion Animal Nutrition Support Service — The Ohio State University Veterinary Medical Center</a></li>
 <li><a href="https://wsava.org/wp-content/uploads/2020/07/Calorie-Needs-for-Healthy-Adult-Dogs-updated-July-2020.pdf" target="_blank" rel="noopener noreferrer">Calorie Ranges for an Average Healthy Adult Dog — WSAVA</a></li></ul><p>Friendly Calculator publishes its <a href="/hi/calculator/methodology.html">calculation methodology</a>. This page is educational and does not replace professional advice.</p></section>
 </main>
-<script src="/assets/biology-calculators.js" defer></script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script src="/assets/biology-calculators.js" defer></script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
 </body></html>

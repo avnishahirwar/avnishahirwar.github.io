@@ -79,7 +79,7 @@
 <link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/calculators/payment-calculator.html">
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/es/index.html">Todas</a> / <a href="/calculator/site-directory.html">Todas las calculadoras</a> / Calculadora de pagos</nav>
+<nav aria-label="Breadcrumb"><a href="/es/index.html">Todas</a> / <a href="/es/calculator/site-directory.html">Todas las calculadoras</a> / Calculadora de pagos</nav>
 <header class="hero"><p class="muted">Calculadora financiera</p><h1>Calculadora de pagos</h1><p class="muted">Estima una cuota periódica para una compra financiada. Elige la frecuencia de pago y consulta el importe financiado, los intereses y el desembolso total.</p></header>
 <section class="panel" id="payment-tool"><h2>Calcular el pago</h2>
 <form id="paymentForm" novalidate><div class="fields">
@@ -103,4 +103,4 @@ const rate=apr/100/frequency,payment=rate===0?financed/n:financed*rate/(1-Math.p
 const rows=[["Cuota periódica",money(payment)],["Número de pagos",n.toLocaleString('es-IN')],["Importe financiado",money(financed)],["Total de pagos programados",money(total)],["Intereses estimados",money(interest)],["Desembolso total incluido el pago inicial",money(outlay)]];
 const table=document.createElement('table'),body=document.createElement('tbody');rows.forEach(([label,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;tr.append(th,td);body.appendChild(tr)});table.appendChild(body);out.replaceChildren(table);out.style.display='block';
 if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_name:'payment-calculator',calculator_page:location.pathname});});})();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

@@ -15,7 +15,7 @@
 
 
 </head><body><main class="fc-wrap">
-<nav aria-label="Breadcrumb"><a href="/id/index.html">Beranda</a> / <a href="/calculator/site-directory.html">Semua kalkulator</a> / Kalkulator tambah hari ke tanggal</nav>
+<nav aria-label="Breadcrumb"><a href="/id/index.html">Beranda</a> / <a href="/id/calculator/site-directory.html">Semua kalkulator</a> / Kalkulator tambah hari ke tanggal</nav>
 <header class="fc-hero"><p class="fc-muted">Kalkulator tanggal dan waktu</p><h1>Kalkulator tambah hari ke tanggal</h1><p class="fc-muted">Pilih tanggal awal dan tambahkan jumlah hari untuk mendapatkan tanggal kalender yang baru.</p></header>
 <section class="fc-content" aria-labelledby="form-title"><h2 id="form-title">Data perhitungan</h2><div class="fc-fields">
 <div class="fc-field"><label for="start-date">Tanggal awal</label><input id="start-date" type="date" required></div>
@@ -31,4 +31,4 @@ const today=new Date(),localToday=new Date(today.getTime()-today.getTimezoneOffs
 function calculate(){const raw=dateInput.value,n=Number(daysInput.value);error.textContent='';result.textContent='—';if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)||!Number.isInteger(n)||n<0||n>365000){error.textContent="Masukkan tanggal yang valid dan bilangan bulat antara 0 hingga 365.000 hari.";return;}const [y,m,d]=raw.split('-').map(Number),start=new Date(Date.UTC(y,m-1,d));if(start.getUTCFullYear()!==y||start.getUTCMonth()!==m-1||start.getUTCDate()!==d){error.textContent="Masukkan tanggal yang valid dan bilangan bulat antara 0 hingga 365.000 hari.";return;}const target=new Date(Date.UTC(y,m-1,d+n));if(!Number.isFinite(target.getTime())){error.textContent="Masukkan tanggal yang valid dan bilangan bulat antara 0 hingga 365.000 hari.";return;}result.textContent=new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'}).format(target);if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});}
 document.getElementById('calculate').addEventListener('click',calculate);document.getElementById('reset').addEventListener('click',()=>{dateInput.value=localToday;daysInput.value='30';error.textContent='';calculate();});dateInput.addEventListener('change',calculate);daysInput.addEventListener('input',calculate);calculate();
 })();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

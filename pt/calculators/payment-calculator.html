@@ -79,7 +79,7 @@
 <link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/calculators/payment-calculator.html">
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/pt/index.html">Todas</a> / <a href="/calculator/site-directory.html">Todas as calculadoras</a> / Calculadora de pagamentos</nav>
+<nav aria-label="Breadcrumb"><a href="/pt/index.html">Todas</a> / <a href="/pt/calculator/site-directory.html">Todas as calculadoras</a> / Calculadora de pagamentos</nav>
 <header class="hero"><p class="muted">Calculadora financeira</p><h1>Calculadora de pagamentos</h1><p class="muted">Estime uma parcela regular para uma compra financiada. Escolha a frequência e veja o valor financiado, os juros e o desembolso total.</p></header>
 <section class="panel" id="payment-tool"><h2>Calcular pagamento</h2>
 <form id="paymentForm" novalidate><div class="fields">
@@ -103,4 +103,4 @@ const rate=apr/100/frequency,payment=rate===0?financed/n:financed*rate/(1-Math.p
 const rows=[["Parcela regular",money(payment)],["Número de pagamentos",n.toLocaleString('pt-IN')],["Valor financiado",money(financed)],["Total de pagamentos previstos",money(total)],["Juros estimados",money(interest)],["Desembolso total incluindo a entrada",money(outlay)]];
 const table=document.createElement('table'),body=document.createElement('tbody');rows.forEach(([label,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;tr.append(th,td);body.appendChild(tr)});table.appendChild(body);out.replaceChildren(table);out.style.display='block';
 if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_name:'payment-calculator',calculator_page:location.pathname});});})();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

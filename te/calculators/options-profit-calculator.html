@@ -74,7 +74,7 @@
 <link rel="alternate" hreflang="sd" href="https://friendlycalculator.in/sd/calculators/options-profit-calculator.html">
 </head><body>
 <main class="wrap">
-<nav class="foot"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Options Profit Calculator</nav>
+<nav class="foot"><a href="/te/index.html">Home</a> / <a href="/te/calculator/site-directory.html">All calculators</a> / Options Profit Calculator</nav>
 <header class="hero"><div class="eyebrow">Free online calculator · Options trading</div>
 <h1>Options Profit Calculator</h1>
 <p>Work out the gross profit or loss of a call or put position — bought or sold — using the strike, premium, quantity and where the underlying ends up. Results update instantly as you type.</p></header>
@@ -108,7 +108,7 @@ Break-even: call = K + premium · put = K − premium
 <p>You buy one call with strike 100 for a premium of 3. At expiry the underlying closes at 105. Intrinsic value = max(105 − 100, 0) = 5, so P&L = (5 − 3) × 1 = +2 per unit. The break-even is 103. If instead the underlying closes at 98, the call expires worthless and you lose the full premium of 3 per unit. A short call with the same numbers has P&L = −2 per unit and maximum profit equal to the 3 received.</p></section>
 
 <section class="panel"><h2>How was this calculation performed?</h2>
-<p>After every input change, the step list under the results table shows your exact numbers: the intrinsic-value formula used, the per-unit arithmetic, the quantity multiplication, and the break-even derivation. Brokerage, STT, exchange charges and taxes are deliberately excluded so the arithmetic stays verifiable; add them separately with the <a href="/calculators/brokerage-calculator.html">Brokerage Calculator</a>.</p></section>
+<p>After every input change, the step list under the results table shows your exact numbers: the intrinsic-value formula used, the per-unit arithmetic, the quantity multiplication, and the break-even derivation. Brokerage, STT, exchange charges and taxes are deliberately excluded so the arithmetic stays verifiable; add them separately with the <a href="/te/calculators/brokerage-calculator.html">Brokerage Calculator</a>.</p></section>
 
 <section class="panel"><h2>Assumptions and limitations</h2>
 <ul><li>Payoff math assumes European-style settlement at expiry; before expiry, market prices also contain time value, which is why the optional exit premium input exists.</li>
@@ -124,12 +124,12 @@ Break-even: call = K + premium · put = K − premium
 
 <section class="panel"><h2>Related calculators</h2>
 <ul>
-<li><a href="/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — delta, gamma, theta, vega and rho before expiry.</li>
+<li><a href="/te/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — delta, gamma, theta, vega and rho before expiry.</li>
 <li><a href="/calculators/call-option-calculator.html">Call Option Calculator</a> — long-call payoff detail.</li>
 <li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — theoretical option price.</li>
-<li><a href="/calculators/brokerage-calculator.html">Brokerage Calculator</a> — all-in trade costs.</li>
+<li><a href="/te/calculators/brokerage-calculator.html">Brokerage Calculator</a> — all-in trade costs.</li>
 </ul></section>
-<p class="foot">Founded by <a href="/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
+<p class="foot">Founded by <a href="/te/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/te/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
 </main>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -167,5 +167,5 @@ $('pCalc').addEventListener('click',calc);
 $('pSide').addEventListener('change',calc);$('pType').addEventListener('change',calc);
 calc();
 })();</script>
-<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
 </body></html>

@@ -83,7 +83,7 @@
 <link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/payment-calculator.html">
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/hi/index.html">सभी</a> / <a href="/calculator/site-directory.html">सभी कैलकुलेटर</a> / भुगतान कैलकुलेटर</nav>
+<nav aria-label="Breadcrumb"><a href="/hi/index.html">सभी</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / भुगतान कैलकुलेटर</nav>
 <header class="hero"><p class="muted">वित्त कैलकुलेटर</p><h1>भुगतान कैलकुलेटर</h1><p class="muted">किसी वित्तपोषित खरीद के लिए नियमित किस्त का अनुमान लगाएँ। भुगतान की आवृत्ति चुनें और वित्तपोषित राशि, ब्याज तथा कुल भुगतान देखें।</p></header>
 <section class="panel" id="payment-tool"><h2>भुगतान की गणना करें</h2>
 <form id="paymentForm" novalidate><div class="fields">
@@ -107,4 +107,4 @@ const rate=apr/100/frequency,payment=rate===0?financed/n:financed*rate/(1-Math.p
 const rows=[["नियमित किस्त",money(payment)],["किस्तों की संख्या",n.toLocaleString('hi-IN')],["वित्तपोषित राशि",money(financed)],["कुल निर्धारित भुगतान",money(total)],["अनुमानित ब्याज",money(interest)],["डाउन पेमेंट सहित कुल खर्च",money(outlay)]];
 const table=document.createElement('table'),body=document.createElement('tbody');rows.forEach(([label,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;tr.append(th,td);body.appendChild(tr)});table.appendChild(body);out.replaceChildren(table);out.style.display='block';
 if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_name:'payment-calculator',calculator_page:location.pathname});});})();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

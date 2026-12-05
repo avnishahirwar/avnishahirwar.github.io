@@ -15,7 +15,7 @@
 
 
 </head><body><main class="fc-wrap">
-<nav aria-label="Breadcrumb"><a href="/bn/index.html">হোম</a> / <a href="/calculator/site-directory.html">সব ক্যালকুলেটর</a> / তারিখে দিন যোগ করার ক্যালকুলেটর</nav>
+<nav aria-label="Breadcrumb"><a href="/bn/index.html">হোম</a> / <a href="/bn/calculator/site-directory.html">সব ক্যালকুলেটর</a> / তারিখে দিন যোগ করার ক্যালকুলেটর</nav>
 <header class="fc-hero"><p class="fc-muted">তারিখ ও সময় ক্যালকুলেটর</p><h1>তারিখে দিন যোগ করার ক্যালকুলেটর</h1><p class="fc-muted">শুরুর তারিখ বেছে নিন এবং দিন যোগ করে নতুন ক্যালেন্ডার তারিখ বের করুন।</p></header>
 <section class="fc-content" aria-labelledby="form-title"><h2 id="form-title">হিসাবের তথ্য</h2><div class="fc-fields">
 <div class="fc-field"><label for="start-date">শুরুর তারিখ</label><input id="start-date" type="date" required></div>
@@ -31,4 +31,4 @@ const today=new Date(),localToday=new Date(today.getTime()-today.getTimezoneOffs
 function calculate(){const raw=dateInput.value,n=Number(daysInput.value);error.textContent='';result.textContent='—';if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)||!Number.isInteger(n)||n<0||n>365000){error.textContent="সঠিক তারিখ এবং ০ থেকে ৩৬৫,০০০-এর মধ্যে পূর্ণসংখ্যা দিন লিখুন।";return;}const [y,m,d]=raw.split('-').map(Number),start=new Date(Date.UTC(y,m-1,d));if(start.getUTCFullYear()!==y||start.getUTCMonth()!==m-1||start.getUTCDate()!==d){error.textContent="সঠিক তারিখ এবং ০ থেকে ৩৬৫,০০০-এর মধ্যে পূর্ণসংখ্যা দিন লিখুন।";return;}const target=new Date(Date.UTC(y,m-1,d+n));if(!Number.isFinite(target.getTime())){error.textContent="সঠিক তারিখ এবং ০ থেকে ৩৬৫,০০০-এর মধ্যে পূর্ণসংখ্যা দিন লিখুন।";return;}result.textContent=new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'}).format(target);if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});}
 document.getElementById('calculate').addEventListener('click',calculate);document.getElementById('reset').addEventListener('click',()=>{dateInput.value=localToday;daysInput.value='30';error.textContent='';calculate();});dateInput.addEventListener('change',calculate);daysInput.addEventListener('input',calculate);calculate();
 })();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>

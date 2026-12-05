@@ -31,7 +31,7 @@
 <link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/trig-calculator.html">
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/hi/calculator/site-directory.html">All Calculators</a> / Trigonometry Calculator</nav>
+<nav aria-label="Breadcrumb"><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All Calculators</a> / Trigonometry Calculator</nav>
 <header class="hero"><p class="muted">MATHEMATICS · TRIGONOMETRY</p><h1>Trigonometry Calculator</h1><p class="muted">Calculate the six trigonometric functions for an angle, switch between degrees and radians, and solve the sides of a right triangle from its hypotenuse and one acute angle.</p></header>
 <section class="panel" aria-labelledby="functions-heading"><h2 id="functions-heading">Trigonometric functions</h2><div class="fields">
 <label class="field" for="angle">Angle<input id="angle" type="number" step="any" value="30"></label>
@@ -66,5 +66,5 @@ function calculate(){const raw=Number($('angle').value),unit=$('unit').value,p=N
 function solve(){const h=Number($('hypotenuse').value),a=Number($('triangle-angle').value);if($('hypotenuse').value.trim()===''||!finite(h)||h<=0||$('triangle-angle').value.trim()===''||!finite(a)||a<=0||a>=90){$('triangle-status').textContent='Enter a positive hypotenuse and an angle greater than 0° and less than 90°.';return;}const r=a*Math.PI/180;const o=h*Math.sin(r),adj=h*Math.cos(r);$('opposite').textContent=fmt(o,6);$('adjacent').textContent=fmt(adj,6);$('other-angle').textContent=fmt(90-a,6)+'°';$('triangle-status').textContent='Solved using SOH–CAH–TOA. Side lengths are in the same unit as the hypotenuse.';if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'solve_triangle'});}
 $('calculate').addEventListener('click',calculate);$('solve-triangle').addEventListener('click',solve);['angle','unit','precision'].forEach(id=>$(id).addEventListener('change',calculate));['hypotenuse','triangle-angle'].forEach(id=>$(id).addEventListener('change',solve));calculate();solve();})();
 </script>
-<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
 </body></html>

@@ -79,7 +79,7 @@
 <link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/calculators/payment-calculator.html">
 </head>
 <body><main class="wrap">
-<nav aria-label="Breadcrumb"><a href="/bn/index.html">সব</a> / <a href="/calculator/site-directory.html">সব ক্যালকুলেটর</a> / পেমেন্ট ক্যালকুলেটর</nav>
+<nav aria-label="Breadcrumb"><a href="/bn/index.html">সব</a> / <a href="/bn/calculator/site-directory.html">সব ক্যালকুলেটর</a> / পেমেন্ট ক্যালকুলেটর</nav>
 <header class="hero"><p class="muted">আর্থিক ক্যালকুলেটর</p><h1>পেমেন্ট ক্যালকুলেটর</h1><p class="muted">অর্থায়িত কেনাকাটার নিয়মিত কিস্তি অনুমান করুন। পেমেন্টের বিরতি বেছে নিয়ে অর্থায়িত পরিমাণ, সুদ ও মোট ব্যয় দেখুন।</p></header>
 <section class="panel" id="payment-tool"><h2>পেমেন্ট হিসাব করুন</h2>
 <form id="paymentForm" novalidate><div class="fields">
@@ -103,4 +103,4 @@ const rate=apr/100/frequency,payment=rate===0?financed/n:financed*rate/(1-Math.p
 const rows=[["নিয়মিত কিস্তি",money(payment)],["পেমেন্টের সংখ্যা",n.toLocaleString('bn-IN')],["অর্থায়িত পরিমাণ",money(financed)],["মোট নির্ধারিত পেমেন্ট",money(total)],["আনুমানিক সুদ",money(interest)],["প্রাথমিক জমাসহ মোট ব্যয়",money(outlay)]];
 const table=document.createElement('table'),body=document.createElement('tbody');rows.forEach(([label,value])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;tr.append(th,td);body.appendChild(tr)});table.appendChild(body);out.replaceChildren(table);out.style.display='block';
 if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_name:'payment-calculator',calculator_page:location.pathname});});})();
-</script><script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script></body></html>
