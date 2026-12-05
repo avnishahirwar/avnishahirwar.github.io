@@ -6,7 +6,10 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const localeSitemapFiles = fs.readdirSync(root).filter(file => /^sitemap-(?!en$)[a-z]{2,3}\.xml$/.test(file));
+const sitemap = ['sitemap.xml', 'sitemap-architecture.xml', ...localeSitemapFiles]
+  .filter(file => fs.existsSync(path.join(root, file)))
+  .map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
@@ -379,7 +382,7 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);\n  assert.ok(fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8').includes('https://friendlycalculator.in/hi/index.html'));
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
@@ -1577,7 +1580,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose a concise set of 17 popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
@@ -2164,8 +2167,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
@@ -2559,19 +2562,14 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('shared GTM analytics is production-host-only and does not load the retired direct GA4 property', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(location\.hostname\.toLowerCase\(\)\)/);
+  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.match(shell, /GTM-MGJQH4DB/);
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.doesNotMatch(html, /G-QVWQSEDRGL/, name + ' must not load the retired direct GA4 property');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
-});
+});;
