@@ -34,11 +34,13 @@ jobs:
           echo "::add-mask::$ACCESS_TOKEN"
           npx --yes firebase-tools@latest hosting:channel:delete "pr-${{ github.event.pull_request.number }}" --project friendlycalculatorin --force
           npx --yes firebase-tools@latest hosting:channel:create "pr-${{ github.event.pull_request.number }}" --project friendlycalculatorin
-          curl --fail-with-body --silent --show-error \
+          CHANNEL_JSON="$(curl --fail-with-body --silent --show-error \
             -X PATCH "https://firebasehosting.googleapis.com/v1beta1/sites/friendlycalculatorin/channels/pr-${{ github.event.pull_request.number }}?updateMask=retainedReleaseCount" \
             -H "Authorization: Bearer $ACCESS_TOKEN" \
             -H "Content-Type: application/json" \
-            --data-binary '{"name":"sites/friendlycalculatorin/channels/pr-${{ github.event.pull_request.number }}","retainedReleaseCount":1}'
+            --data-binary '{"name":"sites/friendlycalculatorin/channels/pr-${{ github.event.pull_request.number }}","retainedReleaseCount":1}')"
+          printf '%s\n' "$CHANNEL_JSON"
+          echo "$CHANNEL_JSON" | jq -e '.retainedReleaseCount == 1' >/dev/null
 
       - name: Deploy isolated Firebase preview channel
         uses: FirebaseExtended/action-hosting-deploy@v0.10.0
