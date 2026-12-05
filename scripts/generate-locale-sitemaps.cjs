@@ -167,7 +167,7 @@ function build() {
   // locale index for existing submissions, but list its URL-set children
   // directly in the root index.
   const localeSitemapFiles = [...outputs.keys()]
-    .filter(file => /^sitemap-[a-z]{2,3}\\.xml$/.test(file))
+    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file))
     .sort();
   const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
   const topLevelFiles = [
@@ -189,7 +189,7 @@ function main() {
       }
     }
     const topIndex = outputs.get('sitemap-index.xml');
-    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\\.xml$/.test(file)).sort();
+    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file)).sort();
     const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
     const expectedTopLevelFiles = [
       'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
