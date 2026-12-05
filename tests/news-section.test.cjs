@@ -297,3 +297,19 @@ test('Global factory activity article links to the regional Reuters reports behi
   assert.ok(article.includes('Read the euro-area report'));
   assert.ok(article.includes('Read the US report'));
 });
+
+test('Official updates page provides accessible client-side search and region/topic filters', () => {
+  const html = readArticle('official-updates.html');
+  const script = readArticle('official-updates.js');
+  for (const id of ['news-search', 'news-region', 'news-topic', 'news-reset', 'news-results']) {
+    assert.ok(html.includes('id="' + id + '"'), 'Official updates must expose ' + id);
+  }
+  assert.ok(html.includes('aria-live="polite"'));
+  assert.ok(html.includes('/news/official-updates.js?v=1'));
+  assert.ok(script.includes("addEventListener('input',apply)"));
+  assert.ok(script.includes("addEventListener('change',apply)"));
+  assert.ok(script.includes("addEventListener('click'"));
+  assert.ok(script.includes('Showing '+shown+' of '+records.length+' updates'));
+  assert.ok(script.includes("item.region===r"));
+  assert.ok(script.includes("item.category===t"));
+});
