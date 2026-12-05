@@ -701,6 +701,28 @@ footerPaths.splice(2,0,'/calculator/editorial-policy.html');
 footerPaths.splice(8,0,'/developers/');
 footerLabelSet.push('News');
 footerPaths.push('/news/');
+const googleFavoritesHref='https://www.google.com/preferences/favorites?q=https://friendlycalculator.in';
+const googleFavoritesLabel=({
+  en:'Add Friendly Calculator to Google Favorites',
+  hi:'Friendly Calculator को Google Favorites में जोड़ें',
+  es:'Añadir Friendly Calculator a Favoritos de Google',
+  fr:'Ajouter Friendly Calculator aux favoris Google',
+  pt:'Adicionar Friendly Calculator aos Favoritos do Google',
+  ar:'أضف Friendly Calculator إلى مفضلات Google',
+  id:'Tambahkan Friendly Calculator ke Favorit Google',
+  bn:'Friendly Calculator-কে Google Favorites-এ যোগ করুন',
+  ta:'Friendly Calculator-ஐ Google Favorites-ல் சேர்க்கவும்',
+  mr:'Friendly Calculator ला Google Favorites मध्ये जोडा',
+  vi:'Thêm Friendly Calculator vào mục Yêu thích của Google',
+  te:'Friendly Calculatorని Google Favoritesలో చేర్చండి',
+  zh:'将 Friendly Calculator 添加到 Google 收藏夹',
+  ur:'Friendly Calculator کو Google Favorites میں شامل کریں',
+  tr:'Friendly Calculator’ı Google Favoriler’e ekle',
+  it:'Aggiungi Friendly Calculator ai Preferiti di Google',
+  ko:'Friendly Calculator를 Google 즐겨찾기에 추가'
+}[currentLocale]||'Add Friendly Calculator to Google Favorites');
+footerLabelSet.push(googleFavoritesLabel);
+footerPaths.push(googleFavoritesHref);
 const footerLinks=footerLabelSet.map((label,index)=>[label,footerPaths[index]]);
 if(footerLinks.length!==footerPaths.length)throw new Error('Footer labels and destinations must stay aligned.');
 const f=document.createElement('footer');f.className='fc-global-footer';

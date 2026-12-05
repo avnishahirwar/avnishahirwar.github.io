@@ -2246,6 +2246,14 @@ test('English homepage always renders the shared footer and Sitemap link', () =>
   assert.ok(sitemap.includes('id="sitemap-title"'));
 });
 
+test('shared footer exposes the Google Favorites deeplink with localized labels', () => {
+  const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  assert.ok(script.includes("const googleFavoritesHref='https://www.google.com/preferences/favorites?q=https://friendlycalculator.in'"));
+  assert.ok(script.includes("en:'Add Friendly Calculator to Google Favorites'"));
+  assert.ok(script.includes("hi:'Friendly Calculator को Google Favorites में जोड़ें'"));
+  assert.ok(script.includes('footerLabelSet.push(googleFavoritesLabel)') && script.includes('footerPaths.push(googleFavoritesHref)'));
+});
+
 
 test('shared header and footer fail-safe normalizes legacy navigation and nested footers', () => {
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
