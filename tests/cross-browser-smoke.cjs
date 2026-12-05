@@ -1,6 +1,9 @@
 'use strict';
 
-const { chromium, firefox, webkit } = require('playwright');
+// Sandbox/CI may provide playwright-core without the full playwright package.
+const { chromium, firefox, webkit } = (() => {
+  try { return require('playwright'); } catch (_) { return require('playwright-core'); }
+})();
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const origin = process.env.FC_SITE_ORIGIN || 'https://friendlycalculator.in';
@@ -210,7 +213,12 @@ async function checkPage(browser, url, label, viewport) {
         if (!cdpReady) throw new Error('Opera did not expose its Chrome DevTools Protocol endpoint');
         browser = await chromium.connectOverCDP('http://127.0.0.1:9222');
       } else {
-        browser = await engine.launch({ headless: true, ...launchOptions });
+        const executablePath = process.env.FC_EXECUTABLE_PATH;
+        browser = await engine.launch({
+          headless: true,
+          ...launchOptions,
+          ...(executablePath ? { executablePath } : {})
+        });
       }
       for (const viewport of [{ width: 1440, height: 900 }, { width: 1365, height: 900 }, { width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 390, height: 844 }, { width: 375, height: 812 }, { width: 320, height: 720 }]) {
         const dims = await checkPage(browser, '/', name + ' homepage ' + viewport.width, viewport);

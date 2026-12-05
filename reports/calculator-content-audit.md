@@ -1,6 +1,6 @@
 # Calculator content audit
 
-Generated 2026-12-03T01:12:37.643Z. English calculator pages checked: **4073**.
+Generated 2026-12-04T06:30:25.911Z. English calculator pages checked: **4074**.
 
 ## Result
 
@@ -248,7 +248,7 @@ The 300-word list is intentionally not made indexable by this audit. Thin pages 
 - brokerage-calculator.html: 249 words; noindex
 - btu-to-tons-converter.html: 189 words; noindex
 - buck-converter-calculator.html: 237 words; noindex
-- budget-calculator.html: 185 words; noindex
+- budget-calculator.html: 211 words; noindex
 - budget-split-payday-calculator.html: 218 words; noindex
 - buffer-capacity-calculator.html: 242 words; noindex
 - buffer-ph-calculator.html: 268 words; noindex
