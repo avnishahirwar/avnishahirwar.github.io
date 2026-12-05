@@ -1289,8 +1289,11 @@ test('hours-to-minutes page includes an unambiguous worked example and payroll l
   assert.match(page, /does not calculate overtime/);
 });
 
-test('Bengali and Tamil concrete calculators preserve the published material-estimate formula', () => {
+test('Bengali and Tamil concrete calculators preserve the material-estimate formula while remaining noindex', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
+    const route = '/' + locale + '/calculators/concrete-calculator.html';
     const html = fs.readFileSync(path.join(root, locale, 'calculators/concrete-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
     for (const id of ['length', 'width', 'thickness', 'cement', 'sand', 'aggregate', 'calc-form', 'result']) {
@@ -1300,16 +1303,19 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /dry=wet\*1\.54/);
     assert.match(html, /cv=dry\*c\/sum/);
     assert.match(html, /cv\*1440\/50/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
-    const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
-    assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+    assert.ok(!urls.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes(route));
   }
-  const english = fs.readFileSync(path.join(root, 'calculators/concrete-calculator.html'), 'utf8');
-  assert.match(english, /hreflang="bn"/);
-  assert.match(english, /hreflang="ta"/);
+  for (const locale of ['en', 'hi']) {
+    const file = path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'concrete-calculator.html');
+    const html = fs.readFileSync(file, 'utf8');
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+  }
 });
 test('working-days page documents inclusive dates, weekends, custom holidays and range limit', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/working-days-calculator.html'), 'utf8');
@@ -1445,35 +1451,36 @@ test('display settings provide only Normal Mode and Dark Mode', () => {
 });
 
 
-test('Bengali and Tamil Bigha calculator pages are fully localized and cross-linked', () => {
+test('Bengali and Tamil Bigha pages preserve the local conversion formula while awaiting indexable content review', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
-    const pagePath = path.join(root, locale, 'calculators', 'bigha-to-sq-ft-calculator.html');
-    const html = fs.readFileSync(pagePath, 'utf8');
+    const route = '/' + locale + '/calculators/bigha-to-sq-ft-calculator.html';
+    const html = fs.readFileSync(path.join(root, locale, 'calculators/bigha-to-sq-ft-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
     assert.match(html, /id="bighaForm"/);
     assert.match(html, /id="factor"/);
     assert.match(html, /0\.09290304/);
     assert.match(html, /43,560/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /aria-live="polite"/);
-    const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
-    assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+    assert.ok(!urls.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes(route));
   }
-  for (const locale of ['en', 'hi']) {
-    const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-  }
+  const english = fs.readFileSync(path.join(root, 'calculators/bigha-to-sq-ft-calculator.html'), 'utf8');
+  assert.match(english, /name="robots" content="noindex,follow/);
+  assert.doesNotMatch(english, /hreflang=/);
+  const hindi = fs.readFileSync(path.join(root, 'hi/calculators/bigha-to-sq-ft-calculator.html'), 'utf8');
+  assert.match(hindi, /name="robots" content="index,follow/);
+  assert.match(hindi, /hreflang="hi"/);
 });
-
-
-test('Bengali and Tamil aspect-ratio pages preserve the shared formula and reciprocal locale links', () => {
-  const en = fs.readFileSync(path.join(root, 'calculators/aspect-ratio-calculator.html'), 'utf8');
-  const hi = fs.readFileSync(path.join(root, 'hi/calculators/aspect-ratio-calculator.html'), 'utf8');
+test('Bengali and Tamil aspect-ratio pages preserve the shared formula while remaining noindex', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
+    const route = '/' + locale + '/calculators/aspect-ratio-calculator.html';
     const html = fs.readFileSync(path.join(root, locale, 'calculators/aspect-ratio-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
     assert.match(html, /data-calculator="aspect-ratio"/);
@@ -1481,21 +1488,19 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /hreflang="x-default"/);
-    assert.match(html, /MutationObserver/);
-    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+    assert.ok(!urls.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes(route));
   }
-  for (const html of [en, hi]) {
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+  for (const file of ['calculators/aspect-ratio-calculator.html', 'hi/calculators/aspect-ratio-calculator.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
   }
 });
-
-
 test('hours-to-minutes page provides unit-consistent reference examples and valid social metadata', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/hours-to-minutes-calculator.html'), 'utf8');
   assert.match(page, /Quick conversion reference/);
