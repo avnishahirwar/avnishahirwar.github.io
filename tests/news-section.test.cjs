@@ -334,3 +334,12 @@ test('Official updates generator preserves filters and verified source attributi
   const unsafe = renderPage([{title:'Unsafe',link:'http://evil.example/test',summary:'x',date:'2026-12-04',source:'Unknown',region:'India',category:'Other'}], '2026-12-05');
   assert.ok(!unsafe.includes('href="http://evil.example/test"'));
 });
+
+test('Current official update cards expose original-source links', () => {
+  const html = readArticle('official-updates.html');
+  const links = [...html.matchAll(/class="source"[^>]*>[\s\S]*?<a href="https:\/\//g)];
+  assert.equal(links.length, 15, 'All 15 current update cards should link to their feed source');
+  assert.ok(html.includes('Read original at Reserve Bank of India'));
+  assert.ok(html.includes('Read original at US Federal Reserve'));
+  assert.ok(html.includes('Read original at European Central Bank'));
+});
