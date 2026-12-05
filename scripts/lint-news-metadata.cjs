@@ -14,6 +14,7 @@ const ARTICLE_GUIDE_PAGES = new Set([
   'emi-calculator-interest-rate-update.html',
   'exam-percentage-calculation-marksheet-guide.html',
   'gst-inclusive-vs-exclusive-price-calculation.html',
+  'official-updates.html',
 ]);
 const OG_FIELDS = [
   ['og:type', 'non-empty'],
