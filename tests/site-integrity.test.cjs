@@ -1808,7 +1808,6 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 
 test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
   const pages = {
-    'medical-unit-converter': ['Medical Unit Converter', '18.0182', '38.67', 'does not interpret'],
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
     'love-compatibility-calculator': ['Love Compatibility Calculator', 'respect', 'communication', 'not a prediction'],
     'friendship-compatibility-calculator': ['Friendship Compatibility Calculator', 'support', 'interests', 'not a scientific'],
@@ -1835,6 +1834,14 @@ test('five new informational calculators are indexed, discoverable and use bound
     assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from directory');
     assert.ok(about.includes('href="/calculators/' + slug + '.html"'), slug + ' must be linked from About catalogue');
   }
+  const medical = fs.readFileSync(path.join(root, 'calculators/medical-unit-converter.html'), 'utf8');
+  assert.match(medical, /name="robots" content="noindex,follow/i, 'Medical unit conversion remains excluded from indexing during health-content review');
+  assert.match(medical, /rel="canonical"/);
+  assert.ok(medical.includes('18.0182') && medical.includes('38.67') && medical.includes('does not interpret'));
+  assert.ok(!searchIndex.some(item => item.url === '/calculators/medical-unit-converter.html'));
+  assert.ok(!directory.includes('href="/calculators/medical-unit-converter.html"'));
+  assert.ok(!about.includes('href="/calculators/medical-unit-converter.html"'));
+
   assertPublishedSearchRoutesIndexed(searchIndex);
   assert.equal(homepageCoreCalculatorCount, expectedCoreCalculatorCount, 'Homepage category totals count every core calculator exactly once.');
 });
