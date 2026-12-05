@@ -12,7 +12,7 @@ require(path.join(root, 'assets/chemistry-calculators.js'));
 const sitemapDocuments = [
   fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'),
   ...fs.readdirSync(root)
-    .filter(name => /^sitemap-[a-z]{2,3}\.xml$/i.test(name))
+    .filter(name => /^sitemap-(?!en)[a-z]{2,3}\.xml$/i.test(name))
     .map(name => fs.readFileSync(path.join(root, name), 'utf8'))
     .filter(xml => /<urlset\b/.test(xml))
 ];
