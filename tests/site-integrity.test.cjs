@@ -380,6 +380,7 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   const logo = fs.readFileSync(path.join(root, 'assets/friendly-calculator-logo.svg'), 'utf8');
   const image = fs.readFileSync(path.join(root, 'assets/friendly-calculator-brand-illustration.svg'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
   assert.ok(homepage.includes('"logo":"https://friendlycalculator.in/assets/friendly-calculator-logo.svg"'));
   assert.ok(hindi.includes('"logo":"https://friendlycalculator.in/assets/friendly-calculator-logo.svg"'));
   assert.ok(logo.includes('width="512"') && logo.includes('height="512"'));
@@ -390,7 +391,7 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1 + hindiSitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
