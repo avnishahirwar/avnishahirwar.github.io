@@ -42,7 +42,7 @@ test('canonical sitemap gives every public URL a valid lastmod date', () => {
 });
 
 test('robots declares the top-level sitemap index and keeps crawler policy public', () => {
-  assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\\.')}/sitemap-index\\.xml`));
+  assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\.')}/sitemap-index\.xml`));
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
