@@ -22,22 +22,21 @@ jobs:
       - name: Check out pull request
         uses: actions/checkout@v4
 
-      - id: firebase-preview-auth
-        name: Authenticate for PR preview cleanup
-        if: github.event.pull_request.number == 1235
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
-          token_format: access_token
-
       - name: Remove obsolete releases from this PR preview channel
         if: github.event.pull_request.number == 1235
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
         run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          gcloud auth activate-service-account --key-file="$GOOGLE_APPLICATION_CREDENTIALS" --project=friendlycalculatorin
+          ACCESS_TOKEN="$(gcloud auth print-access-token)"
+          echo "::add-mask::$ACCESS_TOKEN"
           npx --yes firebase-tools@latest hosting:channel:delete "pr-${{ github.event.pull_request.number }}" --project friendlycalculatorin --force
           npx --yes firebase-tools@latest hosting:channel:create "pr-${{ github.event.pull_request.number }}" --project friendlycalculatorin
           curl --fail-with-body --silent --show-error \
             -X PATCH "https://firebasehosting.googleapis.com/v1beta1/sites/friendlycalculatorin/channels/pr-${{ github.event.pull_request.number }}?updateMask=retainedReleaseCount" \
-            -H "Authorization: Bearer ${{ steps.firebase-preview-auth.outputs.access_token }}" \
+            -H "Authorization: Bearer $ACCESS_TOKEN" \
             -H "Content-Type: application/json" \
             --data-binary '{"name":"sites/friendlycalculatorin/channels/pr-${{ github.event.pull_request.number }}","retainedReleaseCount":1}'
 
