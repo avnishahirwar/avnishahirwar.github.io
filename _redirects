@@ -21,3 +21,6 @@
 /partner /business/partnerships.html 301
 /partner/ /business/partnerships.html 301
 /calculator/partner.html /business/partnerships.html 301
+
+# Official Firefox extension landing page.
+/firefox-extension /firefox-extension/ 301
