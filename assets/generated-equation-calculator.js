@@ -194,12 +194,14 @@
   // mount first and then compete with that runtime for the same form/button.
   if (form.hasAttribute('data-mortgage-tool') || form.hasAttribute('data-balloon-tool')) return;
 
+  var HI = (document.documentElement.lang || '').toLowerCase().indexOf('hi') === 0;
+  function T(en, hi) { return HI ? hi : en; }
   var eqs = prepare(cfg);
   var solvable = {};
   eqs.forEach(function (e) { if (e.fn) solvable[e.lhs] = true; });
 
   form.setAttribute('role', 'group');
-  form.setAttribute('aria-label', 'Calculator inputs');
+  form.setAttribute('aria-label', T('Calculator inputs', 'कैलकुलेटर के इनपुट'));
   cfg.variables.forEach(function (v, idx) {
     var label = document.createElement('label');
     var span = document.createElement('span');
@@ -213,7 +215,7 @@
       input.type = 'number';
       input.step = 'any';
       input.inputMode = 'decimal';
-      input.placeholder = isFlagVar(v) ? '0 = no, 1 = yes' : (solvable[v] ? 'Leave blank to solve' : 'Enter value');
+      input.placeholder = isFlagVar(v) ? T('0 = no, 1 = yes', '0 = नहीं, 1 = हाँ') : (solvable[v] ? T('Leave blank to solve', 'हल करने के लिए ख़ाली छोड़ें') : T('Enter value', 'मान दर्ज करें'));
     }
     label.appendChild(span);
     label.appendChild(input);
@@ -222,19 +224,19 @@
 
   var hint = document.createElement('p');
   hint.className = 'muted';
-  hint.textContent = 'Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.';
+  hint.textContent = T('Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.', 'जो मान आपको पता हैं उन्हें भरें और जिसे निकालना है उसे ख़ाली छोड़ें। कैलकुलेटर हर उस ख़ाली खाने को हल करता है जिसे वह हल कर सकता है; ख़ाली खानों को कभी शून्य नहीं माना जाता।');
   form.parentNode.insertBefore(hint, form);
 
   var actions = go.parentNode;
   var sampleBtn = document.createElement('button');
   sampleBtn.type = 'button';
   sampleBtn.id = 'eq-sample';
-  sampleBtn.textContent = 'Fill sample values';
+  sampleBtn.textContent = T('Fill sample values', 'नमूना मान भरें');
   sampleBtn.style.marginLeft = '8px';
   var resetBtn = document.createElement('button');
   resetBtn.type = 'button';
   resetBtn.id = 'eq-reset';
-  resetBtn.textContent = 'Clear';
+  resetBtn.textContent = T('Clear', 'साफ़ करें');
   resetBtn.style.marginLeft = '8px';
   actions.insertBefore(sampleBtn, go.nextSibling);
   actions.insertBefore(resetBtn, sampleBtn.nextSibling);
@@ -260,8 +262,8 @@
       var n = i.type === 'date' ? dateToDays(i.value) : Number(i.value);
       if (Number.isFinite(n)) known[i.name] = n;
     });
-    if (!Object.keys(known).length) { message('Enter at least one value to calculate.'); return; }
-    if (!blanks.length) { message('Leave at least one field blank. The calculator solves for the blank fields.'); return; }
+    if (!Object.keys(known).length) { message(T('Enter at least one value to calculate.', 'गणना के लिए कम से कम एक मान दर्ज करें।')); return; }
+    if (!blanks.length) { message(T('Leave at least one field blank. The calculator solves for the blank fields.', 'कम से कम एक खाना ख़ाली छोड़ें। कैलकुलेटर ख़ाली खानों को हल करता है।')); return; }
     var res = solve(eqs, known);
     var names = Object.keys(res.derived);
     if (!names.length) {
@@ -270,11 +272,11 @@
         eqs.forEach(function (e) {
           if (e.fn && e.lhs === b && needs.length < 3) {
             var missing = e.rhs.filter(function (k) { return !Object.prototype.hasOwnProperty.call(known, k); });
-            needs.push('To find ' + humanize(b) + ', also enter: ' + missing.map(humanize).join(', ') + '.');
+            needs.push(T('To find ' + humanize(b) + ', also enter: ' + missing.map(humanize).join(', ') + '.', humanize(b) + ' निकालने के लिए ये भी दर्ज करें: ' + missing.map(humanize).join(', ') + '।'));
           }
         });
       });
-      message(needs.length ? needs.join(' ') : 'None of the blank fields can be solved from the values entered. Check that each remaining field is one this page can solve for.');
+      message(needs.length ? needs.join(' ') : T('None of the blank fields can be solved from the values entered. Check that each remaining field is one this page can solve for.', 'दर्ज किए गए मानों से कोई भी ख़ाली खाना हल नहीं हो सकता। जाँचें कि बचा हुआ हर खाना ऐसा है जिसे यह पेज हल कर सकता है।'));
       return;
     }
     var table = document.createElement('table');
@@ -293,7 +295,7 @@
     table.appendChild(tbody);
     var note = document.createElement('p');
     note.className = 'muted';
-    note.textContent = 'Results use the values exactly as entered, so enter every value in the units the formula expects (see the formulas below the calculator).';
+    note.textContent = T('Results use the values exactly as entered, so enter every value in the units the formula expects (see the formulas below the calculator).', 'नतीजे दर्ज किए गए मानों को जस का तस इस्तेमाल करते हैं, इसलिए हर मान उसी इकाई में दर्ज करें जो सूत्र अपेक्षित करता है (कैलकुलेटर के नीचे दिए सूत्र देखें)।');
     var wrap = document.createElement('div');
     wrap.appendChild(table);
     wrap.appendChild(note);
@@ -302,12 +304,12 @@
 
   sampleBtn.addEventListener('click', function () {
     var s = sampleFor(eqs);
-    if (!s) { message('This page has no formula the calculator can evaluate with sample numbers.'); return; }
+    if (!s) { message(T('This page has no formula the calculator can evaluate with sample numbers.', 'इस पेज पर कोई ऐसा सूत्र नहीं है जिसे कैलकुलेटर नमूना संख्याओं से हल कर सके।')); return; }
     inputs().forEach(function (i) {
       if (!Object.prototype.hasOwnProperty.call(s.inputs, i.name)) { i.value = ''; return; }
       i.value = i.type === 'date' ? daysToDate(s.inputs[i.name]) : String(s.inputs[i.name]);
     });
-    message('Sample numbers are illustrative only. Press Calculate to solve for ' + humanize(s.lhs) + '.');
+    message(T('Sample numbers are illustrative only. Press Calculate to solve for ' + humanize(s.lhs) + '.', 'नमूना संख्याएँ केवल उदाहरण के लिए हैं। ' + humanize(s.lhs) + ' हल करने के लिए गणना करें दबाएँ।'));
   });
 
   resetBtn.addEventListener('click', function () {
