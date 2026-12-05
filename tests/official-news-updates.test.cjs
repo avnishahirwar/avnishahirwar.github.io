@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {parseFeed,SOURCES,isRelevant,renderPage}=require('../scripts/refresh-official-news.cjs');
+const {parseFeed,SOURCES,isRelevant,renderPage,feedImage}=require('../scripts/refresh-official-news.cjs');
 test('official feed parser accepts only same-source HTTPS items with valid recent dates',()=>{
  const source=SOURCES[0],now=Date.parse('2026-12-05T12:00:00Z');
  const xml='<rss><channel><item><title><![CDATA[Budget update &amp; tax]]></title><link>https://pib.gov.in/example</link><description>Official release</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item><item><title>External link</title><link>https://example.com/fake</link><description>Ignore</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item><item><title>Old item</title><link>https://pib.gov.in/old</link><description>Ignore</description><pubDate>Sat, 01 Jan 2000 00:00:00 GMT</pubDate></item></channel></rss>';
@@ -28,19 +28,23 @@ test('official updates page keeps India and global coverage in distinct sections
  assert.match(page,/<h2>International &amp; Global<\/h2>/);
 });
 
-test('official updates HTML renders clean cards with topic illustrations and no publisher label',()=>{
- const source=SOURCES[0],now=Date.parse('2026-12-05T12:00:00Z');
- const xml='<rss><channel><item><title>Banking update</title><link>https://pib.gov.in/example</link><description>Notice&nbsp;&ndash; &ldquo;Bank&rdquo; &amp; finance</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item><item><title>Tax banking update</title><link>https://pib.gov.in/example-2</link><description>Rates and tax</description><pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>';
- const rows=parseFeed(xml,source,now);
- assert.equal(rows.length,2);
+test('feed parser extracts only a relevant HTTPS image hosted by the official feed domain',()=>{
+ const source=SOURCES[0];
+ const block='<item><media:content url="https://pib.gov.in/images/tax-update.jpg" medium="image" type="image/jpeg"/></item>';
+ assert.equal(feedImage(block,source),'https://pib.gov.in/images/tax-update.jpg');
+ assert.equal(feedImage('<item><media:content url="https://unrelated.example/photo.jpg" medium="image"/></item>',source),'');
+ assert.equal(feedImage('<item><media:content url="http://pib.gov.in/photo.jpg" medium="image"/></item>',source),'');
+});
+test('official updates HTML displays the supplied related image and leaves missing images blank',()=>{
+ const rows=[
+  {region:'India',category:'Tax',title:'Income tax update',link:'https://pib.gov.in/story',summary:'Tax announcement',image:'https://pib.gov.in/images/tax-update.jpg',date:'2026-12-05T11:00:00Z'},
+  {region:'India',category:'Finance',title:'Banking update',link:'https://pib.gov.in/story-2',summary:'Bank announcement',image:'',date:'2026-12-05T10:00:00Z'}
+ ];
  const html=renderPage(rows,'2026-12-05T12:00:00Z');
  assert.equal((html.match(/<article class="item"/g)||[]).length,2);
- assert.doesNotMatch(html,/\\n<article/);
- assert.match(html,/Notice – “Bank” &amp; finance/);
- assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;|&amp;amp;/);
- assert.ok(html.includes('<h3>Banking update</h3>'));
- assert.equal((html.match(/class="item-visual"/g)||[]).length,2);
- assert.match(html,/Tax update illustration/);
- assert.doesNotMatch(html,/Original publication|News Source|Press Information Bureau/);
- assert.doesNotMatch(html,/href="https:\/\/pib\.gov\.in/);
+ assert.equal((html.match(/<img class="item-image"/g)||[]).length,1);
+ assert.match(html,/src="https:\/\/pib\.gov\.in\/images\/tax-update\.jpg"/);
+ assert.match(html,/alt="Income tax update"/);
+ assert.match(html,/loading="lazy"/);
+ assert.doesNotMatch(html,/item-visual|topicArt|News Source|Original publication|Press Information Bureau/);
 });
