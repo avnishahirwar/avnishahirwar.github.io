@@ -1369,7 +1369,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /friendly-calculator-public-v17/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -2175,8 +2175,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
@@ -2578,19 +2578,21 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary use the shared production-host-gated GTM analytics loader', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  const gate = "const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator.in'].includes(location.hostname.toLowerCase());";
+  const start = shell.indexOf(gate);
+  const end = shell.indexOf('\n}\nconst p=location.pathname;', start);
+  assert.ok(start >= 0 && end > start, 'shared analytics loader must be enclosed by the production-host gate');
+  const code = shell.slice(start, end);
+  assert.match(code, /if\(isProductionAnalyticsHost&&!\/\(\^\|\\\/\)\(\?:privacy\|privacy-policy\|cookies\)\\.html\$\/\.test\(location\.pathname\)\)\{/);
+  assert.ok(code.includes('window.dataLayer=window.dataLayer||[];'), 'GTM data layer is initialized only inside the host gate');
+  assert.ok(code.includes('window.gtag=window.gtag||function(){window.dataLayer.push(arguments);}'), 'GA events use the GTM data layer');
+  assert.ok(code.includes('gtm.js?id=GTM-MGJQH4DB'), 'the approved GTM container is loaded by the shared shell');
+  assert.ok(homepage.includes('/assets/site-shell.js'), 'homepage uses the shared shell');
+  assert.ok(salary.includes('/assets/site-shell.js'), 'salary calculator uses the shared shell');
+  assert.doesNotMatch(homepage + salary, /googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, 'pages must not inject a second direct GA4 library');
+  assert.match(salary, /if\(!button\|\|typeof gtag!=='function'\)return;/, 'salary engagement events are guarded when analytics is unavailable');
 });
