@@ -21,6 +21,22 @@ if (!Array.isArray(index) || !Array.isArray(additions)) {
   throw new Error('Expected both files to be JSON arrays');
 }
 
+// Search results must point to a real calculator, not a redirect alias to another tool.
+const calculatorRoot = path.join(ROOT, 'calculators') + path.sep;
+const originalIndexLength = index.length;
+const filteredIndex = index.filter((entry) => {
+  if (!entry || typeof entry.url !== 'string' || !entry.url.startsWith('/calculators/')) return true;
+  const page = path.resolve(ROOT, entry.url.slice(1));
+  if (!page.startsWith(calculatorRoot) || !fs.existsSync(page) || !fs.statSync(page).isFile()) return true;
+  const html = fs.readFileSync(page, 'utf8');
+  const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i) ||
+    html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i);
+  const selfUrl = 'https://friendlycalculator.in' + entry.url;
+  const isRefreshRedirect = /<meta\b[^>]*\bhttp-equiv=["']refresh["']/i.test(html) || /location\.replace\(/i.test(html);
+  return !(isRefreshRedirect && canonical && canonical[1] !== selfUrl);
+});
+index.splice(0, index.length, ...filteredIndex);
+const removedRedirectAliases = originalIndexLength - index.length;
 const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean));
 const missingPages = [];
 let added = 0;
@@ -62,18 +78,18 @@ if (missingPages.length) {
 }
 
 console.log(
-  'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
-  ' entries (added ' + added + ', already indexed ' + duplicateEntries +
+  'calculator-search-index: ' + originalIndexLength + ' -> ' + index.length +
+  ' entries (added ' + added + ', removed redirect aliases ' + removedRedirectAliases + ', already indexed ' + duplicateEntries +
   ', missing page ' + missingPages.length + ')'
 );
 
 if (CHECK) {
-  if (added === 0 && missingPages.length === 0) {
+  if (added === 0 && removedRedirectAliases === 0 && missingPages.length === 0) {
     console.log('Search index is already up to date.');
   }
   process.exit(0);
 }
 
-if (added > 0) {
+if (added > 0 || removedRedirectAliases > 0) {
   fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
 }

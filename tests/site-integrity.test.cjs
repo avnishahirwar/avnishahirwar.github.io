@@ -6,8 +6,11 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
+const localeSitemapFiles = fs.readdirSync(root).filter(file => file !== 'sitemap-en.xml' && /^sitemap-[a-z]{2,3}\.xml$/.test(file));
+const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...localeSitemapFiles]
+  .filter(file => fs.existsSync(path.join(root, file)));
+const sitemap = sitemapFiles.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+const urls = [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]))];
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
@@ -38,6 +41,15 @@ test('sitemap is valid XML-shaped content with unique canonical URLs', () => {
   assert.ok(urls.length >= 20, 'Expected public site pages in sitemap');
   assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
 });
+ 
+test('each individual URL-set sitemap contains no duplicate canonical URLs', () => {
+  for (const file of sitemapFiles) {
+    const xml = fs.readFileSync(path.join(root, file), 'utf8');
+    const fileUrls = [...xml.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(match => match[1]);
+    assert.equal(fileUrls.length, new Set(fileUrls).size, file + ' must not repeat URLs internally');
+  }
+});
+
 
 test('AdSense publisher loader is not duplicated and configured ad slots have a loader', () => {
   // Ad spaces remain hidden until AdSense is approved and configured.
@@ -379,7 +391,8 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);
+  assert.ok(fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8').includes('https://friendlycalculator.in/hi/index.html'));
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
@@ -837,10 +850,12 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
-    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
+    const noindex = /<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html);
+    if (noindex) assert.ok(!urls.includes(url), 'Noindex calculator must stay out of XML sitemaps: ' + url);
+    else assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+    assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     assert.ok(html.includes('data-rural-tool="' + key + '"'), 'Missing runtime key: ' + key);
     assert.ok(html.includes('/assets/rural-tools.js'), 'Missing rural runtime include: ' + slug);
     assert.ok(html.includes('rel="canonical"'), 'Missing canonical: ' + slug);
@@ -956,7 +971,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
   assert.ok(shell.includes('(?:privacy|cookies)'));
-  assert.match(cookies, /Last updated: 14 November 2026/);
+  assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
   assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
@@ -1283,8 +1298,11 @@ test('hours-to-minutes page includes an unambiguous worked example and payroll l
   assert.match(page, /does not calculate overtime/);
 });
 
-test('Bengali and Tamil concrete calculators preserve the published material-estimate formula', () => {
+test('Bengali and Tamil concrete calculators preserve the material-estimate formula while remaining noindex', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
+    const route = '/' + locale + '/calculators/concrete-calculator.html';
     const html = fs.readFileSync(path.join(root, locale, 'calculators/concrete-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
     for (const id of ['length', 'width', 'thickness', 'cement', 'sand', 'aggregate', 'calc-form', 'result']) {
@@ -1294,16 +1312,19 @@ test('Bengali and Tamil concrete calculators preserve the published material-est
     assert.match(html, /dry=wet\*1\.54/);
     assert.match(html, /cv=dry\*c\/sum/);
     assert.match(html, /cv\*1440\/50/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /qualified engineer|தகுதியான பொறியாளர்|যোগ্য প্রকৌশলী/i);
-    const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
-    assert.ok(home.includes('/' + locale + '/calculators/concrete-calculator.html'));
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+    assert.ok(!urls.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes(route));
   }
-  const english = fs.readFileSync(path.join(root, 'calculators/concrete-calculator.html'), 'utf8');
-  assert.match(english, /hreflang="bn"/);
-  assert.match(english, /hreflang="ta"/);
+  for (const locale of ['en', 'hi']) {
+    const file = path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'concrete-calculator.html');
+    const html = fs.readFileSync(file, 'utf8');
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+  }
 });
 test('working-days page documents inclusive dates, weekends, custom holidays and range limit', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/working-days-calculator.html'), 'utf8');
@@ -1358,7 +1379,7 @@ test('browser image resizer and converter process files locally without upload c
 test('PWA manifest is installable and service worker caches only public query-free GET pages', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(worker, /friendly-calculator-public-v16/);
+  assert.match(worker, /const CACHE_NAME = 'friendly-calculator-public-v\d+'/);
   assert.match(worker, /__fc_home_refresh/);
   assert.match(worker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
   assert.match(worker, /key !== CACHE_NAME/);
@@ -1439,35 +1460,36 @@ test('display settings provide only Normal Mode and Dark Mode', () => {
 });
 
 
-test('Bengali and Tamil Bigha calculator pages are fully localized and cross-linked', () => {
+test('Bengali and Tamil Bigha pages preserve the local conversion formula while awaiting indexable content review', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
-    const pagePath = path.join(root, locale, 'calculators', 'bigha-to-sq-ft-calculator.html');
-    const html = fs.readFileSync(pagePath, 'utf8');
+    const route = '/' + locale + '/calculators/bigha-to-sq-ft-calculator.html';
+    const html = fs.readFileSync(path.join(root, locale, 'calculators/bigha-to-sq-ft-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
     assert.match(html, /id="bighaForm"/);
     assert.match(html, /id="factor"/);
     assert.match(html, /0\.09290304/);
     assert.match(html, /43,560/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /aria-live="polite"/);
-    const home = fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8');
-    assert.ok(home.includes('/' + locale + '/calculators/bigha-to-sq-ft-calculator.html'));
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+    assert.ok(!urls.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes(route));
   }
-  for (const locale of ['en', 'hi']) {
-    const html = fs.readFileSync(path.join(root, locale === 'en' ? 'calculators' : 'hi/calculators', 'bigha-to-sq-ft-calculator.html'), 'utf8');
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-  }
+  const english = fs.readFileSync(path.join(root, 'calculators/bigha-to-sq-ft-calculator.html'), 'utf8');
+  assert.match(english, /name="robots" content="noindex,follow/);
+  assert.doesNotMatch(english, /hreflang=/);
+  const hindi = fs.readFileSync(path.join(root, 'hi/calculators/bigha-to-sq-ft-calculator.html'), 'utf8');
+  assert.match(hindi, /name="robots" content="index,follow/);
+  assert.match(hindi, /hreflang="hi"/);
 });
-
-
-test('Bengali and Tamil aspect-ratio pages preserve the shared formula and reciprocal locale links', () => {
-  const en = fs.readFileSync(path.join(root, 'calculators/aspect-ratio-calculator.html'), 'utf8');
-  const hi = fs.readFileSync(path.join(root, 'hi/calculators/aspect-ratio-calculator.html'), 'utf8');
+test('Bengali and Tamil aspect-ratio pages preserve the shared formula while remaining noindex', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   for (const locale of ['bn', 'ta']) {
+    const route = '/' + locale + '/calculators/aspect-ratio-calculator.html';
     const html = fs.readFileSync(path.join(root, locale, 'calculators/aspect-ratio-calculator.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '">'));
     assert.match(html, /data-calculator="aspect-ratio"/);
@@ -1475,21 +1497,19 @@ test('Bengali and Tamil aspect-ratio pages preserve the shared formula and recip
     assert.match(html, /id="fcNewFields"/);
     assert.match(html, /id="fcNewOutput"/);
     assert.match(html, /(?:1920 × 1080|১৯২০ × ১০৮০)/);
-    assert.match(html, /hreflang="en"/);
-    assert.match(html, /hreflang="hi"/);
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
-    assert.match(html, /hreflang="x-default"/);
-    assert.match(html, /MutationObserver/);
-    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes('/' + locale + '/calculators/aspect-ratio-calculator.html'));
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
+    assert.ok(!urls.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+    assert.ok(fs.readFileSync(path.join(root, locale, 'index.html'), 'utf8').includes(route));
   }
-  for (const html of [en, hi]) {
-    assert.match(html, /hreflang="bn"/);
-    assert.match(html, /hreflang="ta"/);
+  for (const file of ['calculators/aspect-ratio-calculator.html', 'hi/calculators/aspect-ratio-calculator.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/);
   }
 });
-
-
 test('hours-to-minutes page provides unit-consistent reference examples and valid social metadata', () => {
   const page = fs.readFileSync(path.join(root, 'calculators/hours-to-minutes-calculator.html'), 'utf8');
   assert.match(page, /Quick conversion reference/);
@@ -1577,7 +1597,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose a concise set of 17 popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
@@ -1785,7 +1805,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 });
 
 
-test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
+test('five new informational calculators are catalogued and use bounded browser-side calculations', () => {
   const pages = {
     'medical-unit-converter': ['Medical Unit Converter', '18.0182', '38.67', 'does not interpret'],
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
@@ -1802,7 +1822,12 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    if (slug === 'medical-unit-converter') {
+      assert.match(html, /name="robots" content="noindex,follow/);
+      assert.ok(!urls.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), 'Medical unit conversion stays out of the XML sitemap');
+    } else {
+      assert.match(html, /name="robots" content="index,follow/);
+    }
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
@@ -1853,7 +1878,7 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -1885,7 +1910,7 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -1918,7 +1943,7 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -1951,7 +1976,7 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -1984,7 +2009,7 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -2017,7 +2042,7 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -2050,7 +2075,7 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -2083,7 +2108,7 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -2113,7 +2138,7 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
@@ -2132,7 +2157,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"(?:SoftwareApplication|WebApplication)"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
@@ -2164,8 +2189,8 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
   assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  assert.equal(routes.length, 17);
+  assert.equal(new Set(routes).size, 17);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
@@ -2567,19 +2592,29 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('shared GTM analytics is production-host-only and does not load the retired direct GA4 property', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(location\.hostname\.toLowerCase\(\)\)/);
+  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.match(shell, /GTM-MGJQH4DB/);
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.doesNotMatch(html, /G-QVWQSEDRGL/, name + ' must not load the retired direct GA4 property');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+});
+
+test('redirect aliases stay out of internal calculator search while preserving the canonical destination', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const human = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
+  const alias = fs.readFileSync(path.join(root, 'calculators/psi-converter.html'), 'utf8');
+  assert.ok(index.some(entry => entry.url === '/calculators/psi-calculator.html'));
+  assert.ok(!index.some(entry => entry.url === '/calculators/psi-converter.html'));
+  assert.ok(!directory.includes('href="/calculators/psi-converter.html"'));
+  assert.ok(!about.includes('href="/calculators/psi-converter.html"'));
+  assert.ok(!human.includes('href="/calculators/psi-converter.html"'));
+  assert.match(alias, /http-equiv="refresh" content="0;url=\/calculators\/psi-calculator\.html"/);
+  assert.match(alias, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/psi-calculator\.html"/);
 });

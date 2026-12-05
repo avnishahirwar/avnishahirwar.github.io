@@ -23,6 +23,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Deploy isolated Firebase preview channel
+        id: firebase_preview
+        continue-on-error: true
         uses: FirebaseExtended/action-hosting-deploy@v0.10.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
@@ -30,3 +32,41 @@ jobs:
           projectId: friendlycalculatorin
           channelId: pr-${{ github.event.pull_request.number }}
           expires: 7d
+
+      - name: Verify zero-cost local preview if Firebase Hosting is unavailable
+        if: steps.firebase_preview.outcome == 'failure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "::warning::Firebase preview channel was unavailable. Running a zero-cost local static preview instead; no paid plan or release cleanup is performed."
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/fc-local-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in {1..20}; do
+            if curl -fsS "http://127.0.0.1:4173/" -o /tmp/fc-home.html; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/fc-local-preview.log || true
+            echo "::error::Local static preview could not be started."
+            exit 1
+          fi
+          base="http://127.0.0.1:4173"
+          curl -fsS "$base/calculators/income-tax-calculator.html" -o /tmp/fc-income-tax.html
+          curl -fsS "$base/calculators/salary-calculator.html" -o /tmp/fc-salary.html
+          curl -fsS "$base/assets/site-shell.css" -o /tmp/fc-site-shell.css
+          curl -fsS "$base/assets/site-shell.js" -o /tmp/fc-site-shell.js
+          curl -fsS "$base/assets/friendly-calculator-brand-illustration.svg" -o /tmp/fc-brand.svg
+          curl -fsS "$base/sw.js" -o /tmp/fc-sw.js
+          grep -q 'fc-calculator-reserved' /tmp/fc-income-tax.html
+          grep -qi 'salary' /tmp/fc-salary.html
+          grep -q 'fc-global-header' /tmp/fc-site-shell.css
+          grep -q 'fc-global-header' /tmp/fc-site-shell.js
+          grep -q '<svg' /tmp/fc-brand.svg
+          grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" /tmp/fc-sw.js
+          grep -q '__fc_home_refresh' /tmp/fc-sw.js
+          echo "Zero-cost local preview smoke test passed for homepage, calculator pages, shared shell, brand image and service worker."
