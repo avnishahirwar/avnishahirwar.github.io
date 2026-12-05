@@ -28,7 +28,7 @@ test('official updates page keeps India and global coverage in distinct sections
  assert.match(page,/<h2>International &amp; Global<\/h2>/);
 });
 
-test('official updates HTML renders clean card separators, decodes entities, and keeps sources non-clickable',()=>{
+test('official updates HTML renders clean cards with topic illustrations and no publisher label',()=>{
  const source=SOURCES[0],now=Date.parse('2026-12-05T12:00:00Z');
  const xml='<rss><channel><item><title>Banking update</title><link>https://pib.gov.in/example</link><description>Notice&nbsp;&ndash; &ldquo;Bank&rdquo; &amp; finance</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item><item><title>Tax banking update</title><link>https://pib.gov.in/example-2</link><description>Rates and tax</description><pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>';
  const rows=parseFeed(xml,source,now);
@@ -39,6 +39,8 @@ test('official updates HTML renders clean card separators, decodes entities, and
  assert.match(html,/Notice – “Bank” &amp; finance/);
  assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;|&amp;amp;/);
  assert.ok(html.includes('<h3>Banking update</h3>'));
- assert.ok(html.includes('Original publication: Press Information Bureau'));
+ assert.equal((html.match(/class="item-visual"/g)||[]).length,2);
+ assert.match(html,/Tax update illustration/);
+ assert.doesNotMatch(html,/Original publication|News Source|Press Information Bureau/);
  assert.doesNotMatch(html,/href="https:\/\/pib\.gov\.in/);
 });
