@@ -42,7 +42,11 @@ test('new calculator pages have unique canonicals, indexable metadata, shared sh
     canonicals.add(canonical);
     assert.match(html, /<title>[^<]+<\/title>/i);
     assert.match(html, /<meta name="description" content="[^"]{40,}"/i);
-    assert.match(html, /<meta name="robots" content="index,follow/i);
+    if (key === 'nationalInsurance' || key === 'zakat') {
+      assert.match(html, /<meta name="robots" content="noindex,follow/i, file + ' must remain noindex until its jurisdictional content passes review');
+    } else {
+      assert.match(html, /<meta name="robots" content="index,follow/i);
+    }
     assert.ok(html.includes('/assets/site-shell.js'), file + ' shared shell script missing');
     assert.match(html, /"@type":"FAQPage"/);
     assert.match(html, /"@type":"WebApplication"/);
