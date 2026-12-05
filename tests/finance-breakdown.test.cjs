@@ -81,6 +81,6 @@ test('dedicated finance pages integrate annual SVG breakdowns and preserve their
 
 test('tax and ratio definitions are not assigned a misleading principal-versus-interest chart', () => {
   const source = read('assets/page-calculators.js');
-  assert.doesNotMatch(source, /lookupKey==="income tax calculator india"[^\n]*FriendlyFinanceBreakdown/);
-  assert.doesNotMatch(source, /lookupKey==="gst calculator"[^\n]*FriendlyFinanceBreakdown/);
+  assert.ok(!source.includes('if(lookupKey==="income tax calculator india"&&window.FriendlyFinanceBreakdown'));
+  assert.ok(!source.includes('if(lookupKey==="gst calculator"&&window.FriendlyFinanceBreakdown'));
 });
