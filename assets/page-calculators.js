@@ -144,7 +144,7 @@
       if(numeric.length>=1&&numeric.length<=12&&numeric.every(row=>!row[2])){
         const chart=document.createElement("section");chart.className="fc-result-chart";
         const title=document.createElement("h3");title.textContent=taEpf?"முடிவுகளின் ஒப்பீட்டு வரைபடம்":def.title==="BMI Calculator"?"BMI number visual (not a health classification)":"Result comparison chart";chart.appendChild(title);
-        const note=document.createElement("p");note.textContent=taEpf?"இந்தக் கணக்கீட்டில் உள்ள மதிப்புகளை மட்டும் ஒப்பிடவும்.":"The marker shows only the calculated number on a neutral 0–50 scale. It does not indicate a diagnosis or adult category.";chart.appendChild(note);
+        const note=document.createElement("p");note.textContent=taEpf?"இந்தக் கணக்கீட்டில் உள்ள மதிப்புகளை மட்டும் ஒப்பிடவும்.":def.title==="BMI Calculator"?"The marker shows only the calculated number on a neutral 0–50 scale. It does not indicate a diagnosis or adult category.":"Bars use a shared relative scale; compare values only within this calculation.";chart.appendChild(note);
         const max=def.title==="BMI Calculator"?50:Math.max(...numeric.map(row=>row[1]),1);
         numeric.forEach(([label,value])=>{const item=document.createElement("div");item.className="fc-chart-item";
           const top=document.createElement("div");top.className="fc-chart-label";const name=document.createElement("span"),amount=document.createElement("strong");name.textContent=label;amount.textContent=formatResult(value,rows.find(row=>row[0]===label)?.[2]);top.append(name,amount);
