@@ -79,6 +79,17 @@ test('dedicated finance pages integrate annual SVG breakdowns and preserve their
   }
 });
 
+test('shared mortgage tools render scenario-specific annual principal and interest schedules', () => {
+  const source = read('assets/mortgage-tools.js');
+  assert.match(source, /function mortgageAnnualSchedule/);
+  assert.match(source, /function renderMortgageFinanceBreakdowns/);
+  assert.match(source, /Year-by-year repayment schedule/);
+  assert.match(source, /finance-breakdown\.js/);
+  assert.match(source, /lastValues/);
+  assert.doesNotMatch(source, /type==='penalty'[\s\S]{0,100}render\(/);
+  assert.doesNotThrow(() => new vm.Script(source, { filename: 'mortgage-tools.js' }));
+});
+
 test('tax and ratio definitions are not assigned a misleading principal-versus-interest chart', () => {
   const source = read('assets/page-calculators.js');
   assert.ok(!source.includes('if(lookupKey==="income tax calculator india"&&window.FriendlyFinanceBreakdown'));
