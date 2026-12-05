@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - seo/additive-hreflang-reciprocals-2026-11-16
+      - fix/calculator-engine-errors-and-route-matching-20261205
 
 permissions:
   contents: write
