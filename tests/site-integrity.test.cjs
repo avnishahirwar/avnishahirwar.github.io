@@ -2644,3 +2644,9 @@ test('homepage and salary analytics use the shared production-host-gated GTM boo
   assert.ok(code.includes('window.__fcGtmContainerLoaded'), 'GTM must be injected only once');
   assert.doesNotMatch(homepage + salary, /G-QVWQSEDRGL/, 'legacy direct GA4 configuration must not be reintroduced in page markup');
 });
+
+test('Hindi About page keeps core and international catalogue totals consistent', () => {
+  const html = fs.readFileSync(path.join(root, 'hi/calculator/about.html'), 'utf8');
+  assert.match(html, /2,466 public calculators in the core catalogue plus 3 international calculator entries \(2,469 catalogue pages total\)/);
+  assert.match(html, /Available calculators \(2,466 tools\)/);
+});
