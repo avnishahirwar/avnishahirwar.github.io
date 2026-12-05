@@ -42,7 +42,10 @@ test('shared calculator renderer adds loan and savings schedules without replaci
     'loan comparison calculator',
     'personal loan eligibility calculator',
     'mutual fund return calculator',
-    'fd rd sip comparison calculator'
+    'fd rd sip comparison calculator',
+    'home loan amortization schedule calculator',
+    'emi vs lump sum calculator',
+    'credit card interest calculator'
   ]) assert.ok(source.includes('"' + key + '"'), 'Missing finance definition: ' + key);
   assert.match(source, /output\.appendChild\(table\)/);
   assert.match(source, /renderLoanSchedule/);
@@ -86,6 +89,7 @@ test('shared mortgage tools render scenario-specific annual principal and intere
   assert.match(source, /Year-by-year repayment schedule/);
   assert.match(source, /finance-breakdown\.js/);
   assert.match(source, /lastValues/);
+  assert.match(source, /FREQUENCIES\[v\.paymentFrequency\|\|'monthly'\]/);
   assert.doesNotMatch(source, /type==='penalty'[\s\S]{0,100}render\(/);
   assert.doesNotThrow(() => new vm.Script(source, { filename: 'mortgage-tools.js' }));
 });
