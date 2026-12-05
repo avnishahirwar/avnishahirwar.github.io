@@ -193,7 +193,7 @@ function main() {
     }
     const topIndex = outputs.get('sitemap-index.xml');
     const localeFiles = [...outputs.keys()]
-      .filter(file => /^sitemap-[a-z]{2,3}\\.xml$/.test(file) && file !== 'sitemap-en.xml')
+      .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml')
       .sort();
     const expectedTopLevelFiles = [
       'sitemap.xml',
