@@ -9,6 +9,8 @@ const { execFileSync } = require('node:child_process');
 
 const ROOT = process.cwd();
 const ORIGIN = 'https://friendlycalculator.in';
+const BRAND_IMAGE_URL = ORIGIN + '/assets/friendly-calculator-brand-illustration.svg';
+const BRAND_IMAGE_PAGES = new Set([ORIGIN + '/hi/', ORIGIN + '/hi/index.html']);
 const MAX_URLS = 50000;
 const MAX_BYTES = 50 * 1024 * 1024;
 const LOCALES = new Set(['zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uz','ps','so','he','my','ro','sd']);
@@ -35,7 +37,9 @@ function walk(dir, files = []) {
     if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') &&
         !EXCLUDED_FILES.has(entry.name.toLowerCase())) {
       const relative = path.relative(ROOT, path.join(dir, entry.name)).split(path.sep).join('/');
-      if (!EXCLUDED_PATHS.has(relative)) files.push(relative);
+      const pathWithoutLocale = relative.replace(/^[a-z]{2,3}\//, '');
+      const excludedLocalized = /^(?:google09d3278d6d57b1a4\.html|schema\/_homepage\.html|calculator\/admin\.html)$/.test(pathWithoutLocale);
+      if (!EXCLUDED_PATHS.has(relative) && !excludedLocalized) files.push(relative);
     }
   }
   return files;
@@ -143,10 +147,13 @@ function build() {
     const body = entries.map(item =>
       '  <url><loc>' + xmlEscape(item.loc) + '</loc>' +
       (item.lastmod ? '<lastmod>' + item.lastmod + '</lastmod>' : '') +
+      (BRAND_IMAGE_PAGES.has(item.loc)
+        ? '<image:image><image:loc>' + xmlEscape(BRAND_IMAGE_URL) + '</image:loc></image:image>'
+        : '') +
       '</url>'
     ).join('\n');
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
       body + '\n</urlset>\n';
     if (Buffer.byteLength(xml, 'utf8') > MAX_BYTES) throw new Error(locale + ' sitemap exceeds 50 MB.');
     outputs.set('sitemap-' + locale + '.xml', xml);
