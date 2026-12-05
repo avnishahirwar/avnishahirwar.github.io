@@ -1790,7 +1790,7 @@ test('Net Worth Calculator is indexed, discoverable and calculates assets less l
 });
 
 
-test('five new informational calculators are indexed, discoverable and use bounded browser-side calculations', () => {
+test('five new informational calculators are catalogued and use bounded browser-side calculations', () => {
   const pages = {
     'medical-unit-converter': ['Medical Unit Converter', '18.0182', '38.67', 'does not interpret'],
     'dream-reflection-calculator': ['Dream Reflection Calculator', 'recall', 'vivid', 'not a validated'],
@@ -1807,7 +1807,12 @@ test('five new informational calculators are indexed, discoverable and use bound
   for (const [slug, markers] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
     assert.ok(html.includes('<title>' + markers[0] + ' | Friendly Calculator</title>'), slug + ' title');
-    assert.match(html, /name="robots" content="index,follow/);
+    if (slug === 'medical-unit-converter') {
+      assert.match(html, /name="robots" content="noindex,follow/);
+      assert.ok(!urls.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), 'Medical unit conversion stays out of the XML sitemap');
+    } else {
+      assert.match(html, /name="robots" content="index,follow/);
+    }
     assert.match(html, /rel="canonical"/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /id="calculate|id="convert/);
