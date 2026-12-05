@@ -27,3 +27,15 @@ test('official updates page keeps India and global coverage in distinct sections
  assert.match(page,/<h2>India<\/h2>/);
  assert.match(page,/<h2>International &amp; Global<\/h2>/);
 });
+
+test('official updates HTML renders clean card separators and decodes common HTML entities',()=>{
+ const source=SOURCES[0],now=Date.parse('2026-12-05T12:00:00Z');
+ const xml='<rss><channel><item><title>Banking update</title><link>https://pib.gov.in/example</link><description>Notice&nbsp;&ndash; &ldquo;Bank&rdquo; &amp; finance</description><pubDate>Sat, 05 Dec 2026 11:00:00 GMT</pubDate></item></channel></rss>';
+ const rows=parseFeed(xml,source,now);
+ assert.equal(rows.length,1);
+ const html=renderPage(rows,'2026-12-05T12:00:00Z');
+ assert.equal(html.includes('\\\\n<article'),false);
+ assert.match(html,/Notice – “Bank” &amp; finance/);
+ assert.doesNotMatch(html,/&nbsp;|&ndash;|&ldquo;|&rdquo;/);
+ assert.match(html,/Original publication: <a href="https:\/\/pib\\.gov\\.in\/example"/);
+});
