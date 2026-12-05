@@ -189,6 +189,10 @@
   var out = document.getElementById('out');
   var go = document.getElementById('go');
   if (!form || !out || !go) return;
+  // Some pages retain an historical equation catalogue for reference but use
+  // a maintained, domain-specific runtime. Never let this generic form builder
+  // mount first and then compete with that runtime for the same form/button.
+  if (form.hasAttribute('data-mortgage-tool') || form.hasAttribute('data-balloon-tool')) return;
 
   var eqs = prepare(cfg);
   var solvable = {};
