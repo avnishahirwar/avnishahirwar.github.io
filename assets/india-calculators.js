@@ -8,8 +8,10 @@ const messages={
 en:{invalid:'Please enter valid non-negative values. Required rates and denominators must be greater than zero.',result:'Estimated result',note:'Illustrative estimate only. Confirm applicable rates, rules and records with the relevant authority.'},
 hi:{invalid:'कृपया सही और शून्य या उससे अधिक मान भरें। आवश्यक दरें और हर शून्य से अधिक होने चाहिए।',result:'अनुमानित परिणाम',note:'यह केवल अनुमान है। लागू दरों, नियमों और रिकॉर्ड की पुष्टि संबंधित प्राधिकरण से करें।'}
 };
-let lang='en';
-function line(label,value){return '<p><strong>'+label+':</strong> '+value+'</p>';}
+let lang=document.documentElement.lang==='hi'?'hi':'en';
+const HI={'Base annual tax':'मूल वार्षिक कर','Rebate':'छूट','Surcharge':'अधिभार','Estimated annual property tax':'अनुमानित वार्षिक संपत्ति कर','Monthly equivalent':'मासिक समतुल्य','Stamp duty':'स्टाम्प शुल्क','Registration fee':'पंजीयन शुल्क','Other fixed charges':'अन्य निश्चित शुल्क','Estimated total charges':'अनुमानित कुल शुल्क','Total as % of property value':'संपत्ति मूल्य का कुल %','Square metres':'वर्ग मीटर','Square feet':'वर्ग फुट','Acres':'एकड़','Hectares':'हेक्टेयर','Square yards':'वर्ग गज','Total credits':'कुल क्रेडिट','Credit-weighted CGPA':'क्रेडिट-भारित CGPA','Method':'विधि','System capacity':'सिस्टम क्षमता','Capacity considered for central assistance':'केंद्रीय सहायता के लिए मानी गई क्षमता','Estimated central subsidy':'अनुमानित केंद्रीय सब्सिडी','Capacity above 3 kW':'3 kW से अधिक क्षमता','No additional central CFA under the standard residential cap':'मानक आवासीय सीमा के तहत अतिरिक्त केंद्रीय सहायता नहीं','Estimated required capacity':'अनुमानित आवश्यक क्षमता','Roof-area capacity estimate':'छत के क्षेत्रफल के अनुसार क्षमता','Suggested capacity within roof area':'छत में सुझाई गई क्षमता','Estimated monthly generation':'अनुमानित मासिक उत्पादन','Estimated monthly bill offset':'अनुमानित मासिक बिल में कमी','Estimated system cost':'अनुमानित सिस्टम लागत','Entered subsidy estimate':'दर्ज की गई सब्सिडी का अनुमान','Simple payback estimate':'सरल लागत-वसूली अवधि',' months':' माह',' acres':' एकड़','Enter matching comma-separated SGPA and credit values. SGPA must be 0–10 and credits must be positive.':'SGPA और क्रेडिट के मान कॉमा से अलग करके बराबर संख्या में भरें। SGPA 0–10 के बीच और क्रेडिट शून्य से अधिक होने चाहिए।','Use only declared semester results and applicable RGPV ordinance rules. This tool does not decide division, grace marks or final degree eligibility.':'केवल घोषित सेमेस्टर परिणामों और लागू RGPV अध्यादेश के नियमों का उपयोग करें। यह टूल श्रेणी, ग्रेस अंक या अंतिम डिग्री की पात्रता तय नहीं करता।'};
+const t=x=>lang==='hi'&&HI[x]?HI[x]:x;
+function line(label,value){return '<p><strong>'+t(label)+':</strong> '+(lang==='hi'?String(value).replace(/ months$/,' माह').replace(/ acres$/,' एकड़').replace(/ sq ft$/,' वर्ग फुट').replace(/ sq yd$/,' वर्ग गज'):value)+'</p>';}
 function calculate(){
  const v={};form.querySelectorAll('[data-field]').forEach(el=>v[el.dataset.field]=Number(el.value));
  if([...form.querySelectorAll('[data-field]')].some(el=>!Number.isFinite(Number(el.value))||Number(el.value)<0)){out.hidden=false;out.innerHTML=messages[lang].invalid;return;}
@@ -35,15 +37,15 @@ function calculate(){
  }
  case 'rgpv-cgpa':{
   const sgpa=$('#sgpa').value.split(',').map(Number),credits=$('#credits').value.split(',').map(Number);
-  if(!sgpa.length||sgpa.length!==credits.length||sgpa.some(x=>!Number.isFinite(x)||x<0||x>10)||credits.some(x=>!Number.isFinite(x)||x<=0)){out.hidden=false;out.textContent='Enter matching comma-separated SGPA and credit values. SGPA must be 0–10 and credits must be positive.';return;}
+  if(!sgpa.length||sgpa.length!==credits.length||sgpa.some(x=>!Number.isFinite(x)||x<0||x>10)||credits.some(x=>!Number.isFinite(x)||x<=0)){out.hidden=false;out.textContent=t('Enter matching comma-separated SGPA and credit values. SGPA must be 0–10 and credits must be positive.');return;}
   const total=credits.reduce((a,b)=>a+b,0),cgpa=sgpa.reduce((s,x,i)=>s+x*credits[i],0)/total;
-  html=line('Total credits',fmt(total,0))+line('Credit-weighted CGPA',fmt(cgpa,3))+line('Method','Σ(SGPA × semester credits) ÷ Σ(semester credits)')+'<p>Use only declared semester results and applicable RGPV ordinance rules. This tool does not decide division, grace marks or final degree eligibility.</p>';
+  html=line('Total credits',fmt(total,0))+line('Credit-weighted CGPA',fmt(cgpa,3))+line('Method','Σ(SGPA × semester credits) ÷ Σ(semester credits)')+'<p>'+t('Use only declared semester results and applicable RGPV ordinance rules. This tool does not decide division, grace marks or final degree eligibility.')+'</p>';
   break;
  }
  case 'solar-subsidy':{
   if(v.kw<=0){out.hidden=false;out.textContent=messages[lang].invalid;return;}
   const eligible=Math.min(v.kw,3),first=Math.min(eligible,2),additional=Math.max(0,eligible-2),subsidy=first*v.first+additional*v.next;
-  html=line('System capacity',fmt(v.kw,2)+' kW')+line('Capacity considered for central assistance',fmt(eligible,2)+' kW')+line('Estimated central subsidy','₹'+fmt(subsidy))+line('Capacity above 3 kW','No additional central CFA under the standard residential cap');
+  html=line('System capacity',fmt(v.kw,2)+' kW')+line('Capacity considered for central assistance',fmt(eligible,2)+' kW')+line('Estimated central subsidy','₹'+fmt(subsidy))+line('Capacity above 3 kW',t('No additional central CFA under the standard residential cap'));
   break;
  }
  case 'rooftop-solar':{
