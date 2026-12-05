@@ -2595,3 +2595,18 @@ test('shared GTM analytics is production-host-only and does not load the retired
     assert.doesNotMatch(html, /G-QVWQSEDRGL/, name + ' must not load the retired direct GA4 property');
   }
 });
+
+test('redirect aliases stay out of internal calculator search while preserving the canonical destination', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const human = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
+  const alias = fs.readFileSync(path.join(root, 'calculators/psi-converter.html'), 'utf8');
+  assert.ok(index.some(entry => entry.url === '/calculators/psi-calculator.html'));
+  assert.ok(!index.some(entry => entry.url === '/calculators/psi-converter.html'));
+  assert.ok(!directory.includes('href="/calculators/psi-converter.html"'));
+  assert.ok(!about.includes('href="/calculators/psi-converter.html"'));
+  assert.ok(!human.includes('href="/calculators/psi-converter.html"'));
+  assert.match(alias, /http-equiv="refresh" content="0;url=\/calculators\/psi-calculator\.html"/);
+  assert.match(alias, /rel="canonical" href="https:\/\/friendlycalculator\.in\/calculators\/psi-calculator\.html"/);
+});
