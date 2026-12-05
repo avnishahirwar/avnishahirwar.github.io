@@ -27,8 +27,14 @@ module.exports = function getCatalogueCounts(root) {
     '/international/uk-student-loan-calculator.html',
     '/international/us-home-affordability-calculator.html'
   ];
+  const assignedDirectoryRoutes = require('../config/site-directory-category-assignments.json').categories
+    .flatMap(category => category.urls)
+    .filter(url => url.startsWith('/calculators/'));
+  const publishedDirectoryRoutes = require('../scripts/sync-calculator-counts.cjs').publishedCalculatorEntries()
+    .map(entry => entry.url);
   const expectedSearchIndexUrls = [...new Set([
-    ...canonicalCalculatorUrls.filter(url => !qualityReviewRoutes.has(url)),
+    ...assignedDirectoryRoutes,
+    ...publishedDirectoryRoutes,
     ...architectureCalculatorUrls,
     ...searchableInternationalPaths.filter(pathname =>
       sitemapUrls.some(url => new URL(url).pathname === pathname))
