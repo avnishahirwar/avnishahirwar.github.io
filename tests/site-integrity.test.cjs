@@ -2582,15 +2582,17 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  // Homepage analytics is injected by the shared shell, not duplicated inline.
+  assert.doesNotMatch(homepage, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL/i);
+  assert.doesNotMatch(homepage, /gtag\(['"]config['"],\s*['"]G-QVWQSEDRGL['"]\)/i);
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]/);
+  assert.match(shell, /if\(isProductionAnalyticsHost/);
   const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
+  const start = salary.indexOf(gate);
+  const end = salary.indexOf('\n}\n</script>', start);
+  assert.ok(start >= 0 && end > start, 'salary calculator GA4 must be enclosed by the production-host gate');
+  const code = salary.slice(start, end);
+  assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), 'salary calculator must retain the GA4 property configuration');
   assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
 });
