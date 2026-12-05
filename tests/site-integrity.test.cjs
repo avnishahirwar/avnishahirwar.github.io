@@ -379,7 +379,7 @@ test('calculator directory exposes its curated core catalogue and keeps business
   const duplicateLinks = links.filter((url, index) => links.indexOf(url) !== index);
   assert.deepEqual(duplicateLinks, [], 'The directory must not repeat calculator routes across categories.');
   assert.equal(new Set(links).size, expectedCoreCalculatorCount + qualityReviewRoutes.size);
-  assert.ok(links.every(url => canonicalCalculatorUrls.includes(url) || qualityReviewRoutes.has(url)));
+  assert.ok(links.every(url => expectedSearchIndexUrls.includes(url) || qualityReviewRoutes.has(url)));
   assert.deepEqual([...listedReviewRoutes].sort(), [...qualityReviewRoutes].sort());
   for (const url of qualityReviewRoutes) {
     const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
@@ -1022,7 +1022,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   assert.match(cookies, /Last updated: 1 December 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
-  assert.doesNotMatch(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Cookie Policy remains linked from Privacy, not the compact footer');
+  assert.match(shell.slice(shell.indexOf('const footerPaths='), shell.indexOf('const footerLinks=')), /cookies\.html/i, 'Keep the Cookie Policy link in the existing footer');
   
 });
 
@@ -1887,7 +1887,7 @@ test('four new informational calculators remain available but noindex during qua
     for (const script of inlineScripts) assert.doesNotThrow(() => new vm.Script(script), slug + ' script must parse');
     assert.ok(searchIndex.some(item => item.url === '/calculators/' + slug + '.html'), slug + ' remains available in on-site search while noindex');
     const directoryListed = directory.includes('href="/calculators/' + slug + '.html"');
-    assert.equal(directoryListed, ['love-compatibility-calculator', 'friendship-compatibility-calculator'].includes(slug), slug + ' directory visibility must match its curated placement');
+    assert.equal(directoryListed, ['love-compatibility-calculator', 'friendship-compatibility-calculator', 'pm-kisan-eligibility-checker'].includes(slug), slug + ' directory visibility must match its curated placement');
     assert.ok(!about.includes('href="/calculators/' + slug + '.html"'), slug + ' remains out of the indexable About catalogue while noindex');
   }
   const medical = fs.readFileSync(path.join(root, 'calculators/medical-unit-converter.html'), 'utf8');
