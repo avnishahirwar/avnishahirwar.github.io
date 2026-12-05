@@ -1444,3 +1444,5 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
 test('generic calculator applies the 100 ceiling only to percentage rate fields', () => {
   assert.ok(source.includes('def.fields.some(([id,label])=>id==="rate"&&label.includes("%"))&&values.rate>100'));
 });
+
+ test("generic calculator accepts signed values only for formulas that support negative inputs",()=>{\n  for(const key of ["modulo calculator","rounding calculator","significant figures calculator","scientific notation converter","decimal to fraction calculator","mixed number calculator","arithmetic progression calculator","geometric progression calculator","long division calculator","time zone converter"]) assert.ok(source.includes("\\\""+key+"\\\""),"Missing signed-input policy for "+key);\n  assert.ok(source.includes("values[id]<0&&!signedNumericFields.has(id)"));\n  assert.ok(source.includes("\\\"sourceOffset\\\",\\\"targetOffset\\\""));\n  assert.ok(source.includes("\\\"dividend\\\",\\\"divisor\\\""));\n});
