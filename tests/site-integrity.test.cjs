@@ -31,6 +31,29 @@ function assertPublishedSearchRoutesIndexed(searchIndex) {
   assert.deepEqual(expectedSearchIndexUrls.filter(url => !routeSet.has(url)), [], 'Every published catalogue route must be searchable');
 }
 
+const indexableChemistrySlugs = new Set([
+  'mixing-ratio-calculator',
+  'actual-yield-calculator',
+  'solution-dilution-calculator',
+  'entropy-calculator',
+  'boiling-point-calculator',
+  'arrhenius-equation-calculator'
+]);
+function assertChemistryPageIndexingState(slug, page, route, directory, about) {
+  const isIndexable = indexableChemistrySlugs.has(slug);
+  if (isIndexable) {
+    assert.doesNotMatch(page, /name="robots" content="noindex/i, slug + ' is indexable');
+    assert.ok(sitemap.includes('https://friendlycalculator.in' + route));
+    assert.ok(directory.includes('href="' + route + '"'));
+    assert.ok(about.includes('href="' + route + '"'));
+  } else {
+    assert.match(page, /name="robots" content="noindex,follow/i, slug + ' remains noindex pending review');
+    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assert.ok(!directory.includes('href="' + route + '"'));
+    assert.ok(!about.includes('href="' + route + '"'));
+  }
+}
+
 function localFile(url, baseFile = 'index.html') {
   const parsed = new URL(url, 'https://friendlycalculator.in/' + baseFile);
   if (parsed.origin !== 'https://friendlycalculator.in') return null;
@@ -1914,15 +1937,13 @@ test('four chemistry batch calculators remain noindex during content review', ()
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1948,14 +1969,12 @@ test('ten chemistry batch 03 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -1983,14 +2002,12 @@ test('ten chemistry batch 04 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2018,14 +2035,12 @@ test('ten chemistry batch 05 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2053,14 +2068,12 @@ test('ten chemistry batch 06 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2088,14 +2101,12 @@ test('ten chemistry batch 07 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2123,14 +2134,12 @@ test('ten chemistry batch 08 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2158,14 +2167,12 @@ test('ten chemistry batch 09 calculators remain noindex during content review', 
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2190,14 +2197,12 @@ test('seven chemistry batch 10 calculators remain noindex during content review'
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /name="robots" content="noindex,follow/i, 'Chemistry page remains noindex pending content review');
-    assert.ok(!sitemap.includes('https://friendlycalculator.in' + route));
+    assertChemistryPageIndexingState(slug, page, route, directory, about);
     assert.match(page, /"@type":"SoftwareApplication"/);
     assert.match(page, /<form id="calcForm"/);
     assert.match(page, /<h2>Formula<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
-    assert.ok(!directory.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the public directory');
-    assert.ok(!about.includes('href="' + route + '"'), 'Noindex chemistry page stays out of the About index');
+
     assert.ok(index.some(item => item.url === route));
   }
   assertPublishedSearchRoutesIndexed(index);
@@ -2212,8 +2217,7 @@ test('three remaining chemistry calculators remain noindex during content review
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
  for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));
- assert.match(page,/name="robots" content="noindex,follow/i);
- assert.ok(!sitemap.includes('https://friendlycalculator.in'+route));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ assertChemistryPageIndexingState(slug,page,route,directory,about);assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
