@@ -215,6 +215,22 @@
           renderLoanSchedule(output,{principal:principalAmount,rate:values.rate,months,heading:"Monthly and annual loan repayment",note:lookupKey==="education loan calculator"?"The repayment principal includes the calculator's separately estimated simple-interest moratorium amount. The repayment schedule then uses a constant monthly rate.":"The schedule assumes a constant rate and regular monthly payments; lender fees, rate resets, prepayments and rounding policies may change the actual statement."});
         }
       }
+      if(lookupKey==="home loan amortization schedule calculator"&&values.principal>0&&values.rate>=0&&values.years>0){
+        const months=Math.round(values.years*12),paymentRow=rows.find(row=>/monthly emi/i.test(row[0]));
+        if(months>0&&months<=600)renderLoanSchedule(output,{principal:values.principal,rate:values.rate,months,payment:paymentRow&&typeof paymentRow[1]==="number"?paymentRow[1]:undefined,heading:"Home loan annual principal and interest breakdown",showMonthly:false,note:"Annual totals are grouped from the same fixed-rate reducing-balance calculation used by this home-loan schedule."});
+      }
+      if(lookupKey==="emi vs lump sum calculator"&&values.amount>values.down&&values.rate>=0&&values.years>0){
+        const principal=values.amount-values.down,months=Math.round(values.years*12),paymentRow=rows.find(row=>/monthly emi/i.test(row[0]));
+        if(months>0&&months<=600)renderLoanSchedule(output,{principal,rate:values.rate,months,payment:paymentRow&&typeof paymentRow[1]==="number"?paymentRow[1]:undefined,heading:"Financed amount vs loan interest",chartTitle:"Principal financed vs loan interest",showMonthly:false,note:"The schedule covers the financed purchase amount only. The upfront payment and one-time loan fee remain separate from loan interest."});
+      }
+      if(lookupKey==="credit card interest calculator"&&values.balance>0&&values.rate>=0&&values.days>0&&values.days<=36500){
+        const days=values.days,totalInterest=values.balance*values.rate/100*days/365,annualRows=[];let accrued=0;
+        for(let day=0,year=1;day<days;year++){
+          const span=Math.min(365,days-day),interest=values.balance*values.rate/100*span/365,opening=values.balance+accrued;
+          accrued+=interest;annualRows.push({year:"Period "+year+" ("+span+" days)",opening,principal:0,interest,closing:values.balance+accrued});day+=span;
+        }
+        renderAccumulation(output,{title:"Outstanding balance vs estimated interest",principal:values.balance,interest:totalInterest,principalLabel:"Outstanding balance",interestLabel:"Estimated interest",principalColumnLabel:"Additional payments",annualRows,tableTitle:"Interest accrual-period schedule",note:"Simple daily accrual estimate on the entered balance. Actual card statements can use different daily-balance, payment, fee and compounding rules."});
+      }
       if(lookupKey==="gold loan calculator"&&values.principal>0&&Number.isInteger(values.months)&&values.months>0&&values.months<=120){
         const months=values.months,rate=values.rate,monthlyRate=rate/1200;
         if(String(values.mode).startsWith("Monthly")){
