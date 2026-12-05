@@ -15,14 +15,18 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(index, /<sitemapindex\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const urls = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(urls, [
-    `${origin}/sitemap.xml`,
-    `${origin}/sitemap-locales.xml`,
-    `${origin}/sitemap-uk-us.xml`,
-    `${origin}/sitemap-architecture.xml`,
-    ...(hasRecentNews ? [`${origin}/sitemap-news.xml`] : []),
-    `${origin}/sitemap-newsroom.xml`
-  ]);
+  const expectedBase = [
+    `https://friendlycalculator.in/sitemap.xml`,
+    `https://friendlycalculator.in/sitemap-uk-us.xml`,
+    `https://friendlycalculator.in/sitemap-architecture.xml`,
+    ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
+    `https://friendlycalculator.in/sitemap-newsroom.xml`
+  ];
+  assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
+  assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
+  assert.ok(!urls.includes(`https://friendlycalculator.in/sitemap-locales.xml`), 'Root index must not include a nested sitemap index.');
+  const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
+  assert.match(localeIndex, /<sitemapindex\b/, 'Legacy locale index remains available.');
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);
     assert.ok(fs.existsSync(path.join(root, filename)), `Missing referenced sitemap: ${filename}`);
@@ -38,14 +42,16 @@ test('canonical sitemap gives every public URL a valid lastmod date', () => {
 });
 
 test('robots declares the top-level sitemap index and keeps crawler policy public', () => {
-  assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\\.')}/sitemap-index\\.xml`));
+  assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\.')}/sitemap-index\.xml`));
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
 });
 
-test('locale sitemap generator preserves the newsroom sitemap and conditionally includes recent News', () => {
+test('locale sitemap generator flattens locale URL sets into the root index', () => {
   assert.ok(generator.includes("'sitemap-newsroom.xml'"), 'Generator must include the newsroom sitemap');
   assert.ok(generator.includes('buildNewsSitemap'), 'Generator must determine News sitemap eligibility from the rolling 48-hour window');
-  assert.ok(generator.includes('sitemap-news.xml'), 'Generator must include the News sitemap when eligible');
+  assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
+  assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
+  assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
 });
