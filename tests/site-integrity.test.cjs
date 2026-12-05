@@ -6,7 +6,24 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemapFiles = ['sitemap.xml'];
+const localeSitemapIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
+for (const match of localeSitemapIndex.matchAll(/<loc>https:\/\/friendlycalculator\.in\/(sitemap-[a-z0-9-]+\.xml)<\/loc>/g)) {
+  if (match[1] !== 'sitemap-en.xml') sitemapFiles.push(match[1]);
+}
+const sitemapUrlBlocks = new Map();
+for (const filename of sitemapFiles) {
+  const filePath = path.join(root, filename);
+  if (!fs.existsSync(filePath)) continue;
+  const xml = fs.readFileSync(filePath, 'utf8');
+  for (const match of xml.matchAll(/<url\b[^>]*>[\s\S]*?<\/url>/g)) {
+    const block = match[0];
+    const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (loc && !sitemapUrlBlocks.has(loc)) sitemapUrlBlocks.set(loc, block);
+  }
+}
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+  [...sitemapUrlBlocks.values()].join('\n') + '\n</urlset>\n';
 const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
@@ -1588,7 +1605,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose a concise set of 17 popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
@@ -2578,19 +2595,17 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics load only through the production-host-gated shared GTM shell', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(location\.hostname\.toLowerCase\(\)\)/);
+  assert.ok(shell.includes("gtmScript.src='https://www.googletagmanager.com/gtm.js?id=GTM-MGJQH4DB';"));
+  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.ok(homepage.includes('GA4 is configured through GTM-MGJQH4DB only.'));
+  assert.ok(homepage.includes('/assets/site-shell.js'));
+  assert.ok(salary.includes('/assets/site-shell.js'));
+  assert.doesNotMatch(homepage, /gtag\('config','G-QVWQSEDRGL'\)/);
+  assert.doesNotMatch(salary, /gtag\('config','G-QVWQSEDRGL'\)/);
   assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
 });
