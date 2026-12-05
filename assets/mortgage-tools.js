@@ -268,7 +268,141 @@
     return String(item.value);
   }
 
-  function renderResult(output, rows, type) {
+  function mortgageAnnualSchedule(principal, rateForPeriod, scheduledPayment, extraPayment, maxPeriods, periodsPerYear) {
+    let balance=principal,totalInterest=0,bucket=null;
+    const annualRows=[];
+    for(let period=1;period<=maxPeriods&&balance>0.000001;period+=1){
+      const opening=balance,rate=typeof rateForPeriod==='function'?rateForPeriod(period):rateForPeriod;
+      const interest=opening*rate,due=scheduledPayment+extraPayment;
+      if(!Number.isFinite(due)||due<interest-0.000001)throw new RangeError('The payment must cover the interest due in each period.');
+      const principalPaid=Math.min(balance,Math.max(0,due-interest));
+      balance=Math.max(0,balance-principalPaid);
+      if(balance<0.000001)balance=0;
+      totalInterest+=interest;
+      const year=Math.ceil(period/periodsPerYear);
+      if(!bucket)bucket={year,opening,principal:0,interest:0,closing:opening};
+      bucket.principal+=principalPaid;bucket.interest+=interest;bucket.closing=balance;
+      if(period%periodsPerYear===0||period===maxPeriods||balance===0){annualRows.push(bucket);bucket=null;}
+    }
+    return {principal,totalInterest,annualRows,balance};
+  }
+
+  function renderMortgageFinanceBreakdowns(output,type,v,rows) {
+    if(!root.FriendlyFinanceBreakdown||!output)return;
+    const render=(heading,schedule,note,principalLabel,interestLabel)=>{
+      if(!schedule||!schedule.annualRows||!schedule.annualRows.length)return;
+      const slot=root.document.createElement('div');
+      slot.className='mortgage-finance-breakdown';
+      output.appendChild(slot);
+      root.FriendlyFinanceBreakdown.render(slot,{
+        title:heading,principal:schedule.principal,interest:schedule.totalInterest,
+        principalLabel:principalLabel||'Principal repaid',
+        interestLabel:interestLabel||'Total interest',
+        principalColumnLabel:'Principal repaid',
+        annualRows:schedule.annualRows,
+        tableTitle:'Year-by-year repayment schedule',
+        note:note||'Annual totals use the selected loan rate, compounding and payment assumptions.'
+      });
+    };
+    const build=(principal,rate,months,perYear,pmt,extra=0,note='')=>{
+      return mortgageAnnualSchedule(principal,rate,pmt,extra,months,perYear);
+    };
+    const addLoan=(heading,principal,periodRate,months,perYear,pmt,extra,note)=>{
+      render(heading,build(principal,periodRate,months,perYear,pmt,extra,note),note);
+    };
+
+    if(type==='penalty')return;
+
+    if(type==='arm'){
+      const b=base(v,12),maxMonths=b.years*12;
+      let balance=b.principal,totalInterest=0,currentRate=b.annualRate,bucket=null;
+      const annualRows=[];
+      let currentPayment=payment(balance,b.rate,maxMonths);
+      for(let month=1;month<=maxMonths&&balance>0.000001;month+=1){
+        if(month>1&&(month-1)%(v.resetEveryYears*12)===0){
+          const delta=Math.max(-v.resetCap,Math.min(v.resetCap,v.adjustmentPerReset));
+          currentRate=Math.max(0,Math.max(b.annualRate-v.lifetimeCap,Math.min(b.annualRate+v.lifetimeCap,currentRate+delta)));
+          currentPayment=payment(balance,periodicRate(currentRate,b.compounds,12),maxMonths-month+1);
+        }
+        const opening=balance,interest=opening*periodicRate(currentRate,b.compounds,12);
+        const principalPaid=Math.min(balance,Math.max(0,currentPayment-interest));
+        balance=Math.max(0,balance-principalPaid);if(balance<0.000001)balance=0;
+        totalInterest+=interest;
+        if(!bucket)bucket={year:Math.ceil(month/12),opening,principal:0,interest:0,closing:opening};
+        bucket.principal+=principalPaid;bucket.interest+=interest;bucket.closing=balance;
+        if(month%12===0||month===maxMonths||balance===0){annualRows.push(bucket);bucket=null;}
+      }
+      render('Adjustable-rate mortgage: principal vs interest',{principal:b.principal,totalInterest,annualRows},'Uses the same reset interval, per-reset cap, lifetime cap and rate-change inputs as the adjustable-rate scenario.');
+      return;
+    }
+
+    if(type==='interest-only'){
+      const b=base(v,12),monthlyRate=periodicRate(b.annualRate,b.compounds,12);
+      const ioMonths=Math.round(v.interestOnlyYears*12),totalMonths=b.years*12;
+      const remaining=totalMonths-ioMonths,regularPayment=remaining>0?payment(b.principal,monthlyRate,remaining):0;
+      let balance=b.principal,totalInterest=0,bucket=null;
+      const annualRows=[];
+      for(let month=1;month<=totalMonths;month+=1){
+        const opening=balance,interest=opening*monthlyRate;
+        const principalPaid=remaining===0?(month===totalMonths?balance:0):(month<=ioMonths?0:Math.min(balance,Math.max(0,regularPayment-interest)));
+        balance=Math.max(0,balance-principalPaid);if(balance<0.000001&&remaining>0)balance=0;
+        totalInterest+=interest;
+        if(!bucket)bucket={year:Math.ceil(month/12),opening,principal:0,interest:0,closing:opening};
+        bucket.principal+=principalPaid;bucket.interest+=interest;bucket.closing=balance;
+        if(month%12===0||month===totalMonths||balance===0){annualRows.push(bucket);bucket=null;}
+      }
+      render('Interest-only period and repayment: principal vs interest',{principal:b.principal,totalInterest,annualRows},'Principal remains outstanding during the interest-only period, then amortizes over the remaining term. A full-term interest-only scenario shows principal due at maturity.','Principal repaid / due','Total interest');
+      return;
+    }
+
+    if(type==='comparison'){
+      const b=base(v,12),firstRate=periodicRate(b.annualRate,b.compounds,12),secondRate=periodicRate(v.secondRate,b.compounds,12);
+      addLoan('Option A: principal vs interest',b.principal,firstRate,b.years*12,12,payment(b.principal,firstRate,b.years*12),0,'Option A uses the first entered rate and term.');
+      addLoan('Option B: principal vs interest',b.principal,secondRate,v.secondTermYears*12,12,payment(b.principal,secondRate,v.secondTermYears*12),0,'Option B uses the alternative entered rate and term.');
+      return;
+    }
+    if(type==='refinance'){
+      const principal=v.loanAmount,oldRate=periodicRate(v.annualRate,12,12),newRate=periodicRate(v.newRate,12,12);
+      const oldMonths=v.termYears*12,newMonths=v.newTermYears*12;
+      addLoan('Current loan: principal vs interest',principal,oldRate,oldMonths,12,payment(principal,oldRate,oldMonths),0,'Current-rate scenario. Refinance costs are reported separately.');
+      addLoan('Refinanced loan: principal vs interest',principal,newRate,newMonths,12,payment(principal,newRate,newMonths),0,'New-rate scenario. Closing costs are excluded from loan interest.');
+      return;
+    }
+    if(type==='points'){
+      const b=base(v,12),oldRate=periodicRate(b.annualRate,b.compounds,12),newRate=periodicRate(Math.max(0,b.annualRate-v.rateReduction),b.compounds,12);
+      addLoan('Before points: principal vs interest',b.principal,oldRate,b.periods,12,payment(b.principal,oldRate,b.periods),0,'Before the assumed discount-point rate reduction.');
+      addLoan('After points: principal vs interest',b.principal,newRate,b.periods,12,payment(b.principal,newRate,b.periods),0,'After the assumed rate reduction; upfront points cost stays separate.');
+      return;
+    }
+    if(type==='payoff'||type==='acceleration'||type==='prepayment'){
+      const b=base(v),scheduled=payment(b.principal,b.rate,b.periods),extra=(v.extraMonthlyPayment||0)*12/b.frequency;
+      addLoan('Scheduled payments: principal vs interest',b.principal,b.rate,b.periods,b.frequency,scheduled,0,'Baseline schedule before extra principal payments.');
+      if(extra>0)addLoan('With extra principal: principal vs interest',b.principal,b.rate,b.periods,b.frequency,scheduled,extra,'Extra monthly principal is converted to the selected payment frequency.');
+      return;
+    }
+    if(type==='biweekly'||type==='biweekly-payment'){
+      const b=base(v,12),monthlyRate=periodicRate(b.annualRate,b.compounds,12);
+      const monthlyPayment=payment(b.principal,monthlyRate,b.years*12),biweeklyRate=periodicRate(b.annualRate,b.compounds,26);
+      addLoan('Regular biweekly: principal vs interest',b.principal,biweeklyRate,b.years*26+26,26,monthlyPayment*12/26,0,'Regular biweekly payments are the monthly payment converted to 26 payments per year.');
+      addLoan('Accelerated biweekly: principal vs interest',b.principal,biweeklyRate,b.years*26+26,26,monthlyPayment/2,0,'Accelerated biweekly payments are one half of the monthly payment, paid every two weeks.');
+      return;
+    }
+    if(type==='rate'){
+      const principal=Number(v.loanAmount),months=Math.round(Number(v.termYears)*12),annualRate=rows&&rows[0]&&Number(rows[0].value);
+      if(Number.isFinite(principal)&&principal>0&&Number.isFinite(months)&&months>0&&Number.isFinite(annualRate)){
+        const impliedRate=periodicRate(annualRate,12,12);
+        addLoan('Implied mortgage rate: principal vs interest',principal,impliedRate,months,12,v.targetPayment,0,'The annual rate solved from the entered target monthly payment is used for this schedule.');
+      }
+      return;
+    }
+
+    const b=base(v,type==='simple'?FREQUENCIES[v.paymentFrequency||'monthly']:12),scheduled=payment(b.principal,b.rate,b.periods);
+    if(type==='home'||type==='taxes-insurance'||type==='simple'||type==='interest'){
+      addLoan('Mortgage principal vs interest',b.principal,b.rate,b.periods,b.frequency,scheduled,0,'Uses the selected compounding and payment-frequency assumptions. Property tax, insurance and maintenance are excluded from this principal/interest split.');
+    }
+  }
+
+  function renderResult(output, rows, type, values) {
     output.replaceChildren();
     const heading = document.createElement('h3');
     heading.textContent = 'Estimate';
@@ -287,6 +421,7 @@
       ? 'Illustrative calculation only. Enter the exact method, rate, period and fees stated by your lender; penalty rules differ by contract and jurisdiction.'
       : 'Estimate only. The selected currency changes display formatting, not the underlying numeric inputs. Local taxes, fees, insurance rules and lender terms vary; enter applicable amounts yourself.';
     output.append(heading, list, note);
+    renderMortgageFinanceBreakdowns(output,type,values||{},rows);
     output.hidden = false;
   }
 
@@ -339,6 +474,7 @@
     output.classList.add('mortgage-tool-result');
     output.hidden = true;
     let lastRows = null;
+    let lastValues = null;
     const calculate = function () {
       if (!form.reportValidity()) return;
       const values = {};
@@ -348,7 +484,8 @@
       });
       try {
         lastRows = calculateMortgageTool(type, values);
-        renderResult(output, lastRows, type);
+        lastValues = values;
+        renderResult(output, lastRows, type, values);
       } catch (error) {
         output.replaceChildren();
         const message = document.createElement('p');
@@ -360,7 +497,7 @@
     };
     button.addEventListener('click', calculate);
     form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
-    const refresh = () => { if (lastRows) renderResult(output, lastRows, type); };
+    const refresh = () => { if (lastRows) renderResult(output, lastRows, type, lastValues); };
     root.addEventListener('fc:localechange', refresh);
     root.addEventListener('fc:locale-ready', refresh);
   }
@@ -368,8 +505,16 @@
   const api = Object.freeze({ calculateMortgageTool, periodicRate, payment, amortize });
   root.FCMortgageTools = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  function loadAndMount() {
+    if (!root.document || root.FriendlyFinanceBreakdown) { mount(); return; }
+    const script=root.document.createElement('script');
+    script.src='/assets/finance-breakdown.js';
+    script.onload=mount;
+    script.onerror=mount;
+    (root.document.head||root.document.documentElement).appendChild(script);
+  }
   if (root.document) {
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', mount, { once: true });
-    else mount();
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', loadAndMount, { once: true });
+    else loadAndMount();
   }
 })(typeof window !== 'undefined' ? window : globalThis);
