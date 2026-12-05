@@ -56,13 +56,24 @@ test('About lists the same unified catalogue total, including international rout
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
 });
 
-test('homepage hero and social snippets all use the canonical catalogue total', () => {
+test('homepage hero and generated count metadata use the canonical total without hardcoding it into social snippets', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const total = catalogueCount().toLocaleString('en-US');
   const displayedCounts = [...homepage.matchAll(/Browse\s+([\d,]+)\s+free(?:\s+online)?\s+calculators/gi)]
     .map(match => match[1]);
-  assert.equal(displayedCounts.length, 4, 'homepage meta, social and hero copy should share four count references');
-  assert.deepEqual(displayedCounts, [total, total, total, total]);
+  assert.deepEqual(displayedCounts, [total], 'the visible homepage hero count must match the canonical catalogue');
+  const countMeta = homepage.match(/<meta name="fc-catalogue-count" content="([\d,]+)">/);
+  assert.ok(countMeta, 'homepage should expose the generated canonical catalogue total');
+  assert.equal(countMeta[1], total);
+  for (const selector of [
+    /<meta name="description" content="([^"]*)">/i,
+    /<meta property="og:description" content="([^"]*)">/i,
+    /<meta name="twitter:description" content="([^"]*)">/i
+  ]) {
+    const match = homepage.match(selector);
+    assert.ok(match, 'homepage has each search and social description');
+    assert.doesNotMatch(match[1], /\b2,468\b/, 'search snippets must not freeze a stale catalogue count');
+  }
 });
 
 test('homepage header search count uses the canonical published catalogue total', () => {
