@@ -20,12 +20,27 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .key-reveal{background:#fff8e8;border:1px solid #ead8a9;border-radius:10px;padding:14px;overflow-wrap:anywhere}.key-reveal code{font-weight:800}.small{font-size:.82rem}.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap}
 @media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:22px 0}.panel{padding:16px}table{min-width:650px}}
 </style>
+
+<meta name="description" content="Admin sign in. Restricted access. Only an account with the verified admin role can enter this dashboard">
+
+<link rel="canonical" href="https://friendlycalculator.in/avnish-ai/admin.html">
+
+<meta property="og:title" content="AVNISH AI — Admin">
+<meta property="og:description" content="Admin sign in. Restricted access. Only an account with the verified admin role can enter this dashboard">
+<meta property="og:url" content="https://friendlycalculator.in/avnish-ai/admin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "AVNISH AI — Admin", "url": "https://friendlycalculator.in/avnish-ai/admin.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://friendlycalculator.in/"}, {"@type": "ListItem", "position": 2, "name": "AVNISH AI — Admin", "item": "https://friendlycalculator.in/avnish-ai/admin.html"}]}]}</script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand">AVNISH <b>AI</b> · ADMIN</div><a href="./" style="color:#dce5ed;text-decoration:none">Back to website</a></div></header>
 <main class="wrap">
 <section id="loginPanel" class="panel" style="max-width:460px;margin:35px auto">
-<h1>Admin sign in</h1><p class="muted">Restricted access. Only an account with the verified admin role can enter this dashboard.</p>
+<h1>Admin sign in</h2><p class="muted">Restricted access. Only an account with the verified admin role can enter this dashboard.</p>
 <form id="loginForm">
 <label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
@@ -34,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 </form></section>
 
 <section id="dashboard" class="hidden">
-<div class="topline"><div><h1>Dashboard</h1><p class="muted">Enquiries, API credentials and usage. Customer data is visible only to authenticated administrators.</p></div><button id="logoutButton" class="secondary">Sign out</button></div>
+<div class="topline"><div><h2>Dashboard</h2><p class="muted">Enquiries, API credentials and usage. Customer data is visible only to authenticated administrators.</p></div><button id="logoutButton" class="secondary">Sign out</button></div>
 <div id="keyReveal" class="key-reveal hidden" role="status"><strong>New API key — copy it now. It will not be shown again.</strong><p><code id="rawKey"></code></p><button id="copyKey" class="secondary" type="button">Copy API key</button></div>
 <div class="grid">
 <section class="panel"><h2>API key management</h2>
