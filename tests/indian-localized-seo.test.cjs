@@ -53,3 +53,15 @@ test('Indian locale routes are emitted in their own locale sitemaps', () => {
     assert.match(sitemap, new RegExp(`${origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/${locale}/calculators/(?:compound-interest|sip|emi|gst|ppf)-calculator`), `${locale} sitemap missing priority calculator route`);
   }
 });
+
+test('indexable Indian-language calculator pages have no bracketed machine description placeholders', () => {
+  for (const locale of ['hi', 'bn', 'mr', 'ta', 'te', 'gu', 'kn', 'ml', 'pa', 'or', 'bho', 'ne', 'ur', 'sd']) {
+    const dir = path.join(root, locale, 'calculators');
+    for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.html'))) {
+      const html = fs.readFileSync(path.join(dir, file), 'utf8');
+      if (/\bnoindex\b/i.test(html)) continue;
+      const description = descriptionFor(html);
+      assert.doesNotMatch(description, /^\s*\[[^\]]+\]\s*(Calculate|Estimate|Browse|Use|Free|How|The)/i, `${locale}/${file}`);
+    }
+  }
+});

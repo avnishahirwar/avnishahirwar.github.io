@@ -74,4 +74,18 @@ for (const locale of LOCALES) {
     pages++;
   }
 }
+for (const locale of LOCALES) {
+  const dir=path.join(ROOT,locale); if(!fs.existsSync(dir)) continue;
+  for (const file of walk(dir)) {
+    const rel=path.relative(dir,file).split(path.sep).join('/');
+    if (!rel.startsWith('calculators/') && !rel.startsWith('calculator/')) continue;
+    const html=fs.readFileSync(file,'utf8'); if(/noindex/i.test(html)) continue;
+    const tag=html.match(/<meta\b(?=[^>]*\bname\s*=\s*["']description["'])[^>]*>/i);
+    const current=tag?.[0].match(/\bcontent\s*=\s*(["'])(.*?)\1/i)?.[2] || '';
+    if (!/^\s*\[[^\]]+\]\s*(Calculate|Estimate|Browse|Use|Free|How|The)/i.test(current)) continue;
+    const title=html.match(/<title\b[^>]*>(.*?)<\/title>/is)?.[1]?.replace(/\s*\|\s*Friendly Calculator.*$/i,'').trim() || 'यह कैलकुलेटर';
+    const next=replaceDescription(html, title + ' — ' + GENERIC[locale]);
+    if(next!==html){fs.writeFileSync(file,next);changed++;}
+  }
+}
 console.log(JSON.stringify({locales:[...LOCALES], pagesConsidered:pages, pagesChanged:changed, dryRun:false}));

@@ -52,8 +52,13 @@ function relativeRoute(file, locale) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   return locale === 'en' ? rel : rel.slice(locale.length + 1);
 }
+function canonicalMatchesFile(file, url) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  const filePath = rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? '/' + rel.slice(0, -10) : '/' + rel;
+  return routePath(url) === routePath(new URL(filePath, ORIGIN).href);
+}
 function validPublic(file, html) {
-  return !isNoindex(html) && canonical(html, file) === new URL(routePath(canonical(html, file)), ORIGIN).href;
+  return !isNoindex(html) && canonicalMatchesFile(file, canonical(html, file));
 }
 function escapeXml(value) { return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function escapeAttr(value) { return escapeXml(value).replace(/'/g, '&#39;'); }
