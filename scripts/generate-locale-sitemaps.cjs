@@ -33,7 +33,8 @@ function walk(dir, files = []) {
       continue;
     }
     if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') &&
-        !EXCLUDED_FILES.has(entry.name.toLowerCase())) {
+        !EXCLUDED_FILES.has(entry.name.toLowerCase()) &&
+        !/^google[0-9a-f]+\\.html$/i.test(entry.name)) {
       const relative = path.relative(ROOT, path.join(dir, entry.name)).split(path.sep).join('/');
       if (!EXCLUDED_PATHS.has(relative)) files.push(relative);
     }
