@@ -8,6 +8,7 @@ on:
       - 'news/**/*.js'
       - 'sitemap-news.xml'
       - 'scripts/generate-news-sitemap.cjs'
+      - 'scripts/refresh-official-news.cjs'
       - 'scripts/lint-news-metadata.cjs'
       - 'tests/news-section.test.cjs'
       - '.github/workflows/news-sitemap.yml'
