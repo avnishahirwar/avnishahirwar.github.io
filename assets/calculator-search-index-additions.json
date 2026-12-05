@@ -3297,6 +3297,13 @@
     "description": "Free Mumbai Local Fare Per Km with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Monthly Budget Planner",
+    "url": "/calculators/monthly-budget-planner.html",
+    "category": "Personal Finance",
+    "keywords": "monthly budget planner budget worksheet income expenses monthly spending savings",
+    "description": "Compare monthly income with common spending categories using a private worksheet that calculates in your browser."
+  },
+  {
     "name": "Mushroom Growing Bags Calculator",
     "url": "/calculators/mushroom-growing-bags.html",
     "category": "Home & Garden",
