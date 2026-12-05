@@ -19,11 +19,9 @@ function publishedCalculatorEntries() {
     const absolute = path.resolve(ROOT, url.slice(1));
     if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
     const html = fs.readFileSync(absolute, 'utf8');
-    const noindex = /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
-      /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
-    // Thin pages set to noindex by scripts/adsense-quality-pass.cjs stay in the public catalogue
-    // (search, directory, About, counts); only the sitemap and robots meta change.
-    if (noindex && !html.includes('data-quality-pass="thin"')) continue;
+    // A robots noindex directive controls search-engine indexing, not internal discovery.
+    // Keep every existing self-canonical calculator searchable and listed in the directory/About.
+    // The XML sitemap generator independently excludes noindex pages from crawler-facing sitemaps.
     const canonicalTag = html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i);
     const canonicalHref = canonicalTag && canonicalTag[0].match(/\bhref\s*=\s*["']([^"']+)["']/i);
     let canonicalPath = url;
