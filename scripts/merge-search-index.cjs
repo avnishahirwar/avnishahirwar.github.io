@@ -29,10 +29,10 @@ const filteredIndex = index.filter((entry) => {
   const page = path.resolve(ROOT, entry.url.slice(1));
   if (!page.startsWith(calculatorRoot) || !fs.existsSync(page) || !fs.statSync(page).isFile()) return true;
   const html = fs.readFileSync(page, 'utf8');
-  const canonical = html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*\\bhref=["']([^"']+)["']/i) ||
-    html.match(/<link\\b[^>]*\\bhref=["']([^"']+)["'][^>]*\\brel=["']canonical["']/i);
+  const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i) ||
+    html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i);
   const selfUrl = 'https://friendlycalculator.in' + entry.url;
-  const isRefreshRedirect = /<meta\\b[^>]*\\bhttp-equiv=["']refresh["']/i.test(html) || /location\\.replace\\(/i.test(html);
+  const isRefreshRedirect = /<meta\b[^>]*\bhttp-equiv=["']refresh["']/i.test(html) || /location\.replace\(/i.test(html);
   return !(isRefreshRedirect && canonical && canonical[1] !== selfUrl);
 });
 index.splice(0, index.length, ...filteredIndex);
