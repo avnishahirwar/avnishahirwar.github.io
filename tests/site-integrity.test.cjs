@@ -6,11 +6,11 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const localeSitemapFiles = fs.readdirSync(root).filter(file => /^sitemap-(?!en$)[a-z]{2,3}\\.xml$/.test(file));
+const localeSitemapFiles = fs.readdirSync(root).filter(file => /^sitemap-(?!en$)[a-z]{2,3}\.xml$/.test(file));
 const sitemap = ['sitemap.xml', 'sitemap-architecture.xml', ...localeSitemapFiles]
   .filter(file => fs.existsSync(path.join(root, file)))
-  .map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\\n');
-const urls = [...sitemap.matchAll(/<loc>(https:\\/\\/\\/friendlycalculator\\.in[^<]*)<\\/loc>/g)].map(m => m[1]);
+  .map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
@@ -1580,7 +1580,7 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   assert.equal((homepage.match(/class=["']home-popular-tools["']/g) || []).length, 2);
   const popular = homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0]+homepage.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/)[0];
   assert.equal((homepage.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/)[0].match(/<a\s/g)||[]).length,6);
-  assert.equal((popular.match(/<a\s/g) || []).length, 16, 'Homepage must expose a concise set of 16 popular calculator links');
+  assert.equal((popular.match(/<a\s/g) || []).length, 17, 'Homepage must expose a concise set of 17 popular calculator links');
 
   const categoryNavStart = homepage.indexOf('<nav class="home-category-index"');
   const categoryNavEnd = homepage.indexOf('</nav>', categoryNavStart);
