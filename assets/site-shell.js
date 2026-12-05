@@ -257,8 +257,7 @@ const isProductionAnalyticsHost=['friendlycalculator.in','www.friendlycalculator
 // Do not load analytics tags on preview hosts or privacy/cookie policy URLs (?:privacy|cookies) used for consent review.
 if(isProductionAnalyticsHost&&!/(^|\/)(?:privacy|privacy-policy|cookies)\.html$/.test(location.pathname)){
 // Google Tag Manager container: loaded once on every page using this shared shell.
-// Keep the existing direct GA4 configuration below; do not add a second GA4 tag
-// inside GTM unless the direct GA4 installation is deliberately migrated.
+// The GTM container is the single analytics bootstrap; its GA4 destination is configured in GTM.
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
 if(!window.__fcGtmContainerLoaded){
