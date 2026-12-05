@@ -41,6 +41,6 @@ test('official updates HTML renders clean cards with topic illustrations and no 
  assert.ok(html.includes('<h3>Banking update</h3>'));
  assert.equal((html.match(/class="item-visual"/g)||[]).length,2);
  assert.match(html,/Tax update illustration/);
- assert.doesNotMatch(html,/Original publication|News Source|Press Information Bureau/);
- assert.doesNotMatch(html,/href="https:\/\/pib\.gov\.in/);
+ assert.match(html,/Read original at Press Information Bureau/);
+ assert.match(html,/href="https:\/\/pib\.gov\.in\/example"/);
 });
