@@ -35,3 +35,30 @@ find . -mindepth 1 -maxdepth 1 \
   ! -name "*.zip" \
   ! -name "*.log" \
   -exec cp -a {} "$output_dir"/ \;
+
+# This Render service is a retired preview hostname. Redirect its entry page
+# to the canonical production domain while preserving query strings/fragments.
+cat > "$output_dir/index.html" <<'HTML'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://friendlycalculator.in/">
+  <meta http-equiv="refresh" content="0;url=https://friendlycalculator.in/">
+  <title>Redirecting to Friendly Calculator</title>
+  <script>
+    (function () {
+      var destination = new URL("https://friendlycalculator.in/");
+      destination.search = window.location.search;
+      destination.hash = window.location.hash;
+      window.location.replace(destination.toString());
+    })();
+  </script>
+</head>
+<body>
+  <p>This preview has moved. <a href="https://friendlycalculator.in/">Continue to Friendly Calculator</a>.</p>
+</body>
+</html>
+HTML
