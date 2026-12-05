@@ -20925,13 +20925,6 @@
     "description": "PSI Calculator — requested calculator in the Friendly Calculator directory."
   },
   {
-    "name": "PSI Converter",
-    "url": "/calculators/psi-converter.html",
-    "category": "CONVERSION",
-    "keywords": "psi converter",
-    "description": "PSI Converter — requested calculator in the Friendly Calculator directory."
-  },
-  {
     "name": "psi to atm Conversion",
     "url": "/calculators/psi-to-atm-conversion.html",
     "category": "CONVERSION",
