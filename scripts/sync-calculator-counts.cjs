@@ -16,6 +16,8 @@ function publishedCalculatorEntries() {
   for (const item of [...index, ...additions]) {
     const url = String(item.url || '');
     if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
+    // Search-indexed resource hubs under /calculator/ remain searchable pages, but they are not calculator tools. Count only canonical calculator and international calculator routes.
+    if (!/^\/(?:calculators|international)\/[^?#]+\.html$/.test(url)) continue;
     const absolute = path.resolve(ROOT, url.slice(1));
     if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
     const html = fs.readFileSync(absolute, 'utf8');
