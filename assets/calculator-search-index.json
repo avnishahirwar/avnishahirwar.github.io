@@ -6365,6 +6365,13 @@
     "description": "Your darts average from points and darts thrown."
   },
   {
+    "name": "Data Analysis, Probability & Financial Tools",
+    "url": "/calculator/analysis-probability-finance-tools.html",
+    "category": "Analysis & Finance",
+    "keywords": "data analysis statistics probability finance financial tools mean regression correlation Bayes investment loan",
+    "description": "Supportive calculators for data analysis, probability, statistics, finance and investment planning."
+  },
+  {
     "name": "Data Storage & Bandwidth Calculator",
     "url": "/calculators/data-storage-bandwidth-calculator.html",
     "category": "Converters, Data & Technology",
