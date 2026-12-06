@@ -15,7 +15,7 @@ function publishedCalculatorEntries() {
   const entries = new Map();
   for (const item of [...index, ...additions]) {
     const url = String(item.url || '');
-    if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
+    if (!/^\/(?:[a-z]{2,3}\/)?(?:calculators|international)\/[^?#]+\.html$/i.test(url) || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
     const absolute = path.resolve(ROOT, url.slice(1));
     if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
     const html = fs.readFileSync(absolute, 'utf8');
