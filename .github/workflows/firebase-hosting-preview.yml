@@ -18,6 +18,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out pull request
         uses: actions/checkout@v4
@@ -30,3 +31,20 @@ jobs:
           projectId: friendlycalculatorin
           channelId: pr-${{ github.event.pull_request.number }}
           expires: 7d
+
+      - name: Summarize failed preview deployment
+        if: failure()
+        env:
+          PREVIEW_RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_CHANNEL: pr-${{ github.event.pull_request.number }}
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          {
+            printf '%s\\n' "## Firebase Hosting preview deployment failed"
+            printf '%s\\n' "- Pull request: #$PR_NUMBER"
+            printf '%s\\n' "- Channel: $PREVIEW_CHANNEL"
+            printf '%s\\n' "- Commit: $PREVIEW_SHA"
+            printf '%s\\n' "- Workflow run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$PREVIEW_RUN_ID"
+            printf '%s\\n' "- Diagnosis: inspect the first failed action step; this summary does not infer a cause."
+          } >> "$GITHUB_STEP_SUMMARY"
