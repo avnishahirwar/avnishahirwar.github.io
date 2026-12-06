@@ -43,6 +43,8 @@ test('production deployment remains main-only and serializes live releases', () 
 test('Firebase preview inventory is read-only and paginates all releases', () => {
   assert.match(auditScript, /\/channels\?pageSize=100/);
   assert.match(auditScript, /\/releases\?pageSize=100/);
+  assert.match(auditScript, /channels\/\$channel_id\/releases\?pageSize=100/);
+  assert.match(auditScript, /channelReleases/);
   assert.match(auditScript, /nextPageToken/);
   assert.match(auditScript, /Read-only inventory/);
   assert.doesNotMatch(auditScript, /curl[^\n]*-X\s+DELETE/i);
