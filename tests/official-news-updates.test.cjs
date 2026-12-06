@@ -1,6 +1,8 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
 const {parseFeed,SOURCES,isRelevant,renderPage}=require('../scripts/refresh-official-news.cjs');
 test('official feed parser accepts only same-source HTTPS items with valid recent dates',()=>{
  const source=SOURCES[0],now=Date.parse('2026-12-05T12:00:00Z');
@@ -43,4 +45,17 @@ test('official updates HTML renders clean cards with topic illustrations and no 
  assert.match(html,/Tax update illustration/);
  assert.doesNotMatch(html,/Original publication|News Source|Press Information Bureau/);
  assert.doesNotMatch(html,/href="https:\/\/pib\.gov\.in/);
+});
+
+test('the friendly /news/rss.xml alias is discoverable and refreshed with the official updates feed',()=>{
+ const root=path.resolve(__dirname,'..');
+ const newsroom=fs.readFileSync(path.join(root,'news/index.html'),'utf8');
+ const workflow=fs.readFileSync(path.join(root,'.github/workflows/official-news-updates.yml'),'utf8');
+ const alias=fs.readFileSync(path.join(root,'news/rss.xml'),'utf8');
+ const official=fs.readFileSync(path.join(root,'news/official-updates.xml'),'utf8');
+ assert.equal(alias,official);
+ assert.match(alias,/<rss version="2\.0">[\s\S]*?<title>Friendly Calculator — Official Updates<\/title>/);
+ assert.match(newsroom,/<link rel="alternate" type="application\/rss\+xml" title="Friendly Calculator Official News Updates" href="https:\/\/friendlycalculator\.in\/news\/rss\.xml">/);
+ assert.match(newsroom,/href="\/news\/rss\.xml">Free live-news RSS feed<\/a>/);
+ assert.match(workflow,/git add news\/official-updates\.html news\/official-updates\.xml news\/rss\.xml/);
 });
