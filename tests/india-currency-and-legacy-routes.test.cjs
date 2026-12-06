@@ -16,6 +16,7 @@ test('India EMI routes receive India-first currency defaults', () => {
     '/calculators/loan-emi-calculator.html',
     '/calculators/home-loan-emi-calculator.html',
     '/calculators/car-loan-emi-calculator.html',
+    '/calculators/personal-loan-emi-calculator.html',
     '/in/'
   ]) assert.equal(routePattern.test(route), true, route);
 });
