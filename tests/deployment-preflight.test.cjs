@@ -18,6 +18,10 @@ const auditWorkflow = fs.readFileSync(
   path.join(root, '.github', 'workflows', 'firebase-preview-release-audit.yml'),
   'utf8'
 );
+const tokenScript = fs.readFileSync(
+  path.join(root, 'scripts', 'firebase-readonly-token.cjs'),
+  'utf8'
+);
 
 test('GitHub Pages custom domain remains the canonical Friendly Calculator domain', () => {
   assert.equal(cname, 'friendlycalculator.in');
@@ -44,5 +48,9 @@ test('Firebase preview inventory is read-only and paginates all releases', () =>
   assert.doesNotMatch(auditScript, /curl[^\n]*-X\s+DELETE/i);
   assert.doesNotMatch(auditScript, /hosting:channel:delete|versions\/[^\s]+.*DELETE/i);
   assert.match(auditWorkflow, /Firebase Hosting preview release audit/);
+  assert.match(auditWorkflow, /firebase-readonly-token\.cjs/);
+  assert.doesNotMatch(auditWorkflow, /google-github-actions\/auth/);
+  assert.match(tokenScript, /firebase\.readonly/);
+  assert.match(tokenScript, /urn:ietf:params:oauth:grant-type:jwt-bearer/);
   assert.match(auditWorkflow, /upload-artifact@v4/);
 });
