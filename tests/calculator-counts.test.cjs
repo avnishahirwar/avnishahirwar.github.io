@@ -199,3 +199,8 @@ test('About-page repeated catalogue summaries use the same current core and inte
   assert.ok(summaries.length >= 1, 'About page should include its core/international catalogue summary');
   assert.deepEqual(summaries, summaries.map(() => expected), 'Every repeated About summary must use the same generated totals');
 });
+
+test('homepage exposes the Salary Breakup Calculator as a crawlable internal link', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(homepage, /<a href="\\/calculators\\/salary-breakup-calculator\\.html">Salary Breakup Calculator<\\/a>/);
+});
