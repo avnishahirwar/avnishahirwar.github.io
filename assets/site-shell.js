@@ -2373,3 +2373,16 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   script.setAttribute('data-fc-bank-rates-widget', '1');
   document.head.appendChild(script);
 })();
+
+/* Add accessible principal-versus-interest visuals and annual summaries on finance tools. */
+(()=> {
+  const p = location.pathname.toLowerCase();
+  const title = (document.title || '').toLowerCase();
+  if (!/(?:loan|emi|mortgage|sip|mutual|lump|fd-|fixed-deposit|rd-|recurring-deposit|ppf|epf|interest|investment|deposit|savings|cagr|tax|gst|salary|paycheck|finance|bond|retirement|inflation|credit-card|debt|dividend|stock|profit|commission|cash-flow|property)/.test(p + ' ' + title)) return;
+  if (document.querySelector('script[data-fc-finance-visuals]')) return;
+  const script = document.createElement('script');
+  script.src = '/assets/finance-result-visuals.js?v=20261206';
+  script.defer = true;
+  script.setAttribute('data-fc-finance-visuals', '1');
+  document.head.appendChild(script);
+})();
