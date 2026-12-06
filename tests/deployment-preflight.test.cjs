@@ -10,6 +10,14 @@ const productionWorkflow = fs.readFileSync(
   path.join(root, '.github', 'workflows', 'firebase-hosting-merge.yml'),
   'utf8'
 );
+const auditScript = fs.readFileSync(
+  path.join(root, 'scripts', 'audit-firebase-hosting-releases.sh'),
+  'utf8'
+);
+const auditWorkflow = fs.readFileSync(
+  path.join(root, '.github', 'workflows', 'firebase-preview-release-audit.yml'),
+  'utf8'
+);
 
 test('GitHub Pages custom domain remains the canonical Friendly Calculator domain', () => {
   assert.equal(cname, 'friendlycalculator.in');
@@ -26,4 +34,15 @@ test('production deployment remains main-only and serializes live releases', () 
   assert.match(productionWorkflow, /cancel-in-progress:\s*false/);
   assert.match(productionWorkflow, /timeout-minutes:\s*20/);
   assert.doesNotMatch(productionWorkflow, /pull_request:/);
+});
+
+test('Firebase preview inventory is read-only and paginates all releases', () => {
+  assert.match(auditScript, /\/channels\?pageSize=100/);
+  assert.match(auditScript, /\/releases\?pageSize=100/);
+  assert.match(auditScript, /nextPageToken/);
+  assert.match(auditScript, /Read-only inventory/);
+  assert.doesNotMatch(auditScript, /curl[^\n]*-X\s+DELETE/i);
+  assert.doesNotMatch(auditScript, /hosting:channel:delete|versions\/[^\s]+.*DELETE/i);
+  assert.match(auditWorkflow, /firebase-preview-release-audit/);
+  assert.match(auditWorkflow, /upload-artifact@v4/);
 });
