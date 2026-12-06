@@ -6,17 +6,25 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
+const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
+assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
+assert.match(shellSource, /if\s*\(!main\)\s*return false/, 'the site-shell gate also fails closed when main is absent');
 
-function injectedScripts(hostname, optIn = false) {
+function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
   const inserted = [];
+  const content = Array.from({ length: words }, (_, i) => 'word' + i).join(' ');
   const document = {
     documentElement: { dataset: optIn ? { fcEnableAutoAds: 'true' } : {} },
-    querySelector: () => null,
+    querySelector: selector => {
+      if (selector === 'meta[name="robots"]') return robots == null ? null : { getAttribute: () => robots };
+      if (selector === 'main') return main ? { innerText: content, textContent: content } : null;
+      return null;
+    },
     createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
     head: { appendChild: script => inserted.push(script) }
   };
@@ -24,14 +32,18 @@ function injectedScripts(hostname, optIn = false) {
   return inserted;
 }
 
-const production = injectedScripts('friendlycalculator.in', true);
-assert.equal(production.length, 2, 'production opt-in pages load the publisher script and the ad-safety guard');
+const production = injectedScripts('friendlycalculator.in');
+assert.equal(production.length, 2, 'eligible production opt-in pages load the publisher script and the ad-safety guard');
 assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
 assert.equal(production[0].crossOrigin, 'anonymous');
 assert.equal(production[0].attributes['data-overlays'], undefined);
 assert.equal(production[1].src, '/assets/ad-safety.js');
-assert.equal(injectedScripts('friendlycalculator.in', false).length, 0, 'production pages stay opt-in');
+assert.equal(injectedScripts('friendlycalculator.in', { optIn: false }).length, 0, 'production pages stay opt-in');
+assert.equal(injectedScripts('friendlycalculator.in', { main: false }).length, 0, 'missing main content fails closed');
+assert.equal(injectedScripts('friendlycalculator.in', { robots: 'noindex,follow' }).length, 0, 'noindex pages never load ads');
+assert.equal(injectedScripts('friendlycalculator.in', { words: 399 }).length, 0, 'pages below 400 main-content words never load ads');
+assert.equal(injectedScripts('friendlycalculator.in', { words: 400 }).length, 2, 'pages at the minimum content threshold may load ads');
 for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
-  assert.equal(injectedScripts(hostname, true).length, 0, hostname + ' must not load publisher ads');
+  assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
 }
-console.log('PASS AdSense script is restricted to friendlycalculator.in and explicit production opt-in; localhost and preview hosts are excluded.');
+console.log('PASS AdSense loading requires canonical host, explicit opt-in, a main region, indexability, and at least 400 main-content words.');

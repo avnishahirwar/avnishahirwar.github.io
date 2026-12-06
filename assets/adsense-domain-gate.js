@@ -16,11 +16,10 @@
     var robots = document.querySelector('meta[name="robots"]');
     if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
     var main = document.querySelector('main');
-    if (main) {
-      var words = String(main.innerText || main.textContent || '').trim().split(/\s+/).filter(Boolean).length;
-      if (words < MIN_WORDS) return false;
-    }
-    return true;
+    // Fail closed: missing main content is not evidence of a substantial page.
+    if (!main) return false;
+    var words = String(main.innerText || main.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+    return words >= MIN_WORDS;
   }
   if (!contentEligible()) return;
 

@@ -2037,7 +2037,8 @@ if (isProductionAnalyticsHost) {
     const robots = document.querySelector('meta[name="robots"]');
     if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
     const main = document.querySelector('main');
-    if (!main) return true;
+    // Fail closed: missing primary content is not evidence of ad eligibility.
+    if (!main) return false;
     const words = String(main.innerText || main.textContent || '').trim().split(/\s+/).filter(Boolean).length;
     return words >= 400;
   };
