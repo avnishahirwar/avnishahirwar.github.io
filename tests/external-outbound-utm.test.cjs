@@ -13,7 +13,7 @@ const start = source.indexOf(marker);
 const end = source.indexOf(',(()=>{"use strict";if(window.__fcFix', start);
 assert.notEqual(start, -1, 'shared site shell must contain the outbound UTM module');
 assert.ok(end > start, 'outbound UTM module must remain inside the shared site shell');
-const trackingScript = '(()=>{const isProductionAnalyticsHost=true;' + source.slice(start, end);
+const trackingScript = '(()=>{' + source.slice(start, end);
 
 class FakeAnchor {
   constructor(href, options = {}) {
