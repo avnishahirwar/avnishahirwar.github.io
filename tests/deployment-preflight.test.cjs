@@ -47,6 +47,8 @@ test('Firebase preview inventory is read-only and paginates all releases', () =>
   assert.match(auditScript, /channelReleases/);
   assert.match(auditScript, /nextPageToken/);
   assert.match(auditScript, /Read-only inventory/);
+  assert.match(auditScript, /printf '%s\\n'/);
+  assert.doesNotMatch(auditScript, /echo \"- Project: `\\$FIREBASE_PROJECT_ID`\"/);
   assert.doesNotMatch(auditScript, /curl[^\n]*-X\s+DELETE/i);
   assert.doesNotMatch(auditScript, /hosting:channel:delete|versions\/[^\s]+.*DELETE/i);
   assert.match(auditWorkflow, /Firebase Hosting preview release audit/);
