@@ -40,7 +40,7 @@ test('extension page accurately states availability and links to supported integ
   const page = read('extension.html');
   assert.match(page, /location\.replace\('\/extension\/'\)/);
   const canonical = read('extension/index.html');
-  assert.match(canonical, /friendly-calculator-firefox/i);
+  assert.match(canonical, /Friendly Calculator Firefox Extension/i);
   assert.match(canonical, /addons\.mozilla\.org\/addon\/friendly-calculator/);
   assert.match(read('_redirects'), /\/extension\.html \/extension\/ 301/);
   assert.match(read('_redirects'), /\/partner\.html \/business\/partnerships\.html 301/);
