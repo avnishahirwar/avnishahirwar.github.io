@@ -130,3 +130,10 @@ test('homepage places the Top 20 section above the catalogue search and keeps a 
   const section = html.slice(top, html.indexOf('</section>', top));
   for (const c of T.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' link in static list');
 });
+
+test('India calculator keyboard hints use numeric only for integer steps and decimal otherwise', () => {
+  assert.equal(T.keypadMode({step: 1}), 'numeric');
+  assert.equal(T.keypadMode({step: '1'}), 'numeric');
+  assert.equal(T.keypadMode({step: 0.01}), 'decimal');
+  assert.equal(T.keypadMode({}), 'decimal');
+});

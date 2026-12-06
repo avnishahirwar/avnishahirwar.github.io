@@ -15,6 +15,7 @@
   var PCT = function (n) { return NUM(n, 2) + '%'; };
   var bad = function (m) { return {error: m}; };
   var finite = function () { for (var i = 0; i < arguments.length; i++) if (!isFinite(arguments[i])) return false; return true; };
+  var keypadMode = function (field) { return String(field.step) === '1' ? 'numeric' : 'decimal'; };
 
   function emi(P, rate, years) {
     var n = Math.round(years * 12), r = rate / 1200;
@@ -232,6 +233,7 @@
 
     function render() {
       var c = current, form = el('form', {'class': 'top20-form', novalidate: 'novalidate'});
+      // Do not autofocus: wait for an intentional tap before opening a mobile keyboard.
       form.addEventListener('submit', function (e) { e.preventDefault(); });
       c.fields.forEach(function (f) {
         var id = 'top20-' + c.id + '-' + f.k, input;
@@ -240,7 +242,7 @@
         } else if (f.type === 'date') {
           input = el('input', {id: id, name: f.k, type: 'date', value: f.today ? todayISO() : f.v});
         } else {
-          input = el('input', {id: id, name: f.k, type: 'number', inputmode: 'decimal', min: '0', step: f.step || 'any', value: f.v});
+          input = el('input', {id: id, name: f.k, type: 'number', inputmode: keypadMode(f), min: '0', step: f.step || 'any', value: f.v});
         }
         form.appendChild(el('label', {'for': id}, [el('span', {text: f.label}), input]));
       });
@@ -288,5 +290,5 @@
     select(CALCS[0].id);
   }
 
-  return {CALCS: CALCS, mount: mount, emi: emi, sipFV: sipFV, rdMaturity: rdMaturity, ppfMaturity: ppfMaturity, newRegimeTax: newRegimeTax, hraExemption: hraExemption, ageParts: ageParts, swp: swp, eligibility: eligibility};
+  return {CALCS: CALCS, mount: mount, keypadMode: keypadMode, emi: emi, sipFV: sipFV, rdMaturity: rdMaturity, ppfMaturity: ppfMaturity, newRegimeTax: newRegimeTax, hraExemption: hraExemption, ageParts: ageParts, swp: swp, eligibility: eligibility};
 });

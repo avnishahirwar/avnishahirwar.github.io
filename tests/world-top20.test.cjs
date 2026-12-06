@@ -52,3 +52,14 @@ test('age calculator handles month ends and leap years without negative day comp
   assert.equal(result('2024-01-31', '2024-03-01'), '0 years, 1 months, 1 days');
   assert.equal(result('2024-02-29', '2025-02-28'), '1 years, 0 months, 0 days');
 });
+
+test('world calculator keyboard hints use numeric only for integer steps and decimal otherwise', () => {
+  assert.equal(W.keypadMode({step: 1}), 'numeric');
+  assert.equal(W.keypadMode({step: '1'}), 'numeric');
+  assert.equal(W.keypadMode({step: 0.01}), 'decimal');
+  assert.equal(W.keypadMode({}), 'decimal');
+  const people = W.CALCS.find(c => c.id === 'tip').fields.find(f => f.key === 'people');
+  const rate = W.CALCS.find(c => c.id === 'currency').fields.find(f => f.key === 'rate');
+  assert.equal(W.keypadMode(people), 'numeric');
+  assert.equal(W.keypadMode(rate), 'decimal');
+});

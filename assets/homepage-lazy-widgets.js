@@ -5,8 +5,8 @@
   if (!doc || !doc.head) return;
 
   var widgets = [
-    { selector: '[data-top20]', src: '/assets/home-top20.js?v=20261125' },
-    { selector: '[data-world20]', src: '/assets/world-top20.js?v=20261127' }
+    { selector: '[data-top20]', src: '/assets/home-top20.js?v=20261206-keyboard-v1' },
+    { selector: '[data-world20]', src: '/assets/world-top20.js?v=20261206-keyboard-v1' }
   ];
   var loaded = Object.create(null);
   var attempts = Object.create(null);

@@ -59,11 +59,11 @@ test('homepage loads widget styles and scripts only when their sections approach
   assert.equal(state.appended[0].href, '/assets/home-top20.css?v=20261206-options-v3');
   assert.equal(state.appended.length, 1, 'widget JavaScript waits until the shared widget stylesheet is ready');
   state.finishStyles();
-  assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src), ['/assets/home-top20.js?v=20261125']);
+  assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src), ['/assets/home-top20.js?v=20261206-keyboard-v1']);
   state.observer.callback([{ target: state.hosts['[data-world20]'], isIntersecting: true }]);
   assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src), [
-    '/assets/home-top20.js?v=20261125',
-    '/assets/world-top20.js?v=20261127'
+    '/assets/home-top20.js?v=20261206-keyboard-v1',
+    '/assets/world-top20.js?v=20261206-keyboard-v1'
   ]);
   state.observer.callback([{ target: state.hosts['[data-top20]'], isIntersecting: true }]);
   assert.equal(state.appended.filter(element => element.tagName === 'SCRIPT').length, 2, 'a widget is loaded only once');
@@ -82,8 +82,8 @@ test('older browsers load widget assets during idle time without blocking page p
   assert.equal(state.appended.length, 1, 'fallback queues the stylesheet first');
   state.finishStyles();
   assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src).sort(), [
-    '/assets/home-top20.js?v=20261125',
-    '/assets/world-top20.js?v=20261127'
+    '/assets/home-top20.js?v=20261206-keyboard-v1',
+    '/assets/world-top20.js?v=20261206-keyboard-v1'
   ]);
 });
 
@@ -96,7 +96,7 @@ test('older browsers without idle callbacks wait before loading widget assets', 
 });
 
 test('homepage references the lazy loader instead of eagerly downloading widget CSS or JavaScript', () => {
-  assert.match(html, /homepage-lazy-widgets\.js\?v=20261130-v2/);
+  assert.match(html, /homepage-lazy-widgets\.js\?v=20261206-keyboard-v1/);
   assert.doesNotMatch(html, /<link[^>]+href=["']\/assets\/home-top20\.css/);
   assert.doesNotMatch(html, /<script[^>]+src=["']\/assets\/(?:home-top20|world-top20)\.js/);
   assert.match(source, /home-top20\.css\?v=20261206-options-v3/);
@@ -108,7 +108,7 @@ test('a missing stylesheet event cannot leave widget scripts queued indefinitely
   assert.equal(state.appended.filter(element => element.tagName === 'SCRIPT').length, 0);
   state.runTimers(3000);
   assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src), [
-    '/assets/home-top20.js?v=20261125'
+    '/assets/home-top20.js?v=20261206-keyboard-v1'
   ]);
   const link = state.appended.find(element => element.tagName === 'LINK');
   link.onload();
