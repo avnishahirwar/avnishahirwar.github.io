@@ -9,6 +9,7 @@ set -euo pipefail
 mkdir -p "$AUDIT_OUTPUT_DIR"
 api="https://firebasehosting.googleapis.com/v1beta1/projects/$FIREBASE_PROJECT_ID/sites/$FIREBASE_SITE_ID"
 
+# List every Hosting channel, following all pages.
 : > "$AUDIT_OUTPUT_DIR/channels.ndjson"
 page_token=""
 while :; do
@@ -22,7 +23,6 @@ while :; do
   curl --fail-with-body --silent --show-error \
     -H "Authorization: Bearer $FIREBASE_ACCESS_TOKEN" \
     "$url" > "$response"
-
   jq -c '.channels[]?' "$response" >> "$AUDIT_OUTPUT_DIR/channels.ndjson"
   page_token="$(jq -r '.nextPageToken // empty' "$response")"
   rm -f "$response"
@@ -30,6 +30,7 @@ while :; do
 done
 jq -s '.' "$AUDIT_OUTPUT_DIR/channels.ndjson" > "$AUDIT_OUTPUT_DIR/channels.json"
 
+# List site-level releases, following all pages.
 : > "$AUDIT_OUTPUT_DIR/releases.ndjson"
 page_token=""
 while :; do
@@ -43,15 +44,14 @@ while :; do
   curl --fail-with-body --silent --show-error \
     -H "Authorization: Bearer $FIREBASE_ACCESS_TOKEN" \
     "$url" > "$response"
-
   jq -c '.releases[]?' "$response" >> "$AUDIT_OUTPUT_DIR/releases.ndjson"
   page_token="$(jq -r '.nextPageToken // empty' "$response")"
   rm -f "$response"
   [[ -n "$page_token" ]] || break
 done
-
 jq -s '.' "$AUDIT_OUTPUT_DIR/releases.ndjson" > "$AUDIT_OUTPUT_DIR/releases.json"
 
+# List each channel's own release history; this includes preview-channel releases.
 : > "$AUDIT_OUTPUT_DIR/channel-releases.ndjson"
 while IFS= read -r channel_id; do
   [[ -n "$channel_id" ]] || continue
@@ -67,15 +67,14 @@ while IFS= read -r channel_id; do
     curl --fail-with-body --silent --show-error \
       -H "Authorization: Bearer $FIREBASE_ACCESS_TOKEN" \
       "$url" > "$response"
-
     jq -c --arg channel "$channel_id" '.releases[]? | . + {auditChannelId: $channel}' "$response" >> "$AUDIT_OUTPUT_DIR/channel-releases.ndjson"
     page_token="$(jq -r '.nextPageToken // empty' "$response")"
     rm -f "$response"
     [[ -n "$page_token" ]] || break
   done
 done < <(jq -r '.[].name | split("/")[-1]' "$AUDIT_OUTPUT_DIR/channels.json")
-
 jq -s '.' "$AUDIT_OUTPUT_DIR/channel-releases.ndjson" > "$AUDIT_OUTPUT_DIR/channel-releases.json"
+
 jq -n \
   --slurpfile channels "$AUDIT_OUTPUT_DIR/channels.json" \
   --slurpfile releases "$AUDIT_OUTPUT_DIR/releases.json" \
@@ -95,16 +94,10 @@ jq -n \
   echo "| Channel | Preview URL | Expires | Retention limit | Release count | Created |"
   echo "|---|---|---|---:|---:|---|"
   jq -r --slurpfile channelReleases "$AUDIT_OUTPUT_DIR/channel-releases.json" '.channels[] | .name as $fullName | ($fullName | split("/")[-1]) as $id | [$id, (.url // "—"), (.expireTime // "—"), ((.retainedReleaseCount // 0) | tostring), ([$channelReleases[0][] | select(.auditChannelId == $id)] | length | tostring), (.createTime // "—")] | @tsv' "$AUDIT_OUTPUT_DIR/audit.json" \
-    | while IFS=
-      done
-  echo
-  echo "The JSON artifact contains the complete paginated site-level and per-channel release histories for manual review."
-  echo "This workflow is read-only. It does not call channel delete, release delete, or version delete APIs."
-} >> "$GITHUB_STEP_SUMMARY"
-\t' read -r channel url expires retained release_count created; do
+    | while IFS=$'\t' read -r channel url expires retained release_count created; do
         printf '| %s | %s | %s | %s | %s | %s |\n' "$channel" "$url" "$expires" "$retained" "$release_count" "$created"
       done
   echo
-  echo "The JSON artifact contains the complete paginated site-level and per-channel release histories for manual review."
+  echo "The JSON artifact contains complete paginated site-level and per-channel release histories for manual review."
   echo "This workflow is read-only. It does not call channel delete, release delete, or version delete APIs."
 } >> "$GITHUB_STEP_SUMMARY"
