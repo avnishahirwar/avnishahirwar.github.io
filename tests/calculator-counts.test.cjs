@@ -127,6 +127,20 @@ test('directory catalogue totals update repeatedly while preserving real categor
   assert.match(twice, /<strong>2 tools<\/strong>/);
 });
 
+test('catalogue excludes non-calculator landing pages from the searchable calculator total', () => {
+  const entries = publishedCalculatorEntries();
+  const invalid = entries.filter(entry => !/^\/(?:[a-z]{2,3}\/)?(?:calculators|international)\//i.test(entry.url));
+  assert.deepEqual(invalid, [], 'only calculator and international calculator routes belong in the catalogue');
+  for (const route of [
+    '/calculator/analysis-probability-finance-tools.html',
+    '/calculator/global-home-loan-investment-calculators.html',
+    '/calculator/property-finance-calculators.html',
+    '/calculator/knowledge-engine.html'
+  ]) {
+    assert.equal(entries.some(entry => entry.url === route), false, route + ' is a subject landing page, not a calculator');
+  }
+});
+
 test('English and Hindi directory SEO metadata reports the full searchable catalog total', () => {
   const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
   const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 4030, []);
