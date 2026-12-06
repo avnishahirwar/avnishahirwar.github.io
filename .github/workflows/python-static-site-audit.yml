@@ -1,0 +1,45 @@
+name: Python static-site audit pilot
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit_static_site.py"
+      - "tests/test_python_site_audit.py"
+      - ".github/workflows/python-static-site-audit.yml"
+  push:
+    branches:
+      - test/python-static-site-audit-pilot-20261203
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: friendly-calculator-python-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-static-site-audit:
+    name: Python static-site audit (read-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run isolated Python unit tests
+        run: python -m unittest discover -s tests -p "test_python_site_audit.py" -v
+      - name: Run read-only repository audit
+        run: python scripts/audit_static_site.py --root . --report artifacts/python-static-site-audit.json
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-python-static-site-audit
+          path: artifacts/python-static-site-audit.json
+          if-no-files-found: ignore
+          retention-days: 7
