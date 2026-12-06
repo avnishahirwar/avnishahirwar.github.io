@@ -153,7 +153,10 @@ function build() {
     outputs.set('sitemap-' + locale + '.xml', xml);
   }
 
-  const indexEntries = [...outputs.keys()].sort().map(file => {
+  const indexEntries = [...outputs.keys()]
+    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml')
+    .sort()
+    .map(file => {
     const maxDate = groups.get(file.slice('sitemap-'.length, -'.xml'.length))
       .map(item => item.lastmod).filter(Boolean).sort().at(-1);
     return '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc>' +
@@ -168,13 +171,13 @@ function build() {
   // locale index for existing submissions, but list its URL-set children
   // directly in the root index.
   const localeSitemapFiles = [...outputs.keys()]
-    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file))
+    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml')
     .sort();
   const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
   const topLevelFiles = [
-    'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
+    'sitemap.xml',
     ...(hasRecentNews ? ['sitemap-news.xml'] : []),
-    'sitemap-newsroom.xml', ...localeSitemapFiles
+    ...localeSitemapFiles
   ];
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
   outputs.set('sitemap-index.xml', '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n' + topLevelEntries + '\n</sitemapindex>\n');
@@ -190,12 +193,12 @@ function main() {
       }
     }
     const topIndex = outputs.get('sitemap-index.xml');
-    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file)).sort();
+    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml').sort();
     const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
     const expectedTopLevelFiles = [
-      'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
+      'sitemap.xml',
       ...(hasRecentNews ? ['sitemap-news.xml'] : []),
-      'sitemap-newsroom.xml', ...localeFiles
+      ...localeFiles
     ];
     if (topIndex.includes(ORIGIN + '/sitemap-locales.xml')) {
       throw new Error('Top-level sitemap index must not reference a nested sitemap index.');
