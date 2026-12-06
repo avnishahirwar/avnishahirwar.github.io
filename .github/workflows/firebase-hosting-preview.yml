@@ -41,10 +41,10 @@ jobs:
           PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           {
-            printf '%s\\n' "## Firebase Hosting preview deployment failed"
-            printf '%s\\n' "- Pull request: #$PR_NUMBER"
-            printf '%s\\n' "- Channel: $PREVIEW_CHANNEL"
-            printf '%s\\n' "- Commit: $PREVIEW_SHA"
-            printf '%s\\n' "- Workflow run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$PREVIEW_RUN_ID"
-            printf '%s\\n' "- Diagnosis: inspect the first failed action step; this summary does not infer a cause."
+            printf '%s\n' "## Firebase Hosting preview deployment failed"
+            printf '%s\n' "- Pull request: #$PR_NUMBER"
+            printf '%s\n' "- Channel: $PREVIEW_CHANNEL"
+            printf '%s\n' "- Commit: $PREVIEW_SHA"
+            printf '%s\n' "- Workflow run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$PREVIEW_RUN_ID"
+            printf '%s\n' "- Diagnosis: inspect the first failed action step; this summary does not infer a cause."
           } >> "$GITHUB_STEP_SUMMARY"
