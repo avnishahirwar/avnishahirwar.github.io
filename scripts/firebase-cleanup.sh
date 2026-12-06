@@ -40,11 +40,43 @@ list_channels(){
     [[ -n "$token" ]] || break
   done
 }
+fetch_channel_releases(){
+  local channel="$1" output="$2" token="" url tmp
+  : > "$output"
+  while :; do
+    url="$API/channels/$channel/releases?pageSize=100"
+    if [[ -n "$token" ]]; then url="$url&pageToken=$(jq -rn --arg t "$token" '$t|@uri')"; fi
+    tmp="$(mktemp)"; api_get "$url" > "$tmp"
+    jq -c --arg channel "$channel" '.releases[]? | . + {auditChannelId:$channel}' "$tmp" >> "$output"
+    token="$(jq -r '.nextPageToken // empty' "$tmp")"; rm -f "$tmp"
+    [[ -n "$token" ]] || break
+  done
+}
+fetch_storage_snapshot(){
+  local label="$1" channel tmp
+  local all="$OUT/releases-$label.ndjson"
+  : > "$all"
+  while IFS= read -r channel; do
+    [[ -n "$channel" ]] || continue
+    tmp="$(mktemp)"
+    fetch_channel_releases "$channel" "$tmp"
+    cat "$tmp" >> "$all"
+    rm -f "$tmp"
+  done < <(jq -r '.[].name | split("/")[-1]' "$OUT/channels-$label.json")
+  jq -s '[.[] | select(.version.name != null) |
+    {name:.version.name,bytes:((.version.versionBytes // "0")|tonumber)}]
+    | unique_by(.name)
+    | {uniqueVersions:length,uniqueVersionBytes:(map(.bytes)|add // 0)}' "$all" > "$OUT/storage-$label.json"
+  jq -s '.' "$all" > "$OUT/releases-$label.json"
+}
+
 list_channels "$OUT/channels-before.ndjson"
 jq -s '.' "$OUT/channels-before.ndjson" > "$OUT/channels-before.json"
+fetch_storage_snapshot before
+BEFORE_STORAGE_BYTES="$(jq -r '.uniqueVersionBytes' "$OUT/storage-before.json")"
 BEFORE="$(jq 'length' "$OUT/channels-before.json")"
 NOW="$(date -u +%s)"
-printf '%s\n' 'channel_id,created_at,expire_time,pr_number,pr_state,decision,reason' > "$OUT/decisions.csv"
+printf '%s\n' 'channel_id,created_at,expire_time,pr_number,pr_state,releases,storage_bytes,decision,reason' > "$OUT/decisions.csv"
 DELETED=0
 WAITING=0
 SKIPPED=0
@@ -52,7 +84,9 @@ SKIPPED=0
 while IFS= read -r ch; do
   id="$(jq -r '.name|split("/")[-1]' <<< "$ch")"
   [[ "$id" == live ]] && continue
-  if [[ ! "$id" =~ ^pr-([0-9]+)$ ]]; then
+  release_count="$(jq --arg id "$id" '[.[] | select(.auditChannelId == $id)] | length' "$OUT/releases-before.json")"
+  channel_bytes="$(jq --arg id "$id" '[.[] | select(.auditChannelId == $id) | ((.version.versionBytes // "0") | tonumber)] | add // 0' "$OUT/releases-before.json")"
+  if [[ "$id" =~ ^pr-([0-9]+)$ ]]; then
     reason="not a PR-number channel; no verified PR association"
     state=unknown; pr=""
     decision=SKIP; SKIPPED=$((SKIPPED+1))
@@ -90,19 +124,24 @@ while IFS= read -r ch; do
     fi
     [[ -n "$reason" ]] || reason="eligible channel"
   fi
-  jq -nr --arg id "$id" --arg created "$(jq -r '.createTime // ""' <<< "$ch")" --arg expiry "$(jq -r '.expireTime // ""' <<< "$ch")" --arg pr "$pr" --arg state "$state" --arg decision "$decision" --arg reason "$reason" '[$id,$created,$expiry,$pr,$state,$decision,$reason]|@csv' >> "$OUT/decisions.csv"
+  jq -nr --arg id "$id" --arg created "$(jq -r '.createTime // ""' <<< "$ch")" --arg expiry "$(jq -r '.expireTime // ""' <<< "$ch")" --arg pr "$pr" --arg state "$state" --arg releases "$release_count" --arg bytes "$channel_bytes" --arg decision "$decision" --arg reason "$reason" '[$id,$created,$expiry,$pr,$state,$releases,$bytes,$decision,$reason]|@csv' >> "$OUT/decisions.csv"
   log "$decision $id: $reason"
 done < <(jq -c '.[]' "$OUT/channels-before.json")
 
 list_channels "$OUT/channels-after.ndjson"
 jq -s '.' "$OUT/channels-after.ndjson" > "$OUT/channels-after.json"
+fetch_storage_snapshot after
+AFTER_STORAGE_BYTES="$(jq -r '.uniqueVersionBytes' "$OUT/storage-after.json")"
 AFTER="$(jq 'length' "$OUT/channels-after.json")"
-jq -n --arg project "$FIREBASE_PROJECT_ID" --arg site "$FIREBASE_SITE_ID" --arg mode "$([[ "$APPLY" == true ]] && echo apply || echo dry-run)" --argjson before "$BEFORE" --argjson after "$AFTER" --argjson deleted "$DELETED" --argjson waiting "$WAITING" --argjson skipped "$SKIPPED" '{projectId:$project,siteId:$site,mode:$mode,channelsBefore:$before,channelsAfter:$after,deleted:$deleted,waiting:$waiting,skipped:$skipped}' > "$OUT/summary.json"
+jq -n --arg project "$FIREBASE_PROJECT_ID" --arg site "$FIREBASE_SITE_ID" --arg mode "$([[ "$APPLY" == true ]] && echo apply || echo dry-run)" --argjson before "$BEFORE" --argjson after "$AFTER" --argjson deleted "$DELETED" --argjson waiting "$WAITING" --argjson skipped "$SKIPPED" --argjson beforeBytes "$BEFORE_STORAGE_BYTES" --argjson afterBytes "$AFTER_STORAGE_BYTES" '{projectId:$project,siteId:$site,mode:$mode,channelsBefore:$before,channelsAfter:$after,deleted:$deleted,waiting:$waiting,skipped:$skipped,uniqueVersionBytesBefore:$beforeBytes,uniqueVersionBytesAfter:$afterBytes,uniqueVersionBytesDelta:($beforeBytes-$afterBytes)}' > "$OUT/summary.json"
 log "Complete: mode=$([[ "$APPLY" == true ]] && echo apply || echo dry-run), channels before=$BEFORE after=$AFTER, deleted=$DELETED, waiting=$WAITING, skipped=$SKIPPED"
+log "Unique version bytes before=$BEFORE_STORAGE_BYTES after=$AFTER_STORAGE_BYTES delta=$((BEFORE_STORAGE_BYTES-AFTER_STORAGE_BYTES))"
 {
   echo "## Firebase Hosting cleanup"
   echo "- Mode: $([[ "$APPLY" == true ]] && echo APPLY || echo DRY-RUN)"
   echo "- Channels before/after: $BEFORE / $AFTER"
   echo "- Deleted: $DELETED; waiting: $WAITING; skipped: $SKIPPED"
+  echo "- Unique version bytes before/after: $BEFORE_STORAGE_BYTES / $AFTER_STORAGE_BYTES"
+  echo "- Unique version bytes delta: $((BEFORE_STORAGE_BYTES-AFTER_STORAGE_BYTES))"
   echo "- Live channel is excluded; no live release, retention, domain, DNS or billing setting is changed."
 } >> "$GITHUB_STEP_SUMMARY"
