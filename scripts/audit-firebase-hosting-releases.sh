@@ -95,8 +95,14 @@ jq -n \
   echo "| Channel | Preview URL | Expires | Retention limit | Release count | Created |"
   echo "|---|---|---|---:|---:|---|"
   jq -r --slurpfile channelReleases "$AUDIT_OUTPUT_DIR/channel-releases.json" '.channels[] | .name as $fullName | ($fullName | split("/")[-1]) as $id | [$id, (.url // "—"), (.expireTime // "—"), ((.retainedReleaseCount // 0) | tostring), ([$channelReleases[0][] | select(.auditChannelId == $id)] | length | tostring), (.createTime // "—")] | @tsv' "$AUDIT_OUTPUT_DIR/audit.json" \
-    | while IFS=$'\t' read -r channel url expires retained created; do
-        printf '| %s | %s | %s | %s | %s |\n' "$channel" "$url" "$expires" "$retained" "$created"
+    | while IFS=
+      done
+  echo
+  echo "The JSON artifact contains the complete paginated site-level and per-channel release histories for manual review."
+  echo "This workflow is read-only. It does not call channel delete, release delete, or version delete APIs."
+} >> "$GITHUB_STEP_SUMMARY"
+\t' read -r channel url expires retained release_count created; do
+        printf '| %s | %s | %s | %s | %s | %s |\n' "$channel" "$url" "$expires" "$retained" "$release_count" "$created"
       done
   echo
   echo "The JSON artifact contains the complete paginated site-level and per-channel release histories for manual review."
