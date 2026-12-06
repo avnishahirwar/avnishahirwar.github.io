@@ -61,7 +61,7 @@ test('Firebase preview inventory is read-only and paginates all releases', () =>
 
 test('production deployment failures produce a structured run summary', () => {
   assert.match(productionWorkflow, /Summarize failed production deployment/);
-  assert.match(productionWorkflow, /if:\\s*failure\\(\\)/);
+  assert.match(productionWorkflow, /if:\s*failure\(\)/);
   assert.match(productionWorkflow, /GITHUB_STEP_SUMMARY/);
   assert.match(productionWorkflow, /DEPLOY_RUN_ID/);
 });
