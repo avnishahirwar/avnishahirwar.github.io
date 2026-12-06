@@ -58,3 +58,10 @@ test('Firebase preview inventory is read-only and paginates all releases', () =>
   assert.match(tokenScript, /urn:ietf:params:oauth:grant-type:jwt-bearer/);
   assert.match(auditWorkflow, /upload-artifact@v4/);
 });
+
+test('production deployment failures produce a structured run summary', () => {
+  assert.match(productionWorkflow, /Summarize failed production deployment/);
+  assert.match(productionWorkflow, /if:\\s*failure\\(\\)/);
+  assert.match(productionWorkflow, /GITHUB_STEP_SUMMARY/);
+  assert.match(productionWorkflow, /DEPLOY_RUN_ID/);
+});
