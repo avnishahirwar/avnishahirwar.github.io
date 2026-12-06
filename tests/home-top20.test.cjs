@@ -122,3 +122,14 @@ test('homepage places the Top 20 section above the catalogue search and keeps a 
   const section = html.slice(top, html.indexOf('</section>', top));
   for (const c of T.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' link in static list');
 });
+
+
+test('homepage describes India and worldwide selections as curated rather than measured rankings', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /Featured 20 Calculators in India/);
+  assert.match(html, /A curated selection of useful calculators for loans, savings, tax, salary and everyday maths/);
+  assert.match(html, /Featured 20 Calculators Worldwide/);
+  assert.match(html, /Featured calculators worldwide/);
+  assert.match(html, /Quick access to frequently featured calculators/);
+  assert.doesNotMatch(html, /Top 20 Calculators in India|Top 20 Calculators in the World|Indians use most|people use most often|All top 20/);
+});
