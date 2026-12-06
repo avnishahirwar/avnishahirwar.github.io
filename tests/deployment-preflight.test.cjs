@@ -77,6 +77,7 @@ test('Firebase preview runs are bounded and report failures with PR context', ()
   assert.match(previewWorkflow, /Summarize failed preview deployment/);
   assert.match(previewWorkflow, /if:\s*failure\(\)/);
   assert.match(previewWorkflow, /GITHUB_STEP_SUMMARY/);
+  assert.match(previewWorkflow, /printf '%s\\n'/);
   assert.match(previewWorkflow, /PR_NUMBER/);
   assert.match(previewWorkflow, /PREVIEW_CHANNEL/);
 });
