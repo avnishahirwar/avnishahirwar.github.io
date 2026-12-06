@@ -38,6 +38,29 @@
     '/partner': '/business/partnerships.html',
     '/partner/': '/business/partnerships.html'
   };
+  // GitHub Pages does not process server-side _redirects rules. Resolve common malformed paths
+  // in the custom 404 page so visitors still reach the canonical resource.
+  if (pathname === '//' || pathname === '/n' || pathname === '/n/') {
+    location.replace('/' + location.search + location.hash);
+    return;
+  }
+  // Only probe a same-origin canonical path. A pathname beginning with // is
+  // protocol-relative in fetch() and must never be used as a redirect target.
+  if (pathname.charAt(0) === '/' && pathname.charAt(1) !== '/' && /\.html\/$/i.test(pathname)) {
+    var canonicalPath = pathname.slice(0, -1);
+    var canonicalUrl = new URL(canonicalPath, location.origin);
+    if (canonicalUrl.origin !== location.origin || canonicalUrl.pathname !== canonicalPath) return;
+    fetch(canonicalUrl.href, { method: 'HEAD', cache: 'no-store', redirect: 'manual' })
+      .then(function (r) {
+        if (!r.ok) return;
+        var finalUrl = new URL(r.url || canonicalUrl.href, location.origin);
+        if (finalUrl.origin === location.origin && finalUrl.pathname === canonicalUrl.pathname) {
+          location.replace(canonicalUrl.pathname + location.search + location.hash);
+        }
+      })
+      .catch(function () {});
+    return;
+  }
   var target = aliases[pathname];
   if (!target && pathname.indexOf('/calculator/calculators/') === 0) {
     target = '/calculators/' + pathname.slice('/calculator/calculators/'.length);
