@@ -145,7 +145,7 @@
     const body = el('tbody'); rows.forEach(row => { const r = el('tr'); [row.year, money(row.base), money(row.interest), money(row.total), row.balance === undefined ? '—' : money(row.balance)].forEach((value, i) => { const cell = el(i === 0 ? 'th' : 'td', value, i === 0 ? { scope:'row' } : {}); cell.style.cssText = 'padding:8px;border-bottom:1px solid #e7edf2;text-align:right;white-space:nowrap'; r.appendChild(cell); }); body.appendChild(r); }); table.appendChild(body); wrap.appendChild(table); section.appendChild(wrap); return section;
   }
 
-  function target() { return document.querySelector('#live-page-calculator, #sipResult, #financeResult, .results'); }
+  function target() { return document.querySelector('#live-page-calculator, #sipResult, #financeResult, #subtool-result, .results'); }
   let lastSignature = '';
   function render() {
     if (!FINANCE_PATH.test(location.pathname + ' ' + (document.title || ''))) return;
