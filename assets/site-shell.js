@@ -2365,10 +2365,16 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
 /* Load official bank-rate cards only on relevant financial calculator pages. */
 (()=> {
   const p = location.pathname.toLowerCase();
-  if (!/(?:sip|mutual-fund|lumpsum|fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings|deposit|loan|emi|mortgage)/.test(p)) return;
+  // Keep this enhancement on calculator detail routes only. Category hubs
+  // can mention finance in their navigation, but must never receive a
+  // finance-rate card inside an unrelated science or maths directory.
+  const isCalculatorDetail = /\/calculators\/[^/]+\.html$/.test(p);
+  const isFinanceHub = /\/calculator\/(?:finance-calculators|money-calculators|loan-calculators|tax|financial-planning|sub-tools)\.html$/.test(p);
+  const isEligiblePath = /(?:sip|mutual-fund|lumpsum|fd-|fixed-deposit|rd-|recurring-deposit|simple-interest|compound-interest|savings|deposit|loan|emi|mortgage)/.test(p);
+  if ((!isCalculatorDetail && !isFinanceHub) || !isEligiblePath) return;
   if (document.querySelector('script[data-fc-bank-rates-widget]')) return;
   const script = document.createElement('script');
-  script.src = '/assets/bank-rates-widget.js?v=20261203';
+  script.src = '/assets/bank-rates-widget.js?v=20261206-category-gate-v1';
   script.defer = true;
   script.setAttribute('data-fc-bank-rates-widget', '1');
   document.head.appendChild(script);
