@@ -213,7 +213,7 @@ test('News is discoverable from the homepage and generated shared navigation/foo
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const shell = fs.readFileSync(path.join(ROOT, 'assets', 'site-shell.js'), 'utf8');
   assert.ok(home.includes('href="/news/">News</a>'));
-  assert.ok(shell.includes("['News','/news/']"), 'News must appear in shared primary navigation');
+  assert.ok(shell.includes('["News","/news/"]'), 'News must appear in shared primary navigation');
   assert.ok(shell.includes("footerLabelSet.push('News')"), 'News must appear in shared footer');
   assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
 });
