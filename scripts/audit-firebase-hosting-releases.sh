@@ -85,8 +85,8 @@ jq -n \
 {
   echo "## Firebase Hosting — read-only release inventory"
   echo
-  echo "- Project: `$FIREBASE_PROJECT_ID`"
-  echo "- Hosting site: `$FIREBASE_SITE_ID`"
+  printf '%s\n' "- Project: \`$FIREBASE_PROJECT_ID\`"
+  printf '%s\n' "- Hosting site: \`$FIREBASE_SITE_ID\`"
   echo "- Channels returned: $(jq '.channels | length' "$AUDIT_OUTPUT_DIR/audit.json")"
   echo "- Site-level releases returned: $(jq '.siteReleases | length' "$AUDIT_OUTPUT_DIR/audit.json")"
   echo "- Channel-specific releases returned: $(jq '.channelReleases | length' "$AUDIT_OUTPUT_DIR/audit.json")"
