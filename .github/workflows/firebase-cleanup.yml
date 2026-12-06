@@ -1,0 +1,111 @@
+name: Firebase Hosting preview cleanup
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/firebase-cleanup.yml'
+      - 'scripts/firebase-cleanup.sh'
+      - 'scripts/firebase-hosting-token.cjs'
+      - 'tests/firebase-cleanup.test.cjs'
+  schedule:
+    # 01:00 India Standard Time (19:30 UTC on the previous day).
+    - cron: '30 19 * * *'
+  workflow_dispatch:
+    inputs:
+      apply_deletions:
+        description: 'Apply eligible preview-channel deletions (default is dry-run)'
+        required: true
+        type: boolean
+        default: false
+      confirm_deletion:
+        description: 'Second confirmation: allow deletion of closed, expired PR channels aged at least 7 days'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: firebase-hosting-preview-cleanup
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate shell syntax
+        run: bash -n scripts/firebase-cleanup.sh
+      - name: Run cleanup safety regression tests
+        run: node --test tests/firebase-cleanup.test.cjs
+
+  cleanup:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@latest
+
+      - name: Prepare temporary service-account credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || {
+            echo "Required GitHub secret FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN is missing."
+            exit 1
+          }
+          credentials_file="$RUNNER_TEMP/firebase-hosting-cleanup-service-account.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$credentials_file"
+          chmod 600 "$credentials_file"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$credentials_file" >> "$GITHUB_ENV"
+
+      - name: Mint short-lived Firebase Hosting access token
+        id: firebase-token
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
+        run: |
+          token="$(node scripts/firebase-hosting-token.cjs)"
+          echo "::add-mask::$token"
+          echo "access_token=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Inventory and safely clean eligible preview channels
+        env:
+          FIREBASE_ACCESS_TOKEN: ${{ steps.firebase-token.outputs.access_token }}
+          FIREBASE_PROJECT_ID: friendlycalculatorin
+          FIREBASE_SITE_ID: friendlycalculatorin
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply_deletions && 'true' || 'false' }}
+          CONFIRM_PREVIEW_DELETION: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_deletion && 'true' || 'false' }}
+          OUTPUT_DIR: artifacts/firebase-cleanup
+        run: bash scripts/firebase-cleanup.sh
+
+      - name: Upload cleanup inventory and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firebase-hosting-cleanup-report
+          path: artifacts/firebase-cleanup/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Remove temporary service-account file
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/firebase-hosting-cleanup-service-account.json"
