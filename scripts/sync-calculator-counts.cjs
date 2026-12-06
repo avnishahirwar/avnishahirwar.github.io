@@ -51,8 +51,8 @@ function catalogueStats() {
 function catalogueCount() { return catalogueStats().total; }
 
 function directoryRoutes(html) {
-  return new Set([...html.matchAll(/href="((?:\/[a-z]{2,3})?\/(?:calculators|international)\/[^"#?]+\.html)"/g)]
-    .map(match => match[1].replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/, '')));
+  return new Set([...html.matchAll(/href="((?:\/[a-z]{2,3})?\/(?:calculator|calculators|international)\/[^"#?]+\.html)"/g)]
+    .map(match => match[1].replace(/^\/[a-z]{2,3}(?=\/(?:calculator|calculators|international)\/)/, '')));
 }
 
 function escapeHtml(value) {
