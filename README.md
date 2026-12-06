@@ -56,6 +56,7 @@ Some test suites depend on live catalogue totals and country-specific calculatio
 ## Contributions
 
 Before proposing changes, review the relevant calculator's assumptions, formula, source notes, language edition, and test coverage. Do not commit API credentials, private keys, personal data, or unapproved third-party materials. The MIT License for source code does not change the separate licenses for written content, brand assets, or third-party works.
+
 ## Firebase Hosting preview-channel cleanup
 
 The cleanup policy is deliberately conservative:
