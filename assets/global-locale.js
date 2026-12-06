@@ -14,7 +14,7 @@ const COUNTRY_CURRENCY={IN:'INR',US:'USD',GB:'GBP',CA:'CAD',AU:'AUD',AE:'AED',SA
 const COUNTRY_LOCALE={IN:'en-IN',US:'en-US',GB:'en-GB',CA:'en-CA',AU:'en-AU',AE:'ar-AE',SA:'ar-SA',DE:'de-DE',FR:'fr-FR',BR:'pt-BR',MX:'es-MX',ID:'id-ID',PH:'fil-PH',NG:'en-NG',ZA:'en-ZA',PK:'en-PK',BD:'bn-BD',ES:'es-ES',JP:'ja-JP',CN:'zh-CN',RU:'ru-RU',TR:'tr-TR',KR:'ko-KR',VN:'vi-VN',AR:'es-AR',CL:'es-CL',CO:'es-CO',SG:'en-SG',NZ:'en-AU',CH:'de-CH',MY:'ms-MY',IE:'en-IE',IT:'it-IT',NL:'nl-NL',PT:'pt-PT',SE:'sv-SE',NO:'nb-NO',DK:'da-DK',IL:'he-IL',EG:'ar-EG',QA:'ar-QA',KW:'ar-KW',OM:'ar-OM'};
 // India-first defaults: India and Hindi routes prefer INR when no currency is saved.
 // India routes: /in, Indian-language locale folders, and India-specific tax/savings calculators under /calculators/.
-const INDIA_ROUTE_RE=/^\/(?:in|hi|mr|ta|te|bn|gu|kn|ml|pa|or|bho)(?:\/|$)|^\/calculators\/(?:income-tax|gst|hra|ppf|epf|nps|ctc|gratuity|professional-tax|stamp-duty|tds)[a-z0-9-]*\.html$/i;
+const INDIA_ROUTE_RE=/^\/(?:in|hi|mr|ta|te|bn|gu|kn|ml|pa|or|bho)(?:\/|$)|^\/calculators\/(?:income-tax|gst|hra|ppf|epf|nps|ctc|gratuity|professional-tax|stamp-duty|tds|loan-emi|home-loan-emi|car-loan-emi|personal-loan-emi)[a-z0-9-]*\.html$/i;
 const isIndiaPath=INDIA_ROUTE_RE.test(location.pathname||'');
 const isHindiPath=/^\/hi(?:\/|$)/i.test(location.pathname||'');
 const detectedCountry=isIndiaPath?'IN':(Object.hasOwn(COUNTRY_CURRENCY,browserRegion)?browserRegion:'IN');
