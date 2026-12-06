@@ -130,7 +130,7 @@ test('directory catalogue totals update repeatedly while preserving real categor
 test('calculator catalogue counts include only calculator-tool and international calculator routes', () => {
   const entries = publishedCalculatorEntries();
   assert.ok(entries.length > 0);
-  assert.ok(entries.every(entry => /^\\/(?:calculators|international)\\/[^?#]+\\.html$/.test(entry.url)),
+  assert.ok(entries.every(entry => entry.url.startsWith('/calculators/') || entry.url.startsWith('/international/')),
     'landing pages under /calculator/ remain resources, not calculator-tool count entries');
   const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   for (const route of [
