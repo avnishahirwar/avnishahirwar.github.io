@@ -106,7 +106,11 @@ Review every generated-file change. Do not treat a successful local script as pr
 
 ### Firebase Hosting quota troubleshooting
 
-Firebase may reject deployments when Hosting release storage or preview-channel quotas are exhausted. A `429` storage-quota error blocks live releases; a `429` channel-quota error blocks pull-request previews. Review release retention and remove only obsolete releases or expired preview channels through Firebase Hosting administration after explicit approval. Do not upgrade billing, delete the active live release, or change DNS as an automatic workaround.
+Firebase Hosting provides up to 10 GB of storage at no cost. If a Spark-plan project reaches that limit, new deployments are blocked until older releases are deleted or the project is upgraded to Blaze. Do not upgrade billing as an automatic workaround.
+
+Each channel (including `live`) can have a release-retention limit. When the limit is reduced, content for releases over the limit is scheduled for deletion, oldest first. The currently served live release cannot be deleted; only previous releases can be removed. The Firebase console path is Hosting & Serverless > Hosting > Release History > Release storage settings.
+
+Preview channels expire after seven days by default. Deleting a preview channel deactivates its preview URL and schedules the channel's releases and associated versions for deletion within 24 hours. Review active PRs before deleting channels. Only remove obsolete releases or preview channels after explicit approval; do not change billing or DNS as a workaround.
 
 ## Remote MCP server
 
