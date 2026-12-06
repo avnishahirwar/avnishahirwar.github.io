@@ -13,6 +13,11 @@ test('catalogue quality audit recognises localized formula and worked-example cu
   for (const cue of ['ejemplo', 'exemple', 'مثال', 'contoh', 'উদাহরণ', 'எடுத்துக்காட்டு', 'rechenbeispiel']) {
     assert.ok(audit.includes(cue), 'audit recognises worked-example cue: ' + cue);
   }
+  assert.match(audit, /languageCatalogue\.locales\.map\(locale => locale\.code\)/);
+  assert.match(audit, /\[a-z\]\{2,3\}/);
+  const languageCatalogue = JSON.parse(fs.readFileSync(path.join(root, 'config/language-catalogue.json'), 'utf8'));
+  assert.ok(languageCatalogue.locales.some(locale => locale.code === 'pcm'), 'three-letter locale codes are present');
+  assert.ok(languageCatalogue.locales.some(locale => locale.code === 'zh'), 'two-letter locale codes are present');
   assert.match(audit, /indexing:noindex\?'noindex':'indexable'/);
 });
 
