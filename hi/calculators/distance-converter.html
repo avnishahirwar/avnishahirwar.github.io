@@ -1,20 +1,167 @@
-<!doctype html><html lang="en"><head>
-<meta name="google-adsense-account" content="ca-pub-7201974268016404"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Distance Converter | Friendly Calculator</title><link rel="canonical" href="https://friendlycalculator.in/calculators/distance-converter.html"><meta name="description" content="Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate."><link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1"><style>body{font:16px/1.6 system-ui;color:#172638;background:#f5f6f8}.wrap{width:min(900px,92%);margin:auto}.panel{background:white;border:1px solid #dce2e8;border-radius:14px;padding:22px;margin:18px 0}.fields input{display:block;padding:10px;margin:6px 0}.btn{padding:11px 18px;background:#142338;color:white;border:0;border-radius:8px;cursor:pointer}.result{background:#edf3f7;padding:14px;margin-top:15px}.result strong{display:block;font-size:1.5rem}</style>
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow,max-image-preview:large">
+<title>दूरी कनवर्टर: किलोमीटर से मील | Friendly Calculator</title>
+<meta name="description" content="किलोमीटर (km) को अंतरराष्ट्रीय मील (mi) में बदलें। सही फ़ॉर्मूला, उदाहरण, रूपांतरण तालिका, दशमलव की सटीकता और सामान्य सवाल देखें।">
+<link rel="canonical" href="https://friendlycalculator.in/hi/calculators/distance-converter.html">
+<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/distance-converter.html">
+<meta name="author" content="Friendly Calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
-<meta property="og:title" content="Distance Converter | Friendly Calculator">
-<meta property="og:description" content="Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.">
-<meta property="og:url" content="https://friendlycalculator.in/calculators/distance-converter.html">
+<meta property="og:title" content="दूरी कनवर्टर: किलोमीटर से मील | Friendly Calculator">
+<meta property="og:description" content="किलोमीटर को अंतरराष्ट्रीय मील में बदलें। फ़ॉर्मूला, उदाहरण और त्वरित रूपांतरण तालिका देखें।">
+<meta property="og:url" content="https://friendlycalculator.in/hi/calculators/distance-converter.html">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
-<meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<meta property="og:image:alt" content="Friendly Calculator के ऑनलाइन कैलकुलेटर">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Distance Converter | Friendly Calculator">
-<meta name="twitter:description" content="Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.">
+<meta name="twitter:title" content="दूरी कनवर्टर: किलोमीटर से मील | Friendly Calculator">
+<meta name="twitter:description" content="किलोमीटर को अंतरराष्ट्रीय मील में बदलें। फ़ॉर्मूला, उदाहरण और त्वरित रूपांतरण तालिका देखें।">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
-<meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
-<meta name="robots" content="noindex,follow" data-quality-pass="thin">  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Distance Converter | Friendly Calculator","description":"Convert km to mi using a fixed unit ratio Use your own inputs and review the method before relying on the estimate.","url":"https://friendlycalculator.in/calculators/distance-converter.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Friendly Calculator","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://friendlycalculator.in/calculators/"},{"@type":"ListItem","position":3,"name":"Distance Converter","item":"https://friendlycalculator.in/calculators/distance-converter.html"}]}]}</script>
-
-<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/distance-converter.html">
-<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/distance-converter.html">
-<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/distance-converter.html">
-</head><body><main class="wrap"><p><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All calculators</a></p><header><p>UNIT CONVERSION</p><h1>Distance Converter</h1><p>Convert km to mi.</p></header><section class="panel"><h2>Convert</h2><div class="fields"><label>Value (km)<input id="v" type="number" step="any" value="1"></label></div><button class="btn" id="go">Convert</button><div class="result"><span>Result (mi)</span><strong id="out" aria-live="polite">—</strong></div><p id="err" role="alert"></p></section><section class="panel"><h2>Formula and method</h2><p>Result = input × 0.621371192237; based on exact or conventional unit definitions. Output is rounded to 10 significant digits.</p></section><section class="panel"><h2>Worked example</h2><p>1 km = 0.6213711922 mi.</p></section><section class="panel"><h2>Validation and limitations</h2><p>Enter a finite numeric value. This performs unit arithmetic in your browser only. It does not infer context-dependent quantities such as mass-to-volume without material density, nor account for measurement uncertainty.</p></section></main><script>const input=document.querySelector('#v'),out=document.querySelector('#out'),err=document.querySelector('#err');function calc(){const x=Number(input.value);if(input.value.trim()===''||!Number.isFinite(x)){out.textContent='—';err.textContent='Enter a finite number.';return}err.textContent='';out.textContent=(x*0.621371192237334).toPrecision(10).replace(/(?:\.0+|(?:(\.\d*?)0+))(?=e|$)/,'$1')}document.querySelector('#go').addEventListener('click',calc);input.addEventListener('input',calc);calc();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebPage",
+      "name":"दूरी कनवर्टर: किलोमीटर से मील",
+      "description":"किलोमीटर को अंतरराष्ट्रीय मील में बदलने का ऑनलाइन टूल।",
+      "url":"https://friendlycalculator.in/hi/calculators/distance-converter.html",
+      "inLanguage":"hi",
+      "isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"होम","item":"https://friendlycalculator.in/hi/"},
+        {"@type":"ListItem","position":2,"name":"कैलकुलेटर","item":"https://friendlycalculator.in/hi/calculator/site-directory.html"},
+        {"@type":"ListItem","position":3,"name":"दूरी कनवर्टर","item":"https://friendlycalculator.in/hi/calculators/distance-converter.html"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(900px,92%);margin:28px auto 56px}
+.panel{background:#fff;border:1px solid #dce2e8;border-radius:14px;padding:22px;margin:18px 0}
+.fields input{display:block;width:min(100%,420px);padding:12px;margin:7px 0 14px;border:1px solid #aebbc7;border-radius:8px;font:inherit}
+.btn{padding:11px 18px;background:#142338;color:#fff;border:0;border-radius:8px;cursor:pointer;font:inherit;font-weight:700}
+.btn:focus-visible,input:focus-visible{outline:3px solid #c49b50;outline-offset:2px}
+.result{background:#edf3f7;padding:14px;margin-top:15px;border-radius:9px}
+.result strong{display:block;font-size:1.55rem;overflow-wrap:anywhere}
+.muted{color:#526273;font-size:.94rem}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{padding:10px 12px;border:1px solid #dce2e8;text-align:start}
+th{background:#edf3f7}
+a{color:#164f83}
+h1{line-height:1.25}
+@media(max-width:560px){.panel{padding:17px}table{font-size:.92rem}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p><a href="/hi/">होम</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / दूरी कनवर्टर</p>
+  <header>
+    <p>इकाई रूपांतरण</p>
+    <h1>किलोमीटर से मील कनवर्टर</h1>
+    <p>किलोमीटर (km) में दी गई लंबाई को अंतरराष्ट्रीय मील (mi) में बदलें। यह इकाई कनवर्टर है—यह दो स्थानों के बीच सड़क की दूरी, रास्ता या यात्रा का समय नहीं बताता।</p>
+    <p class="muted">अंतिम सामग्री समीक्षा: 3 दिसंबर 2026।</p>
+  </header>
+  <section class="panel" aria-labelledby="converter-heading">
+    <h2 id="converter-heading">किलोमीटर को मील में बदलें</h2>
+    <div class="fields">
+      <label for="v">दूरी किलोमीटर में (km)</label>
+      <input id="v" type="number" min="0" step="any" value="1" required inputmode="decimal">
+    </div>
+    <button class="btn" id="go" type="button">मील में बदलें</button>
+    <div class="result">
+      <span>दूरी मील में (mi)</span>
+      <strong id="out" aria-live="polite">—</strong>
+    </div>
+    <p id="err" role="alert" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+    <h2>किलोमीटर से मील का फ़ॉर्मूला</h2>
+    <p><strong>मील = किलोमीटर ÷ 1.609344</strong></p>
+    <p><strong>मील = किलोमीटर × 0.621371192237334…</strong></p>
+    <p>अंतरराष्ट्रीय मील की लंबाई ठीक 1,609.344 मीटर यानी 1.609344 किलोमीटर होती है। इसलिए किलोमीटर को मील में बदलने के लिए 0.621371192237334… से गुणा किया जाता है। यह गुणक समाप्त होने वाला दशमलव नहीं है; कैलकुलेटर गणना में पूरा उपलब्ध गुणक रखता है और स्क्रीन पर परिणाम को अधिकतम 10 सार्थक अंकों तक दिखाता है।</p>
+    <p>उलटा रूपांतरण करने के लिए मील को 1.609344 से गुणा करके किलोमीटर प्राप्त करें। किलोमीटर से मील के रूपांतरण में उलटा गुणक इस्तेमाल न करें।</p>
+  </section>
+  <section class="panel">
+    <h2>हल किए हुए उदाहरण</h2>
+    <p><strong>1 km:</strong> 1 × 0.621371192237334… = 0.621371 mi (6 दशमलव स्थानों तक)।</p>
+    <p><strong>5 km:</strong> 5 × 0.621371192237334… = 3.106856 mi (6 दशमलव स्थानों तक)।</p>
+    <p><strong>10 km:</strong> 10 × 0.621371192237334… = 6.213712 mi (6 दशमलव स्थानों तक)।</p>
+    <p>उदाहरण के लिए, यदि किसी दूरी का मान 5 किलोमीटर है, तो मील में उसका मान लगभग 3.106856 होगा।</p>
+  </section>
+  <section class="panel">
+    <h2>किलोमीटर से मील की त्वरित तालिका</h2>
+    <table>
+      <thead><tr><th scope="col">किलोमीटर (km)</th><th scope="col">मील (mi), 6 दशमलव तक</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 km</th><td>0.621371 mi</td></tr>
+        <tr><th scope="row">2 km</th><td>1.242742 mi</td></tr>
+        <tr><th scope="row">5 km</th><td>3.106856 mi</td></tr>
+        <tr><th scope="row">10 km</th><td>6.213712 mi</td></tr>
+        <tr><th scope="row">20 km</th><td>12.427424 mi</td></tr>
+        <tr><th scope="row">50 km</th><td>31.068560 mi</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">तालिका के मान 6 दशमलव स्थानों तक राउंड किए गए हैं। ऊपर का इंटरैक्टिव परिणाम अधिकतम 10 सार्थक अंक दिखाता है।</p>
+  </section>
+  <section class="panel">
+    <h2>इनपुट की जाँच और सीमाएँ</h2>
+    <p>शून्य या उससे अधिक का सीमित संख्यात्मक मान दर्ज करें। ऋणात्मक मान और अमान्य इनपुट स्वीकार नहीं किए जाते। यह गणना केवल आपके ब्राउज़र में होती है; यह किसी स्थान का रास्ता, यात्रा समय या नक्शे के आधार पर वास्तविक दूरी नहीं निकालती।</p>
+    <p>यह टूल अंतरराष्ट्रीय (statute) मील का उपयोग करता है। समुद्री मील (nautical mile) अलग इकाई है और इस रूपांतरण में शामिल नहीं है। अन्य लंबाई इकाइयों के लिए <a href="/calculators/length-converter.html">Length Converter</a> देखें।</p>
+  </section>
+  <section class="panel">
+    <h2>अक्सर पूछे जाने वाले सवाल</h2>
+    <h3>क्या एक अंतरराष्ट्रीय मील ठीक 1.609344 किलोमीटर होता है?</h3>
+    <p>हाँ। अंतरराष्ट्रीय मील ठीक 1,609.344 मीटर होता है। किलोमीटर से मील में बदलने के लिए इसका व्युत्क्रम गुणक इस्तेमाल होता है, जो आवर्ती दशमलव है।</p>
+    <h3>अलग-अलग कनवर्टर में आखिरी दशमलव अंक अलग क्यों हो सकते हैं?</h3>
+    <p>अलग टूल गणना में अलग आंतरिक सटीकता रख सकते हैं या बीच के चरणों में राउंड कर सकते हैं। बेहतर सटीकता के लिए पूरी गणना में गुणक को बनाए रखें और केवल दिखाए जाने वाले परिणाम को राउंड करें।</p>
+    <h3>क्या यह दो शहरों के बीच की दूरी बताता है?</h3>
+    <p>नहीं। यह किलोमीटर में दिए गए एक संख्यात्मक मान को मील में बदलता है। यह सड़क की दूरी, मार्ग या यात्रा का समय नहीं निकालता।</p>
+    <h3>क्या यह समुद्री मील में भी बदलता है?</h3>
+    <p>नहीं। यहाँ अंतरराष्ट्रीय मील का उपयोग होता है। समुद्री मील अलग मापन इकाई है, इसलिए उसके लिए अलग रूपांतरण चाहिए।</p>
+  </section>
+  <section class="panel">
+    <h2>स्रोत और संबंधित गाइड</h2>
+    <p><a href="https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf" rel="noopener noreferrer">NIST Handbook 44 (2026), Appendix C</a> में अंतरराष्ट्रीय मील की लंबाई 1,609.344 मीटर दी गई है। स्रोत की जाँच 30 नवंबर 2026 को की गई थी।</p>
+    <p>किलोमीटर से मील के फ़ॉर्मूले और राउंडिंग पर <a href="/blog/daily/2026-11-30-evening.html">यह गाइड</a> या <a href="/blog/unit-conversion-and-significant-digits.html">इकाई रूपांतरण और सार्थक अंकों की गाइड</a> पढ़ें।</p>
+  </section>
+</main>
+<script>
+(()=>{
+  const input=document.querySelector('#v');
+  const out=document.querySelector('#out');
+  const err=document.querySelector('#err');
+  const factor=0.621371192237334;
+  const numberFormat=new Intl.NumberFormat('en-IN',{maximumSignificantDigits:10});
+  function calc(){
+    const raw=input.value.trim();
+    if(raw===''){out.textContent='—';err.textContent='कृपया किलोमीटर में दूरी दर्ज करें।';return;}
+    const value=Number(raw);
+    if(!Number.isFinite(value)){out.textContent='—';err.textContent='कृपया एक वैध संख्यात्मक मान दर्ज करें।';return;}
+    if(value<0){out.textContent='—';err.textContent='दूरी शून्य या उससे अधिक होनी चाहिए।';return;}
+    const result=value*factor;
+    if(!Number.isFinite(result)){out.textContent='—';err.textContent='यह मान समर्थित गणना सीमा से बाहर है।';return;}
+    err.textContent='';
+    out.textContent=numberFormat.format(result)+' mi';
+  }
+  document.querySelector('#go').addEventListener('click',calc);
+  input.addEventListener('input',calc);
+  calc();
+})();
+</script>
+<script src="/assets/site-shell.js?v=20261201-dynamic-count-v1" defer></script>
+<script src="/assets/site-chrome.js?v=1" defer></script>
+</body>
+</html>
