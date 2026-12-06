@@ -881,6 +881,13 @@
     "description": "Air Fryer Calculator — requested calculator in the Friendly Calculator directory."
   },
   {
+    "name": "Airline Passenger Load Factor Calculator",
+    "url": "/calculators/airline-passenger-load-factor-calculator.html",
+    "category": "TRAVEL & TRANSPORTATION",
+    "keywords": "airline passenger load factor passenger kilometres RPK available seat kilometres ASK air transport utilization",
+    "description": "Calculate airline passenger load factor from passenger-kilometres (RPK) and available seat-kilometres (ASK) for the same scope and period."
+  },
+  {
     "name": "Airport Lounge Pass Value Calculator",
     "url": "/calculators/priority-pass-lounge-value.html",
     "category": "Travel",
@@ -942,6 +949,13 @@
     "category": "PHYSICS",
     "keywords": "alien civilization calculator",
     "description": "Alien Civilization Calculator — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "All-in-One Converter",
+    "url": "/calculators/all-in-one-converter.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
+    "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
   },
   {
     "name": "Allele Frequency Calculator",
@@ -1602,6 +1616,13 @@
     "description": "Free assignment grade weighted calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Astrology Chart Element Balance Calculator",
+    "url": "/calculators/astrology-chart-element-calculator.html",
+    "category": "Astrology & Numerology",
+    "keywords": "astrology chart element balance calculator Western astrology placements zodiac signs fire earth air water cardinal fixed mutable",
+    "description": "Count the traditional elements and modalities represented in chart sign placements you already know."
+  },
+  {
     "name": "Astronomical Unit Calculator",
     "url": "/calculators/astronomical-unit-calculator.html",
     "category": "Astronomy & Space",
@@ -2014,6 +2035,13 @@
     "description": "Calculate OBP, slugging percentage and OPS from a consistent batting line."
   },
   {
+    "name": "Basel Leverage Ratio Calculator",
+    "url": "/calculators/basel-leverage-ratio-calculator.html",
+    "category": "BANKING & FINANCIAL INSTITUTIONS",
+    "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
+    "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
+  },
+  {
     "name": "Basic Calculator",
     "url": "/calculators/basic-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -2061,6 +2089,13 @@
     "category": "OTHER",
     "keywords": "battery size calculator",
     "description": "Battery Size Calculator — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "Battery Storage Round-Trip Efficiency Calculator",
+    "url": "/calculators/battery-storage-round-trip-efficiency-calculator.html",
+    "category": "ENERGY & SUSTAINABILITY",
+    "keywords": "battery storage round trip efficiency energy charged discharged energy storage system performance",
+    "description": "Calculate measured battery storage round-trip efficiency from charged and discharged energy on a consistent measurement boundary."
   },
   {
     "name": "Batting Average Calculator",
@@ -3644,6 +3679,13 @@
     "description": "Estimate car loan EMI and total interest."
   },
   {
+    "name": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
+    "url": "/calculators/car-loan-eligibility-calculator.html",
+    "category": "Finance",
+    "keywords": "car loan eligibility calculator maximum loan and car price estimate the car loan a lender may offer from your income existing emis interest rate and tenure and the car price your down payment can support",
+    "description": "Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support."
+  },
+  {
     "name": "Car Loan EMI Calculator",
     "url": "/calculators/car-loan-emi-calculator.html",
     "category": "FINANCE",
@@ -4267,13 +4309,6 @@
     "description": "Theoretical chimney draft from stack height and gas temperature."
   },
   {
-    "name": "Astrology Chart Element Balance Calculator",
-    "url": "/calculators/astrology-chart-element-calculator.html",
-    "category": "Astrology & Numerology",
-    "keywords": "astrology chart element balance calculator Western astrology placements zodiac signs fire earth air water cardinal fixed mutable",
-    "description": "Count the traditional elements and modalities represented in chart sign placements you already know."
-  },
-  {
     "name": "Chinese Zodiac Calculator",
     "url": "/calculators/chinese-zodiac-calculator.html",
     "category": "Astrology & Numerology",
@@ -4496,6 +4531,13 @@
     "category": "Finance",
     "keywords": "claim settlement ratio calculator calculate an insurer s claim settlement ratio and rejection percentage from claims received and settled",
     "description": "Calculate an insurer’s claim settlement ratio and rejection percentage from claims received and settled."
+  },
+  {
+    "name": "Claims Triangle Chain-Ladder Reserve Estimator",
+    "url": "/calculators/claims-triangle-chain-ladder-reserve-calculator.html",
+    "category": "INSURANCE & PROTECTION",
+    "keywords": "claims triangle chain ladder reserve estimator cumulative claims development factors actuarial reserving insurance",
+    "description": "Estimate unpaid claims under a volume-weighted chain-ladder method from a cumulative claims-development triangle."
   },
   {
     "name": "Class Width Calculator",
@@ -5652,6 +5694,13 @@
     "description": "Calculate the gzip/IEEE CRC-32 checksum of UTF-8 text or hexadecimal bytes entirely in your browser."
   },
   {
+    "name": "Credit Card Eligibility Checker (Indicative Limit and Readiness)",
+    "url": "/calculators/credit-card-eligibility-checker.html",
+    "category": "Finance",
+    "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
+    "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
+  },
+  {
     "name": "Credit Card EMI Calculator",
     "url": "/calculators/credit-card-emi-calculator.html",
     "category": "Loans, EMI & Credit",
@@ -5755,6 +5804,13 @@
     "category": "Agriculture & Rural Finance",
     "keywords": "crop cost profit calculator farming agriculture seed fertilizer labour irrigation machinery revenue profit per acre",
     "description": ""
+  },
+  {
+    "name": "Crop Irrigation Interval Scheduler",
+    "url": "/calculators/crop-irrigation-interval-scheduler.html",
+    "category": "AGRICULTURE & FARMING",
+    "keywords": "crop irrigation interval scheduler irrigation applications net depth gross depth efficiency seasonal water requirement",
+    "description": "Estimate irrigation application count and interval from seasonal net need, net event depth, field efficiency and the planning period."
   },
   {
     "name": "Crop Plant Count by Spacing Calculator",
@@ -8244,6 +8300,13 @@
     "category": "FINANCE",
     "keywords": "economic value added calculator",
     "description": "Economic Value Added Calculator — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "ECTS Credit Workload Estimator",
+    "url": "/calculators/ects-credit-workload-estimator.html",
+    "category": "EDUCATION & ACADEMIC TOOLS",
+    "keywords": "ECTS credit workload estimator student hours European Credit Transfer Accumulation System study workload",
+    "description": "Estimate the typical student workload range from ECTS credits using the European Commission’s 25–30 hour range."
   },
   {
     "name": "Education Loan Calculator",
@@ -11722,6 +11785,13 @@
     "description": "Headphone Power Calculator — requested calculator in the Friendly Calculator directory."
   },
   {
+    "name": "Health Workforce Density Calculator",
+    "url": "/calculators/health-workforce-density-calculator.html",
+    "category": "HEALTH & FAMILY",
+    "keywords": "health workforce density health worker population ratio doctors nurses health personnel per 1000 per 10000 public health indicator",
+    "description": "Normalize a selected health workforce cadre by population for transparent public-health and planning comparisons."
+  },
+  {
     "name": "Healthy Coffee Calculator",
     "url": "/calculators/healthy-coffee-calculator.html",
     "category": "FOOD",
@@ -14100,6 +14170,13 @@
     "category": "Finance",
     "keywords": "land loan calculator",
     "description": "Calculate Land Loan Calculator with a transparent formula and worked example."
+  },
+  {
+    "name": "Land Record Calculator (Land Value, Circle Rate and Mutation Cost)",
+    "url": "/calculators/land-record-circle-rate-value-calculator.html",
+    "category": "Finance",
+    "keywords": "land record calculator land value circle rate and mutation cost estimate the record value of a plot or farm land from its area and circle rate and the cost of registration and mutation dakhil kharij in india",
+    "description": "Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India."
   },
   {
     "name": "Landed Cost Calculator",
@@ -20750,6 +20827,13 @@
     "description": "Estimate current property equity from value growth, original debt and principal repaid."
   },
   {
+    "name": "Property Finance Calculators",
+    "url": "/calculator/property-finance-calculators.html",
+    "category": "Real Estate & Property",
+    "keywords": "property finance mortgage amortization property tax rental cash flow real estate",
+    "description": "Property tax, mortgage amortization, rental cash flow and real-estate planning tools."
+  },
+  {
     "name": "Property Flip Profit Calculator",
     "url": "/calculators/property-flip-profit-calculator.html",
     "category": "Home, Travel & Everyday Costs",
@@ -20790,6 +20874,13 @@
     "category": "Real Estate & Property",
     "keywords": "property tax calculator real estate & property estimate annual property tax from assessed value, exemption and local tax rate.",
     "description": "Estimate annual property tax from assessed value, exemption and local tax rate."
+  },
+  {
+    "name": "Property Tax Calculator India (Annual Rental Value Method)",
+    "url": "/calculators/india-property-tax-annual-value-calculator.html",
+    "category": "Finance",
+    "keywords": "property tax calculator india annual rental value method estimate yearly municipal property tax in india from area rate per square foot building age usage factor and the tax rate your city applies",
+    "description": "Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies."
   },
   {
     "name": "Property Tax Rate Calculator",
@@ -22528,6 +22619,13 @@
     "description": "Resuspension Calculator — requested calculator in the Friendly Calculator directory."
   },
   {
+    "name": "Retail Inventory Shrink Rate Calculator",
+    "url": "/calculators/retail-inventory-shrink-rate-calculator.html",
+    "category": "BUSINESS, SALES & OPERATIONS",
+    "keywords": "retail inventory shrink rate inventory loss sales shrinkage stock loss business operations",
+    "description": "Estimate retail inventory shrink as loss divided by sales for the same accounting period."
+  },
+  {
     "name": "Retained Earnings Calculator",
     "url": "/calculators/retained-earnings-calculator.html",
     "category": "FINANCE",
@@ -22687,6 +22785,13 @@
     "category": "CONVERSION",
     "keywords": "rgb to hex converter",
     "description": "RGB to HEX Converter — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "RGPV CGPA to Percentage Calculator",
+    "url": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "rgpv cgpa to percentage calculator convert rgpv cgpa to percentage with an editable formula and find the cgpa you need for a target percentage for rajiv gandhi proudyogiki vishwavidyalaya students",
+    "description": "Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students."
   },
   {
     "name": "Rice Cooker Conversion Calculator",
@@ -22897,6 +23002,13 @@
     "category": "Geometry, Measurement & Construction",
     "keywords": "roofing calculator roof area roof slope roof squares material allowance",
     "description": "Estimate sloped roof area and roofing squares from plan dimensions, roof pitch and a material allowance."
+  },
+  {
+    "name": "Rooftop Solar Calculator (System Size, Area, Generation and Payback)",
+    "url": "/calculators/rooftop-solar-system-size-calculator.html",
+    "category": "Finance",
+    "keywords": "rooftop solar calculator system size area generation and payback estimate the rooftop solar size you need from your monthly electricity units the roof area it takes yearly generation bill savings and simple payback in years",
+    "description": "Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years."
   },
   {
     "name": "Room Dimensions Planner",
@@ -24201,6 +24313,13 @@
     "description": "Use this browser-only small text generator to calculate an illustrative result from the inputs you provide."
   },
   {
+    "name": "Small-Catchment Stormwater Peak Flow Calculator",
+    "url": "/calculators/stormwater-peak-flow-rational-method-calculator.html",
+    "category": "GEOMETRY & CONSTRUCTION",
+    "keywords": "small catchment stormwater peak flow rational method runoff discharge rainfall intensity runoff coefficient hectares acres",
+    "description": "Estimate preliminary peak runoff for a small catchment with the Rational Method using SI or customary units."
+  },
+  {
     "name": "Smartphone Battery Life Calculator",
     "url": "/calculators/smartphone-battery-life-calculator.html",
     "category": "Everyday Life",
@@ -24388,6 +24507,13 @@
     "category": "Energy & Sustainability",
     "keywords": "solar savings rooftop solar ROI payback solar generation electricity bill savings",
     "description": "Estimate solar generation, bill savings and simple payback using your local tariff and installer quote."
+  },
+  {
+    "name": "Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)",
+    "url": "/calculators/pm-surya-ghar-solar-subsidy-calculator.html",
+    "category": "Finance",
+    "keywords": "solar subsidy calculator pm surya ghar rooftop subsidy estimate the central subsidy for a home rooftop solar system under pm surya ghar from system size and the net cost you pay after subsidy and any state top up",
+    "description": "Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up."
   },
   {
     "name": "Solenoid Inductance Calculator",
@@ -24850,6 +24976,13 @@
     "category": "Sports",
     "keywords": "stairs climbing calculator",
     "description": "Estimate calories and vertical metres gained climbing stairs."
+  },
+  {
+    "name": "Stamp Duty and Registration Charges Calculator (India)",
+    "url": "/calculators/stamp-duty-registration-charges-india-calculator.html",
+    "category": "Finance",
+    "keywords": "stamp duty and registration charges calculator india estimate stamp duty registration fee and total cost of registering a property in india using the higher of the sale price or the circle rate value",
+    "description": "Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value."
   },
   {
     "name": "Stamp Duty Calculator",
@@ -28315,131 +28448,5 @@
     "category": "CONVERSION",
     "keywords": "zulu time converter",
     "description": "Zulu Time Converter — requested calculator in the Friendly Calculator directory."
-  },
-  {
-    "name": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
-    "url": "/calculators/car-loan-eligibility-calculator.html",
-    "category": "Finance",
-    "keywords": "car loan eligibility calculator maximum loan and car price estimate the car loan a lender may offer from your income existing emis interest rate and tenure and the car price your down payment can support",
-    "description": "Estimate the car loan a lender may offer from your income, existing EMIs, interest rate and tenure, and the car price your down payment can support."
-  },
-  {
-    "name": "Credit Card Eligibility Checker (Indicative Limit and Readiness)",
-    "url": "/calculators/credit-card-eligibility-checker.html",
-    "category": "Finance",
-    "keywords": "credit card eligibility checker indicative limit and readiness check whether your income credit score and existing emis fit typical credit card criteria with an indicative credit limit you can compare with issuers",
-    "description": "Check whether your income, credit score and existing EMIs fit typical credit card criteria, with an indicative credit limit you can compare with issuers."
-  },
-  {
-    "name": "Property Tax Calculator India (Annual Rental Value Method)",
-    "url": "/calculators/india-property-tax-annual-value-calculator.html",
-    "category": "Finance",
-    "keywords": "property tax calculator india annual rental value method estimate yearly municipal property tax in india from area rate per square foot building age usage factor and the tax rate your city applies",
-    "description": "Estimate yearly municipal property tax in India from area, rate per square foot, building age, usage factor and the tax rate your city applies."
-  },
-  {
-    "name": "Stamp Duty and Registration Charges Calculator (India)",
-    "url": "/calculators/stamp-duty-registration-charges-india-calculator.html",
-    "category": "Finance",
-    "keywords": "stamp duty and registration charges calculator india estimate stamp duty registration fee and total cost of registering a property in india using the higher of the sale price or the circle rate value",
-    "description": "Estimate stamp duty, registration fee and total cost of registering a property in India, using the higher of the sale price or the circle rate value."
-  },
-  {
-    "name": "Land Record Calculator (Land Value, Circle Rate and Mutation Cost)",
-    "url": "/calculators/land-record-circle-rate-value-calculator.html",
-    "category": "Finance",
-    "keywords": "land record calculator land value circle rate and mutation cost estimate the record value of a plot or farm land from its area and circle rate and the cost of registration and mutation dakhil kharij in india",
-    "description": "Estimate the record value of a plot or farm land from its area and circle rate, and the cost of registration and mutation (dakhil-kharij) in India."
-  },
-  {
-    "name": "RGPV CGPA to Percentage Calculator",
-    "url": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "rgpv cgpa to percentage calculator convert rgpv cgpa to percentage with an editable formula and find the cgpa you need for a target percentage for rajiv gandhi proudyogiki vishwavidyalaya students",
-    "description": "Convert RGPV CGPA to percentage with an editable formula, and find the CGPA you need for a target percentage, for Rajiv Gandhi Proudyogiki Vishwavidyalaya students."
-  },
-  {
-    "name": "Solar Subsidy Calculator (PM Surya Ghar Rooftop Subsidy)",
-    "url": "/calculators/pm-surya-ghar-solar-subsidy-calculator.html",
-    "category": "Finance",
-    "keywords": "solar subsidy calculator pm surya ghar rooftop subsidy estimate the central subsidy for a home rooftop solar system under pm surya ghar from system size and the net cost you pay after subsidy and any state top up",
-    "description": "Estimate the central subsidy for a home rooftop solar system under PM Surya Ghar from system size, and the net cost you pay after subsidy and any state top-up."
-  },
-  {
-    "name": "Rooftop Solar Calculator (System Size, Area, Generation and Payback)",
-    "url": "/calculators/rooftop-solar-system-size-calculator.html",
-    "category": "Finance",
-    "keywords": "rooftop solar calculator system size area generation and payback estimate the rooftop solar size you need from your monthly electricity units the roof area it takes yearly generation bill savings and simple payback in years",
-    "description": "Estimate the rooftop solar size you need from your monthly electricity units, the roof area it takes, yearly generation, bill savings and simple payback in years."
-  },
-  {
-    "name": "All-in-One Converter",
-    "url": "/calculators/all-in-one-converter.html",
-    "category": "Converters, Data & Technology",
-    "keywords": "all in one converter unit converter currency converter CGPA percentage converter length weight temperature conversion",
-    "description": "Convert common units, currencies using your chosen exchange rate, and CGPA to percentage in one free online converter."
-  },
-  {
-    "name": "Small-Catchment Stormwater Peak Flow Calculator",
-    "url": "/calculators/stormwater-peak-flow-rational-method-calculator.html",
-    "category": "GEOMETRY & CONSTRUCTION",
-    "keywords": "small catchment stormwater peak flow rational method runoff discharge rainfall intensity runoff coefficient hectares acres",
-    "description": "Estimate preliminary peak runoff for a small catchment with the Rational Method using SI or customary units."
-  },
-  {
-    "name": "Crop Irrigation Interval Scheduler",
-    "url": "/calculators/crop-irrigation-interval-scheduler.html",
-    "category": "AGRICULTURE & FARMING",
-    "keywords": "crop irrigation interval scheduler irrigation applications net depth gross depth efficiency seasonal water requirement",
-    "description": "Estimate irrigation application count and interval from seasonal net need, net event depth, field efficiency and the planning period."
-  },
-  {
-    "name": "Battery Storage Round-Trip Efficiency Calculator",
-    "url": "/calculators/battery-storage-round-trip-efficiency-calculator.html",
-    "category": "ENERGY & SUSTAINABILITY",
-    "keywords": "battery storage round trip efficiency energy charged discharged energy storage system performance",
-    "description": "Calculate measured battery storage round-trip efficiency from charged and discharged energy on a consistent measurement boundary."
-  },
-  {
-    "name": "Airline Passenger Load Factor Calculator",
-    "url": "/calculators/airline-passenger-load-factor-calculator.html",
-    "category": "TRAVEL & TRANSPORTATION",
-    "keywords": "airline passenger load factor passenger kilometres RPK available seat kilometres ASK air transport utilization",
-    "description": "Calculate airline passenger load factor from passenger-kilometres (RPK) and available seat-kilometres (ASK) for the same scope and period."
-  },
-  {
-    "name": "Health Workforce Density Calculator",
-    "url": "/calculators/health-workforce-density-calculator.html",
-    "category": "HEALTH & FAMILY",
-    "keywords": "health workforce density health worker population ratio doctors nurses health personnel per 1000 per 10000 public health indicator",
-    "description": "Normalize a selected health workforce cadre by population for transparent public-health and planning comparisons."
-  },
-  {
-    "name": "ECTS Credit Workload Estimator",
-    "url": "/calculators/ects-credit-workload-estimator.html",
-    "category": "EDUCATION & ACADEMIC TOOLS",
-    "keywords": "ECTS credit workload estimator student hours European Credit Transfer Accumulation System study workload",
-    "description": "Estimate the typical student workload range from ECTS credits using the European Commission’s 25–30 hour range."
-  },
-  {
-    "name": "Claims Triangle Chain-Ladder Reserve Estimator",
-    "url": "/calculators/claims-triangle-chain-ladder-reserve-calculator.html",
-    "category": "INSURANCE & PROTECTION",
-    "keywords": "claims triangle chain ladder reserve estimator cumulative claims development factors actuarial reserving insurance",
-    "description": "Estimate unpaid claims under a volume-weighted chain-ladder method from a cumulative claims-development triangle."
-  },
-  {
-    "name": "Retail Inventory Shrink Rate Calculator",
-    "url": "/calculators/retail-inventory-shrink-rate-calculator.html",
-    "category": "BUSINESS, SALES & OPERATIONS",
-    "keywords": "retail inventory shrink rate inventory loss sales shrinkage stock loss business operations",
-    "description": "Estimate retail inventory shrink as loss divided by sales for the same accounting period."
-  },
-  {
-    "name": "Basel Leverage Ratio Calculator",
-    "url": "/calculators/basel-leverage-ratio-calculator.html",
-    "category": "BANKING & FINANCIAL INSTITUTIONS",
-    "keywords": "Basel leverage ratio Tier 1 capital total leverage exposure banking capital non-risk-based ratio",
-    "description": "Compute a simplified Basel leverage ratio from Tier 1 capital and total leverage exposure, without making a compliance determination."
   }
 ]
