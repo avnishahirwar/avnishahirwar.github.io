@@ -81,6 +81,11 @@ const expression = [
   ' const assistant = document.getElementById("fc-ai-lazy-launch");',
   ' const footerNav = footer && footer.querySelector(".fc-global-footer-links");',
   ' const allCalculators = header && header.querySelector(".fc-all-calculators-link");',
+  ' const headerTagline = header && header.querySelector(".fc-brand-copy small");',
+  ' const footerTagline = footer && footer.querySelector(".fc-footer-tagline");',
+  ' const footerTrustNote = footer && footer.querySelector(".fc-trust-note");',
+  ' const headerMark = header && header.querySelector(".fc-brand-mark");',
+  ' const footerMark = footer && footer.querySelector(".fc-footer-mark");',
   ' const assistantStyle = assistant ? getComputedStyle(assistant) : null;',
   ' const brandText = header && (header.querySelector(".fc-global-brand .fc-brand-copy>span") || header.querySelector(".fc-global-brand>span"));',
   ' const settingsStyle = settings ? getComputedStyle(settings) : null;',
@@ -107,6 +112,11 @@ const expression = [
   '  assistantOutsideSettings: !!assistant && !assistant.closest("#fc-display-panel"),',
   '  assistantPosition: assistantStyle && assistantStyle.position,',
   '  brandTextColor: brandText ? getComputedStyle(brandText).color : null,',
+  '  headerTagline: headerTagline && headerTagline.textContent.trim(),',
+  '  footerTagline: footerTagline && footerTagline.textContent.trim(),',
+  '  footerTrustNote: footerTrustNote && footerTrustNote.textContent.trim(),',
+  '  headerMarkWidth: headerMark ? getComputedStyle(headerMark).width : null,',
+  '  footerMarkWidth: footerMark ? getComputedStyle(footerMark).width : null,',
   '  settingsBackground: settingsStyle && settingsStyle.backgroundColor,',
   '  settingsBorderRadius: settingsStyle && settingsStyle.borderRadius,',
   '  mortgageResultBackground: mortgageResultStyle && mortgageResultStyle.backgroundColor,',
@@ -151,6 +161,10 @@ const inspectPage = async (name, path, width) => {
   assert.equal(result.settingsInFooter, true, name + ': Settings trigger is in Footer');
   assert.equal(result.settingsLastInFooter, true, name + ': Settings is the final Footer navigation item');
   assert.ok(['rgb(245, 247, 250)', 'rgb(145, 200, 255)'].includes(result.brandTextColor), name + ': Friendly brand word remains readable on the navy Header');
+  assert.equal(result.headerTagline, 'Free tools. Clear calculations.', name + ': Header uses the shared brand promise');
+  assert.equal(result.footerTagline, result.headerTagline, name + ': Footer repeats the exact Header brand promise');
+  assert.equal(result.footerTrustNote, 'Current calculators are free to use without a subscription. Results depend on inputs and stated assumptions; verify important decisions.', name + ': Footer explains free access and limitations');
+  assert.equal(result.headerMarkWidth, result.footerMarkWidth, name + ': Header and Footer logos use a consistent size');
   assert.equal(result.primeCssLoaded, false, name + ': original page design is not overridden by the Prime theme');
   assert.ok(result.documentWidth <= result.viewportWidth + 2, name + ': no horizontal page overflow at ' + width + 'px');
   if (result.brandWidth !== null) assert.ok(result.brandScrollWidth <= result.brandWidth + 2, name + ': brand content fits its mobile container');
