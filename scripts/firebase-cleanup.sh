@@ -86,7 +86,7 @@ while IFS= read -r ch; do
   [[ "$id" == live ]] && continue
   release_count="$(jq --arg id "$id" '[.[] | select(.auditChannelId == $id)] | length' "$OUT/releases-before.json")"
   channel_bytes="$(jq --arg id "$id" '[.[] | select(.auditChannelId == $id) | ((.version.versionBytes // "0") | tonumber)] | add // 0' "$OUT/releases-before.json")"
-  if [[ "$id" =~ ^pr-([0-9]+)$ ]]; then
+  if [[ ! "$id" =~ ^pr-([0-9]+)$ ]]; then
     reason="not a PR-number channel; no verified PR association"
     state=unknown; pr=""
     decision=SKIP; SKIPPED=$((SKIPPED+1))
