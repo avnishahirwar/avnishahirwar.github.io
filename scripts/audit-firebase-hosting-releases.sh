@@ -54,7 +54,7 @@ jq -s '.' "$AUDIT_OUTPUT_DIR/releases.ndjson" > "$AUDIT_OUTPUT_DIR/releases.json
 jq -n \
   --slurpfile channels "$AUDIT_OUTPUT_DIR/channels.json" \
   --slurpfile releases "$AUDIT_OUTPUT_DIR/releases.json" \
-  '{generatedAt: (now | todate), projectId: env.FIREBASE_PROJECT_ID, siteId: env.FIREBASE_SITE_ID, channels: ($channels[0].channels // []), releases: $releases[0], note: "Read-only inventory. No channels, releases, or versions were changed or deleted."}' \
+  '{generatedAt: (now | todate), projectId: env.FIREBASE_PROJECT_ID, siteId: env.FIREBASE_SITE_ID, channels: ($channels[0] // []), releases: $releases[0], note: "Read-only inventory. No channels, releases, or versions were changed or deleted."}' \
   > "$AUDIT_OUTPUT_DIR/audit.json"
 
 {
