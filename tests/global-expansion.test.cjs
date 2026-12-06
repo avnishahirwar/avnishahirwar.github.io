@@ -100,7 +100,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(embedIndex >= 0 && developerGuideIndex > embedIndex && sitemapIndex > developerGuideIndex && contactIndex > sitemapIndex, 'Legacy footer fallback must keep Embed, Developer Guide, Sitemap and Contact in order.');
   assert.ok(shell.includes("footerLinks.map(([n,u])=>") && includesEitherQuoteStyle(shell, "'/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html'"), 'Footer order must place Sitemap before Contact.');
   assert.ok(shell.includes("fc-footer-settings-link"), 'Settings must use the Footer navigation link styling.');
-  assert.ok(includesEitherQuoteStyle(shell, "document.querySelectorAll('footer').forEach(oldFooter=>oldFooter.remove());"), 'Nested and duplicate footers must be consolidated into one shared footer.');
+  assert.ok(shell.includes('document.querySelectorAll("footer").forEach(oldFooter=>') && shell.includes('document.querySelectorAll("footer.fc-global-footer").forEach((duplicate,index)=>{index>0&&duplicate.remove()})'), 'Legacy footer links are preserved while duplicate shared footers are removed.');
   assert.ok(shell.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'Legacy navigation headers must be removed.');
   assert.ok(shell.includes('quickActions.appendChild(installButton)'), 'Install action must be placed inside Settings Quick Actions.');
   assert.ok(!shell.includes('footerInner.appendChild(button)'), 'Install action must not be placed in the Footer.');
@@ -112,7 +112,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes('aria-label="Instagram" title="Instagram"') && shell.includes('aria-label="LinkedIn" title="LinkedIn"') && shell.includes('aria-label="Email" title="Email"'), 'Footer social icons must retain accessible names for Instagram, LinkedIn and Email.');
   assert.ok(shell.includes('<svg viewBox="0 0 24 24" aria-hidden="true"') && shell.includes('class="fc-social-link"'), 'Footer social links must render actual inline SVG icons, not text-only labels.');
   assert.ok(fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('footer.fc-global-footer .fc-social-links .fc-social-link{') && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('border-radius:50%!important'), 'Footer social icon controls must retain a circular shape.');
-  assert.ok(includesEitherQuoteStyle(shell, "trigger.textContent=(language==='hi'?") && !includesEitherQuoteStyle(shell, "trigger.textContent='⚙ '+"), 'Settings label must not include the gear symbol.');
+  assert.ok(shell.includes('trigger.textContent=language==="hi"?') && !shell.includes("trigger.textContent='⚙ '+"), 'Settings label must not include the gear symbol.');
   assert.ok(includesEitherQuoteStyle(shell, "status.setAttribute('aria-atomic','true')") && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('clip-path:inset(50%)'), 'Theme status remains accessible but is not repeated visibly under the mode buttons.');
 });
 
@@ -258,8 +258,8 @@ test('shared Footer omits category links already available in the header', () =>
   const footerTryStart = shell.indexOf('try{', footerModuleStart);
   assert.ok(footerModuleStart >= 0 && footerTryStart > footerModuleStart, 'Shared Footer filters must be declared before the fallback renderer try block.');
   assert.ok(shell.indexOf('isFooterDirectoryLink=', footerModuleStart) < footerTryStart, 'The shared directory-link filter must be available before the fallback Footer renderer.');
-  assert.equal((shell.match(/const isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
-  assert.equal((shell.match(/const isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
+  assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
+  assert.equal((shell.match(/isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
   for (const [label, href] of categoryLinks) {
     assert.ok(includesEitherQuoteStyle(shell, "['" + label + "','" + href + "']") || shell.includes("'" + href + "'") || shell.includes('"' + href + '"'), 'Header/category destination must remain configured: ' + label);
   }
