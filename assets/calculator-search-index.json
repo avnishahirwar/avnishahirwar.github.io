@@ -28462,5 +28462,12 @@
     "category": "CONVERSION",
     "keywords": "zulu time converter",
     "description": "Zulu Time Converter — requested calculator in the Friendly Calculator directory."
+  },
+  {
+    "name": "Step-by-Step Knowledge Engine",
+    "url": "/calculator/knowledge-engine.html",
+    "category": "MATH, SCIENCE & EQUATIONS",
+    "keywords": "step by step calculus physics chemistry algebra equation solver knowledge engine",
+    "description": "Solve selected algebra, calculus, physics and chemistry problems with formulas, substitutions, units and visible steps."
   }
 ]
