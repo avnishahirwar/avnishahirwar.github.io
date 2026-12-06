@@ -22,17 +22,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Authenticate for read-only Firebase Hosting inventory
-        id: auth
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
+      - name: Exchange service-account JWT for a read-only Firebase token
+        id: token
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
+        run: |
+          token="$(node scripts/firebase-readonly-token.cjs)"
+          echo "::add-mask::$token"
+          echo "access_token=$token" >> "$GITHUB_OUTPUT"
       - name: List all Hosting channels and paginated releases (read-only)
         env:
-          FIREBASE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          FIREBASE_ACCESS_TOKEN: ${{ steps.token.outputs.access_token }}
           FIREBASE_PROJECT_ID: friendlycalculatorin
           FIREBASE_SITE_ID: friendlycalculatorin
         run: bash scripts/audit-firebase-hosting-releases.sh
