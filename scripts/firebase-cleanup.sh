@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-: "\${FIREBASE_ACCESS_TOKEN:?FIREBASE_ACCESS_TOKEN is required}"
-: "\${FIREBASE_PROJECT_ID:=friendlycalculatorin}"
-: "\${FIREBASE_SITE_ID:=friendlycalculatorin}"
-: "\${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
-: "\${GH_TOKEN:?GH_TOKEN is required}"
+: "${FIREBASE_ACCESS_TOKEN:?FIREBASE_ACCESS_TOKEN is required}"
+: "${FIREBASE_PROJECT_ID:=friendlycalculatorin}"
+: "${FIREBASE_SITE_ID:=friendlycalculatorin}"
+: "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
+: "${GH_TOKEN:?GH_TOKEN is required}"
 
-APPLY="\${APPLY:-false}"
-CONFIRM_PREVIEW_DELETION="\${CONFIRM_PREVIEW_DELETION:-false}"
-OUT="\${OUTPUT_DIR:-artifacts/firebase-cleanup}"
+APPLY="${APPLY:-false}"
+CONFIRM_PREVIEW_DELETION="${CONFIRM_PREVIEW_DELETION:-false}"
+OUT="${OUTPUT_DIR:-artifacts/firebase-cleanup}"
 API="https://firebasehosting.googleapis.com/v1beta1/projects/$FIREBASE_PROJECT_ID/sites/$FIREBASE_SITE_ID"
 mkdir -p "$OUT"
 LOG="$OUT/cleanup.log"
@@ -22,7 +22,7 @@ die(){ log "ERROR: $*"; exit 1; }
 if [[ "$APPLY" == true ]]; then
   [[ "$CONFIRM_PREVIEW_DELETION" == true ]] || die "Both APPLY=true and CONFIRM_PREVIEW_DELETION=true are required"
   command -v firebase >/dev/null || die "Firebase CLI is not installed"
-  [[ -s "\${GOOGLE_APPLICATION_CREDENTIALS:-}" ]] || die "GOOGLE_APPLICATION_CREDENTIALS is not set to a service-account file"
+  [[ -s "${GOOGLE_APPLICATION_CREDENTIALS:-}" ]] || die "GOOGLE_APPLICATION_CREDENTIALS is not set to a service-account file"
 else
   log "DRY RUN: no Firebase changes will be made"
 fi
@@ -91,7 +91,7 @@ while IFS= read -r ch; do
     state=unknown; pr=""
     decision=SKIP; SKIPPED=$((SKIPPED+1))
   else
-    pr="\${BASH_REMATCH[1]}"
+    pr="${BASH_REMATCH[1]}"
     created="$(jq -r '.createTime // empty' <<< "$ch")"
     expiry="$(jq -r '.expireTime // empty' <<< "$ch")"
     created_s=0; expiry_s=0
