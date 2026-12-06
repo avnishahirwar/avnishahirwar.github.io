@@ -44,12 +44,6 @@ function attr(value) {
     .replace(/"/g, '&quot;').replace(/[\r\n\t]+/g, ' ').trim();
 }
 
-function publicCanonical(relPath) {
-  const pathname = `/${relPath.split(path.sep).join('/')}`;
-  const normalized = pathname.endsWith('/index.html') ? pathname.slice(0, -'index.html'.length) : pathname;
-  return `${ORIGIN}${encodeURI(normalized)}`;
-}
-
 function inspectAndRepair(relPath, html) {
   const robots = getMeta(html, 'robots');
   if ((robots && /\bnoindex\b/i.test(robots.value)) || EXCLUDED_PREFIXES.some(prefix => relPath.startsWith(prefix))) {
@@ -67,17 +61,19 @@ function inspectAndRepair(relPath, html) {
   // The general metadata pass below reads the existing title/description and
   // fills only missing social fields; it must not restore an obsolete generic title.
 
-  updated = updated.replace(/(<title\b[^>]*>[\s\S]*?)&amp;amp;([\s\S]*?<\/title>)/i, '$1&amp;$2');
   const canonical = getLink(updated, 'canonical');
-  const canonicalUrl = canonical && canonical.value
-    ? new URL(canonical.value, ORIGIN).href
-    : publicCanonical(relPath);
+  let canonicalUrl = null;
+  if (canonical && canonical.value) {
+    try {
+      const parsed = new URL(canonical.value, ORIGIN);
+      if (parsed.protocol === 'https:' && parsed.hostname === 'friendlycalculator.in') canonicalUrl = parsed.href;
+    } catch { /* Leave invalid canonical values untouched and omit og:url. */ }
+  }
   const title = updated.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)[1].replace(/[\r\n\t]+/g, ' ').trim();
   const desc = description.value.replace(/[\r\n\t]+/g, ' ').trim();
   const type = /(^|\/)blog(\/|$)/i.test(relPath) ? 'article' : 'website';
   const missing = [];
 
-  if (!canonical || !canonical.value) missing.push(`<link rel="canonical" href="${attr(canonicalUrl)}">`);
   const meta = (key, value) => {
     const existing = getMeta(updated, key, 'property');
     if (!existing || !existing.value.trim()) missing.push(`<meta property="${key}" content="${attr(value)}">`);
@@ -91,7 +87,7 @@ function inspectAndRepair(relPath, html) {
   meta('og:site_name', 'Friendly Calculator');
   meta('og:title', title);
   meta('og:description', desc);
-  meta('og:url', canonicalUrl);
+  if (canonicalUrl) meta('og:url', canonicalUrl);
   meta('og:image', DEFAULT_IMAGE);
   meta('og:image:alt', 'Friendly Calculator — online calculators and practical tools');
   named('twitter:card', 'summary_large_image');
