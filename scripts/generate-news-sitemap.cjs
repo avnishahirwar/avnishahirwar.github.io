@@ -125,21 +125,14 @@ function buildNewsSitemap({ root = ROOT, now = new Date() } = {}) {
 
 function syncSitemapReferences(root, includeNewsSitemap) {
   const indexPath = path.join(root, 'sitemap-index.xml');
-  const robotsPath = path.join(root, 'robots.txt');
   const indexLine = '  <sitemap><loc>' + SITE_ORIGIN + '/sitemap-news.xml</loc></sitemap>';
-  const robotsLine = 'Sitemap: ' + SITE_ORIGIN + '/sitemap-news.xml';
   let index = fs.readFileSync(indexPath, 'utf8');
-  let robots = fs.readFileSync(robotsPath, 'utf8');
   if (includeNewsSitemap) {
     if (!index.includes(indexLine)) index = index.replace('</sitemapindex>', indexLine + '\n</sitemapindex>');
-    if (!robots.includes(robotsLine)) robots = robots.trimEnd() + '\n' + robotsLine + '\n';
   } else {
     index = index.split('\n').filter(line => !line.includes('/sitemap-news.xml')).join('\n');
-    robots = robots.split('\n').filter(line => !line.includes(robotsLine)).join('\n');
-    if (!robots.endsWith('\n')) robots += '\n';
   }
   fs.writeFileSync(indexPath, index);
-  fs.writeFileSync(robotsPath, robots);
 }
 
 function main() {
@@ -152,10 +145,9 @@ function main() {
       throw new Error('sitemap-news.xml is stale or differs from the current 48-hour NewsArticle set. Run node scripts/generate-news-sitemap.cjs to refresh it.');
     }
     const index = fs.readFileSync(path.join(ROOT, 'sitemap-index.xml'), 'utf8');
-    const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
     const expected = entries.length > 0;
-    if (index.includes('/sitemap-news.xml') !== expected || robots.includes('Sitemap: ' + SITE_ORIGIN + '/sitemap-news.xml') !== expected) {
-      throw new Error('News sitemap discovery references must exist only when at least one eligible NewsArticle is present. Run node scripts/generate-news-sitemap.cjs to synchronize them.');
+    if (index.includes('/sitemap-news.xml') !== expected) {
+      throw new Error('The root sitemap index must reference the News sitemap only when at least one eligible NewsArticle is present. Run node scripts/generate-news-sitemap.cjs to synchronize it.');
     }
     console.log('News sitemap check passed: ' + entries.length + ' eligible article URLs; discovery references ' + (expected ? 'enabled.' : 'omitted.'));
     return;
