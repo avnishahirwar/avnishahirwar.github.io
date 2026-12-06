@@ -2314,7 +2314,8 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   };
 
   const draw = (hits, raw) => {
-    items = hits.slice(0, 8);
+    const MAX_SUGGESTIONS = 6;
+    items = hits.slice(0, MAX_SUGGESTIONS);
     list.innerHTML = items.length
       ? items.map((it, i) => '<a class="fc-header-search-option" role="option" id="fc-hs-' + i + '" aria-selected="false" href="' + esc(it.url) + '"><strong>' + esc(it.name) + '</strong><span>' + esc(it.category || 'Calculator') + '</span></a>').join('') +
         (hits.length > items.length ? '<a class="fc-header-search-all" href="/?q=' + encodeURIComponent(raw) + '">See all ' + hits.length + ' matching calculators →</a>' : '')
@@ -2338,7 +2339,14 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
         if (s !== null) hits.push({ it, s });
       }
       hits.sort((a, b) => b.s - a.s || a.it.name.localeCompare(b.it.name));
-      draw(hits.map(h => h.it), raw);
+      const seenNames = new Set();
+      const uniqueHits = hits.filter(({ it }) => {
+        const key = norm(it.name);
+        if (!key || seenNames.has(key)) return false;
+        seenNames.add(key);
+        return true;
+      });
+      draw(uniqueHits.map(h => h.it), raw);
     } catch (e) { close(); status.textContent = 'Search unavailable.'; }
   }
 
