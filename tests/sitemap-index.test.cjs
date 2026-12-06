@@ -55,3 +55,11 @@ test('locale sitemap generator flattens locale URL sets into the root index', ()
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
   assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
 });
+
+test('sitemap lastmod history parsers split actual Git log line endings', () => {
+  const allPagesGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  const localeGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-locale-sitemaps.cjs'), 'utf8');
+  const expectedParser = 'history.split(/\\r?\\n/)';
+  assert.ok(allPagesGenerator.includes(expectedParser), 'All-pages sitemap must split Git history into real lines');
+  assert.ok(localeGenerator.includes(expectedParser), 'Locale sitemap must split Git history into real lines');
+});

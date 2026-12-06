@@ -93,7 +93,7 @@ function loadLastmodMap() {
       timeout: 120000
     });
     let currentDate = '';
-    for (const line of history.split(/\\r?\\n/)) {
+    for (const line of history.split(/\r?\n/)) {
       if (line.startsWith('@@')) {
         currentDate = line.slice(2).trim();
       } else if (currentDate && line && !lastmodByFile.has(line)) {
