@@ -9,9 +9,26 @@ set -euo pipefail
 mkdir -p "$AUDIT_OUTPUT_DIR"
 api="https://firebasehosting.googleapis.com/v1beta1/projects/$FIREBASE_PROJECT_ID/sites/$FIREBASE_SITE_ID"
 
-curl --fail-with-body --silent --show-error \
-  -H "Authorization: Bearer $FIREBASE_ACCESS_TOKEN" \
-  "$api/channels?pageSize=100" > "$AUDIT_OUTPUT_DIR/channels.json"
+: > "$AUDIT_OUTPUT_DIR/channels.ndjson"
+page_token=""
+while :; do
+  url="$api/channels?pageSize=100"
+  if [[ -n "$page_token" ]]; then
+    encoded_token="$(jq -rn --arg token "$page_token" '$token | @uri')"
+    url="$url&pageToken=$encoded_token"
+  fi
+
+  response="$(mktemp)"
+  curl --fail-with-body --silent --show-error \
+    -H "Authorization: Bearer $FIREBASE_ACCESS_TOKEN" \
+    "$url" > "$response"
+
+  jq -c '.channels[]?' "$response" >> "$AUDIT_OUTPUT_DIR/channels.ndjson"
+  page_token="$(jq -r '.nextPageToken // empty' "$response")"
+  rm -f "$response"
+  [[ -n "$page_token" ]] || break
+done
+jq -s '.' "$AUDIT_OUTPUT_DIR/channels.ndjson" > "$AUDIT_OUTPUT_DIR/channels.json"
 
 : > "$AUDIT_OUTPUT_DIR/releases.ndjson"
 page_token=""
