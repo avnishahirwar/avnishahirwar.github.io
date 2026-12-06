@@ -3,7 +3,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const languages = ['hi','es','fr','pt','ar','id','bn','ta','de'];
+const languageCatalogue = JSON.parse(fs.readFileSync(path.join(root,'config/language-catalogue.json'),'utf8'));
+const languages = [...new Set(languageCatalogue.locales.map(locale => locale.code)
+  .filter(code => code !== 'en' && /^[a-z]{2,3}$/.test(code)))].sort();
+if (!languages.length) throw new Error('The language catalogue contains no valid non-English locale codes.');
 const files = [];
 function walk(dir) {
   if (!fs.existsSync(dir)) return;
@@ -32,7 +35,7 @@ for (const file of files.sort()) {
   const html = fs.readFileSync(file,'utf8');
   const redirectOnly = has(html,/<meta\b(?=[^>]*http-equiv=[\"']refresh[\"'])[^>]*>/i) && has(html,/<meta\b(?=[^>]*name=[\"']robots[\"'])(?=[^>]*noindex)[^>]*>/i);
   if (redirectOnly) { excludedRedirects++; continue; }
-  const m = rel.match(/^([a-z]{2})\/calculators\//);
+  const m = rel.match(/^([a-z]{2,3})\/calculators\//);
   const lang = m ? m[1] : 'en';
   stats.total++;
   const noindex = hasNoindex(html);
@@ -61,7 +64,7 @@ for (const file of files.sort()) {
   if(rateSensitive&&!source)missing.push('authoritativeRateSource');
   if(missing.length)findings.push({path:rel,language:lang,indexing:noindex?'noindex':'indexable',rateSensitive,missing});
 }
-const report={generatedAt:new Date().toISOString(),scope:'calculator HTML pages in calculators/ and supported language calculator directories (redirect-only files excluded)',expectedLanguages:languages,counts:stats,excludedRedirects,rateSensitivePages,sharedSchema:{softwareApplicationOrWebApplication:/WebApplication|SoftwareApplication/.test(shell),faqSchemaFromVisibleFaq:sharedFaqSchema},missingFindingCount:findings.length,findings};
+const report={generatedAt:new Date().toISOString(),scope:'calculator HTML pages in calculators/ and every language-catalogue calculator directory (redirect-only files excluded)',expectedLanguages:languages,counts:stats,excludedRedirects,rateSensitivePages,sharedSchema:{softwareApplicationOrWebApplication:/WebApplication|SoftwareApplication/.test(shell),faqSchemaFromVisibleFaq:sharedFaqSchema},missingFindingCount:findings.length,findings};
 const out=path.join(root,'artifacts');fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'calculator-catalogue-audit.json'),JSON.stringify(report,null,2)+'\n');
 const rows=findings.map(f=>'| '+f.path+' | '+f.language+' | '+f.indexing+' | '+f.missing.join(', ')+' |').join('\n');
