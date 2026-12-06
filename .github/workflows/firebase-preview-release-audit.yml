@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/firebase-preview-release-audit.yml'
       - 'scripts/audit-firebase-hosting-releases.sh'
+      - 'scripts/firebase-readonly-token.cjs'
       - 'tests/deployment-preflight.test.cjs'
   workflow_dispatch:
 
