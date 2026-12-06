@@ -1,0 +1,50 @@
+name: Sitewide indexable SEO audit
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/sitewide-seo-audit.yml"
+      - "scripts/audit-indexable-seo.cjs"
+      - "tests/audit-indexable-seo.test.cjs"
+      - "sitemap*.xml"
+      - "assets/calculator-search-index.json"
+      - "config/language-catalogue.json"
+      - "**/*.html"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sitewide-seo-audit.yml"
+      - "scripts/audit-indexable-seo.cjs"
+      - "tests/audit-indexable-seo.test.cjs"
+      - "sitemap*.xml"
+      - "assets/calculator-search-index.json"
+      - "config/language-catalogue.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexable-seo-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check audit script syntax
+        run: node --check scripts/audit-indexable-seo.cjs
+      - name: Run fixture regression tests
+        run: node --test tests/audit-indexable-seo.test.cjs
+      - name: Generate sitewide read-only quality inventory
+        run: node scripts/audit-indexable-seo.cjs .
+      - name: Upload machine-readable and human-readable audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-indexable-seo-audit
+          path: |
+            artifacts/indexable-seo-audit.json
+            artifacts/indexable-seo-audit.md
+          if-no-files-found: ignore
