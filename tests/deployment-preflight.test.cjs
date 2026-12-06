@@ -1,0 +1,29 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const cname = fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim();
+const firebase = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
+const productionWorkflow = fs.readFileSync(
+  path.join(root, '.github', 'workflows', 'firebase-hosting-merge.yml'),
+  'utf8'
+);
+
+test('GitHub Pages custom domain remains the canonical Friendly Calculator domain', () => {
+  assert.equal(cname, 'friendlycalculator.in');
+});
+
+test('Firebase deployment target remains explicitly scoped to the existing Hosting site', () => {
+  assert.equal(firebase.hosting?.site, 'friendlycalculatorin');
+});
+
+test('production deployment remains main-only and serializes live releases', () => {
+  assert.match(productionWorkflow, /branches:\s*\n\s*- main/);
+  assert.match(productionWorkflow, /channelId:\s*live/);
+  assert.match(productionWorkflow, /concurrency:/);
+  assert.match(productionWorkflow, /cancel-in-progress:\s*false/);
+  assert.match(productionWorkflow, /timeout-minutes:\s*20/);
+  assert.doesNotMatch(productionWorkflow, /pull_request:/);
+});
