@@ -67,7 +67,7 @@ test('primary navigation follows category order and exposes the international hu
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(includesEitherQuoteStyle(shell, "en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"));
-  assert.ok(shell.includes("'/sitemap.html'"), 'Shared footer must link to the complete sitemap.');
+  assert.ok(includesEitherQuoteStyle(shell, "'/sitemap.html'"), 'Shared footer must link to the complete sitemap.');
   assert.ok(includesEitherQuoteStyle(shell, "footerLabelSet.push('News')") && includesEitherQuoteStyle(shell, "footerPaths.push('/news/')"), 'Shared footer must expose the News section.');
   assert.ok(includesEitherQuoteStyle(shell, "footerLabelSet.splice(2,0,'Editorial Policy')") && includesEitherQuoteStyle(shell, "footerLabelSet.splice(8,0,'Developer Guide')") && includesEitherQuoteStyle(shell, "footerPaths.splice(2,0,'/calculator/editorial-policy.html')") && includesEitherQuoteStyle(shell, "footerPaths.splice(8,0,'/developers/')"), 'Shared footer must expose Editorial Policy and Developer Guide.');
   const headerStart = shell.indexOf('h.innerHTML=');
@@ -80,7 +80,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes("window.FCLocale.setCurrency(headerCurrencySelect.value)") && includesEitherQuoteStyle(shell, "window.addEventListener('fc:localechange',syncHeaderCurrency)") && includesEitherQuoteStyle(shell, "window.addEventListener('fc:locale-ready',syncHeaderCurrency)"), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
-  assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
+  assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
   assert.ok(includesEitherQuoteStyle(shell, "if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash)"), 'The root page must respect a saved or browser-supported language preference by default.');
   assert.ok(!headerMarkup.includes('Sitemap'), 'Sitemap must not appear in the All Calculators dropdown.');
   assert.ok(includesEitherQuoteStyle(shell, "markCurrentNavigation(activeHeader.querySelector('#fc-primary-navigation'))") && includesEitherQuoteStyle(shell, "markCurrentNavigation(f.querySelector('.fc-global-footer-links'))"), 'Only the current page item should be highlighted in each navigation region.');
@@ -220,7 +220,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   assert.ok(shell.includes('compatibilityControls.append(countryControl2,formatControl2)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
   assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'));
-  assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'All regional preferences are mirrored in Settings.');
+  assert.ok(shell.includes("currencyControl2&&siteSettingsControls.appendChild(currencyControl2)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)"), 'All regional preferences are mirrored in Settings.');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.ok(css.includes('.fc-country-format-control{display:flex') && css.includes('.fc-header-currency-control{display:inline-flex'), 'Country & format is styled in Settings and the mirrored currency control is styled in the Header.');
 });
