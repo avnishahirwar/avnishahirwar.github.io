@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: friendly-calculator-production-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: read
   checks: write
@@ -13,9 +17,13 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify canonical domain and deployment target
+        run: node --test tests/deployment-preflight.test.cjs
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0.10.0
@@ -24,3 +32,18 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
           projectId: friendlycalculatorin
           channelId: live
+
+      - name: Summarize failed production deployment
+        if: failure()
+        env:
+          DEPLOY_RUN_ID: ${{ github.run_id }}
+          DEPLOY_SHA: ${{ github.sha }}
+          DEPLOY_REF: ${{ github.ref }}
+        run: |
+          {
+            printf '%s\n' "## Firebase Hosting production deployment failed"
+            printf '%s\n' "- Commit: $DEPLOY_SHA"
+            printf '%s\n' "- Ref: $DEPLOY_REF"
+            printf '%s\n' "- Workflow run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$DEPLOY_RUN_ID"
+            printf '%s\n' "- Diagnosis: inspect the first failed action step; this summary does not infer a cause."
+          } >> "$GITHUB_STEP_SUMMARY"

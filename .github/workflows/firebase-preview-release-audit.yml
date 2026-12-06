@@ -1,0 +1,47 @@
+name: Firebase Hosting preview release audit (read-only)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/firebase-preview-release-audit.yml'
+      - 'scripts/audit-firebase-hosting-releases.sh'
+      - 'scripts/firebase-readonly-token.cjs'
+      - 'tests/deployment-preflight.test.cjs'
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-hosting-read-only-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Exchange service-account JWT for a read-only Firebase token
+        id: token
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
+        run: |
+          token="$(node scripts/firebase-readonly-token.cjs)"
+          echo "::add-mask::$token"
+          echo "access_token=$token" >> "$GITHUB_OUTPUT"
+      - name: List all Hosting channels and paginated releases (read-only)
+        env:
+          FIREBASE_ACCESS_TOKEN: ${{ steps.token.outputs.access_token }}
+          FIREBASE_PROJECT_ID: friendlycalculatorin
+          FIREBASE_SITE_ID: friendlycalculatorin
+        run: bash scripts/audit-firebase-hosting-releases.sh
+      - name: Upload inventory for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firebase-hosting-release-inventory
+          path: artifacts/firebase-hosting-audit/
+          if-no-files-found: warn
+          retention-days: 14
