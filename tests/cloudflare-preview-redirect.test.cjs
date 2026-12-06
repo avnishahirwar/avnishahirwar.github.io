@@ -99,3 +99,29 @@ test('does not redirect lookalike domains outside the exact pages.dev suffix', a
   assert.equal(response.status, 200);
   assert.equal(nextCalls, 1);
 });
+
+test('permanently redirects only the trailing-slash Founder URL to its canonical URL', async () => {
+  const { response, nextCalls } = await invokeMiddleware(
+    'https://friendlycalculator.in/calculator/founder.html/?source=share',
+  );
+
+  assert.equal(response.status, 301);
+  assert.equal(
+    response.headers.get('location'),
+    'https://friendlycalculator.in/calculator/founder.html?source=share',
+  );
+  assert.equal(nextCalls, 0);
+});
+
+test('serves the canonical Founder URL and does not normalize unrelated routes', async (t) => {
+  for (const requestUrl of [
+    'https://friendlycalculator.in/calculator/founder.html',
+    'https://friendlycalculator.in/calculator/about.html/',
+  ]) {
+    await t.test(requestUrl, async () => {
+      const { response, nextCalls } = await invokeMiddleware(requestUrl);
+      assert.equal(response.status, 200);
+      assert.equal(nextCalls, 1);
+    });
+  }
+});
