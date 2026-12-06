@@ -32,3 +32,18 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
           projectId: friendlycalculatorin
           channelId: live
+
+      - name: Summarize failed production deployment
+        if: failure()
+        env:
+          DEPLOY_RUN_ID: ${{ github.run_id }}
+          DEPLOY_SHA: ${{ github.sha }}
+          DEPLOY_REF: ${{ github.ref }}
+        run: |
+          {
+            printf '%s\\n' "## Firebase Hosting production deployment failed"
+            printf '%s\\n' "- Commit: $DEPLOY_SHA"
+            printf '%s\\n' "- Ref: $DEPLOY_REF"
+            printf '%s\\n' "- Workflow run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$DEPLOY_RUN_ID"
+            printf '%s\\n' "- Diagnosis: inspect the first failed action step; this summary does not infer a cause."
+          } >> "$GITHUB_STEP_SUMMARY"
