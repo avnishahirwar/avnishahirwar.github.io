@@ -46,7 +46,7 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
-  const sitemapDirectives = robots.split(/\\r?\\n/).filter(line => /^\\s*Sitemap:/i.test(line));
+  const sitemapDirectives = robots.split(/\r?\n/).filter(line => /^\s*Sitemap:/i.test(line));
   assert.deepEqual(sitemapDirectives, [`Sitemap: ${origin}/sitemap-index.xml`], 'robots.txt must expose one canonical sitemap index; child sitemaps are already listed inside it.');
 });
 
