@@ -28469,5 +28469,47 @@
     "category": "MATH, SCIENCE & EQUATIONS",
     "keywords": "step by step calculus physics chemistry algebra equation solver knowledge engine",
     "description": "Solve selected algebra, calculus, physics and chemistry problems with formulas, substitutions, units and visible steps."
+  },
+  {
+    "name": "AI Training Runtime & Energy Estimator",
+    "url": "/calculators/ai-training-runtime-energy-estimator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "AI artificial intelligence training compute FLOPs runtime GPU accelerator hours energy electricity PUE cost infrastructure estimator",
+    "description": "Estimate AI training runtime, accelerator-hours, facility electricity and electricity cost from total work and effective sustained accelerator throughput."
+  },
+  {
+    "name": "Data-Centre PUE & Energy Calculator",
+    "url": "/calculators/data-center-pue-energy-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "data center data centre PUE power usage effectiveness IT energy facility energy electricity cooling emissions calculator worldwide",
+    "description": "Estimate IT energy, total facility energy, non-IT overhead, electricity cost and user-factor emissions from an entered IT load, interval and PUE."
+  },
+  {
+    "name": "HPC Parallel Scaling Calculator",
+    "url": "/calculators/hpc-parallel-scaling-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "HPC parallel scaling Amdahl Gustafson strong scaling weak scaling parallel efficiency processor workers runtime supercomputer",
+    "description": "Explore idealized strong and weak parallel scaling, Amdahl speedup, Gustafson scaled speedup, efficiency and estimated runtime from stated assumptions."
+  },
+  {
+    "name": "N+1 Server Capacity Planner",
+    "url": "/calculators/n-plus-one-server-capacity-planner.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "server capacity planning N+1 failover node failure redundancy utilization workload growth cluster capacity data center",
+    "description": "Estimate per-node capacity needed to cover projected workload after a selected number of node failures, with explicit growth and utilization assumptions."
+  },
+  {
+    "name": "Network Line-Rate Payload Transfer Estimator",
+    "url": "/calculators/network-payload-transfer-estimator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "network high speed line rate payload goodput transfer time throughput efficiency bandwidth Mbps MB/s TCP data movement",
+    "description": "Estimate useful payload throughput and file-transfer time from nominal network line rate and an explicit, user-selected payload-efficiency assumption."
+  },
+  {
+    "name": "TOP500 Rmax / Rpeak Ratio Calculator",
+    "url": "/calculators/top500-performance-ratio-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "TOP500 supercomputer Rmax Rpeak HPL benchmark supercomputer efficiency PFLOP/s TFLOP/s HPC ranking dated edition",
+    "description": "Compare user-entered TOP500 HPL Rmax and theoretical Rpeak values, convert PFLOP/s to TFLOP/s, and understand the limits of a dated benchmark result."
   }
 ]

@@ -42,6 +42,13 @@
     "description": "Quarterly advance-tax amounts on other income."
   },
   {
+    "name": "AI Training Runtime & Energy Estimator",
+    "url": "/calculators/ai-training-runtime-energy-estimator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "AI artificial intelligence training compute FLOPs runtime GPU accelerator hours energy electricity PUE cost infrastructure estimator",
+    "description": "Estimate AI training runtime, accelerator-hours, facility electricity and electricity cost from total work and effective sustained accelerator throughput."
+  },
+  {
     "name": "Airport Lounge Pass Value Calculator",
     "url": "/calculators/priority-pass-lounge-value.html",
     "category": "Travel",
@@ -782,6 +789,13 @@
     "category": "Tools",
     "keywords": "data transfer time calculator",
     "description": "Seconds to copy a file at a given link speed."
+  },
+  {
+    "name": "Data-Centre PUE & Energy Calculator",
+    "url": "/calculators/data-center-pue-energy-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "data center data centre PUE power usage effectiveness IT energy facility energy electricity cooling emissions calculator worldwide",
+    "description": "Estimate IT energy, total facility energy, non-IT overhead, electricity cost and user-factor emissions from an entered IT load, interval and PUE."
   },
   {
     "name": "Day Rate Converter Calculator",
@@ -2142,6 +2156,13 @@
     "description": "Days between watering by pot size and season."
   },
   {
+    "name": "HPC Parallel Scaling Calculator",
+    "url": "/calculators/hpc-parallel-scaling-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "HPC parallel scaling Amdahl Gustafson strong scaling weak scaling parallel efficiency processor workers runtime supercomputer",
+    "description": "Explore idealized strong and weak parallel scaling, Amdahl speedup, Gustafson scaled speedup, efficiency and estimated runtime from stated assumptions."
+  },
+  {
     "name": "HRA Rent Receipt Calculator",
     "url": "/calculators/rent-receipt-hra-monthly.html",
     "category": "Tax & Compliance",
@@ -3311,6 +3332,13 @@
     "description": "Free Mustard Oil Yield with formula, worked example and instant in-browser results."
   },
   {
+    "name": "N+1 Server Capacity Planner",
+    "url": "/calculators/n-plus-one-server-capacity-planner.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "server capacity planning N+1 failover node failure redundancy utilization workload growth cluster capacity data center",
+    "description": "Estimate per-node capacity needed to cover projected workload after a selected number of node failures, with explicit growth and utilization assumptions."
+  },
+  {
     "name": "Nail Polish Drying Time Calculator",
     "url": "/calculators/nail-polish-drying-time.html",
     "category": "Everyday Life",
@@ -3379,6 +3407,13 @@
     "category": "Finance",
     "keywords": "net profit margin shop calculator",
     "description": "Free Net Profit Margin Shop with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Network Line-Rate Payload Transfer Estimator",
+    "url": "/calculators/network-payload-transfer-estimator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "network high speed line rate payload goodput transfer time throughput efficiency bandwidth Mbps MB/s TCP data movement",
+    "description": "Estimate useful payload throughput and file-transfer time from nominal network line rate and an explicit, user-selected payload-efficiency assumption."
   },
   {
     "name": "Newborn Feed Amount Calculator",
@@ -5199,6 +5234,13 @@
     "category": "Finance",
     "keywords": "time to reach savings goal calculator estimate how many months it takes to reach a savings target from a starting balance monthly deposits and an assumed return",
     "description": "Estimate how many months it takes to reach a savings target from a starting balance, monthly deposits and an assumed return."
+  },
+  {
+    "name": "TOP500 Rmax / Rpeak Ratio Calculator",
+    "url": "/calculators/top500-performance-ratio-calculator.html",
+    "category": "Technology, Computing & AI",
+    "keywords": "TOP500 supercomputer Rmax Rpeak HPL benchmark supercomputer efficiency PFLOP/s TFLOP/s HPC ranking dated edition",
+    "description": "Compare user-entered TOP500 HPL Rmax and theoretical Rpeak values, convert PFLOP/s to TFLOP/s, and understand the limits of a dated benchmark result."
   },
   {
     "name": "Train Journey Time Calculator",
