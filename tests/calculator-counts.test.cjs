@@ -127,6 +127,23 @@ test('directory catalogue totals update repeatedly while preserving real categor
   assert.match(twice, /<strong>2 tools<\/strong>/);
 });
 
+
+test('directory route parser recognizes singular calculator hubs and localized equivalents', () => {
+  const routes = directoryRoutes([
+    '<a href="/calculator/analysis-probability-finance-tools.html">',
+    '<a href="/hi/calculator/analysis-probability-finance-tools.html">',
+    '<a href="/calculator/knowledge-engine.html">',
+    '<a href="/calculators/basic-calculator.html">',
+    '<a href="/international/global-mortgage-calculator.html">'
+  ].join(' '));
+  assert.deepEqual([...routes].sort(), [
+    '/calculator/analysis-probability-finance-tools.html',
+    '/calculator/knowledge-engine.html',
+    '/calculators/basic-calculator.html',
+    '/international/global-mortgage-calculator.html'
+  ].sort());
+});
+
 test('English and Hindi directory SEO metadata reports the full searchable catalog total', () => {
   const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
   const english = updateDirectoryCounters('<html lang="en"><head><title>Old count</title><meta name="description" content="Old description"></head><main></main></html>', 4030, []);
