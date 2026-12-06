@@ -2578,19 +2578,39 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and calculator pages use one production-gated GTM analytics loader', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /\/assets\/site-shell\.js/, name + ' must load the shared site shell.');
+    assert.doesNotMatch(html, /G-QVWQSEDRGL|gtag\/js\?id=G-/,
+      name + ' must not load a legacy direct GA4 destination.');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(location\.hostname\.toLowerCase\(\)\)/,
+    'Analytics must be restricted to the canonical production hostnames.');
+  assert.match(shell, /if\(isProductionAnalyticsHost&&[\s\S]{0,200}privacy-policy[\s\S]{0,200}location\.pathname\)/,
+    'Analytics must remain excluded from privacy and consent-review pages.');
+  assert.match(shell, /gtm\.js\?id=GTM-MGJQH4DB/,
+    'The shared shell must load the canonical GTM container.');
+  assert.match(shell, /window\.gtag=window\.gtag\|\|function\(\)\{window\.dataLayer\.push\(arguments\);\}/,
+    'Calculator events must queue through the shared dataLayer.');
+});
+
+
+test('Hindi distance converter is localized, reciprocal and remains noindex pending quality approval', () => {
+  const hindi = fs.readFileSync(path.join(root, 'hi/calculators/distance-converter.html'), 'utf8');
+  const english = fs.readFileSync(path.join(root, 'calculators/distance-converter.html'), 'utf8');
+  assert.match(hindi, /<html lang="hi">/);
+  assert.match(hindi, /<title>दूरी कनवर्टर: किलोमीटर से मील/);
+  assert.match(hindi, /<meta name="description" content="किलोमीटर/);
+  assert.match(hindi, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/distance-converter\.html">/);
+  assert.match(hindi, /<link rel="alternate" hreflang="en" href="https:\/\/friendlycalculator\.in\/calculators\/distance-converter\.html">/);
+  assert.match(english, /<link rel="alternate" hreflang="hi" href="https:\/\/friendlycalculator\.in\/hi\/calculators\/distance-converter\.html">/);
+  assert.match(hindi, /<meta name="robots" content="noindex,follow/);
+  assert.match(hindi, /<h1>किलोमीटर से मील कनवर्टर<\/h1>/);
+  const visible = hindi.replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.ok(visible.split(' ').filter(Boolean).length >= 300, 'Hindi landing page must contain substantive localized guidance.');
 });
