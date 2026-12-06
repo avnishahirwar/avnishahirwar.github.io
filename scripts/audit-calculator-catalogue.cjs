@@ -80,7 +80,7 @@ const summary=['# Friendly Calculator — Full Catalogue Audit','','Generated: '
 '- SoftwareApplication/WebApplication schema present: '+report.sharedSchema.softwareApplicationOrWebApplication,
 '- FAQPage generation present: '+report.sharedSchema.faqSchemaFromVisibleFaq,
 '','## Page-specific gaps','','| Page | Language | Indexing directive | Missing checks |','|---|---|---|---|',
-rows||'| None detected | — | — |',
+rows||'| None detected | — | — | — |',
 '','Note: static source audit only. It does not prove calculation correctness, deployed behavior, search indexing, rich-result eligibility, or live Core Web Vitals.'].join('\n')+'\n';
 fs.writeFileSync(path.join(out,'calculator-catalogue-audit.md'),summary);
-console.log(JSON.stringify({total:stats.total,english:stats.english,localized:stats.localized,byLanguage:stats.byLanguage,findings:findings.length,report:'artifacts/calculator-catalogue-audit.md'}));
+console.log(JSON.stringify({total:stats.total,english:stats.english,localized:stats.localized,indexable:stats.indexable,noindex:stats.noindex,byLanguage:stats.byLanguage,findings:findings.length,report:'artifacts/calculator-catalogue-audit.md'}));
