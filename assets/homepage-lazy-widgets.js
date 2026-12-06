@@ -25,7 +25,7 @@
     stylesLoading = true;
     var link = doc.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/assets/home-top20.css?v=20261206-options-v3';
+    link.href = '/assets/home-top20.css?v=20261206-options-v4';
     function finishStyles() {
       if (stylesReady) return;
       stylesReady = true;

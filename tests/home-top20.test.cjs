@@ -119,12 +119,13 @@ test('homepage places the Top 20 section above the catalogue search and keeps a 
   const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
   assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
   assert.ok(lazyLoader.includes('/assets/home-top20.js'));
-  assert.ok(lazyLoader.includes('20261206-options-v3'), 'the resized widget stylesheet has a fresh cache key');
+  assert.ok(lazyLoader.includes('20261206-options-v4'), 'the resized widget stylesheet has a fresh cache key');
   const css = fs.readFileSync(path.join(root, 'assets/home-top20.css'), 'utf8');
   assert.match(css, /grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/, 'phone tabs use a readable two-column grid');
   assert.match(css, /\.top20-tabs button\[aria-selected=\"true\"\]/, 'selected tab has a consistent visual state');
   assert.match(css, /\.top20-all a\s*\{[\s\S]*?min-height:\s*44px/, 'secondary links have touch-friendly card targets');
-  assert.match(css, /\.top20-tabs button\s*\{[\s\S]*?min-height:\s*44px/, 'calculator choice buttons are compact but remain touch-friendly');
+  assert.match(css, /\.top20-tabs button\s*\{[\s\S]*?min-height:\s*36px/, 'calculator choice buttons are compact but remain touch-friendly');
+  assert.ok(css.includes('min-height: 34px') && css.includes('font-size: .82rem'), 'phone calculator choices are visibly compact');
   assert.match(css, /\.top20-form input, \.top20-form select\s*\{[^}]*min-height:\s*56px/, 'input fields and dropdowns remain larger than choice buttons');
   assert.equal((html.match(/class=\"top20-all-label\">Browse all 20 calculators/g) || []).length, 2, 'both sections label their secondary link grids');
   const section = html.slice(top, html.indexOf('</section>', top));

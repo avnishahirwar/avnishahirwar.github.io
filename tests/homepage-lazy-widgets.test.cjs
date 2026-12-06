@@ -56,7 +56,7 @@ test('homepage loads widget styles and scripts only when their sections approach
   assert.equal(state.observer.options.rootMargin, '600px 0px');
   state.observer.callback([{ target: state.hosts['[data-top20]'], isIntersecting: true }]);
   assert.equal(state.appended[0].tagName, 'LINK');
-  assert.equal(state.appended[0].href, '/assets/home-top20.css?v=20261206-options-v3');
+  assert.equal(state.appended[0].href, '/assets/home-top20.css?v=20261206-options-v4');
   assert.equal(state.appended.length, 1, 'widget JavaScript waits until the shared widget stylesheet is ready');
   state.finishStyles();
   assert.deepEqual(state.appended.filter(element => element.tagName === 'SCRIPT').map(script => script.src), ['/assets/home-top20.js?v=20261206-keyboard-v1']);
@@ -96,10 +96,10 @@ test('older browsers without idle callbacks wait before loading widget assets', 
 });
 
 test('homepage references the lazy loader instead of eagerly downloading widget CSS or JavaScript', () => {
-  assert.match(html, /homepage-lazy-widgets\.js\?v=20261206-keyboard-v1/);
+  assert.match(html, /homepage-lazy-widgets\.js\?v=20261206-compact-options-v1/);
   assert.doesNotMatch(html, /<link[^>]+href=["']\/assets\/home-top20\.css/);
   assert.doesNotMatch(html, /<script[^>]+src=["']\/assets\/(?:home-top20|world-top20)\.js/);
-  assert.match(source, /home-top20\.css\?v=20261206-options-v3/);
+  assert.match(source, /home-top20\.css\?v=20261206-options-v4/);
 });
 
 test('a missing stylesheet event cannot leave widget scripts queued indefinitely', () => {
