@@ -10,6 +10,10 @@ const productionWorkflow = fs.readFileSync(
   path.join(root, '.github', 'workflows', 'firebase-hosting-merge.yml'),
   'utf8'
 );
+const previewWorkflow = fs.readFileSync(
+  path.join(root, '.github', 'workflows', 'firebase-hosting-preview.yml'),
+  'utf8'
+);
 const auditScript = fs.readFileSync(
   path.join(root, 'scripts', 'audit-firebase-hosting-releases.sh'),
   'utf8'
@@ -64,4 +68,15 @@ test('production deployment failures produce a structured run summary', () => {
   assert.match(productionWorkflow, /if:\s*failure\(\)/);
   assert.match(productionWorkflow, /GITHUB_STEP_SUMMARY/);
   assert.match(productionWorkflow, /DEPLOY_RUN_ID/);
+});
+
+test('Firebase preview runs are bounded and report failures with PR context', () => {
+  assert.match(previewWorkflow, /timeout-minutes:\s*10/);
+  assert.match(previewWorkflow, /concurrency:/);
+  assert.match(previewWorkflow, /cancel-in-progress:\s*true/);
+  assert.match(previewWorkflow, /Summarize failed preview deployment/);
+  assert.match(previewWorkflow, /if:\s*failure\(\)/);
+  assert.match(previewWorkflow, /GITHUB_STEP_SUMMARY/);
+  assert.match(previewWorkflow, /PR_NUMBER/);
+  assert.match(previewWorkflow, /PREVIEW_CHANNEL/);
 });
