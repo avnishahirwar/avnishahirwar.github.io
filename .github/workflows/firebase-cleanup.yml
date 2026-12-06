@@ -43,7 +43,7 @@ jobs:
 
       - name: Prepare temporary service-account credentials
         env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: \${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
         run: |
           test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || {
             echo "Required GitHub secret FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN is missing."
@@ -57,7 +57,7 @@ jobs:
       - name: Mint short-lived Firebase Hosting access token
         id: firebase-token
         env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: \${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
         run: |
           token="$(node scripts/firebase-hosting-token.cjs)"
           echo "::add-mask::$token"
@@ -65,12 +65,12 @@ jobs:
 
       - name: Inventory and safely clean eligible preview channels
         env:
-          FIREBASE_ACCESS_TOKEN: \${{ steps.firebase-token.outputs.access_token }}
+          FIREBASE_ACCESS_TOKEN: ${{ steps.firebase-token.outputs.access_token }}
           FIREBASE_PROJECT_ID: friendlycalculatorin
           FIREBASE_SITE_ID: friendlycalculatorin
-          GH_TOKEN: \${{ github.token }}
-          APPLY: \${{ github.event_name == 'workflow_dispatch' && inputs.apply_deletions && 'true' || 'false' }}
-          CONFIRM_PREVIEW_DELETION: \${{ github.event_name == 'workflow_dispatch' && inputs.confirm_deletion && 'true' || 'false' }}
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply_deletions && 'true' || 'false' }}
+          CONFIRM_PREVIEW_DELETION: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_deletion && 'true' || 'false' }}
           OUTPUT_DIR: artifacts/firebase-cleanup
         run: bash scripts/firebase-cleanup.sh
 
