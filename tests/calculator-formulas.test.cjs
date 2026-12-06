@@ -52,9 +52,23 @@ test('simple interest page includes a numeric worked example and uses shared hos
   assert.ok(shell.includes('if(isProductionAnalyticsHost'));
 });
 
+test('generic calculator resolves canonical URL slugs before falling back to the page heading', () => {
+  assert.ok(source.includes('const slugKey=normalizedPath.split("/").pop()'));
+  assert.ok(source.includes('definitions[slugKey]?slugKey'));
+});
+
+test('generic calculator catches formula exceptions and rejects empty or non-finite result rows', () => {
+  assert.ok(source.includes('try{rows=def.calc(values);}catch(error)'));
+  assert.ok(source.includes('if(!Array.isArray(rows)||rows.length===0)'));
+  assert.ok(source.includes('Number.isFinite(row[1])'));
+  assert.ok(source.includes('const invalidRow=rows.some(row=>'));
+  assert.ok(source.includes('This calculator could not complete the calculation'));
+  assert.ok(source.includes('The calculator returned an invalid result'));
+});
+
 test('calculator engine validates input and safely renders result text', () => {
   assert.match(source, /Number\.isFinite/);
-  assert.match(source, /Please enter valid non-negative values/);
+  assert.match(source, /Please enter valid values in every field/);
   assert.match(source, /textContent/);
   assert.match(source, /replaceChildren/);
 });
@@ -226,6 +240,8 @@ function makeTestDom(values = {}) {
       this.tagName = tag.toUpperCase(); this.children = []; this.style = {};
       this.dataset = {}; this.listeners = {}; this._text = ''; this.value = values[this.id] ?? '';
     }
+    get value() { return this._value; }
+    set value(value) { this._value = String(value ?? ''); }
     set textContent(value) { this._text = String(value); this.children = []; }
     get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
     append(...nodes) { this.children.push(...nodes); }
@@ -1424,4 +1440,75 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   dom.get('x-value').listeners.input();
   assert.equal(dom.get('result-value').textContent, '—');
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
+});
+
+
+test('generic calculator applies the 100 ceiling only to percentage rate fields', () => {
+  assert.ok(source.includes('def.fields.some(([id,label])=>id==="rate"&&label.includes("%"))&&values.rate>100'));
+});
+
+function runGenericCalculator(slug, values = {}) {
+  class GenericNode {
+    constructor(tag = 'div') {
+      this.tagName = tag.toUpperCase(); this.children = []; this.style = {};
+      this.dataset = {}; this.listeners = {}; this.attributes = {}; this._text = '';
+      this.value = ''; this.childNodes = [];
+      if (tag === 'form') this.elements = { namedItem: name => {
+        const visit = node => {
+          if (node.name === name) return node;
+          for (const child of node.children || []) { const found = visit(child); if (found) return found; }
+          return null;
+        };
+        return visit(this);
+      }};
+    }
+    set textContent(value) { this._text = String(value); this.children = []; }
+    get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
+    append(...nodes) { this.children.push(...nodes); }
+    appendChild(node) { this.children.push(node); return node; }
+    replaceChildren(...nodes) { this.children = nodes; this._text = ''; }
+    addEventListener(name, fn) { this.listeners[name] = fn; }
+    setAttribute(name, value) { this.attributes[name] = String(value); if (name === "aria-live") output = this; }
+    removeAttribute(name) { delete this.attributes[name]; }
+    querySelectorAll() { return []; }
+    closest() { return null; }
+    insertAdjacentElement(_where, node) { this.children.push(node); }
+  }
+  const heading = new GenericNode('h1');
+  heading.textContent = slug.replace(/-calculator$/, '').replace(/-/g, ' ') + ' calculator';
+  let form, output;
+  const document = {
+    readyState: 'complete',
+    querySelector(selector) { return selector === '[data-fc-native-calculator]' ? null : heading; },
+    getElementById() { return null; },
+    createElement(tag) {
+      const node = new GenericNode(tag);
+      if (tag === 'form') form = node;
+      return node;
+    },
+    addEventListener() {}
+  };
+  const window = { addEventListener() {} };
+  const location = { pathname: '/calculators/' + slug + '.html' };
+  vm.runInNewContext(source, { document, window, location, Number, Math, Date, Intl });
+  if (!form) throw new Error('Generic calculator form was not created for ' + slug);
+  for (const [name, value] of Object.entries(values)) {
+    const input = form.elements.namedItem(name);
+    if (!input) throw new Error('Missing field ' + name + ' for ' + slug);
+    input.value = String(value);
+  }
+  if (!output) throw new Error('Generic calculator output was not created for ' + slug);
+  form.listeners.submit({ preventDefault() {} });
+  return output.textContent;
+}
+
+test('generic calculator accepts signed inputs where mathematically valid and preserves percentage limits', () => {
+  const overtime = runGenericCalculator('overtime-pay-calculator', { rate: 200 });
+  assert.match(overtime, /9,500/);
+  const discount = runGenericCalculator('discount-calculator', { rate: 101 });
+  assert.match(discount, /allowed ranges/i);
+  const modulo = runGenericCalculator('modulo-calculator', { dividend: -17, divisor: 5 });
+  assert.match(modulo, /-2/);
+  const timezone = runGenericCalculator('time-zone-converter', { sourceOffset: -5, targetOffset: 5 });
+  assert.match(timezone, /22:00/);
 });
