@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: friendly-calculator-production-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: read
   checks: write
@@ -13,9 +17,13 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Verify canonical domain and deployment target
+        run: node --test tests/deployment-preflight.test.cjs
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0.10.0
