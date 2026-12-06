@@ -79,7 +79,9 @@ test('new UK and US calculator URLs are listed in the additive country sitemap',
     if (route.includes('/international/')) assert.ok(mainSitemap.includes(route), 'Missing main sitemap URL ' + route);
   }
   const robots = read('robots.txt');
-  assert.ok(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-uk-us.xml'));
+  const sitemapIndex = read('sitemap-index.xml');
+  assert.ok(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-index.xml'));
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-uk-us.xml'), 'Country sitemap remains discoverable through the root sitemap index.');
 });
 
 test('UK and US hubs cite official guidance for the newly added local-tax and student-loan tools', () => {
