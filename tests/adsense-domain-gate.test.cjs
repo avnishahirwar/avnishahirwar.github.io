@@ -13,7 +13,7 @@ assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
-assert.match(shellSource, /if\s*\(!main\)\s*return false/, 'the site-shell gate also fails closed when main is absent');
+assert.match(shellSource, /return main\?String\(main\.innerText\|\|main\.textContent\|\|\"\"\)\.trim\(\)\.split\(\/\\s\+\/\)\.filter\(Boolean\)\.length>=400:!1/, 'the minified site-shell gate fails closed when main is absent and enforces the content threshold');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
   const inserted = [];
