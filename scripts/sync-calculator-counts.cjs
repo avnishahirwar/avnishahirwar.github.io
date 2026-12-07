@@ -51,8 +51,17 @@ function catalogueStats() {
 function catalogueCount() { return catalogueStats().total; }
 
 function directoryRoutes(html) {
-  return new Set([...html.matchAll(/href="((?:\/[a-z]{2,3})?\/(?:calculators|international)\/[^"#?]+\.html)"/g)]
-    .map(match => match[1].replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/, '')));
+  const routes = new Set();
+  // Only explicitly tagged calculator cards count. Some indexed tool hubs use
+  // the singular /calculator/ namespace; calculator detail pages use /calculators/.
+  for (const match of html.matchAll(/<a\\b[^>]*>/g)) {
+    const anchor = match[0];
+    if (!/\\bdata-type=["']calculator["']/i.test(anchor)) continue;
+    const href = (anchor.match(/\\bhref=["']([^"']+)["']/i) || [])[1];
+    if (!href || !/^\\/(?:[a-z]{2,3}\\/)?(?:calculators|international|calculator)\\/[^"#?]+\\.html$/i.test(href)) continue;
+    routes.add(href.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/i, ''));
+  }
+  return routes;
 }
 
 function escapeHtml(value) {
