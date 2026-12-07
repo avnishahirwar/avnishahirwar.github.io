@@ -216,7 +216,7 @@ test('News is discoverable from the homepage and generated shared navigation/foo
   assert.ok(home.includes('href="/news/">News</a>'));
   assert.ok(shell.includes('["News","/news/"]'), 'News must appear in shared primary navigation');
   assert.ok(shell.includes('footerLabelSet.push("News")'), 'News must appear in shared footer');
-  assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
+  assert.ok(shell.includes('footerPaths.push("/news/")'), 'News footer destination must be the canonical News hub');
 });
 
 test('News pages load the shared dark-mode overrides without changing Light Mode defaults', () => {
@@ -249,7 +249,7 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     const html = readArticle(item.file);
     const canonical = 'https://friendlycalculator.in/news/' + item.file;
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'), item.file + ' must have a self canonical');
-    assert.ok(html.includes('"@type":"Article"'), item.file + ' must use evergreen Article structured data');
+    assert.match(html, /"@type"\s*:\s*"Article"/, item.file + ' must use evergreen Article structured data');
     assert.ok(!html.includes('"@type":"NewsArticle"'), item.file + ' must not enter the rolling Google News sitemap as a news report');
     assert.ok(html.includes('Published 2 December 2026'));
     assert.ok(html.includes('href="/calculator/founder.html">Avnish Ahirwar</a>'));
