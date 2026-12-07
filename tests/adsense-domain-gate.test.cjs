@@ -15,7 +15,7 @@ assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with 
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
 assert.match(shellSource, /isProductionAdHost=String\(window\.location\.hostname\|\|\"\"\)\.toLowerCase\(\)===\"friendlycalculator\.in\"/, 'the shared shell restricts AdSense to the canonical production hostname');
 assert.match(shellSource, /const main=document\.querySelector\(\"main\"\);return main\?/, 'the shared shell requires a main content region');
-assert.match(shellSource, /:!1\)\(\)\&\&!document\.querySelector/, 'the shared shell fails closed when main content is missing');
+assert.ok(shellSource.includes(':!1})()&&!document.querySelector'), 'the shared shell fails closed when main content is missing');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
   const inserted = [];
