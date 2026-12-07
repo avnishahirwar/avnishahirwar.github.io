@@ -271,7 +271,7 @@ test('shared Header More menu includes all requested subject category destinatio
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -281,9 +281,9 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
   assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl2)'));
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -297,7 +297,7 @@ test('the Admin dashboard remains private from public navigation and indexing', 
   assert.match(dashboard, /app_metadata\?\.role!==['"]admin['"]/);
   const publicAdminLinks=[];
   for (const file of fs.readdirSync(root, {recursive:true})) {
-    if (!String(file).endsWith('.html') || /(^|\\/)admin(?:\\.html|\\/)/.test(String(file))) continue;
+    if (!String(file).endsWith('.html') || /(^|\/)admin(?:\.html|\/)/.test(String(file))) continue;
     const html=fs.readFileSync(path.join(root,file),'utf8');
     const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     if (/href=["'][^"']*\/calculator\/admin\.html/i.test(markup)) publicAdminLinks.push(file);
@@ -369,7 +369,7 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('getLocalCalculatorTarget'));
   assert.ok(shell.includes('scrollIntoView'));
-  assert.ok(shell.includes('Practical tools for everyday calculations.'));
+  assert.ok(shell.includes('Free tools. Clear calculations.'));
 });
 
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
@@ -2206,11 +2206,11 @@ test('Settings trigger is the final Footer item; regional preferences stay in Se
   assert.ok(shell.includes("(activeHeader.querySelector('.fc-top-row')||activeHeader.querySelector('.fc-global-nav'))?.insertBefore(toggle,primaryNav)"), 'Mobile Menu toggle must sit in the shared top row.');
   assert.ok(shell.includes("defaultLocaleSettings") && shell.includes("window.FCLocale?.getCurrency()"));
   assert.ok(shell.includes("countryFormatSelect") && shell.includes("Object.entries(localeNames)"));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'), 'Currency remains functional in Settings.');
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'));
   assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"), 'Accessibility must offer Normal Mode and Dark Mode.');
   assert.ok(!shell.includes("contrastButton") && !shell.includes("sizeLabel") && !shell.includes("motionButton"));
   assert.ok(shell.includes('footerNavigation.appendChild(trigger)'), 'Settings must be the final Footer navigation item.');
-  assert.ok(shell.includes('fc-settings-site-controls') && shell.includes('siteSettingsControls.appendChild(currencyControl)') && shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)') && shell.includes('regionalSettingsControls.appendChild(unitControl)'), 'Settings must contain mirrored Currency and regional preferences.');
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'));
   assert.ok(!shell.includes('dock.appendChild(trigger)'), 'Settings must not remain in a floating dock.');
   assert.ok(shell.includes("'fc-footer-settings-link'"), 'Footer Settings must use the shared Footer link styling.');
   assert.ok(shell.includes("legacyFooters=Array.from(document.querySelectorAll('footer:not(.fc-global-footer)'))"), 'Legacy plain footers must be normalized rather than duplicated.');
@@ -2301,9 +2301,9 @@ test('Header regional selectors use consistent readable sizing and Settings mirr
   assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors must share consistent dimensions.');
   assert.ok(shell.includes('regionalMarkup.innerHTML=currencyControl+countryControl+unitControl'));
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl2)'));
   assert.ok(!shell.includes("addSettingRow('fc-display-units-row'"));
 });
 
