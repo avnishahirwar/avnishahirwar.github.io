@@ -49,11 +49,11 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
 });
 
 test('locale sitemap generator flattens generated locale URL sets into the root index', () => {
-  assert.ok(generator.includes('const sitemapFiles = fs.readdirSync(ROOT).filter(file => /^sitemap-[a-z]{2,3}\\.xml$/.test(file)).sort();'), 'Generator must discover generated locale URL-set files');
-  assert.ok(generator.includes('const localeIndex = buildIndex(sitemapFiles);'), 'Generator must retain the standalone locale sitemap index');
-  assert.ok(generator.includes('const rootIndex = buildIndex([...baseSitemapFiles, ...sitemapFiles]);'), 'Generator must include each locale URL set directly in the root index');
-  assert.ok(generator.includes('path.join(ROOT, "sitemap-locales.xml"), localeIndex'), 'Generator must write the legacy locale index separately');
-  assert.ok(generator.includes('path.join(ROOT, "sitemap-index.xml"), rootIndex'), 'Generator must write the canonical root sitemap index');
+  assert.ok(generator.includes('const localeSitemapFiles = [...outputs.keys()]'), 'Generator must collect generated locale URL-set files');
+  assert.ok(generator.includes('const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);'), 'Generator must select top-level URL-set files');
+  assert.ok(generator.includes('const topLevelEntries = topLevelFiles.map(file =>'), 'Generator must create direct root-index entries for each locale URL set');
+  assert.ok(generator.includes("outputs.set('sitemap-index.xml'"), 'Generator must write the canonical root sitemap index');
+  assert.ok(generator.includes("if (topIndex.includes(ORIGIN + '/sitemap-locales.xml'))"), 'Generator must reject a nested locale sitemap index');
   assert.doesNotMatch(index, /sitemap-locales\\.xml/, 'Root index must not reference a nested sitemap index');
   assert.match(fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8'), /<sitemapindex\\b/, 'Legacy locale index remains available');
 });
