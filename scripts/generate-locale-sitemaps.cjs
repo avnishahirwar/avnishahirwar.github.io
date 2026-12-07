@@ -30,7 +30,7 @@ const EXCLUDED_PATHS = new Set([
 const ADDITIONS_SITEMAP = 'sitemap-additions.xml';
 
 function walk(dir, files = []) {
-  for (const const dirent of fs.readdirSync(dir, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') && entry.name !== '.well-known') continue;
     if (entry.isDirectory()) {
       if (!EXCLUDED_DIRS.has(entry.name)) walk(path.join(dir, entry.name), files);
