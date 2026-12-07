@@ -139,6 +139,7 @@ test('English and Hindi directory SEO metadata reports the full searchable catal
 
 test('English and Hindi directories expose every unique catalog route as a searchable calculator card', () => {
   const expected = new Set(publishedCalculatorEntries().map(entry => entry.url));
+  assert.ok([...expected].every(url => /^\\/(?:calculators|international)\\//.test(url)), 'the calculator catalogue must not include non-calculator /calculator/ hub pages');
   assert.equal(expected.size, catalogueCount());
   for (const relative of ['calculator/site-directory.html', 'hi/calculator/site-directory.html']) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
