@@ -30,19 +30,19 @@
 <link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/concrete-calculator.html">
 <link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/concrete-calculator.html">
 </head><body><main>
-<nav aria-label="Breadcrumb"><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All Calculators</a> / Concrete Calculator</nav>
-<header><p class="muted">FRIENDLY CALCULATOR · FREE ONLINE TOOL</p><h1>Concrete Calculator</h1><p class="muted">Estimate concrete volume for a rectangular slab and approximate material quantities from a user-entered mix ratio.</p></header>
-<section class="panel"><h2>Calculator</h2><form id="calc-form"><div class="fields">
+<nav aria-label="Breadcrumb"><a href="/hi/index.html">होम</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / Concrete Calculator</nav>
+<header><p class="muted">फ्रेंडली कैलकुलेटर · निःशुल्क ऑनलाइन टूल</p><h1>Concrete Calculator</h1><p class="muted">Estimate concrete volume for a rectangular slab and approximate material quantities from a user-entered mix ratio.</p></header>
+<section class="panel"><h2>कैलकुलेटर</h2><form id="calc-form"><div class="fields">
 <label class="field"><span>Length (metres)</span><input id="length" type="number" min="0.01" step="any" value="5" required></label>
 <label class="field"><span>Width (metres)</span><input id="width" type="number" min="0.01" step="any" value="4" required></label>
 <label class="field"><span>Thickness (millimetres)</span><input id="thickness" type="number" min="1" step="any" value="100" required></label>
 <label class="field"><span>Cement parts</span><input id="cement" type="number" min="0.1" step="any" value="1" required></label>
 <label class="field"><span>Sand parts</span><input id="sand" type="number" min="0.1" step="any" value="2" required></label>
 <label class="field"><span>Aggregate parts</span><input id="aggregate" type="number" min="0.1" step="any" value="4" required></label>
-</div></form><div class="actions"><button type="submit" form="calc-form">Calculate</button></div><div id="result" class="result" role="status" aria-live="polite">Enter the values above and select Calculate.</div></section>
-<section class="panel"><h2>Formula and methodology</h2><p>Wet volume = length × width × thickness. The estimate multiplies wet volume by a nominal dry-volume factor of 1.54, then divides dry material volume according to the entered cement:sand:aggregate parts. Cement mass assumes a nominal bulk density of 1,440 kg/m³ and 50 kg bags.</p></section>
-<section class="panel"><h2>How to use this calculator</h2><ol><li>Enter the values requested in the form.</li><li>Check the units and assumptions before calculating.</li><li>Review the result and use it as an estimate, not a substitute for professional advice.</li></ol><p class="muted">Calculations run locally in your browser. Do not enter passwords, account numbers or other sensitive information.</p></section>
-<section class="panel faq"><h2>Frequently asked questions</h2><details><summary>Is this a structural mix design?</summary><p>No. This is a rough quantity estimator only. Structural concrete requires a specified mix design and engineering review.</p></details><details><summary>Does it include wastage?</summary><p>No. Add an appropriate allowance separately based on site conditions and contractor advice.</p></details></section>
+</div></form><div class="actions"><button type="submit" form="calc-form">गणना करें</button></div><div id="result" class="result" role="status" aria-live="polite">Enter the values above and select Calculate.</div></section>
+<section class="panel"><h2>सूत्र और कार्यप्रणाली</h2><p>Wet volume = length × width × thickness. The estimate multiplies wet volume by a nominal dry-volume factor of 1.54, then divides dry material volume according to the entered cement:sand:aggregate parts. Cement mass assumes a nominal bulk density of 1,440 kg/m³ and 50 kg bags.</p></section>
+<section class="panel"><h2>इस कैलकुलेटर को कैसे इस्तेमाल करें</h2><ol><li>Enter the values requested in the form.</li><li>Check the units and assumptions before calculating.</li><li>Review the result and use it as an estimate, not a substitute for professional advice.</li></ol><p class="muted">Calculations run locally in your browser. Do not enter passwords, account numbers or other sensitive information.</p></section>
+<section class="panel faq"><h2>अक्सर पूछे जाने वाले प्रश्न</h2><details><summary>Is this a structural mix design?</summary><p>No. This is a rough quantity estimator only. Structural concrete requires a specified mix design and engineering review.</p></details><details><summary>Does it include wastage?</summary><p>No. Add an appropriate allowance separately based on site conditions and contractor advice.</p></details></section>
 </main><script src="/assets/site-shell.js?v=20261207-locale-sticky-v2" defer></script>
 <script>
 (()=>{'use strict';const form=document.getElementById('calc-form'),out=document.getElementById('result');const fmt=(n,d=2)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d});const err=m=>{out.innerHTML='<span class="error"></span>';out.querySelector('.error').textContent=m;};

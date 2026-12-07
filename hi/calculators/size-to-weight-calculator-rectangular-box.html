@@ -54,12 +54,12 @@
 <body>
   <main class="wrap">
     <header class="hero">
-      <p class="muted"><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All calculators</a> / Construction</p>
+      <p class="muted"><a href="/hi/index.html">होम</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / Construction</p>
       <h1>Size to Weight Calculator (Rectangular Box)</h1>
       <p>Estimate the mass of a solid rectangular block from its dimensions and material density.</p>
     </header>
     <section class="panel">
-      <h2>Enter your values</h2>
+      <h2>अपने मान दर्ज करें</h2>
       <form id="sizeWeightForm" novalidate>
         <div class="fields">
           <label class="field" for="lengthValue">Length
@@ -84,27 +84,27 @@
             <input id="densityKgM3" name="densityKgM3" type="number" step="any" min="0" value="500" required>
           </label>
         </div>
-        <button class="btn" type="submit">Calculate</button>
+        <button class="btn" type="submit">गणना करें</button>
       </form>
       <div id="sizeWeightResult" class="result" aria-live="polite" hidden></div>
     </section>
     <section class="content">
-      <h2>Formula</h2>
+      <h2>सूत्र</h2>
       <p>Rectangular volume = length × width × height. Estimated mass = volume × material density. Equivalent weight force = mass × 9.80665 m/s².</p>
       <p>Dimensions are converted to metres before volume is calculated. Density must be entered in kg/m³.</p>
-      <h2>How to use this calculator</h2>
+      <h2>इस कैलकुलेटर को कैसे इस्तेमाल करें</h2>
       <ol>
         <li>Enter the three dimensions and choose the same unit for all of them.</li>
         <li>Enter the material density from a reliable specification or measurement.</li>
         <li>Select Calculate to see estimated mass and the corresponding force under standard gravity.</li>
       </ol>
-      <h2>Worked example</h2>
+      <h2>हल किया हुआ उदाहरण</h2>
       <p>A 1 m × 0.5 m × 0.2 m solid block has a volume of 0.1 m³. At an entered density of 500 kg/m³, its estimated mass is 50 kg and its weight force is about 490.33 N.</p>
-      <h2>Assumptions and limitations</h2>
+      <h2>मान्यताएँ और सीमाएँ</h2>
       <p>This models a solid cuboid with uniform density. It does not calculate a hollow box, sheet-metal enclosure, packaging, cavities, openings, joints or attached hardware. Those need additional geometry and material inputs. The calculator does not choose a density for you; use the density for the specific grade and condition of your material.</p>
       <p>In everyday usage, mass is often reported in kilograms or pounds as “weight.” The newton and pound-force outputs are force values under standard gravity.</p>
       <p>Inputs are processed in your browser and are not submitted to Friendly Calculator by this page.</p>
-      <h2>Sources</h2>
+      <h2>स्रोत</h2>
       <ul>
         <li><a href="https://chem.libretexts.org/Courses/Oregon_Institute_of_Technology/OIT%3A_CHE_101_-_Introduction_to_General_Chemistry/01%3A_Making_Measurements/1.04%3A_Volume_Thickness_and_Density">OpenStax / LibreTexts: Volume, Thickness, and Density</a></li>
         <li><a href="https://www.matweb.com/tools/weightcalculator.aspx">MatWeb: Engineering Shapes Weight Calculator</a></li>
@@ -112,14 +112,14 @@
       <p class="muted">Educational estimate only. Confirm dimensions and material density before using the result for a construction or load-bearing decision.</p>
     </section>
     <section class="content faq">
-      <h2>Frequently asked questions</h2>
+      <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
       <details><summary>How do I estimate the weight of a rectangular block?</summary><p>Multiply its length, width and height to find volume, then multiply by the material density to estimate mass. This calculator also converts that mass to a force under standard gravity.</p></details>
       <details><summary>Can I use this for a hollow rectangular box?</summary><p>No. This calculator assumes a solid cuboid. A hollow enclosure needs the volume of its material walls and any separate lid, base or hardware calculated from its construction dimensions.</p></details>
       <details><summary>Where should I get the density?</summary><p>Use a reliable material specification for the exact material grade and condition, or measure a representative sample. Density can vary between materials sold under the same broad name.</p></details>
     </section>
     <footer class="content">
-      <p><a href="/hi/calculator/methodology.html">Methodology &amp; sources</a> · <a href="/hi/calculator/disclaimer.html">Disclaimer</a> · <a href="/hi/calculator/contact.html">Contact support</a></p>
-      <p class="muted">© 2026 Friendly Calculator</p>
+      <p><a href="/hi/calculator/methodology.html">कार्यप्रणाली और स्रोत</a> · <a href="/hi/calculator/disclaimer.html">अस्वीकरण</a> · <a href="/hi/calculator/contact.html">सहायता से संपर्क करें</a></p>
+      <p class="muted">© 2026 फ्रेंडली कैलकुलेटर</p>
     </footer>
   </main>
   <script src="/assets/size-to-weight-calculator.js"></script>

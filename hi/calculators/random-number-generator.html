@@ -28,16 +28,16 @@
 <link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/random-number-generator.html">
 <link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/random-number-generator.html">
 </head><body><main>
-<nav aria-label="Breadcrumb"><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All Calculators</a> / Random Number Generator</nav>
-<header><p class="muted">FRIENDLY CALCULATOR · FREE ONLINE TOOL</p><h1>Random Number Generator</h1><p class="muted">Generate random whole numbers within a chosen range for classroom exercises, sampling and software testing.</p></header>
-<section class="panel"><h2>Calculator</h2><form id="calc-form"><div class="fields">
+<nav aria-label="Breadcrumb"><a href="/hi/index.html">होम</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / Random Number Generator</nav>
+<header><p class="muted">फ्रेंडली कैलकुलेटर · निःशुल्क ऑनलाइन टूल</p><h1>Random Number Generator</h1><p class="muted">Generate random whole numbers within a chosen range for classroom exercises, sampling and software testing.</p></header>
+<section class="panel"><h2>कैलकुलेटर</h2><form id="calc-form"><div class="fields">
 <label class="field"><span>Minimum integer</span><input id="min" type="number" step="1" value="1" required></label>
 <label class="field"><span>Maximum integer</span><input id="max" type="number" step="1" value="100" required></label>
 <label class="field"><span>How many numbers (1–100)</span><input id="count" type="number" min="1" max="100" step="1" value="10" required></label>
-</div></form><div class="actions"><button type="submit" form="calc-form">Calculate</button></div><div id="result" class="result" role="status" aria-live="polite">Enter the values above and select Calculate.</div></section>
-<section class="panel"><h2>Formula and methodology</h2><p>The generator uses the browser’s cryptographically strong random-number source and rejection sampling to avoid modulo bias when mapping random 32-bit values into the selected integer range. Do not use this page as a substitute for a dedicated security key-management system.</p></section>
-<section class="panel"><h2>How to use this calculator</h2><ol><li>Enter the values requested in the form.</li><li>Check the units and assumptions before calculating.</li><li>Review the result and use it as an estimate, not a substitute for professional advice.</li></ol><p class="muted">Calculations run locally in your browser. Do not enter passwords, account numbers or other sensitive information.</p></section>
-<section class="panel faq"><h2>Frequently asked questions</h2><details><summary>Are numbers generated on a server?</summary><p>No. The values are generated locally in your browser and are not submitted to Friendly Calculator.</p></details><details><summary>Can I generate decimal values?</summary><p>This version generates whole numbers only.</p></details></section>
+</div></form><div class="actions"><button type="submit" form="calc-form">गणना करें</button></div><div id="result" class="result" role="status" aria-live="polite">Enter the values above and select Calculate.</div></section>
+<section class="panel"><h2>सूत्र और कार्यप्रणाली</h2><p>The generator uses the browser’s cryptographically strong random-number source and rejection sampling to avoid modulo bias when mapping random 32-bit values into the selected integer range. Do not use this page as a substitute for a dedicated security key-management system.</p></section>
+<section class="panel"><h2>इस कैलकुलेटर को कैसे इस्तेमाल करें</h2><ol><li>Enter the values requested in the form.</li><li>Check the units and assumptions before calculating.</li><li>Review the result and use it as an estimate, not a substitute for professional advice.</li></ol><p class="muted">Calculations run locally in your browser. Do not enter passwords, account numbers or other sensitive information.</p></section>
+<section class="panel faq"><h2>अक्सर पूछे जाने वाले प्रश्न</h2><details><summary>Are numbers generated on a server?</summary><p>No. The values are generated locally in your browser and are not submitted to Friendly Calculator.</p></details><details><summary>Can I generate decimal values?</summary><p>This version generates whole numbers only.</p></details></section>
 </main><script src="/assets/site-shell.js?v=20261207-locale-sticky-v2" defer></script>
 <script>
 (()=>{'use strict';const form=document.getElementById('calc-form'),out=document.getElementById('result');const fmt=(n,d=2)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d});const err=m=>{out.innerHTML='<span class="error"></span>';out.querySelector('.error').textContent=m;};

@@ -9,7 +9,7 @@ COMMON.update({k:v for k,v in json.load(open(CJ,encoding='utf8')).items() if v})
 tr=json.load(open(sys.argv[1],encoding='utf8'))
 for p,t in tr.items():
     h=open(p,encoding='utf8').read()
-    m=re.search(r'<main[\s\S]*?</main>',h); body=m.group(0); i=0; out=[]; last=0; nodes={int(k):v for k,v in t.get('nodes',{}).items()}
+    m=re.search(r'<main[\s\S]*?</main>',h) or re.search(r'<body[\s\S]*?</body>',h); body=m.group(0); i=0; out=[]; last=0; nodes={int(k):v for k,v in t.get('nodes',{}).items()}
     eng={}
     def rep(mm):
         global i

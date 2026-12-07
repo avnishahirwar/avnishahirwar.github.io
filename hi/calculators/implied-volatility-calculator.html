@@ -74,7 +74,7 @@
 <link rel="alternate" hreflang="sd" href="https://friendlycalculator.in/sd/calculators/implied-volatility-calculator.html">
 </head><body>
 <main class="wrap">
-<nav class="foot"><a href="/hi/index.html">Home</a> / <a href="/hi/calculator/site-directory.html">All calculators</a> / Implied Volatility Calculator</nav>
+<nav class="foot"><a href="/hi/index.html">होम</a> / <a href="/hi/calculator/site-directory.html">सभी कैलकुलेटर</a> / Implied Volatility Calculator</nav>
 <header class="hero"><div class="eyebrow">Free online calculator · Options trading</div>
 <h1>Implied Volatility Calculator</h1>
 <p>Enter an option's market premium and the model inputs; the calculator reverses Black-Scholes with bisection and reports the annualised implied volatility (IV). Results update instantly as you type.</p></header>
@@ -100,33 +100,33 @@ timate of price movement, expressed as one annualised percentage. Unlike histori
 
 <section class="panel"><h2>Method: inverting Black-Scholes by bisection</h2>
 <p>There is no closed-form formula for IV, so the calculator solves numerically. It defines f(σ) = Black-Scholes price(σ) − market premium, evaluates f at 0.01% and 500% volatility, and, when the premium lies between those bounds, bisects the interval 200 times — halving it each step until the model price matches the premium to several decimal places.</p>
-<h3>Worked example</h3>
+<h3>हल किया हुआ उदाहरण</h3>
 <p>With S = 100, K = 100, 30 days to expiry, r = 6% and a call premium of 3, the bisection converges to an IV of about 24.1% per year. Verify it on the <a href="/hi/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> by entering that volatility: the theoretical price should reproduce your premium.</p></section>
 
 <section class="panel"><h2>How was this calculation performed?</h2>
 <p>After every input change, the step list under the results table records your inputs, the year-fraction conversion, the model prices at the search bounds, and the converged volatility with a verification row. If no solution exists in the search range — for example, when the premium is below intrinsic value — the calculator says so instead of returning a misleading number.</p></section>
 
-<section class="panel"><h2>Assumptions and limitations</h2>
+<section class="panel"><h2>मान्यताएँ और सीमाएँ</h2>
 <ul><li>IV depends on the Black-Scholes assumptions: log-normal prices, constant rates and no dividends. Dividend-paying underlyings shift the result slightly.</li>
 <li>European-style pricing is assumed; early-exercise value in American options makes quoted IVs model-depen
 dent.</li>
 <li>A single option gives a single point on the volatility smile, not a whole curve.</li>
 <li>Educational tool; not trading advice. High IV reflects uncertainty, not guaranteed movement.</li></ul></section>
 
-<section class="panel faq"><h2>Frequently asked questions</h2>
+<section class="panel faq"><h2>अक्सर पूछे जाने वाले प्रश्न</h2>
 <details><summary>What is implied volatility?</summary><p>The annualised volatility that makes a theoretical model such as Black-Scholes output exactly the observed market price of the option.</p></details>
 <details><summary>Why can the calculator find no solution?</summary><p>If the premium is below intrinsic value or above the model maximum, no volatility reproduces it; the calculator reports this instead of inventing a number.</p></details>
 <details><summary>Does the interest rate change the result?</summary><p>Yes, mildly. Higher rates raise call values and lower put values, shifting IV slightly; use a short-term risk-free rate.</p></details>
 <details><summary>What is a good IV level?</summary><p>None universally. Compare with historical volatility and with IVs on nearby strikes and expiries.</p></details>
 </section>
 
-<section class="panel"><h2>Related calculators</h2>
+<section class="panel"><h2>संबंधित कैलकुलेटर</h2>
 <ul>
 <li><a href="/hi/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — price and Greeks at a given volatility.</li>
 <li><a href="/hi/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — the forward direction of this inversion.</li>
 <li><a href="/hi/calculators/options-profit-calculator.html">Options Profit Calculator</a> — payoff and break-even.</li>
 </ul></section>
-<p class="foot">Founded by <a href="/hi/calculator/about.html">Avnish Ahirwar</a>. Methodology: <a href="/hi/calculator/methodology.html">calculation methodology</a>. This page is educational and is not investment advice.</p>
+<p class="foot">Founded by <a href="/hi/calculator/about.html">अविनाश अहिरवार</a>. Methodology: <a href="/hi/calculator/methodology.html">गणना की कार्यप्रणाली</a>. This page is educational and is not investment advice.</p>
 </main>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
