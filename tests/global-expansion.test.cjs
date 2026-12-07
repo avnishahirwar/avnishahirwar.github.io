@@ -71,9 +71,9 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(!headerMarkup.includes('fc-settings-row'), 'Legacy regional row must not be rendered in the header.');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'), 'Currency remains functional in Settings.');
-  assert.ok(shell.includes("headerCurrencySource.cloneNode(true)") && shell.includes("headerCurrencyControl.className='fc-header-currency-control'"), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
-  assert.ok(shell.includes("headerCurrencySelect.id='fc-header-currency-select'") && shell.includes("headerLanguageControl.after(headerCurrencyControl)"), 'Display currency must appear immediately after Language in the Header with a unique ID.');
-  assert.ok(shell.includes("window.FCLocale.setCurrency(headerCurrencySelect.value)") && shell.includes("window.addEventListener('fc:localechange',syncHeaderCurrency)") && shell.includes("window.addEventListener('fc:locale-ready',syncHeaderCurrency)"), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
+  assert.ok(shell.includes('headerCurrencySource.cloneNode(!0)') && shell.includes('headerCurrencyControl.className="fc-header-currency-control"'), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
+  assert.ok(shell.includes('headerCurrencySelect.id="fc-header-currency-select"') && shell.includes('headerLanguageControl.after(headerCurrencyControl)'), 'Display currency must appear immediately after Language in the Header with a unique ID.');
+  assert.ok(shell.includes("window.FCLocale?.setCurrency?window.FCLocale.setCurrency(headerCurrencySelect.value)") && shell.includes('window.addEventListener("fc:localechange",syncHeaderCurrency)') && shell.includes('window.addEventListener("fc:locale-ready",syncHeaderCurrency)'), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
   assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
@@ -249,7 +249,7 @@ test('shared Footer omits category links already available in the header', () =>
   ];
   assert.ok(shell.includes('fc-global-links'), 'Primary header navigation must remain available.');
   assert.ok(shell.includes("const footerCategoryHrefs=new Set("), 'Footer must explicitly filter header-only category destinations.');
-  assert.ok(shell.includes('!isHeaderOnlyCategoryLink(link)&&!isFooterDirectoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
+  assert.ok(shell.includes('!isFooterDirectoryLink(link)&&!isHeaderOnlyCategoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
   assert.ok(shell.indexOf('isHeaderOnlyCategoryLink=') < shell.indexOf(';try{'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
   assert.ok(shell.indexOf('isFooterDirectoryLink=') < shell.indexOf(';try{'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
   assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
