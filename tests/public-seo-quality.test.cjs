@@ -41,3 +41,11 @@ test('source code license is MIT and does not claim editorial content or brand a
   assert.match(readme, /CC BY 4\.0/i);
   assert.match(readme, /Logos, trademarks, brand illustrations, third-party assets/i);
 });
+
+test('public SEO metadata validation workflow is read-only on the event revision', () => {
+  const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'public-seo-quality.yml'), 'utf8');
+  assert.match(workflow, /^permissions:\s*\n\s+contents:\s*read\s*$/m);
+  assert.match(workflow, /uses:\s*actions\/checkout@v4/);
+  assert.doesNotMatch(workflow, /^\s+ref:\s*\$\{\{\s*github\.event\.pull_request\.head\.ref/m);
+  assert.doesNotMatch(workflow, /contents:\s*write|git push|repair-public-social-metadata\.cjs --write/);
+});
