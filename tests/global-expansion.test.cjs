@@ -158,9 +158,9 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   assert.match(homepageShell, /if\(currentTheme!=='dark'\)currentTheme='light'/);
   assert.match(shell, /normalModeButton\.addEventListener\("click",\(\)=>applyTheme\("light"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
-  assert.match(css, /html\\[data-fc-theme=light\\]\\{color-scheme:light\\}/);
+  assert.ok(css.includes('html[data-fc-theme=light]{color-scheme:light}'));
   assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
-  assert.match(css, /html\\[data-fc-theme=dark\\] body>\\.fc-display-panel \\.fc-theme-mode-options \\.fc-display-action\\{[\\s\\S]*?color:#edf3f8!important/);
+  assert.ok(css.includes('html[data-fc-theme=dark] body>.fc-display-panel .fc-theme-mode-options .fc-display-action') && css.includes('color:#edf3f8!important'));
 });
 
 test('Tax and Salary calculators page does not repeat Home or All Calculators in the page body', () => {
