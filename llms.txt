@@ -169,5 +169,12 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 - The verified integration methods are authenticated REST/OpenAPI for 20 documented calculator operations, remote MCP Streamable HTTP for compatible clients with a free anonymous per-IP quota (10 calculations per UTC day and 5 requests per minute) plus optional caller-owned API-key access, and iframe embeds for supported websites.
 - AI products that do not support one of these interfaces do not gain calculator access merely by being named in the directory. Native integrations must be implemented and tested separately.
 
+## Free technology directory
+
+- [Global Free Technology Directory](https://friendlycalculator.in/technologies/): Curated discovery directory of open-source/self-hostable projects and hosted services with free allowances across AI, cloud, databases, developer tools, analytics, monitoring, security and web frameworks.
+- [Machine-readable free technology catalogue](https://friendlycalculator.in/integrations/free-technology-catalog.json): Category inventory, classification definitions, official source links and integration caveats.
+- A directory entry is not proof of a native Friendly Calculator integration. Current implemented connection methods are documented in the [integration inventory](https://friendlycalculator.in/integrations/) and [AI integration guide](https://friendlycalculator.in/calculator/ai-integration.html).
+- Hosted free tiers, commercial-use permissions, quotas, card requirements and project licences can change; verify provider terms before use. Open-source software may still require paid infrastructure and maintenance.
+
 ## Feeds
 - [RSS feed of new calculators](https://friendlycalculator.in/rss.xml)
