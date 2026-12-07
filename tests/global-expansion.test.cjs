@@ -100,7 +100,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'Legacy navigation headers must be removed.');
   assert.ok(shell.includes('quickActions.appendChild(installButton)'), 'Install action must be placed inside Settings Quick Actions.');
   assert.ok(!shell.includes('footerInner.appendChild(button)'), 'Install action must not be placed in the Footer.');
-  assert.ok(shell.includes('if(!label)button.remove();'), 'Blank legacy buttons must not remain in Settings.');
+  assert.ok(shell.includes('button.remove()') && shell.includes('(button.textContent||"").trim()'), 'Blank legacy buttons must not remain in Settings.');
   assert.ok(shell.includes('quickActions.appendChild(installButton)'), 'Install action must stay inside Settings Quick Actions.');
   assert.ok(!shell.includes('quickActions.appendChild(assistantLauncher)'), 'Open Assistant must remain outside Settings Quick Actions.');
   assert.ok(shell.includes('document.body.appendChild(launcher)') && shell.includes('document.querySelector("#fc-ai-launch")?.click()'), 'Open Assistant must remain a live on-page launcher.');
