@@ -42,10 +42,18 @@ test('canonical sitemap gives every public URL a valid lastmod date', () => {
 });
 
 test('robots declares the top-level sitemap index and keeps crawler policy public', () => {
-  assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\.')}/sitemap-index\.xml`));
+  assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\\.')}/sitemap-index\\.xml`));
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
+});
+
+test('robots sitemap source does not advertise obsolete or nested sitemap files', () => {
+  const source = fs.readFileSync(path.join(root, 'robots-sitemap-lines.txt'), 'utf8');
+  for (const text of [robots, source]) {
+    assert.match(text, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-index\.xml/);
+    assert.doesNotMatch(text, /sitemap-urls-1\.xml|sitemap-locales\.xml/);
+  }
 });
 
 test('locale sitemap generator flattens locale URL sets into the root index', () => {
