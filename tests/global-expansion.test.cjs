@@ -71,12 +71,12 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(!headerMarkup.includes('fc-settings-row'), 'Legacy regional row must not be rendered in the header.');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)') || shell.includes('siteSettingsControls.append(currencyControl2)'));
-  assert.ok(shell.includes("headerCurrencySource.cloneNode(true)") && shell.includes("headerCurrencyControl.className='fc-header-currency-control'"), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
-  assert.ok(shell.includes("headerCurrencySelect.id='fc-header-currency-select'") && shell.includes("headerLanguageControl.after(headerCurrencyControl)"), 'Display currency must appear immediately after Language in the Header with a unique ID.');
-  assert.ok(shell.includes("window.FCLocale.setCurrency(headerCurrencySelect.value)") && shell.includes("window.addEventListener('fc:localechange',syncHeaderCurrency)") && shell.includes("window.addEventListener('fc:locale-ready',syncHeaderCurrency)"), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
+  assert.ok(shell.includes('headerCurrencySource.cloneNode(!0)') && shell.includes('headerCurrencyControl.className="fc-header-currency-control"'), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
+  assert.ok(shell.includes('headerCurrencySelect.id="fc-header-currency-select"') && shell.includes('headerLanguageControl.after(headerCurrencyControl)'), 'Display currency must appear immediately after Language in the Header with a unique ID.');
+  assert.ok(shell.includes('window.FCLocale.setCurrency(headerCurrencySelect.value)') && shell.includes('window.addEventListener("fc:localechange",syncHeaderCurrency)') && shell.includes('window.addEventListener("fc:locale-ready",syncHeaderCurrency)'), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
-  assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
+  assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
   assert.ok(shell.includes("if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash)"), 'The root page must respect a saved or browser-supported language preference by default.');
   assert.ok(!headerMarkup.includes('Sitemap'), 'Sitemap must not appear in the All Calculators dropdown.');
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))') && shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'), 'Only the current page item should be highlighted in each navigation region.');
@@ -155,7 +155,7 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   const homepageShell = fs.readFileSync(path.join(root, 'assets/homepage-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.match(shell, /initialTheme=savedTheme==="dark"\|\|savedTheme==="light"\?savedTheme:systemPrefersDark\?"dark":"light"/);
-  assert.match(homepageShell, /if\(currentTheme!==\"dark\"\)currentTheme=\"light\"/);
+  assert.match(homepageShell, /if\(currentTheme!=='dark'\)currentTheme='light'/);
   assert.match(shell, /normalModeButton\.addEventListener\(\"click\",\(\)=>applyTheme\(\"light\"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
   assert.match(css, /html\[data-fc-theme="light"\]\{color-scheme:light\}/);
@@ -182,7 +182,7 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
   assert.ok(headerMarkup.includes('fc-more-navigation'), 'Secondary links use a separate More disclosure.');
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
-  const fallbackStart = shell.indexOf('header.innerHTML =');
+  const fallbackStart = shell.indexOf('header.innerHTML=');
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
   assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html"') && fallbackMarkup.includes('All Calculators'));
