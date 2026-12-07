@@ -8,12 +8,33 @@ on:
       - '.github/workflows/legacy-tool-shell-repair.yml'
       - 'assets/site-shell.js'
       - 'assets/site-shell.css'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/apply-legacy-tool-shell.cjs'
+      - '.github/workflows/legacy-tool-shell-repair.yml'
+      - 'assets/site-shell.js'
+      - 'assets/site-shell.css'
 
 permissions:
   contents: write
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate repair script syntax
+        run: node --check scripts/apply-legacy-tool-shell.cjs
+
   repair:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
