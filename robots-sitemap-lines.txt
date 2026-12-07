@@ -1,0 +1,6 @@
+# Keep the standard sitemap index, all-pages sitemap, and additive locale indexes discoverable.
+Sitemap: https://friendlycalculator.in/sitemap-index.xml
+Sitemap: https://friendlycalculator.in/sitemap-locales.xml
+Sitemap: https://friendlycalculator.in/sitemap-uk-us.xml
+Sitemap: https://friendlycalculator.in/sitemap-architecture.xml
+Sitemap: https://friendlycalculator.in/sitemap-urls-1.xml
