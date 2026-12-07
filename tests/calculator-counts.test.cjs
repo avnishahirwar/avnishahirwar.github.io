@@ -189,6 +189,11 @@ test('directory workflow validates the complete post-sync generator pipeline', (
 });
 
 
+test('homepage exposes the Salary Breakup Calculator as a crawlable internal link', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(homepage.includes('<a href="/calculators/salary-breakup-calculator.html">Salary Breakup Calculator</a>'), 'homepage should expose the canonical Salary Breakup Calculator link');
+});
+
 test('About-page repeated catalogue summaries use the same current core and international totals', () => {
   const {entries, total} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
   const core = entries.filter(entry => String(entry.url).startsWith('/calculators/')).length;
