@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promotional Calculator Widget Builder | Friendly Calculator</title>
+<meta name="description" content="Generate a responsive Friendly Calculator promotional widget for your website with an embedded calculator, source attribution and homepage link.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/embed/promotional-widget.html">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="icon" href="/favicon-96.png" type="image/png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="Promotional Calculator Widget Builder | Friendly Calculator">
+<meta property="og:description" content="Create a copy-paste calculator widget with Friendly Calculator branding, source attribution and a main-site link.">
+<meta property="og:url" content="https://friendlycalculator.in/embed/promotional-widget.html">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<style>
+:root{--navy:#101c2c;--gold:#d8bd82;--ink:#172638;--muted:#596b7c;--line:#dfe5eb;--paper:#f4f6f8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(980px,92%);margin:auto}.top{background:var(--navy);padding:17px 0}.brand{color:#fff;text-decoration:none;font-weight:850;letter-spacing:.08em}.brand b{color:var(--gold)}main{padding:28px 0 48px}.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 8px 25px #10243a0a}.hero{background:linear-gradient(135deg,#101c2c,#1b3047);color:#fff;border-radius:14px;padding:28px;margin:18px 0}.hero p{color:#d8e2eb;max-width:760px}.hero h1{margin:.25rem 0 .6rem;font-size:clamp(2rem,5vw,3rem);line-height:1.1}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:750}.field select,textarea{width:100%;padding:12px;border:1px solid #b9c5d0;border-radius:8px;font:inherit}textarea{min-height:205px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}.muted{color:var(--muted)}.status{min-height:1.6em}.preview{width:100%;height:650px;border:1px solid var(--line);border-radius:10px;background:#fff}.checklist{padding-left:22px}.checklist li{margin:7px 0}.credit{font-size:.9rem;color:var(--muted)}.credit a{color:var(--ink);font-weight:700}
+@media(max-width:650px){.panel{padding:17px}.hero{padding:22px}.preview{height:620px}}
+</style>
+<script defer src="/assets/site-shell.js?v=20261207-promotional-widget"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">FRIENDLY <b>CALCULATOR</b></a></div></header>
+<main class="wrap">
+<section class="hero"><p>FRIENDLY CALCULATOR · PUBLISHER WIDGET</p><h1>Promotional Calculator Widget Builder</h1><p>Create a copy-paste widget for your blog, school resource, finance guide or business website. The widget keeps the calculator on Friendly Calculator and promotes the original source and main website with visible links.</p></section>
+<section class="panel"><h2>1. Choose a calculator</h2><div class="field"><label for="tool">Calculator</label><select id="tool"><option value="/calculators/loan-emi-calculator.html">Loan EMI Calculator</option><option value="/calculators/home-loan-emi-calculator.html">Home Loan EMI Calculator</option><option value="/calculators/gst-calculator.html">GST Calculator</option><option value="/calculators/sip-calculator.html">SIP Calculator</option><option value="/calculators/fd-calculator.html">FD Calculator</option><option value="/calculators/income-tax-calculator.html">Income Tax Calculator</option><option value="/calculators/basic-calculator.html">Basic Calculator</option></select></div><div class="actions"><button class="button" id="copy" type="button">Copy widget code</button><button class="button" id="refresh" type="button">Refresh preview</button></div><textarea id="code" aria-label="Promotional widget code" readonly></textarea><p id="status" class="muted status" role="status" aria-live="polite">Choose a calculator to generate the widget code.</p></section>
+<section class="panel"><h2>2. Live preview</h2><iframe id="preview" class="preview" title="Promotional Friendly Calculator widget preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="credit">Preview supplied by <a href="https://friendlycalculator.in/" target="_blank" rel="noopener noreferrer">Friendly Calculator</a>.</p></section>
+<section class="panel"><h2>How to publish</h2><ol class="checklist"><li>Select the calculator that matches your article or audience.</li><li>Copy the generated HTML code.</li><li>Paste it into your CMS Custom HTML block, website template or article page.</li><li>Keep the visible source and main-site links in the widget.</li><li>Test the widget on mobile and desktop before publishing.</li></ol><p class="muted">The iframe loads the calculator from Friendly Calculator. Visitor inputs are processed by the calculator in the browser. Your website remains responsible for its own analytics, privacy notices and advertising.</p></section>
+<section class="panel"><h2>Attribution and permitted use</h2><p>This widget is provided for promotional distribution of Friendly Calculator tools. Do not remove or hide the original calculator link, the “Powered by Friendly Calculator” credit or the main website link. For reuse of written guides and educational explanations, read the <a href="/calculator/content-license.html">Content Licence</a>. For publisher integration guidance, visit the <a href="/developers/">Developer Integration Guide</a>.</p><p><a href="/">Visit the Friendly Calculator homepage</a> · <a href="/embed/">Open the standard embed builder</a> · <a href="/calculator/business.html">Business and publisher partnerships</a></p></section>
+</main>
+<script>
+(()=>{
+'use strict';
+const origin='https://friendlycalculator.in';
+const select=document.getElementById('tool');
+const code=document.getElementById('code');
+const preview=document.getElementById('preview');
+const status=document.getElementById('status');
+const esc=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const title=()=>select.options[select.selectedIndex].textContent;
+const widgetCode=path=>{
+  const name=title(), calculator=origin+path, embed=origin+'/embed/?src='+encodeURIComponent(path);
+  return '<div style="max-width:760px;margin:20px auto;border:1px solid #dfe5eb;border-radius:14px;overflow:hidden;background:#fff;font:16px/1.6 system-ui,sans-serif;color:#172638">\n'
+    +'<div style="padding:14px 16px;background:#101c2c;color:#fff"><strong>Friendly Calculator</strong><div style="font-size:14px;color:#d8e2eb">'+esc(name)+'</div></div>\n'
+    +'<iframe src="'+embed+'" title="'+esc(name)+' — Friendly Calculator" loading="lazy" width="100%" height="650" style="display:block;border:0;max-width:100%" referrerpolicy="strict-origin-when-cross-origin"></iframe>\n'
+    +'<div style="padding:10px 14px;font-size:13px;color:#596b7c;text-align:center">Powered by <a href="'+calculator+'" target="_blank" rel="noopener noreferrer">Friendly Calculator — '+esc(name)+'</a> · <a href="'+origin+'/" target="_blank" rel="noopener noreferrer">Visit the main website</a></div>\n'
+    +'</div>';
+};
+const refresh=()=>{const path=select.value;code.value=widgetCode(path);preview.src=origin+'/embed/?src='+encodeURIComponent(path);status.textContent='Widget code ready. Copy it into your website’s Custom HTML block.';};
+select.addEventListener('change',refresh);document.getElementById('refresh').addEventListener('click',refresh);document.getElementById('copy').addEventListener('click',async()=>{if(!code.value)refresh();try{await navigator.clipboard.writeText(code.value);status.textContent='Widget code copied. Keep the visible source and main-site links when publishing.';}catch(_){code.focus();code.select();status.textContent='Select the code and copy it manually.';}});refresh();
+})();
+</script>
+</body>
+</html>
