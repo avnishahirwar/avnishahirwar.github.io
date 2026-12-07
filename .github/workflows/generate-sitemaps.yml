@@ -46,6 +46,8 @@ jobs:
         run: node scripts/generate-sitemaps.cjs
       - name: Generate additive locale sitemap segments and index
         run: node scripts/generate-locale-sitemaps.cjs
+      - name: Prune URLs the Pages deploy excludes
+        run: node scripts/prune-deploy-excluded-urls.cjs
       - name: Commit generated sitemap files when changed
         run: |
           git config user.name "github-actions[bot]"
