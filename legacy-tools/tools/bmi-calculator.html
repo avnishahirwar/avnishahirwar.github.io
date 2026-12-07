@@ -46,7 +46,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
 var b=FC.bmi(parseFloat(document.getElementById("w").value)||0,parseFloat(document.getElementById("h").value)||0);if(!isFinite(b)||b<=0){document.getElementById("res").innerHTML="⚠ सही वज़न/ऊँचाई भरें";return;}
 var c=FC.bmiCategory(b);
 document.getElementById("res").innerHTML='<span class="big">'+b.toFixed(1)+'</span> — <b>'+c[1]+'</b>'
-+'<table><tr><td>सामान्य सीमा</td><td>18.5 – 24.9</td></tr><tr><td>स्वस्थ वज़न (आपकी ऊँचाई के लिए)</td><td>'+ (18.5*Math.pow(parseFloat(document.getElementById("h").value)||0/100,2)).toFixed(1)+' – '+(24.9*Math.pow(parseFloat(document.getElementById("h").value)||0/100,2)).toFixed(1)+' किग्रा</td></tr></table>'
++'<table><tr><td>सामान्य सीमा</td><td>18.5 – 24.9</td></tr><tr><td>स्वस्थ वज़न (आपकी ऊँचाई के लिए)</td><td>'+ (18.5*Math.pow((parseFloat(document.getElementById("h").value)||0)/100,2)).toFixed(1)+' – '+(24.9*Math.pow((parseFloat(document.getElementById("h").value)||0)/100,2)).toFixed(1)+' किग्रा</td></tr></table>'
 +'<p class="note">यह सामान्य जानकारी है, चिकित्सक सलाह नहीं।</p>';}</script>
 </body>
 </html>
