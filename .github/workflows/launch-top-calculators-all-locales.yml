@@ -32,13 +32,14 @@ jobs:
 
       - name: Add queue summary
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           with open("localization-review-queue.json", encoding="utf-8") as stream:
               queue = json.load(stream)
           print("## 50-language localization review queue")
           print(f"- Languages: {queue['languageCount']} total ({queue['nonDefaultLocaleCount']} non-English)")
-          print(f"- Source calculators: {queue['sourceCalculatorCount']}")
+          print(f"- Source pages: {queue['sourcePageCount']} ({queue['sourceCalculatorCount']} calculators)")
+          print(f"- Planned locale page reviews: {queue['plannedLocalePageCount']}")
           print(f"- Existing pages requiring review: {queue['existingPagesNeedingReview']}")
           print(f"- Missing localizations: {queue['missingLocalizations']}")
           print("- Automatic publication: disabled")
