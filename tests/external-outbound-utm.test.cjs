@@ -8,15 +8,18 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const marker = 'const isFriendlyCalculatorDomain=hostname=>';
 const start = source.indexOf(marker);
-// The shared shell is minified into one IIFE. Extract only the outbound-link block
-// up to the next module boundary, then restore its production-host guard for testing.
+// Keep the real production-host guard in the extracted block; only its host flag is
+// injected by the harness so preview behavior remains covered.
+const guard = 'if(isProductionAnalyticsHost){';
+const guardStart = source.lastIndexOf(guard, start);
 const boundary = ',(()=>{\"use strict\";if(window.__fcFix)';
 const end = source.indexOf(boundary, start);
 assert.notEqual(start, -1, 'shared site shell must contain the outbound UTM implementation');
-assert.ok(end > start, 'outbound UTM implementation must end before the next shell module');
-const block = source.slice(start, end);
+assert.notEqual(guardStart, -1, 'outbound UTM module must retain its production-host guard');
+assert.ok(end > guardStart, 'outbound UTM implementation must end before the next shell module');
+const block = source.slice(guardStart, end);
 assert.ok(block.endsWith('}})()'), 'minified outbound UTM block must close its production guard and shell IIFE');
-const trackingScript = '(()=>{const isProductionAnalyticsHost=true;if(isProductionAnalyticsHost){' + block;
+const trackingScript = '(()=>{const isProductionAnalyticsHost=true;' + block;
 
 class FakeAnchor {
   constructor(href, options = {}) {
