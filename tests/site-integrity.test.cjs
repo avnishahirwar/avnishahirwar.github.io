@@ -264,14 +264,18 @@ test('shared Header More menu includes all requested subject category destinatio
     ["Science","science-calculators.html"]
   ];
   for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
+    const quotedLabel='"'+label+'"';
+    const quotedDestination=destination.startsWith('/')?'"'+destination+'"':'r+"'+destination+'"';
+    const singleLabel="'"+label+"'";
+    const singleDestination=destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'";
+    assert.ok(shell.includes('['+quotedLabel+','+quotedDestination+']')||shell.includes('['+singleLabel+','+singleDestination+']'),label+' must be present in the shared More menu');
   }
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
+  assert.ok(shell.includes('const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -281,9 +285,9 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
   assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('mirrorSiteControl(currencyControl)'));
+  assert.ok(shell.includes('mirrorSiteControl(countryFormatLabel,regionalSettingsControls)'));
+  assert.ok(shell.includes('mirrorSiteControl(unitControl,regionalSettingsControls)'));
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -2488,26 +2492,18 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
+  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form>label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
 
-  const fieldGridMarker = [
-    'main .fields > .field,',
-    'main .fc-fields > .fc-field,',
-    'main .mc-fields > .mc-field,',
-    'main .mortgage-tool-fields > .mortgage-tool-field,',
-    'main #extraForm > .field,',
-    'main form#gst-live-form > label {',
-    '  display: grid !important;'
-  ].join('\n');
+  const fieldGridMarker = 'main .fields>.field,main .fc-fields>.fc-field,main .mc-fields>.mc-field,main .mortgage-tool-fields>.mortgage-tool-field,main #extraForm>.field,main form#gst-live-form>label{display:grid!important;';
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
-  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
+  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\)\s+minmax\(0,\s*1\.15fr\)/);
 
-  const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
-  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  const mobileMediaRule = cssRuleBody(styles, '@media(max-width:620px)');
+  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields>.field,');
+  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
   assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
