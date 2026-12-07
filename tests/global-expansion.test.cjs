@@ -46,11 +46,11 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
-  assert.ok(shell.includes("const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']]"));
-  assert.ok(shell.includes("const moreCategoryLinks=["));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
+  assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
+  assert.ok(shell.includes('moreCategoryLinks=['));
   for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
-    assert.ok(shell.includes("['"+category+"'"),category+" must be included in More navigation");
+    assert.ok(shell.includes('["'+category+'"'),category+" must be included in More navigation");
   }
   assert.ok(shell.includes('...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories.');
   assert.match(shell,/fc-more-navigation/);
@@ -62,10 +62,10 @@ test('primary navigation follows category order and exposes the international hu
 
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"));
+  assert.ok(shell.includes('en:["About","Methodology","Privacy","Terms","Disclaimer","Legal & Compliance","Embed","Sitemap","Contact","Advertising"]'));
   assert.ok(shell.includes("'/sitemap.html'"), 'Shared footer must link to the complete sitemap.');
-  assert.ok(shell.includes("footerLabelSet.push('News')") && shell.includes("footerPaths.push('/news/')"), 'Shared footer must expose the News section.');
-  assert.ok(shell.includes("footerLabelSet.splice(2,0,'Editorial Policy')") && shell.includes("footerLabelSet.splice(8,0,'Developer Guide')") && shell.includes("footerPaths.splice(2,0,'/calculator/editorial-policy.html')") && shell.includes("footerPaths.splice(8,0,'/developers/')"), 'Shared footer must expose Editorial Policy and Developer Guide.');
+  assert.ok(shell.includes('footerLabelSet.push("News")') && shell.includes('footerPaths.push("/news/")'), 'Shared footer must expose the News section.');
+  assert.ok(shell.includes('footerLabelSet.splice(2,0,"Editorial Policy")') && shell.includes('footerLabelSet.splice(8,0,"Developer Guide")') && shell.includes('footerPaths.splice(2,0,"/calculator/editorial-policy.html")') && shell.includes('footerPaths.splice(8,0,"/developers/")'), 'Shared footer must expose Editorial Policy and Developer Guide.');
   const headerStart = shell.indexOf('h.innerHTML=');
   const headerEnd = shell.indexOf('const reservedHeader', headerStart);
   const headerMarkup = shell.slice(headerStart, headerEnd);
@@ -77,7 +77,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
   assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
-  assert.ok(shell.includes("if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash)"), 'The root page must respect a saved or browser-supported language preference by default.');
+  assert.ok(shell.includes('p==="/"&&currentLocale!=="en"&&location.replace(localeHome[currentLocale]+location.search+location.hash)'), 'The root page must respect a saved or browser-supported language preference by default.');
   assert.ok(!headerMarkup.includes('Sitemap'), 'Sitemap must not appear in the All Calculators dropdown.');
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector(\'#fc-primary-navigation\'))') && shell.includes('markCurrentNavigation(f.querySelector(\'.fc-global-footer-links\'))'), 'Only the current page item should be highlighted in each navigation region.');
   assert.ok(shell.includes('const activeHeader=h;'), 'Active state must target the mounted canonical header, not a replaced legacy node.');
@@ -120,8 +120,8 @@ test('header order places Login immediately before Language and keeps Sitemap on
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(headerMarkup.indexOf('navLink(links[6])') < headerMarkup.indexOf('languageControl'), 'Language must follow Login.');
   assert.ok(!headerMarkup.includes('/sitemap.html'), 'Header must not link to Sitemap.');
-  assert.ok(shell.includes("markCurrentNavigation(activeHeader.querySelector('#fc-primary-navigation'))"));
-  assert.ok(shell.includes("markCurrentNavigation(f.querySelector('.fc-global-footer-links'))"));
+  assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))'));
+  assert.ok(shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'));
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.ok(css.includes('.fc-global-footer-links a[aria-current="page"]'));
   assert.ok(css.includes('.fc-global-links>.fc-all-calculators-link'));
@@ -154,9 +154,9 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const homepageShell = fs.readFileSync(path.join(root, 'assets/homepage-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.match(shell, /const initialTheme=theme==='dark'\?'dark':'light'/);
+  assert.match(shell, /initialTheme=read\("fc-display-theme",""\)==="dark"\?"dark":"light"/);
   assert.match(homepageShell, /if\(currentTheme!=='dark'\)currentTheme='light'/);
-  assert.match(shell, /normalModeButton\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
+  assert.match(shell, /normalModeButton\.addEventListener\("click",\(\)=>applyTheme\("light"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
   assert.match(css, /html\[data-fc-theme="light"\]\{color-scheme:light\}/);
   assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
