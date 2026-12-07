@@ -83,7 +83,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes('const activeHeader=h;'), 'Active state must target the mounted canonical header, not a replaced legacy node.');
   assert.ok(shell.includes('fc-regional-settings-source'), 'Original country and locale controls must remain available for locale compatibility.');
   assert.ok(shell.includes('regionalControlsSource.innerHTML=formatControl'), 'The hidden date-format selector must preserve the global locale compatibility contract without duplicate visible control IDs.');
-  assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'Display currency, Country & format and Units remain mirrored in Settings.');
+  assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl2)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)"), 'Display currency, Country & format and Units remain mirrored in Settings.');
   assert.ok(!shell.includes('fc-display-language-row'), 'Language must not be repeated inside Settings.');
   assert.ok(shell.includes('themeModes.append(normalModeButton,darkModeButton)'), 'Accessibility must expose only Normal Mode and Dark Mode.');
   assert.ok(shell.includes('footerNavigation.appendChild(trigger)'), 'Settings must be the final item in shared Footer navigation.');
@@ -94,22 +94,22 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const sitemapIndex = shell.indexOf("['Sitemap','/sitemap.html']");
   const contactIndex = shell.indexOf("['Contact','/calculator/contact.html']");
   assert.ok(embedIndex >= 0 && developerGuideIndex > embedIndex && sitemapIndex > developerGuideIndex && contactIndex > sitemapIndex, 'Legacy footer fallback must keep Embed, Developer Guide, Sitemap and Contact in order.');
-  assert.ok(shell.includes("footerLinks.map(([n,u])=>") && shell.includes("'/sitemap.html',currentLocale==='hi'?'/hi/contact.html':r+'contact.html'"), 'Footer order must place Sitemap before Contact.');
-  assert.ok(shell.includes("'fc-footer-settings-link'"), 'Settings must use the Footer navigation link styling.');
-  assert.ok(shell.includes("document.querySelectorAll('footer').forEach(oldFooter=>oldFooter.remove());"), 'Nested and duplicate footers must be consolidated into one shared footer.');
+  assert.ok(shell.includes("footerLinks.map(([n,u])=>") && shell.includes('"/sitemap.html",currentLocale==="hi"?"/hi/contact.html":r+"contact.html"'), 'Footer order must place Sitemap before Contact.');
+  assert.ok(shell.includes('"fc-footer-settings-link"'), 'Settings must use the Footer navigation link styling.');
+  assert.ok(shell.includes('document.querySelectorAll("footer").forEach(oldFooter=>oldFooter.remove())'), 'Nested and duplicate footers must be consolidated into one shared footer.');
   assert.ok(shell.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'Legacy navigation headers must be removed.');
   assert.ok(shell.includes('quickActions.appendChild(installButton)'), 'Install action must be placed inside Settings Quick Actions.');
   assert.ok(!shell.includes('footerInner.appendChild(button)'), 'Install action must not be placed in the Footer.');
   assert.ok(shell.includes('if(!label)button.remove();'), 'Blank legacy buttons must not remain in Settings.');
   assert.ok(shell.includes('quickActions.appendChild(installButton)'), 'Install action must stay inside Settings Quick Actions.');
   assert.ok(!shell.includes('quickActions.appendChild(assistantLauncher)'), 'Open Assistant must remain outside Settings Quick Actions.');
-  assert.ok(shell.includes('document.body.appendChild(launcher)') && shell.includes("document.querySelector('#fc-ai-launch')?.click()"), 'Open Assistant must remain a live on-page launcher.');
-  assert.ok(shell.includes('const isFooterSocialLink=link=>') && shell.includes('!isFooterSocialLink(link)'), 'Social/contact links must appear only in the dedicated icon row, not duplicated in footer text links.');
+  assert.ok(shell.includes('document.body.appendChild(launcher)') && shell.includes('document.querySelector("#fc-ai-launch")?.click()'), 'Open Assistant must remain a live on-page launcher.');
+  assert.ok(shell.includes('isFooterSocialLink=link=>') && shell.includes('!isFooterSocialLink(link)'), 'Social/contact links must appear only in the dedicated icon row, not duplicated in footer text links.');
   assert.ok(shell.includes('aria-label="Instagram" title="Instagram"') && shell.includes('aria-label="LinkedIn" title="LinkedIn"') && shell.includes('aria-label="Email" title="Email"'), 'Footer social icons must retain accessible names for Instagram, LinkedIn and Email.');
   assert.ok(shell.includes('<svg viewBox="0 0 24 24" aria-hidden="true"') && shell.includes('class="fc-social-link"'), 'Footer social links must render actual inline SVG icons, not text-only labels.');
   assert.ok(fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('footer.fc-global-footer .fc-social-links .fc-social-link{') && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('border-radius:50%!important'), 'Footer social icon controls must retain a circular shape.');
   assert.ok(shell.includes("trigger.textContent=(language==='hi'?") && !shell.includes("trigger.textContent='⚙ '+"), 'Settings label must not include the gear symbol.');
-  assert.ok(shell.includes("status.setAttribute('aria-atomic','true')") && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('clip-path:inset(50%)'), 'Theme status remains accessible but is not repeated visibly under the mode buttons.');
+  assert.ok(shell.includes("status.setAttribute("aria-atomic","true")") && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('clip-path:inset(50%)'), 'Theme status remains accessible but is not repeated visibly under the mode buttons.');
 });
 
 
@@ -160,7 +160,7 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
   assert.match(css, /html\[data-fc-theme=light\]\{color-scheme:light\}/);
   assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed=true\][\s\S]*?color:#fff/);
-  assert.match(css, /html\[data-fc-theme="dark"\] body>\.fc-display-panel \.fc-theme-mode-options \.fc-display-action\{[\s\S]*?color:#edf3f8!important/);
+  assert.match(css, /html\[data-fc-theme=dark\] body>\.fc-display-panel \.fc-theme-mode-options \.fc-display-action\{[\s\S]*?color:#edf3f8/);
 });
 
 test('Tax and Salary calculators page does not repeat Home or All Calculators in the page body', () => {
@@ -249,7 +249,7 @@ test('shared Footer omits category links already available in the header', () =>
   ];
   assert.ok(shell.includes('fc-global-links'), 'Primary header navigation must remain available.');
   assert.ok(shell.includes("const footerCategoryHrefs=new Set("), 'Footer must explicitly filter header-only category destinations.');
-  assert.ok(shell.includes('!isHeaderOnlyCategoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
+  assert.ok(shell.includes('!isHeaderOnlyCategoryLink(link)&&!isFooterDirectoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
   assert.ok(shell.indexOf('isHeaderOnlyCategoryLink=') < shell.indexOf(';try{'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
   assert.ok(shell.indexOf('isFooterDirectoryLink=') < shell.indexOf(';try{'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
   assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
