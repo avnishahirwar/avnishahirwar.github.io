@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,7 +44,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  document.querySelectorAll("[data-hi]").forEach(function(el){
    el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
  localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+(function(){(function(){if(localStorage.getItem("fc_lang")!=="hi"){document.querySelectorAll("[data-hi]").forEach(function(el){el.textContent=el.getAttribute("data-en");});document.documentElement.lang="en";var b=document.getElementById("langToggle");if(b)b.textContent="हिं";}})();})();
 </script>
 <script>function run(){var hx=document.getElementById("hex").value.trim(),c=FC.hexToRgb(hx);
 if(!c){var p=document.getElementById("rgb").value.split(",").map(Number);if(p.length===3&&p.every(n=>n>=0&&n<=255))c={r:p[0],g:p[1],b:p[2]};else{document.getElementById("res").textContent="⚠ सही HEX (#0b6ef5) या RGB (11,110,245) भरें";return;}}
