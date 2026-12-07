@@ -10,7 +10,7 @@
   }
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var INR = function (n) { return '₹' + Number(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+  var INR = function (n) { return '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 2, minimumFractionDigits: 0}); };
   var NUM = function (n, d) { return Number(n).toLocaleString('en-IN', {maximumFractionDigits: d == null ? 2 : d}); };
   var PCT = function (n) { return NUM(n, 2) + '%'; };
   var bad = function (m) { return {error: m}; };
