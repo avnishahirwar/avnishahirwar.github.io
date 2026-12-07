@@ -275,7 +275,7 @@ test('shared Header More menu includes all requested subject category destinatio
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -285,9 +285,9 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
   assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
-  assert.ok(shell.includes('mirrorSiteControl(currencyControl)'));
-  assert.ok(shell.includes('mirrorSiteControl(countryFormatLabel,regionalSettingsControls)'));
-  assert.ok(shell.includes('mirrorSiteControl(unitControl,regionalSettingsControls)'));
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'));
+  assert.ok(shell.includes('countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)'));
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'));
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -2501,18 +2501,18 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
   assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\)\s+minmax\(0,\s*1\.15fr\)/);
 
-  const mobileMediaRule = cssRuleBody(styles, '@media(max-width:620px)');
+  const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields>.field,');
   assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /\.fc-fields > \.fc-field/);
-  assert.match(styles, /\.mc-fields > \.mc-field/);
-  assert.match(styles, /\.mortgage-tool-fields > \.mortgage-tool-field/);
+  assert.match(styles, /\.fields\s*>\s*\.field\s+input:not\(\[type=range\]\):not\(\[type=checkbox\]\):not\(\[type=radio\]\)/);
+  assert.match(styles, /form#gst-live-form\s*>\s*label\s+input:not\(\[type=checkbox\]\):not\(\[type=radio\]\)/);
+  assert.match(styles, /\.fc-fields\s*>\s*\.fc-field/);
+  assert.match(styles, /\.mc-fields\s*>\s*\.mc-field/);
+  assert.match(styles, /\.mortgage-tool-fields\s*>\s*\.mortgage-tool-field/);
   assert.match(styles, /form#gst-live-form/);
   assert.match(styles, /#live-page-calculator \.fc-result-chart/);
-  assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5 !important/);
+  assert.match(styles, /html\[data-fc-theme=dark\] main \.mortgage-tool-fields\s+small[\s\S]*color:\s*#bdc9d5!important/);
 });
 
 
