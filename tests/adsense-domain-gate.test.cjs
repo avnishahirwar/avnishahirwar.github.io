@@ -13,7 +13,9 @@ assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
-assert.match(shellSource, /if\s*\(!main\)\s*return false/, 'the site-shell gate also fails closed when main is absent');
+assert.match(shellSource, /isProductionAdHost=String\(window\.location\.hostname\|\|\"\"\)\.toLowerCase\(\)===\"friendlycalculator\.in\"/, 'the shared shell restricts AdSense to the canonical production hostname');
+assert.match(shellSource, /const main=document\.querySelector\(\"main\"\);return main\?/, 'the shared shell requires a main content region');
+assert.ok(shellSource.includes(':!1})()&&!document.querySelector'), 'the shared shell fails closed when main content is missing');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
   const inserted = [];
