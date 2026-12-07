@@ -1,0 +1,30 @@
+name: Finance calculator guide accuracy
+on:
+  pull_request:
+    paths:
+      - 'calculators/income-tax-calculator.html'
+      - 'calculators/loan-emi-calculator.html'
+      - 'assets/income-tax-calculator.js'
+      - 'assets/loan-emi-calculator.js'
+      - 'tests/finance-guide-accuracy.test.cjs'
+      - '.github/workflows/finance-guide-accuracy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'calculators/income-tax-calculator.html'
+      - 'calculators/loan-emi-calculator.html'
+      - 'assets/income-tax-calculator.js'
+      - 'assets/loan-emi-calculator.js'
+      - 'tests/finance-guide-accuracy.test.cjs'
+      - '.github/workflows/finance-guide-accuracy.yml'
+permissions:
+  contents: read
+jobs:
+  check-guide-accuracy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/finance-guide-accuracy.test.cjs
