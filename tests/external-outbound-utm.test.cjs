@@ -11,7 +11,7 @@ const start = source.indexOf(marker);
 // Keep the actual production-host guard and complete minified UTM IIFE in the test.
 const guard = 'if(isProductionAnalyticsHost){';
 const guardStart = source.lastIndexOf(guard, start);
-const boundary = ',(()=>{\\"use strict\\";if(window.__fcFix';
+const boundary = ',(()=>{"use strict";if(window.__fcFix';
 const end = source.indexOf(boundary, start);
 assert.notEqual(start, -1, 'shared site shell must contain the outbound UTM implementation');
 assert.notEqual(guardStart, -1, 'outbound UTM implementation must retain its production-host guard');
