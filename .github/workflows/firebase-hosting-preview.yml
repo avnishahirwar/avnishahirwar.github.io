@@ -1,10 +1,8 @@
 name: Firebase Hosting Preview
 
+# Firebase preview is manual-only; GitHub Pages remains the production host.
 on:
-  pull_request:
-    branches:
-      - main
-    types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: read

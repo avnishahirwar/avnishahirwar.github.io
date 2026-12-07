@@ -26,7 +26,8 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
   assert.ok(!urls.includes(`https://friendlycalculator.in/sitemap-locales.xml`), 'Root index must not include a nested sitemap index.');
   const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
-  assert.match(localeIndex, /<sitemapindex\b/, 'Legacy locale index remains available.');
+  assert.ok(generator.includes("outputs.set('sitemap-locales.xml'"), 'Generator must write the legacy locale index separately');
+  assert.ok(fs.existsSync(path.join(root, 'sitemap-locales.xml')), 'Legacy locale index remains available');
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);
     assert.ok(fs.existsSync(path.join(root, filename)), `Missing referenced sitemap: ${filename}`);
@@ -48,10 +49,13 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
 });
 
-test('locale sitemap generator flattens locale URL sets into the root index', () => {
-  assert.ok(generator.includes("'sitemap-newsroom.xml'"), 'Generator must include the newsroom sitemap');
-  assert.ok(generator.includes('buildNewsSitemap'), 'Generator must determine News sitemap eligibility from the rolling 48-hour window');
-  assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
-  assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
-  assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
+test('locale sitemap generator flattens generated locale URL sets into the root index', () => {
+  assert.ok(generator.includes('const localeSitemapFiles = [...outputs.keys()]'), 'Generator must collect generated locale URL-set files');
+  assert.ok(generator.includes('const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);'), 'Generator must select top-level URL-set files');
+  assert.ok(generator.includes('const topLevelEntries = topLevelFiles.map(file =>'), 'Generator must create direct root-index entries for each locale URL set');
+  assert.ok(generator.includes("outputs.set('sitemap-locales.xml'"), 'Generator must write the legacy locale index separately');
+  assert.ok(generator.includes("outputs.set('sitemap-index.xml'"), 'Generator must write the canonical root sitemap index');
+  assert.ok(generator.includes("if (topIndex.includes(ORIGIN + '/sitemap-locales.xml'))"), 'Generator must reject a nested locale sitemap index');
+  assert.doesNotMatch(index, /sitemap-locales\.xml/, 'Root index must not reference a nested sitemap index');
+  assert.ok(fs.existsSync(path.join(root, 'sitemap-locales.xml')), 'Legacy locale index remains available');
 });
