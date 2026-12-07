@@ -15,8 +15,8 @@ const end = source.indexOf(boundary, start);
 assert.notEqual(start, -1, 'shared site shell must contain the outbound UTM implementation');
 assert.ok(end > start, 'outbound UTM implementation must end before the next shell module');
 const block = source.slice(start, end);
-assert.ok(block.endsWith('}}'), 'minified outbound UTM block must retain its guard and IIFE closures');
-const trackingScript = 'if(isProductionAnalyticsHost){' + block.slice(0, -1);
+assert.ok(block.endsWith('}})()'), 'minified outbound UTM block must close its production guard and shell IIFE');
+const trackingScript = '(()=>{const isProductionAnalyticsHost=true;if(isProductionAnalyticsHost){' + block;
 
 class FakeAnchor {
   constructor(href, options = {}) {
