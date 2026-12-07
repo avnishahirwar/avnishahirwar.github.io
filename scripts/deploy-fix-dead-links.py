@@ -7,11 +7,15 @@ runs on the staged _site folder (never on the repository sources) and:
 
   1. points a dead /<locale>/... link at the same page without the locale
      prefix when that page is published;
-  2. removes hreflang alternates whose target is not published;
-  3. removes sitemap <url> entries whose file is not published.
+  2. resolves exact _redirects aliases to published local targets, because
+     GitHub Pages does not apply Netlify redirect rules;
+  3. removes hreflang alternates whose target is not published;
+  4. removes sitemap <url> entries whose file is not published;
+  5. creates noindex static redirect fallbacks for missing exact aliases.
 
 Usage: python3 scripts/deploy-fix-dead-links.py _site
 """
+import html
 import os
 import re
 import sys
@@ -25,19 +29,22 @@ for d, _, fs in os.walk(root):
     for f in fs:
         published.add(f if rel == "." else rel + "/" + f)
 
-redirects = set()
+redirects = {}
 rp = os.path.join(root, "_redirects")
 if os.path.exists(rp):
-    for line in open(rp, encoding="utf-8", errors="replace"):
-        parts = line.split()
-        if len(parts) >= 2 and parts[0].startswith("/") and ":" not in parts[0] and "*" not in parts[0]:
-            redirects.add(parts[0].rstrip("/"))
+    with open(rp, encoding="utf-8", errors="replace") as rules:
+        for line in rules:
+            parts = line.split()
+            if len(parts) >= 2 and all(
+                value.startswith("/") and not value.startswith("//")
+                and not any(char in value for char in ":*?#")
+                for value in parts[:2]
+            ):
+                redirects[parts[0]] = parts[1]
 
 
 def exists(path):
     path = path.split("#")[0].split("?")[0]
-    if path.rstrip("/") in redirects:
-        return True
     p = path.lstrip("/")
     if p == "" or p.endswith("/"):
         return (p + "index.html") in published
@@ -64,6 +71,12 @@ def fix_href(m):
     path = m.group(4)
     if path.startswith("//") or exists(path):
         return m.group(0)
+    path_only = path.split("#", 1)[0].split("?", 1)[0]
+    suffix = path[len(path_only):]
+    destination = redirects.get(path_only)
+    if destination and exists(destination):
+        stats["links"] += 1
+        return m.group(1) + m.group(2) + (m.group(3) or "") + destination + suffix + m.group(2)
     lm = LOCALE.match(path)
     if lm and exists("/" + lm.group(2)):
         stats["links"] += 1
@@ -98,5 +111,35 @@ for rel in sorted(published):
         with open(full, "w", encoding="utf-8") as fh:
             fh.write(out)
 
+fallbacks = 0
+for source, destination in redirects.items():
+    if exists(source) or not exists(destination):
+        continue
+    if not re.fullmatch(r"/[A-Za-z0-9._/-]+", source) or any(
+        segment in (".", "..") for segment in source.split("/")
+    ):
+        continue
+    relative = source.lstrip("/")
+    if not relative.endswith(".html"):
+        relative = relative.rstrip("/") + "/index.html"
+    filename = os.path.join(root, relative)
+    if os.path.exists(filename):
+        continue
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
+    target = html.escape(destination, quote=True)
+    canonical = html.escape(ORIGIN + destination, quote=True)
+    with open(filename, "w", encoding="utf-8") as page:
+        page.write(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="{canonical}">'
+            f'<meta http-equiv="refresh" content="0;url={target}">'
+            '<title>Page moved | Friendly Calculator</title></head>'
+            f'<body><p>This page has moved. <a href="{target}">Continue to the new page</a>.</p></body></html>'
+        )
+    published.add(relative)
+    fallbacks += 1
+
 print("Dead-link repair: %(links)d links repointed, %(hreflang)d hreflang alternates removed, "
       "%(sitemap)d sitemap entries removed, %(files)d files changed" % stats)
+print(f"Created {fallbacks} static redirect fallbacks for GitHub Pages")
