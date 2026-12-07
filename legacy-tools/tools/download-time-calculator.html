@@ -43,7 +43,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
 (function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
 <script>function run(){var s=parseFloat(document.getElementById("size").value)||0,su=document.getElementById("su").value;
-var sp=parseFloat(document.getElementById("speed").value)||0,spu=document.getElementById("spu").value;
+var sp=parseFloat(document.getElementById("sp").value)||0,spu=document.getElementById("spu").value;
 var MB=s*(su==="GB"?1024:1);var MBps=spu==="mbps"?sp/8:sp;
 if(MBps<=0){document.getElementById("res").innerHTML="⚠ स्पीड भरें";return;}
 var sec=MB/MBps,h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=Math.round(sec%60);
