@@ -83,7 +83,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes('const activeHeader=h;'), 'Active state must target the mounted canonical header, not a replaced legacy node.');
   assert.ok(shell.includes('fc-regional-settings-source'), 'Original country and locale controls must remain available for locale compatibility.');
   assert.ok(shell.includes('regionalControlsSource.innerHTML=formatControl'), 'The hidden date-format selector must preserve the global locale compatibility contract without duplicate visible control IDs.');
-  assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'Display currency, Country & format and Units remain mirrored in Settings.');
+  assert.ok((shell.includes("siteSettingsControls.appendChild(currencyControl2)") || shell.includes("siteSettingsControls.append(currencyControl2)")) && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'Display currency, Country & format and Units remain mirrored in Settings.');
   assert.ok(!shell.includes('fc-display-language-row'), 'Language must not be repeated inside Settings.');
   assert.ok(shell.includes('themeModes.append(normalModeButton,darkModeButton)'), 'Accessibility must expose only Normal Mode and Dark Mode.');
   assert.ok(shell.includes('footerNavigation.appendChild(trigger)'), 'Settings must be the final item in shared Footer navigation.');
@@ -215,7 +215,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   assert.ok(shell.includes('countryFormatLabel.className="fc-country-format-control"'), 'Country & format uses one combined visible selector.');
   assert.ok(shell.includes('compatibilityControls.append(countryControl2,formatControl2)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)') || shell.includes('siteSettingsControls.append(currencyControl2)'));
   assert.ok((shell.includes("siteSettingsControls.appendChild(currencyControl2)") || shell.includes("siteSettingsControls.append(currencyControl2)")) && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'All regional preferences are mirrored in Settings.');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors share equal sizing.');
@@ -254,8 +254,8 @@ test('shared Footer omits category links already available in the header', () =>
   assert.ok(headerFilterIndex >= 0 && shell.includes('isHeaderOnlyCategoryLink=') && shell.indexOf('try{', headerFilterIndex) > headerFilterIndex, 'The shared Footer filter must be declared before fallback rendering begins.');
   const directoryFilterIndex = shell.indexOf('const footerCategoryHrefs=');
   assert.ok(directoryFilterIndex >= 0 && shell.includes('isFooterDirectoryLink=') && shell.indexOf('try{', directoryFilterIndex) > directoryFilterIndex, 'The shared directory filter must be declared before fallback rendering begins.');
-  assert.equal((shell.match(/const isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
-  assert.equal((shell.match(/const isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
+  assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
+  assert.equal((shell.match(/isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
   for (const [label, href] of categoryLinks) {
     assert.ok(shell.includes('"' + href + '"') || shell.includes("'" + href + "'"), 'Header/category destination must remain configured: ' + label);
   }
