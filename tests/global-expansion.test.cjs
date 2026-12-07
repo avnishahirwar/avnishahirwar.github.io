@@ -178,7 +178,7 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   const headerEnd = shell.indexOf('const reservedHeader', headerStart);
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(shell.includes('class="fc-all-calculators-link"'));
-  assert.match(shell,/\[nav\.all,r\+'site-directory\.html'\]/);
+  assert.ok(shell.includes('[nav.all,r+"site-directory.html"]'));
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
   assert.ok(headerMarkup.includes('fc-more-navigation'), 'Secondary links use a separate More disclosure.');
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
