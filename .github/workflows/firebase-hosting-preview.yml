@@ -1,10 +1,8 @@
 name: Firebase Hosting Preview
 
+# Firebase previews are manual-only while the free Hosting storage quota is exhausted.
 on:
-  pull_request:
-    branches:
-      - main
-    types: [opened, synchronize, reopened]
+  workflow_dispatch:
 
 permissions:
   contents: read
