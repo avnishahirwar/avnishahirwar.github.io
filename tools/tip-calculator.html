@@ -10,7 +10,7 @@
 <meta property="og:title" content="टिप कैलकुलेटर">
 <meta property="og:description" content="रेस्टोरेंट बिल और टिप % — कुल राशि और प्रति व्यक्ति हिस्सा।">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
+<link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "टिप कैलकुलेटर", "description": "रेस्टोरेंट बिल और टिप % — कुल राशि और प्रति व्यक्ति हिस्सा।", "url": "https://friendlycalculator.in/tools/tip-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
 
 <meta property="og:site_name" content="Friendly Calculator">
@@ -24,7 +24,14 @@
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
 </head>
 <body>
-<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/extension/">Browser extension</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/free-tools/">Free tech</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
 <main>
 <h1 data-hi="टिप कैलकुलेटर" data-en="Tip Calculator">टिप कैलकुलेटर</h1>
 <p class="lede" data-hi="रेस्टोरेंट बिल और टिप % — कुल राशि और प्रति व्यक्ति हिस्सा।" data-en="Restaurant bill and tip % to total and per-person share.">रेस्टोरेंट बिल और टिप % — कुल राशि और प्रति व्यक्ति हिस्सा।</p>
@@ -43,12 +50,11 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  document.querySelectorAll("[data-hi]").forEach(function(el){
    el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
  localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")!=="hi")toggleLang();})();
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
 <script>function run(){var o=FC.tip(parseFloat(document.getElementById("bill").value)||0,
 parseFloat(document.getElementById("tp").value)||0,Math.max(1,parseFloat(document.getElementById("ppl").value)));
 document.getElementById("res").innerHTML='<span class="big">₹'+o.total.toFixed(0)+'</span>'
 +'<table><tr><td>टिप</td><td>₹'+o.tip.toFixed(0)+'</td></tr><tr><td>प्रति व्यक्ति</td><td>₹'+o.perPerson.toFixed(0)+'</td></tr></table>';}</script>
-<script defer src="/assets/site-shell.js?v=20261205-locale-sticky-v1"></script>
 </body>
 </html>
