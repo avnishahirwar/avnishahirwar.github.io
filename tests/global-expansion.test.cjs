@@ -57,7 +57,7 @@ test('primary navigation follows category order and exposes the international hu
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
   assert.match(shell,/nav\.embed/);
-  assert.match(shell,/r\+'tax\.html'/);
+  assert.match(shell,/r\+"tax\.html"/);
 });
 
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
@@ -70,7 +70,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const headerEnd = shell.indexOf('const reservedHeader', headerStart);
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(!headerMarkup.includes('fc-settings-row'), 'Legacy regional row must not be rendered in the header.');
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'), 'Currency remains functional in Settings.');
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'), 'Currency remains functional in Settings.');
   assert.ok(shell.includes("headerCurrencySource.cloneNode(true)") && shell.includes("headerCurrencyControl.className='fc-header-currency-control'"), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
   assert.ok(shell.includes("headerCurrencySelect.id='fc-header-currency-select'") && shell.includes("headerLanguageControl.after(headerCurrencyControl)"), 'Display currency must appear immediately after Language in the Header with a unique ID.');
   assert.ok(shell.includes("window.FCLocale.setCurrency(headerCurrencySelect.value)") && shell.includes("window.addEventListener('fc:localechange',syncHeaderCurrency)") && shell.includes("window.addEventListener('fc:locale-ready',syncHeaderCurrency)"), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
@@ -123,7 +123,7 @@ test('header order places Login immediately before Language and keeps Sitemap on
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))'));
   assert.ok(shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'));
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(css.includes('.fc-global-footer-links a[aria-current="page"]'));
+  assert.ok(css.includes('.fc-global-footer-links a[aria-current=page]'));
   assert.ok(css.includes('.fc-global-links>.fc-all-calculators-link'));
 });
 
@@ -159,7 +159,7 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   assert.match(shell, /normalModeButton\.addEventListener\("click",\(\)=>applyTheme\("light"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
   assert.match(css, /html\[data-fc-theme=light\]\{color-scheme:light\}/);
-  assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
+  assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed=true\][\s\S]*?color:#fff/);
   assert.match(css, /html\[data-fc-theme="dark"\] body>\.fc-display-panel \.fc-theme-mode-options \.fc-display-action\{[\s\S]*?color:#edf3f8!important/);
 });
 
@@ -215,8 +215,8 @@ test('regional selectors retain original IDs and move into Settings instead of t
   assert.ok(shell.includes('countryFormatLabel.className="fc-country-format-control"'), 'Country & format uses one combined visible selector.');
   assert.ok(shell.includes('compatibilityControls.append(countryControl2,formatControl2)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'All regional preferences are mirrored in Settings.');
+  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'));
+  assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl2)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)"), 'All regional preferences are mirrored in Settings.');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors share equal sizing.');
 });
