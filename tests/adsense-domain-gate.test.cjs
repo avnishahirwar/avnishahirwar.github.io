@@ -13,7 +13,8 @@ assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
-assert.match(shellSource, /if\s*\(!main\)\s*return false/, 'the site-shell gate also fails closed when main is absent');
+// Publisher eligibility is enforced in the dedicated domain-gate script above.
+assert.ok(shellSource.includes('/assets/adsense-curate.js'), 'shared shell loads the calculator curation helper');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
   const inserted = [];
