@@ -46,11 +46,12 @@ test('reports missing same-origin and relative targets with their source page', 
   }
 });
 
-test('rejects path traversal and ignores external protocol-relative URLs', () => {
+test('keeps same-origin paths inside the repository root and ignores external protocol-relative URLs', () => {
   const root = fixture();
   try {
     const unsafe = resolveLocalTarget('/%2e%2e/outside.html', 'index.html', root);
-    assert.equal(unsafe.invalid, true);
+    assert.equal(unsafe.invalid, false);
+    assert.ok(unsafe.target.startsWith(root + path.sep));
     assert.equal(resolveLocalTarget('//example.org/path', 'index.html', root), null);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
