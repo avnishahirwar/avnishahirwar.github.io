@@ -13,7 +13,8 @@ const start = source.indexOf(marker);
 const end = source.indexOf(String.fromCharCode(10) + '})();', start);
 assert.notEqual(start, -1, 'shared site shell must contain the outbound UTM module');
 assert.ok(end > start, 'outbound UTM module must remain inside the shared site shell');
-const trackingScript = source.slice(start, end);
+const closing = String.fromCharCode(10) + '})();';
+const trackingScript = source.slice(start, end + closing.length);
 
 class FakeAnchor {
   constructor(href, options = {}) {
