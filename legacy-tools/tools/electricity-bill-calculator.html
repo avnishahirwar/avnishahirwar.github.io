@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>बिजली बिल कैलकुलेटर (स्लैब सहित)</title>
+<meta name="description" content="महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।">
+<meta name="keywords" content="electricity bill calculator units india slab">
+<link rel="canonical" href="https://friendlycalculator.in/tools/electricity-bill-calculator.html">
+<meta property="og:title" content="बिजली बिल कैलकुलेटर (स्लैब सहित)">
+<meta property="og:description" content="महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "बिजली बिल कैलकुलेटर", "description": "महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।", "url": "https://friendlycalculator.in/tools/बिजली-बिल-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="बिजली बिल कैलकुलेटर (स्लैब सहित)" data-en="Electricity Bill Calculator (Slab-wise)">बिजली बिल कैलकुलेटर (स्लैब सहित)</h1>
+<p class="lede" data-hi="महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।" data-en="Enter monthly units for an estimated bill on common Indian slab rates.">महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।</p>
+<div class="field"><label for="units">मासिक यूनिट (kWh)</label><input id="units" type="number" value="250" min="0" step="any" placeholder=""></div><div class="field"><label for="fixed">फिक्स्ड चार्ज (₹/माह)</label><input id="fixed" type="number" value="90" min="0" step="any" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){var o=FC.electricityBill(parseFloat(document.getElementById("units").value)||0,
+[[100,4.5],[200,6],[Infinity,7.5]],parseFloat(document.getElementById("fixed").value)||0);
+var rows=o.rows.map(r=>'<tr><td>'+r[0]+'</td><td>₹'+r[1].toFixed(0)+'</td></tr>').join("");
+document.getElementById("res").innerHTML='<span class="big">₹'+o.total.toFixed(0)+'</span>'
++'<table>'+rows+'<tr><td>फिक्स्ड चार्ज</td><td>₹'+o.fixed+'</td></tr></table>'
++'<p class="note">दरें राज्य अनुसार भिन्न होती हैं — यह औसत अनुमान है, अपने बोर्ड का टैरिफ देखें।</p>';}</script>
+</body>
+</html>

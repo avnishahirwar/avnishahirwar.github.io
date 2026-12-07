@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP कैलकुलेटर (Step-up सहित)</title>
+<meta name="description" content="मासिक SIP राशि, दर, अवधि और सालाना step-up भरें — अनुमानित रिटर्न देखें।">
+<meta name="keywords" content="sip calculator, step up sip">
+<link rel="canonical" href="https://friendlycalculator.in/tools/sip-calculator.html">
+<meta property="og:title" content="SIP कैलकुलेटर (Step-up सहित)">
+<meta property="og:description" content="मासिक SIP राशि, दर, अवधि और सालाना step-up भरें — अनुमानित रिटर्न देखें।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SIP कैलकुलेटर", "description": "मासिक SIP राशि, दर, अवधि और सालाना step-up भरें — अनुमानित रिटर्न देखें।", "url": "https://friendlycalculator.in/tools/sip-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="SIP कैलकुलेटर (Step-up सहित)" data-en="SIP Calculator (with Step-up)">SIP कैलकुलेटर (Step-up सहित)</h1>
+<p class="lede" data-hi="मासिक SIP राशि, दर, अवधि और सालाना step-up भरें — अनुमानित रिटर्न देखें।" data-en="Monthly SIP, rate, years and annual step-up for projected returns.">मासिक SIP राशि, दर, अवधि और सालाना step-up भरें — अनुमानित रिटर्न देखें।</p>
+<div class="field"><label for="m">मासिक राशि (₹)</label><input id="m" type="number" value="5000" min="0" step="any" placeholder=""></div><div class="field"><label for="r">अपेक्षित सालाना रिटर्न (%)</label><input id="r" type="number" value="12" min="0" step="0.1" placeholder=""></div><div class="field"><label for="y">अवधि (साल)</label><input id="y" type="number" value="15" min="0" step="any" placeholder=""></div><div class="field"><label for="s">सालाना Step-up (%)</label><input id="s" type="number" value="0" min="0" step="1" placeholder="0 = साधारण SIP"></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){
+var o=FC.sipFV(parseFloat(document.getElementById("m").value)||0,parseFloat(document.getElementById("r").value)||0,parseFloat(document.getElementById("y").value)||0,parseFloat(document.getElementById("s").value)||0);
+document.getElementById("res").innerHTML='<span class="big">₹'+o.fv.toLocaleString('en-IN',{maximumFractionDigits:0})+'</span>'
++'<table><tr><td>कुल निवेश</td><td>₹'+o.invested.toLocaleString('en-IN',{maximumFractionDigits:0})+'</td></tr>'
++'<tr><td>अनुमानित लाभ</td><td>₹'+(o.fv-o.invested).toLocaleString('en-IN',{maximumFractionDigits:0})+'</td></tr></table>';}</script>
+</body>
+</html>
