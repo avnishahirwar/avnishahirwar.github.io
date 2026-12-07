@@ -15,7 +15,7 @@ function publishedCalculatorEntries() {
   const entries = new Map();
   for (const item of [...index, ...additions]) {
     const url = String(item.url || '');
-    if (!/^\\/(?:calculators|international)\\/[^/?#]+\\.html$/.test(url)) continue;
+    if (!/^\/(?:calculators|international)\/[^/?#]+\.html$/.test(url)) continue;
     const absolute = path.resolve(ROOT, url.slice(1));
     if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
     const html = fs.readFileSync(absolute, 'utf8');
