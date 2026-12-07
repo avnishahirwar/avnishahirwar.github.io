@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>बाइनरी/हेक्स/डेसिमल कन्वर्टर</title>
+<meta name="description" content="कंप्यूटर साइंस और कोडिंग इंटरव्यू के लिए संख्याओं को बाइनरी, हेक्स और डेसिमल में बदलें।">
+<meta name="keywords" content="binary hex decimal converter">
+<link rel="canonical" href="https://friendlycalculator.in/tools/binary-converter.html">
+<meta property="og:title" content="बाइनरी/हेक्स/डेसिमल कन्वर्टर">
+<meta property="og:description" content="कंप्यूटर साइंस और कोडिंग इंटरव्यू के लिए संख्याओं को बाइनरी, हेक्स और डेसिमल में बदलें।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "बाइनरी/हेक्स/डेसिमल कन्वर्टर", "description": "कंप्यूटर साइंस और कोडिंग इंटरव्यू के लिए संख्याओं को बाइनरी, हेक्स और डेसिमल में बदलें।", "url": "https://friendlycalculator.in/tools/बाइनरी/हेक्स/डेसिमल-कन्वर्टर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="बाइनरी/हेक्स/डेसिमल कन्वर्टर" data-en="Binary/Hex/Decimal Converter">बाइनरी/हेक्स/डेसिमल कन्वर्टर</h1>
+<p class="lede" data-hi="कंप्यूटर साइंस और कोडिंग इंटरव्यू के लिए संख्याओं को बाइनरी, हेक्स और डेसिमल में बदलें।" data-en="Convert numbers between binary, hex and decimal for CS and coding interviews.">कंप्यूटर साइंस और कोडिंग इंटरव्यू के लिए संख्याओं को बाइनरी, हेक्स और डेसिमल में बदलें।</p>
+<div class="field"><label for="num">संख्या</label><input id="num" type="text" value="255"></div><div class="field"><label for="base">यह इनपुट क्या है</label><select id="base"><option value="10">Decimal</option><option value="2">Binary</option><option value="16">Hex</option></select></div><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function go(){var v=document.getElementById("num").value.trim(),b=+document.getElementById("base").value;
+var n=parseInt(v,b);if(isNaN(n)){document.getElementById("res").textContent="⚠ सही संख्या भरें";return;}
+document.getElementById("res").innerHTML='<table><tr><td>Decimal</td><td class="mono">'+n+'</td></tr>'
++'<tr><td>Binary</td><td class="mono">'+n.toString(2)+'</td></tr>'
++'<tr><td>Hex</td><td class="mono">'+n.toString(16).toUpperCase()+'</td></tr>'
++'<tr><td>Octal</td><td class="mono">'+n.toString(8)+'</td></tr></table>';}
+document.getElementById("num").addEventListener("input",go);
+document.getElementById("base").addEventListener("change",go);go();</script>
+</body>
+</html>
