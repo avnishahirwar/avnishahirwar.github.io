@@ -58,11 +58,15 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
 });
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname) {
+  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
     const inserted = [];
     const document = {
-      documentElement: { dataset: { fcEnableAutoAds: 'true' } },
-      querySelector: () => null,
+      documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
+      querySelector: selector => {
+        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
+        if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        return null;
+      },
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
@@ -78,6 +82,9 @@ test('AdSense publisher script loads only on the canonical production hostname',
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }
+  for (const options of [{ enabled: false }, { words: 399 }, { noindex: true }, { hasMain: false }]) {
+    assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages must not load publisher ads');
+  }
 });
 test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
   const excluded = ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html'];
@@ -89,7 +96,7 @@ test('AdSense auto ads are excluded from navigation, contact and interactive cal
 });
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /\['\/assets\/page-calculators\.js','\/assets\/income-tax-calculator\.js'\]/);
+  assert.match(shell, /\[(?:['"])\/assets\/page-calculators\.js(?:['"]),\s*(?:['"])\/assets\/income-tax-calculator\.js(?:['"])\]\.some\(bundle=>\(s\.src\|\|(?:['"])(?:['"])\)\.includes\(bundle\)\)/);
 });
 
 test('Income Tax calculator loads its focused calculator bundle instead of the full catalogue bundle', () => {
