@@ -108,8 +108,8 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   assert.ok(shell.includes('aria-label="Instagram" title="Instagram"') && shell.includes('aria-label="LinkedIn" title="LinkedIn"') && shell.includes('aria-label="Email" title="Email"'), 'Footer social icons must retain accessible names for Instagram, LinkedIn and Email.');
   assert.ok(shell.includes('<svg viewBox="0 0 24 24" aria-hidden="true"') && shell.includes('class="fc-social-link"'), 'Footer social links must render actual inline SVG icons, not text-only labels.');
   assert.ok(fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('footer.fc-global-footer .fc-social-links .fc-social-link{') && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('border-radius:50%!important'), 'Footer social icon controls must retain a circular shape.');
-  assert.ok(shell.includes("trigger.textContent=(language==='hi'?") && !shell.includes("trigger.textContent='⚙ '+"), 'Settings label must not include the gear symbol.');
-  assert.ok(shell.includes("status.setAttribute('aria-atomic','true')") && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('clip-path:inset(50%)'), 'Theme status remains accessible but is not repeated visibly under the mode buttons.');
+  assert.ok(shell.includes('trigger.textContent=language==="hi"?') && !shell.includes("trigger.textContent='⚙ '+"), 'Settings label must not include the gear symbol.');
+  assert.ok(shell.includes("status.setAttribute("aria-atomic","true")") && fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').includes('clip-path:inset(50%)'), 'Theme status remains accessible but is not repeated visibly under the mode buttons.');
 });
 
 
@@ -249,7 +249,7 @@ test('shared Footer omits category links already available in the header', () =>
   ];
   assert.ok(shell.includes('fc-global-links'), 'Primary header navigation must remain available.');
   assert.ok(shell.includes("const footerCategoryHrefs=new Set("), 'Footer must explicitly filter header-only category destinations.');
-  assert.ok(shell.includes('!isFooterDirectoryLink(link)&&!isHeaderOnlyCategoryLink(link)&&!preservedLinks.some'), 'Legacy Footer links must also filter directory and header-only category destinations before cloning.');
+  assert.ok(shell.includes('!isFooterDirectoryLink(link)&&!isHeaderOnlyCategoryLink(link)&&!isFooterSocialLink(link)&&!preservedLinks.some'), 'Legacy Footer links must also filter directory and header-only category destinations before cloning.');
   const headerFilterIndex = shell.indexOf('const footerCategoryHrefs=');
   assert.ok(headerFilterIndex >= 0 && shell.includes('isHeaderOnlyCategoryLink=') && shell.indexOf('try{', headerFilterIndex) > headerFilterIndex, 'The shared Footer filter must be declared before fallback rendering begins.');
   const directoryFilterIndex = shell.indexOf('const footerCategoryHrefs=');
