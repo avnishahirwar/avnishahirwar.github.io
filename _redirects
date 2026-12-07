@@ -20,6 +20,7 @@
 # Partnership aliases retained for old homepage and campaign links.
 /partner /business/partnerships.html 301
 /partner/ /business/partnerships.html 301
+/partner.html /business/partnerships.html 301!
 /calculator/partner.html /business/partnerships.html 301
 
 # Official Firefox extension landing page.
