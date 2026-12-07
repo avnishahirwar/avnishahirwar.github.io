@@ -280,6 +280,9 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
       .filter(Boolean);
     const articleSchema = schemas.find((schema) => schema['@type'] === 'Article');
     assert.ok(articleSchema, item.file + ' must expose Article JSON-LD');
+    assert.equal(articleSchema.author?.['@type'], 'Person', item.file + ' author must use Person structured data');
+    assert.equal(articleSchema.author?.name, 'Avnish Ahirwar', item.file + ' structured author must match the visible byline');
+    assert.equal(articleSchema.author?.url, 'https://friendlycalculator.in/calculator/founder.html', item.file + ' structured author must link to the founder profile');
     const articleImages = Array.isArray(articleSchema.image) ? articleSchema.image : [articleSchema.image];
     assert.ok(articleImages.includes(imageUrl) || articleImages.some((image) => image?.url === imageUrl), item.file + ' must put its image on the Article object');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
