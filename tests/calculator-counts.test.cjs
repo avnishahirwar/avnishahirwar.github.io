@@ -199,3 +199,18 @@ test('About-page repeated catalogue summaries use the same current core and inte
   assert.ok(summaries.length >= 1, 'About page should include its core/international catalogue summary');
   assert.deepEqual(summaries, summaries.map(() => expected), 'Every repeated About summary must use the same generated totals');
 });
+
+test('published calculator catalogue excludes topic hubs under the singular /calculator/ path', () => {
+  const entries = publishedCalculatorEntries();
+  const routes = new Set(entries.map(entry => entry.url));
+  for (const hub of [
+    '/calculator/analysis-probability-finance-tools.html',
+    '/calculator/global-home-loan-investment-calculators.html',
+    '/calculator/property-finance-calculators.html',
+    '/calculator/knowledge-engine.html'
+  ]) {
+    assert.equal(routes.has(hub), false, hub + ' is a topic hub, not a calculator catalogue route');
+  }
+  assert.ok(entries.some(entry => entry.url.startsWith('/calculators/')), 'core calculator routes remain in the catalogue');
+  assert.ok(entries.some(entry => entry.url.startsWith('/international/')), 'international calculator routes remain in the catalogue');
+});
