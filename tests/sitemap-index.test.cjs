@@ -53,6 +53,7 @@ test('locale sitemap generator flattens generated locale URL sets into the root 
   assert.ok(generator.includes('const localeSitemapFiles = [...outputs.keys()]'), 'Generator must collect generated locale URL-set files');
   assert.ok(generator.includes('const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);'), 'Generator must select top-level URL-set files');
   assert.ok(generator.includes('const topLevelEntries = topLevelFiles.map(file =>'), 'Generator must create direct root-index entries for each locale URL set');
+  assert.ok(generator.includes("outputs.set('sitemap-locales.xml'"), 'Generator must write the legacy locale index separately');
   assert.ok(generator.includes("outputs.set('sitemap-index.xml'"), 'Generator must write the canonical root sitemap index');
   assert.ok(generator.includes("if (topIndex.includes(ORIGIN + '/sitemap-locales.xml'))"), 'Generator must reject a nested locale sitemap index');
   assert.doesNotMatch(index, /sitemap-locales\.xml/, 'Root index must not reference a nested sitemap index');
