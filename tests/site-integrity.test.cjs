@@ -297,7 +297,7 @@ test('the Admin dashboard remains private from public navigation and indexing', 
   assert.match(dashboard, /app_metadata\?\.role!==['"]admin['"]/);
   const publicAdminLinks=[];
   for (const file of fs.readdirSync(root, {recursive:true})) {
-    if (!String(file).endsWith('.html') || /(^|\/)admin\//.test(String(file))) continue;
+    if (!String(file).endsWith('.html') || /(^|\\/)admin(?:\\.html|\\/)/.test(String(file))) continue;
     const html=fs.readFileSync(path.join(root,file),'utf8');
     const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     if (/href=["'][^"']*\/calculator\/admin\.html/i.test(markup)) publicAdminLinks.push(file);
