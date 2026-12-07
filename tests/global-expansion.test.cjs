@@ -1,3 +1,4 @@
+// Regression coverage for the current shared-shell markup and global navigation behaviour.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
