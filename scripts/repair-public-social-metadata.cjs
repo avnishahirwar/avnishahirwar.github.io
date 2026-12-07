@@ -7,7 +7,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://friendlycalculator.in';
 const DEFAULT_IMAGE = `${ORIGIN}/og-friendly-calculator.png`;
-const EXCLUDED_PREFIXES = ['admin/', 'avnish-ai/', 'calculator/admin.html', 'calculator/dashboard.html', 'tests/'];
+const EXCLUDED_PREFIXES = ['.github/', 'admin/', 'avnish-ai/', 'calculator/admin.html', 'calculator/dashboard.html', 'tests/'];
 
 function walk(dir, relative = '') {
   const files = [];
