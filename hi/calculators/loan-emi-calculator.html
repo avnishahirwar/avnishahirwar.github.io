@@ -120,6 +120,18 @@
 <h3>EMI की राशि किन बातों पर निर्भर करती है?</h3>
 <p>तीन चीज़ों पर: मूलधन, मासिक ब्याज दर और कुल किस्तों की संख्या। इनमें से कोई भी एक बदलने पर EMI बदलती है।</p>
 </section>
+<section class="panel seo-guide" data-fc-writers-guide="fc-writers-guide-hi-2026" lang="hi">
+<h2>लोन EMI कैलकुलेटर कैसे काम करता है: फॉर्मूला, उदाहरण और सुझाव</h2>
+<p>EMI (समान मासिक किस्त) वह निश्चित रकम है जो आप हर महीने बैंक को चुकाते हैं जब तक पूरा लोन चुकता नहीं हो जाता। हर EMI के दो हिस्से होते हैं — उस महीने का ब्याज और मूलधन की एक किस्त। शुरुआत में ब्याज का हिस्सा ज़्यादा होता है; आखिरी सालों में लगभग पूरी किस्त मूलधन कम करती है। यह कैलकुलेटर लोन राशि, वार्षिक ब्याज दर और अवधि (महीनों में) लेकर EMI, कुल ब्याज और कुल भुगतान बताता है।</p>
+<h3>उपयोग किया गया फॉर्मूला</h3>
+<p>EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), जहाँ P मूलधन है, r मासिक ब्याज दर (वार्षिक दर ÷ 12 ÷ 100) और n किश्तों की संख्या। यही रिड्यूसिंग-बैलेंस फॉर्मूला भारत का हर बैंक और NBFC उपयोग करता है, इसलिए नतीजा आपके सैंक्शन लेटर से मेल खाता है।</p>
+<h3>उदाहरण</h3>
+<p>₹25,00,000 का होम लोन 8.5% पर 20 साल (240 किश्तें): r = 0.007083, EMI लगभग ₹21,696। पूरे 240 भुगतानों में आप लगभग ₹52 लाख चुकाएँगे — यानी ब्याज ही लगभग ₹27 लाख, लोन से भी ज़्यादा। अवधि 15 साल करने पर EMI बढ़कर लगभग ₹24,619 हो जाता है, लेकिन कुल ब्याज लगभग ₹7 लाख कम हो जाता है।</p>
+<h3>कैसे उपयोग करें</h3>
+<p>उधार ली जाने वाली राशि, बैंक की बताई दर और अवधि भरें। तीन तुलना करें — बैंक की पेशकश वाली अवधि, एक साल कम, और एक साल ज़्यादा — और देखें कुल ब्याज कैसे हिलता है। 0.5% दर-बदलाव भी 20 साल के लोन में EMI को सैकड़ों रुपये हिला देता है।</p>
+<h3>सुझाव और सामान्य सवाल</h3>
+<p>क्या EMI बदलती है? फ्लोटिंग दर या प्रीपेमेंट पर हाँ। बैंक प्रोसेसिंग शुल्क और बीमा अलग से लेते हैं, इसलिए यह EMI केवल लोन-हिस्सा है। 40% नियम अपनाएँ — सभी EMI मिलाकर घर आने वाली आय का लगभग 40% से ज़्यादा न हों। हर बिना चुके महीने की प्रीपेमेंट एक महीने का ब्याज बचाती है।</p>
+</section>
 </main>
 <script>
 (()=>{const ids=["principal","rate","years","months"];const money=n=>{const code=window.FCLocale?.getCurrency?.()||'INR',locale=window.FCLocale?.getLocale?.()||'hi-IN';try{return window.FCLocale?.formatCurrency?window.FCLocale.formatCurrency(n,code,{maximumFractionDigits:0}):new Intl.NumberFormat(locale,{style:'currency',currency:code,maximumFractionDigits:0}).format(n);}catch(_){return new Intl.NumberFormat(locale,{maximumFractionDigits:0}).format(n)+' '+code;}};
@@ -129,4 +141,5 @@ const updateCurrencyLabel=()=>{const label=document.querySelector('label[for="pr
 </script>
 <script defer="" src="/assets/site-shell.js?v=20261207-locale-sticky-v2"></script>
 <script defer="" src="/assets/hi-top10-visuals.js"></script>
+<script defer src="/assets/share-print.js?v=20261207"></script>
 </body></html>

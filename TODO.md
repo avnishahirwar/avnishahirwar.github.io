@@ -27,3 +27,4 @@
 - [x] Add unique 300+ word guide content (formula, worked example, usage, FAQs) to all 57 calculator pages linked from the English homepage (50 on 2026-12-05, 7 more on 2026-12-05) — verified by word-count script.
 - [x] Fix missing <title> brand suffix on friendship-calculator and scientific-calculator (2026-12-05).
 - [x] Add Share/Print buttons to all 57 homepage-linked calculator pages via assets/share-print.js (self-contained styling + print CSS; 2026-12-07).
+- [x] Hindi (hi) unique guide content (formula, example, usage, FAQs) on the 12 priority-keyword calculators + Share/Print buttons on those hi pages (2026-12-07).

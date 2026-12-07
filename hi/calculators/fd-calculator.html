@@ -112,6 +112,19 @@
 <h3>कितने समय की FD चुनें?</h3>
 <p>यह आपके लक्ष्य पर निर्भर है। जिस राशि की ज़रूरत छह महीने में पड़ सकती है, उसे लंबी FD में न डालें। लक्ष्य की तारीख और तरलता की ज़रूरत तय करने के बाद ही अवधि चुनें।</p>
 </section>
+<section class="panel seo-guide" data-fc-writers-guide="fc-writers-guide-hi-2026" lang="hi">
+<h2>FD कैलकुलेटर कैसे काम करता है: फॉर्मूला, उदाहरण और सुझाव</h2>
+<p>सावधि जमा (FD) तय दर और तय अवधि पर ब्याज देती है — इसलिए यह इस साइट का सबसे अनुमानित विकल्प है। यह कैलकुलेटर जमा, बैंक दर, अवधि और चक्रवृद्धि आवृत्ति (भारतीय बैंक आमतौर पर त्रैमासिक) लेकर परिपक्वता राशि, कुल ब्याज और प्रभावी वार्षिक यील्ड बताता है।</p>
+<h3>उपयोग किया गया फॉर्मूला</h3>
+<p>A = P × (1 + r/m)<sup>m×n</sup>, जहाँ P जमा, r वार्षिक दर, m साल में चक्रवृद्धि अवधियाँ और n वर्ष। त्रैमासिक चक्रवृद्धि (m = 4) उसी हेडलाइन दर पर साधारण वार्षिक ब्याज से थोड़ा ज़्यादा देती है।</p>
+<h3>उदाहरण</h3>
+<p>₹2,00,000 को 7% पर 5 साल, त्रैमासिक चक्रवृद्धि: (1.0175)<sup>20</sup> ≈ 1.4148, परिपक्वता लगभग ₹2.83 लाख — यानी ₹83,000 ब्याज। साधारण ब्याज पर वही जमा सिर्फ ₹70,000 देती। यही अंतर चक्रवृद्धि का असर है, जो लंबी अवधि में और बढ़ता है।</p>
+<h3>कैसे उपयोग करें</h3>
+<p>जमा, दर (सीनियर सिटिज़न को 0.25–0.75% अतिरिक्त मिलता है) और अवधि भरें, फिर बैंक की बताई चक्रवृद्धि आवृत्ति चुनें। दो बैंकों की तुलना हेडलाइन दर से नहीं, प्रभावी यील्ड से करें — चक्रवृद्धि और अवधि का फ़र्क असली रिटर्न बदल देता है।</p>
+<h3>सुझाव और सामान्य सवाल</h3>
+<p>FD ब्याज कर-योग्य है — आपकी स्लैब दर से कर लगता है और सीमा पार होने पर TDS कटता है; कुल आय कर-मुक्त हो तो Form 15G/15H दें। समय से पहले तोड़ने पर आमतौर पर 0.5–1% दर कटती है। FD इमरजेंसी फंड और छोटी अवधि के लक्ष्यों के लिए बेहतरीन है; 5 साल से लंबे होराइज़न के लिए PPF या SIP कैलकुलेटर से तुलना करें।</p>
+</section>
 </main>
 <script>(()=>{const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n);function calc(){const p=Number($("principal").value),r=Number($("rate").value),t=Number($("years").value),n=Number($("frequency").value);$("error").textContent="";if(!Number.isFinite(p)||p<=0||!Number.isFinite(r)||r<0||r>50||!Number.isFinite(t)||t<=0||t>50){$("error").textContent="कृपया जमा राशि, 0–50% ब्याज दर और 0 से अधिक तथा 50 वर्ष तक की अवधि दर्ज करें।";return;}const a=p*Math.pow(1+r/(100*n),n*t),interest=a-p;$("base").textContent=money(p);$("interest").textContent=money(interest);$("maturity").textContent=money(a);$("summary").textContent="यह अनुमान स्थिर दर और चुनी गई compounding आवृत्ति मानता है; बैंक के नियमों से वास्तविक राशि अलग हो सकती है।";} $("calculate").addEventListener("click",calc);$("reset").addEventListener("click",()=>{$("principal").value=100000;$("rate").value=7;$("years").value=1;$("frequency").value=4;calc();});calc();})();</script><script defer="" src="/assets/site-shell.js?v=20261207-locale-sticky-v2"></script><script defer="" src="/assets/hi-top10-visuals.js"></script>
+<script defer src="/assets/share-print.js?v=20261207"></script>
 </body></html>

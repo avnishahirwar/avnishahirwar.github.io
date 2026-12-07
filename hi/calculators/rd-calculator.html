@@ -102,6 +102,18 @@
 <p>मासिक किस्त, वार्षिक दर और कुल किस्तों की संख्या भरें। परिणाम में कुल जमा राशि, अनुमानित परिपक्वता और ब्याज दिखता है। किस्तों को पूरे समय नियमित रखना परिणाम के लिए ज़रूरी है, क्योंकि छूटी किस्तें कुल राशि घटाती हैं।</p>
 <h3>क्या RD की अवधि के बीच पैसे निकाल सकते हैं?</h3>
 <p>कई बैंक RD को एक तय अवधि के बाद आंशिक निकासी या ऋण की सुविधा देते हैं, पर शर्तें अलग होती हैं। खाता खोलने से पहले यह जाँच लें।</p></section>
+<section class="panel seo-guide" data-fc-writers-guide="fc-writers-guide-hi-2026" lang="hi">
+<h2>RD कैलकुलेटर कैसे काम करता है: फॉर्मूला, उदाहरण और सुझाव</h2>
+<p>आवर्ती जमा (RD) मासिक बचत की आदत को तय-रिटर्न उपकरण में बदलती है: हर महीने एक तय रकम जमा होती है, बैंक तय दर देता है, और अवधि पूरी होने पर परिपक्वता राशि मिलती है। यह कैलकुलेटर मासिक जमा, वार्षिक दर, अवधि और अतिरिक्त महीनों को लेकर कुल जमा, ब्याज और अंतिम राशि बताता है।</p>
+<h3>विधि</h3>
+<p>हर किस्त उसी महीने से स्वतंत्र रूप से चक्रवृद्धि होती है — भारतीय बैंक RD पर त्रैमासिक चक्रवृद्धि लगाते हैं और हर जमा केवल उन पूर्ण तिमाहियों के लिए ब्याज कमाती है जो अवधि में बाकी हैं। कैलकुलेटर सब किश्तों की परिपक्वता जोड़ता है; इसीलिए उसी दर पर FD से RD का ब्याज थोड़ा कम आता है।</p>
+<h3>उदाहरण</h3>
+<p>₹5,000 मासिक, 2 साल, 7%: कुल जमा ₹1,20,000 और त्रैमासिक चक्रवृद्धि से परिपक्वता लगभग ₹1.29 लाख। वही जमा 5 साल तक करें तो लगभग ₹3.57 लाख — पिछले सालों का योगदान असमानुपातिक रूप से ज़्यादा होता है क्योंकि शुरुआती किश्तों को सबसे लंबा समय मिलता है।</p>
+<h3>कैसे उपयोग करें</h3>
+<p>वह रकम भरें जिसे आप बिना दबाव हर महीने जमा कर सकें, बैंक की दर और अवधि चुनें। संरक्षित रिटर्न मानकर SIP कैलकुलेटर से तुलना करें: RD को निश्चिता मिलती है, इक्विटी SIP को इतिहास में ज़्यादा रिटर्न पर उतार-चढ़ाव मिला।</p>
+<h3>सुझाव और सामान्य सवाल</h3>
+<p>महीना छूट जाए तो बैंक डिफ़ॉल्ट शुल्क लेता है और ब्याज-अवधि घटती है — स्टैंडिंग इंस्ट्रक्शन लगाएँ। RD ब्याज कर-योग्य है, सीमा पार TDS लागू। RD उन लक्ष्यों के लिए शानदार है जो 1–5 साल दूर हैं — शादी, गैजेट, इमरजेंसी बफर — जहाँ मार्केट जोखिम स्वीकार्य नहीं।</p>
+</section>
 </main>
 <script>(()=>{'use strict';const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('hi-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
 function calc(){const p=Number($('monthly').value),r=Number($('rate').value),y=Number($('years').value),m=Number($('months').value),n=y*12+m;
@@ -111,4 +123,5 @@ $('invested').textContent=money(total);$('interest').textContent=money(maturity-
 if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});}
 $('calculate').addEventListener('click',calc);['monthly','rate','years','months'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')calc();}));calc();})();</script>
 <script defer="" src="/assets/site-shell.js?v=20261207-locale-sticky-v2"></script><script defer="" src="/assets/site-chrome.js?v=1"></script><script defer="" src="/assets/hi-top10-visuals.js"></script>
+<script defer src="/assets/share-print.js?v=20261207"></script>
 </body></html>

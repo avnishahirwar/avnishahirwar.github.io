@@ -113,9 +113,22 @@
 <h3>क्या SIP बंद करने से पहले कुछ देखना चाहिए?</h3>
 <p>हाँ। निकासी पर लगने वाला शुल्क, कर और उस समय का बाज़ार मूल्य देखें। कई बार जल्दी बंद करने से अपेक्षित लाभ नहीं मिलता।</p>
 </section>
+<section class="panel seo-guide" data-fc-writers-guide="fc-writers-guide-hi-2026" lang="hi">
+<h2>SIP कैलकुलेटर कैसे काम करता है: फॉर्मूला, उदाहरण और सुझाव</h2>
+<p>SIP (सिस्टमैटिक इन्वेस्टमेंट प्लान) में आप हर महीने एक तय रकम म्यूचुअल फंड में लगाते हैं। अलग-अलग मार्केट-स्तरों पर यूनिट खरीदने से औसत लागत समय के साथ सँभलती है — इसे रुपया-लागत-औसत (rupee-cost averaging) कहते हैं। यह कैलकुलेटर मासिक निवेश, मान्य वार्षिक रिटर्न और अवधि लेकर कुल निवेश, अनुमानित लाभ और अंतिम कोष दिखाता है।</p>
+<h3>उपयोग किया गया फॉर्मूला</h3>
+<p>FV = P × ((1+i)<sup>n</sup> − 1) ÷ i × (1+i), जहाँ P मासिक किस्त, i मासिक रिटर्न (वार्षिक ÷ 12 ÷ 100) और n महीनों की संख्या। आखिरी (1+i) महीने की शुरुआत में की गई किस्त को दर्शाता है; पेज पर किस्त का समय (timing) बदलने का विकल्प भी है।</p>
+<h3>उदाहरण</h3>
+<p>₹10,000 मासिक, 10 साल, मान्य 12% वार्षिक रिटर्न: कुल निवेश ₹12,00,000 और कोष लगभग ₹23.23 लाख — लगभग दोगुना। वही SIP 15 साल तक चलाएँ तो आँकड़ा ₹50 लाख पार कर जाता है, क्योंकि चक्रवृद्धि की रफ्तार आखिरी सालों में तेज़ होती है। यही वजह है कि देर से ज़्यादा लगाने से जल्दी कम लगाना बेहतर सिद्ध होता है।</p>
+<h3>कैसे उपयोग करें</h3>
+<p>मासिक रकम, मान्य रिटर्न (इक्विटी फंड ऐतिहासिक रूप से 10–12% के आसपास, डेट कम) और साल भरें। 10% सालाना स्टेप-अप वाला SIP भी टेस्ट करें — सैलरी बढ़ते ही किस्त बढ़ाना आसान होता है और लंबे समय में कोष तेज़ी से बढ़ता है।</p>
+<h3>सुझाव और सामान्य सवाल</h3>
+<p>क्या रिटर्न गारंटीड है? नहीं — म्यूचुअल फंड मार्केट-लिंक्ड हैं और असली फंड कभी एक सीधी रेखा में नहीं चलते। नतीजे को योजना-अनुमान समझें, वादा नहीं। एक्जिट लोड और एक्सपेंस रेशियो भी ध्यान रखें; NAV में खर्च पहले से शामिल होते हैं। मार्केट गिरावट में भी निवेश जारी रखें — यही चक्रवृद्धि को काम करने देता है।</p>
+</section>
 </main>
 <script>
 (()=>{const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);function calculate(){const p=Number($("monthly").value),annual=Number($("rate").value),years=Number($("years").value);$("error").textContent="";if(!Number.isFinite(p)||p<=0||!Number.isFinite(annual)||annual<0||annual>50||!Number.isInteger(years)||years<1||years>50){$("error").textContent="कृपया मासिक राशि 0 से अधिक, रिटर्न 0–50% और अवधि 1–50 वर्ष दर्ज करें।";return;}const n=years*12,i=annual/1200,invested=p*n,future=i===0?invested:p*(Math.pow(1+i,n)-1)/i,gain=future-invested;$("invested").textContent=money(invested);$("future").textContent=money(future);$("gain").textContent=money(gain);$("summary").textContent="अवधि: "+n+" महीने। अनुमान महीने के अंत में समान निवेश और मासिक compounding मानता है।";} $("calculate").addEventListener("click",calculate);$("reset").addEventListener("click",()=>{$("monthly").value="2000";$("rate").value="12";$("years").value="10";calculate();});calculate();})();
 </script><script defer="" src="/assets/site-shell.js?v=20261207-locale-sticky-v2"></script>
 <script defer="" src="/assets/hi-top10-visuals.js"></script>
+<script defer src="/assets/share-print.js?v=20261207"></script>
 </body></html>

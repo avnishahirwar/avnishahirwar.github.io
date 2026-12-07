@@ -118,9 +118,22 @@
 <h3>क्या हर राज्य में एक ही GST दर लागू होती है?</h3>
 <p>वस्तु या सेवा की दर एक जैसी रहती है, पर लेन-देन के स्थान और आपूर्ति के प्रकार पर CGST/SGST या IGST का विभाजन बदलता है। राशि और दर एक ही रहने पर भी बिल की संरचना अलग होती है।</p>
 </section>
+<section class="panel seo-guide" data-fc-writers-guide="fc-writers-guide-hi-2026" lang="hi">
+<h2>जीएसटी कैलकुलेटर कैसे काम करता है: फॉर्मूला, उदाहरण और सुझाव</h2>
+<p>जीएसटी भारत में अधिकांश वस्तुओं और सेवाओं पर 5%, 12%, 18% और 28% स्लैब दरों पर लगता है। यह कैलकुलेटर दोनों दिशाओं में काम करता है: बेस प्राइस पर जीएसटी जोड़ना (exclusive) या अंतिम कीमत में से जीएसटी निकालना (inclusive/reverse)। राशि और दर लेकर यह जीएसटी हिस्सा, कर-पूर्व मूल्य और कर-पश्चात कुल — CGST/SGST (राज्य के भीतर) या IGST (अंतर-राज्य) के विभाजन समेत — देता है।</p>
+<h3>फॉर्मूला</h3>
+<p>जोड़ना (exclusive): GST = राशि × दर ÷ 100; कुल = राशि + GST। निकालना (inclusive): GST = राशि × दर ÷ (100 + दर); बेस = राशि − GST। रिवर्स फॉर्मूला वही है जिसकी ज़रूरत व्यापारियों को रिटर्न भरते समय होती है, जब बिल पर सिर्फ अंतिम कीमत लिखी हो।</p>
+<h3>उदाहरण</h3>
+<p>₹10,000 की सेवा पर 18% जोड़ें: GST ₹1,800 — राज्य के भीतर बिक्री पर ₹900 CGST + ₹900 SGST, बिल ₹11,800। अब उल्टा: ₹11,800 के रेस्टोरेंट बिल में 18% पर GST = 11,800 × 18 ÷ 118 = ₹1,800, कर-योग्य मूल्य ₹10,000 था। दोनों रास्ते इसी तरह मेल खाते हैं।</p>
+<h3>कैसे उपयोग करें</h3>
+<p>राशि और स्लैब भरें, और कोटेशन बनाते समय add-GST, आए बिल को समझने के लिए remove-GST चुनें। इंट्रा-स्टेट सप्लाई के लिए दिखाए जा रहे CGST/SGST विभाजन की जाँच करें — यही आपके इनवॉइस में दिखना चाहिए।</p>
+<h3>सुझाव और सामान्य सवाल</h3>
+<p>मेरी वस्तु पर कौन-सी दर? स्लैब HSN कोड से तय होते हैं — आधिकारिक टैरिफ से पुष्टि करें। MRP में जीएसटी शामिल होता है — reverse mode से अंदर का कर निकालें। छोटे सप्लायर threshold के नीचे रजिस्टर ही नहीं होते। प्रोडक्ट प्राइसिंग के समय यह कैलकुलेटर income-tax के साथ रखें, क्योंकि लाभ की गणना जीएसटी-रहित बेस पर होती है।</p>
+</section>
 </main>
 <script>
 (()=>{const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("hi-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(n);function calculate(){const amount=Number($("amount").value),rate=Number($("rate").value),mode=$("mode").value,supply=$("supply").value;$("error").textContent="";if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(rate)||rate<0||rate>100){$("error").textContent="कृपया शून्य से अधिक राशि और 0–100% के बीच GST दर दर्ज करें।";return;}let base,tax,total;if(mode==="add"){base=amount;tax=base*rate/100;total=base+tax;}else{total=amount;base=total/(1+rate/100);tax=total-base;}const cgst=supply==="intra"?tax/2:0,sgst=supply==="intra"?tax/2:0,igst=supply==="inter"?tax:0;$("base").textContent=money(base);$("tax").textContent=money(tax);$("cgst").textContent=money(cgst);$("sgst").textContent=money(sgst);$("igst").textContent=money(igst);$("total").textContent=money(total);$("summary").textContent=mode==="add"?"दर्ज राशि को GST से पहले की कीमत माना गया है।":"दर्ज राशि को GST सहित कीमत माना गया है। परिणाम rounding के कारण invoice से थोड़ा अलग हो सकता है।";} $("calculate").addEventListener("click",calculate);$("reset").addEventListener("click",()=>{$("amount").value="10000";$("rate").value="18";$("mode").value="add";$("supply").value="intra";calculate();});calculate();})();
 </script><script defer="" src="/assets/site-shell.js?v=20261207-locale-sticky-v2"></script>
 <script defer="" src="/assets/hi-top10-visuals.js"></script>
+<script defer src="/assets/share-print.js?v=20261207"></script>
 </body></html>
