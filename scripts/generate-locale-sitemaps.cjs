@@ -25,9 +25,12 @@ const EXCLUDED_PATHS = new Set([
   'calculators/psi-converter.html',
   'seo-meta-tags.html'
 ]);
+// Manually maintained additive URL-set covering canonical pages that the
+// locale generator excludes by policy; the top-level index must always list it.
+const ADDITIONS_SITEMAP = 'sitemap-additions.xml';
 
 function walk(dir, files = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  for (const const dirent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') && entry.name !== '.well-known') continue;
     if (entry.isDirectory()) {
       if (!EXCLUDED_DIRS.has(entry.name)) walk(path.join(dir, entry.name), files);
@@ -118,6 +121,15 @@ function localeFor(file) {
   return file.includes('/') && LOCALES.has(first) ? first : 'en';
 }
 
+function topLevelSitemapFiles(localeFiles) {
+  const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
+  return [
+    'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
+    ...(hasRecentNews ? ['sitemap-news.xml'] : []),
+    'sitemap-newsroom.xml', ADDITIONS_SITEMAP, ...localeFiles
+  ];
+}
+
 function build() {
   const groups = new Map();
   const seen = new Set();
@@ -170,12 +182,7 @@ function build() {
   const localeSitemapFiles = [...outputs.keys()]
     .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file))
     .sort();
-  const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
-  const topLevelFiles = [
-    'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
-    ...(hasRecentNews ? ['sitemap-news.xml'] : []),
-    'sitemap-newsroom.xml', ...localeSitemapFiles
-  ];
+  const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
   outputs.set('sitemap-index.xml', '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n' + topLevelEntries + '\n</sitemapindex>\n');
   return { outputs, groups, fileCount: files.length };
@@ -191,12 +198,7 @@ function main() {
     }
     const topIndex = outputs.get('sitemap-index.xml');
     const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file)).sort();
-    const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
-    const expectedTopLevelFiles = [
-      'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
-      ...(hasRecentNews ? ['sitemap-news.xml'] : []),
-      'sitemap-newsroom.xml', ...localeFiles
-    ];
+    const expectedTopLevelFiles = topLevelSitemapFiles(localeFiles);
     if (topIndex.includes(ORIGIN + '/sitemap-locales.xml')) {
       throw new Error('Top-level sitemap index must not reference a nested sitemap index.');
     }
