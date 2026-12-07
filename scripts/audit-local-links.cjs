@@ -9,13 +9,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN_HOSTS = new Set(['friendlycalculator.in', 'www.friendlycalculator.in']);
 const IGNORED_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'artifacts', 'avnish-ai', 'extension', 'coverage', 'dist', '.next']);
-const HTML_EXTENSIONS = new Set(['.html']);
 
 function collectHtmlFiles(root, directory = root, files = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!IGNORED_DIRS.has(entry.name)) collectHtmlFiles(root, path.join(directory, entry.name), files);
-    } else if (entry.isFile() && HTML_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+    } else if (entry.isFile() && path.extname(entry.name).toLowerCase() === '.html') {
       files.push(path.relative(root, path.join(directory, entry.name)).split(path.sep).join('/'));
     }
   }
@@ -24,9 +23,7 @@ function collectHtmlFiles(root, directory = root, files = []) {
 
 function resolveLocalTarget(reference, sourceRelativePath, root) {
   const ref = String(reference || '').trim();
-  if (!ref || ref.startsWith('#') || /^(?:mailto:|tel:|javascript:|data:|blob:)/i.test(ref) || ref.startsWith('//')) {
-    if (!ref.startsWith('//')) return null;
-  }
+  if (!ref || ref.startsWith('#') || /^(?:mailto:|tel:|javascript:|data:|blob:)/i.test(ref)) return null;
 
   let resolved;
   try {
@@ -68,11 +65,11 @@ function auditLocalLinks(root = ROOT) {
     const html = fs.readFileSync(absolutePage, 'utf8');
     // Inspect static markup only; JavaScript templates and CSS URLs are not rendered anchors.
     const markup = html
-      .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '')
-      .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, '')
-      .replace(/<!--[\\s\\S]*?-->/g, '');
+      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+      .replace(/<!--[\s\S]*?-->/g, '');
 
-    for (const match of markup.matchAll(/\\b(?:href|src)\\s*=\\s*["']([^"']+)["']/gi)) {
+    for (const match of markup.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
       const reference = match[1].trim();
       const result = resolveLocalTarget(reference, relativePage, root);
       if (!result) continue;
@@ -95,7 +92,7 @@ function main() {
     generatedAt: new Date().toISOString(),
     mode: 'read-only-static-local-link-audit',
     ...result
-  }, null, 2) + '\\n');
+  }, null, 2) + '\n');
 
   console.log('Scanned ' + result.scannedPages + ' HTML pages and inspected ' + result.inspectedLinks + ' local href/src references.');
   console.log('Broken local references: ' + result.broken.length);
