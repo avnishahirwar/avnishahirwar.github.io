@@ -16,6 +16,8 @@ function publishedCalculatorEntries() {
   for (const item of [...index, ...additions]) {
     const url = String(item.url || '');
     if (!url.startsWith('/') || !url.endsWith('.html') || url.includes('?') || url.includes('#') || url.split('/').includes('..')) continue;
+    // The published calculator catalogue contains calculator routes, not /calculator/ topic hubs.
+    if (!/^\/(?:calculators|international)\//.test(url)) continue;
     const absolute = path.resolve(ROOT, url.slice(1));
     if (!absolute.startsWith(ROOT + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) continue;
     const html = fs.readFileSync(absolute, 'utf8');
