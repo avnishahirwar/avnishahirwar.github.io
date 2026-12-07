@@ -43,7 +43,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
 (function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
 <script>function run(){var t=document.getElementById("qrtext").value.trim();if(!t){document.getElementById("res").textContent="⚠ टेक्स्ट भरें";return;}
-var qr=qrcode(0,"M");qr.addData(t);qr.make();
+var qr=qrcode(0,"M");if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs["UTF-8"])qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];qr.addData(t);qr.make();
 var c=document.getElementById("qr"),n=qr.getModuleCount(),s=Math.floor(240/(n+8));
 c.width=c.height=(n+8)*s;var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#000";
 for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))ctx.fillRect((col+4)*s,(r+4)*s,s,s);
