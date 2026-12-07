@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ईंधन/पेट्रोल खर्च कैलकुलेटर</title>
+<meta name="description" content="दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।">
+<meta name="keywords" content="fuel cost calculator petrol trip">
+<link rel="canonical" href="https://friendlycalculator.in/tools/fuel-cost-calculator.html">
+<meta property="og:title" content="ईंधन/पेट्रोल खर्च कैलकुलेटर">
+<meta property="og:description" content="दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ईंधन/पेट्रोल खर्च कैलकुलेटर", "description": "दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।", "url": "https://friendlycalculator.in/tools/ईंधन/पेट्रोल-खर्च-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="ईंधन/पेट्रोल खर्च कैलकुलेटर" data-en="Fuel Cost Calculator">ईंधन/पेट्रोल खर्च कैलकुलेटर</h1>
+<p class="lede" data-hi="दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।" data-en="Distance, mileage and fuel price to trip cost with per-person split.">दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।</p>
+<div class="field"><label for="d">दूरी (किमी, एक तरफ़ा)</label><input id="d" type="number" value="120" min="0" step="any" placeholder=""></div><div class="field"><label for="m">माइलेज (किमी/लीटर)</label><input id="m" type="number" value="18" min="0" step="any" placeholder=""></div><div class="field"><label for="p">ईंधन दर (₹/लीटर)</label><input id="p" type="number" value="105" min="0" step="any" placeholder=""></div><div class="field"><label for="pp">यात्रियों की संख्या</label><input id="pp" type="number" value="1" min="1" step="any" placeholder=""></div><div class="field"><label for="rt">रास्ता</label><select id="rt"><option value="2">वापसी सहित (×2)</option><option value="1">एक तरफ़ा</option></select></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){var o=FC.fuelCost(parseFloat(document.getElementById("d").value)*parseFloat(document.getElementById("rt").value)||0,
+Math.max(0.1,parseFloat(document.getElementById("m").value)),parseFloat(document.getElementById("p").value),
+Math.max(1,parseFloat(document.getElementById("pp").value)));
+document.getElementById("res").innerHTML='<span class="big">₹'+o.cost.toFixed(0)+'</span>'
++'<table><tr><td>प्रति व्यक्ति</td><td>₹'+o.perPerson.toFixed(0)+'</td></tr>'
++'<tr><td>आवश्यक ईंधन</td><td>'+o.fuel.toFixed(1)+' लीटर</td></tr></table>';}</script>
+</body>
+</html>
