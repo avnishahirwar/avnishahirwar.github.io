@@ -77,7 +77,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
   assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
-  assert.ok(shell.includes("if(p==='/'&&currentLocale!=='en')location.replace(localeHome[currentLocale]+location.search+location.hash)"), 'The root page must respect a saved or browser-supported language preference by default.');
+  assert.ok(shell.includes('p==="/"&&currentLocale!=="en"&&location.replace(localeHome[currentLocale]+location.search+location.hash)'), 'The root page must respect a saved or browser-supported language preference by default.');
   assert.ok(!headerMarkup.includes('Sitemap'), 'Sitemap must not appear in the All Calculators dropdown.');
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))') && shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'), 'Only the current page item should be highlighted in each navigation region.');
   assert.ok(shell.includes('const activeHeader=h;'), 'Active state must target the mounted canonical header, not a replaced legacy node.');
@@ -158,7 +158,7 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   assert.match(homepageShell, /if\(currentTheme!=='dark'\)currentTheme='light'/);
   assert.match(shell, /normalModeButton\.addEventListener\(\"click\",\(\)=>applyTheme\(\"light\"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
-  assert.match(css, /html\[data-fc-theme="light"\]\{color-scheme:light\}/);
+  assert.match(css, /html\[data-fc-theme=light\]\{color-scheme:light\}/);
   assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
   assert.match(css, /html\[data-fc-theme="dark"\] body>\.fc-display-panel \.fc-theme-mode-options \.fc-display-action\{[\s\S]*?color:#edf3f8!important/);
 });
@@ -216,7 +216,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   assert.ok(shell.includes('compatibilityControls.append(countryControl2,formatControl2)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)') || shell.includes('siteSettingsControls.append(currencyControl2)'));
-  assert.ok((shell.includes("siteSettingsControls.appendChild(currencyControl2)") || shell.includes("siteSettingsControls.append(currencyControl2)")) && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'All regional preferences are mirrored in Settings.');
+  assert.ok((shell.includes("siteSettingsControls.appendChild(currencyControl2)") || shell.includes("siteSettingsControls.append(currencyControl2)")) && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)"), 'All regional preferences are mirrored in Settings.');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors share equal sizing.');
 });
