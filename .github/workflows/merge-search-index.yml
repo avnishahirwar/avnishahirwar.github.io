@@ -36,6 +36,7 @@ jobs:
           node scripts/build-site-directory.cjs
           node scripts/generate-physics-calculator-directory.cjs
           node scripts/sync-calculator-counts.cjs
+          node scripts/sync-calculator-counts.cjs
           node scripts/sync-calculator-counts.cjs --check
           node scripts/generate-human-sitemap.cjs --check
           node --test tests/calculator-counts.test.cjs
