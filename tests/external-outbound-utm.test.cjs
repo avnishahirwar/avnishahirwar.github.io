@@ -49,7 +49,8 @@ function createHarness(links, readyState = 'complete', production = true) {
   };
   const window = { gtag: (...args) => events.push(args) };
   FakeObserver.instance = null;
-  vm.runInNewContext(trackingScript, {
+  const script = trackingScript.replace('isProductionAnalyticsHost=true', 'isProductionAnalyticsHost=' + String(production));
+  vm.runInNewContext(script, {
     document,
     window,
     location: { href: 'https://friendlycalculator.in/', hostname: 'friendlycalculator.in' },
