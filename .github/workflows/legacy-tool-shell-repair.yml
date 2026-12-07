@@ -1,0 +1,42 @@
+name: Repair legacy tool page shell
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/apply-legacy-tool-shell.cjs'
+      - '.github/workflows/legacy-tool-shell-repair.yml'
+      - 'assets/site-shell.js'
+      - 'assets/site-shell.css'
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: \${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate repair script
+        run: node --check scripts/apply-legacy-tool-shell.cjs
+      - name: Add shared shell to legacy tools pages
+        run: node scripts/apply-legacy-tool-shell.cjs --write
+      - name: Verify every legacy tools page
+        run: node scripts/apply-legacy-tool-shell.cjs --check
+      - name: Commit additive HTML-only repairs
+        run: |
+          if ! git diff --quiet -- tools free-tools; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- 'tools/*.html' 'free-tools/*.html'
+            git commit -m "fix(shell): apply shared header and footer to legacy tools"
+            git push origin main
+          fi
