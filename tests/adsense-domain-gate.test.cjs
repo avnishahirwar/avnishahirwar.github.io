@@ -13,7 +13,10 @@ assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
-assert.match(shellSource, /if\s*\(!main\)\s*return false/, 'the site-shell gate also fails closed when main is absent');
+assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||" ").toLowerCase()==="friendlycalculator.in"'.replace('||" "','||""')), 'the site-shell ad gate is restricted to the canonical production host');
+assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds==="true"'), 'the site-shell ad gate requires explicit page opt-in');
+assert.ok(shellSource.includes('if(isProductionAdHost&&adsOptedIn'), 'the site-shell ad gate combines host, opt-in, and content checks');
+assert.ok(shellSource.includes('const main=document.querySelector("main");return main?String(main.innerText||main.textContent||"").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
   const inserted = [];
