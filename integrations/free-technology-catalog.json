@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "name": "Friendly Calculator Free Technology Directory",
+  "canonical_url": "https://friendlycalculator.in/technologies/",
+  "last_reviewed": "2026-12-07",
+  "editorial_policy": "Curated examples, not an exhaustive list. Free tiers and licences change; verify official terms before use.",
+  "integration_policy": "A directory entry is not a claim of native Friendly Calculator integration. Current implemented interfaces are documented separately in /integrations/ and /calculator/ai-integration.html.",
+  "categories": [
+    {
+      "name": "AI & agent development",
+      "entries": [
+        "Ollama",
+        "llama.cpp",
+        "Hugging Face Transformers",
+        "vLLM",
+        "LiteLLM",
+        "LangChain",
+        "LlamaIndex",
+        "Model Context Protocol SDKs"
+      ]
+    },
+    {
+      "name": "Cloud & hosting",
+      "entries": [
+        "Cloudflare Pages & Workers",
+        "GitHub Pages",
+        "Netlify",
+        "Firebase Spark",
+        "Supabase Free",
+        "Neon Free",
+        "Appwrite"
+      ]
+    },
+    {
+      "name": "Databases & search",
+      "entries": [
+        "PostgreSQL",
+        "SQLite",
+        "MariaDB Community Server",
+        "Valkey",
+        "Qdrant",
+        "Chroma",
+        "Meilisearch",
+        "Typesense",
+        "OpenSearch"
+      ]
+    },
+    {
+      "name": "Developer tools & APIs",
+      "entries": [
+        "Bruno",
+        "Hoppscotch",
+        "Postman Free",
+        "Grafana k6",
+        "Playwright",
+        "Node.js",
+        "Bun",
+        "Deno"
+      ]
+    },
+    {
+      "name": "Analytics & monitoring",
+      "entries": [
+        "Umami",
+        "Matomo",
+        "Google Analytics 4",
+        "Microsoft Clarity",
+        "Uptime Kuma",
+        "Prometheus",
+        "Grafana",
+        "Sentry Developer"
+      ]
+    },
+    {
+      "name": "Security & quality",
+      "entries": [
+        "OWASP ZAP",
+        "Trivy",
+        "OWASP Dependency-Check",
+        "Semgrep Community"
+      ]
+    },
+    {
+      "name": "Web frameworks & automation",
+      "entries": [
+        "Astro",
+        "Vite",
+        "React",
+        "Svelte",
+        "Tailwind CSS"
+      ]
+    }
+  ],
+  "classifications": {
+    "open_source_or_self_host": "The project can be self-hosted under its published licence; infrastructure and support may still cost money.",
+    "hosted_free_allowance": "The vendor publishes a no-cost tier or standard no-cost product subject to current terms and quotas.",
+    "both": "An open-source project and a separately priced hosted service may both exist."
+  },
+  "official_sources": [
+    "https://pages.cloudflare.com/",
+    "https://developers.cloudflare.com/workers/platform/pricing/",
+    "https://pages.github.com/",
+    "https://www.netlify.com/pricing/",
+    "https://firebase.google.com/pricing",
+    "https://supabase.com/pricing",
+    "https://neon.com/pricing",
+    "https://ollama.com/",
+    "https://modelcontextprotocol.io/",
+    "https://www.postgresql.org/",
+    "https://sqlite.org/",
+    "https://qdrant.tech/",
+    "https://www.meilisearch.com/",
+    "https://hoppscotch.io/",
+    "https://umami.is/",
+    "https://matomo.org/",
+    "https://www.zaproxy.org/",
+    "https://trivy.dev/"
+  ],
+  "note": "This catalogue is intentionally curated and is not an exhaustive list of every free technology worldwide."
+}
