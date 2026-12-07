@@ -69,6 +69,8 @@ jobs:
           echo "REPORT_DATE=$REPORT_DATE" >> "$GITHUB_ENV"
           echo "date=$REPORT_DATE" >> "$GITHUB_OUTPUT"
       - name: Generate canonical all-page sitemap
+        # superseded by paginated sitemap-urls-*.xml (47k single file broke the 1 GB Pages build)
+        if: false
         run: node scripts/generate-sitemaps.cjs
       - name: Generate locale sitemap files and locale index
         run: node scripts/generate-locale-sitemaps.cjs
