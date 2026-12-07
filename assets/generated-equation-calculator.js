@@ -18,7 +18,7 @@
     asin: Math.asin, acos: Math.acos, atan: Math.atan, atan2: Math.atan2,
     sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
     cot: function (x) { return 1 / Math.tan(x); },
-    acot: function (x) { return Math.atan(1 / x); },
+    acot: function (x) { return Math.atan2(1, x); },
     ceil: Math.ceil, floor: Math.floor, round: Math.round, fix: Math.trunc,
     min: Math.min, max: Math.max, pow: Math.pow,
     mod: function (a, b) { return ((a % b) + b) % b; },
@@ -59,7 +59,11 @@
   function dateToDays(str) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
     if (!m) return NaN;
-    return Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000);
+    var d = new Date(0);
+    d.setUTCFullYear(+m[1], +m[2] - 1, +m[3]);
+    d.setUTCHours(0, 0, 0, 0);
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return NaN;
+    return d.getTime() / 86400000;
   }
   function daysToDate(n) {
     var d = new Date(Math.round(n) * 86400000);
@@ -81,7 +85,15 @@
     var known = {};
     (variables || []).forEach(function (v) { known[v] = true; });
     var src = String(eq.formula);
+    // These are expressions, never scripts, property access or string literals.
+    if (!/^[A-Za-z0-9_\s.,()+*/%<>=!?:^×÷-]+$/.test(src)) return null;
+    if (/(?:[A-Za-z_][A-Za-z0-9_]*|\))\s*\./.test(src)) return null;
+    if (!Array.isArray(eq.rhs) || eq.rhs.some(function (v) { return !/^[A-Za-z_][A-Za-z0-9_]*$/.test(v); })) return null;
     var bad = false;
+    src.replace(/\b(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+\b/g, function (literal) {
+      if (!Number.isFinite(Number(literal))) bad = true;
+      return literal;
+    });
     src.replace(/([A-Za-z_][A-Za-z0-9_]*)\s*\(/g, function (m, fn) {
       if (!Object.prototype.hasOwnProperty.call(MATH, fn)) bad = true;
       return m;
@@ -91,7 +103,9 @@
       return 'M.' + fn + '(';
     });
     // every remaining identifier must be an input variable or a constant
-    var stripped = body.replace(/M\.[A-Za-z0-9_]+/g, '').replace(/Math\.PI/g, '');
+    var stripped = body.replace(/M\.[A-Za-z0-9_]+/g, '').replace(/Math\.PI/g, '')
+      // Scientific notation's exponent is part of a number, not a variable.
+      .replace(/\b(?:\d+(?:\.\d*)?|\.\d+)[eE][+-]?\d+\b/g, '0');
     var ids = stripped.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
     for (var i = 0; i < ids.length; i++) {
       if (eq.rhs.indexOf(ids[i]) === -1) return null;
@@ -119,7 +133,7 @@
     Object.keys(known).forEach(function (k) { vals[k] = known[k]; });
     var derived = {};
     var used = {};
-    for (var pass = 0; pass < 5; pass++) {
+    for (var pass = 0; pass < eqs.length; pass++) {
       var changed = false;
       for (var i = 0; i < eqs.length; i++) {
         var e = eqs[i];
@@ -133,7 +147,6 @@
         try { v = e.fn.apply(null, e.rhs.map(function (k) { return vals[k]; })); } catch (_) { continue; }
         if (typeof v === 'boolean') v = v ? 1 : 0;
         if (typeof v !== 'number' || !Number.isFinite(v)) continue;
-        if (Math.abs(v) < 1e-12) v = 0; // remove floating-point noise such as 1.2e-16
         derived[e.lhs] = v;
         vals[e.lhs] = v;
         used[e.lhs] = e;
@@ -257,11 +270,14 @@
   go.addEventListener('click', function () {
     var known = {};
     var blanks = [];
+    var invalid = [];
     inputs().forEach(function (i) {
       if (i.value.trim() === '') { blanks.push(i.name); return; }
       var n = i.type === 'date' ? dateToDays(i.value) : Number(i.value);
       if (Number.isFinite(n)) known[i.name] = n;
+      else invalid.push(humanize(i.name));
     });
+    if (invalid.length) { message(T('Enter valid numbers or calendar dates for: ', 'इनके लिए सही संख्या या कैलेंडर तारीख दर्ज करें: ') + invalid.join(', ')); return; }
     if (!Object.keys(known).length) { message(T('Enter at least one value to calculate.', 'गणना के लिए कम से कम एक मान दर्ज करें।')); return; }
     if (!blanks.length) { message(T('Leave at least one field blank. The calculator solves for the blank fields.', 'कम से कम एक खाना ख़ाली छोड़ें। कैलकुलेटर ख़ाली खानों को हल करता है।')); return; }
     var res = solve(eqs, known);
