@@ -57,7 +57,7 @@ test('primary navigation follows category order and exposes the international hu
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
   assert.match(shell,/nav\.embed/);
-  assert.match(shell,/r\+'tax\.html'/);
+  assert.ok(shell.includes('r+"tax.html"'));
 });
 
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
@@ -158,9 +158,9 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   assert.match(homepageShell, /if\(currentTheme!=='dark'\)currentTheme='light'/);
   assert.match(shell, /normalModeButton\.addEventListener\("click",\(\)=>applyTheme\("light"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
-  assert.match(css, /html\[data-fc-theme="light"\]\{color-scheme:light\}/);
+  assert.match(css, /html\\[data-fc-theme=light\\]\\{color-scheme:light\\}/);
   assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
-  assert.match(css, /html\[data-fc-theme="dark"\] body>\.fc-display-panel \.fc-theme-mode-options \.fc-display-action\{[\s\S]*?color:#edf3f8!important/);
+  assert.match(css, /html\\[data-fc-theme=dark\\] body>\\.fc-display-panel \\.fc-theme-mode-options \\.fc-display-action\\{[\\s\\S]*?color:#edf3f8!important/);
 });
 
 test('Tax and Salary calculators page does not repeat Home or All Calculators in the page body', () => {
@@ -194,7 +194,7 @@ test('shared footer has identical responsive sizing rules across all public page
   assert.match(css, /footer\.fc-global-footer\{[\s\S]*?padding:16px 0 0!important/);
   assert.match(css, /footer\.fc-global-footer \.fc-global-footer-inner\{[\s\S]*?width:min\(1440px,96%\)!important/);
   assert.match(css, /footer\.fc-global-footer \.fc-footer-top\{[\s\S]*?min-height:64px!important/);
-  assert.match(css, /@media\(max-width:760px\)[\s\S]*?footer\.fc-global-footer \.fc-global-footer-inner\{width:92%!important/);
+  assert.ok(css.includes('footer.fc-global-footer .fc-global-footer-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:92%!important'), 'Mobile footer layout must retain a full-width stacked layout.');
 });
 
 
@@ -265,7 +265,7 @@ test('shared Footer omits category links already available in the header', () =>
 test('language selector refreshes the published locale catalogue instead of reusing stale Coming soon labels', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'config/language-catalogue.json'), 'utf8'));
-  assert.match(shell, /fetch\('\/config\/language-catalogue\.json\?v=20261125-1',\{cache:'no-store',credentials:'same-origin'\}\)/);
+  assert.ok(shell.includes('fetch("/config/language-catalogue.json?v=20261125-1",{cache:"no-store",credentials:"same-origin"})'));
   assert.equal(catalogue.locales.length, catalogue.total, 'Every configured locale must be represented in the catalogue.');
   assert.ok(catalogue.locales.some(locale => locale.code === 'hi'), 'Hindi must remain in the language catalogue.');
   assert.ok(catalogue.locales.some(locale => locale.code === 'en'), 'English must remain in the language catalogue.');
