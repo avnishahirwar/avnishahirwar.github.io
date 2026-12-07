@@ -2179,11 +2179,11 @@ test('homepage shows the curated popular calculator links without embedding the 
   assert.equal(new Set(routes).size, 18);
   for (const route of routes) {
     if (index.some(item => item.url === route)) continue;
-    const target = path.join(root, route.replace(/^\\/+/, ''));
+    const target = path.join(root, route.replace(/^\/+/, ''));
     assert.ok(fs.existsSync(target), 'popular route exists locally: ' + route);
     const targetHtml = fs.readFileSync(target, 'utf8');
-    const robots = targetHtml.match(/<meta\\b[^>]*\\bname=["']robots["'][^>]*>/i)?.[0] || '';
-    assert.match(robots, /\\bnoindex\\b/i, 'popular routes omitted from the search index must be intentionally noindex: ' + route);
+    const robots = targetHtml.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i)?.[0] || '';
+    assert.match(robots, /\bnoindex\b/i, 'popular routes omitted from the search index must be intentionally noindex: ' + route);
   }
   assert.match(page, /class="home-popular-tools"/);
 });
