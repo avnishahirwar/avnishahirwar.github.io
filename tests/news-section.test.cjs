@@ -174,7 +174,8 @@ test('News articles expose matching visible headlines, bylines, timestamps and N
 test('News sitemap includes only valid NewsArticle URLs published within the last 48 hours', () => {
   const now = new Date('2026-12-03T06:35:00Z');
   const { xml, entries } = buildNewsSitemap({ root: ROOT, now });
-  assert.equal(entries.length, 7);
+  assert.ok(entries.length >= ARTICLES.length, 'all curated recent news reports must be included');
+  assert.ok(entries.every(entry => entry.publishedMs >= now.getTime() - MAX_AGE_MS && entry.publishedMs <= now.getTime() + 5 * 60 * 1000), 'every sitemap entry must be inside the rolling 48-hour window');
   assert.ok(xml.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'));
   assert.ok(xml.includes('<news:name>Friendly Calculator</news:name>'));
   assert.ok(xml.includes('<news:language>en</news:language>'));
@@ -213,8 +214,8 @@ test('News is discoverable from the homepage and generated shared navigation/foo
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const shell = fs.readFileSync(path.join(ROOT, 'assets', 'site-shell.js'), 'utf8');
   assert.ok(home.includes('href="/news/">News</a>'));
-  assert.ok(shell.includes("['News','/news/']"), 'News must appear in shared primary navigation');
-  assert.ok(shell.includes("footerLabelSet.push('News')"), 'News must appear in shared footer');
+  assert.ok(shell.includes('["News","/news/"]'), 'News must appear in shared primary navigation');
+  assert.ok(shell.includes('footerLabelSet.push("News")'), 'News must appear in shared footer');
   assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
 });
 
