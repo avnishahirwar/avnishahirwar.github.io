@@ -51,8 +51,8 @@ function catalogueStats() {
 function catalogueCount() { return catalogueStats().total; }
 
 function directoryRoutes(html) {
-  return new Set([...html.matchAll(/href="((?:\/[a-z]{2,3})?\/(?:calculators|international)\/[^"#?]+\.html)"/g)]
-    .map(match => match[1].replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/, '')));
+  return new Set([...html.matchAll(/href="((?:\/[a-z]{2,3})?\/(?:calculator|calculators|international)\/[^"#?]+\.html)"/g)]
+    .map(match => match[1].replace(/^\/[a-z]{2,3}(?=\/(?:calculator|calculators|international)\/)/, '')));
 }
 
 function escapeHtml(value) {
@@ -159,7 +159,7 @@ const index=document.getElementById('calculator-category-index');
 const no=document.getElementById('noResults');
 if(!input||!categoryFilter||!status)return;
 const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
+const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.origin).pathname.replace(/^\\/[a-z]{2,3}(?=\\/(?:calculator|calculators|international)\\/)/,'')}catch{return card.getAttribute('href')||''}};
 const groupLabels=new Map();
 groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\\s+/g,' ').trim();groupLabels.set(group.id,label);});
 cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-catalog-calculators');card.dataset.directoryCategory=group?.id||'resources';});
@@ -169,7 +169,7 @@ cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-
   const matchesText=!query||normalize((card.textContent||'')+' '+(card.dataset.search||'')).includes(query);
   const matchesCategory=!category||card.dataset.directoryCategory===category;
   const matches=matchesText&&matchesCategory; card.hidden=!matches;
-	  if(matches&&(query||category)){const path=routeFor(card);if(card.dataset.indexingStatus==='quality-review')reviewRoutes.add(path);else if(card.dataset.type==='calculator'||/^\\/(?:calculators|international)\\//.test(path))calculatorRoutes.add(path);else resourceRoutes.add(path);}
+	  if(matches&&(query||category)){const path=routeFor(card);if(card.dataset.indexingStatus==='quality-review')reviewRoutes.add(path);else if(card.dataset.type==='calculator'||/^\\/(?:calculator|calculators|international)\\//.test(path))calculatorRoutes.add(path);else resourceRoutes.add(path);}
  }
  for(const group of groups){const visible=[...group.querySelectorAll('a.card[data-search]')].some(card=>!card.hidden);group.hidden=!!(query||category)&&!visible;}
  if(index)index.hidden=!!(query||category);
