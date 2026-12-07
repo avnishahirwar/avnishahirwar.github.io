@@ -10,6 +10,7 @@ const manifestDefault = require('../config/localization-review-manifest.json');
 const ORIGIN = 'https://friendlycalculator.in';
 const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'vendor', 'dist', 'coverage', 'artifacts', 'admin', 'avnish-ai', 'tests']);
 const SKIP_FILES = new Set(['404.html', 'offline.html']);
+const REGIONAL_ENGLISH_ROOTS = new Set(['ae', 'au', 'ca', 'in', 'us']);
 
 function walkHtml(root, relative) {
   const rel = relative || '';
@@ -27,7 +28,7 @@ function walkHtml(root, relative) {
 }
 
 function attribute(tag, name) {
-  const pattern = /([a-z:-]+)\\s*=\\s*("([^"]*)"|'([^']*)')/gi;
+  const pattern = /([a-z:-]+)\s*=\s*("([^"]*)"|'([^']*)')/gi;
   let match;
   while ((match = pattern.exec(tag))) {
     if (match[1].toLowerCase() === name.toLowerCase()) return match[3] !== undefined ? match[3] : match[4];
@@ -36,7 +37,7 @@ function attribute(tag, name) {
 }
 
 function metaContent(html, key, keyName) {
-  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
     if ((attribute(tag, keyName || 'name') || '').toLowerCase() === key.toLowerCase()) {
       return attribute(tag, 'content');
@@ -46,9 +47,9 @@ function metaContent(html, key, keyName) {
 }
 
 function canonicalHref(html) {
-  const tags = html.match(/<link\\b[^>]*>/gi) || [];
+  const tags = html.match(/<link\b[^>]*>/gi) || [];
   for (const tag of tags) {
-    if ((attribute(tag, 'rel') || '').toLowerCase().split(/\\s+/).includes('canonical')) {
+    if ((attribute(tag, 'rel') || '').toLowerCase().split(/\s+/).includes('canonical')) {
       return attribute(tag, 'href');
     }
   }
@@ -56,12 +57,12 @@ function canonicalHref(html) {
 }
 
 function documentLang(html) {
-  const tag = html.match(/<html\\b[^>]*>/i);
+  const tag = html.match(/<html\b[^>]*>/i);
   return tag ? attribute(tag[0], 'lang').toLowerCase() : '';
 }
 
 function documentDir(html) {
-  const tag = html.match(/<html\\b[^>]*>/i);
+  const tag = html.match(/<html\b[^>]*>/i);
   return tag ? (attribute(tag[0], 'dir') || 'ltr').toLowerCase() : 'ltr';
 }
 
@@ -73,11 +74,11 @@ function normalizePath(value) {
 }
 
 function isIndexable(html) {
-  const tags = html.match(/<meta\\b[^>]*>/gi) || [];
+  const tags = html.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
     const name = (attribute(tag, 'name') || '').toLowerCase();
     if (name !== 'robots' && name !== 'googlebot') continue;
-    if (/\\bnoindex\\b/i.test(attribute(tag, 'content'))) return false;
+    if (/\bnoindex\b/i.test(attribute(tag, 'content'))) return false;
   }
   return true;
 }
@@ -129,7 +130,10 @@ function auditLocalizationReadiness(root, options) {
   const locales = catalogue.locales.filter(item => item.code !== catalogue.defaultLocale);
   const requiredChecks = manifest.requiredChecks || [];
   const approvals = new Map((manifest.approvals || []).map(item => [item.locale + '/' + item.path, item]));
-  const englishFiles = walkHtml(root, '').filter(file => !locales.some(locale => file.startsWith(locale.code + '/')));
+  const englishFiles = walkHtml(root, '').filter(file => {
+    const first = file.split('/')[0];
+    return !locales.some(locale => first === locale.code) && !REGIONAL_ENGLISH_ROOTS.has(first);
+  });
   const englishIndexable = englishFiles.filter(file => isIndexable(fs.readFileSync(path.join(root, file), 'utf8')));
   const englishPaths = new Set(englishIndexable);
   const localeResults = {};
@@ -156,10 +160,10 @@ function auditLocalizationReadiness(root, options) {
       const html = fs.readFileSync(absolute, 'utf8');
       const sourcePath = sourcePathFor(file, locale.code);
       const sourceFile = path.join(root, sourcePath);
-      const title = (html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || '';
+      const title = (html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
       const description = metaContent(html, 'description').trim();
       const sourceHtml = fs.existsSync(sourceFile) ? fs.readFileSync(sourceFile, 'utf8') : '';
-      const sourceTitle = (sourceHtml.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || '';
+      const sourceTitle = (sourceHtml.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
       const sourceDescription = metaContent(sourceHtml, 'description').trim();
       const reasons = suspiciousMetadata(
         locale.nativeName,
@@ -275,7 +279,7 @@ function renderMarkdown(report) {
     '',
     'This report is a release-readiness gate, not a linguistic certification. Human reviewers remain responsible for translation accuracy and regional correctness.',
     ''
-  ].join('\\n');
+  ].join('\n');
 }
 
 function runCli(argv) {
@@ -283,8 +287,8 @@ function runCli(argv) {
   const report = auditLocalizationReadiness(root);
   process.stdout.write(renderMarkdown(report));
   if (argv.includes('--strict') && report.readyLocaleCount !== report.targetLanguageCount) {
-    process.stderr.write('\\nLocalization release gate failed: ' + report.readyLocaleCount +
-      ' of ' + report.targetLanguageCount + ' locales are ready.\\n');
+    process.stderr.write('\nLocalization release gate failed: ' + report.readyLocaleCount +
+      ' of ' + report.targetLanguageCount + ' locales are ready.\n');
     process.exitCode = 1;
   }
 }
