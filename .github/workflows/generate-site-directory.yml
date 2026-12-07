@@ -1,4 +1,5 @@
 name: Generate calculator site directory
+# The generator repairs missing public social tags additively before rebuilding catalogue output.
 
 on:
   push:
@@ -69,6 +70,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Add missing public social metadata without overwriting existing page copy
+        run: node scripts/repair-public-social-metadata.cjs --write
       - name: Merge current search-index additions
         run: node scripts/merge-search-index.cjs
       - name: Generate the current canonical XML sitemap before building the directory

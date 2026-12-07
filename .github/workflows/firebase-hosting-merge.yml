@@ -1,9 +1,7 @@
 name: Deploy Firebase Hosting
 
+# GitHub Pages is the production host; keep Firebase deploy manual-only while its free Hosting quota is exhausted.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
