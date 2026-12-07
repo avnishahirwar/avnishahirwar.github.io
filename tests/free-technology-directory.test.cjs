@@ -25,7 +25,7 @@ test('catalogue has seven useful categories and at least forty curated entries',
 });
 
 test('directory clearly distinguishes discovery examples from implemented integrations', () => {
-  assert.match(page, /not represented as a native Friendly Calculator integration/i);
+  assert.match(page, /not a misleading claim that every named platform is natively connected/i);
   assert.match(page, /Requires a separate adapter/);
   assert.match(page, /Already published/);
   assert.match(catalog.integration_policy, /not a claim of native/i);
