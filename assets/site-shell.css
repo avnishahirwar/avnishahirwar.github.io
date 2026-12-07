@@ -204,3 +204,7 @@ body :is(button,input[type=submit],input[type=button],select,summary,a.btn,a.but
 @media(max-width:420px){main{width:100%!important}main :is(.panel,.content,.card,.calculator-card,.tool,.section){padding-inline:14px!important}main :is(.actions,.button-row,.btn-row,.form-actions,.fc-tool-actions,.fc-share-actions)>:is(button,.btn,.button,input[type=submit],input[type=button]){flex-basis:100%;width:100%}}
 .fc-display-panel{max-height:min(88dvh,760px);padding-bottom:calc(18px + var(--fc-safe-bottom))}.fc-display-backdrop{z-index:1090!important}.fc-display-panel{z-index:1100!important}@media(max-width:760px){.fc-display-panel{inset:auto var(--fc-safe-inline-end) var(--fc-safe-bottom) var(--fc-safe-inline);width:auto;max-width:none;border-radius:16px}#fc-ai-lazy-launch{bottom:calc(12px + var(--fc-safe-bottom))!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}@media print{html,body{overflow:visible;background:#fff!important;color:#000!important}.fc-display-panel,.fc-display-backdrop,#fc-display-settings,#fc-ai-lazy-launch{display:none!important}}
+
+/* Keep the shared brand marks exactly the same size in Header and Footer at every viewport. */
+.fc-global-brand .fc-brand-mark{width:34px!important;height:34px!important;flex-basis:34px!important}
+footer.fc-global-footer .fc-footer-intro .fc-footer-mark{width:34px!important;height:34px!important}
