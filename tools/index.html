@@ -8,7 +8,7 @@
 <meta property="og:title" content="सभी फ्री टेक्नोलॉजी टूल्स | Friendly Calculator">
 <meta name="theme-color" content="#101c2c">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
 <meta property="og:title" content="सभी फ्री टेक्नोलॉजी टूल्स">
 <meta property="og:description" content="26+ नए फ्री ऑनलाइन टूल्स — QR, पासवर्ड, JSON, हैश, कन्वर्टर, कैलकुलेटर। सब कुछ ब्राउज़र में, बिना लॉगिन।">
 <meta property="og:type" content="website">
-
+<link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "सभी फ्री टेक्नोलॉजी टूल्स", "description": "26+ नए फ्री ऑनलाइन टूल्स — QR, पासवर्ड, JSON, हैश, कन्वर्टर, कैलकुलेटर। सब कुछ ब्राउज़र में, बिना लॉगिन।", "url": "https://friendlycalculator.in/tools/सभी-फ्री-टेक्नोलॉजी-टूल्स.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
 
 <meta property="og:url" content="https://friendlycalculator.in/tools">
@@ -33,14 +33,7 @@
 </head>
 <body>
 
-<header class="site"><div class="wrap">
-  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
-  <nav>
-    <a href="/tools/">सभी टूल्स</a>
-    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
-    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
-  </nav>
-</div></header>
+<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/extension/">Browser extension</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/free-tools/">Free tech</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
 <main>
 <h1 data-hi="सभी फ्री टेक्नोलॉजी टूल्स" data-en="All Free Technology Tools">सभी फ्री टेक्नोलॉजी टूल्स</h1>
 <p class="lede" data-hi="26+ नए फ्री ऑनलाइन टूल्स — QR, पासवर्ड, JSON, हैश, कन्वर्टर, कैलकुलेटर। सब कुछ ब्राउज़र में, बिना लॉगिन।" data-en="26+ free online tools — QR, password, JSON, hash, converters, calculators. All in-browser, no login.">26+ नए फ्री ऑनलाइन टूल्स — QR, पासवर्ड, JSON, हैश, कन्वर्टर, कैलकुलेटर। सब कुछ ब्राउज़र में, बिना लॉगिन।</p>
@@ -49,7 +42,7 @@
 </main>
 <footer class="site"><div class="wrap">
   &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
- 
+  · 
 </div></footer>
 <script src="/assets/calc.js"></script>
 <script>
@@ -59,8 +52,9 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  document.querySelectorAll("[data-hi]").forEach(function(el){
    el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
  localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")!=="hi"){document.querySelectorAll("[data-hi]").forEach(function(el){el.textContent=el.getAttribute("data-en");});document.documentElement.lang="en";var b=document.getElementById("langToggle");if(b)b.textContent="हिं";}})();
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
 <script></script>
+<script defer src="/assets/site-shell.js?v=20261205-locale-sticky-v1"></script>
 </body>
 </html>
