@@ -218,7 +218,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)') && shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)') && shell.includes('regionalSettingsControls.appendChild(unitControl2)'), 'All regional preferences are mirrored in Settings.');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)') && shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)') && shell.includes('regionalSettingsControls.appendChild(unitControl2)'), 'All regional preferences are mirrored in Settings.');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors share equal sizing.');
+  assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:34px'), 'Header regional selectors retain consistent compact sizing.');
 });
 
 test('expanded More navigation renders every secondary link as a full-width menu card on mobile', () => {
