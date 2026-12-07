@@ -71,7 +71,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(!headerMarkup.includes('fc-settings-row'), 'Legacy regional row must not be rendered in the header.');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl2)'), 'Currency remains functional in Settings.');
-  assert.ok(shell.includes("headerCurrencySource.cloneNode(true)") && shell.includes("headerCurrencyControl.className='fc-header-currency-control'"), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
+  assert.ok(shell.includes('headerCurrencySource.cloneNode(!0)') && shell.includes('headerCurrencyControl.className="fc-header-currency-control"'), 'A separate currency selector must be mirrored into the Header without moving the Settings control.');
   assert.ok(shell.includes("headerCurrencySelect.id='fc-header-currency-select'") && shell.includes("headerLanguageControl.after(headerCurrencyControl)"), 'Display currency must appear immediately after Language in the Header with a unique ID.');
   assert.ok(shell.includes("window.FCLocale.setCurrency(headerCurrencySelect.value)") && shell.includes("window.addEventListener('fc:localechange',syncHeaderCurrency)") && shell.includes("window.addEventListener('fc:locale-ready',syncHeaderCurrency)"), 'Header currency changes must persist through FCLocale and stay synchronized with Settings.');
 
@@ -123,7 +123,7 @@ test('header order places Login immediately before Language and keeps Sitemap on
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))'));
   assert.ok(shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'));
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(css.includes('.fc-global-footer-links a[aria-current="page"]'));
+  assert.ok(css.includes('.fc-global-footer-links a[aria-current=page]'));
   assert.ok(css.includes('.fc-global-links>.fc-all-calculators-link'));
 });
 
@@ -212,7 +212,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('regionalControlsSource.innerHTML=formatControl'), 'Original locale selector remains available to FCLocale.');
   assert.ok(shell.includes('regionalMarkup.innerHTML=currencyControl+countryControl+unitControl'), 'Original country and units controls are staged for compatibility.');
-  assert.ok(shell.includes("countryFormatLabel.className='fc-country-format-control'"), 'Country & format uses one combined visible selector.');
+  assert.ok(shell.includes("countryFormatLabel.className="fc-country-format-control""), 'Country & format uses one combined visible selector.');
   assert.ok(shell.includes('compatibilityControls.append(countryControl,formatControl)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
@@ -250,10 +250,10 @@ test('shared Footer omits category links already available in the header', () =>
   assert.ok(shell.includes('fc-global-links'), 'Primary header navigation must remain available.');
   assert.ok(shell.includes("const footerCategoryHrefs=new Set("), 'Footer must explicitly filter header-only category destinations.');
   assert.ok(shell.includes('!isHeaderOnlyCategoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
-  assert.ok(shell.indexOf('const isHeaderOnlyCategoryLink=') < shell.indexOf('try {'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
-  assert.ok(shell.indexOf('const isFooterDirectoryLink=') < shell.indexOf('try {'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
-  assert.equal((shell.match(/const isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
-  assert.equal((shell.match(/const isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
+  assert.ok(shell.indexOf('isHeaderOnlyCategoryLink=') < shell.indexOf('try{'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
+  assert.ok(shell.indexOf('isFooterDirectoryLink=') < shell.indexOf('try{'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
+  assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
+  assert.equal((shell.match(/isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
   for (const [label, href] of categoryLinks) {
     assert.ok(shell.includes("['" + label + "','" + href + "']") || shell.includes("'" + href + "'"), 'Header/category destination must remain configured: ' + label);
   }
