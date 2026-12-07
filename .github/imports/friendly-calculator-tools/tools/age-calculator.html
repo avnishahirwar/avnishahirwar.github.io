@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>उम्र कैलकुलेटर</title>
+<meta name="description" content="जन्मतिथि भरें — साल-महीने-दिन, कुल दिन और अगला जन्मदिन कितने दिन बाद।">
+<meta name="keywords" content="age calculator, umr">
+<link rel="canonical" href="https://friendlycalculator.in/tools/age-calculator.html">
+<meta property="og:title" content="उम्र कैलकुलेटर">
+<meta property="og:description" content="जन्मतिथि भरें — साल-महीने-दिन, कुल दिन और अगला जन्मदिन कितने दिन बाद।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "उम्र कैलकुलेटर", "description": "जन्मतिथि भरें — साल-महीने-दिन, कुल दिन और अगला जन्मदिन कितने दिन बाद।", "url": "https://friendlycalculator.in/tools/उम्र-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="उम्र कैलकुलेटर" data-en="Age Calculator">उम्र कैलकुलेटर</h1>
+<p class="lede" data-hi="जन्मतिथि भरें — साल-महीने-दिन, कुल दिन और अगला जन्मदिन कितने दिन बाद।" data-en="Date of birth to years-months-days, total days and days to next birthday.">जन्मतिथि भरें — साल-महीने-दिन, कुल दिन और अगला जन्मदिन कितने दिन बाद।</p>
+<div class="field"><label for="dob">जन्मतिथि</label><input id="dob" type="date"></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){
+var v=document.getElementById("dob").value;if(!v){document.getElementById("res").innerHTML="⚠ जन्मतिथि चुनें";return;}
+var o=FC.ageDetail(new Date(v));
+document.getElementById("res").innerHTML='<span class="big">'+o.years+' साल '+o.months+' महीने '+o.days+' दिन</span>'
++'<table><tr><td>कुल दिन</td><td>'+o.totalDays.toLocaleString('en-IN')+'</td></tr>'
++'<tr><td>अगला जन्मदिन</td><td>'+o.nextBirthdayDays+' दिन बाद</td></tr></table>';}</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>यूनिट कन्वर्टर (लंबाई/वज़न/तापमान)</title>
+<meta name="description" content="मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।">
+<meta name="keywords" content="unit converter meter feet kg pound temperature">
+<link rel="canonical" href="https://friendlycalculator.in/tools/unit-converter.html">
+<meta property="og:title" content="यूनिट कन्वर्टर (लंबाई/वज़न/तापमान)">
+<meta property="og:description" content="मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "यूनिट कन्वर्टर", "description": "मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।", "url": "https://friendlycalculator.in/tools/यूनिट-कन्वर्टर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="यूनिट कन्वर्टर (लंबाई/वज़न/तापमान)" data-en="Unit Converter (Length/Weight/Temperature)">यूनिट कन्वर्टर (लंबाई/वज़न/तापमान)</h1>
+<p class="lede" data-hi="मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।" data-en="Convert length, weight, temperature and data units in one place.">मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।</p>
+<div class="row"><div class="field"><label for="uv">मान</label><input id="uv" type="number" value="1" step="any"></div><div class="field"><label for="ufrom">से</label><select id="ufrom"></select></div><div class="field"><label for="uto">में</label><select id="uto"></select></div></div><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>var T={length:FC.LENGTH,weight:FC.WEIGHT,data:FC.DATA};
+function fill(k){var f=document.getElementById("ufrom"),t=document.getElementById("uto");
+f.innerHTML=t.innerHTML=Object.keys(T[k]).map(u=>'<option>'+u+'</option>').join("");
+f.value=Object.keys(T[k])[0];t.value=Object.keys(T[k])[1];calc();}
+function calc(){var k=document.getElementById("ukind").value,v=parseFloat(document.getElementById("uv").value);
+if(k==="temp"){var r=FC.tempConvert(v,document.getElementById("ufrom").value,document.getElementById("uto").value);
+document.getElementById("res").innerHTML='<span class="big">'+(+r.toFixed(3))+' '+document.getElementById("uto").value+'</span>';return;}
+var r=FC.convert(v,document.getElementById("ufrom").value,document.getElementById("uto").value,T[k]);
+document.getElementById("res").innerHTML='<span class="big">'+(+r.toFixed(6))+' '+document.getElementById("uto").value+'</span>';}
+document.getElementById("ukind").addEventListener("change",e=>fill(e.target.value));
+["uv","ufrom","uto"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+fill("length");</script>
+</body>
+</html>
