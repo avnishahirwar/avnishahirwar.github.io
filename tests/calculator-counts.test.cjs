@@ -202,5 +202,5 @@ test('About-page repeated catalogue summaries use the same current core and inte
 
 test('homepage exposes the Salary Breakup Calculator as a crawlable internal link', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(homepage, /<a href="\\/calculators\\/salary-breakup-calculator\\.html">Salary Breakup Calculator<\\/a>/);
+  assert.ok(homepage.includes('<a href="/calculators/salary-breakup-calculator.html">Salary Breakup Calculator</a>'), 'homepage should expose the canonical Salary Breakup Calculator link');
 });
