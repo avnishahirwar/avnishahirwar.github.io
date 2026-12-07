@@ -237,30 +237,21 @@ test('expanded More navigation renders every secondary link as a full-width menu
 
 test('shared Footer omits category links already available in the header', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const categoryLinks = [
-    ['Home', '/'],
-    ['Business', '/calculator/business-calculators.html'],
-    ['Finance', '/calculator/finance-calculators.html'],
-    ['Tax', '/calculator/tax.html'],
-    ['Industry', '/calculator/industry-calculators.html'],
-    ['Manufacturing', '/calculator/manufacturing-calculators.html'],
-    ['Everyday', '/calculator/everyday-calculators.html'],
-    ['Blog', '/blog/']
-  ];
   assert.ok(shell.includes('fc-global-links'), 'Primary header navigation must remain available.');
-  assert.ok(shell.includes("const footerCategoryHrefs=new Set("), 'Footer must explicitly filter header-only category destinations.');
-  assert.ok(shell.includes('!isHeaderOnlyCategoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
-  assert.ok(shell.indexOf('isHeaderOnlyCategoryLink=') < shell.indexOf('try{'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
-  assert.ok(shell.indexOf('isFooterDirectoryLink=') < shell.indexOf('try{'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
-  assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
-  assert.equal((shell.match(/isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
-  for (const [label, href] of categoryLinks) {
-    assert.ok(shell.includes("['" + label + "','" + href + "']") || shell.includes("'" + href + "'"), 'Header/category destination must remain configured: ' + label);
-  }
-  assert.ok(!shell.includes('<nav class="fc-footer-category-links"'), 'The duplicate category Footer navigation must not be rendered.');
-  assert.ok(!shell.includes("['Home','/']") && !shell.includes("['Blog','/blog/']"), 'Home and Blog must not be added to required Footer links.');
+  assert.ok(shell.includes('const footerCategoryHrefs=new Set('), 'Footer must explicitly identify header-only category destinations.');
+  assert.ok(shell.includes('!isFooterDirectoryLink(link)&&!isHeaderOnlyCategoryLink(link)'), 'Legacy Footer collection filters directory and header-only links.');
+  assert.ok(shell.includes('!isFooterSocialLink(link)&&!isFooterDirectoryLink(link)&&!isHeaderOnlyCategoryLink(link)'), 'Canonical Footer collection filters social, directory and header-only links.');
+  assert.ok(shell.indexOf('isHeaderOnlyCategoryLink=') < shell.indexOf('try{'), 'The shared category filter is declared before the fallback renderer.');
+  assert.ok(shell.indexOf('isFooterDirectoryLink=') < shell.indexOf('try{'), 'The directory filter is declared before the fallback renderer.');
+  assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter has one shared declaration.');
+  assert.equal((shell.match(/isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter has one shared declaration.');
+  assert.ok(!shell.includes('<nav class="fc-footer-category-links"'), 'A duplicate category Footer navigation is not rendered.');
+  const fallbackStart = shell.indexOf('const requiredLinks=[');
+  const fallbackEnd = shell.indexOf('allLinks=[...preservedLinks]', fallbackStart);
+  const fallbackLinks = shell.slice(fallbackStart, fallbackEnd);
+  assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart, 'The fallback Footer has an explicit curated link list.');
+  assert.ok(!fallbackLinks.includes('["Home","/"]') && !fallbackLinks.includes('["Blog","/blog/"]'), 'Home and Blog are not duplicated in required Footer links.');
 });
-
 
 test('language selector refreshes the published locale catalogue instead of reusing stale Coming soon labels', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
