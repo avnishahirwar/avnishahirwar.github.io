@@ -43,7 +43,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
 (function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
 <script>function run(){
-var taxable=Math.max(0,parseFloat(document.getElementById("gross").value)||0-75000-parseFloat(document.getElementById("ded").value)||0);
+var taxable=Math.max(0,(parseFloat(document.getElementById("gross").value)||0)-75000-(parseFloat(document.getElementById("ded").value)||0));
 var o=FC.incomeTaxNew(taxable);
 document.getElementById("res").innerHTML='<span class="big">कुल कर: ₹'+o.total.toLocaleString('en-IN',{maximumFractionDigits:0})+'</span>'
 +'<table><tr><td>कर योग्य आय (₹75k मानक कटौती के बाद)</td><td>₹'+taxable.toLocaleString('en-IN',{maximumFractionDigits:0})+'</td></tr>'
