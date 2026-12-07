@@ -38,7 +38,7 @@ function executeCalculator(slug, values) {
   return { result: elements.result.textContent, status: elements.status.textContent };
 }
 
-test('ten new safe Omni-inspired math and conversion calculators are indexed and discoverable', { skip: !batchAvailable }, () => {
+test('ten new safe math and conversion calculators are indexed and discoverable', { skip: !batchAvailable }, () => {
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');

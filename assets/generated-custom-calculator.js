@@ -7,9 +7,9 @@
   function run(){
     const values=Object.fromEntries([...form.elements].filter(x=>x.name).map(x=>[x.name,x.value]));
     const exports={}; let handler=null; let resultInputs=[];
-    const omni={onResult:function(inputs,fn){resultInputs=Array.isArray(inputs)?inputs:[];handler=fn;}};
+    const fcApi={onResult:function(inputs,fn){resultInputs=Array.isArray(inputs)?inputs:[];handler=fn;}};
     try{
-      new Function('omni',c.js+'\n')(omni);
+      new Function('fcApi',c.js+'\n')(fcApi);
       if(typeof handler!=='function')throw Error('This calculator has no result handler.');
       const ctx={
         getRawInput:k=>values[k]===undefined?'':values[k],
