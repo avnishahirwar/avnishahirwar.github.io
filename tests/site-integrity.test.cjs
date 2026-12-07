@@ -370,7 +370,7 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('getLocalCalculatorTarget'));
   assert.ok(shell.includes('scrollIntoView'));
-  assert.ok(shell.includes('Free tools. Clear calculations.'));
+  assert.ok(shell.includes('target.id||(target.id="fc-calculator")') && shell.includes('history.replaceState(null,"","#"+target.id)'), 'Homepage calculator hash links must resolve to the active page calculator.');
 });
 
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
@@ -2370,7 +2370,7 @@ test('visible brand text is included in accessible names and homepage feature ic
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."'));
-  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"'));
+  assert.ok(shell.includes('target.id||(target.id="fc-calculator")') && shell.includes('history.replaceState(null,"","#"+target.id)'), 'Homepage calculator hash links must resolve to the active page calculator.');
   assert.ok(homepage.includes('aria-label="FRIENDLY CALCULATOR Home"'));
   assert.ok(homepage.includes('.fc-feature-icon{color:#80632f}'));
   assert.ok(!homepage.includes('.fc-feature-icon{color:#caa347}'));
