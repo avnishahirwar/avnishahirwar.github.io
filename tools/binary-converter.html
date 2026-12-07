@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,7 +44,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  document.querySelectorAll("[data-hi]").forEach(function(el){
    el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
  localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+(function(){(function(){if(localStorage.getItem("fc_lang")!=="hi"){document.querySelectorAll("[data-hi]").forEach(function(el){el.textContent=el.getAttribute("data-en");});document.documentElement.lang="en";var b=document.getElementById("langToggle");if(b)b.textContent="हिं";}})();})();
 </script>
 <script>function go(){var v=document.getElementById("num").value.trim(),b=+document.getElementById("base").value;
 var n=parseInt(v,b);if(isNaN(n)){document.getElementById("res").textContent="⚠ सही संख्या भरें";return;}
