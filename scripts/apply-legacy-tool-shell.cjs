@@ -21,12 +21,12 @@ for (const directory of directories) {
     let html = fs.readFileSync(file, 'utf8');
     const original = html;
     if (!html.includes('/assets/site-shell.css')) {
-      if (!/<\\/head>/i.test(html)) throw new Error('Cannot safely add shared CSS: ' + path.relative(root, file));
-      html = html.replace(/<\\/head>/i, '  ' + stylesheet + '\\n</head>');
+      if (!/<\/head>/i.test(html)) throw new Error('Cannot safely add shared CSS: ' + path.relative(root, file));
+      html = html.replace(/<\/head>/i, '  ' + stylesheet + '\n</head>');
     }
     if (!html.includes('/assets/site-shell.js')) {
-      if (!/<\\/body>/i.test(html)) throw new Error('Cannot safely add shared shell: ' + path.relative(root, file));
-      html = html.replace(/<\\/body>/i, '  ' + shellScript + '\\n</body>');
+      if (!/<\/body>/i.test(html)) throw new Error('Cannot safely add shared shell: ' + path.relative(root, file));
+      html = html.replace(/<\/body>/i, '  ' + shellScript + '\n</body>');
     }
     if (html !== original) {
       changed.push(path.relative(root, file).split(path.sep).join('/'));
