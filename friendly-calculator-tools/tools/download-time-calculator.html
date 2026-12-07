@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>डाउनलोड टाइम कैलकुलेटर</title>
+<meta name="description" content="फ़ाइल साइज़ और आपकी इंटरनेट स्पीड डालें — डाउनलोड/अपलोड में कितना समय लगेगा।">
+<meta name="keywords" content="download time calculator internet speed">
+<link rel="canonical" href="https://friendlycalculator.in/tools/download-time-calculator.html">
+<meta property="og:title" content="डाउनलोड टाइम कैलकुलेटर">
+<meta property="og:description" content="फ़ाइल साइज़ और आपकी इंटरनेट स्पीड डालें — डाउनलोड/अपलोड में कितना समय लगेगा।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "डाउनलोड टाइम कैलकुलेटर", "description": "फ़ाइल साइज़ और आपकी इंटरनेट स्पीड डालें — डाउनलोड/अपलोड में कितना समय लगेगा।", "url": "https://friendlycalculator.in/tools/डाउनलोड-टाइम-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="डाउनलोड टाइम कैलकुलेटर" data-en="Download Time Calculator">डाउनलोड टाइम कैलकुलेटर</h1>
+<p class="lede" data-hi="फ़ाइल साइज़ और आपकी इंटरनेट स्पीड डालें — डाउनलोड/अपलोड में कितना समय लगेगा।" data-en="File size and internet speed to estimated download/upload time.">फ़ाइल साइज़ और आपकी इंटरनेट स्पीड डालें — डाउनलोड/अपलोड में कितना समय लगेगा।</p>
+<div class="field"><label for="size">फ़ाइल साइज़</label><input id="size" type="number" value="700" min="0" step="any" placeholder=""></div><div class="field"><label for="su">साइज़ यूनिट</label><select id="su"><option>MB</option><option>GB</option></select></div><div class="field"><label for="sp">स्पीड</label><input id="sp" type="number" value="50" min="0" step="any" placeholder=""></div><div class="field"><label for="spu">स्पीड यूनिट</label><select id="spu"><option value="mbps">Mbps</option><option value="MBps">MB/s</option></select></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){var s=parseFloat(document.getElementById("size").value)||0,su=document.getElementById("su").value;
+var sp=parseFloat(document.getElementById("speed").value)||0,spu=document.getElementById("spu").value;
+var MB=s*(su==="GB"?1024:1);var MBps=spu==="mbps"?sp/8:sp;
+if(MBps<=0){document.getElementById("res").innerHTML="⚠ स्पीड भरें";return;}
+var sec=MB/MBps,h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=Math.round(sec%60);
+document.getElementById("res").innerHTML='<span class="big">'+(h?h+" घं ":m?m+" मि ":ss+" से ")+ (h?m+" मि "+ss+" से":(!h&&!m?ss+" सेकंड":""))+'</span>'
++'<table><tr><td>कुल सेकंड</td><td>'+sec.toFixed(0)+'</td></tr></table>'
++'<p class="note">रियल वर्ल्ड में स्पीड 10-20% कम मिलती है — थोड़ा अधिक समय लग सकता है।</p>';}</script>
+</body>
+</html>
