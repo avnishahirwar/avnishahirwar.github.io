@@ -47,7 +47,7 @@ test('global landing page is discoverable from homepage and uses the shared site
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
-  assert.ok(shell.includes("const productLinks=[[productLabels.portal,productBase+'portal.html'],[productLabels.dashboard,productBase+'dashboard.html'],[productLabels.admin,productBase+'admin.html'],[productLabels.saas,productBase+'saas.html']]"));
+  assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("const moreCategoryLinks=["));
   for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
     assert.ok(shell.includes("['"+category+"'"),category+" must be included in More navigation");
@@ -63,7 +63,7 @@ test('primary navigation follows category order and exposes the international hu
 test('shared footer retains Sitemap; regional preferences stay in Settings and Settings is the final Footer item', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('en:["About","Methodology","Privacy","Terms","Disclaimer","Legal & Compliance","Embed","Sitemap","Contact","Advertising"]'));
-  assert.ok(shell.includes("'/sitemap.html'"), 'Shared footer must link to the complete sitemap.');
+  assert.ok(shell.includes('"/sitemap.html"'), 'Shared footer must link to the complete sitemap.');
   assert.ok(shell.includes('footerLabelSet.push("News")') && shell.includes('footerPaths.push("/news/")'), 'Shared footer must expose the News section.');
   assert.ok(shell.includes("footerLabelSet.splice(2,0,'Editorial Policy')") && shell.includes("footerLabelSet.splice(8,0,'Developer Guide')") && shell.includes("footerPaths.splice(2,0,'/calculator/editorial-policy.html')") && shell.includes("footerPaths.splice(8,0,'/developers/')"), 'Shared footer must expose Editorial Policy and Developer Guide.');
   const headerStart = shell.indexOf('h.innerHTML=');
@@ -120,7 +120,7 @@ test('header order places Login immediately before Language and keeps Sitemap on
   const headerMarkup = shell.slice(headerStart, headerEnd);
   assert.ok(headerMarkup.indexOf('navLink(links[6])') < headerMarkup.indexOf('languageControl'), 'Language must follow Login.');
   assert.ok(!headerMarkup.includes('/sitemap.html'), 'Header must not link to Sitemap.');
-  assert.ok(shell.includes("markCurrentNavigation(activeHeader.querySelector('#fc-primary-navigation'))"));
+  assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))'));
   assert.ok(shell.includes("markCurrentNavigation(f.querySelector('.fc-global-footer-links'))"));
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.ok(css.includes('.fc-global-footer-links a[aria-current="page"]'));
@@ -156,7 +156,7 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
   assert.match(shell, /initialTheme=read\("fc-display-theme",""\)==="dark"\?"dark":"light"/);
   assert.match(homepageShell, /if\(currentTheme!=='dark'\)currentTheme='light'/);
-  assert.match(shell, /normalModeButton\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
+  assert.match(shell, /normalModeButton\.addEventListener\("click",\(\)=>applyTheme\("light"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
   assert.match(css, /html\[data-fc-theme="light"\]\{color-scheme:light\}/);
   assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
@@ -182,7 +182,7 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
   assert.ok(headerMarkup.includes('fc-more-navigation'), 'Secondary links use a separate More disclosure.');
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
-  const fallbackStart = shell.indexOf('header.innerHTML =');
+  const fallbackStart = shell.indexOf('header.innerHTML=');
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
   assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html">All Calculators</a>'));
@@ -212,7 +212,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('regionalControlsSource.innerHTML=formatControl'), 'Original locale selector remains available to FCLocale.');
   assert.ok(shell.includes('regionalMarkup.innerHTML=currencyControl+countryControl+unitControl'), 'Original country and units controls are staged for compatibility.');
-  assert.ok(shell.includes("countryFormatLabel.className='fc-country-format-control'"), 'Country & format uses one combined visible selector.');
+  assert.ok(shell.includes('countryFormatLabel.className="fc-country-format-control"'), 'Country & format uses one combined visible selector.');
   assert.ok(shell.includes('compatibilityControls.append(countryControl,formatControl)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
@@ -250,10 +250,10 @@ test('shared Footer omits category links already available in the header', () =>
   assert.ok(shell.includes('fc-global-links'), 'Primary header navigation must remain available.');
   assert.ok(shell.includes("const footerCategoryHrefs=new Set("), 'Footer must explicitly filter header-only category destinations.');
   assert.ok(shell.includes('!isHeaderOnlyCategoryLink(link)&&!preservedFooterLinks.some'), 'Legacy Footer links must also filter header-only category destinations before cloning.');
-  assert.ok(shell.indexOf('const isHeaderOnlyCategoryLink=') < shell.indexOf('try {'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
-  assert.ok(shell.indexOf('const isFooterDirectoryLink=') < shell.indexOf('try {'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
-  assert.equal((shell.match(/const isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
-  assert.equal((shell.match(/const isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
+  assert.ok(shell.indexOf('isHeaderOnlyCategoryLink=') < shell.indexOf(';try{'), 'The shared Footer filter must be declared outside the fallback try block so every Footer renderer can access it.');
+  assert.ok(shell.indexOf('isFooterDirectoryLink=') < shell.indexOf(';try{'), 'The shared directory-link filter must be available to the canonical Footer renderer outside the fallback try block.');
+  assert.equal((shell.match(/isHeaderOnlyCategoryLink=/g) || []).length, 1, 'Header-only category filter must have one shared declaration.');
+  assert.equal((shell.match(/isFooterDirectoryLink=/g) || []).length, 1, 'Directory filter must have one shared declaration to avoid duplicate-const parse errors.');
   for (const [label, href] of categoryLinks) {
     assert.ok(shell.includes("['" + label + "','" + href + "']") || shell.includes("'" + href + "'"), 'Header/category destination must remain configured: ' + label);
   }
