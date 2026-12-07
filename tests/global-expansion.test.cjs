@@ -95,7 +95,7 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
   const contactIndex = shell.indexOf('["Contact","/calculator/contact.html"]');
   assert.ok(embedIndex >= 0 && developerGuideIndex > embedIndex && sitemapIndex > developerGuideIndex && contactIndex > sitemapIndex, 'Legacy footer fallback must keep Embed, Developer Guide, Sitemap and Contact in order.');
   assert.ok(shell.includes("footerLinks.map(([n,u])=>") && shell.includes('"/sitemap.html",currentLocale==="hi"?"/hi/contact.html":r+"contact.html"'), 'Footer order must place Sitemap before Contact.');
-  assert.ok(shell.includes("'fc-footer-settings-link'"), 'Settings must use the Footer navigation link styling.');
+  assert.ok(shell.includes('"fc-footer-settings-link"'), 'Settings must use the Footer navigation link styling.');
   assert.ok(shell.includes('document.querySelectorAll("footer").forEach(oldFooter=>oldFooter.remove())'), 'Nested and duplicate footers must be consolidated into one shared footer.');
   assert.ok(shell.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'Legacy navigation headers must be removed.');
   assert.ok(shell.includes('quickActions.appendChild(installButton)'), 'Install action must be placed inside Settings Quick Actions.');
@@ -182,7 +182,7 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
   assert.ok(headerMarkup.includes('fc-more-navigation'), 'Secondary links use a separate More disclosure.');
   assert.ok(!headerMarkup.includes('fc-all-dropdown'));
-  const fallbackStart = shell.indexOf('header.innerHTML =');
+  const fallbackStart = shell.indexOf('header.innerHTML=');
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
   assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html">All Calculators</a>'));
