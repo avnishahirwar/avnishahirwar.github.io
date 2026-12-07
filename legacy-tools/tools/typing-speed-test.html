@@ -47,7 +47,7 @@ var start=null,timer=null;
 document.getElementById("prompt").textContent=SAMPLE.join(" ");
 document.getElementById("typearea").addEventListener("input",function(){
 if(!start){start=Date.now();timer=setInterval(finish,1000);}});
-function finish(){var el=Date.now()-start;if(el<10000)return;
+function finish(){var el=Date.now()-start;if(el<60000)return;
 var typed=document.getElementById("typearea").value.trim().split(/\s+/).filter(Boolean);
 var correct=0;typed.forEach((w,i)=>{if(w===SAMPLE[i])correct++;});
 var min=el/60000,wpm=Math.round(typed.length/min),acc=typed.length?Math.round(correct/typed.length*100):0;
