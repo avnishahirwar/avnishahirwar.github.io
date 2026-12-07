@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR कोड जनरेटर (बिना API)</title>
+<meta name="description" content="कोई भी लिंक/टेक्स्ट डालें — पूरी तरह ब्राउज़र में QR बनेगा (कोई बाहरी सर्विस नहीं), PNG डाउनलोड करें।">
+<meta name="keywords" content="qr code generator offline, क्यूआर कोड">
+<link rel="canonical" href="https://friendlycalculator.in/tools/qr-code-generator.html">
+<meta property="og:title" content="QR कोड जनरेटर (बिना API)">
+<meta property="og:description" content="कोई भी लिंक/टेक्स्ट डालें — पूरी तरह ब्राउज़र में QR बनेगा (कोई बाहरी सर्विस नहीं), PNG डाउनलोड करें।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR कोड जनरेटर", "description": "कोई भी लिंक/टेक्स्ट डालें — पूरी तरह ब्राउज़र में QR बनेगा (कोई बाहरी सर्विस नहीं), PNG डाउनलोड करें।", "url": "https://friendlycalculator.in/tools/qr-कोड-जनरेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="QR कोड जनरेटर (बिना API)" data-en="QR Code Generator (No API)">QR कोड जनरेटर (बिना API)</h1>
+<p class="lede" data-hi="कोई भी लिंक/टेक्स्ट डालें — पूरी तरह ब्राउज़र में QR बनेगा (कोई बाहरी सर्विस नहीं), PNG डाउनलोड करें।" data-en="Any link/text to QR fully offline in the browser; download as PNG.">कोई भी लिंक/टेक्स्ट डालें — पूरी तरह ब्राउज़र में QR बनेगा (कोई बाहरी सर्विस नहीं), PNG डाउनलोड करें।</p>
+<div class="field"><label for="qrtext">टेक्स्ट या URL</label><input id="qrtext" type="text" placeholder="https://friendlycalculator.in"></div><button class="act" onclick="run()">QR बनाएँ</button><div class="result" style="text-align:center"><canvas id="qr" width="240" height="240" style="display:none"></canvas><div id="res"></div><br><a id="dl" download="qr.png" style="display:none">PNG डाउनलोड करें</a></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script><script src="/assets/qrcode.min.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){var t=document.getElementById("qrtext").value.trim();if(!t){document.getElementById("res").textContent="⚠ टेक्स्ट भरें";return;}
+var qr=qrcode(0,"M");qr.addData(t);qr.make();
+var c=document.getElementById("qr"),n=qr.getModuleCount(),s=Math.floor(240/(n+8));
+c.width=c.height=(n+8)*s;var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#000";
+for(var r=0;r<n;r++)for(var col=0;col<n;col++)if(qr.isDark(r,col))ctx.fillRect((col+4)*s,(r+4)*s,s,s);
+c.style.display="inline-block";document.getElementById("res").textContent="";
+var dl=document.getElementById("dl");dl.style.display="inline";dl.href=c.toDataURL("image/png");}</script>
+</body>
+</html>
