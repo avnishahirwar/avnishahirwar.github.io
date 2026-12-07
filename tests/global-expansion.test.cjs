@@ -213,7 +213,7 @@ test('regional selectors retain original IDs and move into Settings instead of t
   assert.ok(shell.includes('regionalControlsSource.innerHTML=formatControl'), 'Original locale selector remains available to FCLocale.');
   assert.ok(shell.includes('regionalMarkup.innerHTML=currencyControl+countryControl+unitControl'), 'Original country and units controls are staged for compatibility.');
   assert.ok(shell.includes("countryFormatLabel.className="fc-country-format-control""), 'Country & format uses one combined visible selector.');
-  assert.ok(shell.includes('compatibilityControls.append(countryControl,formatControl)'), 'Original locale controls remain hidden for compatibility listeners.');
+  assert.ok(shell.includes('compatibilityControls.append(countryControl2,formatControl2)'), 'Original locale controls remain hidden for compatibility listeners.');
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes("siteSettingsControls.appendChild(currencyControl)") && shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl)"), 'All regional preferences are mirrored in Settings.');
