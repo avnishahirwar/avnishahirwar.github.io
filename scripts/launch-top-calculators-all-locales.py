@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Launch the full core set of calculators (96+ calculators) across all 50 locales."""
-import html as html_mod
+"""Build a localization review queue. Never publish English-copy placeholders as translations."""
+import argparse
+import hashlib
 import json
 import os
-import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,155 +36,115 @@ EXTRA_TOP = [
     "api-rate-limit-calculator.html",
 ]
 
-HTML_TAG_RE = re.compile(r"<html\b[^>]*>", re.I)
-TITLE_RE = re.compile(r"(<title[^>]*>)(.*?)(</title>)", re.I | re.S)
-DESC_RE = re.compile(
-    r'(<meta\b[^>]*\bname=["\']description["\'][^>]*\bcontent=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-CANON_RE = re.compile(
-    r'(<link\b[^>]*\brel=["\']canonical["\'][^>]*\bhref=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-OG_URL_RE = re.compile(
-    r'(<meta\b[^>]*\bproperty=["\']og:url["\'][^>]*\bcontent=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-OG_TITLE_RE = re.compile(
-    r'(<meta\b[^>]*\bproperty=["\']og:title["\'][^>]*\bcontent=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-OG_DESC_RE = re.compile(
-    r'(<meta\b[^>]*\bproperty=["\']og:description["\'][^>]*\bcontent=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-TW_TITLE_RE = re.compile(
-    r'(<meta\b[^>]*\bname=["\']twitter:title["\'][^>]*\bcontent=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-TW_DESC_RE = re.compile(
-    r'(<meta\b[^>]*\bname=["\']twitter:description["\'][^>]*\bcontent=["\'])([^"\']*)(["\'][^>]*>)',
-    re.I | re.S,
-)
-HREFLANG_RE = re.compile(r'\s*<link\b[^>]*\brel=["\']alternate["\'][^>]*\bhreflang=["\'][^"\']+["\'][^>]*>', re.I)
-HEAD_CLOSE_RE = re.compile(r"</head>", re.I)
 
-
-def get_core_calculators() -> list[str]:
+def get_core_calculators(root):
     slugs = set(EXTRA_TOP)
-    es_dir = os.path.join(ROOT, "es", "calculators")
+    es_dir = os.path.join(root, "es", "calculators")
     if os.path.isdir(es_dir):
-        for f in os.listdir(es_dir):
-            if f.endswith(".html"):
-                slugs.add(f)
+        for filename in os.listdir(es_dir):
+            if filename.endswith(".html"):
+                slugs.add(filename)
     return sorted(slugs)
 
 
-def build_hreflang_block(slug: str, all_codes: list[str]) -> str:
-    lines = [
-        f'<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/{slug}">',
-        f'<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/{slug}">',
-    ]
-    for code in all_codes:
-        if code == "en":
+def build_review_queue(root=ROOT, catalogue_path=None):
+    catalogue_file = catalogue_path or os.path.join(root, "config", "language-catalogue.json")
+    with open(catalogue_file, "r", encoding="utf-8") as handle:
+        catalogue = json.load(handle)
+
+    locales = catalogue.get("locales")
+    default_locale = catalogue.get("defaultLocale")
+    if not isinstance(locales, list) or not locales:
+        raise ValueError("Language catalogue must contain a non-empty locales array.")
+    codes = [item.get("code") for item in locales]
+    if len(codes) != len(set(codes)) or default_locale not in codes:
+        raise ValueError("Language catalogue has duplicate locale codes or an invalid default locale.")
+    if catalogue.get("total") is not None and catalogue["total"] != len(locales):
+        raise ValueError("Language catalogue total does not match the locale list.")
+
+    source_slugs = []
+    for slug in get_core_calculators(root):
+        source_path = os.path.join(root, "calculators", slug)
+        if os.path.isfile(source_path):
+            with open(source_path, "rb") as handle:
+                source_bytes = handle.read()
+            source_slugs.append({
+                "slug": slug,
+                "sourcePath": "calculators/" + slug,
+                "sourceSha256": hashlib.sha256(source_bytes).hexdigest(),
+            })
+
+    entries = []
+    locale_summaries = []
+    for locale in locales:
+        code = locale["code"]
+        if code == default_locale:
             continue
-        lines.append(
-            f'<link rel="alternate" hreflang="{code}" href="https://friendlycalculator.in/{code}/calculators/{slug}">'
+        existing_count = 0
+        missing_count = 0
+        for source in source_slugs:
+            target_path = code + "/" + source["sourcePath"]
+            target_exists = os.path.isfile(os.path.join(root, target_path))
+            status = "existing-page-needs-review" if target_exists else "missing-localization"
+            if target_exists:
+                existing_count += 1
+            else:
+                missing_count += 1
+            entries.append({
+                "locale": code,
+                "language": locale.get("name", code),
+                "nativeName": locale.get("nativeName", code),
+                "direction": locale.get("direction", "ltr"),
+                "sourcePath": source["sourcePath"],
+                "sourceSha256": source["sourceSha256"],
+                "targetPath": target_path,
+                "targetStatus": status,
+                "humanReviewRequired": True,
+            })
+        locale_summaries.append({
+            "locale": code,
+            "language": locale.get("name", code),
+            "existingPagesNeedingReview": existing_count,
+            "missingLocalizations": missing_count,
+        })
+
+    return {
+        "schemaVersion": 1,
+        "status": "review-queue-only",
+        "defaultLocale": default_locale,
+        "languageCount": len(locales),
+        "nonDefaultLocaleCount": len(locales) - 1,
+        "sourceCalculatorCount": len(source_slugs),
+        "plannedLocalePageCount": len(entries),
+        "existingPagesNeedingReview": sum(item["existingPagesNeedingReview"] for item in locale_summaries),
+        "missingLocalizations": sum(item["missingLocalizations"] for item in locale_summaries),
+        "publicationAllowed": False,
+        "policy": "No locale HTML files are created or modified. Existing pages require genuine localized copy and page-level review before indexation.",
+        "locales": locale_summaries,
+        "entries": entries,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Create a read-only 50-language localization review queue.")
+    parser.add_argument("--plan", action="store_true", help="Print a JSON review queue; do not write website files.")
+    parser.add_argument("--write", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--root", default=ROOT, help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+
+    if args.write:
+        print(
+            "Refusing to create locale HTML from English copy. Use --plan; only reviewed localized content may be published.",
+            file=sys.stderr,
         )
-    return "\n" + "\n".join(lines) + "\n"
-
-
-def localize_html(src_html: str, slug: str, loc: dict, all_codes: list[str]) -> str:
-    code = loc["code"]
-    native = loc["nativeName"]
-    direction = loc.get("direction", "ltr")
-    target_url = f"https://friendlycalculator.in/{code}/calculators/{slug}"
-
-    out = src_html
-
-    if direction == "rtl":
-        out = HTML_TAG_RE.sub(f'<html lang="{code}" dir="rtl">', out, count=1)
-    else:
-        out = HTML_TAG_RE.sub(f'<html lang="{code}">', out, count=1)
-
-    tm = TITLE_RE.search(out)
-    new_title = ""
-    if tm:
-        base_t = re.sub(r"\s+", " ", html_mod.unescape(tm.group(2))).strip()
-        short_base = base_t.split("|")[0].strip()
-        new_title = f"{short_base} ({native}) | Friendly Calculator"
-        if len(new_title) > 68:
-            new_title = f"{short_base} ({native}) | Friendly Calc"
-        esc_t = html_mod.escape(new_title, quote=True)
-        out = out[: tm.start(2)] + esc_t + out[tm.end(2) :]
-
-    dm = DESC_RE.search(out)
-    new_desc = ""
-    if dm:
-        base_d = re.sub(r"\s+", " ", html_mod.unescape(dm.group(2))).strip()
-        prefix = f"[{native}] "
-        candidate = prefix + base_d
-        if len(candidate) > 160:
-            candidate = candidate[:157].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
-        new_desc = html_mod.escape(candidate, quote=True)
-        out = out[: dm.start(2)] + new_desc + out[dm.end(2) :]
-
-    out = CANON_RE.sub(rf"\g<1>{target_url}\g<3>", out, count=1)
-    out = OG_URL_RE.sub(rf"\g<1>{target_url}\g<3>", out, count=1)
-    if new_title:
-        esc_t = html_mod.escape(new_title, quote=True)
-        out = OG_TITLE_RE.sub(rf"\g<1>{esc_t}\g<3>", out, count=1)
-        out = TW_TITLE_RE.sub(rf"\g<1>{esc_t}\g<3>", out, count=1)
-    if new_desc:
-        out = OG_DESC_RE.sub(rf"\g<1>{new_desc}\g<3>", out, count=1)
-        out = TW_DESC_RE.sub(rf"\g<1>{new_desc}\g<3>", out, count=1)
-
-    en_url = f"https://friendlycalculator.in/calculators/{slug}"
-    out = out.replace(f'"{en_url}"', f'"{target_url}"')
-
-    out = HREFLANG_RE.sub("", out)
-    hm = HEAD_CLOSE_RE.search(out)
-    if hm:
-        out = out[: hm.start()] + build_hreflang_block(slug, all_codes) + out[hm.start() :]
-
-    return out
-
-
-def main():
-    write = "--write" in sys.argv
-    with open(CATALOGUE_PATH, "r", encoding="utf-8") as fh:
-        cat = json.load(fh)
-    locales = cat["locales"]
-    all_codes = [x["code"] for x in locales]
-    core_slugs = get_core_calculators()
-
-    created = 0
-    skipped = 0
-    for slug in core_slugs:
-        src_path = os.path.join(ROOT, "calculators", slug)
-        if not os.path.exists(src_path):
-            continue
-        with open(src_path, "r", encoding="utf-8", errors="replace") as fh:
-            src_html = fh.read()
-
-        for loc in locales:
-            code = loc["code"]
-            if code == "en":
-                continue
-            dest_dir = os.path.join(ROOT, code, "calculators")
-            dest_path = os.path.join(dest_dir, slug)
-            if os.path.exists(dest_path):
-                skipped += 1
-                continue
-            created += 1
-            if write:
-                os.makedirs(dest_dir, exist_ok=True)
-                localized = localize_html(src_html, slug, loc, all_codes)
-                with open(dest_path, "w", encoding="utf-8") as fh:
-                    fh.write(localized)
-
-    print(f"Core {len(core_slugs)} calculators across {len(locales)} locales (write={write}): created={created}, already_existed={skipped}")
+        return 2
+    if not args.plan:
+        parser.error("Use --plan to generate the review queue. No website files are written.")
+    queue = build_review_queue(args.root)
+    json.dump(queue, sys.stdout, ensure_ascii=False, indent=2)
+    sys.stdout.write("\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
