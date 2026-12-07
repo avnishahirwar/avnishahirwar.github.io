@@ -10,7 +10,7 @@
 <meta property="og:title" content="कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)">
 <meta property="og:description" content="वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
+<link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "कलर कोड कन्वर्टर", "description": "वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।", "url": "https://friendlycalculator.in/tools/color-converter.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
 
 <meta property="og:site_name" content="Friendly Calculator">
@@ -24,7 +24,14 @@
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
 </head>
 <body>
-<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/extension/">Browser extension</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/free-tools/">Free tech</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
 <main>
 <h1 data-hi="कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)" data-en="Color Converter (HEX ↔ RGB ↔ HSL)">कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)</h1>
 <p class="lede" data-hi="वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।" data-en="Convert HEX, RGB and HSL color codes with a live preview.">वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।</p>
@@ -43,7 +50,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  document.querySelectorAll("[data-hi]").forEach(function(el){
    el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
  localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")!=="hi")toggleLang();})();
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
 <script>function run(){var hx=document.getElementById("hex").value.trim(),c=FC.hexToRgb(hx);
 if(!c){var p=document.getElementById("rgb").value.split(",").map(Number);if(p.length===3&&p.every(n=>n>=0&&n<=255))c={r:p[0],g:p[1],b:p[2]};else{document.getElementById("res").textContent="⚠ सही HEX (#0b6ef5) या RGB (11,110,245) भरें";return;}}
@@ -52,6 +59,5 @@ document.getElementById("res").innerHTML='<div style="width:100%;height:70px;bor
 +'<table><tr><td>HEX</td><td class="mono">#'+c.r.toString(16).padStart(2,"0")+c.g.toString(16).padStart(2,"0")+c.b.toString(16).padStart(2,"0")+'</td></tr>'
 +'<tr><td>RGB</td><td class="mono">rgb('+c.r+', '+c.g+', '+c.b+')</td></tr>'
 +'<tr><td>HSL</td><td class="mono">hsl('+h.h+', '+h.s+'%, '+h.l+'%)</td></tr></table>';}</script>
-<script defer src="/assets/site-shell.js?v=20261205-locale-sticky-v1"></script>
 </body>
 </html>
