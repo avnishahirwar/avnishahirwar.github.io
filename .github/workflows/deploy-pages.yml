@@ -1,0 +1,62 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # These locale folders hold English duplicate pages that are already noindex.
+  # Dropping them keeps the published site under GitHub Pages' 1 GB hard limit.
+  EXCLUDE_LOCALES: "am ar arz bho bn fa fil gu he id ja jv kn ko ml mr my ne nl or pa pcm pl ps pt ro ru sd si so sw ta te th tr uk ur uz vi wuu yo yue zh"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='node_modules' ./ _site/
+          for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
+          touch _site/.nojekyll
+          [ -f _site/CNAME ] || echo "friendlycalculator.in" > _site/CNAME
+          SIZE=$(du -sm _site | cut -f1)
+          FILES=$(find _site -type f | wc -l)
+          echo "Published size: ${SIZE} MB / ${FILES} files"
+          echo "### Deploy artifact: ${SIZE} MB, ${FILES} files" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SIZE" -gt 900 ]; then
+            echo "::error::Site is ${SIZE} MB - above the GitHub Pages 1 GB limit"; exit 1
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
