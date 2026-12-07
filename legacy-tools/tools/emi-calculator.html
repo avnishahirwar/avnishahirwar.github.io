@@ -44,7 +44,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
 </script>
 <script>function run(){
 var P=parseFloat(document.getElementById("p").value)||0,PL=parseFloat(document.getElementById("pL").value)||0;if(PL>0)P=PL*100000;
-var r=parseFloat(document.getElementById("r").value)||0,n=Math.round(parseFloat(document.getElementById("n").value)||0*12);
+var r=parseFloat(document.getElementById("r").value)||0,n=Math.round((parseFloat(document.getElementById("n").value)||0)*12);
 if(P<=0||n<=0){document.getElementById("res").innerHTML="⚠ मूलधन और अवधि भरें";return;}
 var e=FC.emi(P,r,n),tot=e*n;
 document.getElementById("res").innerHTML='<span class="big">₹'+e.toLocaleString('en-IN',{maximumFractionDigits:0})+'</span>/माह'
