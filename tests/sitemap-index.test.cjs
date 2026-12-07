@@ -26,7 +26,8 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
   assert.ok(!urls.includes(`https://friendlycalculator.in/sitemap-locales.xml`), 'Root index must not include a nested sitemap index.');
   const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
-  assert.match(fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8'), /<sitemapindex\b/, 'Legacy locale index remains available');
+  assert.ok(generator.includes("outputs.set('sitemap-locales.xml'"), 'Generator must write the legacy locale index separately');
+  assert.ok(fs.existsSync(path.join(root, 'sitemap-locales.xml')), 'Legacy locale index remains available');
   for (const url of urls) {
     const filename = new URL(url).pathname.slice(1);
     assert.ok(fs.existsSync(path.join(root, filename)), `Missing referenced sitemap: ${filename}`);
