@@ -264,7 +264,8 @@ test('shared Header More menu includes all requested subject category destinatio
     ["Science","science-calculators.html"]
   ];
   for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
+    const expected=destination.startsWith('/')?'["'+label+'","'+destination+'"]':'["'+label+'",r+"'+destination+'"]';
+    assert.ok(shell.includes(expected),label+" must be present in the shared More menu");
   }
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
