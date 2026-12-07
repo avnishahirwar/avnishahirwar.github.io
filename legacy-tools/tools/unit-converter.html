@@ -25,7 +25,7 @@
 <main>
 <h1 data-hi="यूनिट कन्वर्टर (लंबाई/वज़न/तापमान)" data-en="Unit Converter (Length/Weight/Temperature)">यूनिट कन्वर्टर (लंबाई/वज़न/तापमान)</h1>
 <p class="lede" data-hi="मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।" data-en="Convert length, weight, temperature and data units in one place.">मीटर-फुट, किलो-पाउंड, सेल्सियस-फ़ारेनहाइट और डेटा यूनिट (MB-GB) एक ही जगह बदलें।</p>
-<div class="row"><div class="field"><label for="uv">मान</label><input id="uv" type="number" value="1" step="any"></div><div class="field"><label for="ufrom">से</label><select id="ufrom"></select></div><div class="field"><label for="uto">में</label><select id="uto"></select></div></div><div class="result" id="res"></div>
+<div class="field"><label for="ukind">श्रेणी</label><select id="ukind"><option value="length">लंबाई</option><option value="weight">वज़न</option><option value="data">डेटा</option><option value="temp">तापमान</option></select></div><div class="row"><div class="field"><label for="uv">मान</label><input id="uv" type="number" value="1" step="any"></div><div class="field"><label for="ufrom">से</label><select id="ufrom"></select></div><div class="field"><label for="uto">में</label><select id="uto"></select></div></div><div class="result" id="res"></div>
 <p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
 </main>
 <footer class="site"><div class="wrap">
@@ -42,7 +42,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  localStorage.setItem("fc_lang",en?"en":"hi");}
 (function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
 </script>
-<script>var T={length:FC.LENGTH,weight:FC.WEIGHT,data:FC.DATA};
+<script>var T={length:FC.LENGTH,weight:FC.WEIGHT,data:FC.DATA,temp:{C:1,F:1,K:1}};
 function fill(k){var f=document.getElementById("ufrom"),t=document.getElementById("uto");
 f.innerHTML=t.innerHTML=Object.keys(T[k]).map(u=>'<option>'+u+'</option>').join("");
 f.value=Object.keys(T[k])[0];t.value=Object.keys(T[k])[1];calc();}
