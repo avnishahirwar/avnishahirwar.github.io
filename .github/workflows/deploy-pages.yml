@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='node_modules' ./ _site/
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.v0-cms' --exclude='_site' --exclude='node_modules' ./ _site/
           for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
           touch _site/.nojekyll
           [ -f _site/CNAME ] || echo "friendlycalculator.in" > _site/CNAME

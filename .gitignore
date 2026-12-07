@@ -5,3 +5,4 @@
 .env*
 !.env.example
 translation-drafts/
+node_modules/
