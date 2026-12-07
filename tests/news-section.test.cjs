@@ -249,6 +249,10 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     const html = readArticle(item.file);
     const canonical = 'https://friendlycalculator.in/news/' + item.file;
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'), item.file + ' must have a self canonical');
+    assert.ok(html.includes('<link rel="alternate" hreflang="en" href="' + canonical + '">'), item.file + ' must retain its English alternate');
+    assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="' + canonical + '">'), item.file + ' must retain its x-default alternate');
+    assert.ok(html.includes('<link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/news/' + item.file + '">'), item.file + ' must retain the Hindi alternate');
+    assert.equal((html.match(/hreflang=/g) || []).length, 51, item.file + ' must preserve the complete configured alternate cluster');
     assert.match(html, /"@type"\s*:\s*"Article"/, item.file + ' must use evergreen Article structured data');
     assert.ok(!html.includes('"@type":"NewsArticle"'), item.file + ' must not enter the rolling Google News sitemap as a news report');
     assert.ok(html.includes('Published 2 December 2026'));
@@ -271,6 +275,13 @@ test('Evergreen calculator guides use Article markup, formulas, examples, source
     const slug = item.file.slice(0, -5);
     const imageUrl = 'https://friendlycalculator.in/news/images/' + slug + '.svg';
     assert.ok(html.includes(imageUrl), item.file + ' must declare the matching evergreen image');
+    const schemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map((match) => { try { return JSON.parse(match[1]); } catch { return null; } })
+      .filter(Boolean);
+    const articleSchema = schemas.find((schema) => schema['@type'] === 'Article');
+    assert.ok(articleSchema, item.file + ' must expose Article JSON-LD');
+    const articleImages = Array.isArray(articleSchema.image) ? articleSchema.image : [articleSchema.image];
+    assert.ok(articleImages.includes(imageUrl) || articleImages.some((image) => image?.url === imageUrl), item.file + ' must put its image on the Article object');
     assert.ok(html.includes('src="/news/images/' + slug + '.svg"'), item.file + ' must display its matching image');
     assert.ok(html.includes('html[data-fc-theme="dark"] .callout'), item.file + ' must keep callouts readable in dark mode');
     assert.ok(html.includes('/calculator/editorial-policy.html'));
