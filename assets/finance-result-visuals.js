@@ -134,6 +134,18 @@
     return section;
   }
 
+  function downloadCsv(rows) {
+    const escape = value => `"${String(value ?? '').replace(/"/g, '""')}"`;
+    const lines = [['Year', 'Principal / contributions', 'Interest / gain', 'Estimated total', 'Balance'], ...rows.map(row => [row.year, row.base, row.interest, row.total, row.balance === undefined ? '' : row.balance])];
+    const blob = new Blob([lines.map(row => row.map(escape).join(',')).join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'friendly-calculator-yearly-summary.csv';
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function annualTable(rows, loan) {
     const section = el('section'); section.className = 'fc-finance-annual'; section.style.cssText = 'margin-top:18px;padding:14px;background:#fff;border:1px solid #d9e2ea;border-radius:10px';
     section.appendChild(el('h3', 'Year-by-year summary'));
@@ -142,7 +154,12 @@
     const table = el('table'); table.className = 'fc-result-table'; table.style.cssText = 'width:100%;min-width:560px;border-collapse:collapse';
     const caption = el('caption', 'Year-by-year finance summary'); table.appendChild(caption);
     const head = el('thead'), tr = el('tr'); ['Year','Principal / contributions','Interest / gain','Estimated total','Balance'].forEach(label => { const th = el('th', label, { scope:'col' }); th.style.cssText = 'position:sticky;top:0;background:#edf3f7;z-index:1;padding:9px;text-align:right'; tr.appendChild(th); }); head.appendChild(tr); table.appendChild(head);
-    const body = el('tbody'); rows.forEach(row => { const r = el('tr'); [row.year, money(row.base), money(row.interest), money(row.total), row.balance === undefined ? '—' : money(row.balance)].forEach((value, i) => { const cell = el(i === 0 ? 'th' : 'td', value, i === 0 ? { scope:'row' } : {}); cell.style.cssText = 'padding:8px;border-bottom:1px solid #e7edf2;text-align:right;white-space:nowrap'; r.appendChild(cell); }); body.appendChild(r); }); table.appendChild(body); wrap.appendChild(table); section.appendChild(wrap); return section;
+    const body = el('tbody'); rows.forEach(row => { const r = el('tr'); [row.year, money(row.base), money(row.interest), money(row.total), row.balance === undefined ? '—' : money(row.balance)].forEach((value, i) => { const cell = el(i === 0 ? 'th' : 'td', value, i === 0 ? { scope:'row' } : {}); cell.style.cssText = 'padding:8px;border-bottom:1px solid #e7edf2;text-align:right;white-space:nowrap'; r.appendChild(cell); }); body.appendChild(r); }); table.appendChild(body); wrap.appendChild(table); section.appendChild(wrap);
+    const actions = el('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:12px';
+    const csv = el('button', 'Download CSV', { type: 'button', 'aria-label': 'Download year-by-year summary as CSV' }); csv.className = 'fc-button'; csv.style.cssText = 'min-height:44px;padding:10px 14px;cursor:pointer'; csv.addEventListener('click', () => downloadCsv(rows)); actions.appendChild(csv);
+    section.appendChild(actions);
+    section.appendChild(el('p', 'CSV contains only the values calculated in this browser. It does not include account, payment-card or other sensitive information.', { class: 'fc-phase1-note' }));
+    return section;
   }
 
   function target() { return document.querySelector('#live-page-calculator, #sipResult, #financeResult, #subtool-result, .results'); }
