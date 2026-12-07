@@ -204,17 +204,17 @@ test('Committed News sitemap is current and discovery references match the eligi
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   const index = fs.readFileSync(path.join(ROOT, 'sitemap-index.xml'), 'utf8');
   const hasRecentArticles = buildNewsSitemap({ root: ROOT }).entries.length > 0;
-  assert.equal(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-news.xml'), hasRecentArticles);
   assert.ok(/User-agent:\s*Googlebot-News[\s\S]*?Allow:\s*\//i.test(robots));
   assert.equal(index.includes('<loc>https://friendlycalculator.in/sitemap-news.xml</loc>'), hasRecentArticles);
+  assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-news\.xml/, 'News sitemap is discovered through the root index, not a second robots.txt directive.');
 });
 
 test('News is discoverable from the homepage and generated shared navigation/footer', () => {
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const shell = fs.readFileSync(path.join(ROOT, 'assets', 'site-shell.js'), 'utf8');
   assert.ok(home.includes('href="/news/">News</a>'));
-  assert.ok(shell.includes("['News','/news/']"), 'News must appear in shared primary navigation');
-  assert.ok(shell.includes("footerLabelSet.push('News')"), 'News must appear in shared footer');
+  assert.ok(shell.includes('["News","/news/"]'), 'News must appear in shared primary navigation');
+  assert.ok(shell.includes('footerLabelSet.push("News")'), 'News must appear in shared footer');
   assert.ok(shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
 });
 

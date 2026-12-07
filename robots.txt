@@ -646,8 +646,7 @@ Disallow: /admin/
 Disallow: /tests/
 Disallow: /avnish-ai/
 
-# Keep the standard sitemap index, all-pages sitemap, and additive locale indexes discoverable.
+# Publish one canonical sitemap discovery entry. The root index already lists
+# the all-pages, regional, architecture and individual locale URL-set sitemaps.
+# Avoid duplicate sitemap discovery by crawlers.
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
-Sitemap: https://friendlycalculator.in/sitemap-uk-us.xml
-Sitemap: https://friendlycalculator.in/sitemap-architecture.xml
-Sitemap: https://friendlycalculator.in/sitemap-urls-1.xml
