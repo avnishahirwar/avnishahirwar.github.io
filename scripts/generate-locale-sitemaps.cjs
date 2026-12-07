@@ -121,12 +121,12 @@ function localeFor(file) {
   return file.includes('/') && LOCALES.has(first) ? first : 'en';
 }
 
-function topLevelSitemapFiles(localeFiles) {
+function topLevelSitemapFiles(localeSitemapFiles) {
   const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
   return [
     'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
     ...(hasRecentNews ? ['sitemap-news.xml'] : []),
-    'sitemap-newsroom.xml', ADDITIONS_SITEMAP, ...localeFiles
+    'sitemap-newsroom.xml', ADDITIONS_SITEMAP, ...localeSitemapFiles
   ];
 }
 
