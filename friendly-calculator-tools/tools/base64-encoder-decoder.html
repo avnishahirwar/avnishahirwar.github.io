@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 एनकोडर/डिकोडर</title>
+<meta name="description" content="टेक्स्ट को Base64 में बदलें या वापस — हिन्दी/इमोजी भी सही चलेगा।">
+<meta name="keywords" content="base64 encode decode">
+<link rel="canonical" href="https://friendlycalculator.in/tools/base64-encoder-decoder.html">
+<meta property="og:title" content="Base64 एनकोडर/डिकोडर">
+<meta property="og:description" content="टेक्स्ट को Base64 में बदलें या वापस — हिन्दी/इमोजी भी सही चलेगा।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 एनकोडर/डिकोडर", "description": "टेक्स्ट को Base64 में बदलें या वापस — हिन्दी/इमोजी भी सही चलेगा।", "url": "https://friendlycalculator.in/tools/base64-एनकोडर/डिकोडर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="Base64 एनकोडर/डिकोडर" data-en="Base64 Encoder/Decoder">Base64 एनकोडर/डिकोडर</h1>
+<p class="lede" data-hi="टेक्स्ट को Base64 में बदलें या वापस — हिन्दी/इमोजी भी सही चलेगा।" data-en="Text to Base64 and back; correct UTF-8 for Hindi and emoji.">टेक्स्ट को Base64 में बदलें या वापस — हिन्दी/इमोजी भी सही चलेगा।</p>
+<div class="field"><label for="b64in">टेक्स्ट</label><textarea id="b64in" rows="4">नमस्ते</textarea></div><button class="act" onclick="run(1)">एनकोड →</button> <button class="ghost" onclick="run(0)">← डिकोड</button><div class="result mono" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(enc){var v=document.getElementById("b64in").value;
+document.getElementById("res").textContent=enc?FC.b64encode(v):FC.b64decode(v);}</script>
+</body>
+</html>
