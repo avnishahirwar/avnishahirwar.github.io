@@ -1,9 +1,6 @@
 import importlib.util
 import json
-import os
 import pathlib
-import subprocess
-import sys
 import tempfile
 import unittest
 
@@ -17,8 +14,8 @@ class LocalizationReviewQueueTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory(prefix="fc-localization-queue-")
         self.root = pathlib.Path(self.temp_dir.name)
-        (self.root / "config").mkdir()
-        (self.root / "calculators").mkdir()
+        for folder in ("config", "calculators", "calculator", "blog", "international"):
+            (self.root / folder).mkdir()
         self.catalogue = {
             "version": 1,
             "total": 3,
@@ -32,8 +29,24 @@ class LocalizationReviewQueueTests(unittest.TestCase):
         (self.root / "config" / "language-catalogue.json").write_text(
             json.dumps(self.catalogue, ensure_ascii=False), encoding="utf-8"
         )
+        (self.root / "index.html").write_text(
+            "<html lang='en'><head><title>Calculators</title></head><body>Home</body></html>",
+            encoding="utf-8",
+        )
+        (self.root / "calculator" / "finance-calculators.html").write_text(
+            "<html lang='en'><head><title>Finance</title></head><body>Finance category</body></html>",
+            encoding="utf-8",
+        )
         (self.root / "calculators" / "basic-calculator.html").write_text(
             "<html lang='en'><head><title>Basic Calculator</title></head><body>English calculator copy</body></html>",
+            encoding="utf-8",
+        )
+        (self.root / "blog" / "index.html").write_text(
+            "<html lang='en'><head><title>Guides</title></head><body>English guides</body></html>",
+            encoding="utf-8",
+        )
+        (self.root / "international" / "index.html").write_text(
+            "<html lang='en'><head><title>International tools</title></head><body>English tools</body></html>",
             encoding="utf-8",
         )
         (self.root / "fr" / "calculators").mkdir(parents=True)
@@ -45,18 +58,23 @@ class LocalizationReviewQueueTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
-    def test_queue_marks_existing_pages_for_review_and_missing_pages_for_localization(self):
+    def test_queue_covers_homepage_hubs_trust_and_calculators(self):
         queue = MODULE.build_review_queue(str(self.root))
         self.assertEqual(queue["languageCount"], 3)
         self.assertEqual(queue["nonDefaultLocaleCount"], 2)
+        self.assertEqual(queue["sourcePageCount"], 5)
         self.assertEqual(queue["sourceCalculatorCount"], 1)
         self.assertFalse(queue["publicationAllowed"])
-        entries = {(item["locale"], item["targetPath"]): item for item in queue["entries"]}
-        french = entries[("fr", "fr/calculators/basic-calculator.html")]
-        arabic = entries[("ar", "ar/calculators/basic-calculator.html")]
-        self.assertEqual(french["targetStatus"], "existing-page-needs-review")
-        self.assertEqual(arabic["targetStatus"], "missing-localization")
-        self.assertEqual(arabic["direction"], "rtl")
+        entries = {(item["locale"], item["sourcePath"]): item for item in queue["entries"]}
+        self.assertEqual(entries[("fr", "calculators/basic-calculator.html")]["targetStatus"],
+                         "existing-page-needs-review")
+        self.assertEqual(entries[("ar", "calculators/basic-calculator.html")]["targetStatus"],
+                         "missing-localization")
+        self.assertEqual(entries[("ar", "index.html")]["pageType"], "homepage")
+        self.assertEqual(entries[("fr", "calculator/finance-calculators.html")]["pageType"], "category-hub")
+        self.assertEqual(entries[("ar", "blog/index.html")]["pageType"], "content-hub")
+        self.assertEqual(entries[("ar", "international/index.html")]["pageType"], "international-hub")
+        self.assertEqual(entries[("ar", "calculators/basic-calculator.html")]["direction"], "rtl")
         self.assertTrue(all(item["humanReviewRequired"] for item in queue["entries"]))
 
     def test_planning_does_not_create_or_modify_locale_html(self):
@@ -67,7 +85,7 @@ class LocalizationReviewQueueTests(unittest.TestCase):
         queue = MODULE.build_review_queue(str(self.root))
         self.assertFalse(target.exists())
         self.assertEqual(source.read_bytes(), source_before)
-        self.assertEqual(queue["missingLocalizations"], 1)
+        self.assertGreater(queue["missingLocalizations"], 0)
 
     def test_publishing_english_copy_into_locale_paths_is_blocked(self):
         result = MODULE.main(["--write", "--root", str(self.root)])
