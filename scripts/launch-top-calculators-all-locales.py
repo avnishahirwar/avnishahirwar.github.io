@@ -36,15 +36,49 @@ EXTRA_TOP = [
     "api-rate-limit-calculator.html",
 ]
 
+CORE_ENTRY_PAGES = {
+    "index.html": "homepage",
+    "calculator/business-calculators.html": "category-hub",
+    "calculator/everyday-calculators.html": "category-hub",
+    "calculator/finance-calculators.html": "category-hub",
+    "calculator/tax-calculators.html": "category-hub",
+    "calculator/tax.html": "category-hub",
+    "calculator/about.html": "trust-and-legal",
+    "calculator/contact.html": "trust-and-legal",
+    "calculator/disclaimer.html": "trust-and-legal",
+    "calculator/editorial-policy.html": "trust-and-legal",
+    "calculator/legal-compliance.html": "trust-and-legal",
+    "calculator/methodology.html": "trust-and-legal",
+    "calculator/privacy.html": "trust-and-legal",
+    "calculator/terms.html": "trust-and-legal",
+    "blog/index.html": "content-hub",
+    "international/index.html": "international-hub",
+}
 
-def get_core_calculators(root):
-    slugs = set(EXTRA_TOP)
+
+def get_source_pages(root):
+    candidates = dict(CORE_ENTRY_PAGES)
+    for slug in EXTRA_TOP:
+        candidates["calculators/" + slug] = "calculator"
     es_dir = os.path.join(root, "es", "calculators")
     if os.path.isdir(es_dir):
         for filename in os.listdir(es_dir):
             if filename.endswith(".html"):
-                slugs.add(filename)
-    return sorted(slugs)
+                candidates.setdefault("calculators/" + filename, "calculator")
+
+    pages = []
+    for relative_path, page_type in sorted(candidates.items()):
+        source_path = os.path.join(root, relative_path)
+        if not os.path.isfile(source_path):
+            continue
+        with open(source_path, "rb") as handle:
+            content = handle.read()
+        pages.append({
+            "sourcePath": relative_path,
+            "pageType": page_type,
+            "sourceSha256": hashlib.sha256(content).hexdigest(),
+        })
+    return pages
 
 
 def build_review_queue(root=ROOT, catalogue_path=None):
@@ -62,18 +96,7 @@ def build_review_queue(root=ROOT, catalogue_path=None):
     if catalogue.get("total") is not None and catalogue["total"] != len(locales):
         raise ValueError("Language catalogue total does not match the locale list.")
 
-    source_slugs = []
-    for slug in get_core_calculators(root):
-        source_path = os.path.join(root, "calculators", slug)
-        if os.path.isfile(source_path):
-            with open(source_path, "rb") as handle:
-                source_bytes = handle.read()
-            source_slugs.append({
-                "slug": slug,
-                "sourcePath": "calculators/" + slug,
-                "sourceSha256": hashlib.sha256(source_bytes).hexdigest(),
-            })
-
+    source_pages = get_source_pages(root)
     entries = []
     locale_summaries = []
     for locale in locales:
@@ -82,7 +105,7 @@ def build_review_queue(root=ROOT, catalogue_path=None):
             continue
         existing_count = 0
         missing_count = 0
-        for source in source_slugs:
+        for source in source_pages:
             target_path = code + "/" + source["sourcePath"]
             target_exists = os.path.isfile(os.path.join(root, target_path))
             status = "existing-page-needs-review" if target_exists else "missing-localization"
@@ -95,6 +118,7 @@ def build_review_queue(root=ROOT, catalogue_path=None):
                 "language": locale.get("name", code),
                 "nativeName": locale.get("nativeName", code),
                 "direction": locale.get("direction", "ltr"),
+                "pageType": source["pageType"],
                 "sourcePath": source["sourcePath"],
                 "sourceSha256": source["sourceSha256"],
                 "targetPath": target_path,
@@ -114,7 +138,8 @@ def build_review_queue(root=ROOT, catalogue_path=None):
         "defaultLocale": default_locale,
         "languageCount": len(locales),
         "nonDefaultLocaleCount": len(locales) - 1,
-        "sourceCalculatorCount": len(source_slugs),
+        "sourcePageCount": len(source_pages),
+        "sourceCalculatorCount": sum(1 for page in source_pages if page["pageType"] == "calculator"),
         "plannedLocalePageCount": len(entries),
         "existingPagesNeedingReview": sum(item["existingPagesNeedingReview"] for item in locale_summaries),
         "missingLocalizations": sum(item["missingLocalizations"] for item in locale_summaries),
