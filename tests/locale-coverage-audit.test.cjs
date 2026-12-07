@@ -43,6 +43,27 @@ test('audit compares equivalent public paths and excludes noindex/private pages'
   }
 });
 
+test('audit flags identical substantial main text without claiming content review', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-locales-'));
+  try {
+    const englishText = 'Original English calculator guidance. '.repeat(10);
+    const frenchText = 'Conseils originaux pour la calculatrice. '.repeat(10);
+    write(root, 'calculators/a.html', `<html lang="en"><main><p>${englishText}</p></main></html>`);
+    write(root, 'calculators/b.html', `<html lang="en"><main><p>${englishText}</p></main></html>`);
+    write(root, 'calculators/c.html', '<html lang="en"><main>Short</main></html>');
+    write(root, 'fr/calculators/a.html', `<html lang="fr"><main><p>${englishText}</p><script>different()</script></main></html>`);
+    write(root, 'fr/calculators/b.html', `<html lang="fr"><main><p>${frenchText}</p></main></html>`);
+    write(root, 'fr/calculators/c.html', '<html lang="fr"><main>Short</main></html>');
+    const report = auditLocaleCoverage(root, ['fr']);
+    assert.equal(report.locales.fr.identicalMainTextCount, 1);
+    assert.deepEqual(report.locales.fr.identicalMainTextPages, ['fr/calculators/a.html']);
+    assert.match(renderMarkdown(report), /Identical English main text/);
+    assert.match(renderMarkdown(report), /does not establish originality/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('audit report distinguishes route coverage from translation quality', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-locales-'));
   try {

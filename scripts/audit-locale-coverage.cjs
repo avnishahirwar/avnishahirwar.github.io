@@ -91,6 +91,18 @@ function hasHreflang(html, locale, urlPath) {
   });
 }
 
+function mainText(html) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main\s*>/i)?.[1];
+  if (!main) return null;
+  const text = main
+    .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<!--[^]*?-->/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length >= 200 ? text : null;
+}
+
 function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
   const allHtml = walkHtml(root);
   const { pages, excludedNoindexPageCount, excludedCanonicalAliasPageCount } = readPublicPages(root, allHtml);
@@ -101,6 +113,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
     return !prefix || (lang && lang.split('-')[0] !== prefix);
   });
   const byLocale = {};
+  const englishMainByPath = new Map(englishPages.map(page => [page.file, mainText(page.html)]));
 
   for (const locale of locales) {
     const present = pages.filter(page => {
@@ -113,6 +126,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
     let missingLangCount = 0;
     let missingSiteShellCount = 0;
     let missingHreflangCount = 0;
+    const identicalMainTextPages = [];
 
     for (const page of present) {
       const lang = page.html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
@@ -120,6 +134,8 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       if (!/\/assets\/site-shell\.js(?:[?#"'])/i.test(page.html)) missingSiteShellCount++;
       const englishPath = page.file.slice(locale.length + 1);
       if (!hasHreflang(page.html, 'en', englishPath)) missingHreflangCount++;
+      const englishMain = englishMainByPath.get(englishPath);
+      if (englishMain && englishMain === mainText(page.html)) identicalMainTextPages.push(page.file);
     }
 
     byLocale[locale] = {
@@ -132,7 +148,9 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       missingPages: missing.map(page => page.file).sort(),
       missingLangCount,
       missingSiteShellCount,
-      missingHreflangCount
+      missingHreflangCount,
+      identicalMainTextCount: identicalMainTextPages.length,
+      identicalMainTextPages: identicalMainTextPages.sort()
     };
   }
 
@@ -149,7 +167,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
 
 function renderMarkdown(report) {
   const rows = Object.entries(report.locales).map(([locale, data]) =>
-    `| ${locale} | ${data.translatedPageCount} | ${data.englishPageCount} | ${data.coveragePercent}% | ${data.missingCount} | ${data.missingLangCount} | ${data.missingSiteShellCount} | ${data.missingHreflangCount} |`
+    `| ${locale} | ${data.translatedPageCount} | ${data.englishPageCount} | ${data.coveragePercent}% | ${data.missingCount} | ${data.missingLangCount} | ${data.missingSiteShellCount} | ${data.missingHreflangCount} | ${data.identicalMainTextCount} |`
   );
   return [
     '# Locale page coverage audit',
@@ -158,11 +176,12 @@ function renderMarkdown(report) {
     '',
     `Public indexable English/root HTML pages: **${report.publicIndexableEnglishPageCount}**. Total HTML files: **${report.htmlPageCount}**. Excluded noindex pages: **${report.excludedNoindexPageCount}**. Excluded canonical aliases: **${report.excludedCanonicalAliasPageCount}**.`,
     '',
-    '| Locale | Existing locale pages | English pages | Path coverage | Missing paths | Missing lang | Missing site shell | Missing English hreflang |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|',
+    '| Locale | Existing locale pages | English pages | Path coverage | Missing paths | Missing lang | Missing site shell | Missing English hreflang | Identical English main text |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|',
     ...rows,
     '',
     'This audit measures route coverage and technical locale signals only. It does not certify that visible copy is translated accurately or that jurisdiction-specific content is correct.',
+    'Identical English main text counts exact normalized text matches of at least 200 characters between indexable locale and English pages with main elements. It misses partial copies, pages without main and noindex pages; a zero count does not establish originality or language quality.',
     'A matching HTML path may still contain untranslated text. Review page language, metadata, labels, FAQs, structured data and jurisdiction-specific assumptions before marking a locale complete.',
     ''
   ].join('\n');
