@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>इनकम टैक्स कैलकुलेटर (नई व्यवस्था, FY 2025-26)</title>
+<meta name="description" content="सकल वेतन भरें — ₹75,000 मानक कटौती, नए स्लैब, ₹12 लाख तक रिबेट (मार्जिनल रिलीफ सहित) और 4% उपकर गणना।">
+<meta name="keywords" content="income tax calculator new regime, rebate 12 lakh">
+<link rel="canonical" href="https://friendlycalculator.in/tools/income-tax-calculator.html">
+<meta property="og:title" content="इनकम टैक्स कैलकुलेटर (नई व्यवस्था, FY 2025-26)">
+<meta property="og:description" content="सकल वेतन भरें — ₹75,000 मानक कटौती, नए स्लैब, ₹12 लाख तक रिबेट (मार्जिनल रिलीफ सहित) और 4% उपकर गणना।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "इनकम टैक्स कैलकुलेटर", "description": "सकल वेतन भरें — ₹75,000 मानक कटौती, नए स्लैब, ₹12 लाख तक रिबेट (मार्जिनल रिलीफ सहित) और 4% उपकर गणना।", "url": "https://friendlycalculator.in/tools/इनकम-टैक्स-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="इनकम टैक्स कैलकुलेटर (नई व्यवस्था, FY 2025-26)" data-en="Income Tax Calculator (New Regime FY 2025-26)">इनकम टैक्स कैलकुलेटर (नई व्यवस्था, FY 2025-26)</h1>
+<p class="lede" data-hi="सकल वेतन भरें — ₹75,000 मानक कटौती, नए स्लैब, ₹12 लाख तक रिबेट (मार्जिनल रिलीफ सहित) और 4% उपकर गणना।" data-en="Gross salary in, standard deduction ₹75,000, FY 2025-26 slabs, ₹12L rebate with marginal relief, 4% cess.">सकल वेतन भरें — ₹75,000 मानक कटौती, नए स्लैब, ₹12 लाख तक रिबेट (मार्जिनल रिलीफ सहित) और 4% उपकर गणना।</p>
+<div class="field"><label for="gross">सकल वार्षिक आय (₹)</label><input id="gross" type="number" value="1200000" min="0" step="any" placeholder=""></div><div class="field"><label for="ded">अन्य कटौती (₹, वैकल्पिक)</label><input id="ded" type="number" value="0" min="0" step="any" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){
+var taxable=Math.max(0,parseFloat(document.getElementById("gross").value)||0-75000-parseFloat(document.getElementById("ded").value)||0);
+var o=FC.incomeTaxNew(taxable);
+document.getElementById("res").innerHTML='<span class="big">कुल कर: ₹'+o.total.toLocaleString('en-IN',{maximumFractionDigits:0})+'</span>'
++'<table><tr><td>कर योग्य आय (₹75k मानक कटौती के बाद)</td><td>₹'+taxable.toLocaleString('en-IN',{maximumFractionDigits:0})+'</td></tr>'
++'<tr><td>रिबेट लागू (₹12 लाख तक)</td><td>'+(o.rebateApplied?"हाँ":"नहीं")+'</td></tr>'
++'<tr><td>आधार कर</td><td>₹'+o.tax.toLocaleString('en-IN',{maximumFractionDigits:0})+'</td></tr>'
++'<tr><td>उपकर (4% Cess)</td><td>₹'+o.cess.toLocaleString('en-IN',{maximumFractionDigits:0})+'</td></tr></table>'
++'<p class="note">सिर्फ नई व्यवस्था (New Regime) के लिए। पुरानी व्यवस्था में HRA/80C आदि अलग से जोड़ें।</p>';}</script>
+</body>
+</html>

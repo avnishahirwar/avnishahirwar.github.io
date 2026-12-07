@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)</title>
+<meta name="description" content="वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।">
+<meta name="keywords" content="color converter hex rgb hsl">
+<link rel="canonical" href="https://friendlycalculator.in/tools/color-converter.html">
+<meta property="og:title" content="कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)">
+<meta property="og:description" content="वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "कलर कोड कन्वर्टर", "description": "वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।", "url": "https://friendlycalculator.in/tools/कलर-कोड-कन्वर्टर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)" data-en="Color Converter (HEX ↔ RGB ↔ HSL)">कलर कोड कन्वर्टर (HEX ↔ RGB ↔ HSL)</h1>
+<p class="lede" data-hi="वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।" data-en="Convert HEX, RGB and HSL color codes with a live preview.">वेब डिज़ाइन के लिए HEX, RGB और HSL कोड आपस में बदलें, रंग झलक सहित।</p>
+<div class="row"><div class="field"><label for="hex">HEX कोड</label><input id="hex" type="text" value="#0b6ef5"></div><div class="field"><label for="rgb">RGB (r,g,b)</label><input id="rgb" type="text" value="11,110,245"></div></div><button class="act" onclick="run()">बदलें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){var hx=document.getElementById("hex").value.trim(),c=FC.hexToRgb(hx);
+if(!c){var p=document.getElementById("rgb").value.split(",").map(Number);if(p.length===3&&p.every(n=>n>=0&&n<=255))c={r:p[0],g:p[1],b:p[2]};else{document.getElementById("res").textContent="⚠ सही HEX (#0b6ef5) या RGB (11,110,245) भरें";return;}}
+var h=FC.rgbToHsl(c.r,c.g,c.b);
+document.getElementById("res").innerHTML='<div style="width:100%;height:70px;border-radius:10px;background:rgb('+c.r+','+c.g+','+c.b+')"></div>'
++'<table><tr><td>HEX</td><td class="mono">#'+c.r.toString(16).padStart(2,"0")+c.g.toString(16).padStart(2,"0")+c.b.toString(16).padStart(2,"0")+'</td></tr>'
++'<tr><td>RGB</td><td class="mono">rgb('+c.r+', '+c.g+', '+c.b+')</td></tr>'
++'<tr><td>HSL</td><td class="mono">hsl('+h.h+', '+h.s+'%, '+h.l+'%)</td></tr></table>';}</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>शब्द/अक्षर काउंटर</title>
+<meta name="description" content="ब्लॉग, यूपीएससी निबंध या सोशल पोस्ट के लिए शब्द, अक्षर, वाक्य, पढ़ने का समय।">
+<meta name="keywords" content="word counter character count hindi">
+<link rel="canonical" href="https://friendlycalculator.in/tools/word-character-counter.html">
+<meta property="og:title" content="शब्द/अक्षर काउंटर">
+<meta property="og:description" content="ब्लॉग, यूपीएससी निबंध या सोशल पोस्ट के लिए शब्द, अक्षर, वाक्य, पढ़ने का समय।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "शब्द/अक्षर काउंटर", "description": "ब्लॉग, यूपीएससी निबंध या सोशल पोस्ट के लिए शब्द, अक्षर, वाक्य, पढ़ने का समय।", "url": "https://friendlycalculator.in/tools/शब्द/अक्षर-काउंटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="शब्द/अक्षर काउंटर" data-en="Word & Character Counter">शब्द/अक्षर काउंटर</h1>
+<p class="lede" data-hi="ब्लॉग, यूपीएससी निबंध या सोशल पोस्ट के लिए शब्द, अक्षर, वाक्य, पढ़ने का समय।" data-en="Words, characters, sentences, lines and reading time for posts and essays.">ब्लॉग, यूपीएससी निबंध या सोशल पोस्ट के लिए शब्द, अक्षर, वाक्य, पढ़ने का समय।</p>
+<div class="field"><label for="txt">टेक्स्ट</label><textarea id="txt" rows="7" placeholder="यहाँ लिखें या पेस्ट करें…"></textarea></div><div class="result" id="res">नीचे गिनती अपने आप दिखेगी…</div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>document.getElementById("txt").addEventListener("input",function(){
+var o=FC.textStats(this.value);
+document.getElementById("res").innerHTML='<span class="big">'+o.words+' शब्द</span>'
++'<table><tr><td>अक्षर (स्पेस सहित)</td><td>'+o.chars+'</td></tr>'
++'<tr><td>अक्षर (बिना स्पेस)</td><td>'+o.charsNoSpace+'</td></tr>'
++'<tr><td>वाक्य</td><td>'+o.sentences+'</td></tr><tr><td>लाइन</td><td>'+o.lines+'</td></tr>'
++'<tr><td>पढ़ने का समय</td><td>~'+o.readMin+' मिनट</td></tr></table>';});</script>
+</body>
+</html>
