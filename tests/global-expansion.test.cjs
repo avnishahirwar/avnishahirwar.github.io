@@ -159,7 +159,7 @@ test('Accessibility defaults to readable Normal Mode unless Dark Mode was explic
   assert.match(shell, /normalModeButton\.addEventListener\("click",\(\)=>applyTheme\("light"\)\)/);
   assert.match(homepageShell, /normal\.addEventListener\('click',\(\)=>applyTheme\('light'\)\)/);
   assert.ok(css.includes('html[data-fc-theme=light]{color-scheme:light}'));
-  assert.match(css, /\.fc-theme-mode-options \.fc-display-action\[aria-pressed="true"\][\s\S]*?color:#fff!important/);
+  assert.ok(css.includes('.fc-display-action[aria-pressed=true]{background:#14283d;color:#fff;'), 'The selected accessibility mode has a visible high-contrast state.');
   assert.ok(css.includes('html[data-fc-theme=dark] body>.fc-display-panel .fc-theme-mode-options .fc-display-action') && css.includes('color:#edf3f8!important'));
 });
 
