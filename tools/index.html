@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <link rel="canonical" href="https://friendlycalculator.in/tools">
 <meta name="robots" content="index,follow">
@@ -52,7 +52,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  document.querySelectorAll("[data-hi]").forEach(function(el){
    el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
  localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+(function(){if(localStorage.getItem("fc_lang")!=="hi"){document.querySelectorAll("[data-hi]").forEach(function(el){el.textContent=el.getAttribute("data-en");});document.documentElement.lang="en";var b=document.getElementById("langToggle");if(b)b.textContent="हिं";}})();
 </script>
 <script></script>
 <script defer src="/assets/site-shell.js?v=20261205-locale-sticky-v1"></script>
