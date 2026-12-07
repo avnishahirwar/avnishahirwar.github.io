@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - name: Repair public page metadata on the pull request branch
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           node scripts/repair-public-social-metadata.cjs --write
           if ! git diff --quiet; then
