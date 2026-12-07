@@ -6,14 +6,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
-const marker = '/* Outbound UTM attribution for external links.';
+const marker = 'if(isProductionAnalyticsHost){const isFriendlyCalculatorDomain';
 const start = source.indexOf(marker);
-// The UTM module is its own IIFE; stop at the first closing IIFE after the marker so
-// later modules added to the shared shell do not leak into the extracted script.
-const end = source.indexOf(String.fromCharCode(10) + '})();', start);
-assert.notEqual(start, -1, 'shared site shell must contain the outbound UTM module');
-assert.ok(end > start, 'outbound UTM module must remain inside the shared site shell');
-const trackingScript = source.slice(start, end);
+const end = source.indexOf('}})()', start);
+assert.notEqual(start, -1, 'shared site shell must contain the production outbound-link policy');
+assert.ok(end > start, 'outbound-link policy must remain a closed IIFE');
+const trackingScript = source.slice(start, end + 1);
 
 class FakeAnchor {
   constructor(href, options = {}) {
