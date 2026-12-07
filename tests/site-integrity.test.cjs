@@ -89,7 +89,7 @@ test('AdSense auto ads are excluded from navigation, contact and interactive cal
 });
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /\['\/assets\/page-calculators\.js','\/assets\/income-tax-calculator\.js'\]/);
+  assert.ok(shell.includes('["/assets/page-calculators.js","/assets/income-tax-calculator.js"]'));
 });
 
 test('Income Tax calculator loads its focused calculator bundle instead of the full catalogue bundle', () => {
