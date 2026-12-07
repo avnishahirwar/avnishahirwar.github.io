@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>डिस्काउंट कैलकुलेटर</title>
+<meta name="description" content="MRP और छूट % भरें — अंतिम कीमत और बचत, दूसरी छूट (स्टैक्ड) सहित।">
+<meta name="keywords" content="discount calculator">
+<link rel="canonical" href="https://friendlycalculator.in/tools/discount-calculator.html">
+<meta property="og:title" content="डिस्काउंट कैलकुलेटर">
+<meta property="og:description" content="MRP और छूट % भरें — अंतिम कीमत और बचत, दूसरी छूट (स्टैक्ड) सहित।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "डिस्काउंट कैलकुलेटर", "description": "MRP और छूट % भरें — अंतिम कीमत और बचत, दूसरी छूट (स्टैक्ड) सहित।", "url": "https://friendlycalculator.in/tools/डिस्काउंट-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="डिस्काउंट कैलकुलेटर" data-en="Discount Calculator">डिस्काउंट कैलकुलेटर</h1>
+<p class="lede" data-hi="MRP और छूट % भरें — अंतिम कीमत और बचत, दूसरी छूट (स्टैक्ड) सहित।" data-en="MRP and discount % to final price and savings, supports stacked second discount.">MRP और छूट % भरें — अंतिम कीमत और बचत, दूसरी छूट (स्टैक्ड) सहित।</p>
+<div class="field"><label for="mrp">MRP (₹)</label><input id="mrp" type="number" value="1999" min="0" step="any" placeholder=""></div><div class="field"><label for="d1">छूट %</label><input id="d1" type="number" value="30" min="0" step="any" placeholder=""></div><div class="field"><label for="d2">अतिरिक्त छूट % (कूपन, वैकल्पिक)</label><input id="d2" type="number" value="0" min="0" step="any" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){
+var o=FC.discount(parseFloat(document.getElementById("mrp").value)||0,parseFloat(document.getElementById("d1").value)||0,parseFloat(document.getElementById("d2").value)||0);
+document.getElementById("res").innerHTML='<span class="big">₹'+o.final.toLocaleString('en-IN',{maximumFractionDigits:2})+'</span>'
++'<table><tr><td>आपकी बचत</td><td>₹'+o.saved.toLocaleString('en-IN',{maximumFractionDigits:2})+'</td></tr>'
++'<tr><td>कुल छूट</td><td>'+(parseFloat(document.getElementById("d1").value)||0+parseFloat(document.getElementById("d2").value)||0).toFixed(0)+'%</td></tr></table>'
++'<p class="note">दो छूट जुड़ती नहीं हैं (30%+10% ≠ 40%) — यह कैलकुलेटर सही स्टैक्ड मूल्य दिखाता है।</p>';}</script>
+</body>
+</html>

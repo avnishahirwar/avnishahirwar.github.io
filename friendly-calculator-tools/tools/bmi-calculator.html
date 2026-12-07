@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI कैलकुलेटर</title>
+<meta name="description" content="वज़न (किग्रा) और ऊँचाई (सेमी) भरें — BMI और श्रेणी (कम वज़न/सामान्य/अधिक) देखें।">
+<meta name="keywords" content="bmi calculator hindi">
+<link rel="canonical" href="https://friendlycalculator.in/tools/bmi-calculator.html">
+<meta property="og:title" content="BMI कैलकुलेटर">
+<meta property="og:description" content="वज़न (किग्रा) और ऊँचाई (सेमी) भरें — BMI और श्रेणी (कम वज़न/सामान्य/अधिक) देखें।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMI कैलकुलेटर", "description": "वज़न (किग्रा) और ऊँचाई (सेमी) भरें — BMI और श्रेणी (कम वज़न/सामान्य/अधिक) देखें।", "url": "https://friendlycalculator.in/tools/bmi-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="BMI कैलकुलेटर" data-en="BMI Calculator">BMI कैलकुलेटर</h1>
+<p class="lede" data-hi="वज़न (किग्रा) और ऊँचाई (सेमी) भरें — BMI और श्रेणी (कम वज़न/सामान्य/अधिक) देखें।" data-en="Weight and height to BMI with WHO category in Hindi.">वज़न (किग्रा) और ऊँचाई (सेमी) भरें — BMI और श्रेणी (कम वज़न/सामान्य/अधिक) देखें।</p>
+<div class="field"><label for="w">वज़न (किग्रा)</label><input id="w" type="number" value="70" min="0" step="0.1" placeholder=""></div><div class="field"><label for="h">ऊँचाई (सेमी)</label><input id="h" type="number" value="170" min="0" step="0.1" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){
+var b=FC.bmi(parseFloat(document.getElementById("w").value)||0,parseFloat(document.getElementById("h").value)||0);if(!isFinite(b)||b<=0){document.getElementById("res").innerHTML="⚠ सही वज़न/ऊँचाई भरें";return;}
+var c=FC.bmiCategory(b);
+document.getElementById("res").innerHTML='<span class="big">'+b.toFixed(1)+'</span> — <b>'+c[1]+'</b>'
++'<table><tr><td>सामान्य सीमा</td><td>18.5 – 24.9</td></tr><tr><td>स्वस्थ वज़न (आपकी ऊँचाई के लिए)</td><td>'+ (18.5*Math.pow(parseFloat(document.getElementById("h").value)||0/100,2)).toFixed(1)+' – '+(24.9*Math.pow(parseFloat(document.getElementById("h").value)||0/100,2)).toFixed(1)+' किग्रा</td></tr></table>'
++'<p class="note">यह सामान्य जानकारी है, चिकित्सक सलाह नहीं।</p>';}</script>
+</body>
+</html>

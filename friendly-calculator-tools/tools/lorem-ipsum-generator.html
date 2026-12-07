@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>लोरम इप्सम जनरेटर (हिन्दी/English)</title>
+<meta name="description" content="डिज़ाइन टेस्टिंग के लिए डमी टेक्स्ट — हिन्दी या English शब्दों में, मनचाही संख्या।">
+<meta name="keywords" content="lorem ipsum hindi dummy text generator">
+<link rel="canonical" href="https://friendlycalculator.in/tools/lorem-ipsum-generator.html">
+<meta property="og:title" content="लोरम इप्सम जनरेटर (हिन्दी/English)">
+<meta property="og:description" content="डिज़ाइन टेस्टिंग के लिए डमी टेक्स्ट — हिन्दी या English शब्दों में, मनचाही संख्या।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "लोरम इप्सम जनरेटर", "description": "डिज़ाइन टेस्टिंग के लिए डमी टेक्स्ट — हिन्दी या English शब्दों में, मनचाही संख्या।", "url": "https://friendlycalculator.in/tools/लोरम-इप्सम-जनरेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="लोरम इप्सम जनरेटर (हिन्दी/English)" data-en="Lorem Ipsum Generator (Hindi/English)">लोरम इप्सम जनरेटर (हिन्दी/English)</h1>
+<p class="lede" data-hi="डिज़ाइन टेस्टिंग के लिए डमी टेक्स्ट — हिन्दी या English शब्दों में, मनचाही संख्या।" data-en="Dummy filler text in Hindi or English words for design testing.">डिज़ाइन टेस्टिंग के लिए डमी टेक्स्ट — हिन्दी या English शब्दों में, मनचाही संख्या।</p>
+<div class="field"><label for="cnt">शब्दों की संख्या</label><input id="cnt" type="number" value="50" min="0" step="any" placeholder=""></div><div class="field"><label for="ll">भाषा</label><select id="ll"><option value="hi">हिन्दी</option><option value="en">English</option></select></div><button class="act" onclick="run()">बनाएँ</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>var W={hi:"शिक्षा स्वास्थ्य तकनीक गणना विकास भारत डिजिटल अर्थव्यवस्था निवेश बचत कर सड़क पानी ऊर्जा किसान व्यापार बाज़ार गाँव शहर इंटरनेट मोबाइल डेटा".split(" "),
+en:"technology calculator growth investment savings energy market digital India mobile data health education business".split(" ")};
+function run(){var n=Math.min(500,parseFloat(document.getElementById("cnt").value)||50),w=W[document.getElementById("ll").value],out=[];
+for(var i=0;i<n;i++)out.push(w[Math.floor(Math.random()*w.length)]);
+var t=out.join(" ");document.getElementById("res").textContent=t.charAt(0).toUpperCase()+t.slice(1)+(document.getElementById("ll").value==="en"?"." : "।");}</script>
+</body>
+</html>

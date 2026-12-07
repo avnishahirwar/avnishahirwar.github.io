@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST कैलकुलेटर</title>
+<meta name="description" content="राशि और GST दर भरें — CGST/SGST अलग-अलग दिखेगा। Exclusive/Inclusive दोनों मोड।">
+<meta name="keywords" content="gst calculator, cgst sgst">
+<link rel="canonical" href="https://friendlycalculator.in/tools/gst-calculator.html">
+<meta property="og:title" content="GST कैलकुलेटर">
+<meta property="og:description" content="राशि और GST दर भरें — CGST/SGST अलग-अलग दिखेगा। Exclusive/Inclusive दोनों मोड।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST कैलकुलेटर", "description": "राशि और GST दर भरें — CGST/SGST अलग-अलग दिखेगा। Exclusive/Inclusive दोनों मोड।", "url": "https://friendlycalculator.in/tools/gst-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="GST कैलकुलेटर" data-en="GST Calculator">GST कैलकुलेटर</h1>
+<p class="lede" data-hi="राशि और GST दर भरें — CGST/SGST अलग-अलग दिखेगा। Exclusive/Inclusive दोनों मोड।" data-en="Amount and rate with CGST/SGST split; exclusive and inclusive modes.">राशि और GST दर भरें — CGST/SGST अलग-अलग दिखेगा। Exclusive/Inclusive दोनों मोड।</p>
+<div class="field"><label for="a">राशि (₹)</label><input id="a" type="number" value="1000" min="0" step="any" placeholder=""></div><div class="field"><label for="r">GST दर (%)</label><input id="r" type="number" value="18" min="0" step="0.01" placeholder=""></div><div class="field"><label for="mode">मोड</label><select id="mode"><option value="ex">राशि बिना GST (Exclusive)</option><option value="in">राशि GST सहित (Inclusive)</option></select></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){
+var o=FC.gst(parseFloat(document.getElementById("a").value)||0,parseFloat(document.getElementById("r").value)||0,document.getElementById("mode").value==="in");
+document.getElementById("res").innerHTML='<span class="big">₹'+o.gross.toLocaleString('en-IN',{maximumFractionDigits:2})+'</span>'
++'<table><tr><td>Net (बिना GST)</td><td>₹'+o.net.toFixed(2)+'</td></tr>'
++'<tr><td>CGST</td><td>₹'+o.cgst.toFixed(2)+'</td></tr><tr><td>SGST</td><td>₹'+o.sgst.toFixed(2)+'</td></tr>'
++'<tr><td>कुल GST</td><td>₹'+o.tax.toFixed(2)+'</td></tr></table>';}</script>
+</body>
+</html>
