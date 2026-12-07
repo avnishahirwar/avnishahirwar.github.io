@@ -1,7 +1,7 @@
 /* Friendly Calculator — Share & Print buttons (injected on calculator pages). */
 (function () {
   'use strict';
-  if (document.querySelector('.fc-share-print')) return;
+  if (document.querySelector('.fc-share-print') || /^\/(?:[a-z]{2,3}\/)?calculators\//i.test(window.location.pathname)) return;
   var main = document.querySelector('main');
   if (!main) return;
 
