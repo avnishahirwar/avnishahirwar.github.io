@@ -59,7 +59,7 @@ function directoryRoutes(html) {
     if (!/\bdata-type=["']calculator["']/i.test(anchor)) continue;
     const href = (anchor.match(/\bhref=["']([^"']+)["']/i) || [])[1];
     if (!href || !/^\/(?:[a-z]{2,3}\/)?(?:calculators|international|calculator)\/[^"#?]+\.html$/i.test(href)) continue;
-    routes.add(href.replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international)\/)/i, ''));
+    routes.add(href.replace(/^\/[a-z]{2,3}(?=\/(?:calculators|international|calculator)\/)/i, ''));
   }
   return routes;
 }
