@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>इंटरनेट डेटा उपयोग कैलकुलेटर</title>
+<meta name="description" content="रोज़ YouTube/OTT/वीडियो कॉल के घंटे भरें — महीने में कितना GB चाहिए, प्लान चुनने से पहले देखें।">
+<meta name="keywords" content="internet data usage calculator gb plan">
+<link rel="canonical" href="https://friendlycalculator.in/tools/internet-data-usage-calculator.html">
+<meta property="og:title" content="इंटरनेट डेटा उपयोग कैलकुलेटर">
+<meta property="og:description" content="रोज़ YouTube/OTT/वीडियो कॉल के घंटे भरें — महीने में कितना GB चाहिए, प्लान चुनने से पहले देखें।">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "इंटरनेट डेटा उपयोग कैलकुलेटर", "description": "रोज़ YouTube/OTT/वीडियो कॉल के घंटे भरें — महीने में कितना GB चाहिए, प्लान चुनने से पहले देखें।", "url": "https://friendlycalculator.in/tools/इंटरनेट-डेटा-उपयोग-कैलकुलेटर.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
+  <nav>
+    <a href="/tools/">सभी टूल्स</a>
+    <a href="https://friendlycalculator.in/calculator/site-directory.html">2,485 कैलकुलेटर</a>
+    <button id="langToggle" onclick="toggleLang()" title="Switch language">EN</button>
+  </nav>
+</div></header>
+<main>
+<h1 data-hi="इंटरनेट डेटा उपयोग कैलकुलेटर" data-en="Internet Data Usage Calculator">इंटरनेट डेटा उपयोग कैलकुलेटर</h1>
+<p class="lede" data-hi="रोज़ YouTube/OTT/वीडियो कॉल के घंटे भरें — महीने में कितना GB चाहिए, प्लान चुनने से पहले देखें।" data-en="Daily hours of video/calls to monthly GB — pick the right plan.">रोज़ YouTube/OTT/वीडियो कॉल के घंटे भरें — महीने में कितना GB चाहिए, प्लान चुनने से पहले देखें।</p>
+<div class="field"><label for="yt">रोज़ वीडियो देखना (घंटे, HD ≈ 3GB/घं)</label><input id="yt" type="number" value="2" min="0" step="0.5" placeholder=""></div><div class="field"><label for="sd">रोज़ SD/संगीत (घंटे, ≈0.7GB/घं)</label><input id="sd" type="number" value="1" min="0" step="0.5" placeholder=""></div><div class="field"><label for="vc">रोज़ वीडियो कॉल (घंटे, ≈1.2GB/घं)</label><input id="vc" type="number" value="0.5" min="0" step="0.5" placeholder=""></div><div class="field"><label for="dl">रोज़ डाउनलोड/अपडेट (GB)</label><input id="dl" type="number" value="0.5" min="0" step="0.1" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
+<p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+</main>
+<footer class="site"><div class="wrap">
+  &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
+  · <a href="/tools/README.html">Upload गाइड</a>
+</div></footer>
+<script src="/assets/calc.js"></script>
+<script>
+function toggleLang(){var en=document.documentElement.lang!=="en";
+ document.documentElement.lang=en?"en":"hi";
+ document.getElementById("langToggle").textContent=en?"हिं":"EN";
+ document.querySelectorAll("[data-hi]").forEach(function(el){
+   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
+ localStorage.setItem("fc_lang",en?"en":"hi");}
+(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+</script>
+<script>function run(){var d=(parseFloat(document.getElementById("yt").value)||0)*3+(parseFloat(document.getElementById("sd").value)||0)*0.7+(parseFloat(document.getElementById("vc").value)||0)*1.2+(parseFloat(document.getElementById("dl").value)||0);
+var m=d*30;
+document.getElementById("res").innerHTML='<span class="big">'+m.toFixed(1)+' GB/माह</span>'
++'<table><tr><td>प्रतिदिन औसत</td><td>'+d.toFixed(2)+' GB</td></tr>'
++'<tr><td>सुझाव</td><td>'+(m<30?"1.5GB/दिन प्लान पर्याप्त":m<60?"2GB/दिन या 60GB मासिक लें":"अनलिमिटेड/बड़ा मासिक प्लान बेहतर")+'</td></tr></table>';}</script>
+</body>
+</html>
