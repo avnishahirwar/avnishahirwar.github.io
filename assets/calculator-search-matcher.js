@@ -19,9 +19,16 @@
     tds: ['tax deducted at source']
   };
 
+  // Preserve non-Latin letters and their vowel marks. The old ASCII-only
+  // filter silently erased Hindi, Arabic and other non-Latin queries.
+  const QUERY_ALIASES = {
+    'जीएसटी': 'gst', 'ईएमआई': 'emi', 'एसआईपी': 'sip', 'बीएमआई': 'bmi',
+    'कैलकुलेटर': 'calculator'
+  };
   const normalize = value => String(value || '').normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    .toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim()
+    .split(/\s+/).map(token => QUERY_ALIASES[token] || token).join(' ');
   const tokensFromNormalized = value => value ? value.split(/\s+/).filter(Boolean) : [];
   // Short acronyms must match whole tokens; longer words retain prefix matching.
   const tokenMatches = (token, term) => token === term || (term.length >= 4 && token.startsWith(term));
