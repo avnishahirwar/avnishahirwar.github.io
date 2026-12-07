@@ -42,6 +42,9 @@ jobs:
             echo "::error::Site is ${SIZE} MB - above the GitHub Pages 1 GB limit"; exit 1
           fi
 
+      - name: Repair links to pages that are not published
+        run: python3 scripts/deploy-fix-dead-links.py _site || echo "::warning::Dead-link repair failed; site deployed without it"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
