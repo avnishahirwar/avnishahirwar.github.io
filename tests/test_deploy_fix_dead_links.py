@@ -60,6 +60,31 @@ class DeployLinkRepairTests(unittest.TestCase):
             subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
             self.assertIn('href="/alias.html"', page.read_text(encoding='utf-8'))
 
+    def test_homepage_query_uses_shared_unicode_search_normalizer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            page = root / 'index.html'
+            legacy_normalizer = "const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();"
+            page.write_text(
+                '<script src="/assets/calculator-search-matcher.js" defer></script>\n'
+                '<script>' + legacy_normalizer + '</script>',
+                encoding='utf-8')
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+            result = page.read_text(encoding='utf-8')
+            self.assertIn('const normalize=value=>FriendlyCalculatorSearchMatcher.normalize(value);', result)
+            self.assertNotIn(legacy_normalizer, result)
+
+    def test_homepage_normalizer_requires_the_shared_matcher_asset(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            page = root / 'index.html'
+            page.write_text(
+                "<script>const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();</script>",
+                encoding='utf-8')
+            result = subprocess.run(['python3', str(SCRIPT), str(root)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('without shared matcher script', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

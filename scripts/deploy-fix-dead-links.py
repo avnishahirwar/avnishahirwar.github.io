@@ -11,7 +11,8 @@ runs on the staged _site folder (never on the repository sources) and:
      GitHub Pages does not apply Netlify redirect rules;
   3. removes hreflang alternates whose target is not published;
   4. removes sitemap <url> entries whose file is not published;
-  5. creates noindex static redirect fallbacks for missing exact aliases.
+  5. creates noindex static redirect fallbacks for missing exact aliases;
+  6. routes homepage search query normalization through the shared matcher.
 
 Usage: python3 scripts/deploy-fix-dead-links.py _site
 """
@@ -55,7 +56,12 @@ LOCALE = re.compile(r"^/([a-z]{2,3})/(.*)$")
 HREF = re.compile(r'(\bhref=)(["\'])(' + re.escape(ORIGIN) + r')?(/[^"\'\s<>]*)\2')
 ALT = re.compile(r'[ \t]*<link\b[^>]*\brel=["\']alternate["\'][^>]*\bhreflang=[^>]*>\n?|[ \t]*<link\b[^>]*\bhreflang=[^>]*\brel=["\']alternate["\'][^>]*>\n?', re.I)
 HREFVAL = re.compile(r'\bhref=["\']([^"\']+)["\']')
-stats = {"links": 0, "hreflang": 0, "sitemap": 0, "files": 0}
+# The inline homepage search must use the exact same normalization as the
+# catalogue matcher. This preserves Unicode letters, numbers and marks while
+# keeping its acronym and diacritic behavior consistent with regression tests.
+HOMEPAGE_NORMALIZER_OLD = "const normalize=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();"
+HOMEPAGE_NORMALIZER_NEW = "const normalize=value=>FriendlyCalculatorSearchMatcher.normalize(value);"
+stats = {"links": 0, "hreflang": 0, "sitemap": 0, "files": 0, "search_normalizers": 0}
 
 
 def fix_alt(m):
@@ -93,6 +99,11 @@ for rel in sorted(published):
             continue
         out = ALT.sub(fix_alt, src)
         out = HREF.sub(fix_href, out)
+        if HOMEPAGE_NORMALIZER_OLD in out:
+            if "calculator-search-matcher.js" not in out:
+                raise RuntimeError(f"Homepage search normalizer found without shared matcher script: {rel}")
+            out = out.replace(HOMEPAGE_NORMALIZER_OLD, HOMEPAGE_NORMALIZER_NEW)
+            stats["search_normalizers"] += 1
     elif rel.endswith(".xml") and "sitemap" in rel:
         src = open(full, encoding="utf-8", errors="replace").read()
 
@@ -142,4 +153,5 @@ for source, destination in redirects.items():
 
 print("Dead-link repair: %(links)d links repointed, %(hreflang)d hreflang alternates removed, "
       "%(sitemap)d sitemap entries removed, %(files)d files changed" % stats)
+print(f"Homepage search normalizers routed through shared matcher: {stats['search_normalizers']}")
 print(f"Created {fallbacks} static redirect fallbacks for GitHub Pages")
