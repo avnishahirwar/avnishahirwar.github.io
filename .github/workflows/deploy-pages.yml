@@ -19,7 +19,7 @@ env:
   # Dropping them keeps the published site under GitHub Pages' 1 GB hard limit.
   EXCLUDE_LOCALES: "am ar arz bho bn fa fil gu he id ja jv kn ko ml mr my ne nl or pa pcm pl ps pt ro ru sd si so sw ta te th tr uk ur uz vi wuu yo yue zh"
   # Repo-only working files and folders; no public page links to them.
-  INTERNAL_PATHS: "scripts tests docs reports artifacts seo supabase workers mcp-server package.json package-lock.json firebase.json .firebaserc vercel.json wrangler.jsonc v0-cms.config.ts AGENTS.md README.md roadmap.md .gitignore .plugandship OneSignalSDK-v16-ServiceWorker.zip"
+  INTERNAL_PATHS: "scripts tests docs reports artifacts seo supabase workers mcp-server package.json package-lock.json firebase.json .firebaserc vercel.json wrangler.jsonc v0-cms.config.ts AGENTS.md README.md roadmap.md .plugandship .cursor-plugin .v0-cms translation-pilot .github/instructions"
 
 jobs:
   build:
@@ -34,7 +34,7 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='.v0-cms' --exclude='_site' --exclude='node_modules' ./ _site/
           # Working files (code, tests, reports, project settings) stay in the repo
-          # but are not part of the public website. Same idea as the ignore list in firebase.json.
+          # but are not part of the public website.
           for P in $INTERNAL_PATHS; do rm -rf "_site/$P"; done
           for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
           touch _site/.nojekyll
@@ -44,14 +44,21 @@ jobs:
           echo "Published size: ${SIZE} MB / ${FILES} files"
           echo "### Deploy artifact: ${SIZE} MB, ${FILES} files" >> "$GITHUB_STEP_SUMMARY"
           if [ "$SIZE" -gt 900 ]; then
-            echo "::error::Site is ${SIZE} MB - above the GitHub Pages 1 GB limit"; exit 1
+            echo "::error::Site is ${SIZE} MB - above the GitHub Pages 1 GB limit"
+            exit 1
           fi
 
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
+      - name: Test staged public quality fixes
+        run: python3 -m unittest discover -s tests -p 'deploy-public-quality-fixes.test.py'
+
       - name: Repair links to pages that are not published
         run: python3 scripts/deploy-fix-dead-links.py _site
+
+      - name: Apply staged public SEO and policy fixes
+        run: python3 scripts/deploy-public-quality-fixes.py _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
