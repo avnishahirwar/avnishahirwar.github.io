@@ -32,6 +32,7 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='node_modules' ./ _site/
           for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
+          (cd _site && node scripts/prune-deploy-excluded-urls.cjs)
           touch _site/.nojekyll
           [ -f _site/CNAME ] || echo "friendlycalculator.in" > _site/CNAME
           SIZE=$(du -sm _site | cut -f1)
