@@ -126,6 +126,7 @@ test('a noindex draft is not counted as a public translated page', () => {
     assert.equal(report.locales.fr.noindexDraftCount, 1);
     assert.equal(report.locales.fr.status, 'blocked');
     assert.equal(isIndexable('<meta name="robots" content="noindex,follow">'), false);
+    assert.equal(isIndexable('<!-- <meta name="robots" content="noindex"> --><meta name="description" content="Public page">'), true);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -138,11 +139,15 @@ test('approval requires a reviewer, all checks, and a matching English-source SH
       reviewer: 'reviewer',
       reviewedAt: '2026-12-07T18:00:00.000Z',
       sourceSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(f.root, 'index.html'))).digest('hex'),
+      targetSha256: crypto.createHash('sha256').update(fs.readFileSync(f.frHomePath)).digest('hex'),
       checks: Object.fromEntries(requiredChecks.map(check => [check, true]))
     };
-    assert.equal(validateApproval(valid, path.join(f.root, 'index.html'), requiredChecks).approved, true);
+    assert.equal(validateApproval(valid, path.join(f.root, 'index.html'), requiredChecks, f.frHomePath).approved, true);
+    fs.appendFileSync(f.frHomePath, '\n<!-- localized content changed -->');
+    assert.equal(validateApproval(valid, path.join(f.root, 'index.html'), requiredChecks, f.frHomePath).reason,
+      'target-changed-since-review');
     fs.appendFileSync(path.join(f.root, 'index.html'), '\n<!-- source update -->');
-    assert.equal(validateApproval(valid, path.join(f.root, 'index.html'), requiredChecks).reason,
+    assert.equal(validateApproval(valid, path.join(f.root, 'index.html'), requiredChecks, f.frHomePath).reason,
       'source-changed-since-review');
     assert.equal(validateApproval({ ...valid, sourceSha256: 'bad' }, path.join(f.root, 'index.html'), requiredChecks).approved,
       false);
