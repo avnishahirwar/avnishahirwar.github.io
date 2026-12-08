@@ -32,9 +32,9 @@ jobs:
       - run: node scripts/update-language-edition-counts.cjs --write
       - run: node scripts/update-language-edition-counts.cjs --check
       - run: node scripts/generate-locale-sitemaps.cjs --check
-      - run: node --check scripts/update-language-edition-counts.cjs
       - run: node --test tests/sitemap-index.test.cjs
       - run: node --test tests/language-edition-counts.test.cjs
+      - run: node --check scripts/update-language-edition-counts.cjs
 
   generate:
     if: github.event_name != 'pull_request'
@@ -64,7 +64,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           max_attempts=3
           for attempt in $(seq 1 "$max_attempts"); do
-            git add -A -- 'sitemap*.xml' calculator/languages.html robots.txt robots-sitemap-lines.txt
+            git add -A -- 'sitemap*.xml' calculator/languages.html robots.txt
             if git diff --cached --quiet; then
               echo "Sitemaps are already up to date."
               exit 0
