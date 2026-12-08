@@ -46,13 +46,39 @@
 </div></footer>
 <script src="/assets/calc.js"></script>
 <script>
-function toggleLang(){var en=document.documentElement.lang!=="en";
- document.documentElement.lang=en?"en":"hi";
- document.getElementById("langToggle").textContent=en?"हिं":"EN";
- document.querySelectorAll("[data-hi]").forEach(function(el){
-   el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-hi");});
- localStorage.setItem("fc_lang",en?"en":"hi");}
-(function(){if(localStorage.getItem("fc_lang")==="en")toggleLang();})();
+function applyToolsLanguage(language){
+ var selected=language==="hi"?"hi":"en";
+ var english=selected==="en";
+ document.documentElement.lang=selected;
+ document.querySelectorAll("[data-hi][data-en]").forEach(function(el){
+   el.textContent=english?el.getAttribute("data-en"):el.getAttribute("data-hi");
+ });
+ var toggle=document.getElementById("langToggle");
+ if(toggle)toggle.textContent=english?"हिं":"EN";
+ try{localStorage.setItem("fc_lang",selected);}catch(error){}
+}
+function toggleLang(){applyToolsLanguage(document.documentElement.lang==="en"?"hi":"en");}
+(function(){
+ var preference="en";
+ try{preference=localStorage.getItem("fc-language-preference")||localStorage.getItem("fc_lang")||"en";}catch(error){}
+ var initialLanguage=preference==="hi"?"hi":"en";
+ applyToolsLanguage(initialLanguage);
+ var selector=document.getElementById("fc-language-select");
+ if(selector){
+   if(Array.prototype.some.call(selector.options,function(option){return option.value===preference;}))selector.value=preference;
+   selector.addEventListener("change",function(event){
+     var next=selector.value;
+     if(next!=="en"&&next!=="hi")return;
+     event.stopImmediatePropagation();
+     try{
+       localStorage.setItem("fc-language-preference",next);
+       localStorage.setItem("fc-language-source","manual");
+       document.cookie="fc-language-preference="+encodeURIComponent(next)+"; Max-Age=31536000; Path=/; SameSite=Lax";
+     }catch(error){}
+     applyToolsLanguage(next);
+   });
+ }
+})();
 </script>
 <script></script>
 <script defer src="/assets/site-shell.js?v=20261205-locale-sticky-v1"></script>
