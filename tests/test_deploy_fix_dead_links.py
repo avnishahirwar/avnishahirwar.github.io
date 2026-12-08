@@ -96,5 +96,15 @@ class DeployLinkRepairTests(unittest.TestCase):
         self.assertLess(page.index(shared_matcher), page.index(inline_search))
 
 
+    def test_site_directory_loads_shared_unicode_matcher_before_inline_search(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        page = (root / 'calculator' / 'site-directory.html').read_text(encoding='utf-8')
+        shared_matcher = '<script src="/assets/calculator-search-matcher.js"></script>'
+        inline_search = "<script>(function(){\\n'use strict';\\nconst input=document.getElementById('siteSearch');"
+        self.assertIn(shared_matcher, page)
+        self.assertIn(inline_search, page)
+        self.assertLess(page.index(shared_matcher), page.index(inline_search))
+
+
 if __name__ == '__main__':
     unittest.main()
