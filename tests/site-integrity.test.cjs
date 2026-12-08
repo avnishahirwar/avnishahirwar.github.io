@@ -967,6 +967,30 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.doesNotMatch(homepage + directory, /186 calculators|186 calculator tools|Search 186 calculators|Showing all 186 calculators|198 calculators|198 calculator tools/);
 });
 
+test('Hindi About page matches the exact canonical catalogue in count, route order and published locale files', () => {
+  const englishAbout = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
+  const hindiAbout = fs.readFileSync(path.join(root, 'hi/calculator/about.html'), 'utf8');
+  function listedRoutes(html) {
+    const heading = html.indexOf('Available calculators');
+    const start = html.indexOf('<ol>', heading);
+    const end = html.indexOf('</ol>', start);
+    assert.ok(heading >= 0 && start > heading && end > start, 'About page must contain a complete calculator list');
+    return [...html.slice(start, end).matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g)].map(match => match[1]);
+  }
+  const canonicalRoutes = listedRoutes(englishAbout);
+  const hindiRoutes = listedRoutes(hindiAbout);
+  assert.equal(canonicalRoutes.length, 2352, 'English About page is the 2,352-route canonical reference');
+  assert.equal(hindiRoutes.length, canonicalRoutes.length, 'Hindi About list must have the same route count');
+  assert.equal(new Set(hindiRoutes).size, hindiRoutes.length, 'Hindi About routes must be unique');
+  assert.deepEqual(hindiRoutes.map(route => route.replace(/^\/hi(?=\/)/, '')), canonicalRoutes,
+    'Hindi About routes must match canonical English routes exactly and in the same order');
+  const missingLocalePages = hindiRoutes.filter(route => !fs.existsSync(path.join(root, route.replace(/^\//, ''))));
+  assert.deepEqual(missingLocalePages, [], 'Every Hindi About link must resolve to a published localized file');
+  assert.match(hindiAbout, /Available calculators \(2,352 tools\)/);
+  assert.match(hindiAbout, /2,345 public calculators in the core catalogue plus 7 international calculator entries \(2,352 catalogue pages total\)/);
+  assert.doesNotMatch(hindiAbout, /2,453|2,450/);
+});
+
 test('Cookie Policy is discoverable from Privacy, excluded from analytics and keeps the approved policy footer', () => {
   const privacy = fs.readFileSync(path.join(root, 'calculator/privacy.html'), 'utf8');
   const cookies = fs.readFileSync(path.join(root, 'calculator/cookies.html'), 'utf8');
