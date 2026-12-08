@@ -20,6 +20,8 @@ test('EMI guide matches tenure input and avoids exact lender-match claims', () =
   const page = read('calculators/loan-emi-calculator.html');
   const script = read('assets/loan-emi-calculator.js');
   assert.match(script, /Tenure \(years\)/);
+  assert.match(page, /loan-emi-calculator\\.js\\?v=20261208-inr-display-v1/, 'version the production calculator asset to avoid stale USD-rendering JavaScript');
+  assert.match(script, /Loan amount \\(₹\\)/, 'India-first EMI form must label the principal in INR');
   assert.match(page, /annual rate quoted by your lender and the tenure in years/i);
   assert.match(page, /Lender schedules can differ because of fees/);
   assert.doesNotMatch(page, /matches your loan sanction letter to the rupee/i);
