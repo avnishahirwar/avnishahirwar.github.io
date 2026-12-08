@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-01T19:50:19Z",
+  "checked_at": "2026-12-08T13:01:26Z",
   "disclaimer": "Indicative rates transcribed from official public pages. Bank rates depend on amount, tenure, customer type, withdrawal option and booking date. RBI benchmarks are not personal loan offers. Confirm the applicable product terms directly with the institution. SIP returns are market-linked assumptions, not bank deposit rates.",
   "bank_rates": [
     {
@@ -682,33 +682,33 @@
   "rbi_benchmarks": [
     {
       "label": "Policy Repo Rate",
-      "rate": "5.50%",
+      "rate": "6.00%",
       "source": "https://www.rbi.org.in/?id=12656",
-      "effective_date": "December 01, 2026"
+      "effective_date": "December 04, 2026"
     },
     {
       "label": "Standing Deposit Facility Rate",
-      "rate": "5.25%",
+      "rate": "5.75%",
       "source": "https://www.rbi.org.in/?id=12656",
-      "effective_date": "December 01, 2026"
+      "effective_date": "December 04, 2026"
     },
     {
       "label": "Marginal Standing Facility Rate",
-      "rate": "5.75%",
+      "rate": "6.25%",
       "source": "https://www.rbi.org.in/?id=12656",
-      "effective_date": "December 01, 2026"
+      "effective_date": "December 04, 2026"
     },
     {
       "label": "Bank Rate",
-      "rate": "5.75%",
+      "rate": "6.25%",
       "source": "https://www.rbi.org.in/?id=12656",
-      "effective_date": "December 01, 2026"
+      "effective_date": "December 04, 2026"
     },
     {
       "label": "Fixed Reverse Repo Rate",
       "rate": "3.35%",
       "source": "https://www.rbi.org.in/?id=12656",
-      "effective_date": "December 01, 2026"
+      "effective_date": "December 04, 2026"
     },
     {
       "label": "Base Rate",
@@ -870,8 +870,8 @@
       "product": "benchmark",
       "status": "updated",
       "rows": 9,
-      "effective_date": "December 01, 2026",
-      "checked_at": "2026-12-01T19:50:19Z"
+      "effective_date": "December 04, 2026",
+      "checked_at": "2026-12-08T13:01:26Z"
     }
   ]
 }
