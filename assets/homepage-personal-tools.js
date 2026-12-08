@@ -19,4 +19,18 @@ const favourites=safeRead(FAVOURITE_KEY).slice(0,20);
 render(document.getElementById('fc-home-recent'),recent,RECENT_KEY,'Your recently opened calculators will appear here.',false);
 render(document.getElementById('fc-home-favourites'),favourites,FAVOURITE_KEY,'Save a calculator from its page to add it here.',true);
 document.getElementById('fc-clear-recent')?.addEventListener('click',()=>{safeWrite(RECENT_KEY,[]);render(document.getElementById('fc-home-recent'),[],RECENT_KEY,'Your recently opened calculators will appear here.',false);});
+/* Clear-all button for the favourites list (visible only when favourites exist). */
+const favTarget=document.getElementById('fc-home-favourites');
+if(favTarget){
+ const clearFav=document.createElement('button');
+ clearFav.type='button';
+ clearFav.className='fc-home-personal-remove';
+ clearFav.textContent='Clear favourites';
+ clearFav.setAttribute('aria-label','Remove all calculators from favourites');
+ const sync=()=>{try{clearFav.hidden=safeRead(FAVOURITE_KEY).length===0;}catch(_){clearFav.hidden=true;}};
+ clearFav.addEventListener('click',()=>{if(safeWrite(FAVOURITE_KEY,[])){render(favTarget,[],FAVOURITE_KEY,'Save a calculator from its page to add it here.',true);sync();}});
+ favTarget.insertAdjacentElement('afterend',clearFav);
+ new MutationObserver(sync).observe(favTarget,{childList:true});
+ sync();
+}
 })();
