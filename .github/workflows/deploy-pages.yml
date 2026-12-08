@@ -52,7 +52,7 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
       - name: Test staged public quality fixes
-        run: python3 -m unittest discover -s tests -p 'deploy-public-quality-fixes.test.py'
+        run: python3 -m unittest discover -s tests -p 'test_deploy_public_quality_fixes.py'
 
       - name: Repair links to pages that are not published
         run: python3 scripts/deploy-fix-dead-links.py _site
