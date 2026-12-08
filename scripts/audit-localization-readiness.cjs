@@ -96,12 +96,13 @@ function hasAllRequiredChecks(approval, requiredChecks) {
   return requiredChecks.every(check => approval.checks && approval.checks[check] === true);
 }
 
-function validateApproval(approval, sourceFile, requiredChecks) {
-  if (!approval || !sourceFile || !fs.existsSync(sourceFile)) return { approved: false, reason: 'missing-approval-or-source' };
+function validateApproval(approval, sourceFile, requiredChecks, targetFile) {
+  if (!approval || !sourceFile || !targetFile || !fs.existsSync(sourceFile) || !fs.existsSync(targetFile)) return { approved: false, reason: 'missing-approval-or-source-or-target' };
   if (!approval.reviewer || !approval.reviewedAt || Number.isNaN(Date.parse(approval.reviewedAt))) {
     return { approved: false, reason: 'reviewer-or-date-missing' };
   }
   if (approval.sourceSha256 !== sha256(sourceFile)) return { approved: false, reason: 'source-changed-since-review' };
+  if (approval.targetSha256 !== sha256(targetFile)) return { approved: false, reason: 'target-changed-since-review' };
   if (!hasAllRequiredChecks(approval, requiredChecks)) return { approved: false, reason: 'review-checklist-incomplete' };
   return { approved: true, reason: 'approved' };
 }
@@ -181,7 +182,7 @@ function auditLocalizationReadiness(root, options) {
       if (!canonical) missingCanonical++;
       else {
         try {
-          const actual = new URL(canonical, ORIGIN);
+          const actual = new URL(canonical, new URL('/' + file, ORIGIN));
           const expectedPath = normalizePath('/' + file);
           if (actual.origin !== ORIGIN || normalizePath(actual.pathname) !== expectedPath || actual.search || actual.hash) {
             reasons.push('canonical-does-not-match-localized-file');
@@ -191,7 +192,7 @@ function auditLocalizationReadiness(root, options) {
         }
       }
       if (reasons.length) metadataFallbacks++;
-      const approval = validateApproval(approvals.get(locale.code + '/' + sourcePath), sourceFile, requiredChecks);
+      const approval = validateApproval(approvals.get(locale.code + '/' + sourcePath), sourceFile, requiredChecks, absolute);
       if (!approval.approved) unapprovedPages++;
       pageResults.push({
         path: file,
