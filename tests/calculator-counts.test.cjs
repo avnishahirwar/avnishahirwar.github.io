@@ -199,3 +199,14 @@ test('About-page repeated catalogue summaries use the same current core and inte
   assert.ok(summaries.length >= 1, 'About page should include its core/international catalogue summary');
   assert.deepEqual(summaries, summaries.map(() => expected), 'Every repeated About summary must use the same generated totals');
 });
+
+test('Hindi About lists exactly the canonical catalogue with localized routes', () => {
+  const {total, entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
+  const about = fs.readFileSync(path.join(root, 'hi/calculator/about.html'), 'utf8');
+  assert.match(about, new RegExp(`Available calculators \\\\(${total.toLocaleString('en-US')} tools\\\\)`));
+  const listed = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(match => match[1]);
+  const expected = entries.map(entry => '/hi' + entry.url).sort();
+  assert.equal(listed.length, total, 'Hindi About should list every canonical route exactly once');
+  assert.deepEqual([...listed].sort(), expected, 'Hindi About routes must exactly match canonical routes under /hi');
+  assert.match(about, new RegExp(`${total.toLocaleString('en-US')} catalogue pages total`));
+});
