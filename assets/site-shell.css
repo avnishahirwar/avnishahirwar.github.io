@@ -206,3 +206,14 @@ body :is(button,input[type=submit],input[type=button],select,summary,a.btn,a.but
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}@media print{html,body{overflow:visible;background:#fff!important;color:#000!important}.fc-display-panel,.fc-display-backdrop,#fc-display-settings,#fc-ai-lazy-launch{display:none!important}}
 
 @media(prefers-color-scheme:dark){html:not([data-fc-theme]) main :is(.result,.note){background:#142235!important;color:#e6edf4!important;border-color:#34475d!important}}
+
+/* Contrast safeguards for result and prompt panels in both dark-mode paths. */
+html[data-fc-theme=dark] main :is(.result,.note){background:#142235!important;color:#e6edf4!important;border-color:#34475d!important}
+html[data-fc-theme=dark] main .result .big{color:#e6edf4!important}
+html[data-fc-theme=dark] header.site{background:#0b1a2a!important;color:#e6edf4!important}
+html[data-fc-theme=dark] header.site :is(a,button){color:#e6edf4!important}
+@media(prefers-color-scheme:dark){
+ html:not([data-fc-theme]) main .result .big{color:#e6edf4!important}
+ html:not([data-fc-theme]) header.site{background:#0b1a2a!important;color:#e6edf4!important}
+ html:not([data-fc-theme]) header.site :is(a,button){color:#e6edf4!important}
+}
