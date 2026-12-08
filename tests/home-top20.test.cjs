@@ -46,6 +46,12 @@ test('PPF 15-year maturity for the maximum deposit at 7.1%', () => {
   assert.ok(byId('ppf').calc({dep: 100000, rate: 7.1, years: 10}).error);
 });
 
+test('INR output consistently preserves two decimal places', () => {
+  const result = byId('si').calc({P: 100000, rate: 0.0004, years: 1});
+  assert.equal(result.rows[0][1], '₹0.40');
+  assert.equal(result.rows[1][1], '₹1,00,000.40');
+});
+
 test('FD, lumpsum, simple and compound interest agree with hand calculations', () => {
   const fd = byId('fd').calc({P: 100000, rate: 8, years: 1});
   close(Number(fd.rows[0][1].replace(/[₹,]/g, '')), 108243.22, 0.01);
