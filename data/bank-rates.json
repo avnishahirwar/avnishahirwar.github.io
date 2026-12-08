@@ -823,10 +823,11 @@
       "url": "https://pnb.bank.in/Interest-Rates-Deposit.html",
       "bank": "Punjab National Bank",
       "product": "FD",
-      "status": "stale",
+      "status": "updated",
       "rows": 19,
-      "checked_at": "2026-12-01T19:50:19Z",
-      "error": "<urlopen error timed out>"
+      "checked_at": "2026-12-08T16:35:00Z",
+      "effective_date": "05 November 2026",
+      "note": "Official PNB domestic term-deposit table rechecked on 2026-12-08; all 19 retail tenure buckets in the repository match the published general and senior-citizen rates."
     },
     {
       "url": "https://sbi.bank.in/web/interest-rates/savings-bank-deposits",
@@ -834,8 +835,9 @@
       "product": "Savings",
       "status": "updated",
       "rows": 1,
-      "checked_at": "2026-12-08T15:31:48Z",
-      "note": "Manually rechecked the official SBI Savings Bank Deposits page on 2026-12-08. It still publishes 2.50% p.a. effective 15.06.2025; preserved the published effective date rather than implying a new rate change."
+      "checked_at": "2026-12-08T16:35:00Z",
+      "note": "Official SBI savings-bank page rechecked on 2026-12-08; 2.50% p.a. across all account balances remains the published rate.",
+      "effective_date": "15 June 2025"
     },
     {
       "url": "https://www.icici.bank.in/personal-banking/accounts/savings-account/interest-rates",
