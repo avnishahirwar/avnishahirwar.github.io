@@ -1,1 +1,772 @@
-placeholder
+# Public pages are crawlable by default. Keep private/admin and test paths restricted.
+User-agent: *
+Allow: /
+Allow: /ads.txt
+Allow: /app-ads.txt
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Search access is separate from model-training preferences.
+# Named crawler groups repeat the private-path exclusions because specific
+# user-agent groups do not inherit rules from the wildcard group.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Googlebot-News
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+# Additional AI discovery and assistant crawlers. Search/retrieval agents are
+# allowed below. Public content is available to AI discovery and retrieval crawlers;
+# private, administrative, test, and internal AI paths remain restricted.
+User-agent: GPTBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Applebot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: YouBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+# Google Search, Google Ads/AdSense (Mediapartners-Google), social-sharing previews
+# and additional search/assistant crawlers. All public pages are allowed; the same
+# private paths stay restricted because named groups do not inherit the wildcard group.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Googlebot-Video
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Mediapartners-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Storebot-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: YandexBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Slurp
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Twitterbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: LinkedInBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Pinterestbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: WhatsApp
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Slackbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Discordbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: TelegramBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: CCBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+# More search, preview, archive and assistant crawlers (public pages allowed;
+# private paths stay restricted in every named group).
+
+User-agent: Google-Read-Aloud
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Google-Safety
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: FeedFetcher-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: APIs-Google
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: OAI-AdsBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Bingpreview
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: msnbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: MicrosoftPreview
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: PetalBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: SeznamBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Qwantify
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Yeti
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Daumoa
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: ia_archiver
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: archive.org_bot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: redditbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Snapchat
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Tumblr
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: FlipboardProxy
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Kakaotalk-Scrap
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Line
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: vkShare
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Viber
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: SkypeUriPreview
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: AhrefsBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: SemrushBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Mojeekbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: coccocbot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Bravebot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: Ecosiabot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: TikTokSpider
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+# Additional verified search crawler: Kagi Search.
+# Public application/software pages, browser assets, mobile pages and locale URLs
+# are already crawlable through the wildcard Allow: / rule above.
+# Googlebot's robots token covers both Smartphone and Desktop crawlers; they
+# cannot be separately controlled by device type in robots.txt.
+User-agent: KagiBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+# GoogleOther media crawlers (Google's documented crawler tokens).
+User-agent: GoogleOther-Image
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+User-agent: GoogleOther-Video
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
+Disallow: /admin/
+
+
+# Amazon advertising crawler; public pages allowed, internal admin/test paths restricted.
+User-agent: AmazonAdBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+
+# Integral Ad Science brand-safety crawler; public pages allowed, internal admin/test paths restricted.
+User-agent: ias_crawler
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+
+# Integral Ad Science verification crawler; public pages allowed, internal admin/test paths restricted.
+User-agent: ias_wombles
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+
+# DoubleVerify advertising and brand-safety crawler; public pages allowed, internal admin/test paths restricted.
+User-agent: Leikibot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+
+# Meta crawler; public pages allowed, internal admin/test paths restricted.
+User-agent: FacebookBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# The canonical sitemap index lists the root, country, and locale URL sets.
+Sitemap: https://friendlycalculator.in/sitemap-index.xml
+# Daily posts sitemap (lastmod-dated, updated on every daily publish).
+Sitemap: https://friendlycalculator.in/sitemap-daily.xml
+# Mistral search index crawler (docs.mistral.ai/robots)
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+# Mistral training crawler (docs.mistral.ai/robots)
+User-agent: MistralAI-Training
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+# Amazon Web Search crawler (developer.amazon.com/docs/amazonbot)
+User-agent: Amzn-SearchBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+# Amazon user-initiated fetcher (developer.amazon.com/docs/amazonbot)
+User-agent: Amzn-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /calculator/payment-test.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
