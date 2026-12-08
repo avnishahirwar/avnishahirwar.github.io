@@ -24,7 +24,7 @@
       var main = document.querySelector('main');
       // Fail closed: missing main content is not evidence of a substantial page.
       if (!main) return false;
-      var words = String(main.innerText || main.textContent || '').trim().split(/\\s+/).filter(Boolean).length;
+      var words = String(main.innerText || main.textContent || '').trim().split(/\s+/).filter(Boolean).length;
       return words >= MIN_WORDS;
     }
     if (!contentEligible()) return;
