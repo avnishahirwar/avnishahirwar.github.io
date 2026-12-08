@@ -60,7 +60,7 @@
       const rates = Array.isArray(data.bank_rates) ? data.bank_rates : [];
       const rbi = Array.isArray(data.rbi_benchmarks) ? data.rbi_benchmarks : [];
       const status = Array.isArray(data.sources) ? data.sources : [];
-      // Fail closed: require a successful official-source refresh and a recent effective date.
+      // Fail closed: require a successful official-source refresh within the last seven days; effective dates may legitimately be older.
       const active = rates.filter(row => {
         if (!row || !row.bank || !row.tenure || !showBankRates) return false;
         const sourceStatus = status.find(item => item.url === row.source && item.status === 'updated');
