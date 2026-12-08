@@ -305,10 +305,10 @@ function parseCliArgs(argv) {
 function runCli(argv) {
   const options = parseCliArgs(argv);
   const report = auditLocalizationReadiness(options.root);
-  process.stdout.write(options.json ? JSON.stringify(report, null, 2) + '\\n' : renderMarkdown(report));
+  process.stdout.write(options.json ? JSON.stringify(report, null, 2) + '\n' : renderMarkdown(report));
   if (options.strict && report.readyLocaleCount !== report.targetLanguageCount) {
-    process.stderr.write('\\nLocalization release gate failed: ' + report.readyLocaleCount +
-      ' of ' + report.targetLanguageCount + ' locales are ready.\\n');
+    process.stderr.write('\nLocalization release gate failed: ' + report.readyLocaleCount +
+      ' of ' + report.targetLanguageCount + ' locales are ready.\n');
     process.exitCode = 1;
   }
 }
