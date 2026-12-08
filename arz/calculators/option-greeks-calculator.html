@@ -126,7 +126,7 @@ Put price = K·e^(−rT)·N(−d₂) − S·N(−d₁)
 <tr><td>Rho</td><td>K·T·e^(−rT)·N(d₂)</td><td>−K·T·e^(−rT)·N(−d₂)</td></tr>
 </tbody></table>
 <p>Here S is the spot price, K the strike, σ the annual implied volatility as a decimal, T the time to expiry in years, r the annual risk-free rate as a decimal, N(·) the standard normal cumulative distribution and n(·) the standard normal density. Theta is divided by 365 and vega and rho are scaled per 1% in the displayed results.</p>
-<h3>Worked example</h3>
+<h3>مثال محلول</h3>
 <p>Take S = 100, K = 100, σ = 20%, T = 90 days (0.2466 years) and r = 6%. Then d₁ = [0 + (0.06 + 0.02)·0.2466] / (0.2·0.4966) ≈ 0.1988 and d₂ ≈ 0.1988 − 0.0993 ≈ 0.0995. With N(0.1988) ≈ 0.5788 and N(0.0995) ≈ 0.5396, the call price ≈ 100·0.5788 − 100·e^(−0.0148)·0.5396 ≈ 5.01. The put, by put-call parity, is worth about 3.54. Try these numbers above and compare.</p></section>
 
 <section class="panel"><h2>How was this calculation performed?</h2>
@@ -159,7 +159,7 @@ r value.</p></details>
 <details><summary>What volatility should I enter?</summary><p>Use the option's current implied volatility if you know it, or a realistic annualised expectation. Entering historical volatility answers a different question: what the option would be worth if the future resembled the past.</p></details>
 </section>
 
-<section class="panel"><h2>Related calculators</h2>
+<section class="panel"><h2>آلات حاسبة متعلقة</h2>
 <ul>
 <li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — option price only, with more detail on the model.</li>
 <li><a href="/calculators/call-option-calculator.html">Call Option Calculator</a> — payoff and profit at expiry.</li>

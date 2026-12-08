@@ -100,7 +100,7 @@ timate of price movement, expressed as one annualised percentage. Unlike histori
 
 <section class="panel"><h2>Method: inverting Black-Scholes by bisection</h2>
 <p>There is no closed-form formula for IV, so the calculator solves numerically. It defines f(σ) = Black-Scholes price(σ) − market premium, evaluates f at 0.01% and 500% volatility, and, when the premium lies between those bounds, bisects the interval 200 times — halving it each step until the model price matches the premium to several decimal places.</p>
-<h3>Worked example</h3>
+<h3>حل شوې بېلګه</h3>
 <p>With S = 100, K = 100, 30 days to expiry, r = 6% and a call premium of 3, the bisection converges to an IV of about 24.1% per year. Verify it on the <a href="/ps/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> by entering that volatility: the theoretical price should reproduce your premium.</p></section>
 
 <section class="panel"><h2>How was this calculation performed?</h2>
@@ -120,7 +120,7 @@ dent.</li>
 <details><summary>What is a good IV level?</summary><p>None universally. Compare with historical volatility and with IVs on nearby strikes and expiries.</p></details>
 </section>
 
-<section class="panel"><h2>Related calculators</h2>
+<section class="panel"><h2>اړوند کیلکولیټرونه</h2>
 <ul>
 <li><a href="/ps/calculators/option-greeks-calculator.html">Option Greeks Calculator</a> — price and Greeks at a given volatility.</li>
 <li><a href="/calculators/black-scholes-calculator.html">Black-Scholes Calculator</a> — the forward direction of this inversion.</li>
