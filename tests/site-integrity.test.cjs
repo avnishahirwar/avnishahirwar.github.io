@@ -206,7 +206,10 @@ test('owner-designated permanent website features are protected from accidental 
     assert.ok(fs.existsSync(path.join(root, file)), 'Permanent website asset missing: ' + file);
   }
 
-  const business = fs.readFileSync(path.join(root, 'calculator/business.html'), 'utf8');
+  // The permanent business-model catalogue is retained on the owner reference page (noindex);
+  // the public Business page lists only services that are currently offered.
+  const business = fs.readFileSync(path.join(root, 'calculator/business-roadmap.html'), 'utf8');
+  assert.match(business, /name="robots" content="noindex,nofollow"/i);
   const contact = fs.readFileSync(path.join(root, 'calculator/contact.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
 
