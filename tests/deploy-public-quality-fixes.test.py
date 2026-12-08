@@ -51,5 +51,28 @@ class PublicQualityFixTests(unittest.TestCase):
             sitemap_html = sitemap.read_text(encoding='utf-8')
             self.assertNotIn('/calculators/age-in-weeks-calculator.html', sitemap_html)
 
+    def test_homepage_language_discovery_links_removed_without_hiding_selector(self):
+        root = SCRIPT.resolve().parents[1]
+        locales = (
+            'pl', 'ha', 'yo', 'so', 'ro', 'sw', 'jv', 'nl', 'uz',
+            'th', 'sd', 'ps', 'fa', 'he', 'am', 'pa', 'my', 'ne',
+            'si', 'or', 'fil', 'pcm', 'wuu', 'yue', 'arz', 'bho', 'ml',
+        )
+        for locale in locales:
+            with self.subTest(locale=locale):
+                page = (root / locale / 'index.html').read_text(encoding='utf-8')
+                start = page.index('<section class="home-note fc-home-about-links"')
+                end = page.index('</section>', start)
+                section = page[start:end]
+                self.assertNotIn('href="/hi/index.html"', section)
+                self.assertNotIn('href="/ar/index.html"', section)
+                self.assertIn(f'href="/{locale}/calculator/languages.html"', section)
+
+        english_home = (root / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('id="fc-language-select"', english_home)
+        self.assertIn('value="hi"', english_home)
+        self.assertIn('value="ar"', english_home)
+
+
 if __name__ == '__main__':
     unittest.main()
