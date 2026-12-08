@@ -87,7 +87,7 @@ var chart=document.createElement('section');chart.className='fc-result-chart';va
 var solution=document.createElement('div');solution.className='fc-calculation-solution';solution.innerHTML='<h3>How the HRA exemption is calculated</h3><p>The exemption is the lowest of the three statutory limits, subject to eligibility and the applicable tax regime:</p><ol><li>Actual HRA received: ₹'+Math.round(a1).toLocaleString('en-IN')+'</li><li>Rent paid minus 10% of basic salary plus eligible DA: ₹'+Math.round(a2).toLocaleString('en-IN')+'</li><li>'+(metro?'50%':'40%')+' of basic salary plus eligible DA: ₹'+Math.round(a3).toLocaleString('en-IN')+'</li><li>Lowest amount = exempt HRA: ₹'+Math.round(ex).toLocaleString('en-IN')+'</li></ol><p>Taxable HRA = actual HRA received − exemption. This estimate assumes the entered figures cover the same period.</p>';box.appendChild(solution);}
 </script>
 <section class="panel"><h2>HRA exemption formula</h2><div class="formula">Exemption = least of: (1) actual HRA received; (2) rent paid − 10% of (basic + DA); (3) 50% of (basic + DA) in metro cities, 40% elsewhere</div><div class="example"><b>Example:</b> HRA ₹2.4L, basic ₹6L, rent ₹3L, metro → (1) ₹2.4L, (2) ₹2.4L, (3) ₹3L → exemption ₹2.4L, taxable HRA ₹0.</div></section>
-<section class="panel faq"><h2>Frequently asked questions</h2>
+<section class="panel faq"><h2>မေးလေ့ရှိသော မေးခွန်းများ</h2>
 <details><summary>Is HRA exemption available in the new tax regime?</summary><p>No — Section 10(13A) exemption applies only under the old regime.</p></details>
 <details><summary>What if I pay rent to my parents?</summary><p>You can, with valid rent receipts/agreement; they must show it as their income.</p></details>
 <details><summary>Do I need landlord PAN?</summary><p>Yes, if annual rent exceeds ₹1 lakh.</p></details></section>
@@ -110,7 +110,7 @@ var solution=document.createElement('div');solution.className='fc-calculation-so
 <p>If yearly rent exceeds ₹1 lakh you must give the landlord’s PAN to your employer.</p>
 <p>If you pay rent to a parent, they must declare it as income, and the arrangement must be genuine.</p>
 <p>HRA exemption is not available under the new tax regime, so compare both regimes before choosing.</p>
-<h3>Frequently asked questions</h3>
+<h3>မေးလေ့ရှိသော မေးခွန်းများ</h3>
 <details><summary>How is HRA exemption calculated?</summary><p>It is the least of actual HRA, rent paid less 10% of salary, and 50% (metro) or 40% (non-metro) of salary.</p></details>
 <details><summary>Does salary here mean CTC?</summary><p>No. It means basic salary plus dearness allowance (and commission on a fixed percentage of turnover, where applicable).</p></details>
 <details><summary>Can I claim HRA if I own a house?</summary><p>Yes if you live in a different city or genuinely pay rent; the facts decide.</p></details>
