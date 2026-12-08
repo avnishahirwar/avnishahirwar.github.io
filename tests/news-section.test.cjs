@@ -218,6 +218,15 @@ test('News is discoverable from the homepage and generated shared navigation/foo
   assert.ok(shell.includes('footerPaths.push("/news/")') || shell.includes("footerPaths.push('/news/')"), 'News footer destination must be the canonical News hub');
 });
 
+test('News hub links to the existing Business & Technology Partnerships page', () => {
+  const hub = readArticle('index.html');
+  const partnerships = fs.readFileSync(path.join(ROOT, 'business', 'partnerships.html'), 'utf8');
+  assert.ok(hub.includes('<section class="note" aria-labelledby="partnerships-heading">'));
+  assert.ok(hub.includes('href="/business/partnerships.html">Business &amp; Technology Partnerships page</a>'));
+  assert.ok(partnerships.includes('<link rel="canonical" href="https://friendlycalculator.in/business/partnerships.html">'));
+  assert.ok(partnerships.includes('<h2>Free partnership opportunities</h2>'));
+});
+
 test('News pages load the shared dark-mode overrides without changing Light Mode defaults', () => {
   const theme = fs.readFileSync(path.join(NEWS, 'news-theme.css'), 'utf8');
   assert.ok(theme.includes('html[data-fc-theme="dark"] .story'));
