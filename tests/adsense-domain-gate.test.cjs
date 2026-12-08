@@ -17,7 +17,7 @@ assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with 
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
 assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||"").toLowerCase()==="friendlycalculator.in"'), 'the site-shell ad gate is restricted to the canonical production host');
 assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds===\"true\"'), 'the site-shell ad gate requires explicit page opt-in');
-assert.ok(shellSource.includes('if(isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate combines host, opt-in, and content checks');
+assert.ok(shellSource.includes('if(window.__fcCmpLoaded===true&&isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate requires CMP readiness, host, opt-in, and content checks');
 assert.ok(shellSource.includes('const main=document.querySelector(\"main\");return main?String(main.innerText||main.textContent||\"\").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow', cmpReady = true } = {}) {
