@@ -61,6 +61,8 @@ test('AdSense publisher script loads only on the canonical production hostname',
   function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
     const inserted = [];
     const document = {
+      readyState: 'complete',
+      addEventListener() {},
       documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
       querySelector: selector => {
         if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
@@ -70,7 +72,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, { window: { location: { hostname }, __fcCmpLoaded: true }, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
