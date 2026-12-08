@@ -37,12 +37,16 @@ jobs:
         run: node --test tests/localization-readiness.test.cjs
       - name: Generate 50-language release-readiness report
         run: node scripts/audit-localization-readiness.cjs > localization-readiness-report.md
+      - name: Generate machine-readable page-level diagnostics
+        run: node scripts/audit-localization-readiness.cjs --json > localization-readiness-report.json
       - name: Add report to workflow summary
         run: cat localization-readiness-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload localization-readiness report
         uses: actions/upload-artifact@v4
         with:
           name: friendly-calculator-50-language-release-readiness
-          path: localization-readiness-report.md
+          path: |
+            localization-readiness-report.md
+            localization-readiness-report.json
           if-no-files-found: error
           retention-days: 30
