@@ -648,6 +648,8 @@ Disallow: /avnish-ai/
 
 # The canonical sitemap index lists the root, country, and locale URL sets.
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
+# Daily posts sitemap (lastmod-dated, updated on every daily publish).
+Sitemap: https://friendlycalculator.in/sitemap-daily.xml
 # Mistral search index crawler (docs.mistral.ai/robots)
 User-agent: MistralAI-Index
 Allow: /
