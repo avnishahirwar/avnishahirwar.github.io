@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "config/language-catalogue.json"
+      - "**/*.html"
       - "scripts/launch-top-calculators-all-locales.py"
       - "tests/test_localization_review_queue.py"
       - ".github/workflows/launch-top-calculators-all-locales.yml"
