@@ -579,7 +579,7 @@ Disallow: /admin/
 # are already crawlable through the wildcard Allow: / rule above.
 # Googlebot's robots token covers both Smartphone and Desktop crawlers; they
 # cannot be separately controlled by device type in robots.txt.
-User-agent: Kagibot
+User-agent: KagiBot
 Allow: /
 Disallow: /calculator/admin.html
 Disallow: /tests/
