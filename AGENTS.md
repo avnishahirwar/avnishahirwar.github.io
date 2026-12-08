@@ -5,3 +5,5 @@
 - Keep maintenance reports under `docs` and reproducible audits under `scripts`; source evidence must survive temporary development sessions.
 
 - Use the shared search matcher normalizer for homepage queries and preserve Unicode letters, numbers and combining marks; ASCII-only query cleanup silently removes non-Latin searches. Keep acronym and diacritic regressions.
+
+- Keep calculator guides consistent with the existing shared runtime's actual fields and output; consolidate competing explanations instead of appending another guide, because additive content can create contradictory instructions. Run `node --test tests/bmi-calculation.test.cjs` for BMI arithmetic regressions.
