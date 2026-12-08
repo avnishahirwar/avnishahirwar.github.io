@@ -648,3 +648,31 @@ Disallow: /avnish-ai/
 
 # The canonical sitemap index lists the root, country, and locale URL sets.
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
+# Mistral search index crawler (docs.mistral.ai/robots)
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+# Mistral training crawler (docs.mistral.ai/robots)
+User-agent: MistralAI-Training
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+# Amazon Web Search crawler (developer.amazon.com/docs/amazonbot)
+User-agent: Amzn-SearchBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+# Amazon user-initiated fetcher (developer.amazon.com/docs/amazonbot)
+User-agent: Amzn-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
