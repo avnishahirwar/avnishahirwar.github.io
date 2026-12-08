@@ -1,0 +1,74 @@
+name: Hold untranslated language copies (noindex)
+
+# Language copies whose visible text is still the English page are kept online
+# for visitors but marked noindex,follow, removed from hreflang clusters and from
+# the XML sitemaps. Pages that get a real translation are released automatically.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/hold-untranslated-locale-pages.py"
+      - ".github/workflows/hold-untranslated-locale-pages.yml"
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: hold-untranslated-locale-pages
+  cancel-in-progress: false
+
+jobs:
+  hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hold, prune hreflang, regenerate sitemaps, test, commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          run_all() {
+            python3 scripts/hold-untranslated-locale-pages.py --write --report /tmp/hold-report.json
+            python3 scripts/prune-noindex-hreflang.py --write | tail -1
+            node scripts/add-hreflang-reciprocals.cjs --write | tail -1
+            node scripts/generate-sitemaps.cjs
+            node scripts/generate-locale-sitemaps.cjs
+            node scripts/prune-deploy-excluded-urls.cjs
+            node scripts/update-language-edition-counts.cjs --write
+            rm -f sitemap-urls-1.xml
+            find scripts -name __pycache__ -type d -prune -exec rm -rf {} +
+          }
+          run_all
+          node --test tests/sitemap-index.test.cjs tests/language-edition-counts.test.cjs \
+            tests/international-seo-diagnostic.test.cjs tests/locale-coverage-audit.test.cjs \
+            tests/global-locale-sitemaps.test.cjs tests/hindi-hreflang-indexable-targets.test.cjs
+          for attempt in 1 2 3; do
+            git add -A
+            if git diff --cached --quiet; then echo "Nothing to change."; exit 0; fi
+            git commit -q -m "seo(adsense): noindex untranslated language copies, prune hreflang and sitemaps"
+            if git push origin HEAD:main; then
+              gh workflow run deploy-pages.yml --ref main || true
+              exit 0
+            fi
+            echo "main moved; refreshing and re-running (attempt $attempt)"
+            git fetch --depth 1 origin main
+            git reset -q --hard origin/main
+            run_all
+          done
+          echo "::error::Could not push after 3 attempts"; exit 1
