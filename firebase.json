@@ -14,7 +14,6 @@
       "supabase/**",
       "workers/**",
       "mcp-server/**",
-      "tools_generate_converters.py",
       "**/*.md",
       "LICENSE",
       "CNAME",

@@ -18,6 +18,8 @@ env:
   # These locale folders hold English duplicate pages that are already noindex.
   # Dropping them keeps the published site under GitHub Pages' 1 GB hard limit.
   EXCLUDE_LOCALES: "am ar arz bho bn fa fil gu he id ja jv kn ko ml mr my ne nl or pa pcm pl ps pt ro ru sd si so sw ta te th tr uk ur uz vi wuu yo yue zh"
+  # Repo-only working files and folders; no public page links to them.
+  INTERNAL_PATHS: "scripts tests docs reports artifacts seo supabase workers mcp-server package.json package-lock.json firebase.json .firebaserc vercel.json wrangler.jsonc v0-cms.config.ts AGENTS.md README.md roadmap.md .gitignore .plugandship OneSignalSDK-v16-ServiceWorker.zip"
 
 jobs:
   build:
@@ -31,6 +33,9 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='.v0-cms' --exclude='_site' --exclude='node_modules' ./ _site/
+          # Working files (code, tests, reports, project settings) stay in the repo
+          # but are not part of the public website. Same idea as the ignore list in firebase.json.
+          for P in $INTERNAL_PATHS; do rm -rf "_site/$P"; done
           for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
           touch _site/.nojekyll
           [ -f _site/CNAME ] || echo "friendlycalculator.in" > _site/CNAME
