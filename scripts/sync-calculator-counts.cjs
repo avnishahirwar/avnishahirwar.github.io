@@ -181,7 +181,10 @@ cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-
 }
 input.addEventListener('input',filter);input.addEventListener('search',filter);input.addEventListener('change',filter);categoryFilter.addEventListener('change',filter);filter();
 })();`;
-  return html.slice(0, start) + '<script>' + script + '</script>' + html.slice(end + '</script>'.length);
+  const matcherTag = '<script src="/assets/calculator-search-matcher.js"></script>';
+  const prefix = html.slice(0, start);
+  const matcherScript = prefix.includes(matcherTag) ? '' : matcherTag;
+  return prefix + matcherScript + '<script>' + script + '</script>' + html.slice(end + '</script>'.length);
 }
 function updateDirectoryCounters(html, total, entries = publishedCalculatorEntries()) {
   html = addUnlistedCatalogPages(html, entries);

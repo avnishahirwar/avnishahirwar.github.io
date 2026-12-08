@@ -137,6 +137,18 @@ test('English and Hindi directory SEO metadata reports the full searchable catal
   assert.match(hindi, /content="Friendly Calculator के पूरे 4,030 सत्यापित कैटलॉग कैलकुलेटर खोजें/);
 });
 
+test('directory search loads the shared Unicode matcher before its inline search code', () => {
+  const {updateDirectoryCounters} = require('../scripts/sync-calculator-counts.cjs');
+  const source = '<html lang="en"><head></head><body><section class="search-panel"><label for="siteSearch">Search<input id="siteSearch"></label><select id="categoryFilter"><option value="">All</option></select><p id="searchStatus"></p></section><script>(function(){const input=document.getElementById("siteSearch");})();</script></body></html>';
+  const html = updateDirectoryCounters(source, 0, []);
+  const matcherTag = '<script src="/assets/calculator-search-matcher.js"></script>';
+  const inlineSearchTag = '<script>(function(){';
+  const matcherIndex = html.indexOf(matcherTag);
+  const inlineIndex = html.indexOf(inlineSearchTag);
+  assert.ok(matcherIndex >= 0, 'directory generator must include the shared Unicode search matcher');
+  assert.ok(inlineIndex > matcherIndex, 'shared matcher must load before the inline directory search code');
+});
+
 test('English and Hindi directories expose every unique catalog route as a searchable calculator card', () => {
   const expected = new Set(publishedCalculatorEntries().map(entry => entry.url));
   assert.equal(expected.size, catalogueCount());
