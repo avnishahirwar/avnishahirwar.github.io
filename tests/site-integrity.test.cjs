@@ -1738,16 +1738,24 @@ test('homepage exposes crawlable internal links to Hindi and Arabic language edi
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'));
   assert.ok(homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  const localeSitemapIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const arabicSitemap = fs.readFileSync(path.join(root, 'sitemap-ar.xml'), 'utf8');
+  assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
+  assert.ok(localeSitemapIndex.includes('https://friendlycalculator.in/sitemap-ar.xml'));
+  assert.ok(hindiSitemap.includes('https://friendlycalculator.in/hi/index.html'));
+  assert.ok(arabicSitemap.includes('https://friendlycalculator.in/ar/index.html'));
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
   const hindi = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
   const arabic = fs.readFileSync(path.join(root, 'ar/index.html'), 'utf8');
-  assert.ok(hindi.includes('<a class="button secondary" href="/">English version</a>'));
+  assert.ok(hindi.includes('<a class="button secondary" href="/?lang=en">English version</a>'));
   assert.ok(hindi.includes('<a class="button secondary" href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'));
-  assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/">English</a>'));
+  assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/?lang=en">English</a>'));
+  const siteShell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  assert.ok(siteShell.includes('requestedUiLocale=new URLSearchParams(location.search).get("lang")'));
+  assert.ok(siteShell.includes('p==="/"?requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale'));
   assert.ok(arabic.includes('<a class="fc-locale-button alt" href="/hi/index.html" lang="hi">हिन्दी</a>'));
 });
 
