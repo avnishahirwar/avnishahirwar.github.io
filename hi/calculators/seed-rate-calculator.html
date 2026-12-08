@@ -102,7 +102,7 @@
     try {
       const fd=new FormData(f),result=calculate({area:fd.get('area'),pop:fd.get('pop'),spk:fd.get('spk'),germ:fd.get('germ')});
       const fmt=n=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n);
-      o.innerHTML='<h3>Your result</h3><p><strong>Total seeds required:</strong> '+fmt(result.totalSeeds)+'</p><p><strong>Seed quantity:</strong> '+fmt(result.seedKg)+' kg</p><p><strong>Seed rate:</strong> '+fmt(result.kgPerHa)+' kg/ha</p>';
+      o.innerHTML='<h3>आपका परिणाम</h3><p><strong>Total seeds required:</strong> '+fmt(result.totalSeeds)+'</p><p><strong>Seed quantity:</strong> '+fmt(result.seedKg)+' kg</p><p><strong>Seed rate:</strong> '+fmt(result.kgPerHa)+' kg/ha</p>';
       o.hidden=false;
     } catch(err) {o.textContent=err.message;o.hidden=false;}
   });
