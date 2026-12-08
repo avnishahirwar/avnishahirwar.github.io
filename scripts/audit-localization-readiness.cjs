@@ -9,7 +9,7 @@ const manifestDefault = require('../config/localization-review-manifest.json');
 
 const ORIGIN = 'https://friendlycalculator.in';
 const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'vendor', 'dist', 'coverage', 'artifacts', 'admin', 'avnish-ai', 'tests']);
-const SKIP_FILES = new Set(['404.html', 'offline.html']);
+const SKIP_FILES = new Set(['404.html', 'offline.html', 'google09d3278d6d57b1a4.html']);
 const REGIONAL_ENGLISH_ROOTS = new Set(['ae', 'au', 'ca', 'in', 'us']);
 
 function walkHtml(root, relative) {
@@ -74,7 +74,8 @@ function normalizePath(value) {
 }
 
 function isIndexable(html) {
-  const tags = html.match(/<meta\b[^>]*>/gi) || [];
+  const visibleHtml = String(html || '').replace(/<!--[\s\S]*?-->/g, '');
+  const tags = visibleHtml.match(/<meta\b[^>]*>/gi) || [];
   for (const tag of tags) {
     const name = (attribute(tag, 'name') || '').toLowerCase();
     if (name !== 'robots' && name !== 'googlebot') continue;
