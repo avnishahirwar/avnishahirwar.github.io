@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { auditLocalizationReadiness, isIndexable, validateApproval } =
+const { auditLocalizationReadiness, isIndexable, validateApproval, parseCliArgs } =
   require('../scripts/audit-localization-readiness.cjs');
 
 const requiredChecks = [
@@ -179,4 +179,41 @@ test('locale direction and canonical URL are part of page readiness', () => {
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('relative canonicals are resolved against the localized document URL', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-localization-relative-canonical-'));
+  try {
+    write(root, 'index.html', page('en', 'Calculators', 'Tools.',
+      'https://friendlycalculator.in/', '<h1>Calculators</h1>'));
+    write(root, 'fr/index.html', page('fr', 'Calculatrice', 'Outils.',
+      'fr/', '<h1>Calculatrice</h1>'));
+    const report = auditLocalizationReadiness(root, {
+      catalogue: {
+        defaultLocale: 'en',
+        locales: [
+          { code: 'en', name: 'English', nativeName: 'English', direction: 'ltr' },
+          { code: 'fr', name: 'French', nativeName: 'Français', direction: 'ltr' }
+        ]
+      },
+      manifest: { requiredChecks, approvals: [] }
+    });
+    assert.ok(report.locales.fr.pages[0].issues.includes('canonical-does-not-match-localized-file'));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('CLI options are parsed independently from the optional root directory', () => {
+  assert.deepEqual(parseCliArgs(['--strict']), {
+    root: process.cwd(),
+    strict: true,
+    json: false
+  });
+  assert.deepEqual(parseCliArgs(['--strict', '--json', '--root', '/tmp/fc-audit']), {
+    root: '/tmp/fc-audit',
+    strict: true,
+    json: true
+  });
+  assert.throws(() => parseCliArgs(['--root', '--strict']), /--root requires a directory path/);
 });
