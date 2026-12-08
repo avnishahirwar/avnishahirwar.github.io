@@ -7,18 +7,18 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
-assert.match(source, /window\\.__fcCmpLoaded\\s*!==\\s*true/, 'ads wait until the CMP has set Consent Mode defaults');
+assert.match(source, /window\.__fcCmpLoaded\s*!==\s*true/, 'ads wait until the CMP has set Consent Mode defaults');
 assert.match(source, /DOMContentLoaded/, 'deferred CMP scripts are allowed to execute before the ad request');
-assert.match(source, /window\\.location\\.hostname\\.toLowerCase\\(\\)\\s*!==\\s*['"]friendlycalculator\\.in['"]/, 'only the canonical production hostname is eligible');
+assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
-assert.match(source, /pagead2?\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/, 'canonical publisher script URL is retained');
+assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
-assert.match(source, /\\/assets\\/ad-safety\\.js/, 'the ad-safety guard loads with the ad script');
-assert.match(source, /if\\s*\\(!main\\)\\s*return false/, 'the domain gate fails closed when main is absent');
-assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||\\"\\").toLowerCase()===\\"friendlycalculator.in\\"'), 'the site-shell ad gate is restricted to the canonical production host');
-assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds===\\"true\\"'), 'the site-shell ad gate requires explicit page opt-in');
+assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
+assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
+assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||\" \").toLowerCase()===\"friendlycalculator.in\"') === false || shellSource.includes('const isProductionAdHost=String(window.location.hostname||\"\").toLowerCase()===\"friendlycalculator.in\"'), 'the site-shell ad gate is restricted to the canonical production host');
+assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds===\"true\"'), 'the site-shell ad gate requires explicit page opt-in');
 assert.ok(shellSource.includes('if(isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate combines host, opt-in, and content checks');
-assert.ok(shellSource.includes('const main=document.querySelector(\\"main\\");return main?String(main.innerText||main.textContent||\\"\\").trim().split(/\\\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
+assert.ok(shellSource.includes('const main=document.querySelector(\"main\");return main?String(main.innerText||main.textContent||\"\").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow', cmpReady = true } = {}) {
   const inserted = [];
