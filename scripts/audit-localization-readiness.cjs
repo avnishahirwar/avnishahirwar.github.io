@@ -284,13 +284,31 @@ function renderMarkdown(report) {
   ].join('\n');
 }
 
+function parseCliArgs(argv) {
+  let rootArg = null;
+  let strict = false;
+  let json = false;
+  for (let index = 0; index < argv.length; index++) {
+    const argument = argv[index];
+    if (argument === '--strict') strict = true;
+    else if (argument === '--json') json = true;
+    else if (argument === '--root') {
+      if (!argv[index + 1] || argv[index + 1].startsWith('--')) throw new Error('--root requires a directory path.');
+      rootArg = argv[++index];
+    } else if (argument.startsWith('--')) throw new Error('Unknown option: ' + argument);
+    else if (rootArg === null) rootArg = argument;
+    else throw new Error('Only one optional root directory may be supplied.');
+  }
+  return {root: path.resolve(rootArg || process.cwd()), strict, json};
+}
+
 function runCli(argv) {
-  const root = path.resolve(argv[0] || process.cwd());
-  const report = auditLocalizationReadiness(root);
-  process.stdout.write(renderMarkdown(report));
-  if (argv.includes('--strict') && report.readyLocaleCount !== report.targetLanguageCount) {
-    process.stderr.write('\nLocalization release gate failed: ' + report.readyLocaleCount +
-      ' of ' + report.targetLanguageCount + ' locales are ready.\n');
+  const options = parseCliArgs(argv);
+  const report = auditLocalizationReadiness(options.root);
+  process.stdout.write(options.json ? JSON.stringify(report, null, 2) + '\\n' : renderMarkdown(report));
+  if (options.strict && report.readyLocaleCount !== report.targetLanguageCount) {
+    process.stderr.write('\\nLocalization release gate failed: ' + report.readyLocaleCount +
+      ' of ' + report.targetLanguageCount + ' locales are ready.\\n');
     process.exitCode = 1;
   }
 }
@@ -303,6 +321,7 @@ module.exports = {
   documentDir,
   documentLang,
   isIndexable,
+  parseCliArgs,
   renderMarkdown,
   sha256,
   validateApproval
