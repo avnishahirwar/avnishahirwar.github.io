@@ -20,10 +20,20 @@ test('EMI guide matches tenure input and avoids exact lender-match claims', () =
   const page = read('calculators/loan-emi-calculator.html');
   const script = read('assets/loan-emi-calculator.js');
   assert.match(script, /Tenure \(years\)/);
-  assert.match(page, /loan-emi-calculator\\.js\\?v=20261208-inr-display-v1/, 'version the production calculator asset to avoid stale USD-rendering JavaScript');
-  assert.match(script, /Loan amount \\(₹\\)/, 'India-first EMI form must label the principal in INR');
+  assert.match(page, /loan-emi-calculator\.js\?v=20261208-inr-display-v1/, 'version the production calculator asset to avoid stale currency-rendering JavaScript');
+  assert.match(script, /Loan amount \(₹\)/, 'the calculator form should retain its INR source label before locale formatting updates it');
   assert.match(page, /annual rate quoted by your lender and the tenure in years/i);
   assert.match(page, /Lender schedules can differ because of fees/);
   assert.doesNotMatch(page, /matches your loan sanction letter to the rupee/i);
   assert.doesNotMatch(page, /enter the amount you plan to borrow, the rate quoted by your lender and the tenure in months/i);
+});
+
+
+test('EMI display currency follows the saved preference or detected country', () => {
+  const locale = read('assets/global-locale.js');
+  const script = read('assets/loan-emi-calculator.js');
+  assert.match(locale, /US:'USD'/, 'a fresh US visitor should receive USD from the country map');
+  assert.match(locale, /IN:'INR'/, 'a fresh India visitor should receive INR from the country map');
+  assert.match(locale, /const currencyDefault=country==='IN'\?'INR':\(COUNTRY_CURRENCY\[country\]\|\|browserCurrency\)/);
+  assert.match(script, /window\.FCLocale\.formatCurrency\(value, window\.FCLocale\.getCurrency\(\)/, 'EMI results should render using the initialized or user-selected display currency');
 });
