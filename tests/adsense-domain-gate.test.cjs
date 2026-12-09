@@ -9,7 +9,7 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-dom
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const physicsPage = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'physics-calculators.html'), 'utf8');
 const directoryPage = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'site-directory.html'), 'utf8');
-assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
+assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /window\.__fcCmpLoaded !== true/, 'ads fail closed until CMP consent defaults have executed');
 assert.match(source, /DOMContentLoaded/, 'ads wait until deferred head scripts have completed');
