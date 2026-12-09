@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: b4c04b09c9fe0c75b18dcb68b9c3fb77a28b4cfe)
 #!/usr/bin/env python3
 """Fetch publicly displayed deposit and RBI benchmark rates from official pages.
 
