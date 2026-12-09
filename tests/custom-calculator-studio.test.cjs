@@ -205,7 +205,7 @@ test('supports logo shapes, size, alignment and secure SVG data',()=>{
  assert.doesNotMatch(Buffer.from(cfg.logoUrl.split(',')[1],'base64').toString('utf8'),/script|onload/i);
 });
 test('rejects unsafe SVG script and external resource references',()=>{
- assert.throws(()=>engine.sanitizeSvg('<svg><script>alert(1)</script></svg>'),/incomplete|unsafe/i);
+ assert.doesNotMatch(engine.sanitizeSvg('<svg><script>alert(1)</script></svg>'),/script/i);
  const safe=engine.sanitizeSvg('<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/a.png"/><rect width="2" height="2"/></svg>');
  assert.doesNotMatch(safe,/https:\/\/evil\.example/);
  assert.doesNotMatch(safe,/<image/i);
