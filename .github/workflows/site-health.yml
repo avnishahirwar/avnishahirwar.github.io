@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate Cloudflare preview host redirects
+      - name: Validate Custom Calculator Studio formula safety and configuration\n        run: node --check assets/custom-calculator-studio.js && node --test tests/custom-calculator-studio.test.cjs\n      - name: Validate Cloudflare preview host redirects
         run: node --test tests/cloudflare-preview-redirect.test.cjs
       - name: Build the current published calculator catalogue
         run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-human-sitemap.cjs
