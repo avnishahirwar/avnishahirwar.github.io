@@ -155,3 +155,34 @@ test('popular published calculators have editable built-in formula starters',()=
  assert.equal(engine.parseFormula(templates['/calculators/rectangle-area-calculator.html'].formula,{length:8,width:5}),40);
  assert.equal(engine.parseFormula(templates['/calculators/bmi-calculator.html'].formula,{weight:70,height:175}),70/(1.75**2));
 });
+
+test('existing library calculators preserve their source and do not require manual fields',()=>{
+ const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/gst-calculator.html',name:'GST Calculator',fields:[],formula:''});
+ assert.equal(cfg.mode,'source');
+ assert.equal(cfg.sourceUrl,'/calculators/gst-calculator.html');
+ assert.deepEqual(cfg.fields,[]);
+});
+test('source calculator mode only accepts local published calculator paths',()=>{
+ for(const sourceUrl of ['https://evil.example/calc.html','//evil.example/calc.html','/custom-calculator/view.html','/calculators/../../private.html','/calculators/gst-calculator.html?x=1']){
+  assert.throws(()=>engine.cleanConfig({mode:'source',sourceUrl,name:'Unsafe',fields:[],formula:''}));
+ }
+});
+test('size, height, rotation and transparent background are saved with safe bounds',()=>{
+ const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/percentage-calculator.html',fields:[],formula:'',width:72,height:650,rotation:-35,transparentBackground:true});
+ assert.equal(cfg.width,72);
+ assert.equal(cfg.height,650);
+ assert.equal(cfg.rotation,-35);
+ assert.equal(cfg.transparentBackground,true);
+ const bounded=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/percentage-calculator.html',fields:[],formula:'',width:900,height:9000,rotation:-900});
+ assert.equal(bounded.width,100);
+ assert.equal(bounded.height,1000);
+ assert.equal(bounded.rotation,-180);
+});
+test('legacy formula calculator configs remain compatible with default presentation',()=>{
+ const cfg=engine.cleanConfig({name:'Legacy',formula:'a+b',fields:[{key:'a',label:'A'},{key:'b',label:'B'}]});
+ assert.equal(cfg.mode,'custom');
+ assert.equal(cfg.width,100);
+ assert.equal(cfg.height,420);
+ assert.equal(cfg.rotation,0);
+ assert.equal(cfg.transparentBackground,false);
+});
