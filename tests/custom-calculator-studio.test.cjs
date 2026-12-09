@@ -139,7 +139,7 @@ test('published calculators are selected by reference without exposing editable 
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  assert.match(source,/Choose this calculator/);
- assert.match(source,/sourceUrl:item\\.url/);
+ assert.match(source,/sourceUrl:item\.url/);
  assert.doesNotMatch(html,/Make an editable copy|Formula starter|Calculator fields|Calculation formula/);
 });
 test('existing library calculators preserve their source and do not require manual fields',()=>{
