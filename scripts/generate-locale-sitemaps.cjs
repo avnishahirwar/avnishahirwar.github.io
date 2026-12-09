@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Generate the master sitemap.xml index and keep sitemap-index.xml as a compatibility alias.
+// Additive locale sitemap index. Keep sitemap.xml as the English canonical URL set.
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -183,9 +183,7 @@ function build() {
     .sort();
   const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
-  const rootIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + topLevelEntries + '\n</sitemapindex>\n';
-  outputs.set('sitemap.xml', rootIndex);
-  outputs.set('sitemap-index.xml', rootIndex);
+  outputs.set('sitemap-index.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + topLevelEntries + '\n</sitemapindex>\n');
   return { outputs, groups, fileCount: files.length };
 }
 
@@ -218,7 +216,7 @@ function main() {
     return;
   }
   for (const [name, xml] of outputs) fs.writeFileSync(path.join(ROOT, name), xml);
-  console.log('Generated ' + outputs.size + ' sitemap files, including the master sitemap.xml index and compatibility sitemap-index.xml.');
+  console.log('Generated ' + outputs.size + ' additive locale sitemap files; sitemap.xml remains the English canonical URL set.');
 }
 
 main();
