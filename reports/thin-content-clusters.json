@@ -1,0 +1,340 @@
+{
+ "generated": "2026-12-09",
+ "calculator_pages_total": 4104,
+ "clusters": 44,
+ "variant_pages": 68,
+ "detail": [
+  {
+   "primary": "days-to-weeks-calculator.html",
+   "primary_title": "Days to Weeks Calculator | Friendly Calculator",
+   "variants": [
+    "days-to-months-calculator.html",
+    "days-to-years-calculator.html",
+    "hours-to-days-calculator.html",
+    "hours-to-minutes-calculator.html",
+    "minutes-to-days-calculator.html",
+    "minutes-to-hours-calculator.html",
+    "seconds-to-hours-calculator.html",
+    "weeks-to-months-calculator.html"
+   ]
+  },
+  {
+   "primary": "weeks-to-years-converter.html",
+   "primary_title": "Weeks to Years Converter | Friendly Calculator",
+   "variants": [
+    "hours-to-minutes-converter.html",
+    "hours-to-seconds-converter.html",
+    "minutes-to-hours-converter.html",
+    "minutes-to-seconds-converter.html",
+    "seconds-to-days-converter.html",
+    "seconds-to-hours-converter.html",
+    "seconds-to-minutes-converter.html"
+   ]
+  },
+  {
+   "primary": "age-in-days-calculator.html",
+   "primary_title": "Age in Days Calculator | Friendly Calculator",
+   "variants": [
+    "age-in-hours-calculator.html",
+    "age-in-minutes-calculator.html",
+    "age-in-months-calculator.html",
+    "age-in-seconds-calculator.html",
+    "age-in-weeks-calculator.html",
+    "age-in-years-calculator.html"
+   ]
+  },
+  {
+   "primary": "refinance-calculator.html",
+   "primary_title": "Mortgage Refinance Calculator | Friendly Calculator",
+   "variants": [
+    "cash-out-refinance-calculator.html",
+    "mortgage-refinance-calculator.html",
+    "refinance-break-even-calculator.html"
+   ]
+  },
+  {
+   "primary": "day-converter.html",
+   "primary_title": "Day Converter | Friendly Calculator",
+   "variants": [
+    "hour-converter.html",
+    "minute-converter.html",
+    "seconds-converter.html"
+   ]
+  },
+  {
+   "primary": "week-calculator.html",
+   "primary_title": "Week Calculator: Weeks Between Dates, Week Number and Adding Weeks | Friendly Calculator",
+   "variants": [
+    "hours-calculator.html",
+    "minute-calculator.html"
+   ]
+  },
+  {
+   "primary": "hours-to-week-conversion.html",
+   "primary_title": "Hours to Week Conversion | Friendly Calculator",
+   "variants": [
+    "minutes-to-years-conversion.html",
+    "seconds-to-years-conversion.html"
+   ]
+  },
+  {
+   "primary": "add-days-calculator.html",
+   "primary_title": "Add Days Calculator | Friendly Calculator",
+   "variants": [
+    "add-minutes-calculator.html"
+   ]
+  },
+  {
+   "primary": "addition-calculator.html",
+   "primary_title": "Addition Calculator | Friendly Calculator",
+   "variants": [
+    "long-addition-calculator.html"
+   ]
+  },
+  {
+   "primary": "angstrom-to-nm-converter.html",
+   "primary_title": "Angstrom to nm converter | Friendly Calculator",
+   "variants": [
+    "angstrom-to-nanometer-converter.html"
+   ]
+  },
+  {
+   "primary": "cold-brew-ratio-calculator.html",
+   "primary_title": "Cold Brew Ratio Calculator | Friendly Calculator",
+   "variants": [
+    "coffee-cold-brew-ratio-calculator.html"
+   ]
+  },
+  {
+   "primary": "cpm-calculator.html",
+   "primary_title": "CPM Calculator | Friendly Calculator",
+   "variants": [
+    "cost-per-thousand-impressions-calculator.html"
+   ]
+  },
+  {
+   "primary": "day-countdown-calculator.html",
+   "primary_title": "Day Countdown Calculator | Friendly Calculator",
+   "variants": [
+    "hour-countdown-calculator.html"
+   ]
+  },
+  {
+   "primary": "day-of-the-week-calculator.html",
+   "primary_title": "Day of the Week Calculator | Friendly Calculator",
+   "variants": [
+    "day-of-the-year-calculator.html"
+   ]
+  },
+  {
+   "primary": "debt-to-income.html",
+   "primary_title": "Debt to Income Ratio Calculator | Friendly Calculator",
+   "variants": [
+    "debt-to-income-ratio-calculator.html"
+   ]
+  },
+  {
+   "primary": "degrees-to-minutes-converter.html",
+   "primary_title": "Degrees to Minutes Converter | Friendly Calculator",
+   "variants": [
+    "degrees-to-seconds-converter.html"
+   ]
+  },
+  {
+   "primary": "dog-food-portion.html",
+   "primary_title": "Dog Food Portion Calculator | Friendly Calculator",
+   "variants": [
+    "dog-food-portion-calculator.html"
+   ]
+  },
+  {
+   "primary": "early-loan-payoff.html",
+   "primary_title": "Early Loan Payoff Calculator | Friendly Calculator",
+   "variants": [
+    "early-loan-payoff-calculator.html"
+   ]
+  },
+  {
+   "primary": "glucose-average-estimated.html",
+   "primary_title": "Estimated Average Glucose Calculator | Friendly Calculator",
+   "variants": [
+    "estimated-average-glucose-calculator.html"
+   ]
+  },
+  {
+   "primary": "exercise-calorie-burn.html",
+   "primary_title": "Exercise Calorie Burn Calculator | Friendly Calculator",
+   "variants": [
+    "exercise-calorie-burn-calculator.html"
+   ]
+  },
+  {
+   "primary": "freelance-hourly-rate.html",
+   "primary_title": "Freelance Hourly Rate Calculator | Friendly Calculator",
+   "variants": [
+    "freelance-hourly-rate-calculator.html"
+   ]
+  },
+  {
+   "primary": "frequency-converter.html",
+   "primary_title": "Frequency Converter | Friendly Calculator",
+   "variants": [
+    "frequency-calculator.html"
+   ]
+  },
+  {
+   "primary": "gallery-wall-spacing.html",
+   "primary_title": "Gallery Wall Spacing Calculator | Friendly Calculator",
+   "variants": [
+    "photo-frame-wall-spacing.html"
+   ]
+  },
+  {
+   "primary": "gear-ratio-speed.html",
+   "primary_title": "Gear Ratio Speed Calculator | Friendly Calculator",
+   "variants": [
+    "gear-ratio-speed-calculator.html"
+   ]
+  },
+  {
+   "primary": "gross-rent-multiplier.html",
+   "primary_title": "Gross Rent Multiplier Calculator | Friendly Calculator",
+   "variants": [
+    "gross-rent-multiplier-calculator.html"
+   ]
+  },
+  {
+   "primary": "guitar-string-tension.html",
+   "primary_title": "Guitar String Tension Calculator | Friendly Calculator",
+   "variants": [
+    "guitar-string-tension-calculator.html"
+   ]
+  },
+  {
+   "primary": "hours-between-two-times-calculator.html",
+   "primary_title": "Hours Between Two Times Calculator (with Breaks) | Friendly Calculator",
+   "variants": [
+    "minutes-between-two-times-calculator.html"
+   ]
+  },
+  {
+   "primary": "hours-to-decimal-calculator.html",
+   "primary_title": "Hours to Decimal Calculator | Friendly Calculator",
+   "variants": [
+    "minutes-to-decimal-calculator.html"
+   ]
+  },
+  {
+   "primary": "insomnia-sleep-debt.html",
+   "primary_title": "Sleep Debt Calculator | Friendly Calculator",
+   "variants": [
+    "sleep-debt-calculator.html"
+   ]
+  },
+  {
+   "primary": "internal-rate-of-return-calculator.html",
+   "primary_title": "Internal Rate of Return (IRR) Calculator | Friendly Calculator",
+   "variants": [
+    "internal-rate-of-return-irr-calculator.html"
+   ]
+  },
+  {
+   "primary": "keystroke-writing-speed.html",
+   "primary_title": "Typing Speed WPM Calculator | Friendly Calculator",
+   "variants": [
+    "typing-speed-words-calculator.html"
+   ]
+  },
+  {
+   "primary": "light-year-calculator.html",
+   "primary_title": "Light Year Calculator | Friendly Calculator",
+   "variants": [
+    "light-year-conversion.html"
+   ]
+  },
+  {
+   "primary": "literacy-reading-speed.html",
+   "primary_title": "Reading Speed Calculator | Friendly Calculator",
+   "variants": [
+    "reading-speed-calculator.html"
+   ]
+  },
+  {
+   "primary": "meat-resting-time.html",
+   "primary_title": "Meat Resting Time Calculator | Friendly Calculator",
+   "variants": [
+    "meat-cooking-resting-calculator.html"
+   ]
+  },
+  {
+   "primary": "week-over-week-calculator.html",
+   "primary_title": "Week Over Week Calculator | Friendly Calculator",
+   "variants": [
+    "month-over-month-calculator.html"
+   ]
+  },
+  {
+   "primary": "years-between-two-dates-calculator.html",
+   "primary_title": "Years Between Two Dates Calculator: Full Years, Months and Days | Friendly Calculator",
+   "variants": [
+    "months-between-two-dates-calculator.html"
+   ]
+  },
+  {
+   "primary": "oscar-marathon-calculator.html",
+   "primary_title": "Star Wars Marathon Calculator | Friendly Calculator",
+   "variants": [
+    "star-wars-marathon-calculator.html"
+   ]
+  },
+  {
+   "primary": "overtime-pay-hourly.html",
+   "primary_title": "Overtime Pay Calculator | Friendly Calculator",
+   "variants": [
+    "overtime-pay-calculator.html"
+   ]
+  },
+  {
+   "primary": "playlist-length-calculator.html",
+   "primary_title": "Playlist Length Calculator | Friendly Calculator",
+   "variants": [
+    "playlist-length-minutes.html"
+   ]
+  },
+  {
+   "primary": "spring-rate-converter.html",
+   "primary_title": "Spring Rate Converter | Friendly Calculator",
+   "variants": [
+    "spring-rate-calculator.html"
+   ]
+  },
+  {
+   "primary": "square-kilometers-to-acres-calculator.html",
+   "primary_title": "Square Kilometers to Acres Conversion | Friendly Calculator",
+   "variants": [
+    "square-kilometers-to-acres-conversion.html"
+   ]
+  },
+  {
+   "primary": "square-yard-converter.html",
+   "primary_title": "Square Yard Converter | Friendly Calculator",
+   "variants": [
+    "square-yard-calculator.html"
+   ]
+  },
+  {
+   "primary": "torr-to-atm-conversion.html",
+   "primary_title": "Torr to atm Conversion | Friendly Calculator",
+   "variants": [
+    "torr-to-atm-conversion-calculator.html"
+   ]
+  },
+  {
+   "primary": "watt-converter.html",
+   "primary_title": "Watt Converter | Friendly Calculator",
+   "variants": [
+    "watt-calculator.html"
+   ]
+  }
+ ]
+}
