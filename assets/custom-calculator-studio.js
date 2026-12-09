@@ -213,7 +213,7 @@ function initStudio(){
    const cfg=cleanConfig({mode:'custom',sourceUrl:'',name:t.name,description:t.help,brand:'',color:'#2563eb',background:'#fbfcfd',textColor:'#172638',formula:t.formula,logic:[],fields:t.fields.map(f=>({key:f.key,label:f.label,placeholder:'Enter '+f.label.toLowerCase(),type:f.type,required:true,defaultValue:'',min:f.min||'',max:f.max||'',options:[]})),resultLabel:t.resultLabel,prefix:t.prefix||'',currency:t.currency||'NONE'});
    builderFields=cfg.fields;builderSteps=[];activeNewConfig=cfg;$('guided-selected-title').textContent=t.title;$('guided-selected-help').textContent=t.help;edit.hidden=false;grid.hidden=true;
    try{setForm(cfg);}catch(error){setBuilderStatus('Preview setup error: '+error.message,true);say(error.message,true);return;}
-   $('new-calculator-name').value=cfg.name;$('new-calculator-description').value=t.help;renderGuidedFields();document.querySelector('.studio-advanced-builder').open=false;setBuilderStatus('Ready. Rename the questions if needed, then open the live preview.');
+   $('new-calculator-name').value=cfg.name;$('new-calculator-description').value=t.help;renderGuidedFields();document.querySelector('.studio-advanced-builder').open=false;edit.removeAttribute('hidden');edit.hidden=false;setBuilderStatus('Ready. Rename the questions if needed, then open the live preview.');
    if(grid)grid.hidden=true;
   }
   if(grid)grid.querySelectorAll('[data-template]').forEach(button=>button.addEventListener('click',()=>chooseGuidedTemplate(button.dataset.template)));
