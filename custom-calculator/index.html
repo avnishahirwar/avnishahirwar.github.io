@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Build a free custom calculator without coding. Change its name, fields, formulas and colours, then share a link or embed it on your website with Friendly Calculator.">
+<link rel="canonical" href="https://friendlycalculator.in/custom-calculator/">
+<meta name="theme-color" content="#101c2c">
+<title>Free Custom Calculator Builder | Friendly Calculator Studio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/custom-calculator-studio.css">
+<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="site-nav-wrap site-nav"><a class="site-brand" href="/">FRIENDLY <b>CALCULATOR</b></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/portal.html">Business Portal</a><a href="/embed/">Embeds</a></nav></div></header>
+<main class="studio-wrap">
+<nav class="studio-crumb"><a href="/">Home</a> / <a href="/calculator/portal.html">Business Portal</a> / Custom Calculator Studio</nav>
+<section class="studio-hero">
+<p class="studio-eyebrow">FREE NO-CODE CALCULATOR BUILDER</p>
+<h1>Build a calculator that works your way.</h1>
+<p>Create a custom calculator for your business, school, team or personal project. Add fields, write a formula, customise the design, and share it or embed it on your website.</p>
+<div class="studio-pills"><span>Free to create</span><span>No coding required</span><span>Powered by Friendly Calculator</span></div>
+</section>
+<div class="studio-layout">
+<section class="studio-panel studio-editor" aria-labelledby="editor-heading">
+<div class="studio-panel-heading"><div><p class="studio-step">STEP 1 · CONFIGURE</p><h2 id="editor-heading">Calculator settings</h2></div><span class="studio-free">FREE</span></div>
+<label for="calc-name">Calculator name</label><input id="calc-name" maxlength="80" value="My Business Calculator">
+<label for="calc-description">Short description</label><input id="calc-description" maxlength="180" value="A simple calculator for my work.">
+<label for="brand-name">Your company / brand name</label><input id="brand-name" maxlength="80" placeholder="e.g. Acme Services">
+<div class="studio-two">
+<div><label for="theme-color">Brand colour</label><input id="theme-color" type="color" value="#2563eb"></div>
+<div><label for="result-prefix">Result prefix</label><input id="result-prefix" maxlength="8" value="₹" placeholder="₹, $, %"></div>
+</div>
+<div class="studio-divider"></div>
+<div class="studio-panel-heading"><div><p class="studio-step">STEP 2 · INPUTS</p><h2>Calculator fields</h2></div><button id="add-field" class="studio-button studio-button-light" type="button">+ Add field</button></div>
+<p class="studio-help">Add up to 12 numeric inputs. Drag fields to reorder them or use the arrow controls.</p>
+<div id="field-list" class="studio-field-list" aria-live="polite"></div>
+<div class="studio-divider"></div>
+<div class="studio-panel-heading"><div><p class="studio-step">STEP 3 · LOGIC</p><h2>Calculation formula</h2></div></div>
+<label for="result-label">Result label</label><input id="result-label" maxlength="60" value="Your result">
+<label for="calc-formula">Formula</label><textarea id="calc-formula" rows="3" maxlength="500" spellcheck="false">amount * rate / 100</textarea>
+<p class="studio-help">Use field keys, numbers, + − × ÷, brackets, ^ for powers and approved functions: abs, sqrt, round, floor, ceil, min, max, pow, log, log10, exp, sin, cos, tan. Example: <code>amount * rate / 100</code>.</p>
+<div id="formula-status" class="studio-status" role="status" aria-live="polite">Formula ready to test.</div>
+</section>
+<section class="studio-preview-column">
+<div class="studio-panel studio-preview-panel">
+<div class="studio-panel-heading"><div><p class="studio-step">LIVE PREVIEW</p><h2>Your calculator</h2></div><span class="studio-live-dot">LIVE</span></div>
+<div id="calculator-preview" class="calculator-preview" aria-live="polite"></div>
+</div>
+<div class="studio-panel studio-actions">
+<p class="studio-step">STEP 4 · SAVE &amp; SHARE</p><h2>Publish your calculator</h2>
+<p class="studio-help">Save a draft in this browser, or create a portable share link. Anyone with the link can open the calculator. No account or payment is required.</p>
+<div class="studio-action-grid">
+<button id="save-calculator" class="studio-button" type="button">Save in this browser</button>
+<button id="share-calculator" class="studio-button studio-button-light" type="button">Copy share link</button>
+<button id="copy-embed" class="studio-button studio-button-light" type="button">Copy embed code</button>
+<button id="export-calculator" class="studio-button studio-button-light" type="button">Export JSON</button>
+</div>
+<label for="saved-calculators">Saved calculators on this device</label><div class="studio-saved-row"><select id="saved-calculators"><option value="">Choose a saved calculator</option></select><button id="load-calculator" class="studio-button studio-button-light" type="button">Load</button></div>
+<label for="import-file" class="studio-file-label">Import a calculator JSON file</label><input id="import-file" type="file" accept="application/json,.json">
+<div id="studio-message" class="studio-status" role="status" aria-live="polite">Your calculator is processed in your browser.</div>
+</div>
+<div class="studio-note"><strong>How saving works:</strong> Drafts stay in this browser. Share links and embed codes carry the calculator settings in the URL, so no external paid service is needed. Do not put confidential information in a share link. Permanent cloud accounts and cross-device syncing are not part of this first release.</div>
+</section>
+</div>
+<section class="studio-panel studio-faq">
+<h2>What can you build?</h2>
+<div class="studio-faq-grid">
+<article><h3>Business calculators</h3><p>Profit margin, commission, quotation, service pricing and cost estimators.</p></article>
+<article><h3>School and college tools</h3><p>Marks, grades, attendance, averages and project calculators.</p></article>
+<article><h3>Company calculators</h3><p>Custom rates, internal estimates, production and team workflows.</p></article>
+</div>
+<h2>Frequently asked questions</h2>
+<details><summary>Is the custom calculator builder really free?</summary><p>Yes. Creating, testing, saving drafts in your browser, exporting JSON, sharing links and embedding are free in this version.</p></details>
+<details><summary>Will my calculator work on my website?</summary><p>Yes. Copy the generated iframe code and paste it into a page where your website platform allows embedded content.</p></details>
+<details><summary>Where is my calculator data stored?</summary><p>Drafts are stored in your browser. Shared calculator settings are included in the share URL and are processed by Friendly Calculator's pages. This version does not provide cloud accounts or server-side saved galleries.</p></details>
+</section>
+</main>
+<footer class="site-footer"><div class="site-footer-inner"><div><strong>FRIENDLY CALCULATOR</strong><br><small>Free tools for everyone.</small></div><nav class="site-footer-links"><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
+<script src="/assets/custom-calculator-studio.js?v=20261209-studio-v1" defer></script>
+</body></html>
