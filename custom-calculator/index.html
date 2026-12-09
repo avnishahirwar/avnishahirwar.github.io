@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="description" content="Build a free custom calculator without coding. Change its name, fields, formulas and colours, then share a link or embed it on your website with Friendly Calculator.">
+<meta name="description" content="Build a free custom calculator without coding. Select any published calculator, customise the appearance, then save, share, download or embed it.">
 <link rel="canonical" href="https://friendlycalculator.in/custom-calculator/">
 <meta name="theme-color" content="#101c2c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
 <meta property="og:title" content="Free Custom Calculator Builder | Friendly Calculator Studio">
-<meta property="og:description" content="Build a free custom calculator without coding. Change its name, fields, formulas and colours, then share a link or embed it on your website.">
+<meta property="og:description" content="Choose from the full calculator library, customise the appearance, and share or embed your calculator.">
 <meta property="og:url" content="https://friendlycalculator.in/custom-calculator/">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta property="og:image:alt" content="Friendly Calculator Studio custom calculator builder">
@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Friendly Calculator Studio","url":"https://friendlycalculator.in/custom-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site-shell.css">
-<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261209-library-v2">
+<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261209-logo-locale-v1">
 <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
 </head>
 <body>
@@ -33,37 +33,47 @@
 <section class="studio-hero">
 <p class="studio-eyebrow">FREE NO-CODE CALCULATOR BUILDER</p>
 <h1>Build a calculator that works your way.</h1>
-<p>Find any calculator in our published library and use its name and description as a starting point, or build a fresh calculator for your business, school, team or personal project. Choose a published calculator as a starting point, build your own formula, customise every colour, then save, share, download or embed it.</p>
+<p>Choose any calculator already published on Friendly Calculator. The original calculator is selected by default, with its real fields and calculation logic intact. If you want to change fields or the formula, create an editable copy; built-in formula drafts are provided where available and must be checked against the original before sharing.</p>
 <div class="studio-pills"><span>Free to create</span><span>No coding required</span><span>Powered by Friendly Calculator</span></div>
 </section>
 <section class="studio-panel studio-library" aria-labelledby="catalog-heading">
 <div class="studio-panel-heading"><div><p class="studio-step">START WITH A PUBLISHED TOOL</p><h2 id="catalog-heading">Explore the calculator library</h2></div><span class="studio-free">FULL CATALOGUE</span></div>
-<p class="studio-help">Search the Friendly Calculator catalogue by calculator name, category or keyword. Use any listing as a starting point, then customise its inputs, formula and design.</p>
-<div class="studio-catalog-search"><input id="catalog-search" type="search" autocomplete="off" placeholder="Search 1,000+ calculators — e.g. GST, EMI, percentage, area" aria-label="Search published calculators"><button id="catalog-load" class="studio-button" type="button">Load calculator library</button></div>
-<div id="catalog-status" class="studio-status" role="status" aria-live="polite">Load the library to search every published calculator.</div><div id="catalog-results" class="studio-catalog-results"></div>
-<p class="studio-note">Important: “Use as starter” copies the calculator name and description, not the original calculator's proprietary or specialised formula. Check the original calculator's method and enter the correct formula yourself. Complex tools with dates, tables, multiple outputs or external data need a dedicated implementation.</p>
+<p class="studio-help">Search the complete Friendly Calculator library by name, category or keyword. Select a calculator to use its real, existing calculation—not a blank set of fields.</p>
+<div class="studio-catalog-search"><input id="catalog-search" type="search" autocomplete="off" placeholder="Search 4,000+ calculators — e.g. GST, EMI, percentage, area" aria-label="Search published calculators"><button id="catalog-load" class="studio-button" type="button">Load calculator library</button></div>
+<div id="catalog-status" class="studio-status" role="status" aria-live="polite">Load the library to choose from every published calculator.</div><div id="catalog-results" class="studio-catalog-results"></div><div class="studio-mode-actions"><button id="switch-custom-mode" class="studio-button studio-button-light" type="button">Build from scratch with custom fields</button><button id="switch-library-mode" class="studio-button studio-button-light" type="button" hidden>Return to calculator library</button></div><p id="source-mode-note" class="studio-note" hidden>Selected calculator keeps its original Friendly Calculator functionality. Size, rotation and outer appearance settings apply to the preview/embed container; the original calculator internal page design remains unchanged.</p>
+<p class="studio-note">Choose original calculator to preserve its original calculation logic. “Make an editable copy” creates a separate formula draft; verify its assumptions and result against the original before sharing.</p>
 </section>
 <div class="studio-layout">
 <section class="studio-panel studio-editor" aria-labelledby="editor-heading">
-<div class="studio-panel-heading"><div><p class="studio-step">STEP 1 · CONFIGURE</p><h2 id="editor-heading">Calculator settings</h2></div><span class="studio-free">FREE</span></div>
-<label for="calc-name">Calculator name</label><input id="calc-name" maxlength="80" value="My Business Calculator">
-<label for="calc-description">Short description</label><input id="calc-description" maxlength="180" value="A simple calculator for my work.">
+<input type="hidden" id="calculator-mode" value="source"><input type="hidden" id="source-calculator-url" value="/calculators/percentage-calculator.html"><div class="studio-panel-heading"><div><p class="studio-step">STEP 1 · CONFIGURE</p><h2 id="editor-heading">Calculator settings</h2></div><span class="studio-free">FREE</span></div>
+<label for="calc-name">Calculator name</label><input id="calc-name" maxlength="80" value="Percentage Calculator">
+<label for="calc-description">Short description</label><input id="calc-description" maxlength="180" value="Original percentage calculator from the Friendly Calculator library.">
 <label for="brand-name">Your company / brand name</label><input id="brand-name" maxlength="80" placeholder="e.g. Acme Services">
-<label for="logo-url">Logo image URL (optional, HTTPS)</label><input id="logo-url" type="url" maxlength="500" placeholder="https://your-domain.com/logo.png">
+<label for="logo-url">Logo image URL (optional, HTTPS)</label><input id="logo-url" type="text" inputmode="url" maxlength="100000" placeholder="https://your-domain.com/logo.png">
+<div class="studio-logo-upload"><strong>Upload logo</strong><p class="studio-help">PNG, JPG, WEBP or SVG. Files up to 2 MB are optimised in your browser before sharing.</p><div class="studio-logo-actions"><label class="studio-button studio-button-light" for="logo-file-camera">Take photo</label><label class="studio-button studio-button-light" for="logo-file-gallery">Choose from gallery</label></div><input id="logo-file-camera" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" capture="environment" hidden><input id="logo-file-gallery" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>
+<div class="studio-three studio-logo-controls"><div><label for="logo-shape">Logo shape / crop</label><select id="logo-shape"><option value="original">Original</option><option value="square">Square</option><option value="circle">Circle</option></select></div><div><label for="logo-size">Logo size (<span id="logo-size-value">96</span> px)</label><input id="logo-size" type="range" min="32" max="240" value="96"></div><div><label for="logo-position">Logo position</label><select id="logo-position"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div></div>
+<div class="studio-logo-actions"><label class="studio-check"><input id="logo-transparent" type="checkbox" checked> Transparent logo background</label><button id="reset-logo" class="studio-button studio-button-light" type="button">Original / Reset logo settings</button></div>
+<div class="studio-three studio-logo-border"><div><label for="logo-border-style">Logo border</label><select id="logo-border-style"><option value="none">No border</option><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></div><div><label for="logo-border-color">Logo border colour</label><input id="logo-border-color" type="color" value="#dbe3ec"></div><div><label for="logo-border-width">Border width (<span id="logo-border-width-value">0</span> px)</label><input id="logo-border-width" type="range" min="0" max="12" value="0"></div></div>
+<div class="studio-two studio-locale-controls"><div><label for="calculator-language">Calculator language (50 languages)</label><select id="calculator-language"><option value="en">English — English</option><option value="zh">中文（普通话） — Chinese (Mandarin)</option><option value="hi">हिन्दी — Hindi</option><option value="es">Español — Spanish</option><option value="ar">العربية — Arabic</option><option value="fr">Français — French</option><option value="bn">বাংলা — Bengali</option><option value="pt">Português — Portuguese</option><option value="id">Bahasa Indonesia — Indonesian</option><option value="ur">اردو — Urdu</option><option value="ru">Русский — Russian</option><option value="de">Deutsch — German</option><option value="ja">日本語 — Japanese</option><option value="pcm">Naijá — Nigerian Pidgin</option><option value="arz">مصري — Egyptian Arabic</option><option value="mr">मराठी — Marathi</option><option value="vi">Tiếng Việt — Vietnamese</option><option value="te">తెలుగు — Telugu</option><option value="sw">Kiswahili — Swahili</option><option value="ha">Harshen Hausa — Hausa</option><option value="tr">Türkçe — Turkish</option><option value="pa">ਪੰਜਾਬੀ — Punjabi</option><option value="fil">Filipino — Filipino</option><option value="ta">தமிழ் — Tamil</option><option value="yue">粵語 — Cantonese</option><option value="wuu">吴语 — Wu Chinese</option><option value="fa">فارسی — Persian</option><option value="ko">한국어 — Korean</option><option value="am">አማርኛ — Amharic</option><option value="th">ไทย — Thai</option><option value="jv">Basa Jawa — Javanese</option><option value="it">Italiano — Italian</option><option value="gu">ગુજરાતી — Gujarati</option><option value="kn">ಕನ್ನಡ — Kannada</option><option value="yo">Yorùbá — Yoruba</option><option value="bho">भोजपुरी — Bhojpuri</option><option value="nl">Nederlands — Dutch</option><option value="pl">Polski — Polish</option><option value="ml">മലയാളം — Malayalam</option><option value="or">ଓଡ଼ିଆ — Odia</option><option value="ne">नेपाली — Nepali</option><option value="si">සිංහල — Sinhala</option><option value="uk">Українська — Ukrainian</option><option value="uz">Oʻzbekcha — Uzbek</option><option value="ps">پښتو — Pashto</option><option value="so">Soomaali — Somali</option><option value="he">עברית — Hebrew</option><option value="my">မြန်မာ — Burmese</option><option value="ro">Română — Romanian</option><option value="sd">سنڌي — Sindhi</option></select></div><div><label for="calculator-currency">Currency (all supported currencies)</label><select id="calculator-currency"><option value="INR">INR — Indian Rupee</option></select></div></div><p class="studio-help">Language controls number formatting and right-to-left layout; it does not automatically translate text inside an original library calculator. Currency formatting applies to editable custom-formula calculators. Original library calculators keep their own calculation and currency behaviour unless converted to an editable copy.</p>
 <div class="studio-three">
 <div><label for="theme-color">Brand colour</label><input id="theme-color" type="color" value="#2563eb"></div>
 <div><label for="background-color">Background</label><input id="background-color" type="color" value="#fbfcfd"></div>
 <div><label for="text-color">Text colour</label><input id="text-color" type="color" value="#172638"></div>
 </div>
-<div class="studio-palette-wrap"><strong>Quick colour palette</strong><p class="studio-help">Choose a named colour or apply a coordinated theme. The colour pickers above also let you select any custom RGB/HEX colour.</p><div id="studio-color-swatches" class="studio-color-swatches" aria-label="Named colour palette"></div><strong>One-click theme presets</strong><div id="studio-theme-presets" class="studio-theme-presets"></div></div>
+<div class="studio-palette-wrap"><strong>Quick colour palette</strong><p class="studio-help">Choose from 64 named colours and 10 coordinated themes. The colour pickers also support any custom RGB/HEX colour.</p><div id="studio-color-swatches" class="studio-color-swatches" aria-label="Named colour palette"></div><strong>One-click theme presets</strong><div id="studio-theme-presets" class="studio-theme-presets"></div></div>
 <div class="studio-two">
 <div><label for="font-family">Font family</label><select id="font-family"><option value="system">System</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option></select></div>
-<div><label for="result-prefix">Result prefix</label><input id="result-prefix" maxlength="8" value="₹" placeholder="₹, $, %"></div>
+<div><label for="result-prefix">Result prefix</label><input id="result-prefix" maxlength="8" value="" placeholder="Optional: ₹, $, %"></div>
 </div>
+<div class="studio-panel-heading"><div><p class="studio-step">SIZE & POSITION</p><h2>Calculator dimensions</h2></div><button id="reset-appearance" class="studio-button studio-button-light" type="button">Normal / Reset appearance</button></div>
+<div class="studio-three studio-calculator-border"><div><label for="calculator-border-style">Calculator border</label><select id="calculator-border-style"><option value="none">No border</option><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></div><div><label for="calculator-border-color">Border colour</label><input id="calculator-border-color" type="color" value="#dbe3ec"></div><div><label for="calculator-border-width">Border width (<span id="calculator-border-width-value">0</span> px)</label><input id="calculator-border-width" type="range" min="0" max="12" value="0"></div></div><div class="studio-two"><div><label for="calculator-border-radius">Corner radius (<span id="calculator-border-radius-value">14</span> px)</label><input id="calculator-border-radius" type="range" min="0" max="40" value="14"></div><div><label for="logo-border-radius">Logo corner radius (<span id="logo-border-radius-value">0</span> px)</label><input id="logo-border-radius" type="range" min="0" max="40" value="0"></div></div>
+<div class="studio-three"><div><label for="calculator-width">Width (<span id="width-value">100</span>%)</label><input id="calculator-width" type="range" min="50" max="100" step="1" value="100"></div><div><label for="calculator-height">Height (<span id="height-value">420</span> px)</label><input id="calculator-height" type="range" min="240" max="1000" step="10" value="420"></div><div><label for="calculator-rotation">Rotation (<span id="rotation-value">0</span>°)</label><input id="calculator-rotation" type="range" min="-180" max="180" step="1" value="0"></div></div>
+<label class="studio-check"><input id="transparent-background" type="checkbox"> No background (transparent)</label>
 <div class="studio-two">
 <div><label for="button-label">Calculate button text</label><input id="button-label" maxlength="30" value="Calculate"></div>
 <div><label for="layout-style">Layout spacing</label><select id="layout-style"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
 </div>
+<div id="custom-logic-editor" hidden>
 <div class="studio-divider"></div>
 <div class="studio-panel-heading"><div><p class="studio-step">STEP 2 · INPUTS</p><h2>Calculator fields</h2></div><button id="add-field" class="studio-button studio-button-light" type="button">+ Add field</button></div>
 <p class="studio-help">Add up to 12 numeric inputs. Drag fields to reorder them or use the arrow controls.</p>
@@ -75,6 +85,7 @@
 <label for="calc-formula">Formula</label><textarea id="calc-formula" rows="3" maxlength="500" spellcheck="false">amount * rate / 100</textarea>
 <p class="studio-help">Use field keys, numbers, + − × ÷, brackets, ^ for powers and approved functions: abs, sqrt, round, floor, ceil, min, max, pow, log, log10, exp, sin, cos, tan. Example: <code>amount * rate / 100</code>.</p>
 <div id="formula-status" class="studio-status" role="status" aria-live="polite">Formula ready to test.</div>
+</div>
 </section>
 <section class="studio-preview-column">
 <div class="studio-panel studio-preview-panel">
@@ -130,5 +141,5 @@
 </main>
 <footer class="site-footer"><div class="site-footer-inner"><div><strong>FRIENDLY CALCULATOR</strong><br><small>Free tools for everyone.</small></div><nav class="site-footer-links"><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
 <script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
-<script src="/assets/custom-calculator-studio.js?v=20261209-library-v2" defer></script>
+<script src="/assets/custom-calculator-studio.js?v=20261209-logo-locale-v1" defer></script>
 </body></html>

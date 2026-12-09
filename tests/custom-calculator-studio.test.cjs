@@ -100,8 +100,10 @@ test('builder exposes the full published calculator library as searchable starte
  assert.ok(index.length>1000,'the published calculator catalogue should be available');
  for(const id of ['catalog-search','catalog-load','catalog-results','catalog-status']) assert.match(html,new RegExp('id="'+id+'"'));
  assert.match(source,/calculator-search-index\.json/);
- assert.match(source,/Use as starter/);
- assert.match(source,/original calculation formula is not copied/);
+ assert.match(source,/Choose this calculator/);
+ assert.match(source,/Use as editable starter/);
+ assert.match(html,/preserve its original calculation logic/);
+ assert.match(source,/sourceUrl/);
 });
 test('builder offers full-spectrum colour inputs, named colour swatches and coordinated themes',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
@@ -154,4 +156,72 @@ test('popular published calculators have editable built-in formula starters',()=
  assert.equal(engine.parseFormula(templates['/calculators/simple-interest-calculator.html'].formula,{principal:10000,rate:10,years:2}),2000);
  assert.equal(engine.parseFormula(templates['/calculators/rectangle-area-calculator.html'].formula,{length:8,width:5}),40);
  assert.equal(engine.parseFormula(templates['/calculators/bmi-calculator.html'].formula,{weight:70,height:175}),70/(1.75**2));
+});
+
+test('existing library calculators preserve their source and do not require manual fields',()=>{
+ const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/gst-calculator.html',name:'GST Calculator',fields:[],formula:''});
+ assert.equal(cfg.mode,'source');
+ assert.equal(cfg.sourceUrl,'/calculators/gst-calculator.html');
+ assert.deepEqual(cfg.fields,[]);
+});
+test('source calculator mode only accepts local published calculator paths',()=>{
+ for(const sourceUrl of ['https://evil.example/calc.html','//evil.example/calc.html','/custom-calculator/view.html','/calculators/../../private.html','/calculators/gst-calculator.html?x=1']){
+  assert.throws(()=>engine.cleanConfig({mode:'source',sourceUrl,name:'Unsafe',fields:[],formula:''}));
+ }
+});
+test('size, height, rotation and transparent background are saved with safe bounds',()=>{
+ const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/percentage-calculator.html',fields:[],formula:'',width:72,height:650,rotation:-35,transparentBackground:true});
+ assert.equal(cfg.width,72);
+ assert.equal(cfg.height,650);
+ assert.equal(cfg.rotation,-35);
+ assert.equal(cfg.transparentBackground,true);
+ const bounded=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/percentage-calculator.html',fields:[],formula:'',width:900,height:9000,rotation:-900});
+ assert.equal(bounded.width,100);
+ assert.equal(bounded.height,1000);
+ assert.equal(bounded.rotation,-180);
+});
+test('legacy formula calculator configs remain compatible with default presentation',()=>{
+ const cfg=engine.cleanConfig({name:'Legacy',formula:'a+b',fields:[{key:'a',label:'A'},{key:'b',label:'B'}]});
+ assert.equal(cfg.mode,'custom');
+ assert.equal(cfg.width,100);
+ assert.equal(cfg.height,420);
+ assert.equal(cfg.rotation,0);
+ assert.equal(cfg.transparentBackground,false);
+});
+
+test('supports international locale and all runtime-supported currency codes',()=>{
+ const cfg=engine.cleanConfig({name:'International',mode:'custom',locale:'ja',currency:'JPY',formula:'a+b',fields:[{key:'a',label:'値 1'},{key:'b',label:'値 2'}]});
+ assert.equal(cfg.locale,'ja');assert.equal(cfg.currency,'JPY');
+ const numberOnly=engine.cleanConfig({formula:'a+b',fields:[{key:'a',label:'A'},{key:'b',label:'B'}]});assert.equal(numberOnly.currency,'NONE');
+ assert.doesNotThrow(()=>new Intl.NumberFormat(cfg.locale,{style:'currency',currency:cfg.currency}).format(1200));
+});
+test('supports optional logo and calculator borders with safe defaults and bounded settings',()=>{const defaults=engine.cleanConfig({formula:'x+1',fields:[{key:'x',label:'X'}]});assert.equal(defaults.logoBorderStyle,'none');assert.equal(defaults.logoBorderWidth,0);assert.equal(defaults.calculatorBorderStyle,'none');const cfg=engine.cleanConfig({logoBorderStyle:'dashed',logoBorderColor:'#123456',logoBorderWidth:7,logoBorderRadius:22,calculatorBorderStyle:'dotted',calculatorBorderColor:'#abcdef',calculatorBorderWidth:5,calculatorBorderRadius:31,formula:'x+1',fields:[{key:'x',label:'X'}]});assert.equal(cfg.logoBorderStyle,'dashed');assert.equal(cfg.logoBorderWidth,7);assert.equal(cfg.logoBorderRadius,22);assert.equal(cfg.calculatorBorderStyle,'dotted');assert.equal(cfg.calculatorBorderWidth,5);assert.equal(cfg.calculatorBorderRadius,31);assert.equal(engine.cleanConfig({logoBorderWidth:999,calculatorBorderRadius:999,formula:'x+1',fields:[{key:'x',label:'X'}]}).logoBorderWidth,12);});
+test('supports logo shapes, size, alignment and secure SVG data',()=>{
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(1)</script><rect width="10" height="10" style="fill:red"/></svg>';
+ const safe=engine.sanitizeSvg(svg);
+ assert.doesNotMatch(safe,/script|onload/i);
+ assert.match(safe,/<rect/);
+ const data='data:image/svg+xml;base64,'+Buffer.from(safe,'utf8').toString('base64');
+ const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/gst-calculator.html',fields:[],formula:'',logoUrl:data,logoShape:'circle',logoSize:144,logoPosition:'right',logoTransparent:false,locale:'ar',currency:'AED'});
+ assert.equal(cfg.logoShape,'circle');assert.equal(cfg.logoSize,144);assert.equal(cfg.logoPosition,'right');assert.equal(cfg.logoTransparent,false);assert.equal(cfg.locale,'ar');assert.equal(cfg.currency,'AED');
+ assert.doesNotMatch(Buffer.from(cfg.logoUrl.split(',')[1],'base64').toString('utf8'),/script|onload/i);
+});
+test('rejects unsafe SVG script and external resource references',()=>{
+ assert.doesNotMatch(engine.sanitizeSvg('<svg><script>alert(1)</script></svg>'),/script/i);
+ const safe=engine.sanitizeSvg('<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/a.png"/><rect width="2" height="2"/></svg>');
+ assert.doesNotMatch(safe,/https:\/\/evil\.example/);
+ assert.doesNotMatch(safe,/<image/i);
+});
+test('builder offers logo camera/gallery, editing controls and 50 language options',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ for(const id of ['logo-file-camera','logo-file-gallery','logo-shape','logo-size','logo-position','logo-transparent','logo-border-style','logo-border-color','logo-border-width','logo-border-radius','calculator-border-style','calculator-border-color','calculator-border-width','calculator-border-radius','reset-logo','calculator-language','calculator-currency']) assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(html,/image\/svg\+xml/);assert.match(html,/capture="environment"/);
+ assert.equal((html.match(/<option value="(?:en|zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)">/g)||[]).length,50);
+});
+test('share URLs and embeds include logo configuration in encoded config',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/function shareUrl\(cfg\)/);
+ assert.match(source,/const code='<iframe src="'\+url/);
+ assert.match(source,/logoUrl/);
+ assert.match(source,/url\.href\.length>150000/);
 });

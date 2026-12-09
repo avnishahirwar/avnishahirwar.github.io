@@ -108,6 +108,7 @@ const fillAndSubmit = async (first, second) => {
       width: 390, height: 844, deviceScaleFactor: 1, mobile: true
     });
     await navigate(new URL('/custom-calculator/', ORIGIN).href);
+    await evaluate('document.getElementById("switch-custom-mode").click()');
 
     const builder = await evaluate(`(() => {
       const layout = document.querySelector('.studio-layout');
@@ -166,7 +167,7 @@ const fillAndSubmit = async (first, second) => {
       attribution: document.querySelector('.shared-powered a')?.textContent,
       noindex: document.querySelector('meta[name="robots"]')?.content
     }))()`);
-    assert.equal(shared.calculatorName, 'My Business Calculator');
+    assert.equal(shared.calculatorName, 'Percentage Calculator');
     assert.equal(shared.form, true, 'Shared viewer renders a working calculator');
     assert.equal(shared.attribution, 'Friendly Calculator', 'Shared viewer retains brand attribution');
     assert.equal(shared.noindex, 'noindex,nofollow', 'Shared calculator URLs remain noindex');
@@ -193,9 +194,10 @@ const fillAndSubmit = async (first, second) => {
       swatches: document.querySelectorAll('#studio-color-swatches .studio-color-swatch').length,
       themes: document.querySelectorAll('#studio-theme-presets .studio-theme-chip').length
     }))()`);
-    assert.equal(palette.swatches, 32, 'Builder renders all named colour swatches');
+    assert.equal(palette.swatches, 64, 'Builder renders all 64 named colour swatches');
     assert.equal(palette.themes, 10, 'Builder renders all coordinated theme presets');
 
+    await evaluate('document.getElementById("switch-custom-mode").click()');
     await evaluate(`(() => {
       document.getElementById('formula-preset').value = 'percentage';
       document.getElementById('apply-formula-preset').click();
@@ -222,8 +224,49 @@ const fillAndSubmit = async (first, second) => {
       20000
     );
     await evaluate('document.querySelector(".studio-catalog-result button").click()');
-    const starterFormula = await evaluate('document.getElementById("calc-formula").value');
-    assert.equal(starterFormula, 'value * rate / 100', 'Known catalogue entries load their built-in formula starter');
+    const selected = await evaluate(`(() => ({
+      mode: document.getElementById('calculator-mode').value,
+      source: document.getElementById('source-calculator-url').value,
+      iframe: document.querySelector('#calculator-preview iframe')?.getAttribute('src'),
+      fieldsHidden: document.getElementById('custom-logic-editor').hidden
+    }))()`);
+    assert.equal(selected.mode, 'source', 'Selecting a library item uses original calculator mode');
+    assert.equal(selected.source, '/calculators/percentage-calculator.html', 'Selected calculator source is preserved');
+    assert.equal(selected.iframe, selected.source, 'Preview embeds the original published calculator');
+    assert.equal(selected.fieldsHidden, true, 'Manual fields are hidden for a selected existing calculator');
+    await waitFor(
+      () => evaluate('!!document.querySelector("#calculator-preview iframe")?.contentDocument?.body?.textContent?.trim()'),
+      'selected original calculator iframe load',
+      20000
+    );
+    const originalLoaded = await evaluate('document.querySelector("#calculator-preview iframe").contentDocument.body.textContent.includes("Percentage")');
+    assert.equal(originalLoaded, true, 'The selected original calculator page loads inside the preview');
+
+    await evaluate(`(() => {
+      document.getElementById('calculator-width').value = '72';
+      document.getElementById('calculator-height').value = '650';
+      document.getElementById('calculator-rotation').value = '18';
+      document.getElementById('transparent-background').checked = true;
+      ['calculator-width','calculator-height','calculator-rotation','transparent-background'].forEach(id => document.getElementById(id).dispatchEvent(new Event('input',{bubbles:true})));
+      return true;
+    })()`);
+    const appearance = await evaluate(`(() => {
+      const wrap = document.querySelector('#calculator-preview .calculator-preview');
+      return {width:wrap.style.width,height:wrap.querySelector('iframe').style.height,rotation:wrap.style.transform,background:wrap.style.background};
+    })()`);
+    assert.equal(appearance.width, '72%', 'Width slider changes calculator width');
+    assert.equal(appearance.height, '650px', 'Height slider changes original calculator frame height');
+    assert.equal(appearance.rotation, 'rotate(18deg)', 'Rotation slider rotates the calculator preview');
+    assert.equal(appearance.background, 'transparent', 'Transparent background option removes the outer background');
+
+    await evaluate('document.getElementById("reset-appearance").click()');
+    const normal = await evaluate(`(() => ({
+      width: document.getElementById('calculator-width').value,
+      height: document.getElementById('calculator-height').value,
+      rotation: document.getElementById('calculator-rotation').value,
+      transparent: document.getElementById('transparent-background').checked
+    }))()`);
+    assert.deepEqual(normal,{width:'100',height:'420',rotation:'0',transparent:false},'Normal reset restores default appearance');
 
     await evaluate(`(() => {
       window.__fcDownloadBlob = null;
@@ -242,7 +285,7 @@ const fillAndSubmit = async (first, second) => {
     assert.match(downloadedHtml, /FriendlyCalculatorStudio\.buildCalculator/, 'Downloaded HTML bundles the calculator runtime');
     assert.match(downloadedHtml, /Powered by/, 'Downloaded HTML retains Friendly Calculator attribution');
 
-    process.stdout.write('PASS Custom Calculator Studio desktop/mobile browser smoke tests: builder, formula preview, catalogue search, colour palettes, formula starters, HTML download, share link, noindex viewer and attribution.\n');
+    process.stdout.write('PASS Custom Calculator Studio desktop/mobile browser smoke tests: builder, formula preview, catalogue selection, 64 colour palettes, size, rotation, transparent background, reset, HTML download, share link, noindex viewer and attribution.\n');
   } catch (error) {
     process.stderr.write((error && error.stack) || String(error));
     process.exitCode = 1;
