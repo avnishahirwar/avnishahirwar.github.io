@@ -104,3 +104,10 @@
 .studio-builder-actions{display:flex;gap:5px;align-items:center}
 .studio-move-button{border:1px solid var(--studio-line);background:#fff;color:var(--studio-ink);border-radius:7px;min-width:30px;min-height:30px;cursor:pointer}
 .studio-move-button:disabled{opacity:.35;cursor:not-allowed}
+
+/* Quick access tab keeps Live View reachable beside the editor on narrow screens. */
+.studio-live-view-jump{display:none}
+@media(max-width:850px){
+ .studio-live-view-jump{display:flex;position:fixed;right:0;top:48%;z-index:50;align-items:center;gap:5px;padding:12px 9px;border:1px solid #174f82;border-right:0;border-radius:10px 0 0 10px;background:#174f82;color:#fff;font:750 12px/1 system-ui,sans-serif;box-shadow:0 4px 16px #10243a30;cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg)}
+ .studio-preview-panel{scroll-margin-top:12px}
+}
