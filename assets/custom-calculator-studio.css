@@ -57,6 +57,7 @@
 
 /* Keep the live preview visible while configuring on mobile */
 @media(max-width:850px){
+  .studio-layout{display:flex;flex-direction:column}
   .studio-preview-column{display:contents}
   .studio-preview-panel{
     order:-1;
