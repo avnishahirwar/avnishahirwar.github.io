@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7201974268016404">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daan Tax Deduction Calculator (Section 80G, India) | Friendly Calculator</title>
+<meta name="description" content="Estimate the Section 80G deduction for donations in India: 50% or 100% category, 10% qualifying limit, and the ₹2,000 cash rule, with a worked example."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/calculators/daan-deduction-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Daan Tax Deduction Calculator (Section 80G, India)"><meta property="og:description" content="Estimate the Section 80G deduction for donations in India: 50% or 100% category, 10% qualifying limit, and the ₹2,000 cash rule, with a worked example."><meta property="og:url" content="https://friendlycalculator.in/calculators/daan-deduction-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<meta name="theme-color" content="#101c2c">
+<meta name="twitter:title" content="Daan Tax Deduction Calculator (Section 80G, India)">
+<meta name="twitter:description" content="Estimate the Section 80G deduction for donations in India: 50% or 100% category, 10% qualifying limit, and the ₹2,000 cash rule, with a worked example.">
+<meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
+<link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/daan-deduction-calculator.html"><link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/daan-deduction-calculator.html">
+<style>
+body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}.fc-wrap{width:min(900px,92%);margin:0 auto;padding:22px 0 44px}.fc-wrap nav{font-size:.9rem;color:#596b7c}.fc-hero{padding:28px 0 8px}.fc-hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.35rem 0}.fc-muted{color:#596b7c}.fc-content,.panel{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:18px 0}.panel h2{margin-top:0}.btn{background:#174f82;color:#fff;padding:12px 18px;border-radius:8px;font-weight:700}.fc-content h2{font-size:1.25rem}@media(max-width:600px){.fc-content,.panel{padding:16px}}
+</style>
+</head>
+<body><div class="fc-wrap">
+<nav><a href="/">Home</a> / <a href="/donation/">Donation calculators</a> / Daan Tax Deduction Calculator (Section 80G, India)</nav>
+<h1>Daan (Donation) Tax Deduction Calculator — Section 80G</h1>
+<p class="fc-muted">Estimate how much of a donation to an Indian eligible institution reduces taxable income under Section 80G — including the qualifying-limit cases.</p>
+<section class="panel"><h2>Calculate the 80G deduction</h2>
+<p>Donation amount (₹)<br><input id="amt" type="number" min="0" placeholder="e.g. 50000"></p>
+<p>Deduction category<br><select id="rate"><option value="50">50% of donation</option><option value="100">100% of donation</option></select></p>
+<p>Qualifying limit<br><select id="lim"><option value="none">Without limit</option><option value="agi">10% of adjusted gross total income</option></select></p>
+<p>Gross total income (₹) — needed only for the 10% limit case<br><input id="gti" type="number" min="0" placeholder="e.g. 1200000"></p>
+<p>Was any part of the donation paid in cash above ₹2,000?<br><select id="cash"><option value="no">No — all by banking channel</option><option value="yes">Yes — partly in cash</option></select></p>
+<p><button class="btn" onclick="calc80()">Calculate deduction</button></p>
+<p id="out" class="fc-out">Enter a donation to see the estimate.</p>
+<p class="fc-muted">Convention: eligible amount = min(donation × rate, limit if applicable); deduction = eligible amount at the same rate. Cash paid above ₹2,000 does not qualify at all.</p>
+</section>
+<section class="panel"><h2>What this calculator does</h2>
+<p>Section 80G of the Income Tax Act allows donors to deduct part of a qualifying donation from taxable income. The specified donations qualify at 50% or 100%, some with or without a qualifying limit expressed as 10% of adjusted gross total income [<a href="https://taxguru.in/income-tax/deductions-80g-donation.html">taxguru.in</a>]. Donations in cash beyond ₹2,000 do not qualify — amounts above that must move through a banking channel [<a href="https://goodworks.org.in/how-to-get-a-tax-deduction-for-charitable-donations-in-india/">goodworks.org.in</a>].</p>
+<h2>Formula and worked example</h2>
+<p>Example: ₹50,000 donated at a 50% category with a 10% qualifying limit and GTI ₹12,00,000. Limit = ₹1,20,000; 50% of donation = ₹25,000 — below the limit, so the deduction is ₹25,000. If the same donation were to a 100% with-limit fund, the eligible amount is min(₹50,000, ₹1,20,000) = ₹50,000.</p>
+<h2>Inputs, assumptions and limitations</h2>
+<ul><li>You must hold the section-80G receipt from the eligible institution; the deduction applies in the year the donation is made.</li>
+<li>The old versus new personal tax regime changes whether 80G helps you — this page estimates the deduction, not your regime choice.</li>
+<li>Verify the donee's 80G registration and current limits on the Income Tax portal before filing.</li></ul>
+</section>
+<section class="panel"><h2>Frequently asked questions</h2><h3>Can I claim 80G under the new tax regime?</h3><p>For most individuals the new regime drops general 80G relief; employer-linked cases differ. Confirm with a tax professional.</p><h3>Does donating clothes or goods qualify?</h3><p>The deduction is designed for monetary donations through banking channels to registered institutions.</p></section></div>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script defer src="/assets/share-print.js?v=20261207"></script>
+
+<script>
+function num(id){var v=document.getElementById(id);return v&&v.value!==''?parseFloat(v.value):NaN}
+function fmt(n){return isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:0}):'—'}
+function calcZ(){var c=num('cash')||0,g=num('goldg')||0,s=num('silvg')||0,pg=num('pgold')||0,ps=num('psilver')||0,iv=num('inv')||0,o=num('oth')||0,d=num('debt')||0,std=document.getElementById('std').value;var w=c+g*pg+s*ps+iv+o-d;var nisab=(std==='au'?87.48*pg:612.36*ps);var out=document.getElementById('out');if(!isFinite(w)||w<0){out.textContent='Please enter valid values.';return}if(w>=nisab&&nisab>0){out.textContent='Zakatable wealth: Rs '+fmt(w)+' — above nisab (Rs '+fmt(nisab)+'). Zakat due (2.5%): Rs '+fmt(w*0.025)}else{out.textContent='Zakatable wealth: Rs '+fmt(w)+' — below the nisab of Rs '+fmt(nisab)+'. No zakat is due on this estimate.'}}
+function calcF(){var n=num('n'),r=num('rate');var out=document.getElementById('out');if(!(n>=1)||!(r>=0)){out.textContent='Please enter valid values.';return}out.textContent='Estimated Fitrana: Rs '+fmt(n*r)+' ('+n+' × Rs '+fmt(r)+')'}
+function calcT(){var i=num('inc'),p=document.getElementById('per').value,b=document.getElementById('base').value,pc=num('pct')||10;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}var m=(p==='w'?i*4.345:p==='y'?i/12:i);out.textContent='On '+b+' income: '+pc+'% of Rs '+fmt(m)+' per month = Rs '+fmt(m*pc/100)+' / month (Rs '+fmt(m*12*pc/100)+' / year)'}
+function calcD(){var i=num('inc'),pc=num('pct')||10;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}out.textContent='Dasvandh estimate: Rs '+fmt(i*pc/100)+' / month (Rs '+fmt(i*12*pc/100)+' / year)'}
+function calcM(){var i=num('inc'),p=document.getElementById('per').value,pc=num('pct')||10;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}var m=(p==='y'?i/12:i);out.textContent='Maaser estimate: Rs '+fmt(m*pc/100)+' / month (Rs '+fmt(m*12*pc/100)+' / year)'}
+function calc80(){var a=num('amt'),r=num('rate'),l=document.getElementById('lim').value,g=num('gti'),cs=document.getElementById('cash').value;var out=document.getElementById('out');if(!(a>0)){out.textContent='Please enter valid values.';return}if(cs==='yes'){out.textContent='Cash above Rs 2,000 does not qualify under Section 80G — pay by banking channel for the donation to qualify.';return}var el=a*r/100;if(l==='agi'){if(!(g>0)){out.textContent='Enter your gross total income for the 10% qualifying-limit check.';return}var lim=0.1*g;el=Math.min(el,lim*r/100*2)}out.textContent='Estimated 80G deduction: Rs '+fmt(el)+' (at the '+r+'% category'+(l==='agi'?', after the 10%-of-GTI qualifying limit check':'')+')'}
+function calcC(){var a=num('amt'),d=num('ded'),m=num('mtr');var out=document.getElementById('out');if(!(a>0)||!(d>=0)||!(m>=0)){out.textContent='Please enter valid values.';return}out.textContent='Estimated tax saving: Rs '+fmt(a*d/100*m/100)+' (= donation × '+d+'% deductible × '+m+'% marginal rate)'}
+function calcG(){var i=num('inc'),pc=num('pct')||5;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}out.textContent='Dana plan: Rs '+fmt(i*pc/100)+' / month (Rs '+fmt(i*12*pc/100)+' / year) at a '+pc+'% pledge'}
+</script>
+
+</body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7201974268016404">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tithe Calculator – 10% Giving Estimate (Gross or Net) | Friendly Calculator</title>
+<meta name="description" content="Estimate a 10% tithe on gross or net income, with an adjustable percentage, per-period amounts and the gross-versus-net question explained."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/calculators/tithe-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Tithe Calculator – 10% Giving Estimate (Gross or Net)"><meta property="og:description" content="Estimate a 10% tithe on gross or net income, with an adjustable percentage, per-period amounts and the gross-versus-net question explained."><meta property="og:url" content="https://friendlycalculator.in/calculators/tithe-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<meta name="theme-color" content="#101c2c">
+<meta name="twitter:title" content="Tithe Calculator – 10% Giving Estimate (Gross or Net)">
+<meta name="twitter:description" content="Estimate a 10% tithe on gross or net income, with an adjustable percentage, per-period amounts and the gross-versus-net question explained.">
+<meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}</script>
+<link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/tithe-calculator.html"><link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/tithe-calculator.html">
+<style>
+body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}.fc-wrap{width:min(900px,92%);margin:0 auto;padding:22px 0 44px}.fc-wrap nav{font-size:.9rem;color:#596b7c}.fc-hero{padding:28px 0 8px}.fc-hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.35rem 0}.fc-muted{color:#596b7c}.fc-content,.panel{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:18px 0}.panel h2{margin-top:0}.btn{background:#174f82;color:#fff;padding:12px 18px;border-radius:8px;font-weight:700}.fc-content h2{font-size:1.25rem}@media(max-width:600px){.fc-content,.panel{padding:16px}}
+</style>
+</head>
+<body><div class="fc-wrap">
+<nav><a href="/">Home</a> / <a href="/donation/">Donation calculators</a> / Tithe Calculator</nav>
+<h1>Tithe Calculator</h1>
+<p class="fc-muted">A 10% giving estimate on the income base you choose — gross or net — with per-week, per-month and per-year amounts side by side.</p>
+<section class="panel"><h2>Calculate your tithe</h2>
+<p>Income amount (₹)<br><input id="inc" type="number" min="0" placeholder="e.g. 60000"></p>
+<p>Period<br><select id="per"><option value="m">Per month</option><option value="w">Per week</option><option value="y">Per year</option></select></p>
+<p>Basis<br><select id="base"><option value="gross">Gross (before tax)</option><option value="net">Net (take-home)</option></select></p>
+<p>Percentage (default 10%)<br><input id="pct" type="number" min="0" step="0.5" value="10"></p>
+<p><button class="btn" onclick="calcT()">Calculate tithe</button></p>
+<p id="out" class="fc-out">Enter an income to see the estimate.</p>
+</section>
+<section class="panel"><h2>What this calculator does</h2>
+<p>The tithe is the traditional tenth of income given to a church. The arithmetic is a single multiplication — income × 10% — but two practical questions matter: whether the base is gross or net pay, and how irregular income is handled. There is an active denominational debate on gross-versus-net, with credible writers on both sides [<a href="https://www.crown.org/all-resources/should-i-tithe-on-gross-or-net-income/">crown.org</a>; <a href="https://www.whitecoatinvestor.com/how-to-calculate-your-tithe/">whitecoatinvestor.com</a>], so this page lets you choose rather than presume.</p>
+<h2>Formula and worked example</h2>
+<p>Tithe = base × percentage. Example: ₹60,000 monthly gross × 10% = ₹6,000/month (₹72,000/year).</p>
+<h2>Inputs, assumptions and limitations</h2>
+<ul><li>The default 10% follows the traditional tithe; some traditions treat it as a starting point rather than a ceiling.</li>
+<li>This page gives no spiritual or tax advice. Giving records may qualify for tax relief in some countries — see the charity tax saving calculator for an estimate.</li></ul>
+</section>
+<section class="panel"><h2>Frequently asked questions</h2><h3>Should I tithe on gross or net income?</h3><p>Practices differ by denomination and personal conviction; Crown and other writers set out both positions. Choose the basis your church teaches.</p><h3>What if my income is irregular?</h3><p>Many people tithe on each receipt as it arrives, or on a twelve-month average. The calculator accepts any period you enter.</p></section></div>
+<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script><script defer src="/assets/share-print.js?v=20261207"></script>
+
+<script>
+function num(id){var v=document.getElementById(id);return v&&v.value!==''?parseFloat(v.value):NaN}
+function fmt(n){return isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:0}):'—'}
+function calcZ(){var c=num('cash')||0,g=num('goldg')||0,s=num('silvg')||0,pg=num('pgold')||0,ps=num('psilver')||0,iv=num('inv')||0,o=num('oth')||0,d=num('debt')||0,std=document.getElementById('std').value;var w=c+g*pg+s*ps+iv+o-d;var nisab=(std==='au'?87.48*pg:612.36*ps);var out=document.getElementById('out');if(!isFinite(w)||w<0){out.textContent='Please enter valid values.';return}if(w>=nisab&&nisab>0){out.textContent='Zakatable wealth: Rs '+fmt(w)+' — above nisab (Rs '+fmt(nisab)+'). Zakat due (2.5%): Rs '+fmt(w*0.025)}else{out.textContent='Zakatable wealth: Rs '+fmt(w)+' — below the nisab of Rs '+fmt(nisab)+'. No zakat is due on this estimate.'}}
+function calcF(){var n=num('n'),r=num('rate');var out=document.getElementById('out');if(!(n>=1)||!(r>=0)){out.textContent='Please enter valid values.';return}out.textContent='Estimated Fitrana: Rs '+fmt(n*r)+' ('+n+' × Rs '+fmt(r)+')'}
+function calcT(){var i=num('inc'),p=document.getElementById('per').value,b=document.getElementById('base').value,pc=num('pct')||10;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}var m=(p==='w'?i*4.345:p==='y'?i/12:i);out.textContent='On '+b+' income: '+pc+'% of Rs '+fmt(m)+' per month = Rs '+fmt(m*pc/100)+' / month (Rs '+fmt(m*12*pc/100)+' / year)'}
+function calcD(){var i=num('inc'),pc=num('pct')||10;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}out.textContent='Dasvandh estimate: Rs '+fmt(i*pc/100)+' / month (Rs '+fmt(i*12*pc/100)+' / year)'}
+function calcM(){var i=num('inc'),p=document.getElementById('per').value,pc=num('pct')||10;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}var m=(p==='y'?i/12:i);out.textContent='Maaser estimate: Rs '+fmt(m*pc/100)+' / month (Rs '+fmt(m*12*pc/100)+' / year)'}
+function calc80(){var a=num('amt'),r=num('rate'),l=document.getElementById('lim').value,g=num('gti'),cs=document.getElementById('cash').value;var out=document.getElementById('out');if(!(a>0)){out.textContent='Please enter valid values.';return}if(cs==='yes'){out.textContent='Cash above Rs 2,000 does not qualify under Section 80G — pay by banking channel for the donation to qualify.';return}var el=a*r/100;if(l==='agi'){if(!(g>0)){out.textContent='Enter your gross total income for the 10% qualifying-limit check.';return}var lim=0.1*g;el=Math.min(el,lim*r/100*2)}out.textContent='Estimated 80G deduction: Rs '+fmt(el)+' (at the '+r+'% category'+(l==='agi'?', after the 10%-of-GTI qualifying limit check':'')+')'}
+function calcC(){var a=num('amt'),d=num('ded'),m=num('mtr');var out=document.getElementById('out');if(!(a>0)||!(d>=0)||!(m>=0)){out.textContent='Please enter valid values.';return}out.textContent='Estimated tax saving: Rs '+fmt(a*d/100*m/100)+' (= donation × '+d+'% deductible × '+m+'% marginal rate)'}
+function calcG(){var i=num('inc'),pc=num('pct')||5;var out=document.getElementById('out');if(!(i>0)){out.textContent='Please enter valid values.';return}out.textContent='Dana plan: Rs '+fmt(i*pc/100)+' / month (Rs '+fmt(i*12*pc/100)+' / year) at a '+pc+'% pledge'}
+</script>
+
+</body></html>
