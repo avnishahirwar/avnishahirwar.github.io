@@ -8,3 +8,59 @@ Disallow: /avnish-ai/
 
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
 Sitemap: https://friendlycalculator.in/sitemap-daily.xml
+
+# Mistral user-initiated fetcher (docs.mistral.ai/robots)
+User-agent: MistralAI-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Mistral search index crawler (docs.mistral.ai/robots)
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Mistral training crawler (docs.mistral.ai/robots)
+User-agent: MistralAI-Training
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Perplexity user-initiated fetcher (docs.perplexity.ai)
+User-agent: Perplexity-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Amazon Web Search crawler (developer.amazon.com/docs/amazonbot)
+User-agent: Amzn-SearchBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Amazon user-initiated fetcher (developer.amazon.com/docs/amazonbot)
+User-agent: Amzn-User
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
+
+# Common Crawl archive crawler (commoncrawl.org/ccbot)
+User-agent: CCBot
+Allow: /
+Disallow: /calculator/admin.html
+Disallow: /admin/
+Disallow: /tests/
+Disallow: /avnish-ai/
