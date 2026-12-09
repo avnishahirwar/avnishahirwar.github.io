@@ -2,7 +2,16 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
+// assets/site-shell.js ships minified: its JS strings use double quotes and declarations are
+// folded into one statement (`const a=…,b=…`). Normalise both artefacts so these assertions keep
+// checking the shell's behaviour instead of the minifier's output format. Escaped quotes are the
+// HTML attributes embedded in innerHTML strings, so they are restored untouched.
+const SHELL_DECLARATIONS = ['supportedUiLocales', 'savedUiLocale', 'preferredUiLocale', 'buildLocaleTarget', 'footerLabelSet', 'declaredDocumentLang'];
+const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8')
+  .replace(/\\"/g, '\u0000')
+  .replace(/"/g, "'")
+  .replace(/\u0000/g, '"')
+  .replace(new RegExp('([;,{])(?:' + SHELL_DECLARATIONS.join('|') + ')=', 'g'), '$1const $2=');
 const isNoindex = html => {
   const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
   return /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head);
