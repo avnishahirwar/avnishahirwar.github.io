@@ -3,15 +3,26 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 // assets/site-shell.js ships minified: its JS strings use double quotes and declarations are
-// folded into one statement (`const a=…,b=…`). Normalise both artefacts so these assertions keep
-// checking the shell's behaviour instead of the minifier's output format. Escaped quotes are the
-// HTML attributes embedded in innerHTML strings, so they are restored untouched.
-const SHELL_DECLARATIONS = ['supportedUiLocales', 'savedUiLocale', 'preferredUiLocale', 'buildLocaleTarget', 'footerLabelSet', 'declaredDocumentLang'];
+// folded into one statement (`const a=…,b=…`). Normalise both so these assertions keep checking the
+// shell's behaviour instead of the minifier's output format.
+const SHELL_DECLARATIONS = ['supportedUiLocales', 'savedUiLocale', 'preferredUiLocale', 'browserUiLocale', 'requestedUiLocale', 'buildLocaleTarget', 'footerLabelSet', 'declaredDocumentLang', 'declaredLocale', 'localeCodes', 'localeNames', 'localeHome', 'footerLabels', 'footerPaths', 'routeLocaleMatch'];
 const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8')
-  .replace(/\\"/g, '\u0000')
   .replace(/"/g, "'")
-  .replace(/\u0000/g, '"')
-  .replace(new RegExp('([;,{])(?:' + SHELL_DECLARATIONS.join('|') + ')=', 'g'), '$1const ');
+  .replace(new RegExp('([;,{])((?:' + SHELL_DECLARATIONS.join('|') + '))=', 'g'), '$1const $2=');
+// Reads a `{ … }` object body by brace depth, so minified one-line objects still parse.
+const objectBody = key => {
+  const start = shell.indexOf(key);
+  if (start < 0) return null;
+  let depth = 0, quote = '';
+  for (let i = start + key.length; i < shell.length; i++) {
+    const char = shell[i];
+    if (quote) { if (char === '\\') i++; else if (char === quote) quote = ''; continue; }
+    if (char === "'" || char === '"' || char === '`') { quote = char; continue; }
+    if (char === '{') depth++;
+    else if (char === '}') { if (depth === 0) return shell.slice(start + key.length, i); depth--; }
+  }
+  return null;
+};
 const isNoindex = html => {
   const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
   return /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(head);
@@ -34,9 +45,9 @@ test('language switching preserves the current route when its translation exists
   assert.match(shell, /const buildLocaleTarget=next=>/);
   assert.match(shell, /currentLocale==='en'\?p:p\.replace/);
   assert.match(shell, /fetch\(target,\{method:'GET',cache:'no-store',credentials:'same-origin'\}\)/);
-  assert.match(shell, /response\.body\?\.cancel\(\)/);
-  assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target;return;\}/);
-  assert.match(shell, /return localeHome\[next\]/);
+  assert.match(shell, /response\.body&&response\.body\.cancel\(\)/);
+  assert.match(shell, /if\(response\.ok\)\{[^}]*location\.href=target/);
+  assert.match(shell, /localeHome\[next\]/);
   assert.match(shell, /fc-language-notice/);
 });
 
@@ -44,8 +55,8 @@ test('Explicit language routes remain authoritative; root defaults to saved or b
   assert.match(shell, /const savedUiLocale=/);
   assert.match(shell, /navigator\.languages/);
   assert.match(shell, /const preferredUiLocale=Object\.hasOwn\(supportedUiLocales,savedUiLocale\)\?savedUiLocale:browserUiLocale/);
-  assert.ok(shell.includes("p==='/'?(requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale)"));
-  assert.match(shell, /if\(p==='\/'&&currentLocale!=='en'\)location\.replace\(localeHome\[currentLocale\]/);
+  assert.ok(shell.includes("currentLocale=p==='/'?requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale:"));
+  assert.match(shell, /p==='\/'&&currentLocale!=='en'&&location\.replace\(localeHome\[currentLocale\]/);
   assert.match(shell, /routeLanguageSelect\.value=currentLocale/);
   assert.match(shell, /setItem\('fc-language-source','manual'\)/);
   assert.match(shell, /p\.startsWith\('\/hi\/'\)/);
@@ -97,9 +108,9 @@ test('Japanese and Russian translated routes use hreflang only when their robots
 test('Japanese and Russian calculator routes receive localized shell behavior', () => {
   assert.ok(shell.includes('bn|ta|ja|ru'), 'Japanese and Russian must be recognized as calculator locales');
   const catalogue = require('../config/language-catalogue.json');
-  const match = shell.match(/const localeCodes=(\[[^;]+\]);/);
+  const match = shell.match(/const localeCodes=(\[[^\]]*\])/);
   assert.ok(match, 'Expected the shared-shell locale code list');
-  assert.deepEqual(JSON.parse(match[1]), catalogue.locales.filter(locale => locale.code !== 'en').map(locale => locale.code));
+  assert.deepEqual(JSON.parse(match[1].replace(/'/g, '"')), catalogue.locales.filter(locale => locale.code !== 'en').map(locale => locale.code));
 });
 
 
@@ -107,7 +118,7 @@ test('Partial German, Japanese and Russian editions have explicit navigation fal
   assert.ok(shell.includes("de:['Über uns (Englisch)'"));
   assert.ok(shell.includes("ja:['サイトについて（英語）'"));
   assert.ok(shell.includes("ru:['О проекте (англ.)'"));
-  assert.ok(shell.includes('const footerLabelSet=(footerLabels[currentLocale]||footerLabels.en).slice();'),'Every supported locale must have a safe footer label fallback');
+  assert.ok(shell.includes('const footerLabelSet=(footerLabels[currentLocale]||footerLabels.en).slice()'),'Every supported locale must have a safe footer label fallback');
 });
 
 test('localized basic calculators preserve their translated content and follow the robots indexing policy', () => {
@@ -134,10 +145,10 @@ test('localized basic calculators preserve their translated content and follow t
 
 
 test('All configured locale routes enforce their document language and writing direction', () => {
-  assert.ok(shell.includes("const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim();"));
+  assert.ok(shell.includes("const declaredDocumentLang=(document.documentElement.getAttribute('lang')||'').trim()"));
   assert.ok(shell.includes('document.documentElement.lang=declaredDocumentLang||routeLocale;'));
   assert.ok(shell.includes("document.documentElement.dir=/^(ar|ur|fa|ps|he|sd|arz)$/.test(effectiveLocale)?'rtl':'ltr';"));
-  const routeMatch = shell.match(/const routeLocaleMatch=([^;]+);/);
+  const routeMatch = shell.match(/const routeLocaleMatch=([^,;]+)[,;]/);
   assert.ok(routeMatch, 'Expected route locale detection');
   assert.doesNotMatch(routeMatch[1], /(?:^|\|)uk(?:\||\))/,
     '/uk/ is an English-GB market hub, not a Ukrainian language route');
@@ -146,14 +157,14 @@ test('All configured locale routes enforce their document language and writing d
 
 
 test('language selector lists 50 high-reach languages and only enables configured locales', () => {
-  const block = shell.match(/const localeNames=\{([^}]+)\};/);
+  const block = objectBody('const localeNames={');
   assert.ok(block, 'Expected locale catalogue');
-  const codes = [...block[1].matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
+  const codes = [...block.matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
   assert.equal(codes.length, 50, 'Expected exactly 50 language choices');
   for (const code of ['en','zh','hi','es','ar','fr','bn','pt','id','ur','ru','de','ja','pcm','arz','mr','vi','te','sw','ha','tr','pa','fil','ta','yue','wuu','fa','ko','am','th','jv','it','gu','kn','yo','bho','nl','pl','ml','or','ne','si','uk','uz','ps','so','he','my','ro','sd']) assert.ok(codes.includes(code), 'Missing language code: '+code);
   assert.match(shell, /Object\.hasOwn\(supportedUiLocales,code\)\?'':' disabled'/);
   assert.match(shell, / — Coming soon/);
-  assert.equal((shell.match(/<option value="[a-z]{2,3}"/g)||[]).length >= 50, true, 'Fallback selector should expose the language catalogue');
+  assert.equal((shell.match(/<option value=['"][a-z]{2,3}['"]/g)||[]).length >= 50, true, 'Fallback selector should expose the language catalogue');
 });
 
 
@@ -255,8 +266,8 @@ test('language selector is synchronized with the canonical 50-language catalogue
   assert.deepEqual(enabled.sort(), catalogue.locales.filter(locale => locale.status === 'available').map(locale => locale.code).sort());
   assert.deepEqual(routed.sort(), enabled.sort());
   assert.ok(shell.includes("fetch('/config/language-catalogue.json?v=20261125-1',{cache:'no-store',credentials:'same-origin'})"));
-  assert.ok(shell.includes("option.disabled=locale.status!=='available'"));
-  assert.ok(shell.includes('option.textContent=locale.nativeName'));
+  assert.match(shell, /option\.disabled=\w+\.status!=='available'/);
+  assert.match(shell, /option\.textContent=\w+\.nativeName/);
   const directory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
   assert.equal((directory.match(/class="status-live"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'available').length - 1);
   assert.equal((directory.match(/class="status-configured"/g) || []).length, 1);
