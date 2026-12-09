@@ -219,7 +219,7 @@ test('visual builder supports custom input fields, chained calculations and safe
   {key:'final',label:'Final price',left:'field:vip',operator:'IF_EQ',right:'number:1',thenValue:'step:subtotal',elseValue:'field:price'}
  ];
  const cfg=engine.cleanConfig({mode:'custom',name:'My pricing tool',fields,logic,resultLabel:'Final price'});
- assert.equal(cfg.logic.length,3);
+ assert.equal(cfg.logic.length,3);assert.equal(cfg.fields[0].type,'currency');
  assert.equal(engine.evaluateLogic(cfg.logic,{price:100,rate:.1,vip:1}),90);
  assert.equal(engine.evaluateLogic(cfg.logic,{price:100,rate:.1,vip:0}),100);
  assert.equal(engine.evaluateLogic([{key:'total',label:'Total',left:'field:a',operator:'+',right:'field:b'}],{a:12,b:8}),20);
@@ -234,6 +234,6 @@ test('visual builder UI offers blank creation, field types and calculation opera
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  for(const id of ['add-builder-field','builder-fields','add-builder-step','builder-steps','builder-result-label','builder-currency','create-from-template'])assert.match(html,new RegExp('id="'+id+'"'));
  for(const type of ['number','currency','percentage','select','checkbox'])assert.match(source,new RegExp("value:'"+type+"'"));
- assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);
+ assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);assert.match(source,/Minimum \(optional\)/);assert.match(source,/Maximum \(optional\)/);assert.match(source,/Move input up/);
  assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
 });
