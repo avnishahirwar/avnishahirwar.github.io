@@ -31,4 +31,15 @@ test('share configuration round-trips Unicode names and formulas',()=>{
  const cfg=engine.cleanConfig({name:'मेरा कैलकुलेटर',brand:'मेरी कंपनी',formula:'amount * rate / 100',fields:[{key:'amount',label:'राशि'},{key:'rate',label:'दर'}]});
  assert.deepEqual(engine.decodeConfig(engine.encodeConfig(cfg)),cfg);
 });
-\ntest('supports brand design options and rejects unsafe logo URLs',()=>{\n const cfg=engine.cleanConfig({name:'Styled',brand:'Example Co',logoUrl:'https://example.com/logo.png',color:'#123abc',background:'#ffffff',textColor:'#101010',fontFamily:'Georgia',layout:'compact',buttonLabel:'Get total',formula:'x+1',fields:[{key:'x',label:'Value'}]});\n assert.equal(cfg.fontFamily,'Georgia');assert.equal(cfg.buttonLabel,'Get total');assert.equal(cfg.layout,'compact');\n assert.throws(()=>engine.cleanConfig({logoUrl:'javascript:alert(1)',formula:'x',fields:[{key:'x',label:'X'}]}),/HTTPS/);\n});\n
+
+test('supports brand design options and rejects unsafe logo URLs',()=>{
+ const cfg=engine.cleanConfig({name:'Styled',brand:'Example Co',logoUrl:'https://example.com/logo.png',color:'#123abc',background:'#ffffff',textColor:'#101010',fontFamily:'Georgia',layout:'compact',buttonLabel:'Get total',formula:'x+1',fields:[{key:'x',label:'Value'}]});
+ assert.equal(cfg.fontFamily,'Georgia');assert.equal(cfg.buttonLabel,'Get total');assert.equal(cfg.layout,'compact');
+ assert.throws(()=>engine.cleanConfig({logoUrl:'javascript:alert(1)',formula:'x',fields:[{key:'x',label:'X'}]}),/HTTPS/);
+});
+
+test('supports brand design options and rejects unsafe logo URLs',()=>{
+ const cfg=engine.cleanConfig({name:'Styled',brand:'Example Co',logoUrl:'https://example.com/logo.png',color:'#123abc',background:'#ffffff',textColor:'#101010',fontFamily:'Georgia',layout:'compact',buttonLabel:'Get total',formula:'x+1',fields:[{key:'x',label:'Value'}]});
+ assert.equal(cfg.fontFamily,'Georgia');assert.equal(cfg.buttonLabel,'Get total');assert.equal(cfg.layout,'compact');
+ assert.throws(()=>engine.cleanConfig({logoUrl:'javascript:alert(1)',formula:'x',fields:[{key:'x',label:'X'}]}),/HTTPS/);
+});
