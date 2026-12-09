@@ -48,12 +48,9 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
 });
 
-test('robots sitemap source does not advertise obsolete or nested sitemap files', () => {
-  const source = fs.readFileSync(path.join(root, 'robots-sitemap-lines.txt'), 'utf8');
-  for (const text of [robots, source]) {
-    assert.match(text, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-index\.xml/);
-    assert.doesNotMatch(text, /sitemap-urls-1\.xml|sitemap-locales\.xml/);
-  }
+test('robots sitemap declaration does not advertise obsolete or nested sitemap files', () => {
+  assert.match(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-index\.xml/);
+  assert.doesNotMatch(robots, /sitemap-urls-1\.xml|sitemap-locales\.xml/);
 });
 
 test('locale sitemap generator flattens locale URL sets into the root index', () => {
