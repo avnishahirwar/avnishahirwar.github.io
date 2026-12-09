@@ -195,6 +195,7 @@ test('supports international locale and all runtime-supported currency codes',()
  const numberOnly=engine.cleanConfig({formula:'a+b',fields:[{key:'a',label:'A'},{key:'b',label:'B'}]});assert.equal(numberOnly.currency,'NONE');
  assert.doesNotThrow(()=>new Intl.NumberFormat(cfg.locale,{style:'currency',currency:cfg.currency}).format(1200));
 });
+test('supports optional logo and calculator borders with safe defaults and bounded settings',()=>{const defaults=engine.cleanConfig({formula:'x+1',fields:[{key:'x',label:'X'}]});assert.equal(defaults.logoBorderStyle,'none');assert.equal(defaults.logoBorderWidth,0);assert.equal(defaults.calculatorBorderStyle,'none');const cfg=engine.cleanConfig({logoBorderStyle:'dashed',logoBorderColor:'#123456',logoBorderWidth:7,logoBorderRadius:22,calculatorBorderStyle:'dotted',calculatorBorderColor:'#abcdef',calculatorBorderWidth:5,calculatorBorderRadius:31,formula:'x+1',fields:[{key:'x',label:'X'}]});assert.equal(cfg.logoBorderStyle,'dashed');assert.equal(cfg.logoBorderWidth,7);assert.equal(cfg.logoBorderRadius,22);assert.equal(cfg.calculatorBorderStyle,'dotted');assert.equal(cfg.calculatorBorderWidth,5);assert.equal(cfg.calculatorBorderRadius,31);assert.equal(engine.cleanConfig({logoBorderWidth:999,calculatorBorderRadius:999,formula:'x+1',fields:[{key:'x',label:'X'}]}).logoBorderWidth,12);});
 test('supports logo shapes, size, alignment and secure SVG data',()=>{
  const svg='<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(1)</script><rect width="10" height="10" style="fill:red"/></svg>';
  const safe=engine.sanitizeSvg(svg);
@@ -213,7 +214,7 @@ test('rejects unsafe SVG script and external resource references',()=>{
 });
 test('builder offers logo camera/gallery, editing controls and 50 language options',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
- for(const id of ['logo-file-camera','logo-file-gallery','logo-shape','logo-size','logo-position','logo-transparent','reset-logo','calculator-language','calculator-currency']) assert.match(html,new RegExp('id="'+id+'"'));
+ for(const id of ['logo-file-camera','logo-file-gallery','logo-shape','logo-size','logo-position','logo-transparent','logo-border-style','logo-border-color','logo-border-width','logo-border-radius','calculator-border-style','calculator-border-color','calculator-border-width','calculator-border-radius','reset-logo','calculator-language','calculator-currency']) assert.match(html,new RegExp('id="'+id+'"'));
  assert.match(html,/image\/svg\+xml/);assert.match(html,/capture="environment"/);
  assert.equal((html.match(/<option value="(?:en|zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)">/g)||[]).length,50);
 });
