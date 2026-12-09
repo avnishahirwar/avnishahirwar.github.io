@@ -4834,13 +4834,6 @@
     "description": "Estimate the probability of at least one run of k consecutive heads in n independent tosses."
   },
   {
-    "name": "Coffee Cold Brew Ratio",
-    "url": "/calculators/coffee-cold-brew-ratio-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "cold brew ratio calculator",
-    "description": "Scale coffee and water for cold brew concentrate."
-  },
-  {
     "name": "Cold Brew Ratio",
     "url": "/calculators/cold-brew-ratio-calculator.html",
     "category": "FOOD",
@@ -5650,13 +5643,6 @@
     "category": "Finance",
     "keywords": "cpi inflation adjustment calculator",
     "description": "Restate an old money amount in today rupees using CPI."
-  },
-  {
-    "name": "Cost Per Thousand Impressions",
-    "url": "/calculators/cost-per-thousand-impressions-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "cpm calculator",
-    "description": "Compute cost per thousand ad impressions and budget needs."
   },
   {
     "name": "CPM Calculator",
@@ -6722,13 +6708,6 @@
     "description": "Calculate Debt to Income Ratio Calculator with a transparent formula and worked example."
   },
   {
-    "name": "Debt to Income Calculator",
-    "url": "/calculators/debt-to-income.html",
-    "category": "Finance",
-    "keywords": "debt to income ratio calculator",
-    "description": "DTI share of income swallowed by monthly EMIs."
-  },
-  {
     "name": "Debt-to-Capital Ratio Calculator",
     "url": "/calculators/debt-to-capital-ratio-calculator.html",
     "category": "Finance",
@@ -7631,13 +7610,6 @@
     "description": "Estimate daily dog food grams from weight and activity."
   },
   {
-    "name": "Dog Food Portion — Dog Food Portion page — dog food portion",
-    "url": "/calculators/dog-food-portion.html",
-    "category": "Pets",
-    "keywords": "dog food portion calculator",
-    "description": "Daily grammes of kibble from weight and activity."
-  },
-  {
     "name": "Dog Harness Size Calculator",
     "url": "/calculators/dog-harness-size-calculator.html",
     "category": "BIOLOGY",
@@ -8133,13 +8105,6 @@
     "category": "FINANCE",
     "keywords": "early loan payoff calculator",
     "description": "Open the Early Loan Payoff — Early Loan Payoff page — early loan payoff calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Early Loan Payoff — Early Loan Payoff page — early loan payoff",
-    "url": "/calculators/early-loan-payoff.html",
-    "category": "Finance",
-    "keywords": "early loan payoff calculator",
-    "description": "EMI you need to finish a loan years earlier."
   },
   {
     "name": "Early Retirement Calculator",
@@ -8946,13 +8911,6 @@
     "description": "Calculate Estimated Average Glucose Calculator with a stated formula, sample and limitations."
   },
   {
-    "name": "Glucose Average Estimated",
-    "url": "/calculators/glucose-average-estimated.html",
-    "category": "Health",
-    "keywords": "estimated average glucose calculator",
-    "description": "Convert HbA1c to average blood glucose."
-  },
-  {
     "name": "Estimated One-Rep Max Calculator",
     "url": "/calculators/estimated-one-rep-max-calculator.html",
     "category": "Exercise & Fitness",
@@ -9063,13 +9021,6 @@
     "category": "Exercise & Fitness",
     "keywords": "exercise calorie burn MET energy workout",
     "description": "Estimate exercise energy expenditure using a MET-based formula."
-  },
-  {
-    "name": "Exercise Calorie Burn — Exercise Calorie Burn page — exercise calorie burn",
-    "url": "/calculators/exercise-calorie-burn.html",
-    "category": "Health",
-    "keywords": "exercise calorie burn calculator",
-    "description": "Calories burned per session by MET value."
   },
   {
     "name": "Exhaust Diameter Calculator",
@@ -10128,13 +10079,6 @@
     "description": "Derive a sustainable freelance hourly rate from your target income."
   },
   {
-    "name": "Freelance Hourly Rate — Freelance Hourly Rate page — freelance hourly rate",
-    "url": "/calculators/freelance-hourly-rate.html",
-    "category": "Business",
-    "keywords": "freelance hourly rate calculator",
-    "description": "Hourly rate that hits your target income."
-  },
-  {
     "name": "Freelance Invoice GST Calculator",
     "url": "/calculators/freelance-invoice-gst.html",
     "category": "Tax & Compliance",
@@ -10210,13 +10154,6 @@
     "category": "PHYSICS",
     "keywords": "frequency calculator",
     "description": "Open the Frequency page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Frequency Converter — Frequency Converter page",
-    "url": "/calculators/frequency-converter.html",
-    "category": "PHYSICS",
-    "keywords": "frequency converter",
-    "description": "Open the Frequency Converter — Frequency Converter page page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Frequency Distribution Calculator",
@@ -10741,13 +10678,6 @@
     "category": "PHYSICS",
     "keywords": "gear ratio speed calculator",
     "description": "Open the Gear Ratio Speed — Gear Ratio Speed page — gear ratio speed calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Gear Ratio Speed — Gear Ratio Speed page — gear ratio speed",
-    "url": "/calculators/gear-ratio-speed.html",
-    "category": "Tools",
-    "keywords": "gear ratio speed calculator",
-    "description": "Output RPM from input and gear ratio."
   },
   {
     "name": "Gematria Calculator",
@@ -11394,13 +11324,6 @@
     "description": "Open the Gross Rent Multiplier — Gross Rent Multiplier page — gross rent multiplier calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Gross Rent Multiplier — Gross Rent Multiplier page — gross rent multiplier",
-    "url": "/calculators/gross-rent-multiplier.html",
-    "category": "Finance",
-    "keywords": "gross rent multiplier calculator",
-    "description": "GRM to compare rental properties."
-  },
-  {
     "name": "Gross to Net Calculator",
     "url": "/calculators/gross-to-net-calculator.html",
     "category": "Finance",
@@ -11510,13 +11433,6 @@
     "category": "OTHER",
     "keywords": "guitar string tension calculator",
     "description": "Open the Guitar String Tension — Guitar String Tension page — guitar string tension calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Guitar String Tension — Guitar String Tension page — guitar string tension",
-    "url": "/calculators/guitar-string-tension.html",
-    "category": "Everyday Life",
-    "keywords": "guitar string tension calculator",
-    "description": "Tension in newtons from scale, pitch and gauge."
   },
   {
     "name": "Gun Safe Cubic Feet Calculator",
@@ -13246,13 +13162,6 @@
     "category": "Finance & Investment",
     "keywords": "internal rate of return (irr) calculator finance & investment estimate the annual return that makes a three-year investment cash-flow stream break even in present-value terms.",
     "description": "Estimate the annual return that makes a three-year investment cash-flow stream break even in present-value terms."
-  },
-  {
-    "name": "Internal Rate of Return IRR Calculator",
-    "url": "/calculators/internal-rate-of-return-irr-calculator.html",
-    "category": "Finance",
-    "keywords": "internal rate of return (irr) calculator",
-    "description": "Calculate Internal Rate of Return (IRR) Calculator with a transparent formula and worked example."
   },
   {
     "name": "Internal Resistance Calculator",
@@ -15005,13 +14914,6 @@
     "description": "Calculate a protected clear-space boundary around a logo from its displayed size and margin rule."
   },
   {
-    "name": "Long Addition",
-    "url": "/calculators/long-addition-calculator.html",
-    "category": "MATH",
-    "keywords": "long addition calculator",
-    "description": "Open the Long Addition page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Long Division Calculator",
     "url": "/calculators/long-division-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -15850,13 +15752,6 @@
     "category": "CONVERSION",
     "keywords": "measurement converter",
     "description": "Open the Measurement Converter page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Meat Cooking Resting",
-    "url": "/calculators/meat-cooking-resting-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "meat cooking resting calculator",
-    "description": "Free meat cooking resting calculator with formula, worked example and instant in-browser results."
   },
   {
     "name": "Meat Footprint Calculator",
@@ -18267,13 +18162,6 @@
     "description": "Open the Orthocenter Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Oscar Marathon",
-    "url": "/calculators/oscar-marathon-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "oscar marathon calculator",
-    "description": "Open the Oscar Marathon page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Osmotic Pressure Calculator",
     "url": "/calculators/osmotic-pressure-calculator.html",
     "category": "Biology & Chemistry",
@@ -18356,13 +18244,6 @@
     "category": "Tax, Salary & Payroll",
     "keywords": "overtime pay calculator estimate gross pay from regular and overtime hours.",
     "description": "Estimate gross pay from regular and overtime hours."
-  },
-  {
-    "name": "Overtime Pay Hourly",
-    "url": "/calculators/overtime-pay-hourly.html",
-    "category": "Finance",
-    "keywords": "overtime pay hourly calculator",
-    "description": "Free Overtime Pay Hourly with formula, worked example and instant in-browser results."
   },
   {
     "name": "Overtime Paycheck Calculator",
@@ -19386,13 +19267,6 @@
     "description": "Open the Phillips Curve Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Photo Frame Wall Spacing",
-    "url": "/calculators/photo-frame-wall-spacing.html",
-    "category": "Everyday Life",
-    "keywords": "photo frame wall spacing calculator",
-    "description": "Free Photo Frame Wall Spacing with formula, worked example and instant in-browser results."
-  },
-  {
     "name": "Photo Print Size Calculator",
     "url": "/calculators/photo-print-size-calculator.html",
     "category": "Everyday Life",
@@ -19741,13 +19615,6 @@
     "category": "Everyday Life",
     "keywords": "playlist length calculator",
     "description": "Free playlist length calculator with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Playlist Length Minutes",
-    "url": "/calculators/playlist-length-minutes.html",
-    "category": "Travel",
-    "keywords": "playlist length minutes calculator",
-    "description": "Free Playlist Length Minutes with formula, worked example and instant in-browser results."
   },
   {
     "name": "Pleated Skirt Calculator",
@@ -21030,13 +20897,6 @@
     "description": "Open the Psi page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "PSI Converter",
-    "url": "/calculators/psi-converter.html",
-    "category": "CONVERSION",
-    "keywords": "psi converter",
-    "description": "Open the PSI Converter page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "psi to atm Conversion",
     "url": "/calculators/psi-to-atm-conversion.html",
     "category": "CONVERSION",
@@ -22043,13 +21903,6 @@
     "category": "Health",
     "keywords": "reading glasses strength calculator",
     "description": "Free Reading Glasses Strength with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Literacy Reading Speed",
-    "url": "/calculators/literacy-reading-speed.html",
-    "category": "Education",
-    "keywords": "reading speed calculator",
-    "description": "Free Reading Speed with formula, worked example and instant in-browser results."
   },
   {
     "name": "Reading Speed",
@@ -24257,13 +24110,6 @@
     "description": "Free sleep cycle wake time calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Insomnia Sleep Debt",
-    "url": "/calculators/insomnia-sleep-debt.html",
-    "category": "Health",
-    "keywords": "sleep debt calculator",
-    "description": "Hours of sleep debt across tracked nights."
-  },
-  {
     "name": "Sleep Debt",
     "url": "/calculators/sleep-debt-calculator.html",
     "category": "Health, Fitness & Family",
@@ -24775,13 +24621,6 @@
     "description": "Open the Spring Rate page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Spring Rate Converter — Spring Rate Converter page",
-    "url": "/calculators/spring-rate-converter.html",
-    "category": "PHYSICS",
-    "keywords": "spring rate converter",
-    "description": "Open the Spring Rate Converter — Spring Rate Converter page page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Square Area Calculator",
     "url": "/calculators/square-area-calculator.html",
     "category": "Geometry, Measurement & Construction",
@@ -24859,13 +24698,6 @@
     "description": "Convert square kilometres into acres and square metres."
   },
   {
-    "name": "Square Kilometers to Acres Conversion Guide",
-    "url": "/calculators/square-kilometers-to-acres-conversion.html",
-    "category": "Calculator",
-    "keywords": "square kilometers to acres conversion",
-    "description": "Convert between square kilometers and acres with this simple area conversion tool. Enter a value in either unit to get the equivalent area."
-  },
-  {
     "name": "Square Meter Converter",
     "url": "/calculators/square-meter-converter.html",
     "category": "Conversion",
@@ -24920,13 +24752,6 @@
     "category": "CONSTRUCTION",
     "keywords": "square yard calculator",
     "description": "Open the Square Yard page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Square Yard Converter — Square Yard Converter page",
-    "url": "/calculators/square-yard-converter.html",
-    "category": "CONVERSION",
-    "keywords": "square yard converter",
-    "description": "Open the Square Yard Converter — Square Yard Converter page page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Square Yards Calculator",
@@ -26322,13 +26147,6 @@
     "description": "Convert torr into standard atmospheres and pascals."
   },
   {
-    "name": "Torr to atm Conversion Guide",
-    "url": "/calculators/torr-to-atm-conversion.html",
-    "category": "Calculator",
-    "keywords": "torr to atm conversion",
-    "description": "Check Torr to atm conversion to swiftly convert pressure from torrs to atms or from atms to torrs. You can also use it to convert from mmHg to atm, atm to"
-  },
-  {
     "name": "Torsional Constant Calculator",
     "url": "/calculators/torsional-constant-calculator.html",
     "category": "PHYSICS",
@@ -26929,13 +26747,6 @@
     "category": "Everyday Life",
     "keywords": "typing speed words calculator",
     "description": "Free typing speed words calculator with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Keystroke Writing Speed",
-    "url": "/calculators/keystroke-writing-speed.html",
-    "category": "Education",
-    "keywords": "typing speed wpm calculator",
-    "description": "Free Typing Speed WPM with formula, worked example and instant in-browser results."
   },
   {
     "name": "Typography Scale Calculator",
@@ -27755,13 +27566,6 @@
     "category": "PHYSICS",
     "keywords": "watt calculator",
     "description": "Open the Watt page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Watt Converter — Watt Converter page",
-    "url": "/calculators/watt-converter.html",
-    "category": "PHYSICS",
-    "keywords": "watt converter",
-    "description": "Open the Watt Converter — Watt Converter page page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Wattage to Amperage Calculator",
