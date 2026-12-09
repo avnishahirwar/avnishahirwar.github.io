@@ -37,20 +37,37 @@
 <div class="studio-pills"><span>Free to create</span><span>No coding required</span><span>Powered by Friendly Calculator</span></div>
 </section>
 <section class="studio-mode-chooser" aria-label="Choose how to create your calculator">
-<button id="mode-existing" class="studio-mode-choice is-active" type="button" aria-pressed="true"><strong>Choose existing calculator</strong><span>Use a calculator already on Friendly Calculator</span></button>
-<button id="mode-new" class="studio-mode-choice" type="button" aria-pressed="false"><strong>New calculator बनाएं</strong><span>Build a calculator with your own inputs and logic</span></button>
+<button id="mode-existing" class="studio-mode-choice is-active" type="button" aria-pressed="true"><strong>Use an existing calculator</strong><span>Use a calculator already on Friendly Calculator</span></button>
+<button id="mode-new" class="studio-mode-choice" type="button" aria-pressed="false"><strong>Create a new calculator</strong><span>Build a calculator with your own inputs and logic</span></button>
 </section>
 <section id="new-calculator-panel" class="studio-panel studio-new-calculator" aria-labelledby="new-calculator-heading" hidden>
-<div class="studio-panel-heading"><div><p class="studio-step">VISUAL NO-CODE BUILDER</p><h2 id="new-calculator-heading">Create your own calculator</h2></div><span class="studio-free">FREE</span></div>
-<p class="studio-help">Start with your own inputs and calculation steps. No programming or formula writing required. Add fields first, then connect them with visual operations.</p>
+<div class="studio-panel-heading"><div><p class="studio-step">CREATE IN SIMPLE STEPS</p><h2 id="new-calculator-heading">What do you want to calculate?</h2></div><span class="studio-free">FREE</span></div>
+<p class="studio-help">Choose a ready-made starting point. We’ll set up the calculation for you—you only need to change the questions and calculator name.</p>
+<div id="guided-template-grid" class="guided-template-grid" aria-label="Calculator starting points">
+<button class="guided-template-card" type="button" data-template="profit"><span class="guided-template-icon">📈</span><strong>Profit & margin</strong><small>Cost, selling price and profit</small></button>
+<button class="guided-template-card" type="button" data-template="gst"><span class="guided-template-icon">🧾</span><strong>GST amount</strong><small>Calculate tax on a price</small></button>
+<button class="guided-template-card" type="button" data-template="discount"><span class="guided-template-icon">🏷️</span><strong>Discount price</strong><small>Find the final price after discount</small></button>
+<button class="guided-template-card" type="button" data-template="quotation"><span class="guided-template-icon">🧮</span><strong>Quotation total</strong><small>Quantity × rate plus extra charges</small></button>
+<button class="guided-template-card" type="button" data-template="marks"><span class="guided-template-icon">🎓</span><strong>Marks percentage</strong><small>Marks obtained out of total</small></button>
+<button class="guided-template-card" type="button" data-template="emi"><span class="guided-template-icon">🏦</span><strong>Monthly EMI</strong><small>Loan amount, rate and duration</small></button>
+<button class="guided-template-card" type="button" data-template="area"><span class="guided-template-icon">📐</span><strong>Area calculator</strong><small>Length × width</small></button>
+<button class="guided-template-card" type="button" data-template="blank"><span class="guided-template-icon">✨</span><strong>Start from blank</strong><small>Build your own calculation</small></button>
+</div>
+<div id="guided-edit-panel" class="guided-edit-panel" hidden>
+<div class="guided-edit-heading"><div><p class="studio-step">YOUR CALCULATOR</p><h3 id="guided-selected-title">Custom calculator</h3><p id="guided-selected-help">Change the details below. Preview updates as you edit.</p></div><button id="guided-back" class="studio-button studio-button-light" type="button">Change type</button></div>
 <label for="new-calculator-name">Calculator name</label><input id="new-calculator-name" maxlength="80" placeholder="e.g. My Business Calculator">
-<label for="new-calculator-description">Short description (optional)</label><input id="new-calculator-description" maxlength="180" placeholder="What this calculator is used for">
-<div class="studio-builder-section"><div class="studio-builder-heading"><div><h3>1. Your input fields</h3><p>What information should people enter?</p></div><button id="add-builder-field" class="studio-button studio-button-light" type="button">+ Add field</button></div><div id="builder-fields" class="studio-builder-list"><p class="studio-note">No input fields yet. Add the first field to begin.</p></div></div>
-<div class="studio-builder-section"><div class="studio-builder-heading"><div><h3>2. Calculation steps</h3><p>Connect inputs and earlier results to create your own logic.</p></div><button id="add-builder-step" class="studio-button studio-button-light" type="button" disabled>+ Add step</button></div><div id="builder-steps" class="studio-builder-list"><p class="studio-note">Add at least one input field before adding a calculation.</p></div></div>
-<div class="studio-builder-section"><label for="builder-result-label">Final result label</label><input id="builder-result-label" maxlength="60" value="Your result"><label for="builder-currency">Result currency</label><select id="builder-currency"><option value="NONE">No currency — Number only</option><option value="INR">₹ INR — Indian Rupee</option><option value="USD">$ USD — US Dollar</option><option value="EUR">€ EUR — Euro</option><option value="GBP">£ GBP — British Pound</option><option value="AED">د.إ AED — UAE Dirham</option></select></div>
-<div class="studio-mode-actions"><button id="create-from-template" class="studio-button" type="button" disabled>Create calculator &amp; preview</button></div>
-<div id="new-calculator-status" class="studio-status" role="status" aria-live="polite">Add input fields and at least one calculation step.</div>
-<p class="studio-note">Ready-made templates can be added as optional starting points later. Your own blank calculator and custom logic are the main builder experience.</p>
+<label for="new-calculator-description">Short description (optional)</label><input id="new-calculator-description" maxlength="180" placeholder="What is this calculator used for?">
+<div class="guided-fields-heading"><strong>What should people enter?</strong><span>Change the question names</span></div>
+<div id="guided-fields" class="guided-fields"></div>
+<label for="builder-result-label">Result name</label><input id="builder-result-label" maxlength="60" value="Your result">
+<label for="builder-currency">Result currency</label><select id="builder-currency"><option value="NONE">No currency — Number only</option><option value="INR">₹ INR — Indian Rupee</option><option value="USD">$ USD — US Dollar</option><option value="EUR">€ EUR — Euro</option><option value="GBP">£ GBP — British Pound</option><option value="AED">د.إ AED — UAE Dirham</option></select>
+<div class="studio-mode-actions"><button id="create-from-template" class="studio-button" type="button" disabled>Open live preview</button></div>
+<p id="new-calculator-status" class="studio-status" role="status" aria-live="polite">Choose a starting point to continue.</p>
+</div>
+<details class="studio-advanced-builder"><summary>Advanced: build a calculation from scratch</summary><p class="studio-help">Only use this if you want to define every input and calculation step yourself.</p>
+<div class="studio-builder-section"><div class="studio-builder-heading"><div><h3>Input fields</h3><p>What information should people enter?</p></div><button id="add-builder-field" class="studio-button studio-button-light" type="button">+ Add field</button></div><div id="builder-fields" class="studio-builder-list"><p class="studio-note">No input fields yet. Add the first field to begin.</p></div></div>
+<div class="studio-builder-section"><div class="studio-builder-heading"><div><h3>Calculation steps</h3><p>Connect inputs and earlier results with visual operations.</p></div><button id="add-builder-step" class="studio-button studio-button-light" type="button" disabled>+ Add step</button></div><div id="builder-steps" class="studio-builder-list"><p class="studio-note">Add at least one input field before adding a calculation.</p></div></div>
+</details>
 </section>
 <section class="studio-panel studio-library" id="existing-calculator-panel" aria-labelledby="catalog-heading">
 <div class="studio-panel-heading"><div><p class="studio-step">START WITH A PUBLISHED TOOL</p><h2 id="catalog-heading">Explore the calculator library</h2></div><span class="studio-free">FULL CATALOGUE</span></div>
