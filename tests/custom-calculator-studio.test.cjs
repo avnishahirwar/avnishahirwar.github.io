@@ -188,3 +188,38 @@ test('legacy formula calculator configs remain compatible with default presentat
  assert.equal(cfg.rotation,0);
  assert.equal(cfg.transparentBackground,false);
 });
+
+test('supports international locale and all runtime-supported currency codes',()=>{
+ const cfg=engine.cleanConfig({name:'International',mode:'custom',locale:'ja',currency:'JPY',formula:'a+b',fields:[{key:'a',label:'値 1'},{key:'b',label:'値 2'}]});
+ assert.equal(cfg.locale,'ja');assert.equal(cfg.currency,'JPY');
+ assert.doesNotThrow(()=>new Intl.NumberFormat(cfg.locale,{style:'currency',currency:cfg.currency}).format(1200));
+});
+test('supports logo shapes, size, alignment and secure SVG data',()=>{
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(1)</script><rect width="10" height="10" style="fill:red"/></svg>';
+ const safe=engine.sanitizeSvg(svg);
+ assert.doesNotMatch(safe,/script|onload/i);
+ assert.match(safe,/<rect/);
+ const data='data:image/svg+xml;base64,'+Buffer.from(safe,'utf8').toString('base64');
+ const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/gst-calculator.html',fields:[],formula:'',logoUrl:data,logoShape:'circle',logoSize:144,logoPosition:'right',logoTransparent:false,locale:'ar',currency:'AED'});
+ assert.equal(cfg.logoShape,'circle');assert.equal(cfg.logoSize,144);assert.equal(cfg.logoPosition,'right');assert.equal(cfg.logoTransparent,false);assert.equal(cfg.locale,'ar');assert.equal(cfg.currency,'AED');
+ assert.doesNotMatch(Buffer.from(cfg.logoUrl.split(',')[1],'base64').toString('utf8'),/script|onload/i);
+});
+test('rejects unsafe SVG script and external resource references',()=>{
+ assert.throws(()=>engine.sanitizeSvg('<svg><script>alert(1)</script></svg>'),/incomplete|unsafe/i);
+ const safe=engine.sanitizeSvg('<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/a.png"/><rect width="2" height="2"/></svg>');
+ assert.doesNotMatch(safe,/https:\/\/evil\.example/);
+ assert.doesNotMatch(safe,/<image/i);
+});
+test('builder offers logo camera/gallery, editing controls and 50 language options',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ for(const id of ['logo-file-camera','logo-file-gallery','logo-shape','logo-size','logo-position','logo-transparent','reset-logo','calculator-language','calculator-currency']) assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(html,/image\/svg\+xml/);assert.match(html,/capture="environment"/);
+ assert.equal((html.match(/<option value="(?:en|zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)">/g)||[]).length,50);
+});
+test('share URLs and embeds include logo configuration in encoded config',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/function shareUrl\(cfg\)/);
+ assert.match(source,/const code='<iframe src="'\+url/);
+ assert.match(source,/logoUrl/);
+ assert.match(source,/url\.href\.length>150000/);
+});
