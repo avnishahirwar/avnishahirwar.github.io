@@ -66,8 +66,7 @@ const fillAndSubmit = async (first, second) => {
     if (!form) throw new Error('Calculator form is missing.');
     const inputs = [...form.querySelectorAll('input[type="number"]')];
     if (inputs.length < 2) throw new Error('Expected two numeric calculator inputs.');
-    inputs[0].value = ${JSON.stringify(String(first))};
-    inputs[1].value = ${JSON.stringify(String(second))};
+    inputs.forEach((input, index) => { input.value = index === 0 ? ${JSON.stringify(String(first))} : index === 1 ? ${JSON.stringify(String(second))} : '1'; });
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     return true;
   })()`);
