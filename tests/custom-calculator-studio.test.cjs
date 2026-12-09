@@ -210,26 +210,30 @@ test('share URLs and embeds include logo configuration in encoded config',()=>{
  assert.match(source,/url\.href\.length>150000/);
 });
 
-test('guided new calculator flow is available without exposing formula or field editors',()=>{
+
+test('visual builder supports custom input fields, chained calculations and safe conditions',()=>{
+ const fields=[{key:'price',label:'Price',type:'currency'},{key:'rate',label:'Discount',type:'percentage'},{key:'vip',label:'VIP',type:'checkbox'}];
+ const logic=[
+  {key:'discount',label:'Discount amount',left:'field:price',operator:'*',right:'field:rate'},
+  {key:'subtotal',label:'Price after discount',left:'field:price',operator:'-',right:'step:discount'},
+  {key:'final',label:'Final price',left:'field:vip',operator:'IF_EQ',right:'number:1',thenValue:'step:subtotal',elseValue:'field:price'}
+ ];
+ const cfg=engine.cleanConfig({mode:'custom',name:'My pricing tool',fields,logic,resultLabel:'Final price'});
+ assert.equal(cfg.logic.length,3);
+ assert.equal(engine.evaluateLogic(cfg.logic,{price:100,rate:.1,vip:1}),90);
+ assert.equal(engine.evaluateLogic(cfg.logic,{price:100,rate:.1,vip:0}),100);
+ assert.equal(engine.evaluateLogic([{key:'total',label:'Total',left:'field:a',operator:'+',right:'field:b'}],{a:12,b:8}),20);
+});
+test('visual logic rejects forward references, duplicate outputs and divide-by-zero',()=>{
+ assert.throws(()=>engine.validateLogic([{key:'a',label:'A',left:'step:b',operator:'+',right:'number:1'},{key:'b',label:'B',left:'field:x',operator:'+',right:'number:1'}],[{key:'x'}]),/earlier/);
+ assert.throws(()=>engine.validateLogic([{key:'a',label:'A',left:'field:x',operator:'+',right:'number:1'},{key:'a',label:'Again',left:'field:x',operator:'+',right:'number:2'}],[{key:'x'}]),/unique/);
+ assert.throws(()=>engine.evaluateLogic([{key:'a',label:'A',left:'field:x',operator:'/',right:'field:y'}],{x:2,y:0}),/divide by zero/);
+});
+test('visual builder UI offers blank creation, field types and calculation operations without formula entry',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
- for(const id of ['mode-existing','mode-new','new-calculator-panel','new-calculator-template','new-calculator-name','new-calculator-description','create-from-template','existing-calculator-panel'])assert.match(html,new RegExp('id="'+id+'"'));
- assert.match(html,/Choose existing calculator/);assert.match(html,/New calculator/);
- assert.doesNotMatch(html,/id="calc-formula"|id="field-list"|id="add-field"/);
- assert.match(source,/NEW_CALCULATOR_TEMPLATES/);assert.match(source,/initNewCalculatorFlow/);
- assert.match(source,/templateId/);assert.match(source,/activeNewConfig/);
-});
-test('guided templates automatically define valid calculation inputs and formulas',()=>{
- const templates=engine.newCalculatorTemplates;
- assert.ok(templates.length>=20);
- for(const item of templates){
-  assert.ok(item.id&&item.name&&item.category);
-  assert.ok(item.fields.length>=1&&item.fields.length<=12);
-  const sample=Object.fromEntries(item.fields.map(field=>[field.key,2]));
-  if(item.id==='break-even')sample.variableCost=1;
-  assert.doesNotThrow(()=>engine.parseFormula(item.formula,sample,true),item.id);
-  const cfg=engine.cleanConfig({mode:'custom',templateId:item.id,name:item.name,formula:item.formula,fields:item.fields,resultLabel:item.resultLabel,currency:item.currency});
-  assert.equal(cfg.templateId,item.id);
-  assert.equal(cfg.fields.length,item.fields.length);
- }
+ for(const id of ['add-builder-field','builder-fields','add-builder-step','builder-steps','builder-result-label','builder-currency','create-from-template'])assert.match(html,new RegExp('id="'+id+'"'));
+ for(const type of ['number','currency','percentage','select','checkbox'])assert.match(source,new RegExp("value:'"+type+"'"));
+ assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);
+ assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
 });
