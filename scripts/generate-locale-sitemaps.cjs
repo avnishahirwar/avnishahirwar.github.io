@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Additive locale sitemap index. The existing sitemap.xml is intentionally
-// preserved and remains available as the original all-pages sitemap.
+// Generate the master sitemap.xml index and keep sitemap-index.xml as a compatibility alias.
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -124,9 +123,9 @@ function localeFor(file) {
 function topLevelSitemapFiles(localeSitemapFiles) {
   const hasRecentNews = require('./generate-news-sitemap.cjs').buildNewsSitemap({ root: ROOT }).entries.length > 0;
   return [
-    'sitemap.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
+    'sitemap-en.xml', 'sitemap-uk-us.xml', 'sitemap-architecture.xml',
     ...(hasRecentNews ? ['sitemap-news.xml'] : []),
-    'sitemap-newsroom.xml', ADDITIONS_SITEMAP, ...localeSitemapFiles
+    'sitemap-newsroom.xml', ADDITIONS_SITEMAP, 'sitemap-daily.xml', ...localeSitemapFiles
   ];
 }
 
@@ -180,7 +179,7 @@ function build() {
   // locale index for existing submissions, but list its URL-set children
   // directly in the root index.
   const localeSitemapFiles = [...outputs.keys()]
-    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file))
+    .filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml')
     .sort();
   const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
@@ -196,8 +195,8 @@ function main() {
         throw new Error('Invalid sitemap XML: ' + name);
       }
     }
-    const topIndex = outputs.get('sitemap-index.xml');
-    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file)).sort();
+    const topIndex = outputs.get('sitemap.xml');\n    if (outputs.get('sitemap-index.xml') !== topIndex) throw new Error('Compatibility sitemap-index.xml must match master sitemap.xml.');
+    const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml').sort();
     const expectedTopLevelFiles = topLevelSitemapFiles(localeFiles);
     if (topIndex.includes(ORIGIN + '/sitemap-locales.xml')) {
       throw new Error('Top-level sitemap index must not reference a nested sitemap index.');
@@ -216,7 +215,7 @@ function main() {
     return;
   }
   for (const [name, xml] of outputs) fs.writeFileSync(path.join(ROOT, name), xml);
-  console.log('Generated ' + outputs.size + ' additive locale sitemap files; existing sitemap.xml was not modified.');
+  console.log('Generated ' + outputs.size + ' sitemap files, including the master sitemap.xml index and compatibility sitemap-index.xml.');
 }
 
 main();
