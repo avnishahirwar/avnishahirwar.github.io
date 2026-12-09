@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Friendly Calculator Studio","url":"https://friendlycalculator.in/custom-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site-shell.css">
-<link rel="stylesheet" href="/assets/custom-calculator-studio.css">
+<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261209-cloud-v1">
 <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
 </head>
 <body>
@@ -74,7 +74,24 @@
 </div>
 <div class="studio-panel studio-actions">
 <p class="studio-step">STEP 4 · SAVE &amp; SHARE</p><h2>Publish your calculator</h2>
-<p class="studio-help">Save a draft in this browser, or create a portable share link. Anyone with the link can open the calculator. No account or payment is required.</p>
+<p class="studio-help">Create or sign in to your free Friendly Calculator account to keep private cloud saves and access them from another device. Existing calculator account credentials also work here.</p>
+<div class="studio-cloud-panel">
+<div class="studio-cloud-heading"><h3>Free cloud account</h3><span class="studio-free">PRIVATE SAVES</span></div>
+<div id="cloud-auth-panel">
+<label for="cloud-email">Email address</label><input id="cloud-email" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com">
+<label for="cloud-password">Password</label><input id="cloud-password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="At least 8 characters">
+<div class="studio-cloud-buttons"><button id="cloud-signin" class="studio-button" type="button">Sign in</button><button id="cloud-signup" class="studio-button studio-button-light" type="button">Create free account</button></div>
+<div id="cloud-auth-status" class="studio-status" role="status" aria-live="polite"></div>
+</div>
+<div id="cloud-account-panel" hidden>
+<p id="cloud-account-label" class="studio-cloud-account-label"></p>
+<div class="studio-cloud-buttons"><button id="cloud-save" class="studio-button" type="button">Save new to cloud</button><button id="cloud-update" class="studio-button studio-button-light" type="button">Update selected</button></div>
+<label for="cloud-saved-calculators">Your cloud calculators</label>
+<div class="studio-saved-row"><select id="cloud-saved-calculators"><option value="">Choose a cloud-saved calculator</option></select><button id="cloud-load" class="studio-button studio-button-light" type="button">Load</button><button id="cloud-delete" class="studio-button studio-button-light" type="button">Delete</button></div>
+<button id="cloud-signout" class="studio-button studio-button-light studio-cloud-signout" type="button">Sign out</button>
+<div id="cloud-status" class="studio-status" role="status" aria-live="polite"></div>
+</div>
+</div>
 <div class="studio-action-grid">
 <button id="save-calculator" class="studio-button" type="button">Save in this browser</button>
 <button id="share-calculator" class="studio-button studio-button-light" type="button">Copy share link</button>
@@ -85,7 +102,7 @@
 <label for="import-file" class="studio-file-label">Import a calculator JSON file</label><input id="import-file" type="file" accept="application/json,.json">
 <div id="studio-message" class="studio-status" role="status" aria-live="polite">Your calculator is processed in your browser.</div>
 </div>
-<div class="studio-note"><strong>How saving works:</strong> Drafts stay in this browser. Share links and embed codes carry the calculator settings in the URL, so no external paid service is needed. Do not put confidential information in a share link. Permanent cloud accounts and cross-device syncing are not part of this first release.</div>
+<div class="studio-note"><strong>How saving works:</strong> Local drafts stay in this browser. Signed-in users can also save private calculator configurations to their Friendly Calculator account and load them on another device. Share links and embed codes carry settings in the URL; do not put confidential information in a share link.</div>
 </section>
 </div>
 <section class="studio-panel studio-faq">
@@ -98,10 +115,10 @@
 <h2>Frequently asked questions</h2>
 <details><summary>Is the custom calculator builder really free?</summary><p>Yes. Creating, testing, saving drafts in your browser, exporting JSON, sharing links and embedding are free in this version.</p></details>
 <details><summary>Will my calculator work on my website?</summary><p>Yes. Copy the generated iframe code and paste it into a page where your website platform allows embedded content.</p></details>
-<details><summary>Where is my calculator data stored?</summary><p>Drafts are stored in your browser. Shared calculator settings are included in the share URL and are processed by Friendly Calculator's pages. This version does not provide cloud accounts or server-side saved galleries.</p></details>
+<details><summary>Where is my calculator data stored?</summary><p>Local drafts stay in your browser. Signed-in users can save private calculator configurations to their account and access them on other devices. Shared calculator settings are included in the share URL.</p></details>
 </section>
 </main>
 <footer class="site-footer"><div class="site-footer-inner"><div><strong>FRIENDLY CALCULATOR</strong><br><small>Free tools for everyone.</small></div><nav class="site-footer-links"><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
 <script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
-<script src="/assets/custom-calculator-studio.js?v=20261209-studio-v1" defer></script>
+<script src="/assets/custom-calculator-studio.js?v=20261209-cloud-v1" defer></script>
 </body></html>

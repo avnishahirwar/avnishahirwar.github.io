@@ -79,3 +79,16 @@ test('supports prototype-like formula keys without inherited object collisions',
  const cfg=engine.cleanConfig({name:'Safe keys',formula:'__proto__ + constructor',fields:[{key:'__proto__',label:'Prototype value'},{key:'constructor',label:'Constructor value'}]});
  assert.equal(engine.parseFormula(cfg.formula,Object.fromEntries([['__proto__',4],['constructor',6]])),10);
 });
+
+test('cloud saves use authenticated Supabase storage and account controls',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ const migration=require('node:fs').readFileSync(require('node:path').join(__dirname,'../supabase/migrations/20261209161753_custom_calculator_cloud_saves.sql'),'utf8');
+ for(const id of ['cloud-email','cloud-password','cloud-signin','cloud-signup','cloud-save','cloud-update','cloud-load','cloud-delete']) assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(source,/custom_calculator_saves/);
+ assert.match(source,/grant_type=refresh_token/);
+ assert.ok(source.includes("Authorization:'Bearer '+token"));
+ assert.match(migration,/enable row level security/i);
+ assert.ok(migration.includes('auth.uid()'));
+ assert.ok(migration.includes('revoke all on table public.custom_calculator_saves from anon'));
+});
