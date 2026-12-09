@@ -69,5 +69,5 @@ test('business portal and sitemap discover the builder',()=>{
 
 test('supports prototype-like formula keys without inherited object collisions',()=>{
  const cfg=engine.cleanConfig({name:'Safe keys',formula:'__proto__ + constructor',fields:[{key:'__proto__',label:'Prototype value'},{key:'constructor',label:'Constructor value'}]});
- assert.equal(engine.parseFormula(cfg.formula,Object.assign(Object.create(null),{'__proto__':4,constructor:6})),10);
+ assert.equal(engine.parseFormula(cfg.formula,Object.fromEntries([['__proto__',4],['constructor',6]])),10);
 });
