@@ -127,6 +127,7 @@ const navigate = async url => {
       selected:document.documentElement.dataset.guidedTemplateSelected||'',
       panelHidden:document.getElementById('guided-edit-panel')?.hidden,
       gridHidden:document.getElementById('guided-template-grid')?.hidden,
+      status:document.getElementById('new-calculator-status')?.textContent,
       title:document.getElementById('guided-selected-title')?.textContent,
       questions:document.querySelectorAll('#guided-fields input').length,
       canPreview:!document.getElementById('create-from-template').disabled,
@@ -135,6 +136,7 @@ const navigate = async url => {
     assert.equal(guidedEdit.selected,'gst','The GST choice click handler runs');
     assert.equal(guidedEdit.panelHidden,false,'The guided question editor opens');
     assert.equal(guidedEdit.gridHidden,true,'The template grid collapses after selection');
+    assert.equal(guidedEdit.status,'Ready. Rename the questions if needed, then open the live preview.',guidedEdit.status);
     assert.equal(guidedEdit.title,'GST amount');
     assert.equal(guidedEdit.questions,2,'GST starter exposes two plain-language questions');
     assert.equal(guidedEdit.canPreview,true,'Guided starter can be previewed without manual formula steps');
