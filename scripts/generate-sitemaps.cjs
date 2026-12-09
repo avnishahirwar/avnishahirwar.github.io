@@ -138,7 +138,7 @@ function build() {
   if (!seen.has(SITE_ORIGIN + '/')) {
     throw new Error('The homepage was not found as an indexable canonical URL.');
   }
-  // Keep the English canonical URL set in sitemap-en.xml. The additive locale sitemap
+  // Keep sitemap.xml fast and reliably inspectable. The additive locale sitemap
   // index publishes every localized URL, while this standard root sitemap
   // publishes the English/canonical catalogue and non-locale country routes.
   const entries = allEntries.filter(entry => {
@@ -146,7 +146,7 @@ function build() {
     return !LANGUAGE_PREFIXES.has(firstSegment);
   });
   if (entries.length > MAX_URLS) {
-    throw new Error('Compact sitemap-en.xml exceeds 50,000 URLs: ' + entries.length + ' URLs.');
+    throw new Error('Compact sitemap.xml exceeds 50,000 URLs: ' + entries.length + ' URLs.');
   }
 
   const languageGroups = new Map();
@@ -205,8 +205,8 @@ function main() {
       ' HTML files; ' + hreflangGroups + ' language clusters; ' + lastmodCount + ' lastmod dates.');
     return;
   }
-  fs.writeFileSync(path.join(ROOT, 'sitemap-en.xml'), xml);
-  console.log('Generated compact sitemap-en.xml with ' + urlCount +
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
+  console.log('Generated compact sitemap.xml with ' + urlCount +
     ' English/canonical URLs from ' + pageCount + ' HTML files; ' + hreflangGroups + ' language clusters.');
 }
 
