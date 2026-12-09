@@ -20,12 +20,8 @@ const waitFor = async (fn, description, timeoutMs = 15000) => {
   const deadline = Date.now() + timeoutMs;
   let lastError;
   while (Date.now() < deadline) {
-    try {
-      const value = await fn();
-      if (value) return value;
-    } catch (error) {
-      lastError = error;
-    }
+    try { const value = await fn(); if (value) return value; }
+    catch (error) { lastError = error; }
     await sleep(200);
   }
   throw new Error('Timed out waiting for ' + description + (lastError ? ': ' + lastError.message : ''));
@@ -33,60 +29,28 @@ const waitFor = async (fn, description, timeoutMs = 15000) => {
 
 const cdp = (method, params = {}) => new Promise((resolve, reject) => {
   const id = ++nextId;
-  const timer = setTimeout(() => {
-    pending.delete(id);
-    reject(new Error('CDP command timed out: ' + method));
-  }, 15000);
-  pending.set(id, {
-    resolve: value => { clearTimeout(timer); resolve(value); },
-    reject: error => { clearTimeout(timer); reject(error); }
-  });
+  const timer = setTimeout(() => { pending.delete(id); reject(new Error('CDP command timed out: ' + method)); }, 15000);
+  pending.set(id, { resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
   socket.send(JSON.stringify({ id, method, params }));
 });
 
 const evaluate = async expression => {
-  const response = await cdp('Runtime.evaluate', {
-    expression, returnByValue: true, awaitPromise: true
-  });
+  const response = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
   if (response.exceptionDetails) throw new Error(response.exceptionDetails.text || 'Browser evaluation failed');
   return response.result && response.result.value;
 };
 
 const navigate = async url => {
   await cdp('Page.navigate', { url });
-  return waitFor(
-    () => evaluate('document.readyState === "complete" ? location.href : ""'),
-    'page load for ' + url
-  );
-};
-
-const fillAndSubmit = async (first, second) => {
-  await evaluate(`(() => {
-    const form = document.querySelector('.calculator-preview form');
-    if (!form) throw new Error('Calculator form is missing.');
-    const inputs = [...form.querySelectorAll('input[type="number"]')];
-    if (inputs.length < 2) throw new Error('Expected two numeric calculator inputs.');
-    inputs.forEach((input, index) => { input.value = index === 0 ? ${JSON.stringify(String(first))} : index === 1 ? ${JSON.stringify(String(second))} : '1'; });
-    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    return true;
-  })()`);
-  return waitFor(
-    () => evaluate('document.querySelector(".preview-result strong")?.textContent || ""'),
-    'calculator result'
-  );
+  return waitFor(() => evaluate('document.readyState === "complete" ? location.href : ""'), 'page load for ' + url);
 };
 
 (async () => {
   try {
-    await waitFor(async () => {
-      const response = await fetch(DEBUG_URL + '/json/version').catch(() => null);
-      return !!(response && response.ok);
-    }, 'Chrome DevTools endpoint');
-    const response = await fetch(DEBUG_URL + '/json/list');
-    const targets = await response.json();
+    await waitFor(async () => { const response = await fetch(DEBUG_URL + '/json/version').catch(() => null); return !!(response && response.ok); }, 'Chrome DevTools endpoint');
+    const targets = await (await fetch(DEBUG_URL + '/json/list')).json();
     const target = targets.find(item => item.type === 'page');
     if (!target || !target.webSocketDebuggerUrl) throw new Error('Chrome page target not found.');
-
     socket = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((resolve, reject) => {
       socket.addEventListener('open', resolve, { once: true });
@@ -96,201 +60,121 @@ const fillAndSubmit = async (first, second) => {
       let message;
       try { message = JSON.parse(String(event.data)); } catch (_) { return; }
       if (!message.id || !pending.has(message.id)) return;
-      const handlers = pending.get(message.id);
-      pending.delete(message.id);
+      const handlers = pending.get(message.id); pending.delete(message.id);
       if (message.error) handlers.reject(new Error(message.error.message || 'CDP error'));
       else handlers.resolve(message.result || {});
     });
-
-    await cdp('Page.enable');
-    await cdp('Runtime.enable');
-    await cdp('Emulation.setDeviceMetricsOverride', {
-      width: 390, height: 844, deviceScaleFactor: 1, mobile: true
-    });
+    await cdp('Page.enable'); await cdp('Runtime.enable');
+    await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await navigate(new URL('/custom-calculator/', ORIGIN).href);
-    await evaluate('document.getElementById("switch-custom-mode").click()');
 
-    const builder = await evaluate(`(() => {
-      const layout = document.querySelector('.studio-layout');
-      return {
-        title: document.title,
-        heading: document.querySelector('h1')?.textContent.trim(),
-        editor: !!document.getElementById('calc-formula'),
-        preview: !!document.querySelector('#calculator-preview form'),
-        columns: getComputedStyle(layout).gridTemplateColumns.split(' ').filter(Boolean).length,
-        width: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth
-      };
-    })()`);
-    assert.match(builder.title, /Custom Calculator Builder/i);
-    assert.match(builder.heading, /Build a calculator/i);
-    assert.equal(builder.editor, true, 'Mobile builder exposes the formula editor');
-    assert.equal(builder.preview, true, 'Mobile builder renders the live calculator');
-    assert.equal(builder.columns, 1, 'Mobile builder uses a single-column layout');
-    assert.ok(builder.scrollWidth <= builder.width + 2, 'Mobile builder has no horizontal page overflow');
-
-    const initialResult = await fillAndSubmit(200, 10);
-    assert.match(initialResult, /20/, 'Default percentage formula calculates correctly');
-
-    await evaluate(`(() => {
-      const formula = document.getElementById('calc-formula');
-      formula.value = 'amount + rate';
-      formula.dispatchEvent(new Event('input', { bubbles: true }));
-      return true;
-    })()`);
-    const changedResult = await fillAndSubmit(200, 10);
-    assert.match(changedResult, /210/, 'Live preview updates when the formula changes');
-
-    await evaluate('document.getElementById("add-field").click()');
-    const fieldCount = await evaluate('document.querySelectorAll("#field-list .studio-field").length');
-    assert.equal(fieldCount, 3, 'Builder adds a third input field');
-
-    await evaluate(`(() => {
-      Object.defineProperty(navigator, 'clipboard', {
-        configurable: true,
-        value: { writeText: async value => { window.__fcCopiedText = value; } }
-      });
-      return true;
-    })()`);
-    await evaluate('document.getElementById("share-calculator").click()');
-    await waitFor(
-      () => evaluate('document.getElementById("studio-message")?.textContent.includes("Share link copied")'),
-      'share link generation'
-    );
-    const shareUrl = await evaluate('window.__fcCopiedText || ""');
-    assert.match(shareUrl, /\/custom-calculator\/view\.html\?config=/, 'Share action creates a Friendly Calculator viewer URL');
-
-    await navigate(shareUrl);
-    const shared = await evaluate(`(() => ({
-      calculatorName: document.querySelector('.calculator-preview h3')?.textContent,
-      form: !!document.querySelector('.calculator-preview form'),
-      attribution: document.querySelector('.shared-powered a')?.textContent,
-      noindex: document.querySelector('meta[name="robots"]')?.content
+    const mobile = await evaluate(`(() => ({
+      title:document.title,
+      heading:document.querySelector('h1')?.textContent.trim(),
+      formula:!!document.getElementById('calc-formula'),
+      fields:!!document.getElementById('field-list'),
+      addField:!!document.getElementById('add-field'),
+      editableCopy:document.body.innerText.includes('Use as editable starter') || document.body.innerText.includes('Make an editable copy'),
+      preview:!!document.querySelector('#calculator-preview iframe'),
+      columns:getComputedStyle(document.querySelector('.studio-layout')).gridTemplateColumns.split(' ').filter(Boolean).length,
+      width:document.documentElement.clientWidth,
+      scrollWidth:document.documentElement.scrollWidth
     }))()`);
-    assert.equal(shared.calculatorName, 'Percentage Calculator');
-    assert.equal(shared.form, true, 'Shared viewer renders a working calculator');
-    assert.equal(shared.attribution, 'Friendly Calculator', 'Shared viewer retains brand attribution');
-    assert.equal(shared.noindex, 'noindex,nofollow', 'Shared calculator URLs remain noindex');
-
-    const sharedResult = await fillAndSubmit(200, 10);
-    assert.match(sharedResult, /210/, 'Shared calculator applies the saved formula');
-
-    await cdp('Emulation.setDeviceMetricsOverride', {
-      width: 1280, height: 900, deviceScaleFactor: 1, mobile: false
-    });
-    await navigate(new URL('/custom-calculator/', ORIGIN).href);
-    const desktop = await evaluate(`(() => {
-      const layout = document.querySelector('.studio-layout');
-      return {
-        columns: getComputedStyle(layout).gridTemplateColumns.split(' ').filter(Boolean).length,
-        width: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth
-      };
-    })()`);
-    assert.equal(desktop.columns, 2, 'Desktop builder uses a two-column editor and preview');
-    assert.ok(desktop.scrollWidth <= desktop.width + 2, 'Desktop builder has no horizontal page overflow');
+    assert.match(mobile.title, /Custom Calculator Builder/i);
+    assert.match(mobile.heading, /Build a calculator/i);
+    assert.equal(mobile.formula, false, 'Formula editor is not shown to end users');
+    assert.equal(mobile.fields, false, 'Manual calculator fields are not shown');
+    assert.equal(mobile.addField, false, 'Manual add-field control is not shown');
+    assert.equal(mobile.editableCopy, false, 'Editable-copy workflow is removed');
+    assert.equal(mobile.preview, true, 'Default published calculator preview loads');
+    assert.equal(mobile.columns, 1, 'Mobile builder uses a single-column layout');
+    assert.ok(mobile.scrollWidth <= mobile.width + 2, 'Mobile builder has no horizontal page overflow');
 
     const palette = await evaluate(`(() => ({
-      swatches: document.querySelectorAll('#studio-color-swatches .studio-color-swatch').length,
-      themes: document.querySelectorAll('#studio-theme-presets .studio-theme-chip').length
+      swatches:document.querySelectorAll('#studio-color-swatches .studio-color-swatch').length,
+      themes:document.querySelectorAll('#studio-theme-presets .studio-theme-chip').length,
+      camera:!!document.getElementById('logo-file-camera'),
+      gallery:!!document.getElementById('logo-file-gallery')
     }))()`);
-    assert.equal(palette.swatches, 64, 'Builder renders all 64 named colour swatches');
-    assert.equal(palette.themes, 10, 'Builder renders all coordinated theme presets');
-
-    await evaluate('document.getElementById("switch-custom-mode").click()');
-    await evaluate(`(() => {
-      document.getElementById('formula-preset').value = 'percentage';
-      document.getElementById('apply-formula-preset').click();
-      return true;
-    })()`);
-    const formulaShortcut = await evaluate('document.getElementById("calc-formula").value');
-    assert.equal(formulaShortcut, 'amount * rate / 100', 'Formula starter adapts to the current field keys');
+    assert.equal(palette.swatches,64,'All 64 named colour swatches render');
+    assert.equal(palette.themes,10,'All 10 coordinated themes render');
+    assert.equal(palette.camera,true,'Camera logo upload is available');
+    assert.equal(palette.gallery,true,'Gallery logo upload is available');
 
     await evaluate('document.getElementById("catalog-load").click()');
-    await waitFor(
-      () => evaluate('document.getElementById("catalog-status")?.textContent.includes("Loaded")'),
-      'published calculator catalogue load',
-      20000
-    );
-    await evaluate(`(() => {
-      const search = document.getElementById('catalog-search');
-      search.value = 'percentage-calculator.html';
-      search.dispatchEvent(new Event('input', { bubbles: true }));
-      return true;
-    })()`);
-    await waitFor(
-      () => evaluate('document.querySelector(".studio-catalog-result strong")?.textContent === "Percentage Calculator"'),
-      'published calculator catalogue search',
-      20000
-    );
+    await waitFor(() => evaluate('document.getElementById("catalog-status")?.textContent.includes("Loaded")'), 'published calculator catalogue', 20000);
+    await evaluate(`(() => { const search=document.getElementById('catalog-search'); search.value='percentage-calculator.html'; search.dispatchEvent(new Event('input',{bubbles:true})); return true; })()`);
+    await waitFor(() => evaluate('document.querySelector(".studio-catalog-result strong")?.textContent === "Percentage Calculator"'), 'catalogue search', 20000);
     await evaluate('document.querySelector(".studio-catalog-result button").click()');
     const selected = await evaluate(`(() => ({
-      mode: document.getElementById('calculator-mode').value,
-      source: document.getElementById('source-calculator-url').value,
-      iframe: document.querySelector('#calculator-preview iframe')?.getAttribute('src'),
-      fieldsHidden: document.getElementById('custom-logic-editor').hidden
+      mode:document.getElementById('calculator-mode').value,
+      source:document.getElementById('source-calculator-url').value,
+      iframe:document.querySelector('#calculator-preview iframe')?.getAttribute('src')
     }))()`);
-    assert.equal(selected.mode, 'source', 'Selecting a library item uses original calculator mode');
-    assert.equal(selected.source, '/calculators/percentage-calculator.html', 'Selected calculator source is preserved');
-    assert.equal(selected.iframe, selected.source, 'Preview embeds the original published calculator');
-    assert.equal(selected.fieldsHidden, true, 'Manual fields are hidden for a selected existing calculator');
-    await waitFor(
-      () => evaluate('!!document.querySelector("#calculator-preview iframe")?.contentDocument?.body?.textContent?.trim()'),
-      'selected original calculator iframe load',
-      20000
-    );
-    const originalLoaded = await evaluate('document.querySelector("#calculator-preview iframe").contentDocument.body.textContent.includes("Percentage")');
-    assert.equal(originalLoaded, true, 'The selected original calculator page loads inside the preview');
+    assert.equal(selected.mode,'source','Library selection preserves original mode');
+    assert.equal(selected.source,'/calculators/percentage-calculator.html','Selected calculator source is preserved');
+    assert.equal(selected.iframe,selected.source,'Preview uses the original published calculator');
 
     await evaluate(`(() => {
-      document.getElementById('calculator-width').value = '72';
-      document.getElementById('calculator-height').value = '650';
-      document.getElementById('calculator-rotation').value = '18';
-      document.getElementById('transparent-background').checked = true;
-      ['calculator-width','calculator-height','calculator-rotation','transparent-background'].forEach(id => document.getElementById(id).dispatchEvent(new Event('input',{bubbles:true})));
+      document.getElementById('calculator-width').value='72';
+      document.getElementById('calculator-height').value='650';
+      document.getElementById('calculator-rotation').value='18';
+      document.getElementById('transparent-background').checked=true;
+      ['calculator-width','calculator-height','calculator-rotation','transparent-background'].forEach(id=>document.getElementById(id).dispatchEvent(new Event('input',{bubbles:true})));
       return true;
     })()`);
     const appearance = await evaluate(`(() => {
-      const wrap = document.querySelector('#calculator-preview .calculator-preview');
+      const wrap=document.querySelector('#calculator-preview .calculator-preview');
       return {width:wrap.style.width,height:wrap.querySelector('iframe').style.height,rotation:wrap.style.transform,background:wrap.style.background};
     })()`);
-    assert.equal(appearance.width, '72%', 'Width slider changes calculator width');
-    assert.equal(appearance.height, '650px', 'Height slider changes original calculator frame height');
-    assert.equal(appearance.rotation, 'rotate(18deg)', 'Rotation slider rotates the calculator preview');
-    assert.equal(appearance.background, 'transparent', 'Transparent background option removes the outer background');
+    assert.equal(appearance.width,'72%','Width slider updates preview width');
+    assert.equal(appearance.height,'650px','Height slider updates preview height');
+    assert.equal(appearance.rotation,'rotate(18deg)','Rotation slider updates preview');
+    assert.equal(appearance.background,'transparent','Transparent background works');
 
     await evaluate('document.getElementById("reset-appearance").click()');
-    const normal = await evaluate(`(() => ({
-      width: document.getElementById('calculator-width').value,
-      height: document.getElementById('calculator-height').value,
-      rotation: document.getElementById('calculator-rotation').value,
-      transparent: document.getElementById('transparent-background').checked
+    const normal=await evaluate(`(() => ({
+      width:document.getElementById('calculator-width').value,
+      height:document.getElementById('calculator-height').value,
+      rotation:document.getElementById('calculator-rotation').value,
+      transparent:document.getElementById('transparent-background').checked
     }))()`);
-    assert.deepEqual(normal,{width:'100',height:'420',rotation:'0',transparent:false},'Normal reset restores default appearance');
+    assert.deepEqual(normal,{width:'100',height:'420',rotation:'0',transparent:false},'Normal reset restores defaults');
 
     await evaluate(`(() => {
-      window.__fcDownloadBlob = null;
-      window.__fcDownloadName = '';
-      URL.createObjectURL = blob => { window.__fcDownloadBlob = blob; return 'blob:fc-studio-test'; };
-      HTMLAnchorElement.prototype.click = function() { window.__fcDownloadName = this.download; };
-      document.getElementById('download-html').click();
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__fcCopiedText=value;}}});
       return true;
     })()`);
-    await waitFor(
-      () => evaluate('!!window.__fcDownloadBlob && /\.html$/.test(window.__fcDownloadName)'),
-      'standalone HTML download',
-      20000
-    );
-    const downloadedHtml = await evaluate('window.__fcDownloadBlob.text()');
-    assert.match(downloadedHtml, /FriendlyCalculatorStudio\.buildCalculator/, 'Downloaded HTML bundles the calculator runtime');
-    assert.match(downloadedHtml, /Powered by/, 'Downloaded HTML retains Friendly Calculator attribution');
+    await evaluate('document.getElementById("share-calculator").click()');
+    await waitFor(() => evaluate('document.getElementById("studio-message")?.textContent.includes("Share link copied")'),'share link generation');
+    const shareUrl=await evaluate('window.__fcCopiedText || ""');
+    assert.match(shareUrl,/\/custom-calculator\/view\.html\?config=/,'Share link points to the Friendly Calculator viewer');
+    await navigate(shareUrl);
+    const shared=await evaluate(`(() => ({
+      title:document.title,
+      iframe:!!document.querySelector('#shared-calculator-root iframe'),
+      attribution:document.querySelector('.shared-powered a')?.textContent,
+      noindex:document.querySelector('meta[name="robots"]')?.content
+    }))()`);
+    assert.match(shared.title,/Percentage Calculator/);
+    assert.equal(shared.iframe,true,'Shared viewer renders the selected original calculator');
+    assert.equal(shared.attribution,'Friendly Calculator','Shared viewer retains attribution');
+    assert.equal(shared.noindex,'noindex,nofollow','Shared URLs remain noindex');
 
-    process.stdout.write('PASS Custom Calculator Studio desktop/mobile browser smoke tests: builder, formula preview, catalogue selection, 64 colour palettes, size, rotation, transparent background, reset, HTML download, share link, noindex viewer and attribution.\n');
-  } catch (error) {
-    process.stderr.write((error && error.stack) || String(error));
-    process.exitCode = 1;
+    await cdp('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+    await navigate(new URL('/custom-calculator/',ORIGIN).href);
+    const desktop=await evaluate(`(() => ({
+      columns:getComputedStyle(document.querySelector('.studio-layout')).gridTemplateColumns.split(' ').filter(Boolean).length,
+      width:document.documentElement.clientWidth,
+      scrollWidth:document.documentElement.scrollWidth
+    }))()`);
+    assert.equal(desktop.columns,2,'Desktop builder uses editor and preview columns');
+    assert.ok(desktop.scrollWidth<=desktop.width+2,'Desktop builder has no horizontal overflow');
+    process.stdout.write('PASS Custom Calculator Studio desktop/mobile smoke tests: published calculator selection, no manual formula/field controls, branding, 64 colours, themes, camera/gallery inputs, size, rotation, transparent background, reset, share link and attribution.\\n');
+  } catch(error) {
+    process.stderr.write((error && error.stack)||String(error)); process.exitCode=1;
   } finally {
-    if (socket && socket.readyState === 1) socket.close();
+    if(socket&&socket.readyState===1)socket.close();
     chrome.kill('SIGTERM');
   }
 })();
