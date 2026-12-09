@@ -87,7 +87,7 @@ test('cloud saves use authenticated Supabase storage and account controls',()=>{
  for(const id of ['cloud-email','cloud-password','cloud-signin','cloud-signup','cloud-save','cloud-update','cloud-load','cloud-delete']) assert.match(html,new RegExp('id="'+id+'"'));
  assert.match(source,/custom_calculator_saves/);
  assert.match(source,/grant_type=refresh_token/);
- assert.match(source,/Authorization:'Bearer '\\+token/);
+ assert.ok(source.includes("Authorization:'Bearer '+token"));
  assert.match(migration,/enable row level security/i);
  assert.match(migration,/auth\\.uid\\(\\)/i);
  assert.match(migration,/revoke all on table public\\.custom_calculator_saves from anon/i);
