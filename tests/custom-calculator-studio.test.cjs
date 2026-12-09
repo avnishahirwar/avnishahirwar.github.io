@@ -104,7 +104,7 @@ test('builder offers published calculators only and hides technical field/formul
  assert.doesNotMatch(html,/custom-logic-editor|calc-formula|field-list|add-field|formula-preset/);
  assert.doesNotMatch(html,/Make an editable copy|Use as editable starter|Build from scratch/);
  assert.doesNotMatch(source,/Use as editable starter|Make an editable copy/);
- assert.match(html,/original fields and calculation method work automatically/);
+ assert.match(html,/original input fields and calculation method work automatically/);
  assert.match(source,/mode:'source'/);
 });
 test('builder offers full-spectrum colour inputs, named colour swatches and coordinated themes',()=>{
