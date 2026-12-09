@@ -54,6 +54,7 @@ assert.equal(production[1].src, '/assets/ad-safety.js');
 assert.equal(injectedScripts('friendlycalculator.in', { optIn: false }).length, 0, 'production pages stay opt-in');
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: false }).length, 0, 'missing CMP consent defaults fail closed');
 assert.equal(injectedScripts('friendlycalculator.in', { readyState: 'loading' }).length, 2, 'deferred CMP defaults are checked after DOMContentLoaded');
+assert.equal(injectedScripts('friendlycalculator.in', { readyState: 'interactive' }).length, 2, 'late-loaded gate runs when DOMContentLoaded has already fired');
 assert.equal(injectedScripts('friendlycalculator.in', { main: false }).length, 0, 'missing main content fails closed');
 assert.equal(injectedScripts('friendlycalculator.in', { robots: 'noindex,follow' }).length, 0, 'noindex pages never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { words: 399 }).length, 0, 'pages below 400 main-content words never load ads');
