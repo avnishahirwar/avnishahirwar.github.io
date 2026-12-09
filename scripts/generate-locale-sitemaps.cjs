@@ -183,7 +183,9 @@ function build() {
     .sort();
   const topLevelFiles = topLevelSitemapFiles(localeSitemapFiles);
   const topLevelEntries = topLevelFiles.map(file => '  <sitemap><loc>' + ORIGIN + '/' + file + '</loc></sitemap>').join('\n');
-  outputs.set('sitemap-index.xml', '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n' + topLevelEntries + '\n</sitemapindex>\n');
+  const rootIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + topLevelEntries + '\n</sitemapindex>\n';
+  outputs.set('sitemap.xml', rootIndex);
+  outputs.set('sitemap-index.xml', rootIndex);
   return { outputs, groups, fileCount: files.length };
 }
 
@@ -195,7 +197,8 @@ function main() {
         throw new Error('Invalid sitemap XML: ' + name);
       }
     }
-    const topIndex = outputs.get('sitemap.xml');\n    if (outputs.get('sitemap-index.xml') !== topIndex) throw new Error('Compatibility sitemap-index.xml must match master sitemap.xml.');
+    const topIndex = outputs.get('sitemap.xml');
+    if (outputs.get('sitemap-index.xml') !== topIndex) throw new Error('Compatibility sitemap-index.xml must match master sitemap.xml.');
     const localeFiles = [...outputs.keys()].filter(file => /^sitemap-[a-z]{2,3}\.xml$/.test(file) && file !== 'sitemap-en.xml').sort();
     const expectedTopLevelFiles = topLevelSitemapFiles(localeFiles);
     if (topIndex.includes(ORIGIN + '/sitemap-locales.xml')) {
