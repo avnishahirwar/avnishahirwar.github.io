@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Friendly Calculator Studio","url":"https://friendlycalculator.in/custom-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site-shell.css">
-<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261210-compact-v1">
+<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261210-guided-v1">
 <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
 </head>
 <body>
@@ -33,10 +33,24 @@
 <section class="studio-hero">
 <p class="studio-eyebrow">FREE NO-CODE CALCULATOR BUILDER</p>
 <h1>Build a calculator that works your way.</h1>
-<p>Choose a calculator from the Friendly Calculator library. Its original input fields and calculation method work automatically—no formulas, technical setup or coding required. Then customise the name, branding and appearance before saving, sharing or embedding it.</p>
+<p>Choose an existing calculator from the Friendly Calculator library, or create a new one from ready-made calculation templates. Inputs are generated automatically—no formulas, technical setup or coding required. Then customise the name, branding and appearance before saving, sharing or embedding it.</p>
 <div class="studio-pills"><span>Free to create</span><span>No coding required</span><span>Powered by Friendly Calculator</span></div>
 </section>
-<section class="studio-panel studio-library" aria-labelledby="catalog-heading">
+<section class="studio-mode-chooser" aria-label="Choose how to create your calculator">
+<button id="mode-existing" class="studio-mode-choice is-active" type="button" aria-pressed="true"><strong>Choose existing calculator</strong><span>Use a calculator already on Friendly Calculator</span></button>
+<button id="mode-new" class="studio-mode-choice" type="button" aria-pressed="false"><strong>New calculator बनाएं</strong><span>Start from a ready-made calculation template</span></button>
+</section>
+<section id="new-calculator-panel" class="studio-panel studio-new-calculator" aria-labelledby="new-calculator-heading" hidden>
+<div class="studio-panel-heading"><div><p class="studio-step">GUIDED CREATION</p><h2 id="new-calculator-heading">Create a new calculator</h2></div><span class="studio-free">NO CODE</span></div>
+<p class="studio-help">Choose what you want to calculate. The required input fields and calculation are created automatically.</p>
+<label for="new-calculator-template">Calculator type</label><select id="new-calculator-template"><option value="">Choose a calculator type</option></select>
+<label for="new-calculator-name">Calculator name</label><input id="new-calculator-name" maxlength="80" placeholder="e.g. My Business Calculator">
+<label for="new-calculator-description">Short description (optional)</label><input id="new-calculator-description" maxlength="180" placeholder="What this calculator is used for">
+<div class="studio-mode-actions"><button id="create-from-template" class="studio-button" type="button" disabled>Create calculator</button></div>
+<div id="new-calculator-status" class="studio-status" role="status" aria-live="polite">Select one calculation type to continue.</div>
+<p class="studio-note">If your calculation is not listed, search the existing calculator library. More ready-made templates can be added later; this guided flow does not accept custom formulas.</p>
+</section>
+<section class="studio-panel studio-library" id="existing-calculator-panel" aria-labelledby="catalog-heading">
 <div class="studio-panel-heading"><div><p class="studio-step">START WITH A PUBLISHED TOOL</p><h2 id="catalog-heading">Explore the calculator library</h2></div><span class="studio-free">FULL CATALOGUE</span></div>
 <p class="studio-help">Search the complete Friendly Calculator library by name, category or keyword. Select a calculator to use its real, existing calculation—not a blank set of fields.</p>
 <div class="studio-catalog-search"><input id="catalog-search" type="search" autocomplete="off" placeholder="Search 4,000+ calculators — e.g. GST, EMI, percentage, area" aria-label="Search published calculators"><button id="catalog-load" class="studio-button" type="button">Load calculator library</button></div>
@@ -124,5 +138,5 @@
 </main>
 <footer class="site-footer"><div class="site-footer-inner"><div><strong>FRIENDLY CALCULATOR</strong><br><small>Free tools for everyone.</small></div><nav class="site-footer-links"><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
 <script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
-<script src="/assets/custom-calculator-studio.js?v=20261210-no-code-v2" defer></script>
+<script src="/assets/custom-calculator-studio.js?v=20261210-guided-v1" defer></script>
 </body></html>
