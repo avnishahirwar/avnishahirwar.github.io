@@ -105,13 +105,21 @@ const navigate = async url => {
     const palette = await evaluate(`(() => ({
       swatches:document.querySelectorAll('#studio-color-swatches .studio-color-swatch').length,
       themes:document.querySelectorAll('#studio-theme-presets .studio-theme-chip').length,
+      logoUrl:!!document.getElementById('logo-url'),
       camera:!!document.getElementById('logo-file-camera'),
-      gallery:!!document.getElementById('logo-file-gallery')
+      gallery:!!document.getElementById('logo-file-gallery'),
+      crop:!!document.getElementById('logo-shape'),
+      size:!!document.getElementById('logo-size'),
+      position:!!document.getElementById('logo-position')
     }))()`);
     assert.equal(palette.swatches,64,'All 64 named colour swatches render');
     assert.equal(palette.themes,10,'All 10 coordinated themes render');
-    assert.equal(palette.camera,true,'Camera logo upload is available');
-    assert.equal(palette.gallery,true,'Gallery logo upload is available');
+    assert.equal(palette.logoUrl,true,'The simple optional logo URL remains available');
+    assert.equal(palette.camera,false,'Camera upload is intentionally not exposed');
+    assert.equal(palette.gallery,false,'Gallery upload is intentionally not exposed');
+    assert.equal(palette.crop,false,'Logo crop and shape controls are not exposed');
+    assert.equal(palette.size,false,'Logo size controls are not exposed');
+    assert.equal(palette.position,false,'Logo position controls are not exposed');
 
     await evaluate('document.getElementById("mode-new").click()');
     const guidedStart=await evaluate(`(() => ({
