@@ -92,6 +92,7 @@ const STARTER_TEMPLATES={
  };
 function initStudio(){
  const $=id=>document.getElementById(id);if(!$('calculator-mode'))return;
+ const liveViewJump=$('studio-live-view-jump');if(liveViewJump)liveViewJump.addEventListener('click',()=>{const panel=document.querySelector('.studio-preview-panel');if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});panel.setAttribute('tabindex','-1');panel.focus({preventScroll:true});}});
  let cloudSession=null,cloudRows=[],activeNewConfig=null;
  const say=(message,error)=>{const n=$('studio-message');n.textContent=message;n.classList.toggle('error',!!error);};
  const cloudStatus=(message,error)=>{const n=$('cloud-status');if(n){n.textContent=message||'';n.classList.toggle('error',!!error);}};
