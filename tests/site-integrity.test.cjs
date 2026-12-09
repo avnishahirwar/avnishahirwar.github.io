@@ -936,6 +936,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   assert.match(directory, /id="siteSearch"/);
   assert.match(directory, /<h1>What can you do with Friendly Calculator\?<\/h1>/);
   assert.match(directory, /Custom Calculator Studio/);
+  assert.match(directory, /id="why-friendly-calculator"/);\n  assert.match(directory, /Why use Friendly Calculator\\?/);
   assert.match(directory, /Calculation Scope &amp; Methodology/);
   assert.ok(directory.includes('Explore ' + unifiedCatalogueCount.toLocaleString('en-US') + ' published calculator pages in the Friendly Calculator catalogue:'));
   assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
