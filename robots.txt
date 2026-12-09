@@ -8,8 +8,11 @@ Disallow: /avnish-ai/
 
 User-agent: Googlebot-News
 Allow: /
+Disallow: /admin/
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
+Disallow: /tests/
+Disallow: /avnish-ai/
 
 User-agent: OAI-SearchBot
 Allow: /
