@@ -204,3 +204,36 @@ body :is(button,input[type=submit],input[type=button],select,summary,a.btn,a.but
 @media(max-width:420px){main{width:100%!important}main :is(.panel,.content,.card,.calculator-card,.tool,.section){padding-inline:14px!important}main :is(.actions,.button-row,.btn-row,.form-actions,.fc-tool-actions,.fc-share-actions)>:is(button,.btn,.button,input[type=submit],input[type=button]){flex-basis:100%;width:100%}}
 .fc-display-panel{max-height:min(88dvh,760px);padding-bottom:calc(18px + var(--fc-safe-bottom))}.fc-display-backdrop{z-index:1090!important}.fc-display-panel{z-index:1100!important}@media(max-width:760px){.fc-display-panel{inset:auto var(--fc-safe-inline-end) var(--fc-safe-bottom) var(--fc-safe-inline);width:auto;max-width:none;border-radius:16px}#fc-ai-lazy-launch{bottom:calc(12px + var(--fc-safe-bottom))!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}@media print{html,body{overflow:visible;background:#fff!important;color:#000!important}.fc-display-panel,.fc-display-backdrop,#fc-display-settings,#fc-ai-lazy-launch{display:none!important}}
+
+/* === Friendly Calculator UI polish v1 (2026-12-09): compact header, calculator-first calculator pages === */
+.fc-global-nav{min-height:56px!important;padding:6px 0!important;flex-wrap:nowrap!important;gap:16px!important}
+.fc-global-links{flex-wrap:nowrap!important;gap:2px 14px!important;font-size:.93rem}
+.fc-global-links>a{padding:8px 4px;white-space:nowrap;text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+.fc-global-links>a:hover,.fc-global-links>a:focus-visible{border-bottom-color:#d8bd82}
+.fc-language-control .fc-language-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fc-global-header select{min-height:36px!important;padding:4px 8px!important;font-size:.85rem!important;border-radius:8px!important;max-width:150px}
+@media (max-width:1100px){.fc-global-nav{flex-wrap:wrap!important}.fc-global-links{flex-wrap:wrap!important}}
+main.wrap>nav.foot{min-height:0!important;padding:10px 0 0!important;margin:0!important;font-size:.9rem}
+main.wrap>nav.foot a{min-height:0!important}
+main.wrap>header.hero{padding:6px 0 10px!important;margin:0!important;min-height:0!important;background:none!important;border:0!important;box-shadow:none!important;position:relative}
+main.wrap>header.hero .eyebrow{margin:6px 0 2px!important;font-size:.74rem!important;letter-spacing:.09em}
+main.wrap>header.hero h1{margin:0 0 6px!important;font-size:clamp(1.65rem,3.4vw,2.2rem)!important;line-height:1.15!important}
+main.wrap>header.hero>p{margin:0 0 6px!important;font-size:1rem;max-width:62rem}
+main.wrap>header.hero>p:has(>a.btn[href^="#"]){display:none!important}
+main.wrap>header.hero .fc-favourite-toggle{position:absolute;top:8px;right:0;margin:0!important;padding:5px 12px!important;font-size:.82rem!important;border-radius:999px!important;border:1px solid #cdd6df!important;background:#fff!important;color:#172638!important;font-weight:700;cursor:pointer}
+.fc-phase1-toolbar{padding:8px 12px!important;margin:6px 0 10px!important;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.fc-phase1-toolbar>p,.fc-phase1-toolbar small{flex-basis:100%;margin:2px 0 0!important;font-size:.76rem!important}
+.fc-phase1-toolbar button{padding:6px 11px!important;font-size:.84rem!important;border-radius:999px!important;min-height:0!important}
+#live-page-calculator{margin-top:8px!important;border-radius:14px!important;box-shadow:0 6px 24px rgba(16,28,44,.08)!important}
+#live-page-calculator input,#live-page-calculator select{border-radius:10px!important;border-color:#c5d0db!important;font-size:1rem}
+#live-page-calculator input:focus,#live-page-calculator select:focus{border-color:#b58b3d!important;box-shadow:0 0 0 3px rgba(216,189,130,.35);outline:none}
+#live-page-calculator button[type=submit],#live-page-calculator .btn{border-radius:10px!important;padding:12px 22px!important;font-weight:800;background:linear-gradient(135deg,#101c2c,#1d3350)!important;color:#fff!important;transition:transform .12s,box-shadow .12s}
+#live-page-calculator button[type=submit]:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(16,28,44,.25)}
+#live-page-calculator table{width:100%;border-collapse:collapse}
+#live-page-calculator th,#live-page-calculator td{padding:9px 12px;border-bottom:1px solid #e3e9ef;text-align:left}
+#live-page-calculator tr:last-child th,#live-page-calculator tr:last-child td{font-weight:800;background:#faf6ea}
+.fc-chart-track{background:#e9eef3!important;border-radius:999px!important;height:10px!important;overflow:hidden}
+.fc-chart-bar{background:linear-gradient(90deg,#b58b3d,#d8bd82)!important;border-radius:999px!important;display:block;height:100%}
+@media (max-width:600px){main.wrap>header.hero .fc-favourite-toggle{position:static;margin:4px 0!important}.fc-phase1-toolbar button{flex:1 1 40%}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media (min-width:1100px){header.fc-global-header .fc-top-row{padding:6px 0!important;row-gap:4px!important}}
