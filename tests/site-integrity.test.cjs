@@ -448,9 +448,10 @@ test('RD and salary calculator pages target their actual search intent and curre
   assert.ok(rd.includes('₹1,41,944'));
   assert.ok(rd.includes('not official Post Office maturity quotations'));
   assert.ok(salary.includes('<title>Salary Calculator: Monthly, Daily &amp; Hourly Pay</title>'));
-  assert.ok(salary.includes('name="description" content="Convert monthly salary into annual, daily and hourly pay. Enter working days and hours for a gross-pay estimate; tax and payroll deductions are not included."'));
+  assert.ok(salary.includes('name="description" content="Free salary calculator: convert monthly gross salary into annual pay, daily wages and hourly rate. Adjust working days and hours for an instant breakdown."'));
   assert.ok(salary.includes('<h1>Salary Calculator: Monthly, Daily & Hourly Pay</h1>'));
   assert.ok(salary.includes('Explore the calculator directory for other topic-specific tools.'));
+  assert.ok(salary.includes('Calculate in-hand salary &amp; CTC'));\n  assert.ok(salary.includes('How can I estimate in-hand salary and CTC?'));\n  assert.ok(salary.includes('Salary Breakup Calculator'));
   assert.doesNotMatch(salary, /Explore all 186 browser-based tools/);
 });
 
