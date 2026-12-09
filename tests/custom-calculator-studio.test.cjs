@@ -99,7 +99,7 @@ test('builder offers published calculators only and hides technical field/formul
  const index=require('../assets/calculator-search-index.json');
  assert.ok(index.length>1000,'the published calculator catalogue should be available');
  for(const id of ['catalog-search','catalog-load','catalog-results','catalog-status']) assert.match(html,new RegExp('id="'+id+'"'));
- assert.match(source,/calculator-search-index\\.json/);
+ assert.match(source,/calculator-search-index\.json/);
  assert.match(source,/Choose this calculator/);
  assert.doesNotMatch(html,/custom-logic-editor|calc-formula|field-list|add-field|formula-preset/);
  assert.doesNotMatch(html,/Make an editable copy|Use as editable starter|Build from scratch/);
