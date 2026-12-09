@@ -42,7 +42,7 @@ function buildCalculator(target,cfg,editable){
  cfg.fields.forEach(f=>{const label=el('label',{className:'preview-input'});label.appendChild(el('span',{},f.label));const input=el('input',{type:'number',step:'any',inputmode:'decimal',name:f.key,placeholder:f.placeholder||'Enter a number',required:'required'});label.appendChild(input);form.appendChild(label);inputs[f.key]=input;});
  const button=el('button',{type:'submit',className:'preview-calculate'},cfg.buttonLabel);form.appendChild(button);const result=el('div',{className:'preview-result','aria-live':'polite'});result.appendChild(el('small',{},cfg.resultLabel));result.appendChild(el('strong',{},'—'));form.appendChild(result);
  form.addEventListener('submit',event=>{event.preventDefault();try{const values={};cfg.fields.forEach(f=>{const v=inputs[f.key].value;if(v.trim()==='')throw Error('Please enter '+f.label+'.');values[f.key]=v;});const n=parseFormula(cfg.formula,values);result.querySelector('strong').textContent=cfg.prefix+n.toLocaleString(undefined,{maximumFractionDigits:8});result.querySelector('small').textContent=cfg.resultLabel;}catch(error){result.querySelector('strong').textContent=error.message;result.querySelector('small').textContent='Check your inputs';}});
- wrap.appendChild(form);target.appendChild(wrap);return {form,inputs};
+ wrap.appendChild(form);if(editable){const powered=el('div',{className:'preview-powered'});powered.appendChild(document.createTextNode('Powered by '));const link=el('a',{href:'https://friendlycalculator.in/',target:'_blank',rel:'noopener'},'Friendly Calculator');powered.appendChild(link);wrap.appendChild(powered);}target.appendChild(wrap);return {form,inputs};
 }
 function initStudio(){
  const $=id=>document.getElementById(id);if(!$('field-list'))return;
