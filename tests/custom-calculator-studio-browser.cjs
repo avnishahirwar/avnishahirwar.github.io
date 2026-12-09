@@ -79,7 +79,8 @@ const navigate = async url => {
       previewPosition:getComputedStyle(document.querySelector('.studio-preview-panel')).position,
       previewOrder:getComputedStyle(document.querySelector('.studio-preview-panel')).order,
       previewColumnDisplay:getComputedStyle(document.querySelector('.studio-preview-column')).display,
-      previewMaxHeight:getComputedStyle(document.querySelector('.studio-preview-panel')).maxHeight,
+      previewMaxHeight:parseFloat(getComputedStyle(document.querySelector('.studio-preview-panel')).maxHeight),
+      viewportHeight:window.innerHeight,
       columns:getComputedStyle(document.querySelector('.studio-layout')).gridTemplateColumns.split(' ').filter(Boolean).length,
       width:document.documentElement.clientWidth,
       scrollWidth:document.documentElement.scrollWidth
@@ -94,7 +95,7 @@ const navigate = async url => {
     assert.equal(mobile.previewPosition, 'sticky', 'Mobile live preview stays visible while editing');
     assert.equal(mobile.previewOrder, '-1', 'Mobile live preview appears before the editor');
     assert.equal(mobile.previewColumnDisplay, 'contents', 'Mobile preview and editor participate in the same layout');
-    assert.equal(mobile.previewMaxHeight, '42vh', 'Mobile live preview stays compact');
+    assert.ok(mobile.previewMaxHeight > 0 && mobile.previewMaxHeight <= mobile.viewportHeight * 0.42 + 2, 'Mobile live preview stays within 42vh');
     assert.equal(mobile.columns, 1, 'Mobile builder uses a single-column layout');
     assert.ok(mobile.scrollWidth <= mobile.width + 2, 'Mobile builder has no horizontal page overflow');
 
