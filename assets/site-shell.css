@@ -237,3 +237,12 @@ main.wrap>header.hero .fc-favourite-toggle{position:absolute;top:8px;right:0;mar
 @media (max-width:600px){main.wrap>header.hero .fc-favourite-toggle{position:static;margin:4px 0!important}.fc-phase1-toolbar button{flex:1 1 40%}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media (min-width:1100px){header.fc-global-header .fc-top-row{padding:6px 0!important;row-gap:4px!important}}
+/* homepage hero tidy */
+.home-intro .page-wrap{display:block!important;max-width:980px}
+.home-intro h1{font-size:clamp(1.9rem,4vw,2.9rem)!important;line-height:1.12!important;margin:0 0 .5rem!important;max-width:22ch}
+.home-intro .home-featured-tool{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:.9rem 0!important}
+.home-intro .home-featured-tool a{display:inline-flex;align-items:center;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#101c2c,#1d3350);color:#fff!important;font-weight:800;text-decoration:none!important;box-shadow:0 6px 16px rgba(16,28,44,.2)}
+.home-intro .home-featured-tool span{color:#4f5d6b}
+.home-intro .home-founder-credit,.home-intro .home-related-tool{display:block!important;margin:.3rem 0!important;font-size:.92rem;color:#4f5d6b;max-width:none!important;padding:0!important}
+.home-intro .home-related-tool{line-height:1.7}
+.home-intro::after,.home-intro .page-wrap::after{display:none!important}
