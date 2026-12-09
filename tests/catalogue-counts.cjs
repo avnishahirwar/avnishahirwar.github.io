@@ -5,7 +5,7 @@ module.exports = function getCatalogueCounts(root) {
   // sitemap-architecture.xml is a separate reference catalogue for pages that
   // intentionally carry noindex; only the compact sitemap belongs in the
   // indexable calculator count.
-  const sitemap = ['sitemap-en.xml'].filter(file => fs.existsSync(path.join(root, file))).map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+  const sitemap = ['sitemap.xml'].filter(file => fs.existsSync(path.join(root, file))).map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
   const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
   const sitemapCalculatorUrls = [...new Set(sitemapUrls.map(url => new URL(url).pathname).filter(url => url.startsWith('/calculators/')))].sort();
   // Thin pages marked by scripts/adsense-quality-pass.cjs are published (searchable, listed) but kept out of the sitemap.
