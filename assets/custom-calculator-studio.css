@@ -23,3 +23,17 @@
 
 /* Existing calculator selection and presentation controls */
 .studio-mode-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.studio-check{display:flex!important;align-items:center;gap:9px;margin:12px 0!important;font-weight:700}.studio-check input{width:18px;height:18px;accent-color:#2563eb}.studio-panel [hidden],.studio-mode-actions [hidden]{display:none!important}.calculator-preview{box-sizing:border-box;max-width:100%;margin-left:auto;margin-right:auto;transition:width .15s ease,transform .15s ease}.preview-source-frame{max-width:100%;border-radius:8px}.studio-editor input[type=range]{width:100%;accent-color:#2563eb}.studio-color-swatches{grid-template-columns:repeat(8,minmax(0,1fr))}@media(max-width:620px){.studio-color-swatches{grid-template-columns:repeat(6,minmax(0,1fr))}.studio-mode-actions{flex-direction:column}.studio-mode-actions button{width:100%}}
+
+/* Logo upload, crop/shape, placement and international settings */
+.studio-logo-upload{margin:12px 0;padding:13px;border:1px solid var(--studio-line);border-radius:10px;background:#fbfcfd}
+.studio-logo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:8px 0}
+.studio-logo-actions .studio-check{margin:0!important}
+.studio-logo-controls{align-items:end;margin-top:12px}
+.studio-logo-controls select,.studio-locale-controls select{width:100%;min-width:0;padding:10px 11px;border:1px solid #cbd5df;border-radius:8px;background:#fff;color:var(--studio-ink);font:inherit}
+.studio-logo-controls input[type=range]{width:100%;accent-color:#2563eb}
+.preview-logo-row{display:flex;width:100%;margin:0 0 12px}
+.preview-logo-box{display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+.preview-logo{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-position:center}
+.preview-logo-box[style*="height: auto"] .preview-logo{width:auto;height:auto;max-width:100%;max-height:160px}
+.studio-locale-controls{margin:12px 0 4px}
+@media(max-width:620px){.studio-logo-actions{align-items:stretch;flex-direction:column}.studio-logo-actions .studio-button{width:100%;text-align:center}.studio-logo-controls,.studio-locale-controls{grid-template-columns:1fr}}
