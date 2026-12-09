@@ -28511,5 +28511,40 @@
     "category": "Technology, Computing & AI",
     "keywords": "TOP500 supercomputer Rmax Rpeak HPL benchmark supercomputer efficiency PFLOP/s TFLOP/s HPC ranking dated edition",
     "description": "Compare user-entered TOP500 HPL Rmax and theoretical Rpeak values, convert PFLOP/s to TFLOP/s, and understand the limits of a dated benchmark result."
+  },
+  {
+    "name": "Mutual Fund Overlap Calculator India",
+    "url": "/calculators/mutual-fund-overlap-calculator.html",
+    "category": "Savings, Investment & Retirement",
+    "keywords": "mutual fund overlap calculator india savings, investment & retirement formula estimate india",
+    "description": "Estimate duplicated capital between two mutual fund portfolios from shared-holding values and total portfolio values."
+  },
+  {
+    "name": "Tax-Loss Harvesting Calculator India",
+    "url": "/calculators/tax-harvesting-calculator.html",
+    "category": "Tax & Compliance",
+    "keywords": "tax-loss harvesting calculator india tax & compliance formula estimate india",
+    "description": "Estimate the possible tax effect of matching eligible realised gains with an investment loss after transaction costs."
+  },
+  {
+    "name": "Insurance Surrender Value Calculator India",
+    "url": "/calculators/insurance-surrender-value-calculator.html",
+    "category": "Insurance & Risk",
+    "keywords": "insurance surrender value calculator india insurance & risk formula estimate india",
+    "description": "Estimate a policy surrender value from paid premiums, a policy-specific surrender factor, bonuses, loans and charges."
+  },
+  {
+    "name": "Floating Loan Rate Reset Calculator India",
+    "url": "/calculators/floating-loan-reset-calculator.html",
+    "category": "Loans & Mortgages",
+    "keywords": "floating loan rate reset calculator india loans & mortgages formula estimate india",
+    "description": "Compare the revised EMI after a floating-rate reset and the remaining months if the current EMI is kept unchanged."
+  },
+  {
+    "name": "Unified Pension Scheme (UPS) Assured Payout Calculator",
+    "url": "/calculators/ups-pension-calculator.html",
+    "category": "Savings, Investment & Retirement",
+    "keywords": "unified pension scheme (ups) assured payout calculator savings, investment & retirement formula estimate india",
+    "description": "Estimate the indicative UPS assured payout from last-12-month average basic pay and qualifying service."
   }
 ]
