@@ -100,8 +100,10 @@ test('builder exposes the full published calculator library as searchable starte
  assert.ok(index.length>1000,'the published calculator catalogue should be available');
  for(const id of ['catalog-search','catalog-load','catalog-results','catalog-status']) assert.match(html,new RegExp('id="'+id+'"'));
  assert.match(source,/calculator-search-index\.json/);
- assert.match(source,/Use as starter/);
- assert.match(source,/original calculation formula is not copied/);
+ assert.match(source,/Choose this calculator/);
+ assert.match(source,/Use as editable starter/);
+ assert.match(html,/preserve its original calculation logic/);
+ assert.match(source,/sourceUrl/);
 });
 test('builder offers full-spectrum colour inputs, named colour swatches and coordinated themes',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
