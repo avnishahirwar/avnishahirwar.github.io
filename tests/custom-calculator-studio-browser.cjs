@@ -160,6 +160,23 @@ const navigate = async url => {
     assert.equal(guidedPreview.mode,'custom','Guided starter creates a custom calculator');
     assert.equal(guidedPreview.fields,2,'Live preview shows the two configured questions');
     assert.equal(guidedPreview.heading,'GST Calculator','Live preview reflects the selected starter');
+    const gstResult=await evaluate(`(() => {
+      const inputs=[...document.querySelectorAll('#calculator-preview .preview-input input')];
+      inputs[0].value='1000';inputs[1].value='18';
+      document.querySelector('#calculator-preview form').requestSubmit();
+      return document.querySelector('#calculator-preview .preview-result strong')?.textContent||'';
+    })()`);
+    assert.equal(Number(gstResult.replace(/[^0-9.-]/g,'')),180,'GST 18% of 1000 calculates as 180');
+    await evaluate('document.getElementById("guided-back").click()');
+    await evaluate('document.querySelector("#guided-template-grid [data-template=\\\"discount\\\"]").click()');
+    await evaluate('document.getElementById("create-from-template").click()');
+    const discountResult=await evaluate(`(() => {
+      const inputs=[...document.querySelectorAll('#calculator-preview .preview-input input')];
+      inputs[0].value='2000';inputs[1].value='10';
+      document.querySelector('#calculator-preview form').requestSubmit();
+      return document.querySelector('#calculator-preview .preview-result strong')?.textContent||'';
+    })()`);
+    assert.equal(Number(discountResult.replace(/[^0-9.-]/g,'')),1800,'10% discount on 2000 calculates as 1800');
     await navigate(new URL('/custom-calculator/', ORIGIN).href);
 
     await evaluate('document.getElementById("catalog-load").click()');
