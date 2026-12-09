@@ -41,6 +41,28 @@
 <div class="field"><label for="p">मूलधन (₹)</label><input id="p" type="number" value="" min="0" step="any" placeholder=""></div><div class="field"><label for="pL">या राशि लाख में (₹ लाख — ऊपर वाले की जगह)</label><input id="pL" type="number" value="" min="0" step="any" placeholder="जैसे 25 = ₹25,00,000"></div><div class="field"><label for="r">सालाना ब्याज दर (%)</label><input id="r" type="number" value="9" min="0" step="0.01" placeholder=""></div><div class="field"><label for="n">अवधि (साल)</label><input id="n" type="number" value="20" min="0" step="0.5" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
 <p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
 
+
+<section class="fc-visual" style="max-width:820px;margin:28px auto;padding:0 16px;font-family:Arial,Helvetica,sans-serif">
+  <h2 data-hi="₹10 लाख, 9%, 20 साल: पैसा कहाँ जाता है" data-en="₹10 lakh at 9% for 20 years: where the money goes">₹10 लाख, 9%, 20 साल: पैसा कहाँ जाता है</h2>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+    <svg width="220" height="220" viewBox="0 0 42 42" role="img" aria-label="Principal vs interest share chart">
+      <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e8ecef" stroke-width="6"></circle>
+      <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#101c2c" stroke-width="6" stroke-dasharray="46.4 53.6" stroke-dashoffset="25"></circle>
+      <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#d8bd82" stroke-width="6" stroke-dasharray="53.6 46.4" stroke-dashoffset="-21.4"></circle>
+      <text x="21" y="20" text-anchor="middle" style="font-size:5px;fill:#202b36" data-hi="कुल भुगतान" data-en="Total paid">कुल भुगतान</text>
+      <text x="21" y="26" text-anchor="middle" style="font-size:4.5px;fill:#64717d">₹21.59 लाख</text>
+    </svg>
+    <div style="flex:1;min-width:260px">
+      <table style="width:100%;border-collapse:collapse;font-size:.95em">
+        <tr style="background:#edf2f6"><th style="padding:8px;border:1px solid #d9e0e6" data-hi="हिस्सा" data-en="Component">हिस्सा</th><th style="padding:8px;border:1px solid #d9e0e6" data-hi="राशि" data-en="Amount">राशि</th><th style="padding:8px;border:1px solid #d9e0e6" data-hi="हिस्सेदारी" data-en="Share">हिस्सेदारी</th></tr>
+        <tr><td style="padding:8px;border:1px solid #d9e0e6" data-hi="मूलधन" data-en="Principal">मूलधन</td><td style="padding:8px;border:1px solid #d9e0e6">₹10,00,000</td><td style="padding:8px;border:1px solid #d9e0e6">46.4%</td></tr>
+        <tr><td style="padding:8px;border:1px solid #d9e0e6" data-hi="ब्याज" data-en="Interest">ब्याज</td><td style="padding:8px;border:1px solid #d9e0e6">₹11,59,368</td><td style="padding:8px;border:1px solid #d9e0e6">53.6%</td></tr>
+        <tr><td style="padding:8px;border:1px solid #d9e0e6" data-hi="कुल" data-en="Total">कुल</td><td style="padding:8px;border:1px solid #d9e0e6">₹21,59,368</td><td style="padding:8px;border:1px solid #d9e0e6">100%</td></tr>
+      </table>
+    </div>
+  </div>
+  <p style="color:#64717d;font-size:.9em" data-hi="20 साल में आप उधार ली गई राशि से ज़्यादा ब्याज चुकाते हैं — इसलिए अवधि छोटी रखना या हर साल एक extra EMI चुकाना बड़ी बचत करता है।" data-en="Over 20 years you pay more interest than the amount borrowed — which is why a shorter tenure, or one extra EMI a year, saves a lot.">20 साल में आप उधार ली गई राशि से ज़्यादा ब्याज चुकाते हैं — इसलिए अवधि छोटी रखना या हर साल एक extra EMI चुकाना बड़ी बचत करता है।</p>
+</section>
 <section class="fc-faq" style="max-width:820px;margin:28px auto;padding:0 16px;font-family:Arial,Helvetica,sans-serif">
   <h2 data-hi="EMI के बारे में अक्सर पूछे जाने वाले सवाल" data-en="Frequently asked questions about EMI">EMI के बारे में अक्सर पूछे जाने वाले सवाल</h2>
   <details open><summary data-hi="EMI कैसे निकालते हैं?" data-en="How is EMI calculated?">EMI कैसे निकालते हैं?</summary>
