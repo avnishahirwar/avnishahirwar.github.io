@@ -39,3 +39,30 @@ test('supports brand design options and rejects unsafe logo URLs',()=>{
 });
 
 
+
+test('builder page publishes canonical metadata and editor assets',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ assert.match(html,/<link rel="canonical" href="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
+ assert.match(html,/<meta name="description"/);
+ assert.match(html,/<h1>Build a calculator that works your way\.<\/h1>/);
+ assert.match(html,/custom-calculator-studio\.css/);
+ assert.match(html,/custom-calculator-studio\.js/);
+ assert.match(html,/Powered by Friendly Calculator/);
+});
+test('share viewer is noindex and retains Friendly Calculator attribution',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/view.html'),'utf8');
+ assert.match(html,/<meta name="robots" content="noindex,nofollow">/);
+ assert.match(html,/Powered by <a href="https:\/\/friendlycalculator\.in\//);
+ assert.match(html,/custom-calculator-studio\.js/);
+});
+test('calculator studio never uses dynamic JavaScript evaluation',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.doesNotMatch(source,/(^|[^\w.])eval\s*\(/);
+ assert.doesNotMatch(source,/new\s+Function\s*\(/);
+});
+test('business portal and sitemap discover the builder',()=>{
+ const portal=require('node:fs').readFileSync(require('node:path').join(__dirname,'../calculator/portal.html'),'utf8');
+ const sitemap=require('node:fs').readFileSync(require('node:path').join(__dirname,'../sitemap-additions.xml'),'utf8');
+ assert.match(portal,/href="\/custom-calculator\//);
+ assert.match(sitemap,/<loc>https:\/\/friendlycalculator\.in\/custom-calculator\/<\/loc>/);
+});
