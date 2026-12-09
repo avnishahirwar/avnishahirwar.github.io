@@ -186,7 +186,7 @@ function initStudio(){
    if(step.operator&&step.operator.startsWith('IF_')){const thenLabel=el('label',{},'If true, return'),then=makeSelect(source,step.thenValue);then.addEventListener('change',()=>{step.thenValue=then.value;refreshVisualPreview();});thenLabel.appendChild(then);const elseLabel=el('label',{},'If false, return'),otherwise=makeSelect(source,step.elseValue);otherwise.addEventListener('change',()=>{step.elseValue=otherwise.value;refreshVisualPreview();});elseLabel.appendChild(otherwise);grid.append(thenLabel,elseLabel);}
    card.appendChild(grid);stepsBox.appendChild(card);
   });
-  $('add-builder-step').disabled=!builderFields.length||builderSteps.length>=20;$('create-from-template').disabled=!builderFields.length||!builderSteps.length;
+  $('add-builder-step').disabled=!builderFields.length||builderSteps.length>=20;$('create-from-template').disabled=!builderFields.length||(!builderSteps.length&&!(activeNewConfig&&activeNewConfig.formula));
  }
 
  function setBuilderStatus(message,error){const node=$('new-calculator-status');node.textContent=message;node.classList.toggle('error',!!error);}
@@ -207,7 +207,7 @@ function initStudio(){
    builderFields.forEach((field,index)=>{const row=el('div',{className:'guided-field-row'}),label=el('label',{},'Question '+(index+1)),input=el('input',{type:'text',maxlength:'60',value:field.label,'aria-label':'Question '+(index+1)});input.addEventListener('input',()=>{field.label=input.value;activeNewConfig.fields=builderFields;updatePreview();});label.appendChild(input);row.appendChild(label);guidedFields.appendChild(row);});
   }
   function chooseGuidedTemplate(key){
-   if(key==='blank'){edit.hidden=true;document.querySelector('.studio-advanced-builder').open=true;setBuilderStatus('Add your questions and calculation steps below.');return;}
+   if(key==='blank'){activeNewConfig={mode:'custom',formula:'',fields:builderFields,logic:builderSteps};$('guided-selected-title').textContent='Start from blank';$('guided-selected-help').textContent='Add the questions people should answer, then connect them with calculation steps.';edit.hidden=false;grid.hidden=true;renderGuidedFields();document.querySelector('.studio-advanced-builder').open=true;setBuilderStatus('Add your questions and calculation steps below.');return;}
    const t=guidedTemplates[key];if(!t)return;
    const cfg={mode:'custom',sourceUrl:'',name:t.name,description:t.help,brand:'',color:'#2563eb',background:'#fbfcfd',textColor:'#172638',formula:t.formula,logic:[],fields:t.fields.map(f=>({key:f.key,label:f.label,placeholder:'Enter '+f.label.toLowerCase(),type:f.type,required:true,defaultValue:'',min:'',max:'',options:[]})),resultLabel:t.resultLabel,prefix:t.prefix||'',currency:t.currency||'NONE'};
    builderFields=cfg.fields;builderSteps=[];activeNewConfig=cfg;setForm(cfg);$('new-calculator-name').value=cfg.name;$('new-calculator-description').value=t.help;$('guided-selected-title').textContent=t.title;$('guided-selected-help').textContent=t.help;
