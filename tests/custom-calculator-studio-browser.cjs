@@ -110,7 +110,8 @@ const navigate = async url => {
       gallery:!!document.getElementById('logo-file-gallery'),
       crop:!!document.getElementById('logo-shape'),
       size:!!document.getElementById('logo-size'),
-      position:!!document.getElementById('logo-position')
+      position:!!document.getElementById('logo-position'),
+      radius:!!document.getElementById('logo-border-radius')
     }))()`);
     assert.equal(palette.swatches,64,'All 64 named colour swatches render');
     assert.equal(palette.themes,10,'All 10 coordinated themes render');
@@ -120,6 +121,7 @@ const navigate = async url => {
     assert.equal(palette.crop,false,'Logo crop and shape controls are not exposed');
     assert.equal(palette.size,false,'Logo size controls are not exposed');
     assert.equal(palette.position,false,'Logo position controls are not exposed');
+    assert.equal(palette.radius,false,'Logo corner radius controls are not exposed');
 
     await evaluate('document.getElementById("mode-new").click()');
     const guidedStart=await evaluate(`(() => ({
