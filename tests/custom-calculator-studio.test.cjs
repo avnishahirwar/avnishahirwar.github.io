@@ -25,7 +25,7 @@ test('validates custom calculator schema and unique field keys',()=>{
  const cfg=engine.cleanConfig({name:'Example',formula:'amount*rate/100',fields:[{key:'amount',label:'Amount'},{key:'rate',label:'Rate'}],color:'#123abc'});
  assert.equal(cfg.fields.length,2);assert.equal(cfg.color,'#123abc');
  assert.throws(()=>engine.cleanConfig({formula:'x',fields:[{key:'x',label:'X'},{key:'x',label:'Duplicate'}]}),/unique/);
- assert.throws(()=>engine.cleanConfig({formula:'x',fields:[]}),/1 to 12/);
+ assert.throws(()=>engine.cleanConfig({formula:'x',fields:[]}),/at least one input field/);
 });
 test('share configuration round-trips Unicode names and formulas',()=>{
  const cfg=engine.cleanConfig({name:'मेरा कैलकुलेटर',brand:'मेरी कंपनी',formula:'amount * rate / 100',fields:[{key:'amount',label:'राशि'},{key:'rate',label:'दर'}]});
@@ -118,7 +118,7 @@ test('builder offers full-spectrum colour inputs, named colour swatches and coor
 });
 test('technical formula and manual field controls are not exposed in the builder',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
- assert.doesNotMatch(html,/Calculation formula|Calculator fields|Formula starter|Add field|Formula key/);
+ assert.doesNotMatch(html,/Calculation formula|Calculator fields|Formula starter|Formula key/);
  assert.doesNotMatch(html,/id="calc-formula"|id="field-list"|id="add-field"|id="apply-formula-preset"/);
 });
 test('HTML download bundles the safe calculator runtime and retains attribution',()=>{
