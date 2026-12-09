@@ -207,10 +207,11 @@ function initStudio(){
    builderFields.forEach((field,index)=>{const row=el('div',{className:'guided-field-row'}),label=el('label',{},'Question '+(index+1)),input=el('input',{type:'text',maxlength:'60',value:field.label,'aria-label':'Question '+(index+1)});input.addEventListener('input',()=>{field.label=input.value;activeNewConfig.fields=builderFields;updatePreview();});label.appendChild(input);row.appendChild(label);guidedFields.appendChild(row);});
   }
   function chooseGuidedTemplate(key){
+   document.documentElement.dataset.guidedTemplateSelected=key;
    if(key==='blank'){activeNewConfig={mode:'custom',formula:'',fields:builderFields,logic:builderSteps};$('guided-selected-title').textContent='Start from blank';$('guided-selected-help').textContent='Add the questions people should answer, then connect them with calculation steps.';edit.hidden=false;grid.hidden=true;renderGuidedFields();document.querySelector('.studio-advanced-builder').open=true;setBuilderStatus('Add your questions and calculation steps below.');return;}
    const t=guidedTemplates[key];if(!t)return;
    const cfg=cleanConfig({mode:'custom',sourceUrl:'',name:t.name,description:t.help,brand:'',color:'#2563eb',background:'#fbfcfd',textColor:'#172638',formula:t.formula,logic:[],fields:t.fields.map(f=>({key:f.key,label:f.label,placeholder:'Enter '+f.label.toLowerCase(),type:f.type,required:true,defaultValue:'',min:f.min||'',max:f.max||'',options:[]})),resultLabel:t.resultLabel,prefix:t.prefix||'',currency:t.currency||'NONE'});
-   builderFields=cfg.fields;builderSteps=[];activeNewConfig=cfg;setForm(cfg);$('new-calculator-name').value=cfg.name;$('new-calculator-description').value=t.help;$('guided-selected-title').textContent=t.title;$('guided-selected-help').textContent=t.help;
+   builderFields=cfg.fields;builderSteps=[];activeNewConfig=cfg;$('guided-selected-title').textContent=t.title;$('guided-selected-help').textContent=t.help;setForm(cfg);$('new-calculator-name').value=cfg.name;$('new-calculator-description').value=t.help;
    renderGuidedFields();edit.hidden=false;document.querySelector('.studio-advanced-builder').open=false;setBuilderStatus('Ready. Rename the questions if needed, then open the live preview.');
    if(grid)grid.hidden=true;
   }
