@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indian Railway Fare Calculator – Fare Estimate & Live Enquiry | Friendly Calculator</title>
+<meta name="description" content="Estimate an Indian train ticket total from fare components, or continue to the official Indian Railways live fare enquiry for train, date, stations, class and quota.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/india-tools/indian-railway-fare-calculator.html">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="Indian Railway Fare Calculator | Friendly Calculator">
+<meta property="og:description" content="Estimate ticket totals and continue to official Indian Railways fare enquiry.">
+<meta property="og:url" content="https://friendlycalculator.in/india-tools/indian-railway-fare-calculator.html">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Indian Railway Fare Calculator">
+<meta name="twitter:description" content="Fare estimate and official live fare enquiry in one place.">
+<meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Indian Railway Fare Calculator","description":"Calculate an indicative ticket total from fare components and access official Indian Railways fare enquiry.","url":"https://friendlycalculator.in/india-tools/indian-railway-fare-calculator.html","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en"}</script>
+<style>
+:root{color-scheme:light}body{margin:0;background:#f5f7f9;color:#172638;font:16px/1.65 system-ui,sans-serif}.rw-wrap{width:min(980px,92%);margin:auto}.rw-hero{padding:26px 0 10px}.rw-hero h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2;margin:.25em 0}.rw-meta{color:#526477;font-size:.92rem}.rw-panel,.rw-content{background:#fff;border:1px solid #dfe5eb;border-radius:14px;padding:20px;margin:18px 0}.rw-panel h2,.rw-content h2{margin-top:0}.rw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rw-field{display:grid;gap:6px;font-weight:650}.rw-field input,.rw-field select{box-sizing:border-box;width:100%;padding:11px;border:1px solid #b9c5d0;border-radius:8px;font:inherit;background:#fff;color:#172638}.rw-action{display:inline-block;border:0;border-radius:8px;background:#173e5b;color:#fff;padding:12px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.rw-result{margin-top:16px;padding:16px;background:#edf4f8;border-radius:10px}.rw-result[hidden]{display:none}.rw-result table{width:100%;border-collapse:collapse}.rw-result td{padding:6px 0;border-bottom:1px solid #d5e0e8}.rw-result td:last-child{text-align:right;font-variant-numeric:tabular-nums}.rw-total{font-size:1.35rem;font-weight:800}.rw-note{font-size:.93rem;color:#526477}.rw-callout{border-left:4px solid #d39a34;padding:10px 14px;background:#fff8e9}.rw-links{display:flex;flex-wrap:wrap;gap:14px}.rw-links a{font-weight:650}@media(max-width:640px){.rw-grid{grid-template-columns:1fr}.rw-panel,.rw-content{padding:16px}}
+</style>
+<script defer src="/assets/site-shell.js?v=20261202-footer-links-v1"></script>
+<script defer src="/assets/fc-cmp.js?v=20261208-cmp-v1"></script>
+</head>
+<body>
+<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="Friendly Calculator home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a><nav class="fc-global-links" aria-label="Primary navigation"><a href="/">Home</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/calculator/india-calculators.html">India Calculators</a></nav></div></header>
+<main class="rw-wrap">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/india-calculators.html">India calculators</a> / Indian Railway Fare Calculator</nav>
+<section class="rw-hero"><p class="rw-meta">INDIA · RAIL TRAVEL · INR · FREE TOOL</p><h1>Indian Railway Fare Calculator</h1><p>Estimate a ticket total from the fare components shown to you, or continue to the official Indian Railways fare enquiry for a train-specific fare.</p><p class="rw-meta">This independent tool is not affiliated with Indian Railways, IRCTC or CRIS.</p></section>
+
+<section class="rw-panel" id="estimate">
+<h2>1. Fare estimate calculator</h2>
+<p>Enter the fare components for one passenger from a current railway fare quote or fare table. The calculator adds the components and multiplies by the number of passengers. It does not invent a distance-based fare.</p>
+<form id="fare-form" class="rw-grid">
+<label class="rw-field">Travel class
+<select id="class"><option value="2S">Second Sitting (2S)</option><option value="CC">AC Chair Car (CC)</option><option value="SL" selected>Sleeper (SL)</option><option value="3E">AC 3 Economy (3E)</option><option value="3A">AC 3 Tier (3A)</option><option value="2A">AC 2 Tier (2A)</option><option value="1A">AC First Class (1A)</option><option value="EC">Executive Chair Car (EC)</option><option value="EA">Executive Anubhuti (EA)</option><option value="FC">First Class (FC)</option></select></label>
+<label class="rw-field">Number of passengers <input id="passengers" type="number" min="1" max="20" step="1" value="1" required></label>
+<label class="rw-field">Basic fare per passenger (₹) <input id="basic" type="number" min="0" step="0.01" value="500" required></label>
+<label class="rw-field">Reservation charge per passenger (₹) <input id="reservation" type="number" min="0" step="0.01" value="0" required></label>
+<label class="rw-field">Superfast surcharge per passenger (₹) <input id="superfast" type="number" min="0" step="0.01" value="0" required></label>
+<label class="rw-field">Other charges per passenger (₹) <input id="other" type="number" min="0" step="0.01" value="0" required></label>
+<label class="rw-field">GST on applicable components (%) <input id="gst" type="number" min="0" max="100" step="0.01" value="0" required></label>
+<button class="rw-action" type="submit">Calculate estimated total</button>
+</form>
+<div id="fare-result" class="rw-result" role="status" aria-live="polite" hidden></div>
+<p class="rw-note">GST is applied to the basic fare only in this estimate. Enter the GST rate only when applicable and confirm the taxable components on the official quote. Rounding, concessions, child fares, dynamic pricing, Tatkal charges and other rules can change the payable amount.</p>
+</section>
+
+<section class="rw-panel" id="live-enquiry">
+<h2>2. Official live fare enquiry</h2>
+<p>For a train-specific fare, Indian Railways asks for the train number, journey date, source station, destination station, class and quota. Use the official enquiry page to check the current fare.</p>
+<div class="rw-callout"><strong>Live data status:</strong> The official enquiry is opened on the Indian Railways website. This page does not scrape or claim to display live results inside Friendly Calculator.</div>
+<a class="rw-action" href="https://www.indianrail.gov.in/enquiry/FARE/FareEnquiry.jsp?locale=en" target="_blank" rel="noopener noreferrer">Open official Indian Railways Fare Enquiry</a>
+<p class="rw-note">The official page may require a captcha. Review the displayed fare and availability there; the final amount at the authorised booking checkout is controlling.</p>
+</section>
+
+<section class="rw-content">
+<h2>How the estimate works</h2>
+<p>Estimated per-passenger amount = basic fare + reservation charge + superfast surcharge + other entered charges + applicable GST. Estimated group total = per-passenger amount × passenger count. The GST field is a simplified input and is not a tax determination.</p>
+<h2>Why use official live enquiry?</h2>
+<p>Train fares can depend on the train, route, travel date, class, quota, concessions and dynamic pricing. Indian Railways provides a dedicated Fare Enquiry facility for those journey-specific details. Integration of an embedded third-party train-information service requires an authorised service arrangement; no private API key is requested or stored by this page.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does this page show live train fares automatically?</h3><p>No. The live enquiry button opens the official Indian Railways fare enquiry. The estimate calculator works locally from the fare components you enter.</p>
+<h3>Is the estimate a booking price?</h3><p>No. It is a calculation aid only. Confirm the final payable fare on the official railway or authorised booking platform before payment.</p>
+<h3>Does the calculator store my inputs?</h3><p>No. Calculations run in your browser and the form does not submit your entries to our server.</p>
+<div class="rw-links"><a href="/calculator/india-calculators.html">Explore India calculators</a><a href="/calculator/methodology.html">Calculation methodology</a><a href="/calculator/disclaimer.html">Disclaimer</a><a href="https://contents.irctc.co.in/en/TIES_Policy.pdf" target="_blank" rel="noopener noreferrer">IRCTC Train Information Enquiry Services policy</a></div>
+</section>
+</main>
+<script>
+(function(){
+var form=document.getElementById('fare-form'),result=document.getElementById('fare-result');
+var money=function(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);};
+form.addEventListener('submit',function(e){
+e.preventDefault();
+var p=Number(document.getElementById('passengers').value),b=Number(document.getElementById('basic').value),r=Number(document.getElementById('reservation').value),s=Number(document.getElementById('superfast').value),o=Number(document.getElementById('other').value),g=Number(document.getElementById('gst').value);
+if(!Number.isInteger(p)||p<1||p>20||[b,r,s,o,g].some(function(v){return !Number.isFinite(v)||v<0;})||g>100){result.hidden=false;result.textContent='Please enter valid non-negative amounts, a valid GST rate and 1–20 passengers.';return;}
+var tax=b*g/100,one=b+r+s+o+tax,total=one*p;
+result.hidden=false;
+result.innerHTML='<p class="rw-total">Estimated group total: '+money(total)+'</p><table><tr><td>Basic fare × '+p+'</td><td>'+money(b*p)+'</td></tr><tr><td>Reservation charges × '+p+'</td><td>'+money(r*p)+'</td></tr><tr><td>Superfast surcharge × '+p+'</td><td>'+money(s*p)+'</td></tr><tr><td>Other charges × '+p+'</td><td>'+money(o*p)+'</td></tr><tr><td>GST estimate × '+p+'</td><td>'+money(tax*p)+'</td></tr><tr><td><strong>Per passenger</strong></td><td><strong>'+money(one)+'</strong></td></tr></table><p class="rw-note">Class selected: '+document.getElementById('class').selectedOptions[0].text+'. This is an estimate from the amounts you entered.</p>';
+});
+})();
+</script>
+</body>
+</html>
