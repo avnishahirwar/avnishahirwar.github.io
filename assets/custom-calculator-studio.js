@@ -26,15 +26,16 @@ function parseFormula(source,values,syntaxOnly){
 }
 function sanitizeSvg(markup){
  if(typeof markup!=='string'||markup.length>40000)throw Error('SVG logo must be 40 KB or smaller.');
- let svg=markup.replace(/<!--[\\s\\S]*?-->/g,'').replace(/<\\?xml[^>]*>/gi,'').replace(/<!DOCTYPE[\\s\\S]*?>/gi,'').replace(/<!ENTITY[\\s\\S]*?>/gi,'');
- if(!/^\\s*<svg(?:\\s|>)/i.test(svg))throw Error('The selected file is not a valid SVG image.');
- svg=svg.replace(/<(script|foreignObject|iframe|object|embed|audio|video|image|style|link)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi,'').replace(/<(script|foreignObject|iframe|object|embed|audio|video|image|style|link)\\b[^>]*\\/?>/gi,'');
- svg=svg.replace(/\\s+on[a-z]+\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s>]+)/gi,'');
- svg=svg.replace(/\\s+(?:href|xlink:href|src)\\s*=\\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|[^\\s>]+)/gi,'');
- svg=svg.replace(/\\s+style\\s*=\\s*("[^"]*"|'[^']*')/gi,(m,v)=>/url\\s*\\(|expression\\s*\\(|@import|javascript:/i.test(v)?'':' style='+v);
- svg=svg.replace(/url\\s*\\(\\s*(?!#)[^)]+\\)/gi,'none');
- if(/javascript:|data:text\\/html|https?:\\/\\//i.test(svg))throw Error('SVG contains an unsafe external or script reference.');
- if(!/<\\/svg\\s*>\\s*$/i.test(svg))throw Error('SVG markup is incomplete.');
+ let svg=markup.replace(/<!--[\s\S]*?-->/g,'').replace(/<\?xml[^>]*>/gi,'');
+ if(/<!DOCTYPE|<!ENTITY/i.test(svg))throw Error('SVG document types and entities are not allowed.');
+ if(!/^\s*<svg(?:\s|>)/i.test(svg))throw Error('The selected file is not a valid SVG image.');
+ svg=svg.replace(/<(script|foreignObject|iframe|object|embed|audio|video|image|style|link)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(script|foreignObject|iframe|object|embed|audio|video|image|style|link)\b[^>]*\/?>/gi,'');
+ svg=svg.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,'');
+ svg=svg.replace(/\s+(?:href|xlink:href|src)\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|[^\s>]+)/gi,'');
+ svg=svg.replace(/\s+style\s*=\s*("[^"]*"|'[^']*')/gi,(m,v)=>/url\s*\(|expression\s*\(|@import|javascript:/i.test(v)?'':' style='+v);
+ svg=svg.replace(/url\s*\(\s*(?!#)[^)]+\)/gi,'none');
+ if(/javascript:|data:text\/html/i.test(svg))throw Error('SVG contains an unsafe script reference.');
+ if(!/<\/svg\s*>\s*$/i.test(svg))throw Error('SVG markup is incomplete.');
  return svg;
 }
 function cleanConfig(input){
@@ -162,7 +163,7 @@ function initStudio(){
  }
  function shareUrl(cfg){const url=new URL('/custom-calculator/view.html',location.origin);url.searchParams.set('config',encodeConfig(cfg));if(url.href.length>150000)throw Error('This calculator is too large for a share link. Reduce the logo file size and try again.');return url.href;}
  function toggleEditorMode(){const source=$('calculator-mode').value==='source';$('custom-logic-editor').hidden=source;$('switch-custom-mode').hidden=!source;$('switch-library-mode').hidden=source;$('source-mode-note').hidden=!source;}
- function updateControlLabels(){$('width-value').textContent=$('calculator-width').value;$('height-value').textContent=$('calculator-height').value;$('rotation-value').textContent=$('calculator-rotation').value;}
+ function updateControlLabels(){$('width-value').textContent=$('calculator-width').value;$('height-value').textContent=$('calculator-height').value;$('rotation-value').textContent=$('calculator-rotation').value;if($('logo-size-value'))$('logo-size-value').textContent=$('logo-size').value;}
  $('switch-custom-mode').addEventListener('click',()=>{$('calculator-mode').value='custom';$('source-calculator-url').value='';toggleEditorMode();updateControlLabels();updatePreview();say('Custom formula mode enabled. Add fields and configure your formula.');});
  $('switch-library-mode').addEventListener('click',()=>{$('catalog-heading').scrollIntoView({behavior:'smooth',block:'start'});$('catalog-search').focus({preventScroll:true});say('Choose another calculator from the published library.');});
  $('reset-appearance').addEventListener('click',()=>{$('theme-color').value='#2563eb';$('background-color').value='#fbfcfd';$('text-color').value='#172638';$('transparent-background').checked=false;$('calculator-width').value='100';$('calculator-height').value='420';$('calculator-rotation').value='0';$('font-family').value='system';$('layout-style').value='comfortable';updatePreview();say('Appearance reset to normal defaults.');});
@@ -192,7 +193,7 @@ function initStudio(){
    else{if(!['image/png','image/jpeg','image/webp'].includes(mime)&&!['png','jpg','jpeg','webp'].includes(ext))throw Error('Supported logo formats: PNG, JPG, WEBP and SVG.');const bitmap=await createImageBitmap(file),max=512,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height)),w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,w,h);if(bitmap.close)bitmap.close();let data=canvas.toDataURL('image/webp',0.82);if(data.length>100000)data=canvas.toDataURL('image/webp',0.68);if(data.length>100000)throw Error('Logo could not be compressed enough. Choose a simpler or smaller image.');$('logo-url').value=data;}
    updatePreview();say('Logo uploaded and optimised. The logo is included in share links, JSON and embed code.');
   }catch(error){say(error.message,true);}finally{event.target.value='';}}));
-  $('reset-logo').addEventListener('click',()=>{$('logo-url').value='';$('logo-shape').value='original';$('logo-size').value='96';$('logo-position').value='center';$('logo-transparent').checked=true;updatePreview();say('Logo removed and its presentation reset to original defaults.');});
+  $('reset-logo').addEventListener('click',()=>{$('logo-shape').value='original';$('logo-size').value='96';$('logo-position').value='center';$('logo-transparent').checked=true;updateControlLabels();updatePreview();say('Logo presentation reset to original settings. Your selected image is kept.');});
  }
 }
 function initShared(){const target=document.getElementById('shared-calculator-root');if(!target)return;try{const encoded=new URLSearchParams(location.search).get('config');if(!encoded)throw Error('This link does not contain a calculator configuration.');const cfg=decodeConfig(encoded);document.title=cfg.name+' | Friendly Calculator';buildCalculator(target,cfg,false);}catch(error){target.replaceChildren(el('div',{className:'shared-error'},'Unable to load this calculator: '+error.message));}}
