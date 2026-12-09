@@ -209,3 +209,23 @@ test('share URLs and embeds include logo configuration in encoded config',()=>{
  assert.match(source,/logoUrl/);
  assert.match(source,/url\.href\.length>150000/);
 });
+
+
+test('Studio settings use valid compact accordion markup',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const editor=html.match(/<section class="studio-panel studio-editor"[\\s\\S]*?<\\/section>/)?.[0];
+ assert.ok(editor,'the Studio editor section should exist');
+ const accordions=[...editor.matchAll(/<details class="studio-accordion"([^>]*)>/g)];
+ assert.equal(accordions.length,5,'all five settings groups should be present');
+ assert.equal(accordions.filter(match=>/\\bopen\\b/.test(match[1])).length,1,'only Basic details should be expanded initially');
+ const voidTags=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+ const stack=[];
+ for(const match of editor.matchAll(/<\\/?([a-z][a-z0-9-]*)\\b[^>]*>/gi)){
+  const tag=match[1].toLowerCase();
+  if(match[0].startsWith('</')){
+   if(voidTags.has(tag)) continue;
+   assert.equal(stack.pop(),tag,'editor HTML tags should be correctly nested');
+  }else if(!voidTags.has(tag)&&!match[0].endsWith('/>')) stack.push(tag);
+ }
+ assert.deepEqual(stack,[],'editor HTML should not leave unclosed tags');
+});
