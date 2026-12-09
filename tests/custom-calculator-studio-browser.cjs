@@ -167,7 +167,7 @@ const fillAndSubmit = async (first, second) => {
       attribution: document.querySelector('.shared-powered a')?.textContent,
       noindex: document.querySelector('meta[name="robots"]')?.content
     }))()`);
-    assert.equal(shared.calculatorName, 'My Business Calculator');
+    assert.equal(shared.calculatorName, 'Percentage Calculator');
     assert.equal(shared.form, true, 'Shared viewer renders a working calculator');
     assert.equal(shared.attribution, 'Friendly Calculator', 'Shared viewer retains brand attribution');
     assert.equal(shared.noindex, 'noindex,nofollow', 'Shared calculator URLs remain noindex');
