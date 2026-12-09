@@ -152,7 +152,7 @@ function initStudio(){
  renderFields();updatePreview();refreshSaved();initCloud();initColorPalette();initCalculatorLibrary();
 }
 function initShared(){const target=document.getElementById('shared-calculator-root');if(!target)return;try{const encoded=new URLSearchParams(location.search).get('config');if(!encoded)throw Error('This link does not contain a calculator configuration.');const cfg=decodeConfig(encoded);document.title=cfg.name+' | Friendly Calculator';buildCalculator(target,cfg,false);}catch(error){target.replaceChildren(el('div',{className:'shared-error'},'Unable to load this calculator: '+error.message));}}
-const api={parseFormula,cleanConfig,encodeConfig,decodeConfig,buildCalculator};root.FriendlyCalculatorStudio=api;
+const api={parseFormula,cleanConfig,encodeConfig,decodeConfig,buildCalculator,calculatorTemplates:STARTER_TEMPLATES};root.FriendlyCalculatorStudio=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof document!=='undefined'){document.addEventListener('DOMContentLoaded',()=>{initStudio();initShared();});}
 })(typeof window!=='undefined'?window:globalThis);
