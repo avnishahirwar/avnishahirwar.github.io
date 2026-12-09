@@ -177,6 +177,27 @@ const navigate = async url => {
       return document.querySelector('#calculator-preview .preview-result strong')?.textContent||'';
     })()`);
     assert.equal(Number(discountResult.replace(/[^0-9.-]/g,'')),1800,'10% discount on 2000 calculates as 1800');
+    await evaluate('document.getElementById("guided-back").click()');
+    await evaluate('document.querySelector("#guided-template-grid [data-template=\\\"blank\\\"]").click()');
+    const blankStart=await evaluate(`(() => ({
+      fields:document.querySelectorAll('#builder-fields .studio-builder-card').length,
+      steps:document.querySelectorAll('#builder-steps .studio-builder-card').length,
+      advancedOpen:document.querySelector('.studio-advanced-builder')?.open,
+      name:document.getElementById('new-calculator-name')?.value
+    }))()`);
+    assert.equal(blankStart.fields,0,'Start from blank clears previously selected starter fields');
+    assert.equal(blankStart.steps,0,'Start from blank clears previously selected calculation steps');
+    assert.equal(blankStart.advancedOpen,true,'The visual builder opens for a blank calculator');
+    assert.equal(blankStart.name,'My Calculator','Blank calculator starts with a neutral name');
+    await evaluate('document.getElementById("add-builder-field").click()');
+    await evaluate('document.getElementById("add-builder-step").click()');
+    await evaluate('document.getElementById("create-from-template").click()');
+    const blankPreview=await evaluate(`(() => ({
+      fields:document.querySelectorAll('#calculator-preview .preview-input').length,
+      heading:document.querySelector('#calculator-preview .calculator-preview h3')?.textContent
+    }))()`);
+    assert.equal(blankPreview.fields,1,'Blank builder creates a calculator from a new input');
+    assert.equal(blankPreview.heading,'My Calculator','Blank builder preview uses the new calculator name');
     await navigate(new URL('/custom-calculator/', ORIGIN).href);
 
     await evaluate('document.getElementById("catalog-load").click()');
