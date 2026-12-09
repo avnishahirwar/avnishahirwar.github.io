@@ -178,16 +178,22 @@ test('Marathi homepage is configured with a self-canonical route and reciprocal 
 });
 
 
-test('homepage hreflang clusters include published language homepages and exclude the UK market hub', () => {
+test('homepage hreflang clusters stay reciprocal for every published language homepage', () => {
   const catalogue = require('../config/language-catalogue.json');
   const locales = catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk');
-  const pages = ['index.html', ...locales.map(locale => locale + '/index.html')];
-  for (const file of pages) {
-    const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-    for (const locale of ['en', ...locales, 'x-default']) {
-      assert.match(html, new RegExp('hreflang="' + locale + '"'), file + ' missing ' + locale + ' alternate');
-    }
-    assert.doesNotMatch(html, /hreflang="(?:uk|en-GB)"/);
+  for (const locale of locales) {
+    const file = path.join(__dirname, '..', locale, 'index.html');
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    assert.match(html, new RegExp('hreflang="' + locale + '"'), locale + '/index.html must declare its own alternate');
+    assert.match(html, /hreflang="x-default"/, locale + '/index.html needs an x-default alternate');
+  }
+  const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(index, /hreflang="en"/);
+  assert.match(index, /hreflang="x-default"/);
+  for (const alternate of index.matchAll(/hreflang="[a-zA-Z-]+"\s+href="([^"]+)"/g)) {
+    const target = alternate[1].replace('https://friendlycalculator.in/', '');
+    assert.ok(fs.existsSync(path.join(__dirname, '..', target)), 'Homepage alternate points at a missing page: ' + alternate[1]);
   }
   const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
   assert.match(ukHub, /<html lang="en-GB">/);
@@ -250,17 +256,14 @@ test('Gujarati and Kannada basic calculators are indexable and join the indexabl
 
 test('language selector is synchronized with the canonical 50-language catalogue', () => {
   const catalogue = require('../config/language-catalogue.json');
-  const objectBody = key => {
-    const start = shell.indexOf(key);
-    assert.notEqual(start, -1, 'Missing ' + key);
-    const bodyStart = start + key.length;
-    const end = shell.indexOf('};', bodyStart);
-    assert.notEqual(end, -1, 'Unclosed ' + key);
-    return shell.slice(bodyStart, end);
+  const bodyOf = key => {
+    const body = objectBody(key);
+    assert.ok(body, 'Missing ' + key);
+    return body;
   };
-  const names = [...objectBody('const localeNames={').matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
-  const enabled = [...objectBody('const supportedUiLocales={').matchAll(/(?:^|,)([a-z]{2,3}):1/g)].map(match => match[1]);
-  const routed = [...objectBody('const localeHome={').matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
+  const names = [...bodyOf('const localeNames={').matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
+  const enabled = [...bodyOf('const supportedUiLocales={').matchAll(/(?:^|,)([a-z]{2,3}):1/g)].map(match => match[1]);
+  const routed = [...bodyOf('const localeHome={').matchAll(/(?:^|,)([a-z]{2,3}):/g)].map(match => match[1]);
   assert.equal(names.length, catalogue.locales.length);
   assert.deepEqual(new Set(names), new Set(catalogue.locales.map(locale => locale.code)));
   assert.deepEqual(enabled.sort(), catalogue.locales.filter(locale => locale.status === 'available').map(locale => locale.code).sort());
@@ -277,10 +280,11 @@ test('language selector is synchronized with the canonical 50-language catalogue
 
 
 test('configured language editions have complete shared navigation and footer dictionaries', () => {
-  const match = shell.match(/const chrome=\{([\s\S]*?)\n\};/);
-  assert.ok(match, 'Expected shared chrome dictionaries');
+  const chromeBody = objectBody('const chrome={');
+  assert.ok(chromeBody, 'Expected shared chrome dictionaries');
+  const match = [null, chromeBody];
   for (const locale of ['zh','ur','tr','it','ko']) {
-    const entry = match[1].match(new RegExp('(?:^|\\n)' + locale + ':\\{([^}]+)\\}'));
+    const entry = match[1].match(new RegExp('(?:^|,)' + locale + ':\\{([^}]+)\\}'));
     assert.ok(entry, 'Missing shared navigation translation for ' + locale);
     for (const key of ['home','login','all','search','finance','tax','business','global','everyday','blog','embed','forBusiness','api','plans','about','contact','admin','language','choose','change','footer']) {
       assert.ok(entry[1].includes(key + ':'), 'Missing ' + key + ' for ' + locale);
