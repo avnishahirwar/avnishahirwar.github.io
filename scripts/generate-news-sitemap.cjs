@@ -124,18 +124,18 @@ function buildNewsSitemap({ root = ROOT, now = new Date() } = {}) {
 }
 
 function syncSitemapReferences(root, includeNewsSitemap) {
-  const indexPaths = [path.join(root, 'sitemap.xml'), path.join(root, 'sitemap-index.xml')];
+  const indexPath = path.join(root, 'sitemap-index.xml');
   const robotsPath = path.join(root, 'robots.txt');
   const indexLine = '  <sitemap><loc>' + SITE_ORIGIN + '/sitemap-news.xml</loc></sitemap>';
   const robotsLine = 'Sitemap: ' + SITE_ORIGIN + '/sitemap.xml';
-  let indexes = indexPaths.map(file => fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
+  let index = fs.readFileSync(indexPath, 'utf8');
   let robots = fs.readFileSync(robotsPath, 'utf8');
   if (includeNewsSitemap) {
-    indexes = indexes.map(index => index.includes(indexLine) ? index : index.replace('</sitemapindex>', indexLine + '\n</sitemapindex>'));
+    if (!index.includes(indexLine)) index = index.replace('</sitemapindex>', indexLine + '\n</sitemapindex>');
   } else {
-    indexes = indexes.map(index => index.split('\n').filter(line => !line.includes('/sitemap-news.xml')).join('\n'));
+    index = index.split('\n').filter(line => !line.includes('/sitemap-news.xml')).join('\n');
   }
-  indexPaths.forEach((file, i) => { if (indexes[i].includes('<sitemapindex')) fs.writeFileSync(file, indexes[i]); });
+  fs.writeFileSync(indexPath, index);
   robots = robots.split(/\r?\n/).filter(line => !/^Sitemap:/i.test(line)).concat(robotsLine).join('\n') + '\n';
   fs.writeFileSync(robotsPath, robots);
 }
@@ -149,11 +149,11 @@ function main() {
     if (current !== xml) {
       throw new Error('sitemap-news.xml is stale or differs from the current 48-hour NewsArticle set. Run node scripts/generate-news-sitemap.cjs to refresh it.');
     }
-    const indexes = ['sitemap.xml', 'sitemap-index.xml'].map(file => fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    const index = fs.readFileSync(path.join(ROOT, 'sitemap-index.xml'), 'utf8');
     const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
     const expected = entries.length > 0;
-    if (indexes.some(index => index.includes('/sitemap-news.xml') !== expected) || !robots.includes('Sitemap: ' + SITE_ORIGIN + '/sitemap.xml') || robots.includes('/sitemap-news.xml')) {
-      throw new Error('News sitemap discovery references must exist only when at least one eligible NewsArticle is present. Run node scripts/generate-news-sitemap.cjs to synchronize them.');
+    if (index.includes('/sitemap-news.xml') !== expected || !robots.includes('Sitemap: ' + SITE_ORIGIN + '/sitemap.xml') || robots.includes('/sitemap-news.xml')) {
+      throw new Error('News sitemap discovery references must exist only in the master index, while robots.txt points to sitemap.xml. Run node scripts/generate-news-sitemap.cjs to synchronize them.');
     }
     console.log('News sitemap check passed: ' + entries.length + ' eligible article URLs; discovery references ' + (expected ? 'enabled.' : 'omitted.'));
     return;
