@@ -23,6 +23,11 @@ test('every calculator returns finite, non-error results with its default inputs
   }
 });
 
+test('INR display always uses two decimal places with Indian digit grouping', () => {
+  assert.equal(T.INR(2706939.4), '₹27,06,939.40');
+  assert.equal(T.INR(1500), '₹1,500.00');
+});
+
 test('EMI matches the standard formula (₹10 lakh, 8.5%, 20 years = ₹8,678.23)', () => {
   close(T.emi(1000000, 8.5, 20), 8678.23);
   close(T.emi(120000, 0, 1), 10000);
@@ -49,14 +54,14 @@ test('PPF 15-year maturity for the maximum deposit at 7.1%', () => {
 test('FD, lumpsum, simple and compound interest agree with hand calculations', () => {
   const fd = byId('fd').calc({P: 100000, rate: 8, years: 1});
   close(Number(fd.rows[0][1].replace(/[₹,]/g, '')), 108243.22, 0.01);
-  assert.equal(byId('si').calc({P: 100000, rate: 8, years: 3}).rows[0][1], '₹24,000');
-  assert.equal(byId('ci').calc({P: 100000, rate: 10, years: 2, n: 1}).rows[0][1], '₹21,000');
-  assert.equal(byId('lumpsum').calc({P: 100000, rate: 10, years: 2}).rows[0][1], '₹1,21,000');
+  assert.equal(byId('si').calc({P: 100000, rate: 8, years: 3}).rows[0][1], '₹24,000.00');
+  assert.equal(byId('ci').calc({P: 100000, rate: 10, years: 2, n: 1}).rows[0][1], '₹21,000.00');
+  assert.equal(byId('lumpsum').calc({P: 100000, rate: 10, years: 2}).rows[0][1], '₹1,21,000.00');
 });
 
 test('GST adds and removes tax correctly', () => {
-  assert.equal(byId('gst').calc({amt: 10000, rate: 18, mode: 'excl'}).rows[0][1], '₹1,800');
-  assert.equal(byId('gst').calc({amt: 11800, rate: 18, mode: 'incl'}).rows[0][1], '₹1,800');
+  assert.equal(byId('gst').calc({amt: 10000, rate: 18, mode: 'excl'}).rows[0][1], '₹1,800.00');
+  assert.equal(byId('gst').calc({amt: 11800, rate: 18, mode: 'incl'}).rows[0][1], '₹1,800.00');
 });
 
 test('income tax follows the Tax Year 2026-27 new-regime logic used by the full calculator', () => {
@@ -79,7 +84,7 @@ test('HRA exemption is the least of the three statutory limbs', () => {
 });
 
 test('gratuity uses wages × 15 ÷ 26 × completed years and needs five years', () => {
-  assert.equal(byId('gratuity').calc({salary: 26000, years: 10}).rows[0][1], '₹1,50,000');
+  assert.equal(byId('gratuity').calc({salary: 26000, years: 10}).rows[0][1], '₹1,50,000.00');
   assert.ok(byId('gratuity').calc({salary: 26000, years: 4}).error);
 });
 
@@ -88,8 +93,8 @@ test('percentage, CAGR, BMI, discount and hike calculators', () => {
   assert.equal(byId('cagr').calc({start: 100, end: 200, years: 1}).rows[0][1], '100%');
   assert.equal(byId('bmi').calc({w: 70, h: 175}).rows[1][1], 'Normal weight');
   assert.equal(byId('bmi').calc({w: 100, h: 170}).rows[1][1], 'Obese');
-  assert.equal(byId('discount').calc({price: 2000, off: 25}).rows[0][1], '₹1,500');
-  assert.equal(byId('hike').calc({cur: 50000, pct: 10}).rows[0][1], '₹55,000');
+  assert.equal(byId('discount').calc({price: 2000, off: 25}).rows[0][1], '₹1,500.00');
+  assert.equal(byId('hike').calc({cur: 50000, pct: 10}).rows[0][1], '₹55,000.00');
 });
 
 test('age calculation handles month borrow and leap years', () => {
