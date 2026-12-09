@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friendly Calculator AI site operations</title>
+<meta name="description" content="How Friendly Calculator uses a read-only AI site-operations workflow to find maintenance, SEO and content-quality issues safely.">
+<link rel="canonical" href="https://friendlycalculator.in/calculator/ai-operations.html">
+<meta property="og:title" content="Friendly Calculator AI site operations">
+<meta property="og:description" content="Transparent information about audits, approvals and safety boundaries for Friendly Calculator maintenance automation.">
+<style>
+:root{color-scheme:light;--ink:#172b3d;--muted:#526579;--line:#d8e1e9;--accent:#0f5f88;--soft:#f4f8fb}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#fff}main{max-width:860px;margin:auto;padding:clamp(24px,5vw,64px) 20px 70px}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:0 0 16px}h2{margin-top:36px;line-height:1.2}p,li{max-width:72ch}.status{border:1px solid #b9d7c5;background:#f1fbf4;border-radius:12px;padding:14px 16px;margin:24px 0}.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}a{color:var(--accent)}code{background:#edf2f6;padding:2px 5px;border-radius:4px}.site-footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">Friendly Calculator</a> / AI site operations</p>
+<h1>AI site operations with approval gates</h1>
+<p>Friendly Calculator has a repository-level operations agent for finding incomplete maintenance work, SEO regressions, metadata gaps, duplicate-route risks and content-quality issues. The first phase is read-only. It creates an evidence-based queue for a maintainer instead of silently changing live pages.</p>
+<div class="status"><strong>Current status:</strong> the deterministic audit runs on repository pushes, once daily, and on manual request. Its reports are stored as a GitHub Actions artifact. No page publication, email campaign, ad-setting change or sales outreach is performed by this workflow.</div>
+<h2>What the audit checks</h2>
+<div class="card"><strong>Technical health</strong><br>It checks crawler files, sitemap roots, public AI documentation, workflow readiness and basic HTML metadata signals.</div>
+<div class="card"><strong>Content and SEO queue</strong><br>It counts pages with missing titles, descriptions or headings and points to sample evidence files. This is a triage signal, not an automatic rewrite instruction.</div>
+<div class="card"><strong>Maintenance readiness</strong><br>It records whether the site-operations agent definition and local audit command exist, and whether the working tree needs review before a change is made.</div>
+<h2>What it will not do</h2>
+<ul>
+<li>It will not invent traffic, users, revenue, rankings, testimonials or government endorsements.</li>
+<li>It will not create doorway pages, keyword stuffing, spam backlinks or duplicate calculator aliases.</li>
+<li>It will not send unsolicited email, WhatsApp, SMS or social messages.</li>
+<li>It will not publish AI-written financial, tax, legal, health or religious content without the repository quality checks and an approved change.</li>
+<li>It will not expose an API key in this static GitHub Pages site. A future conversational AI backend would need server-side secret storage, rate limits, privacy controls and an explicit deployment.</li>
+</ul>
+<h2>How fixes are approved</h2>
+<p>Each finding names its evidence, priority, proposed action and required approval. A deterministic repair can be prepared in a branch, tested and reviewed before it reaches <code>main</code>. Connector-backed traffic, Search Console, advertising and sales analysis remains separate because those systems require authorized account access and their own consent rules.</p>
+<h2>Reports and related pages</h2>
+<ul>
+<li><a href="/calculator/ai-integration.html">AI, API and MCP integration guidance</a></li>
+<li><a href="/calculator/methodology.html">Calculation methodology and source standards</a></li>
+<li><a href="/calculator/privacy.html">Privacy policy</a></li>
+<li><a href="/calculator/contact.html">Contact and correction requests</a></li>
+</ul>
+<div class="site-footer">© Friendly Calculator · <a href="/calculator/privacy.html">Privacy</a> · <a href="/calculator/terms.html">Terms</a> · <a href="/calculator/disclaimer.html">Disclaimer</a></div>
+</main>
+</body>
+</html>
