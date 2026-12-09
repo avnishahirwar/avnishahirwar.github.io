@@ -608,13 +608,6 @@
     "description": "Add calendar days to a selected date."
   },
   {
-    "name": "Add Minutes Calculator",
-    "url": "/calculators/add-minutes-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "add minutes calculator",
-    "description": "Add Minutes Calculator: a transparent browser-based calculator with formula, sample and assumptions."
-  },
-  {
     "name": "Add Time Calculator",
     "url": "/calculators/add-time-calculator.html",
     "category": "Everyday Life",
@@ -760,48 +753,6 @@
     "category": "EVERYDAY LIFE",
     "keywords": "age in days calculator",
     "description": "Open the Age in Days Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Age in Hours Calculator",
-    "url": "/calculators/age-in-hours-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "age in hours calculator",
-    "description": "Open the Age in Hours Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Age in Minutes Calculator",
-    "url": "/calculators/age-in-minutes-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "age in minutes calculator",
-    "description": "Open the Age in Minutes Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Age in Months Calculator",
-    "url": "/calculators/age-in-months-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "age in months calculator",
-    "description": "Open the Age in Months Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Age in Seconds Calculator",
-    "url": "/calculators/age-in-seconds-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "age in seconds calculator",
-    "description": "Open the Age in Seconds Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Age in Weeks Calculator",
-    "url": "/calculators/age-in-weeks-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "age in weeks calculator",
-    "description": "Age in Weeks Calculator: a transparent browser-based calculator with formula, sample and assumptions."
-  },
-  {
-    "name": "Age in Years Calculator",
-    "url": "/calculators/age-in-years-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "age in years calculator",
-    "description": "Age in Years Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Age in Years, Months, and Days Calculator",
@@ -1089,13 +1040,6 @@
     "category": "CONVERSION",
     "keywords": "angstrom to nm converter",
     "description": "Open the Angstrom to nm converter page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Angstrom to nanometer converter",
-    "url": "/calculators/angstrom-to-nanometer-converter.html",
-    "category": "Converters, Data & Technology",
-    "keywords": "angstrom nanometre length conversion angstrom nanometer nm conversion",
-    "description": "Convert angstroms into nanometres and metres."
   },
   {
     "name": "Angular Acceleration Calculator",
@@ -3854,13 +3798,6 @@
     "description": "Open the Cash Ratio Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Cash Out Refinance",
-    "url": "/calculators/cash-out-refinance-calculator.html",
-    "category": "FINANCE",
-    "keywords": "cash-out refinance calculator",
-    "description": "Open the Cash Out Refinance page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Cashback Value Calculator",
     "url": "/calculators/cashback-value-calculator.html",
     "category": "Everyday Life",
@@ -6456,13 +6393,6 @@
     "description": "Use this browser-only day of the week calculator to calculate an illustrative result from the inputs you provide."
   },
   {
-    "name": "Day of the Year Calculator",
-    "url": "/calculators/day-of-the-year-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "day of the year calculator",
-    "description": "Day of the Year Calculator: a transparent browser-based calculator with formula, sample and assumptions."
-  },
-  {
     "name": "Day Rate Converter Calculator",
     "url": "/calculators/day-rate-converter-calculator.html",
     "category": "Everyday Life",
@@ -6512,25 +6442,11 @@
     "description": "Measure how many days it takes on average to collect payment from credit sales."
   },
   {
-    "name": "Days to Months Calculator",
-    "url": "/calculators/days-to-months-calculator.html",
-    "category": "CONVERSION",
-    "keywords": "days to months calculator",
-    "description": "Open the Days to Months Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Days to Weeks Calculator",
     "url": "/calculators/days-to-weeks-calculator.html",
     "category": "CONVERSION",
     "keywords": "days to weeks calculator",
     "description": "Open the Days to Weeks Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Days to Years Calculator",
-    "url": "/calculators/days-to-years-calculator.html",
-    "category": "CONVERSION",
-    "keywords": "days to years calculator",
-    "description": "Open the Days to Years Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Days Until Calculator",
@@ -6699,13 +6615,6 @@
     "category": "FINANCE",
     "keywords": "debt to equity calculator",
     "description": "Open the Debt to Equity Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Debt to Income Ratio Calculator",
-    "url": "/calculators/debt-to-income-ratio-calculator.html",
-    "category": "Finance",
-    "keywords": "debt to income ratio calculator",
-    "description": "Calculate Debt to Income Ratio Calculator with a transparent formula and worked example."
   },
   {
     "name": "Debt-to-Capital Ratio Calculator",
@@ -6909,13 +6818,6 @@
     "category": "CONVERSION",
     "keywords": "degrees to radians converter",
     "description": "Open the Degrees to Radians Converter page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Degrees to Seconds Converter",
-    "url": "/calculators/degrees-to-seconds-converter.html",
-    "category": "CONVERSION",
-    "keywords": "degrees to seconds converter",
-    "description": "Open the Degrees to Seconds Converter page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Dehumidifier Runtime Calculator",
@@ -7603,13 +7505,6 @@
     "description": "Open the Dog Food Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Dog Food Portion — Dog Food Portion page — dog food portion calculator",
-    "url": "/calculators/dog-food-portion-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "dog food portion calculator",
-    "description": "Estimate daily dog food grams from weight and activity."
-  },
-  {
     "name": "Dog Harness Size Calculator",
     "url": "/calculators/dog-harness-size-calculator.html",
     "category": "BIOLOGY",
@@ -8098,13 +7993,6 @@
     "category": "FINANCE",
     "keywords": "ear calculator",
     "description": "Open the EAR Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Early Loan Payoff — Early Loan Payoff page — early loan payoff calculator",
-    "url": "/calculators/early-loan-payoff-calculator.html",
-    "category": "FINANCE",
-    "keywords": "early loan payoff calculator",
-    "description": "Open the Early Loan Payoff — Early Loan Payoff page — early loan payoff calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Early Retirement Calculator",
@@ -8904,13 +8792,6 @@
     "description": "Class-I heir shares of an estate (illustrative)."
   },
   {
-    "name": "Estimated Average Glucose",
-    "url": "/calculators/estimated-average-glucose-calculator.html",
-    "category": "Health",
-    "keywords": "estimated average glucose calculator",
-    "description": "Calculate Estimated Average Glucose Calculator with a stated formula, sample and limitations."
-  },
-  {
     "name": "Estimated One-Rep Max Calculator",
     "url": "/calculators/estimated-one-rep-max-calculator.html",
     "category": "Exercise & Fitness",
@@ -9014,13 +8895,6 @@
     "category": "HEALTH",
     "keywords": "exclusive pumping calculator",
     "description": "Open the Exclusive Pumping Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Exercise Calorie Burn — Exercise Calorie Burn page — exercise calorie burn calculator",
-    "url": "/calculators/exercise-calorie-burn-calculator.html",
-    "category": "Exercise & Fitness",
-    "keywords": "exercise calorie burn MET energy workout",
-    "description": "Estimate exercise energy expenditure using a MET-based formula."
   },
   {
     "name": "Exhaust Diameter Calculator",
@@ -10072,13 +9946,6 @@
     "description": "Open the Free Space Path Loss Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Freelance Hourly Rate — Freelance Hourly Rate page — freelance hourly rate calculator",
-    "url": "/calculators/freelance-hourly-rate-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "freelance hourly rate calculator",
-    "description": "Derive a sustainable freelance hourly rate from your target income."
-  },
-  {
     "name": "Freelance Invoice GST Calculator",
     "url": "/calculators/freelance-invoice-gst.html",
     "category": "Tax & Compliance",
@@ -10147,13 +10014,6 @@
     "category": "PHYSICS",
     "keywords": "frequency bandwidth calculator",
     "description": "Open the Frequency Bandwidth Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Frequency",
-    "url": "/calculators/frequency-calculator.html",
-    "category": "PHYSICS",
-    "keywords": "frequency calculator",
-    "description": "Open the Frequency page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Frequency Distribution Calculator",
@@ -10671,13 +10531,6 @@
     "category": "Physics",
     "keywords": "gear ratio and output speed calculator find the gear ratio output speed and ideal torque multiplier of a simple two gear drive",
     "description": "Find the gear ratio, output speed and ideal torque multiplier of a simple two-gear drive."
-  },
-  {
-    "name": "Gear Ratio Speed — Gear Ratio Speed page — gear ratio speed calculator",
-    "url": "/calculators/gear-ratio-speed-calculator.html",
-    "category": "PHYSICS",
-    "keywords": "gear ratio speed calculator",
-    "description": "Open the Gear Ratio Speed — Gear Ratio Speed page — gear ratio speed calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Gematria Calculator",
@@ -11317,13 +11170,6 @@
     "description": "Calculate a bank’s gross non-performing assets ratio from gross NPAs and gross advances."
   },
   {
-    "name": "Gross Rent Multiplier — Gross Rent Multiplier page — gross rent multiplier calculator",
-    "url": "/calculators/gross-rent-multiplier-calculator.html",
-    "category": "FINANCE",
-    "keywords": "gross rent multiplier calculator",
-    "description": "Open the Gross Rent Multiplier — Gross Rent Multiplier page — gross rent multiplier calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Gross to Net Calculator",
     "url": "/calculators/gross-to-net-calculator.html",
     "category": "Finance",
@@ -11426,13 +11272,6 @@
     "category": "Everyday Life",
     "keywords": "guitar capo transposition calculator",
     "description": "Chord shape to sounding key at any capo fret."
-  },
-  {
-    "name": "Guitar String Tension — Guitar String Tension page — guitar string tension calculator",
-    "url": "/calculators/guitar-string-tension-calculator.html",
-    "category": "OTHER",
-    "keywords": "guitar string tension calculator",
-    "description": "Open the Guitar String Tension — Guitar String Tension page — guitar string tension calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Gun Safe Cubic Feet Calculator",
@@ -12268,20 +12107,6 @@
     "description": "Calculate hotel revenue per available room, average daily rate and occupancy from room revenue and room nights."
   },
   {
-    "name": "Hour Converter",
-    "url": "/calculators/hour-converter.html",
-    "category": "CONVERSION",
-    "keywords": "hour converter",
-    "description": "Open the Hour Converter page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Hour Countdown Calculator",
-    "url": "/calculators/hour-countdown-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "hour countdown calculator",
-    "description": "Open the Hour Countdown Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Hourly to Annual Salary Calculator",
     "url": "/calculators/hourly-to-annual-salary-calculator.html",
     "category": "Finance",
@@ -12324,13 +12149,6 @@
     "description": "Hours Between Two Times Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
-    "name": "Hours Calculator",
-    "url": "/calculators/hours-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "hours calculator",
-    "description": "Hours Calculator: a transparent browser-based calculator with formula, sample and assumptions."
-  },
-  {
     "name": "Hours Pay Calculator",
     "url": "/calculators/hours-pay-calculator.html",
     "category": "FINANCE",
@@ -12338,39 +12156,11 @@
     "description": "Open the Hours Pay Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Hours to Days Calculator",
-    "url": "/calculators/hours-to-days-calculator.html",
-    "category": "Conversion",
-    "keywords": "hours to days calculator",
-    "description": "Convert h to day using a fixed unit ratio."
-  },
-  {
     "name": "Hours to Decimal Calculator",
     "url": "/calculators/hours-to-decimal-calculator.html",
     "category": "EVERYDAY LIFE",
     "keywords": "hours to decimal calculator",
     "description": "Open the Hours to Decimal Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Hours to Minutes Calculator",
-    "url": "/calculators/hours-to-minutes-calculator.html",
-    "category": "Date, Time & Work",
-    "keywords": "hours to minutes calculator hours to minutes calculator convert hours and additional minutes into total minutes and decimal hours with a quick time conversion calculator.",
-    "description": "Convert a duration entered in hours and minutes into total minutes and decimal hours. This is useful for basic time calculations and timesheet checks."
-  },
-  {
-    "name": "Hours to Minutes Converter",
-    "url": "/calculators/hours-to-minutes-converter.html",
-    "category": "Conversion",
-    "keywords": "hours to minutes converter",
-    "description": "Convert h to min using a fixed unit ratio."
-  },
-  {
-    "name": "Hours to Seconds Converter",
-    "url": "/calculators/hours-to-seconds-converter.html",
-    "category": "CONVERSION",
-    "keywords": "hours to seconds converter",
-    "description": "Open the Hours to Seconds Converter page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Hours to Week Conversion",
@@ -14557,13 +14347,6 @@
     "description": "Open the Light Year page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Light Year Conversion — Light Year Conversion page — light year conversion",
-    "url": "/calculators/light-year-conversion.html",
-    "category": "Calculator",
-    "keywords": "light year calculator",
-    "description": "Our light year calculator can help you calculate the distance light can travel in a certain amount of time."
-  },
-  {
     "name": "Light Year Conversion — Light Year Conversion page — light year conversion calculator",
     "url": "/calculators/light-year-conversion-calculator.html",
     "category": "Astronomy & Space",
@@ -16258,69 +16041,6 @@
     "description": "Calculate minimum and maximum calculator locally from values you provide. Results are educational estimates; review the stated assumptions."
   },
   {
-    "name": "Minute Calculator",
-    "url": "/calculators/minute-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "minute calculator",
-    "description": "Minute Calculator: a transparent browser-based calculator with formula, sample and assumptions."
-  },
-  {
-    "name": "Minute Converter",
-    "url": "/calculators/minute-converter.html",
-    "category": "Conversion",
-    "keywords": "minute converter",
-    "description": "Convert min to s using a fixed unit ratio."
-  },
-  {
-    "name": "Minutes Between Two Times Calculator",
-    "url": "/calculators/minutes-between-two-times-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "minutes between two times calculator",
-    "description": "Open the Minutes Between Two Times Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Minutes to Days Calculator",
-    "url": "/calculators/minutes-to-days-calculator.html",
-    "category": "Conversion",
-    "keywords": "minutes to days calculator",
-    "description": "Convert min to day using a fixed unit ratio."
-  },
-  {
-    "name": "Minutes to Decimal Calculator",
-    "url": "/calculators/minutes-to-decimal-calculator.html",
-    "category": "CONVERSION",
-    "keywords": "minutes to decimal calculator",
-    "description": "Open the Minutes to Decimal Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Minutes to Hours Calculator",
-    "url": "/calculators/minutes-to-hours-calculator.html",
-    "category": "Date, Time & Work",
-    "keywords": "minutes to hours calculator convert minutes into decimal and whole hours.",
-    "description": "Convert minutes into decimal and whole hours."
-  },
-  {
-    "name": "Minutes to Hours Converter",
-    "url": "/calculators/minutes-to-hours-converter.html",
-    "category": "Everyday Life",
-    "keywords": "minutes hours time conversion",
-    "description": "Convert minutes into decimal hours and hours/minutes."
-  },
-  {
-    "name": "Minutes to Seconds Converter",
-    "url": "/calculators/minutes-to-seconds-converter.html",
-    "category": "Conversion",
-    "keywords": "minutes to seconds converter",
-    "description": "Convert min to s using a fixed unit ratio."
-  },
-  {
-    "name": "Minutes to Years Conversion",
-    "url": "/calculators/minutes-to-years-conversion.html",
-    "category": "CONVERSION",
-    "keywords": "minutes to years conversion",
-    "description": "Open the Minutes to Years Conversion page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Miracle Calculator",
     "url": "/calculators/miracle-calculator.html",
     "category": "MATH",
@@ -16741,13 +16461,6 @@
     "description": "Month Calculator | Month Counter: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
-    "name": "Month-Over-Month Calculator",
-    "url": "/calculators/month-over-month-calculator.html",
-    "category": "FINANCE",
-    "keywords": "month-over-month calculator",
-    "description": "Open the Month-Over-Month Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Monthly Fuel Budget Calculator",
     "url": "/calculators/fuel-budget-monthly.html",
     "category": "Automobile",
@@ -16767,13 +16480,6 @@
     "category": "FINANCE",
     "keywords": "monthly income hourly calculator",
     "description": "Open the Monthly Income Hourly Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Months Between Two Dates Calculator",
-    "url": "/calculators/months-between-two-dates-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "months between two dates calculator",
-    "description": "Months Between Two Dates Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Monty Hall Problem Calculator",
@@ -16893,13 +16599,6 @@
     "category": "FINANCE",
     "keywords": "mortgage rate calculator",
     "description": "Open the Mortgage Rate Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Mortgage Refinance",
-    "url": "/calculators/mortgage-refinance-calculator.html",
-    "category": "FINANCE",
-    "keywords": "mortgage refinance calculator",
-    "description": "Open the Mortgage Refinance page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Mortgage with Extra Payments Calculator",
@@ -18237,13 +17936,6 @@
     "category": "Finance",
     "keywords": "overtime calculator",
     "description": "Calculate Overtime Calculator with a transparent formula and worked example."
-  },
-  {
-    "name": "Overtime Pay",
-    "url": "/calculators/overtime-pay-calculator.html",
-    "category": "Tax, Salary & Payroll",
-    "keywords": "overtime pay calculator estimate gross pay from regular and overtime hours.",
-    "description": "Estimate gross pay from regular and overtime hours."
   },
   {
     "name": "Overtime Paycheck Calculator",
@@ -21905,13 +21597,6 @@
     "description": "Free Reading Glasses Strength with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Reading Speed",
-    "url": "/calculators/reading-speed-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "reading speed calculator",
-    "description": "Open the Reading Speed page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Reading Time Calculator",
     "url": "/calculators/reading-time-calculator.html",
     "category": "Everyday Life",
@@ -22127,13 +21812,6 @@
     "category": "Sports",
     "keywords": "referee per match payment calculator",
     "description": "Free Referee Per Match Payment with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Refinance Break Even",
-    "url": "/calculators/refinance-break-even-calculator.html",
-    "category": "FINANCE",
-    "keywords": "refinance break-even calculator",
-    "description": "Open the Refinance Break Even page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Refinance",
@@ -23501,48 +23179,6 @@
     "description": "Free seam allowance calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Seconds Converter",
-    "url": "/calculators/seconds-converter.html",
-    "category": "CONVERSION",
-    "keywords": "seconds converter",
-    "description": "Open the Seconds Converter page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Seconds to Days Converter",
-    "url": "/calculators/seconds-to-days-converter.html",
-    "category": "Conversion",
-    "keywords": "seconds to days converter",
-    "description": "Convert s to day using a fixed unit ratio."
-  },
-  {
-    "name": "Seconds to Hours Calculator",
-    "url": "/calculators/seconds-to-hours-calculator.html",
-    "category": "Date, Time & Work",
-    "keywords": "seconds to hours calculator convert seconds into hours and minutes.",
-    "description": "Convert seconds into hours and minutes."
-  },
-  {
-    "name": "Seconds to Hours Converter",
-    "url": "/calculators/seconds-to-hours-converter.html",
-    "category": "Conversion",
-    "keywords": "seconds to hours converter",
-    "description": "Convert s to h using a fixed unit ratio."
-  },
-  {
-    "name": "Seconds to Minutes Converter",
-    "url": "/calculators/seconds-to-minutes-converter.html",
-    "category": "Conversion",
-    "keywords": "seconds to minutes converter",
-    "description": "Convert s to min using a fixed unit ratio."
-  },
-  {
-    "name": "Seconds to Years Conversion",
-    "url": "/calculators/seconds-to-years-conversion.html",
-    "category": "CONVERSION",
-    "keywords": "seconds to years conversion",
-    "description": "Open the Seconds to Years Conversion page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Section 80C Deduction Calculator (Tax Saved, Unused Limit)",
     "url": "/calculators/section-80c-deduction-calculator.html",
     "category": "Finance",
@@ -24110,13 +23746,6 @@
     "description": "Free sleep cycle wake time calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Sleep Debt",
-    "url": "/calculators/sleep-debt-calculator.html",
-    "category": "Health, Fitness & Family",
-    "keywords": "sleep debt calculator estimate a sleep-duration shortfall over a selected period.",
-    "description": "Estimate a sleep-duration shortfall over a selected period."
-  },
-  {
     "name": "Sleep Time Calculator",
     "url": "/calculators/sleep-time-calculator.html",
     "category": "HEALTH",
@@ -24614,13 +24243,6 @@
     "description": "Open the Spring Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Spring Rate",
-    "url": "/calculators/spring-rate-calculator.html",
-    "category": "PHYSICS",
-    "keywords": "spring rate calculator",
-    "description": "Open the Spring Rate page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Square Area Calculator",
     "url": "/calculators/square-area-calculator.html",
     "category": "Geometry, Measurement & Construction",
@@ -24745,13 +24367,6 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "square root calculator square root calculator calculate the principal square root of a non-negative number and verify it by squaring the result.",
     "description": "Calculate the principal square root of a non-negative number. The result is the non-negative value that, when multiplied by itself, gives the input."
-  },
-  {
-    "name": "Square Yard",
-    "url": "/calculators/square-yard-calculator.html",
-    "category": "CONSTRUCTION",
-    "keywords": "square yard calculator",
-    "description": "Open the Square Yard page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Square Yards Calculator",
@@ -24899,13 +24514,6 @@
     "category": "Everyday Life",
     "keywords": "star trail length calculator",
     "description": "Free star trail length calculator with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Star Wars Marathon",
-    "url": "/calculators/star-wars-marathon-calculator.html",
-    "category": "EVERYDAY LIFE",
-    "keywords": "star wars marathon calculator",
-    "description": "Open the Star Wars Marathon page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Startup Runway Calculator",
@@ -26140,13 +25748,6 @@
     "description": "Open the Toothpaste Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Torr to atm Conversion",
-    "url": "/calculators/torr-to-atm-conversion-calculator.html",
-    "category": "Converters, Data & Technology",
-    "keywords": "torr to atm pressure conversion pascal pa",
-    "description": "Convert torr into standard atmospheres and pascals."
-  },
-  {
     "name": "Torsional Constant Calculator",
     "url": "/calculators/torsional-constant-calculator.html",
     "category": "PHYSICS",
@@ -26740,13 +26341,6 @@
     "category": "HEALTH",
     "keywords": "tylenol overdose calculator",
     "description": "Open the Tylenol Overdose Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Typing Speed Words",
-    "url": "/calculators/typing-speed-words-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "typing speed words calculator",
-    "description": "Free typing speed words calculator with formula, worked example and instant in-browser results."
   },
   {
     "name": "Typography Scale Calculator",
@@ -27561,13 +27155,6 @@
     "description": "Free water tank capacity calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Watt",
-    "url": "/calculators/watt-calculator.html",
-    "category": "PHYSICS",
-    "keywords": "watt calculator",
-    "description": "Open the Watt page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Wattage to Amperage Calculator",
     "url": "/calculators/wattage-to-amperage-calculator.html",
     "category": "PHYSICS",
@@ -27706,13 +27293,6 @@
     "category": "Finance",
     "keywords": "weekly pay calculator",
     "description": "Calculate Weekly Pay Calculator with a transparent formula and worked example."
-  },
-  {
-    "name": "Weeks to Months Calculator",
-    "url": "/calculators/weeks-to-months-calculator.html",
-    "category": "CONVERSION",
-    "keywords": "weeks to months calculator",
-    "description": "Open the Weeks to Months Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Weeks to Years Converter",
@@ -28427,13 +28007,6 @@
     "category": "Tax, Salary & Payroll",
     "keywords": "daan 80g donation deduction calculator",
     "description": "Estimate the Section 80G deduction for donations in India: 50% or 100% category, 10% qualifying limit and the ₹2,000 cash rule."
-  },
-  {
-    "name": "Dasvandh Calculator – Sikh One-Tenth Giving Estimate",
-    "url": "/calculators/dasvandh-calculator.html",
-    "category": "Home, Travel & Everyday Costs",
-    "keywords": "dasvandh one tenth giving calculator sikh",
-    "description": "Estimate Dasvandh: one-tenth of your income given in the name of the Guru, with monthly and yearly amounts."
   },
   {
     "name": "Monthly Budget Planner",
