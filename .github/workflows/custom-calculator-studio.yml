@@ -7,6 +7,7 @@ on:
       - 'calculator/portal.html'
       - 'sitemap-additions.xml'
       - 'tests/custom-calculator-studio.test.cjs'
+      - 'tests/custom-calculator-studio-browser.cjs'
       - '.github/workflows/custom-calculator-studio.yml'
   push:
     branches:
