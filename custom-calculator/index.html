@@ -42,9 +42,19 @@
 <label for="calc-name">Calculator name</label><input id="calc-name" maxlength="80" value="My Business Calculator">
 <label for="calc-description">Short description</label><input id="calc-description" maxlength="180" value="A simple calculator for my work.">
 <label for="brand-name">Your company / brand name</label><input id="brand-name" maxlength="80" placeholder="e.g. Acme Services">
-<div class="studio-two">
+<label for="logo-url">Logo image URL (optional, HTTPS)</label><input id="logo-url" type="url" maxlength="500" placeholder="https://your-domain.com/logo.png">
+<div class="studio-three">
 <div><label for="theme-color">Brand colour</label><input id="theme-color" type="color" value="#2563eb"></div>
+<div><label for="background-color">Background</label><input id="background-color" type="color" value="#fbfcfd"></div>
+<div><label for="text-color">Text colour</label><input id="text-color" type="color" value="#172638"></div>
+</div>
+<div class="studio-two">
+<div><label for="font-family">Font family</label><select id="font-family"><option value="system">System</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet MS</option></select></div>
 <div><label for="result-prefix">Result prefix</label><input id="result-prefix" maxlength="8" value="₹" placeholder="₹, $, %"></div>
+</div>
+<div class="studio-two">
+<div><label for="button-label">Calculate button text</label><input id="button-label" maxlength="30" value="Calculate"></div>
+<div><label for="layout-style">Layout spacing</label><select id="layout-style"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
 </div>
 <div class="studio-divider"></div>
 <div class="studio-panel-heading"><div><p class="studio-step">STEP 2 · INPUTS</p><h2>Calculator fields</h2></div><button id="add-field" class="studio-button studio-button-light" type="button">+ Add field</button></div>
