@@ -239,12 +239,12 @@ test('visual builder UI offers blank creation, field types and calculation opera
 });
 
 test('visual builder supports text and date inputs for IF/ELSE decisions',()=>{
- const fields=[{key:'customerType',label:'Customer type',type:'select',options:['Retail','Wholesale']},{key:'startDate',label:'Start date',type:'date'}];
- const logic=[{key:'discount',label:'Discount rate',left:'field:customerType',operator:'IF_EQ',right:'number:Retail',thenValue:'number:20',elseValue:'number:5'}];
+ const fields=[{key:'customerType',label:'Customer type',type:'select',options:['Retail','Wholesale']},{key:'targetType',label:'Target type',type:'text'},{key:'startDate',label:'Start date',type:'date'}];
+ const logic=[{key:'discount',label:'Discount rate',left:'field:customerType',operator:'IF_EQ',right:'field:targetType',thenValue:'number:20',elseValue:'number:5'}];
  const cfg=engine.cleanConfig({mode:'custom',fields,logic});
  assert.equal(cfg.fields[0].options.length,2);
- assert.equal(engine.evaluateLogic(logic,{customerType:'Retail',startDate:'2026-12-10'}),20);
- assert.equal(engine.evaluateLogic(logic,{customerType:'Wholesale',startDate:'2026-12-10'}),5);
+ assert.equal(engine.evaluateLogic(logic,{customerType:'Retail',targetType:'Retail',startDate:'2026-12-10'}),20);
+ assert.equal(engine.evaluateLogic(logic,{customerType:'Wholesale',targetType:'Retail',startDate:'2026-12-10'}),5);
  const ranged=engine.cleanConfig({mode:'custom',fields:[{key:'age',label:'Age',type:'number',min:'18',max:'65'}],logic:[{key:'valid',label:'Valid age',left:'field:age',operator:'IF_GTE',right:'number:18',thenValue:'number:1',elseValue:'number:0'}]});
  assert.equal(ranged.fields[0].min,'18');assert.equal(ranged.fields[0].max,'65');
  assert.throws(()=>engine.cleanConfig({mode:'custom',fields:[{key:'age',label:'Age',type:'number',min:'70',max:'18'}],logic:[{key:'v',label:'V',left:'field:age',operator:'+',right:'number:1'}]}),/Minimum value cannot exceed maximum/);
