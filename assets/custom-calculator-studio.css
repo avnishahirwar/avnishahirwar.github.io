@@ -54,3 +54,22 @@
 .studio-accordion-body{padding:0 16px 16px}
 .studio-accordion-body>.studio-help{margin-top:8px}
 @media(max-width:640px){.studio-accordion{margin:10px 0}.studio-accordion>summary{min-height:50px;padding:12px}.studio-accordion-body{padding:0 12px 12px}}
+
+/* Keep the live preview visible while configuring on mobile */
+@media(max-width:850px){
+  .studio-preview-column{display:contents}
+  .studio-preview-panel{
+    order:-1;
+    position:sticky;
+    top:8px;
+    z-index:20;
+    max-height:42vh;
+    overflow:auto;
+    overscroll-behavior:contain;
+    background:#fff;
+    box-shadow:0 8px 24px #10243a1c;
+  }
+  .studio-preview-panel .studio-panel-heading{margin-bottom:8px}
+  .studio-preview-panel .calculator-preview{padding:10px}
+  .studio-preview-panel .preview-input{margin:7px 0}
+}
