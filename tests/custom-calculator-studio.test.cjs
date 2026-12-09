@@ -125,7 +125,7 @@ test('HTML download bundles the safe calculator runtime and retains attribution'
  assert.match(html,/id="download-html"/);
  assert.match(source,/window\.FriendlyCalculatorStudio\.buildCalculator/);
  assert.match(source,/downloadFile\(page,'text\/html/);
- assert.match(source,/window\\.FriendlyCalculatorStudio\\.buildCalculator[\\s\\S]{0,220}\\),true\\);/);
+ assert.match(source,/window\.FriendlyCalculatorStudio\.buildCalculator[\s\S]{0,220}\),true\);/);
 });
 test('extended scientific functions remain allowlisted and reject arbitrary globals',()=>{
  assert.equal(engine.parseFormula('hypot(3,4)+TAU',{}),5+Math.PI*2);
