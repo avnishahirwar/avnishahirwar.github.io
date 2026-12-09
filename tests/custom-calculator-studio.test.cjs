@@ -92,3 +92,43 @@ test('cloud saves use authenticated Supabase storage and account controls',()=>{
  assert.ok(migration.includes('auth.uid()'));
  assert.ok(migration.includes('revoke all on table public.custom_calculator_saves from anon'));
 });
+
+test('builder exposes the full published calculator library as searchable starter references',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ const index=require('../assets/calculator-search-index.json');
+ assert.ok(index.length>1000,'the published calculator catalogue should be available');
+ for(const id of ['catalog-search','catalog-load','catalog-results','catalog-status']) assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(source,/calculator-search-index\.json/);
+ assert.match(source,/Use as starter/);
+ assert.match(source,/original calculation formula is not copied/);
+});
+test('builder offers full-spectrum colour inputs, named colour swatches and coordinated themes',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(html,/id="studio-color-swatches"/);
+ assert.match(html,/id="studio-theme-presets"/);
+ assert.match(source,/QUICK_COLORS/);
+ assert.match(source,/THEME_PRESETS/);
+ assert.ok((source.match(/\['[^']+','#(?:[0-9a-f]{6})'\]/gi)||[]).length>=30);
+});
+test('formula starters apply to the current first two field keys and common numeric operations',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(html,/id="formula-preset"/);
+ assert.match(html,/id="apply-formula-preset"/);
+ for(const preset of ['sum','difference','product','division','percentage','average','ratio','power']) assert.match(source,new RegExp(preset+':'));
+});
+test('HTML download bundles the safe calculator runtime and retains attribution',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(html,/id="download-html"/);
+ assert.match(source,/window\.FriendlyCalculatorStudio\.buildCalculator/);
+ assert.match(source,/downloadFile\(page,'text\/html/);
+ assert.match(source,/buildCalculator\(target,cfg,true\)/);
+});
+test('extended scientific functions remain allowlisted and reject arbitrary globals',()=>{
+ assert.equal(engine.parseFormula('hypot(3,4)+TAU',{}),5+Math.PI*2);
+ assert.equal(engine.parseFormula('atan2(1,1)',{}),Math.PI/4);
+ assert.throws(()=>engine.parseFormula('constructor(1)',{}));
+});
