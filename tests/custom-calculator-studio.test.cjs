@@ -132,3 +132,26 @@ test('extended scientific functions remain allowlisted and reject arbitrary glob
  assert.equal(engine.parseFormula('atan2(1,1)',{}),Math.PI/4);
  assert.throws(()=>engine.parseFormula('constructor(1)',{}));
 });
+
+test('popular published calculators have editable built-in formula starters',()=>{
+ const templates=engine.calculatorTemplates;
+ const expected={
+  '/calculators/percentage-calculator.html':'value * rate / 100',
+  '/calculators/simple-interest-calculator.html':'principal * rate * years / 100',
+  '/calculators/compound-interest-calculator.html':'principal * (1 + rate / 100) ^ years - principal',
+  '/calculators/gst-calculator.html':'amount * gstRate / 100',
+  '/calculators/discount-calculator.html':'price * (1 - discount / 100)',
+  '/calculators/rectangle-area-calculator.html':'length * width',
+  '/calculators/circle-area-calculator.html':'PI * radius ^ 2',
+  '/calculators/bmi-calculator.html':'weight / (height / 100) ^ 2',
+  '/calculators/roi-calculator.html':'(endingValue - startingValue) / startingValue * 100',
+  '/calculators/fuel-cost-calculator.html':'distance / efficiency * fuelPrice',
+  '/calculators/commission-calculator.html':'sales * commissionRate / 100',
+  '/calculators/home-loan-emi-calculator.html':'principal * (rate / 1200) * (1 + rate / 1200) ^ months / ((1 + rate / 1200) ^ months - 1)'
+ };
+ for(const [url,formula] of Object.entries(expected)){assert.equal(templates[url].formula,formula,url);assert.ok(templates[url].fields.length>0,url);}
+ assert.equal(engine.parseFormula(templates['/calculators/percentage-calculator.html'].formula,{value:200,rate:18}),36);
+ assert.equal(engine.parseFormula(templates['/calculators/simple-interest-calculator.html'].formula,{principal:10000,rate:10,years:2}),2000);
+ assert.equal(engine.parseFormula(templates['/calculators/rectangle-area-calculator.html'].formula,{length:8,width:5}),40);
+ assert.equal(engine.parseFormula(templates['/calculators/bmi-calculator.html'].formula,{weight:70,height:175}),70/(1.75**2));
+});
