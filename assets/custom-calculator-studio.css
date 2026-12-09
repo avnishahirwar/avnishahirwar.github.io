@@ -37,3 +37,8 @@
 .preview-logo-box[style*="height: auto"] .preview-logo{width:auto;height:auto;max-width:100%;max-height:160px}
 .studio-locale-controls{margin:12px 0 4px}
 @media(max-width:620px){.studio-logo-actions{align-items:stretch;flex-direction:column}.studio-logo-actions .studio-button{width:100%;text-align:center}.studio-logo-controls,.studio-locale-controls{grid-template-columns:1fr}}
+
+/* User-controlled logo and calculator border controls */
+.studio-logo-border,.studio-calculator-border{align-items:end;margin-top:12px}
+.studio-logo-border input[type=color],.studio-calculator-border input[type=color]{width:100%;height:42px;border:1px solid #cbd5df;border-radius:8px;padding:3px;background:#fff}
+.studio-logo-border input[type=range],.studio-calculator-border input[type=range],#logo-border-radius,#calculator-border-radius{width:100%;accent-color:#2563eb}
