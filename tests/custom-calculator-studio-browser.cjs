@@ -76,6 +76,12 @@ const navigate = async url => {
       addField:!!document.getElementById('add-field'),
       editableCopy:document.body.innerText.includes('Use as editable starter') || document.body.innerText.includes('Make an editable copy'),
       preview:!!document.querySelector('#calculator-preview iframe'),
+      layoutDisplay:getComputedStyle(document.querySelector('.studio-layout')).display,
+      previewPosition:getComputedStyle(document.querySelector('.studio-preview-panel')).position,
+      previewOrder:getComputedStyle(document.querySelector('.studio-preview-panel')).order,
+      previewColumnDisplay:getComputedStyle(document.querySelector('.studio-preview-column')).display,
+      previewMaxHeight:parseFloat(getComputedStyle(document.querySelector('.studio-preview-panel')).maxHeight),
+      viewportHeight:window.innerHeight,
       columns:getComputedStyle(document.querySelector('.studio-layout')).gridTemplateColumns.split(' ').filter(Boolean).length,
       width:document.documentElement.clientWidth,
       scrollWidth:document.documentElement.scrollWidth
@@ -87,6 +93,11 @@ const navigate = async url => {
     assert.equal(mobile.addField, false, 'Manual add-field control is not shown');
     assert.equal(mobile.editableCopy, false, 'Editable-copy workflow is removed');
     assert.equal(mobile.preview, true, 'Default published calculator preview loads');
+    assert.equal(mobile.layoutDisplay, 'flex', 'Mobile builder uses a full-height flex flow for sticky positioning');
+    assert.equal(mobile.previewPosition, 'sticky', 'Mobile live preview stays visible while editing');
+    assert.equal(mobile.previewOrder, '-1', 'Mobile live preview appears before the editor');
+    assert.equal(mobile.previewColumnDisplay, 'contents', 'Mobile preview and editor participate in the same layout');
+    assert.ok(mobile.previewMaxHeight > 0 && mobile.previewMaxHeight <= mobile.viewportHeight * 0.42 + 2, 'Mobile live preview stays within 42vh');
     assert.equal(mobile.columns, 1, 'Mobile builder uses a single-column layout');
     assert.ok(mobile.scrollWidth <= mobile.width + 2, 'Mobile builder has no horizontal page overflow');
 
