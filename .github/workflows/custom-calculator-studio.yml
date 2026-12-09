@@ -1,0 +1,41 @@
+name: Custom Calculator Studio
+on:
+  pull_request:
+    paths:
+      - 'custom-calculator/**'
+      - 'assets/custom-calculator-studio.*'
+      - 'calculator/portal.html'
+      - 'sitemap-additions.xml'
+      - 'tests/custom-calculator-studio.test.cjs'
+      - '.github/workflows/custom-calculator-studio.yml'
+  push:
+    branches:
+      - main
+      - 'feat/custom-calculator-studio-*'
+    paths:
+      - 'custom-calculator/**'
+      - 'assets/custom-calculator-studio.*'
+      - 'calculator/portal.html'
+      - 'sitemap-additions.xml'
+      - 'tests/custom-calculator-studio.test.cjs'
+      - '.github/workflows/custom-calculator-studio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: custom-calculator-studio-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check assets/custom-calculator-studio.js
+      - name: Test formula engine, schema, sharing and page integration
+        run: node --test tests/custom-calculator-studio.test.cjs
