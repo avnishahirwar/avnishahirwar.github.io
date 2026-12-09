@@ -214,7 +214,7 @@ function initStudio(){
    renderGuidedFields();edit.hidden=false;document.querySelector('.studio-advanced-builder').open=false;setBuilderStatus('Ready. Rename the questions if needed, then open the live preview.');
    if(grid)grid.hidden=true;
   }
-  if(grid)grid.addEventListener('click',event=>{const button=event.target.closest('[data-template]');if(button)chooseGuidedTemplate(button.dataset.template);});
+  if(grid)grid.querySelectorAll('[data-template]').forEach(button=>button.addEventListener('click',()=>chooseGuidedTemplate(button.dataset.template)));
   $('guided-back')?.addEventListener('click',()=>{edit.hidden=true;grid.hidden=false;});
   $('new-calculator-name').addEventListener('input',()=>{$('calc-name').value=$('new-calculator-name').value;activeNewConfig.name=$('new-calculator-name').value;updatePreview();});
   $('new-calculator-description').addEventListener('input',()=>{$('calc-description').value=$('new-calculator-description').value;activeNewConfig.description=$('new-calculator-description').value;updatePreview();});
