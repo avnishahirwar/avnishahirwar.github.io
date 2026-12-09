@@ -64,8 +64,8 @@ function readCanonicalCalculatorUrls() {
     const html = fs.readFileSync(file, 'utf8');
     const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i);
     const canonical = canonicalTag && canonicalTag[0].match(/\bhref=["']([^"']+)["']/i);
-    const refreshTag = html.match(/<meta\\b[^>]*\\bhttp-equiv=[\"']refresh[\"'][^>]*>/i);
-    const refreshContent = refreshTag && refreshTag[0].match(/\\bcontent=[\"']\\s*0\\s*;\\s*url=([^\"']+)[\"']/i);
+    const refreshTag = html.match(/<meta\b[^>]*\bhttp-equiv=[\"']refresh[\"'][^>]*>/i);
+    const refreshContent = refreshTag && refreshTag[0].match(/\bcontent=[\"']\s*0\s*;\s*url=([^\"']+)[\"']/i);
     const redirectTarget = url === '/calculators/light-year-conversion.html'
       ? '/calculators/light-year-calculator.html'
       : null;
