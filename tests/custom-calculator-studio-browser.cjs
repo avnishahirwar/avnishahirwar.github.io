@@ -212,7 +212,7 @@ const fillAndSubmit = async (first, second) => {
     );
     await evaluate(`(() => {
       const search = document.getElementById('catalog-search');
-      search.value = 'Percentage Calculator';
+      search.value = 'percentage-calculator.html';
       search.dispatchEvent(new Event('input', { bubbles: true }));
       return true;
     })()`);
