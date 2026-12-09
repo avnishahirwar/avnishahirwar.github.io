@@ -111,3 +111,17 @@
  .studio-live-view-jump{display:flex;position:fixed;right:0;top:48%;z-index:50;align-items:center;gap:5px;padding:12px 9px;border:1px solid #174f82;border-right:0;border-radius:10px 0 0 10px;background:#174f82;color:#fff;font:750 12px/1 system-ui,sans-serif;box-shadow:0 4px 16px #10243a30;cursor:pointer;writing-mode:vertical-rl;transform:rotate(180deg)}
  .studio-preview-panel{scroll-margin-top:12px}
 }
+
+/* Guided calculator creation: task-first, progressive disclosure */
+.guided-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.guided-template-card{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:14px;border:1px solid #dce5ee;border-radius:13px;background:#fff;color:#172638;cursor:pointer;font:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.guided-template-card:hover,.guided-template-card:focus-visible{border-color:#2563eb;box-shadow:0 5px 18px rgba(20,55,90,.1);transform:translateY(-1px);outline:none}
+.guided-template-icon{grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#eef4fb;font-size:1.35rem}
+.guided-template-card strong{font-size:.96rem}.guided-template-card small{color:#657487;font-size:.78rem;line-height:1.35}
+.guided-edit-panel{margin-top:18px;padding:16px;border:1px solid #dce5ee;border-radius:14px;background:#fbfdff}
+.guided-edit-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.guided-edit-heading h3{margin:0 0 5px;font-size:1.15rem}.guided-edit-heading p{margin:0;color:#657487;font-size:.85rem}
+.guided-fields-heading{display:flex;justify-content:space-between;gap:10px;margin:18px 0 8px}.guided-fields-heading span{font-size:.78rem;color:#657487}
+.guided-field-row{margin:9px 0}.guided-field-row label{display:block;font-size:.82rem;font-weight:750}.guided-field-row input{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;background:#fff;font:inherit}
+.studio-advanced-builder{margin-top:18px;border-top:1px solid #e2e8ef;padding-top:12px}.studio-advanced-builder>summary{font-weight:750;color:#36516b;cursor:pointer}.studio-advanced-builder[open]{padding:14px;border:1px solid #dce5ee;border-radius:12px;background:#f8fafc}
+@media(max-width:520px){.guided-template-grid{grid-template-columns:1fr}.guided-template-card{padding:12px}.guided-edit-heading{flex-direction:column}.guided-edit-heading button{width:100%}}
