@@ -71,7 +71,11 @@ test('business portal and sitemap discover the builder',()=>{
  assert.doesNotMatch(page,/<meta name="robots" content="noindex/);
 });
 
-test('rejects field keys reserved for mathematical constants',()=>{\n for(const key of ['PI','pi','E','e']) assert.throws(()=>engine.cleanConfig({formula:key,fields:[{key,label:'Reserved constant'}]}),/reserved constants/);\n});\n\ntest('supports prototype-like formula keys without inherited object collisions',()=>{
+test('rejects field keys reserved for mathematical constants',()=>{
+ for(const key of ['PI','pi','E','e']) assert.throws(()=>engine.cleanConfig({formula:key,fields:[{key,label:'Reserved constant'}]}),/reserved constants/);
+});
+
+test('supports prototype-like formula keys without inherited object collisions',()=>{
  const cfg=engine.cleanConfig({name:'Safe keys',formula:'__proto__ + constructor',fields:[{key:'__proto__',label:'Prototype value'},{key:'constructor',label:'Constructor value'}]});
  assert.equal(engine.parseFormula(cfg.formula,Object.fromEntries([['__proto__',4],['constructor',6]])),10);
 });
