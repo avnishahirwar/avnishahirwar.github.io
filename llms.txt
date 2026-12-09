@@ -11,12 +11,15 @@ Friendly Calculator provides tools and educational information. Calculator resul
 - [English calculator guides](https://friendlycalculator.in/blog/): Educational explainers with worked examples and links to tools.
 - [Hindi home](https://friendlycalculator.in/hi/index.html): Hindi-language website entry point.
 - [Hindi calculator guides](https://friendlycalculator.in/hi/guides/index.html): Hindi worked examples and explanations.
+- [Newsroom](https://friendlycalculator.in/news/): Current source-linked reporting with publication dates, source references and related calculator context.
+- [Business & Technology Partnerships](https://friendlycalculator.in/business/partnerships.html): Publishing, education, calculator embeds, API and technology collaboration information.
 - [About](https://friendlycalculator.in/calculator/about.html): Publisher and website information.
 - [Contact](https://friendlycalculator.in/calculator/contact.html): Corrections, questions, and contact details.
 
 ## Browser extension and mobile app
 
-- [Browser extension and mobile install guide](https://friendlycalculator.in/extension/): Free browser toolbar search for compatible desktop browsers, separate Firefox package, and PWA instructions for Android/iPhone. The extension opens online calculator pages; it is not an offline calculation engine.\n- [Extension source and packages](https://github.com/avnishahirwar/avnishahirwar.github.io/tree/main/extension): Browser-specific manifests, build script, privacy notice and installation instructions. Marketplace approval is not implied.
+- [Browser extension and mobile install guide](https://friendlycalculator.in/extension/): Free browser toolbar search for compatible desktop browsers, separate Firefox package, and PWA instructions for Android/iPhone. The extension opens online calculator pages; it is not an offline calculation engine.
+- [Extension source and packages](https://github.com/avnishahirwar/avnishahirwar.github.io/tree/main/extension): Browser-specific manifests, build script, privacy notice and installation instructions. Marketplace approval is not implied.
 
 ## Calculator categories
 
@@ -99,9 +102,10 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 - [CGPA to percentage — Bengali](https://friendlycalculator.in/bn/calculators/cgpa-to-percentage-calculator.html)
 - [CGPA to percentage — Tamil](https://friendlycalculator.in/ta/calculators/cgpa-to-percentage-calculator.html)
 
-## Product, API, and business surfaces
+## News, partnerships, product and API surfaces
 
 - [Customer Portal](https://friendlycalculator.in/calculator/portal.html): Public overview of API access, embeds, developer resources, and business use cases.
+- [Business & Technology Partnerships](https://friendlycalculator.in/business/partnerships.html): Partnership scope, editorial and publishing collaboration, and technical integration routes.
 - [SaaS Calculator Platform](https://friendlycalculator.in/calculator/saas.html): Calculator infrastructure, API, embeds, onboarding, and business tooling.
 - [API Documentation](https://friendlycalculator.in/calculator/api.html): Public API capabilities, authentication, limits, examples, and integration guidance.
 - [Developer guide](https://friendlycalculator.in/developers/): Public integration documentation for supported calculators and embeds.
@@ -127,7 +131,7 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 
 ## Discovery and technical resources
 
-- [Sitemap](https://friendlycalculator.in/sitemap.xml): XML list of published canonical and localized URLs.
+- [Sitemap](https://friendlycalculator.in/sitemap-index.xml): XML sitemap index for the published English and eligible localized sitemap files.
 - [Robots.txt](https://friendlycalculator.in/robots.txt): Public crawler access rules and sitemap location.
 - [This llms.txt file](https://friendlycalculator.in/llms.txt): Curated index for systems that choose to use this convention.
 - [llms-full.txt](https://friendlycalculator.in/llms-full.txt): Complete index of every indexable English calculator page with a one-line description.
