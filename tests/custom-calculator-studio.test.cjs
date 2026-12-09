@@ -1,3 +1,4 @@
+// Validation branch: run the focused Studio workflow against the current release-candidate tree.
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
