@@ -1,10 +1,10 @@
 [
   {
-    "name": "SIP Calculator for ₹5,000 per Month",
+    "name": "SIP Calculator for \u20b95,000 per Month",
     "url": "/calculators/sip-5000-monthly-calculator.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "sip 5000 monthly scenario 10 year worked example",
-    "description": "Explore a worked ₹5,000 monthly SIP scenario."
+    "description": "Explore a worked \u20b95,000 monthly SIP scenario."
   },
   {
     "name": "0-60 Calculator",
@@ -280,11 +280,11 @@
     "description": "Open the a+bi Form Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "A1c Calculator – Hemoglobin A1c to Average Blood Sugar",
+    "name": "A1c Calculator \u2013 Hemoglobin A1c to Average Blood Sugar",
     "url": "/calculators/a1c-calculator-hemoglobin-a1c-to-average-blood-sugar.html",
     "category": "Health",
-    "keywords": "a1c calculator – hemoglobin a1c to average blood sugar",
-    "description": "Calculate A1c Calculator – Hemoglobin A1c to Average Blood Sugar with a stated formula, sample and limitations."
+    "keywords": "a1c calculator \u2013 hemoglobin a1c to average blood sugar",
+    "description": "Calculate A1c Calculator \u2013 Hemoglobin A1c to Average Blood Sugar with a stated formula, sample and limitations."
   },
   {
     "name": "Aa Gradient Calculator",
@@ -382,14 +382,14 @@
     "url": "/calculators/absolute-value-equation-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "absolute value equation calculator math algebra calculator",
-    "description": "Solve equations of the form |a × x + b| = c and show the real solution values."
+    "description": "Solve equations of the form |a \u00d7 x + b| = c and show the real solution values."
   },
   {
     "name": "Absolute Value Inequality Calculator",
     "url": "/calculators/absolute-value-inequalities-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "absolute value inequality calculator math algebra calculator",
-    "description": "Solve both the inside-interval and outside-interval forms of |a × x + b| compared with a positive bound."
+    "description": "Solve both the inside-interval and outside-interval forms of |a \u00d7 x + b| compared with a positive bound."
   },
   {
     "name": "ABV Calculator (Alcohol by Volume)",
@@ -570,7 +570,7 @@
     "url": "/calculators/activity-coefficient-calculator.html",
     "category": "Biology & Chemistry",
     "keywords": "activity coefficient calculator Davies equation ionic strength aqueous",
-    "description": "Estimate an aqueous ion activity coefficient using the Davies approximation at approximately 25 °C."
+    "description": "Estimate an aqueous ion activity coefficient using the Davies approximation at approximately 25 \u00b0C."
   },
   {
     "name": "Actual Cash Value Calculator",
@@ -606,6 +606,13 @@
     "category": "Date, Time & Work",
     "keywords": "add days to date calculator add calendar days to a selected date.",
     "description": "Add calendar days to a selected date."
+  },
+  {
+    "name": "Add Minutes Calculator",
+    "url": "/calculators/add-minutes-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "add minutes calculator",
+    "description": "Add Minutes Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Add Time Calculator",
@@ -713,11 +720,11 @@
     "description": "Plan advance-tax instalments from an estimated annual tax liability."
   },
   {
-    "name": "AFFO Calculator — Adjusted Funds From Operations",
+    "name": "AFFO Calculator \u2014 Adjusted Funds From Operations",
     "url": "/calculators/affo-calculator-adjusted-funds-from-operations.html",
     "category": "Finance",
-    "keywords": "affo calculator — adjusted funds from operations",
-    "description": "Calculate AFFO Calculator — Adjusted Funds From Operations with a transparent formula and worked example."
+    "keywords": "affo calculator \u2014 adjusted funds from operations",
+    "description": "Calculate AFFO Calculator \u2014 Adjusted Funds From Operations with a transparent formula and worked example."
   },
   {
     "name": "AFR Calculator (Air-Fuel Ratio)",
@@ -753,6 +760,48 @@
     "category": "EVERYDAY LIFE",
     "keywords": "age in days calculator",
     "description": "Open the Age in Days Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Age in Hours Calculator",
+    "url": "/calculators/age-in-hours-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "age in hours calculator",
+    "description": "Open the Age in Hours Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Age in Minutes Calculator",
+    "url": "/calculators/age-in-minutes-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "age in minutes calculator",
+    "description": "Open the Age in Minutes Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Age in Months Calculator",
+    "url": "/calculators/age-in-months-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "age in months calculator",
+    "description": "Open the Age in Months Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Age in Seconds Calculator",
+    "url": "/calculators/age-in-seconds-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "age in seconds calculator",
+    "description": "Open the Age in Seconds Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Age in Weeks Calculator",
+    "url": "/calculators/age-in-weeks-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "age in weeks calculator",
+    "description": "Age in Weeks Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+  },
+  {
+    "name": "Age in Years Calculator",
+    "url": "/calculators/age-in-years-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "age in years calculator",
+    "description": "Age in Years Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Age in Years, Months, and Days Calculator",
@@ -888,11 +937,11 @@
     "description": "Open the Aleve Dosage Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Alfvén Velocity Calculator",
+    "name": "Alfv\u00e9n Velocity Calculator",
     "url": "/calculators/alfven-velocity-calculator.html",
     "category": "PHYSICS",
-    "keywords": "alfvén velocity calculator",
-    "description": "Open the Alfvén Velocity Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "alfv\u00e9n velocity calculator",
+    "description": "Open the Alfv\u00e9n Velocity Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Alien Civilization Calculator",
@@ -951,11 +1000,11 @@
     "description": "Open the Anaerobic Threshold Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "ANC Calculator — Absolute Neutrophil Count",
+    "name": "ANC Calculator \u2014 Absolute Neutrophil Count",
     "url": "/calculators/anc-calculator-absolute-neutrophil-count.html",
     "category": "Health",
-    "keywords": "anc calculator — absolute neutrophil count",
-    "description": "Calculate ANC Calculator — Absolute Neutrophil Count with a stated formula, sample and limitations."
+    "keywords": "anc calculator \u2014 absolute neutrophil count",
+    "description": "Calculate ANC Calculator \u2014 Absolute Neutrophil Count with a stated formula, sample and limitations."
   },
   {
     "name": "ANC Calculator without Bands",
@@ -1040,6 +1089,13 @@
     "category": "CONVERSION",
     "keywords": "angstrom to nm converter",
     "description": "Open the Angstrom to nm converter page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Angstrom to nanometer converter",
+    "url": "/calculators/angstrom-to-nanometer-converter.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "angstrom nanometre length conversion angstrom nanometer nm conversion",
+    "description": "Convert angstroms into nanometres and metres."
   },
   {
     "name": "Angular Acceleration Calculator",
@@ -1196,32 +1252,32 @@
     "description": "Open the Aortic Valve Area Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "AP® Bio Score Calculator",
+    "name": "AP\u00ae Bio Score Calculator",
     "url": "/calculators/ap-bio-score-calculator.html",
     "category": "OTHER",
-    "keywords": "ap® bio score calculator",
-    "description": "Open the AP® Bio Score Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "ap\u00ae bio score calculator",
+    "description": "Open the AP\u00ae Bio Score Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "AP® Chem Score Calculator",
+    "name": "AP\u00ae Chem Score Calculator",
     "url": "/calculators/ap-chem-score-calculator.html",
     "category": "OTHER",
-    "keywords": "ap® chem score calculator",
-    "description": "Open the AP® Chem Score Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "ap\u00ae chem score calculator",
+    "description": "Open the AP\u00ae Chem Score Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "AP® Lang Score Calculator",
+    "name": "AP\u00ae Lang Score Calculator",
     "url": "/calculators/ap-lang-score-calculator.html",
     "category": "OTHER",
-    "keywords": "ap® lang score calculator",
-    "description": "Open the AP® Lang Score Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "ap\u00ae lang score calculator",
+    "description": "Open the AP\u00ae Lang Score Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "AP® World Calculator​",
+    "name": "AP\u00ae World Calculator\u200b",
     "url": "/calculators/ap-world-calculator.html",
     "category": "OTHER",
-    "keywords": "ap® world calculator",
-    "description": "Open the AP® World Calculator​ page to enter values, review the method and understand its assumptions."
+    "keywords": "ap\u00ae world calculator",
+    "description": "Open the AP\u00ae World Calculator\u200b page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "APACHE II Calculator",
@@ -1382,7 +1438,7 @@
     "url": "/calculators/architect-fee-estimator.html",
     "category": "Architecture",
     "keywords": "architect fee estimator architect professional fee cost percentage square metre",
-    "description": "Estimate an architect’s professional fee using a project-cost percentage or a rate per square metre."
+    "description": "Estimate an architect\u2019s professional fee using a project-cost percentage or a rate per square metre."
   },
   {
     "name": "Architectural Drawing Scale Converter",
@@ -1518,11 +1574,11 @@
     "description": "Open the Arterial Blood pH Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "ARV Calculator – After Repair Value",
+    "name": "ARV Calculator \u2013 After Repair Value",
     "url": "/calculators/arv-calculator-after-repair-value.html",
     "category": "Finance",
-    "keywords": "arv calculator – after repair value",
-    "description": "Calculate ARV Calculator – After Repair Value with a transparent formula and worked example."
+    "keywords": "arv calculator \u2013 after repair value",
+    "description": "Calculate ARV Calculator \u2013 After Repair Value with a transparent formula and worked example."
   },
   {
     "name": "ASA Triangle Calculator",
@@ -1665,18 +1721,18 @@
     "description": "Audiobooks Calculator - Reclaim the Dead Time: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
-    "name": "Australia 2020–21 Income Tax Calculator",
+    "name": "Australia 2020\u201321 Income Tax Calculator",
     "url": "/calculators/income-tax-cuts-calculator-australia-2020-21.html",
     "category": "Tax, Salary & Payroll",
-    "keywords": "australia 2020–21 income tax calculator historical resident income-tax estimate for the 2020–21 tax year.",
-    "description": "Historical resident income-tax estimate for the 2020–21 tax year."
+    "keywords": "australia 2020\u201321 income tax calculator historical resident income-tax estimate for the 2020\u201321 tax year.",
+    "description": "Historical resident income-tax estimate for the 2020\u201321 tax year."
   },
   {
     "name": "Superannuation Calculator",
     "url": "/calculators/superannuation-calculator.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "Australia superannuation super guarantee employer contribution retirement balance ATO",
-    "description": "Estimate 2026–27 employer super contributions and an illustrative future balance."
+    "description": "Estimate 2026\u201327 employer super contributions and an illustrative future balance."
   },
   {
     "name": "Average Atomic Mass Calculator",
@@ -2294,11 +2350,11 @@
     "description": "Free bike chain life calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "EMI Calculator – Equated Monthly Installment",
+    "name": "EMI Calculator \u2013 Equated Monthly Installment",
     "url": "/calculators/bike-emi-calculator.html",
     "category": "FINANCE",
     "keywords": "bike emi calculator",
-    "description": "Open the EMI Calculator – Equated Monthly Installment page to enter values, review the method and understand its assumptions."
+    "description": "Open the EMI Calculator \u2013 Equated Monthly Installment page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Bike Gear Calculator",
@@ -2452,7 +2508,7 @@
     "url": "/calculators/bird-age-calculator.html",
     "category": "BIOLOGY",
     "keywords": "bird age calculator",
-    "description": "Calculate a companion bird’s chronological age from its recorded hatch date. This tool does not convert bird age to human years."
+    "description": "Calculate a companion bird\u2019s chronological age from its recorded hatch date. This tool does not convert bird age to human years."
   },
   {
     "name": "Bird Seed Calculator",
@@ -3056,11 +3112,11 @@
     "description": "Free Brush Cleaning Schedule with formula, worked example and instant in-browser results."
   },
   {
-    "name": "BSA Calculator – Body Surface Area",
+    "name": "BSA Calculator \u2013 Body Surface Area",
     "url": "/calculators/bsa-calculator-body-surface-area.html",
     "category": "Health",
-    "keywords": "bsa calculator – body surface area",
-    "description": "Calculate BSA Calculator – Body Surface Area with a stated formula, sample and limitations."
+    "keywords": "bsa calculator \u2013 body surface area",
+    "description": "Calculate BSA Calculator \u2013 Body Surface Area with a stated formula, sample and limitations."
   },
   {
     "name": "BSFC Calculator",
@@ -3144,7 +3200,7 @@
     "url": "/calculators/building-orientation-compass-calculator.html",
     "category": "Architecture",
     "keywords": "building orientation compass calculator azimuth bearing facade direction",
-    "description": "Translate a building’s azimuth bearing into a compass direction for early site and façade studies."
+    "description": "Translate a building\u2019s azimuth bearing into a compass direction for early site and fa\u00e7ade studies."
   },
   {
     "name": "Bulb Spacing Calculator",
@@ -3574,11 +3630,11 @@
     "description": "Open the Capital Gains Yield Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "CAPM Calculator – Capital Asset Pricing Model",
+    "name": "CAPM Calculator \u2013 Capital Asset Pricing Model",
     "url": "/calculators/capm-calculator-capital-asset-pricing-model.html",
     "category": "Finance",
-    "keywords": "capm calculator – capital asset pricing model",
-    "description": "Calculate CAPM Calculator – Capital Asset Pricing Model with a transparent formula and worked example."
+    "keywords": "capm calculator \u2013 capital asset pricing model",
+    "description": "Calculate CAPM Calculator \u2013 Capital Asset Pricing Model with a transparent formula and worked example."
   },
   {
     "name": "Car Affordability Calculator",
@@ -3668,8 +3724,8 @@
     "name": "Carbon Footprint Calculator",
     "url": "/calculators/carbon-footprint-calculator.html",
     "category": "Energy & Sustainability",
-    "keywords": "carbon footprint calculator energy & sustainability estimate annual co₂ emissions from electricity, travel and fuel inputs.",
-    "description": "Estimate annual CO₂ emissions from electricity, travel and fuel inputs."
+    "keywords": "carbon footprint calculator energy & sustainability estimate annual co\u2082 emissions from electricity, travel and fuel inputs.",
+    "description": "Estimate annual CO\u2082 emissions from electricity, travel and fuel inputs."
   },
   {
     "name": "Carbon Footprint Estimator",
@@ -3753,7 +3809,7 @@
     "url": "/calculators/casa-ratio-calculator.html",
     "category": "Finance",
     "keywords": "casa ratio calculator calculate a bank s casa ratio the share of deposits held in current and savings accounts",
-    "description": "Calculate a bank’s CASA ratio, the share of deposits held in current and savings accounts."
+    "description": "Calculate a bank\u2019s CASA ratio, the share of deposits held in current and savings accounts."
   },
   {
     "name": "Cash Back Calculator",
@@ -3798,6 +3854,13 @@
     "description": "Open the Cash Ratio Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Cash Out Refinance",
+    "url": "/calculators/cash-out-refinance-calculator.html",
+    "category": "FINANCE",
+    "keywords": "cash-out refinance calculator",
+    "description": "Open the Cash Out Refinance page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Cashback Value Calculator",
     "url": "/calculators/cashback-value-calculator.html",
     "category": "Everyday Life",
@@ -3809,7 +3872,7 @@
     "url": "/calculators/cat-age-calculator.html",
     "category": "BIOLOGY",
     "keywords": "cat age calculator",
-    "description": "Estimate a cat’s human-age equivalent using one of two explicitly named veterinary-facing age-chart conventions."
+    "description": "Estimate a cat\u2019s human-age equivalent using one of two explicitly named veterinary-facing age-chart conventions."
   },
   {
     "name": "Cat Benadryl Dosage Calculator",
@@ -3924,11 +3987,11 @@
     "description": "Open the CCF to Therms Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "CD Calculator — Certificate of Deposit",
+    "name": "CD Calculator \u2014 Certificate of Deposit",
     "url": "/calculators/cd-calculator-certificate-of-deposit.html",
     "category": "Finance",
-    "keywords": "cd calculator — certificate of deposit",
-    "description": "Calculate CD Calculator — Certificate of Deposit with a transparent formula and worked example."
+    "keywords": "cd calculator \u2014 certificate of deposit",
+    "description": "Calculate CD Calculator \u2014 Certificate of Deposit with a transparent formula and worked example."
   },
   {
     "name": "Ceiling Fan Size Calculator",
@@ -4117,7 +4180,7 @@
     "url": "/calculators/characteristic-polynomial-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "characteristic polynomial mathematics sequence algebra numbers",
-    "description": "Find the characteristic polynomial and eigenvalues of a real 2 × 2 matrix."
+    "description": "Find the characteristic polynomial and eigenvalues of a real 2 \u00d7 2 matrix."
   },
   {
     "name": "Charcoal Briquette Count Calculator",
@@ -4306,7 +4369,7 @@
     "url": "/calculators/christmas-tree-footprint-calculator.html",
     "category": "Ecology",
     "keywords": "christmas tree footprint calculator",
-    "description": "Compare an artificial or natural tree’s lifetime footprint using your own assumptions."
+    "description": "Compare an artificial or natural tree\u2019s lifetime footprint using your own assumptions."
   },
   {
     "name": "Chronological Age Calculator",
@@ -4467,7 +4530,7 @@
     "url": "/calculators/claim-settlement-ratio-calculator.html",
     "category": "Finance",
     "keywords": "claim settlement ratio calculator calculate an insurer s claim settlement ratio and rejection percentage from claims received and settled",
-    "description": "Calculate an insurer’s claim settlement ratio and rejection percentage from claims received and settled."
+    "description": "Calculate an insurer\u2019s claim settlement ratio and rejection percentage from claims received and settled."
   },
   {
     "name": "Claims Triangle Chain-Ladder Reserve Estimator",
@@ -4547,11 +4610,11 @@
     "description": "Cloud base from surface temperature and dew point."
   },
   {
-    "name": "CLTV Calculator — Customer Lifetime Value",
+    "name": "CLTV Calculator \u2014 Customer Lifetime Value",
     "url": "/calculators/cltv-calculator-customer-lifetime-value.html",
     "category": "Finance",
-    "keywords": "cltv calculator — customer lifetime value",
-    "description": "Calculate CLTV Calculator — Customer Lifetime Value with a transparent formula and worked example."
+    "keywords": "cltv calculator \u2014 customer lifetime value",
+    "description": "Calculate CLTV Calculator \u2014 Customer Lifetime Value with a transparent formula and worked example."
   },
   {
     "name": "cm Height Conversion Calculator",
@@ -4610,18 +4673,18 @@
     "description": "Open the cm to Ring Size Converter page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "CO₂ Breathing Emission Calculator",
+    "name": "CO\u2082 Breathing Emission Calculator",
     "url": "/calculators/co2-breathing-emission-calculator.html",
     "category": "ECOLOGY",
-    "keywords": "co₂ breathing emission calculator",
-    "description": "Open the CO₂ Breathing Emission Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "co\u2082 breathing emission calculator",
+    "description": "Open the CO\u2082 Breathing Emission Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "CO₂ Grow Room Calculator",
+    "name": "CO\u2082 Grow Room Calculator",
     "url": "/calculators/co2-grow-room-calculator.html",
     "category": "BIOLOGY",
-    "keywords": "co₂ grow room calculator",
-    "description": "Open the CO₂ Grow Room Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "co\u2082 grow room calculator",
+    "description": "Open the CO\u2082 Grow Room Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Cobb-Douglas Production Function Calculator",
@@ -5467,7 +5530,7 @@
     "url": "/calculators/cost-to-income-ratio-calculator.html",
     "category": "Finance",
     "keywords": "cost to income ratio calculator measure how much of a bank s or business s operating income is consumed by operating costs",
-    "description": "Measure how much of a bank’s or business’s operating income is consumed by operating costs."
+    "description": "Measure how much of a bank\u2019s or business\u2019s operating income is consumed by operating costs."
   },
   {
     "name": "Cottage Cheese Yield Calculator",
@@ -5491,7 +5554,7 @@
     "description": "Free couch to 5k timer calculator with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Coulomb’s Law Force Calculator",
+    "name": "Coulomb\u2019s Law Force Calculator",
     "url": "/calculators/coulombs-law-force-calculator.html",
     "category": "Physics",
     "keywords": "coulomb s law force calculator calculate the electrostatic force between two point charges from their charges and separation distance",
@@ -5561,11 +5624,11 @@
     "description": "Estimate a cow's expected calving date from the recorded breeding date using an approximate 283-day average."
   },
   {
-    "name": "CPA Calculator — Cost per Acquisition",
+    "name": "CPA Calculator \u2014 Cost per Acquisition",
     "url": "/calculators/cpa-calculator-cost-per-acquisition.html",
     "category": "Finance",
-    "keywords": "cpa calculator — cost per acquisition",
-    "description": "Calculate CPA Calculator — Cost per Acquisition with a transparent formula and worked example."
+    "keywords": "cpa calculator \u2014 cost per acquisition",
+    "description": "Calculate CPA Calculator \u2014 Cost per Acquisition with a transparent formula and worked example."
   },
   {
     "name": "CPC and CPM Calculator",
@@ -5670,7 +5733,7 @@
     "url": "/calculators/credit-deposit-ratio-calculator.html",
     "category": "Finance",
     "keywords": "credit deposit ratio calculator calculate a bank s credit deposit ratio and how much headroom remains against a target ratio",
-    "description": "Calculate a bank’s credit-deposit ratio and how much headroom remains against a target ratio."
+    "description": "Calculate a bank\u2019s credit-deposit ratio and how much headroom remains against a target ratio."
   },
   {
     "name": "Credit Spread Calculator",
@@ -5691,7 +5754,7 @@
     "url": "/calculators/crickets-chirping-thermometer-calculator.html",
     "category": "Biology & Chemistry",
     "keywords": "cricket chirp temperature chirps in 15 seconds NOAA approximate Fahrenheit Celsius insect field rule",
-    "description": "Estimate temperature from 15-second cricket chirps using NOAA’s approximate +40°F rule; results are not calibrated."
+    "description": "Estimate temperature from 15-second cricket chirps using NOAA\u2019s approximate +40\u00b0F rule; results are not calibrated."
   },
   {
     "name": "Cricket Follow-On Calculator",
@@ -6085,11 +6148,11 @@
     "description": "Calculate customer acquisition cost (CAC) from marketing, sales and other acquisition spending."
   },
   {
-    "name": "Customer Acquisition Cost Calculator – CAC Calculator",
+    "name": "Customer Acquisition Cost Calculator \u2013 CAC Calculator",
     "url": "/calculators/customer-acquisition-cost-calculator-cac-calculator.html",
     "category": "Finance",
-    "keywords": "customer acquisition cost calculator – cac calculator",
-    "description": "Calculate Customer Acquisition Cost Calculator – CAC Calculator with a transparent formula and worked example."
+    "keywords": "customer acquisition cost calculator \u2013 cac calculator",
+    "description": "Calculate Customer Acquisition Cost Calculator \u2013 CAC Calculator with a transparent formula and worked example."
   },
   {
     "name": "Customer Effort Score Calculator",
@@ -6393,6 +6456,13 @@
     "description": "Use this browser-only day of the week calculator to calculate an illustrative result from the inputs you provide."
   },
   {
+    "name": "Day of the Year Calculator",
+    "url": "/calculators/day-of-the-year-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "day of the year calculator",
+    "description": "Day of the Year Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+  },
+  {
     "name": "Day Rate Converter Calculator",
     "url": "/calculators/day-rate-converter-calculator.html",
     "category": "Everyday Life",
@@ -6442,11 +6512,25 @@
     "description": "Measure how many days it takes on average to collect payment from credit sales."
   },
   {
+    "name": "Days to Months Calculator",
+    "url": "/calculators/days-to-months-calculator.html",
+    "category": "CONVERSION",
+    "keywords": "days to months calculator",
+    "description": "Open the Days to Months Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Days to Weeks Calculator",
     "url": "/calculators/days-to-weeks-calculator.html",
     "category": "CONVERSION",
     "keywords": "days to weeks calculator",
     "description": "Open the Days to Weeks Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Days to Years Calculator",
+    "url": "/calculators/days-to-years-calculator.html",
+    "category": "CONVERSION",
+    "keywords": "days to years calculator",
+    "description": "Open the Days to Years Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Days Until Calculator",
@@ -6615,6 +6699,13 @@
     "category": "FINANCE",
     "keywords": "debt to equity calculator",
     "description": "Open the Debt to Equity Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Debt to Income Ratio Calculator",
+    "url": "/calculators/debt-to-income-ratio-calculator.html",
+    "category": "Finance",
+    "keywords": "debt to income ratio calculator",
+    "description": "Calculate Debt to Income Ratio Calculator with a transparent formula and worked example."
   },
   {
     "name": "Debt-to-Capital Ratio Calculator",
@@ -6820,6 +6911,13 @@
     "description": "Open the Degrees to Radians Converter page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Degrees to Seconds Converter",
+    "url": "/calculators/degrees-to-seconds-converter.html",
+    "category": "CONVERSION",
+    "keywords": "degrees to seconds converter",
+    "description": "Open the Degrees to Seconds Converter page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Dehumidifier Runtime Calculator",
     "url": "/calculators/dehumidifier-runtime-calculator.html",
     "category": "Everyday Life",
@@ -6904,11 +7002,11 @@
     "description": "Open the Depth of Field Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Descartes’ Rule of Signs Calculator",
+    "name": "Descartes\u2019 Rule of Signs Calculator",
     "url": "/calculators/descartes-rule-of-signs-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "Descartes rule signs polynomial positive negative real roots sign changes p(-x) zero multiplicity",
-    "description": "Count sign changes for p(x) and p(−x) to show possible positive and negative real-root counts under Descartes’ rule of signs."
+    "description": "Count sign changes for p(x) and p(\u2212x) to show possible positive and negative real-root counts under Descartes\u2019 rule of signs."
   },
   {
     "name": "Descriptive Statistics Calculator",
@@ -7467,7 +7565,7 @@
     "url": "/calculators/dog-age-calculator.html",
     "category": "BIOLOGY",
     "keywords": "dog age calculator",
-    "description": "Compare a dog’s age with an approximate human-age equivalent using a clearly named chart or research estimate."
+    "description": "Compare a dog\u2019s age with an approximate human-age equivalent using a clearly named chart or research estimate."
   },
   {
     "name": "Dog Age to Human Years Calculator",
@@ -7505,6 +7603,13 @@
     "description": "Open the Dog Food Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Dog Food Portion \u2014 Dog Food Portion page \u2014 dog food portion calculator",
+    "url": "/calculators/dog-food-portion-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "dog food portion calculator",
+    "description": "Estimate daily dog food grams from weight and activity."
+  },
+  {
     "name": "Dog Harness Size Calculator",
     "url": "/calculators/dog-harness-size-calculator.html",
     "category": "BIOLOGY",
@@ -7516,14 +7621,14 @@
     "url": "/calculators/dog-heat-cycle-calculator.html",
     "category": "BIOLOGY",
     "keywords": "dog heat cycle calculator",
-    "description": "Track elapsed time since a dog’s last observed heat and view a broad population interval. Calendar tracking cannot identify ovulation or fertile days."
+    "description": "Track elapsed time since a dog\u2019s last observed heat and view a broad population interval. Calendar tracking cannot identify ovulation or fertile days."
   },
   {
     "name": "Dog Life Expectancy Calculator",
     "url": "/calculators/dog-life-expectancy-calculator.html",
     "category": "BIOLOGY",
     "keywords": "dog life expectancy calculator biology calculator",
-    "description": "Estimate remaining years from a user-selected expected lifespan and the dog’s current age."
+    "description": "Estimate remaining years from a user-selected expected lifespan and the dog\u2019s current age."
   },
   {
     "name": "Dog Nutrition Calculator",
@@ -7729,11 +7834,11 @@
     "description": "Open the DPMO Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "DPO Calculator — Days Payable Outstanding",
+    "name": "DPO Calculator \u2014 Days Payable Outstanding",
     "url": "/calculators/dpo-calculator-days-payable-outstanding.html",
     "category": "Finance",
-    "keywords": "dpo calculator — days payable outstanding",
-    "description": "Calculate DPO Calculator — Days Payable Outstanding with a transparent formula and worked example."
+    "keywords": "dpo calculator \u2014 days payable outstanding",
+    "description": "Calculate DPO Calculator \u2014 Days Payable Outstanding with a transparent formula and worked example."
   },
   {
     "name": "Drag Equation Calculator",
@@ -7977,8 +8082,8 @@
     "name": "e^x Calculator: Exponential Function",
     "url": "/calculators/e-calculator-ex-e-raised-to-power-of-x.html",
     "category": "Math",
-    "keywords": "e calculator | eˣ | e raised to power of x",
-    "description": "Calculate e Calculator | eˣ | e Raised to Power of x in your browser with a stated formula, worked example, validation, and limitations."
+    "keywords": "e calculator | e\u02e3 | e raised to power of x",
+    "description": "Calculate e Calculator | e\u02e3 | e Raised to Power of x in your browser with a stated formula, worked example, validation, and limitations."
   },
   {
     "name": "E-Bike Range Calculator",
@@ -7993,6 +8098,13 @@
     "category": "FINANCE",
     "keywords": "ear calculator",
     "description": "Open the EAR Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Early Loan Payoff \u2014 Early Loan Payoff page \u2014 early loan payoff calculator",
+    "url": "/calculators/early-loan-payoff-calculator.html",
+    "category": "FINANCE",
+    "keywords": "early loan payoff calculator",
+    "description": "Open the Early Loan Payoff \u2014 Early Loan Payoff page \u2014 early loan payoff calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Early Retirement Calculator",
@@ -8113,11 +8225,11 @@
     "description": "Earnings per sale across royalty tiers."
   },
   {
-    "name": "EBT Calculator — Earnings Before Tax",
+    "name": "EBT Calculator \u2014 Earnings Before Tax",
     "url": "/calculators/ebt-calculator-earnings-before-tax.html",
     "category": "Finance",
-    "keywords": "ebt calculator — earnings before tax",
-    "description": "Calculate EBT Calculator — Earnings Before Tax with a transparent formula and worked example."
+    "keywords": "ebt calculator \u2014 earnings before tax",
+    "description": "Calculate EBT Calculator \u2014 Earnings Before Tax with a transparent formula and worked example."
   },
   {
     "name": "ECG Boxes to Seconds Calculator",
@@ -8166,7 +8278,7 @@
     "url": "/calculators/ects-credit-workload-estimator.html",
     "category": "EDUCATION & ACADEMIC TOOLS",
     "keywords": "ECTS credit workload estimator student hours European Credit Transfer Accumulation System study workload",
-    "description": "Estimate the typical student workload range from ECTS credits using the European Commission’s 25–30 hour range."
+    "description": "Estimate the typical student workload range from ECTS credits using the European Commission\u2019s 25\u201330 hour range."
   },
   {
     "name": "Education Loan Calculator",
@@ -8358,11 +8470,11 @@
     "description": "Calculate a tiered bill using slab-wise consumption and the rates entered for each slab."
   },
   {
-    "name": "Electricity Cost – Single Usage Calculator",
+    "name": "Electricity Cost \u2013 Single Usage Calculator",
     "url": "/calculators/electricity-cost-single-usage-calculator.html",
     "category": "Everyday Life",
-    "keywords": "electricity cost – single usage calculator",
-    "description": "Electricity Cost – Single Usage Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+    "keywords": "electricity cost \u2013 single usage calculator",
+    "description": "Electricity Cost \u2013 Single Usage Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Electricity Cost Calculator",
@@ -8561,11 +8673,11 @@
     "description": "Paint litres for walls at a given number of coats."
   },
   {
-    "name": "EMV Calculator – Expected Monetary Value",
+    "name": "EMV Calculator \u2013 Expected Monetary Value",
     "url": "/calculators/emv-calculator-expected-monetary-value.html",
     "category": "Finance",
-    "keywords": "emv calculator – expected monetary value",
-    "description": "Calculate EMV Calculator – Expected Monetary Value with a transparent formula and worked example."
+    "keywords": "emv calculator \u2013 expected monetary value",
+    "description": "Calculate EMV Calculator \u2013 Expected Monetary Value with a transparent formula and worked example."
   },
   {
     "name": "Encounter Calculator 5e",
@@ -8677,7 +8789,7 @@
     "url": "/calculators/epf-epf-eps-contribution-split-calculator.html",
     "category": "Finance",
     "keywords": "epf and eps contribution split calculator split the employer s provident fund contribution between the epf account and the pension eps account using the salary ceiling and the standard rates",
-    "description": "Split the employer’s provident fund contribution between the EPF account and the pension (EPS) account using the salary ceiling and the standard rates."
+    "description": "Split the employer\u2019s provident fund contribution between the EPF account and the pension (EPS) account using the salary ceiling and the standard rates."
   },
   {
     "name": "EPF Calculator",
@@ -8729,11 +8841,11 @@
     "description": "Open the Equivalent Fractions Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Equivalent Rate Calculator – AER",
+    "name": "Equivalent Rate Calculator \u2013 AER",
     "url": "/calculators/equivalent-rate-calculator-aer.html",
     "category": "Finance",
-    "keywords": "equivalent rate calculator – aer",
-    "description": "Calculate Equivalent Rate Calculator – AER with a transparent formula and worked example."
+    "keywords": "equivalent rate calculator \u2013 aer",
+    "description": "Calculate Equivalent Rate Calculator \u2013 AER with a transparent formula and worked example."
   },
   {
     "name": "Equivalent Ratio Calculator",
@@ -8743,11 +8855,11 @@
     "description": "Open the Equivalent Ratio Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "ERA Calculator – Earned Run Average",
+    "name": "ERA Calculator \u2013 Earned Run Average",
     "url": "/calculators/era-calculator-earned-run-average.html",
     "category": "Sports",
-    "keywords": "era calculator – earned run average",
-    "description": "Calculate ERA Calculator – Earned Run Average using a transparent, browser-only method with sample and limitations."
+    "keywords": "era calculator \u2013 earned run average",
+    "description": "Calculate ERA Calculator \u2013 Earned Run Average using a transparent, browser-only method with sample and limitations."
   },
   {
     "name": "ERG Calculator",
@@ -8792,6 +8904,13 @@
     "description": "Class-I heir shares of an estate (illustrative)."
   },
   {
+    "name": "Estimated Average Glucose",
+    "url": "/calculators/estimated-average-glucose-calculator.html",
+    "category": "Health",
+    "keywords": "estimated average glucose calculator",
+    "description": "Calculate Estimated Average Glucose Calculator with a stated formula, sample and limitations."
+  },
+  {
     "name": "Estimated One-Rep Max Calculator",
     "url": "/calculators/estimated-one-rep-max-calculator.html",
     "category": "Exercise & Fitness",
@@ -8834,11 +8953,11 @@
     "description": "Calculate Euclidean Distance Calculator in your browser with a stated formula, worked example, validation, and limitations."
   },
   {
-    "name": "EUI Calculator – Energy Use Intensity",
+    "name": "EUI Calculator \u2013 Energy Use Intensity",
     "url": "/calculators/eui-calculator-energy-use-intensity.html",
     "category": "Everyday Life",
-    "keywords": "eui calculator – energy use intensity",
-    "description": "EUI Calculator – Energy Use Intensity: a transparent browser-based calculator with formula, sample and assumptions."
+    "keywords": "eui calculator \u2013 energy use intensity",
+    "description": "EUI Calculator \u2013 Energy Use Intensity: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "EV Charging Cost Calculator",
@@ -8848,11 +8967,11 @@
     "description": "Cost of a full charge and rupees per 100 km."
   },
   {
-    "name": "EV to Sales Calculator — Enterprise Value to Sales",
+    "name": "EV to Sales Calculator \u2014 Enterprise Value to Sales",
     "url": "/calculators/ev-to-sales-calculator-enterprise-value-to-sales.html",
     "category": "Finance",
-    "keywords": "ev to sales calculator — enterprise value to sales",
-    "description": "Calculate EV to Sales Calculator — Enterprise Value to Sales with a transparent formula and worked example."
+    "keywords": "ev to sales calculator \u2014 enterprise value to sales",
+    "description": "Calculate EV to Sales Calculator \u2014 Enterprise Value to Sales with a transparent formula and worked example."
   },
   {
     "name": "Even Parity Bit Calculator",
@@ -8895,6 +9014,13 @@
     "category": "HEALTH",
     "keywords": "exclusive pumping calculator",
     "description": "Open the Exclusive Pumping Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Exercise Calorie Burn \u2014 Exercise Calorie Burn page \u2014 exercise calorie burn calculator",
+    "url": "/calculators/exercise-calorie-burn-calculator.html",
+    "category": "Exercise & Fitness",
+    "keywords": "exercise calorie burn MET energy workout",
+    "description": "Estimate exercise energy expenditure using a MET-based formula."
   },
   {
     "name": "Exhaust Diameter Calculator",
@@ -9184,18 +9310,18 @@
     "description": "Calculate FCFE Calculator with a transparent formula and worked example."
   },
   {
-    "name": "FCFF Calculator — Free Cash Flow to Firm",
+    "name": "FCFF Calculator \u2014 Free Cash Flow to Firm",
     "url": "/calculators/fcff-calculator-free-cash-flow-to-firm.html",
     "category": "Finance",
-    "keywords": "fcff calculator — free cash flow to firm",
-    "description": "Calculate FCFF Calculator — Free Cash Flow to Firm with a transparent formula and worked example."
+    "keywords": "fcff calculator \u2014 free cash flow to firm",
+    "description": "Calculate FCFF Calculator \u2014 Free Cash Flow to Firm with a transparent formula and worked example."
   },
   {
-    "name": "FD Calculator — Fixed Deposit Calculator",
+    "name": "FD Calculator \u2014 Fixed Deposit Calculator",
     "url": "/calculators/fd-calculator-fixed-deposit-calculator.html",
     "category": "Finance",
-    "keywords": "fd calculator — fixed deposit calculator",
-    "description": "Calculate FD Calculator — Fixed Deposit Calculator with a transparent formula and worked example."
+    "keywords": "fd calculator \u2014 fixed deposit calculator",
+    "description": "Calculate FD Calculator \u2014 Fixed Deposit Calculator with a transparent formula and worked example."
   },
   {
     "name": "FD Premature Withdrawal Penalty Calculator",
@@ -9545,7 +9671,7 @@
     "url": "/calculators/fiscal-deficit-calculator.html",
     "category": "Finance",
     "keywords": "fiscal deficit calculator calculate a government s fiscal deficit primary deficit and deficit as a percentage of gdp from expenditure receipts interest payments and gdp",
-    "description": "Calculate a government’s fiscal deficit, primary deficit and deficit as a percentage of GDP from expenditure, receipts, interest payments and GDP."
+    "description": "Calculate a government\u2019s fiscal deficit, primary deficit and deficit as a percentage of GDP from expenditure, receipts, interest payments and GDP."
   },
   {
     "name": "Fish Mercury Calculator",
@@ -9795,8 +9921,8 @@
     "name": "Force Calculator",
     "url": "/calculators/force-calculator.html",
     "category": "Physics & Science",
-    "keywords": "force calculator physics & science calculate force from mass and acceleration using newton’s second law.",
-    "description": "Calculate force from mass and acceleration using Newton’s second law."
+    "keywords": "force calculator physics & science calculate force from mass and acceleration using newton\u2019s second law.",
+    "description": "Calculate force from mass and acceleration using Newton\u2019s second law."
   },
   {
     "name": "Force Converter",
@@ -9946,6 +10072,13 @@
     "description": "Open the Free Space Path Loss Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Freelance Hourly Rate \u2014 Freelance Hourly Rate page \u2014 freelance hourly rate calculator",
+    "url": "/calculators/freelance-hourly-rate-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "freelance hourly rate calculator",
+    "description": "Derive a sustainable freelance hourly rate from your target income."
+  },
+  {
     "name": "Freelance Invoice GST Calculator",
     "url": "/calculators/freelance-invoice-gst.html",
     "category": "Tax & Compliance",
@@ -10014,6 +10147,13 @@
     "category": "PHYSICS",
     "keywords": "frequency bandwidth calculator",
     "description": "Open the Frequency Bandwidth Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Frequency",
+    "url": "/calculators/frequency-calculator.html",
+    "category": "PHYSICS",
+    "keywords": "frequency calculator",
+    "description": "Open the Frequency page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Frequency Distribution Calculator",
@@ -10393,11 +10533,11 @@
     "description": "Earnings from game sales across store share."
   },
   {
-    "name": "Game Score Calculator – Basketball Performance Indicator",
+    "name": "Game Score Calculator \u2013 Basketball Performance Indicator",
     "url": "/calculators/game-score-calculator-basketball-performance-indicator.html",
     "category": "Sports",
-    "keywords": "game score calculator – basketball performance indicator",
-    "description": "Calculate Game Score Calculator – Basketball Performance Indicator using a transparent, browser-only method with sample and limitations."
+    "keywords": "game score calculator \u2013 basketball performance indicator",
+    "description": "Calculate Game Score Calculator \u2013 Basketball Performance Indicator using a transparent, browser-only method with sample and limitations."
   },
   {
     "name": "Gamma Function Calculator",
@@ -10491,11 +10631,11 @@
     "description": "Calculate GCF and LCM Calculator in your browser with a stated formula, worked example, validation, and limitations."
   },
   {
-    "name": "GCF Calculator – Greatest Common Factor",
+    "name": "GCF Calculator \u2013 Greatest Common Factor",
     "url": "/calculators/gcf-calculator-greatest-common-factor.html",
     "category": "Math",
-    "keywords": "gcf calculator – greatest common factor",
-    "description": "Calculate GCF Calculator – Greatest Common Factor in your browser with a stated formula, worked example, validation, and limitations."
+    "keywords": "gcf calculator \u2013 greatest common factor",
+    "description": "Calculate GCF Calculator \u2013 Greatest Common Factor in your browser with a stated formula, worked example, validation, and limitations."
   },
   {
     "name": "GDP Deflator Formula Calculator",
@@ -10519,10 +10659,10 @@
     "description": "Open the GDP per Capita Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "GDU Calculator — Growing Degree Units",
+    "name": "GDU Calculator \u2014 Growing Degree Units",
     "url": "/calculators/gdu-calculator-growing-degree-units.html",
     "category": "BIOLOGY",
-    "keywords": "gdu calculator — growing degree units biology calculator",
+    "keywords": "gdu calculator \u2014 growing degree units biology calculator",
     "description": "Estimate daily growing degree units from minimum, maximum and base temperatures."
   },
   {
@@ -10531,6 +10671,13 @@
     "category": "Physics",
     "keywords": "gear ratio and output speed calculator find the gear ratio output speed and ideal torque multiplier of a simple two gear drive",
     "description": "Find the gear ratio, output speed and ideal torque multiplier of a simple two-gear drive."
+  },
+  {
+    "name": "Gear Ratio Speed \u2014 Gear Ratio Speed page \u2014 gear ratio speed calculator",
+    "url": "/calculators/gear-ratio-speed-calculator.html",
+    "category": "PHYSICS",
+    "keywords": "gear ratio speed calculator",
+    "description": "Open the Gear Ratio Speed \u2014 Gear Ratio Speed page \u2014 gear ratio speed calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Gematria Calculator",
@@ -10722,11 +10869,11 @@
     "description": "Calculate gross margin return on inventory investment from same-period sales, COGS and average inventory cost."
   },
   {
-    "name": "GMROI Calculator — Gross Margin Return on Investment",
+    "name": "GMROI Calculator \u2014 Gross Margin Return on Investment",
     "url": "/calculators/gmroi-calculator-gross-margin-return-on-investment.html",
     "category": "Finance",
-    "keywords": "gmroi calculator — gross margin return on investment",
-    "description": "Calculate GMROI Calculator — Gross Margin Return on Investment with a transparent formula and worked example."
+    "keywords": "gmroi calculator \u2014 gross margin return on investment",
+    "description": "Calculate GMROI Calculator \u2014 Gross Margin Return on Investment with a transparent formula and worked example."
   },
   {
     "name": "Goal Success Calculator",
@@ -10831,7 +10978,7 @@
     "url": "/calculators/gordon-growth-model-calculator.html",
     "category": "Finance",
     "keywords": "gordon growth model calculator estimate the intrinsic value of a dividend paying share from next year s dividend required return and growth rate",
-    "description": "Estimate the intrinsic value of a dividend-paying share from next year’s dividend, required return and growth rate."
+    "description": "Estimate the intrinsic value of a dividend-paying share from next year\u2019s dividend, required return and growth rate."
   },
   {
     "name": "Gorlin Formula Calculator",
@@ -11167,7 +11314,14 @@
     "url": "/calculators/gross-npa-ratio-calculator.html",
     "category": "Finance",
     "keywords": "gross npa ratio calculator calculate a bank s gross non performing assets ratio from gross npas and gross advances",
-    "description": "Calculate a bank’s gross non-performing assets ratio from gross NPAs and gross advances."
+    "description": "Calculate a bank\u2019s gross non-performing assets ratio from gross NPAs and gross advances."
+  },
+  {
+    "name": "Gross Rent Multiplier \u2014 Gross Rent Multiplier page \u2014 gross rent multiplier calculator",
+    "url": "/calculators/gross-rent-multiplier-calculator.html",
+    "category": "FINANCE",
+    "keywords": "gross rent multiplier calculator",
+    "description": "Open the Gross Rent Multiplier \u2014 Gross Rent Multiplier page \u2014 gross rent multiplier calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Gross to Net Calculator",
@@ -11249,8 +11403,8 @@
     "name": "GST/QST Calculator for Canada",
     "url": "/calculators/gst-qst-calculator-canada.html",
     "category": "Tax, Salary & Payroll",
-    "keywords": "gst/qst calculator for canada québec gst and qst estimate using current official rates.",
-    "description": "Québec GST and QST estimate using current official rates."
+    "keywords": "gst/qst calculator for canada qu\u00e9bec gst and qst estimate using current official rates.",
+    "description": "Qu\u00e9bec GST and QST estimate using current official rates."
   },
   {
     "name": "Guinea Pig Pregnancy Calculator",
@@ -11272,6 +11426,13 @@
     "category": "Everyday Life",
     "keywords": "guitar capo transposition calculator",
     "description": "Chord shape to sounding key at any capo fret."
+  },
+  {
+    "name": "Guitar String Tension \u2014 Guitar String Tension page \u2014 guitar string tension calculator",
+    "url": "/calculators/guitar-string-tension-calculator.html",
+    "category": "OTHER",
+    "keywords": "guitar string tension calculator",
+    "description": "Open the Guitar String Tension \u2014 Guitar String Tension page \u2014 guitar string tension calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Gun Safe Cubic Feet Calculator",
@@ -11309,11 +11470,11 @@
     "description": "Open the GVWR Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "GWA Calculator – General Weighted Average",
+    "name": "GWA Calculator \u2013 General Weighted Average",
     "url": "/calculators/gwa-calculator-general-weighted-average.html",
     "category": "Other",
-    "keywords": "gwa calculator – general weighted average",
-    "description": "Use this browser-only gwa calculator – general weighted average to calculate an illustrative result from the inputs you provide."
+    "keywords": "gwa calculator \u2013 general weighted average",
+    "description": "Use this browser-only gwa calculator \u2013 general weighted average to calculate an illustrative result from the inputs you provide."
   },
   {
     "name": "GWAM Calculator",
@@ -11474,7 +11635,7 @@
     "url": "/calculators/hardy-weinberg-equilibrium-calculator.html",
     "category": "Biology & Chemistry",
     "keywords": "hardy weinberg equilibrium calculator biology chemistry educational calculator",
-    "description": "Calculate allele frequencies and expected genotype frequencies under the two-allele Hardy–Weinberg model."
+    "description": "Calculate allele frequencies and expected genotype frequencies under the two-allele Hardy\u2013Weinberg model."
   },
   {
     "name": "Harmonic Mean Calculator",
@@ -11635,7 +11796,7 @@
     "url": "/calculators/heat-pump-cop-calculator.html",
     "category": "ENERGY & SUSTAINABILITY",
     "keywords": "heat pump cop calculator energy & sustainability calculator",
-    "description": "Calculate a heat pump’s coefficient of performance from useful heat output and electrical energy input measured over the same interval."
+    "description": "Calculate a heat pump\u2019s coefficient of performance from useful heat output and electrical energy input measured over the same interval."
   },
   {
     "name": "Heat Transfer Calculator",
@@ -12107,6 +12268,20 @@
     "description": "Calculate hotel revenue per available room, average daily rate and occupancy from room revenue and room nights."
   },
   {
+    "name": "Hour Converter",
+    "url": "/calculators/hour-converter.html",
+    "category": "CONVERSION",
+    "keywords": "hour converter",
+    "description": "Open the Hour Converter page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Hour Countdown Calculator",
+    "url": "/calculators/hour-countdown-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "hour countdown calculator",
+    "description": "Open the Hour Countdown Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Hourly to Annual Salary Calculator",
     "url": "/calculators/hourly-to-annual-salary-calculator.html",
     "category": "Finance",
@@ -12149,6 +12324,13 @@
     "description": "Hours Between Two Times Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
+    "name": "Hours Calculator",
+    "url": "/calculators/hours-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "hours calculator",
+    "description": "Hours Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+  },
+  {
     "name": "Hours Pay Calculator",
     "url": "/calculators/hours-pay-calculator.html",
     "category": "FINANCE",
@@ -12156,11 +12338,39 @@
     "description": "Open the Hours Pay Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Hours to Days Calculator",
+    "url": "/calculators/hours-to-days-calculator.html",
+    "category": "Conversion",
+    "keywords": "hours to days calculator",
+    "description": "Convert h to day using a fixed unit ratio."
+  },
+  {
     "name": "Hours to Decimal Calculator",
     "url": "/calculators/hours-to-decimal-calculator.html",
     "category": "EVERYDAY LIFE",
     "keywords": "hours to decimal calculator",
     "description": "Open the Hours to Decimal Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Hours to Minutes Calculator",
+    "url": "/calculators/hours-to-minutes-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "hours to minutes calculator hours to minutes calculator convert hours and additional minutes into total minutes and decimal hours with a quick time conversion calculator.",
+    "description": "Convert a duration entered in hours and minutes into total minutes and decimal hours. This is useful for basic time calculations and timesheet checks."
+  },
+  {
+    "name": "Hours to Minutes Converter",
+    "url": "/calculators/hours-to-minutes-converter.html",
+    "category": "Conversion",
+    "keywords": "hours to minutes converter",
+    "description": "Convert h to min using a fixed unit ratio."
+  },
+  {
+    "name": "Hours to Seconds Converter",
+    "url": "/calculators/hours-to-seconds-converter.html",
+    "category": "CONVERSION",
+    "keywords": "hours to seconds converter",
+    "description": "Open the Hours to Seconds Converter page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Hours to Week Conversion",
@@ -12198,11 +12408,11 @@
     "description": "Days between watering by pot size and season."
   },
   {
-    "name": "How Big Will My Cat Get Calculator 🐱",
+    "name": "How Big Will My Cat Get Calculator \ud83d\udc31",
     "url": "/calculators/how-big-will-my-cat-get-calculator.html",
     "category": "BIOLOGY",
     "keywords": "how big will my cat get calculator",
-    "description": "Open the How Big Will My Cat Get Calculator 🐱 page to enter values, review the method and understand its assumptions."
+    "description": "Open the How Big Will My Cat Get Calculator \ud83d\udc31 page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "How Many Days Have I Been Alive Calculator",
@@ -12713,7 +12923,7 @@
     "url": "/calculators/inch-pounds-to-foot-pounds-calculator.html",
     "category": "Converters, Data & Technology",
     "keywords": "inch pounds to foot pounds converter lbf in lbf ft torque moment conversion 12",
-    "description": "Convert lbf·in to lbf·ft using the exact factor of 12."
+    "description": "Convert lbf\u00b7in to lbf\u00b7ft using the exact factor of 12."
   },
   {
     "name": "Inches to Fraction Calculator",
@@ -12751,7 +12961,7 @@
     "description": "Calculate Income Elasticity of Demand Calculator with a transparent formula and worked example."
   },
   {
-    "name": "Income Tax Calculator India for Tax Year 2026–27",
+    "name": "Income Tax Calculator India for Tax Year 2026\u201327",
     "url": "/calculators/income-tax-calculator.html",
     "category": "Tax, Salary & Payroll",
     "keywords": "income tax india old new regime",
@@ -13035,7 +13245,7 @@
     "url": "/calculators/inverse-variation-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "inverse variation calculator mathematics numbers algebra calculator",
-    "description": "Find the constant of inverse variation and predict a value using y = k ÷ x."
+    "description": "Find the constant of inverse variation and predict a value using y = k \u00f7 x."
   },
   {
     "name": "Inverter Battery Backup Calculator",
@@ -13108,11 +13318,11 @@
     "description": "Our IP address converter lets you convert IP addresses to their binary, hex, decimal, or octal representations."
   },
   {
-    "name": "IQR Calculator — Interquartile Range",
+    "name": "IQR Calculator \u2014 Interquartile Range",
     "url": "/calculators/iqr-calculator-interquartile-range.html",
     "category": "Statistics",
-    "keywords": "iqr calculator — interquartile range",
-    "description": "Calculate iqr calculator — interquartile range locally from values you provide. Results are educational estimates; review the stated assumptions."
+    "keywords": "iqr calculator \u2014 interquartile range",
+    "description": "Calculate iqr calculator \u2014 interquartile range locally from values you provide. Results are educational estimates; review the stated assumptions."
   },
   {
     "name": "IRA calculator",
@@ -14088,11 +14298,11 @@
     "description": "Find common multiples and factors for whole numbers."
   },
   {
-    "name": "LCM Calculator — Least Common Multiple",
+    "name": "LCM Calculator \u2014 Least Common Multiple",
     "url": "/calculators/lcm-calculator-least-common-multiple.html",
     "category": "Math",
-    "keywords": "lcm calculator — least common multiple",
-    "description": "Calculate LCM Calculator — Least Common Multiple in your browser with a stated formula, worked example, validation, and limitations."
+    "keywords": "lcm calculator \u2014 least common multiple",
+    "description": "Calculate LCM Calculator \u2014 Least Common Multiple in your browser with a stated formula, worked example, validation, and limitations."
   },
   {
     "name": "LCR Calculator",
@@ -14270,11 +14480,11 @@
     "description": "Open the Levothyroxine Dosage Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "LGD Calculator – Loss Given Default",
+    "name": "LGD Calculator \u2013 Loss Given Default",
     "url": "/calculators/lgd-calculator-loss-given-default.html",
     "category": "Finance",
-    "keywords": "lgd calculator – loss given default",
-    "description": "Calculate LGD Calculator – Loss Given Default with a transparent formula and worked example."
+    "keywords": "lgd calculator \u2013 loss given default",
+    "description": "Calculate LGD Calculator \u2013 Loss Given Default with a transparent formula and worked example."
   },
   {
     "name": "Licence RTO Visit Time Calculator",
@@ -14347,7 +14557,14 @@
     "description": "Open the Light Year page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Light Year Conversion — Light Year Conversion page — light year conversion calculator",
+    "name": "Light Year Conversion \u2014 Light Year Conversion page \u2014 light year conversion",
+    "url": "/calculators/light-year-conversion.html",
+    "category": "Calculator",
+    "keywords": "light year calculator",
+    "description": "Our light year calculator can help you calculate the distance light can travel in a certain amount of time."
+  },
+  {
+    "name": "Light Year Conversion \u2014 Light Year Conversion page \u2014 light year conversion calculator",
     "url": "/calculators/light-year-conversion-calculator.html",
     "category": "Astronomy & Space",
     "keywords": "light year conversion kilometres kilometers astronomical units miles",
@@ -14680,7 +14897,7 @@
     "url": "/calculators/log-reduction-calculator.html",
     "category": "Biology & Chemistry",
     "keywords": "log reduction calculator biology chemistry educational calculator",
-    "description": "Calculate log₁₀ reduction and percentage reduction from initial and final microbial counts or concentrations."
+    "description": "Calculate log\u2081\u2080 reduction and percentage reduction from initial and final microbial counts or concentrations."
   },
   {
     "name": "Lognormal Distribution Calculator",
@@ -14778,7 +14995,7 @@
     "url": "/calculators/lotka-volterra-calculator.html",
     "category": "Ecology",
     "keywords": "lotka-volterra calculator",
-    "description": "Compute one Euler time step for the classic predator–prey model."
+    "description": "Compute one Euler time step for the classic predator\u2013prey model."
   },
   {
     "name": "Lottery Annuity Calculator",
@@ -14809,11 +15026,11 @@
     "description": "Open the Lottery Tax Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Louise Glück Poetry Calculator",
+    "name": "Louise Gl\u00fcck Poetry Calculator",
     "url": "/calculators/louise-gluck-poetry-calculator.html",
     "category": "Everyday Life",
-    "keywords": "louise glück poetry calculator",
-    "description": "Louise Glück Poetry Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+    "keywords": "louise gl\u00fcck poetry calculator",
+    "description": "Louise Gl\u00fcck Poetry Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Love Compatibility Calculator",
@@ -14872,11 +15089,11 @@
     "description": "Check how much of your leave travel allowance is exempt from tax under the old regime, how much is taxable and what tax that adds."
   },
   {
-    "name": "LTV Calculator — Loan to Value",
+    "name": "LTV Calculator \u2014 Loan to Value",
     "url": "/calculators/ltv-calculator-loan-to-value.html",
     "category": "Finance",
-    "keywords": "ltv calculator — loan to value",
-    "description": "Calculate LTV Calculator — Loan to Value with a transparent formula and worked example."
+    "keywords": "ltv calculator \u2014 loan to value",
+    "description": "Calculate LTV Calculator \u2014 Loan to Value with a transparent formula and worked example."
   },
   {
     "name": "LU Decomposition Calculator",
@@ -15387,14 +15604,14 @@
     "url": "/calculators/matrix-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "matrix calculator add subtract multiply transpose determinant inverse 2x2 3x3 worked steps",
-    "description": "Add, subtract, multiply, transpose and invert 2×2 or 3×3 matrices with worked explanations."
+    "description": "Add, subtract, multiply, transpose and invert 2\u00d72 or 3\u00d73 matrices with worked explanations."
   },
   {
-    "name": "3×3 Matrix Determinant Calculator",
+    "name": "3\u00d73 Matrix Determinant Calculator",
     "url": "/calculators/matrix-determinant-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
-    "keywords": "matrix determinant calculator calculate a 3×3 matrix determinant.",
-    "description": "Calculate a 3×3 matrix determinant."
+    "keywords": "matrix determinant calculator calculate a 3\u00d73 matrix determinant.",
+    "description": "Calculate a 3\u00d73 matrix determinant."
   },
   {
     "name": "Matrix Multiplication Calculator",
@@ -15922,11 +16139,11 @@
     "description": "Calculate vehicle efficiency from distance travelled and fuel consumed."
   },
   {
-    "name": "Mileage Reimbursement Calculator (Distance × Rate + Extras)",
+    "name": "Mileage Reimbursement Calculator (Distance \u00d7 Rate + Extras)",
     "url": "/calculators/mileage-reimbursement-calculator.html",
     "category": "FINANCE",
     "keywords": "mileage reimbursement calculator",
-    "description": "Open the Mileage Reimbursement Calculator (Distance × Rate + Extras) page to enter values, review the method and understand its assumptions."
+    "description": "Open the Mileage Reimbursement Calculator (Distance \u00d7 Rate + Extras) page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Miles per Year Calculator",
@@ -16039,6 +16256,69 @@
     "category": "Statistics",
     "keywords": "minimum and maximum calculator",
     "description": "Calculate minimum and maximum calculator locally from values you provide. Results are educational estimates; review the stated assumptions."
+  },
+  {
+    "name": "Minute Calculator",
+    "url": "/calculators/minute-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "minute calculator",
+    "description": "Minute Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+  },
+  {
+    "name": "Minute Converter",
+    "url": "/calculators/minute-converter.html",
+    "category": "Conversion",
+    "keywords": "minute converter",
+    "description": "Convert min to s using a fixed unit ratio."
+  },
+  {
+    "name": "Minutes Between Two Times Calculator",
+    "url": "/calculators/minutes-between-two-times-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "minutes between two times calculator",
+    "description": "Open the Minutes Between Two Times Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Minutes to Days Calculator",
+    "url": "/calculators/minutes-to-days-calculator.html",
+    "category": "Conversion",
+    "keywords": "minutes to days calculator",
+    "description": "Convert min to day using a fixed unit ratio."
+  },
+  {
+    "name": "Minutes to Decimal Calculator",
+    "url": "/calculators/minutes-to-decimal-calculator.html",
+    "category": "CONVERSION",
+    "keywords": "minutes to decimal calculator",
+    "description": "Open the Minutes to Decimal Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Minutes to Hours Calculator",
+    "url": "/calculators/minutes-to-hours-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "minutes to hours calculator convert minutes into decimal and whole hours.",
+    "description": "Convert minutes into decimal and whole hours."
+  },
+  {
+    "name": "Minutes to Hours Converter",
+    "url": "/calculators/minutes-to-hours-converter.html",
+    "category": "Everyday Life",
+    "keywords": "minutes hours time conversion",
+    "description": "Convert minutes into decimal hours and hours/minutes."
+  },
+  {
+    "name": "Minutes to Seconds Converter",
+    "url": "/calculators/minutes-to-seconds-converter.html",
+    "category": "Conversion",
+    "keywords": "minutes to seconds converter",
+    "description": "Convert min to s using a fixed unit ratio."
+  },
+  {
+    "name": "Minutes to Years Conversion",
+    "url": "/calculators/minutes-to-years-conversion.html",
+    "category": "CONVERSION",
+    "keywords": "minutes to years conversion",
+    "description": "Open the Minutes to Years Conversion page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Miracle Calculator",
@@ -16258,11 +16538,11 @@
     "description": "Open the MmHg to Atm Conversion page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Möbius Strip Calculator",
+    "name": "M\u00f6bius Strip Calculator",
     "url": "/calculators/mobius-strip-calculator.html",
     "category": "MATH",
-    "keywords": "möbius strip calculator",
-    "description": "Open the Möbius Strip Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "m\u00f6bius strip calculator",
+    "description": "Open the M\u00f6bius Strip Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Mode Calculator",
@@ -16461,6 +16741,13 @@
     "description": "Month Calculator | Month Counter: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
+    "name": "Month-Over-Month Calculator",
+    "url": "/calculators/month-over-month-calculator.html",
+    "category": "FINANCE",
+    "keywords": "month-over-month calculator",
+    "description": "Open the Month-Over-Month Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Monthly Fuel Budget Calculator",
     "url": "/calculators/fuel-budget-monthly.html",
     "category": "Automobile",
@@ -16480,6 +16767,13 @@
     "category": "FINANCE",
     "keywords": "monthly income hourly calculator",
     "description": "Open the Monthly Income Hourly Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Months Between Two Dates Calculator",
+    "url": "/calculators/months-between-two-dates-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "months between two dates calculator",
+    "description": "Months Between Two Dates Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Monty Hall Problem Calculator",
@@ -16599,6 +16893,13 @@
     "category": "FINANCE",
     "keywords": "mortgage rate calculator",
     "description": "Open the Mortgage Rate Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Mortgage Refinance",
+    "url": "/calculators/mortgage-refinance-calculator.html",
+    "category": "FINANCE",
+    "keywords": "mortgage refinance calculator",
+    "description": "Open the Mortgage Refinance page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Mortgage with Extra Payments Calculator",
@@ -16727,11 +17028,11 @@
     "description": "Open the ms to Seconds Converter page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "MSE Calculator — Mean Squared Error",
+    "name": "MSE Calculator \u2014 Mean Squared Error",
     "url": "/calculators/mse-calculator-mean-squared-error.html",
     "category": "Statistics",
-    "keywords": "mse calculator — mean squared error",
-    "description": "Calculate mse calculator — mean squared error locally from values you provide. Results are educational estimates; review the stated assumptions."
+    "keywords": "mse calculator \u2014 mean squared error",
+    "description": "Calculate mse calculator \u2014 mean squared error locally from values you provide. Results are educational estimates; review the stated assumptions."
   },
   {
     "name": "Mud Plaster Area Calculator",
@@ -16773,7 +17074,7 @@
     "url": "/calculators/multiplicative-inverse-modulo-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "modular inverse multiplicative inverse modulo extended Euclidean algorithm coprime gcd number theory",
-    "description": "Find a⁻¹ mod m using the extended Euclidean algorithm when gcd(a,m)=1."
+    "description": "Find a\u207b\u00b9 mod m using the extended Euclidean algorithm when gcd(a,m)=1."
   },
   {
     "name": "Multiplying Binomials Calculator",
@@ -16979,11 +17280,11 @@
     "description": "Open the Nautical Mile Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "NAV Calculator — Net Asset Value",
+    "name": "NAV Calculator \u2014 Net Asset Value",
     "url": "/calculators/nav-calculator-net-asset-value.html",
     "category": "Finance",
-    "keywords": "nav calculator — net asset value",
-    "description": "Calculate NAV Calculator — Net Asset Value with a transparent formula and worked example."
+    "keywords": "nav calculator \u2014 net asset value",
+    "description": "Calculate NAV Calculator \u2014 Net Asset Value with a transparent formula and worked example."
   },
   {
     "name": "Navy PRT Calculator",
@@ -17116,7 +17417,7 @@
     "url": "/calculators/net-npa-ratio-calculator.html",
     "category": "Finance",
     "keywords": "net npa ratio calculator calculate a bank s net npa ratio after deducting provisions from gross npas and gross advances",
-    "description": "Calculate a bank’s net NPA ratio after deducting provisions from gross NPAs and gross advances."
+    "description": "Calculate a bank\u2019s net NPA ratio after deducting provisions from gross NPAs and gross advances."
   },
   {
     "name": "Net Operating Assets Calculator",
@@ -17385,18 +17686,18 @@
     "description": "Project NPS corpus and annuity allocation."
   },
   {
-    "name": "NPSH Calculator – Net Positive Suction Head",
+    "name": "NPSH Calculator \u2013 Net Positive Suction Head",
     "url": "/calculators/npsh-calculator-net-positive-suction-head.html",
     "category": "PHYSICS",
-    "keywords": "npsh calculator – net positive suction head",
-    "description": "Open the NPSH Calculator – Net Positive Suction Head page to enter values, review the method and understand its assumptions."
+    "keywords": "npsh calculator \u2013 net positive suction head",
+    "description": "Open the NPSH Calculator \u2013 Net Positive Suction Head page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "NPV Calculator – Net Present Value",
+    "name": "NPV Calculator \u2013 Net Present Value",
     "url": "/calculators/npv-calculator-net-present-value.html",
     "category": "Finance",
-    "keywords": "npv calculator – net present value",
-    "description": "Calculate NPV Calculator – Net Present Value with a transparent formula and worked example."
+    "keywords": "npv calculator \u2013 net present value",
+    "description": "Calculate NPV Calculator \u2013 Net Present Value with a transparent formula and worked example."
   },
   {
     "name": "NRI Status Days Calculator",
@@ -17567,11 +17868,11 @@
     "description": "Open the Ohio Sales Tax Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Ohm’s Law Calculator",
+    "name": "Ohm\u2019s Law Calculator",
     "url": "/calculators/ohms-law-calculator.html",
     "category": "Physics & Science",
-    "keywords": "ohm’s law calculator physics & science calculate voltage, current or resistance using ohm’s law.",
-    "description": "Calculate voltage, current or resistance using Ohm’s law."
+    "keywords": "ohm\u2019s law calculator physics & science calculate voltage, current or resistance using ohm\u2019s law.",
+    "description": "Calculate voltage, current or resistance using Ohm\u2019s law."
   },
   {
     "name": "Oil Change Km Interval Calculator",
@@ -17936,6 +18237,13 @@
     "category": "Finance",
     "keywords": "overtime calculator",
     "description": "Calculate Overtime Calculator with a transparent formula and worked example."
+  },
+  {
+    "name": "Overtime Pay",
+    "url": "/calculators/overtime-pay-calculator.html",
+    "category": "Tax, Salary & Payroll",
+    "keywords": "overtime pay calculator estimate gross pay from regular and overtime hours.",
+    "description": "Estimate gross pay from regular and overtime hours."
   },
   {
     "name": "Overtime Paycheck Calculator",
@@ -19365,11 +19673,11 @@
     "description": "Open the PMI Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Podcast Calculator — Kill Your Dead Time",
+    "name": "Podcast Calculator \u2014 Kill Your Dead Time",
     "url": "/calculators/podcast-calculator-kill-your-dead-time.html",
     "category": "Everyday Life",
-    "keywords": "podcast calculator — kill your dead time",
-    "description": "Podcast Calculator — Kill Your Dead Time: a transparent browser-based calculator with formula, sample and assumptions."
+    "keywords": "podcast calculator \u2014 kill your dead time",
+    "description": "Podcast Calculator \u2014 Kill Your Dead Time: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
     "name": "Podcast Episode Length Calculator",
@@ -20016,11 +20324,11 @@
     "description": "Open the Price Per Linear Foot Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Price Per Liter to Price Per Gallon​ Converter",
+    "name": "Price Per Liter to Price Per Gallon\u200b Converter",
     "url": "/calculators/price-per-liter-to-price-per-gallon-converter.html",
     "category": "CONVERSION",
     "keywords": "price per liter to price per gallon converter",
-    "description": "Open the Price Per Liter to Price Per Gallon​ Converter page to enter values, review the method and understand its assumptions."
+    "description": "Open the Price Per Liter to Price Per Gallon\u200b Converter page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Price per Ounce Calculator",
@@ -20544,7 +20852,7 @@
     "url": "/calculators/provision-coverage-ratio-calculator.html",
     "category": "Finance",
     "keywords": "provision coverage ratio calculator calculate how much of a bank s gross non performing assets is covered by provisions",
-    "description": "Calculate how much of a bank’s gross non-performing assets is covered by provisions."
+    "description": "Calculate how much of a bank\u2019s gross non-performing assets is covered by provisions."
   },
   {
     "name": "Provision Store Markup Calculator",
@@ -20698,7 +21006,7 @@
     "url": "/calculators/purchasing-power-of-money-calculator.html",
     "category": "Finance",
     "keywords": "purchasing power of money calculator estimate what a sum of money will be worth in today s terms after years of inflation",
-    "description": "Estimate what a sum of money will be worth in today’s terms after years of inflation."
+    "description": "Estimate what a sum of money will be worth in today\u2019s terms after years of inflation."
   },
   {
     "name": "Purse Weight Travel Limit Calculator",
@@ -20830,8 +21138,8 @@
     "name": "Quadratic Equation Calculator",
     "url": "/calculators/quadratic-equation-calculator.html",
     "category": "Mathematics & Statistics",
-    "keywords": "quadratic equation calculator mathematics & statistics solve ax² + bx + c = 0 and report real or complex roots.",
-    "description": "Solve ax² + bx + c = 0 and report real or complex roots."
+    "keywords": "quadratic equation calculator mathematics & statistics solve ax\u00b2 + bx + c = 0 and report real or complex roots.",
+    "description": "Solve ax\u00b2 + bx + c = 0 and report real or complex roots."
   },
   {
     "name": "Quadratic Equation Solver",
@@ -21104,7 +21412,7 @@
     "url": "/calculators/quiz-electron-configuration-calculator.html",
     "category": "CHEMISTRY",
     "keywords": "quiz: electron configuration calculator chemistry science calculator",
-    "description": "Practice ground-state electron configurations for neutral atoms with atomic numbers 1–36."
+    "description": "Practice ground-state electron configurations for neutral atoms with atomic numbers 1\u201336."
   },
   {
     "name": "Quiz: Fabric Calculator",
@@ -21177,11 +21485,11 @@
     "description": "Free Race Fuel Strategy with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Race Predictor – Running Time Calculator",
+    "name": "Race Predictor \u2013 Running Time Calculator",
     "url": "/calculators/race-predictor-running-time-calculator.html",
     "category": "Sports",
-    "keywords": "race predictor – running time calculator",
-    "description": "Calculate Race Predictor – Running Time Calculator using a transparent, browser-only method with sample and limitations."
+    "keywords": "race predictor \u2013 running time calculator",
+    "description": "Calculate Race Predictor \u2013 Running Time Calculator using a transparent, browser-only method with sample and limitations."
   },
   {
     "name": "Race Time Improvement Calculator",
@@ -21597,6 +21905,13 @@
     "description": "Free Reading Glasses Strength with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Reading Speed",
+    "url": "/calculators/reading-speed-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "reading speed calculator",
+    "description": "Open the Reading Speed page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Reading Time Calculator",
     "url": "/calculators/reading-time-calculator.html",
     "category": "Everyday Life",
@@ -21812,6 +22127,13 @@
     "category": "Sports",
     "keywords": "referee per match payment calculator",
     "description": "Free Referee Per Match Payment with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Refinance Break Even",
+    "url": "/calculators/refinance-break-even-calculator.html",
+    "category": "FINANCE",
+    "keywords": "refinance break-even calculator",
+    "description": "Open the Refinance Break Even page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Refinance",
@@ -22430,10 +22752,10 @@
     "description": "Open the RLC Impedance Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "RMD Calculator — Required Minimum Distributions",
+    "name": "RMD Calculator \u2014 Required Minimum Distributions",
     "url": "/calculators/rmd-calculator-required-minimum-distributions.html",
     "category": "Tax, Salary & Payroll",
-    "keywords": "rmd calculator — required minimum distributions estimate an eligible 2026 traditional ira rmd using irs table iii.",
+    "keywords": "rmd calculator \u2014 required minimum distributions estimate an eligible 2026 traditional ira rmd using irs table iii.",
     "description": "Estimate an eligible 2026 traditional IRA RMD using IRS Table III."
   },
   {
@@ -22500,11 +22822,11 @@
     "description": "Calculate ROI Calculator - Return on Investment with a transparent formula and worked example."
   },
   {
-    "name": "ROIC Calculator – Return on Invested Capital",
+    "name": "ROIC Calculator \u2013 Return on Invested Capital",
     "url": "/calculators/roic-calculator-return-on-invested-capital.html",
     "category": "Finance",
-    "keywords": "roic calculator – return on invested capital",
-    "description": "Calculate ROIC Calculator – Return on Invested Capital with a transparent formula and worked example."
+    "keywords": "roic calculator \u2013 return on invested capital",
+    "description": "Calculate ROIC Calculator \u2013 Return on Invested Capital with a transparent formula and worked example."
   },
   {
     "name": "Roll Length Calculator",
@@ -22752,11 +23074,11 @@
     "description": "Open the RSA Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "RSE Calculator — Relative Standard Error",
+    "name": "RSE Calculator \u2014 Relative Standard Error",
     "url": "/calculators/rse-calculator-relative-standard-error.html",
     "category": "Statistics",
-    "keywords": "rse calculator — relative standard error",
-    "description": "Calculate rse calculator — relative standard error locally from values you provide. Results are educational estimates; review the stated assumptions."
+    "keywords": "rse calculator \u2014 relative standard error",
+    "description": "Calculate rse calculator \u2014 relative standard error locally from values you provide. Results are educational estimates; review the stated assumptions."
   },
   {
     "name": "RSI Break Schedule Calculator",
@@ -22822,11 +23144,11 @@
     "description": "Open the Rydberg Equation Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "SAAG Calculator – Serum-Ascites Albumin Gradient",
+    "name": "SAAG Calculator \u2013 Serum-Ascites Albumin Gradient",
     "url": "/calculators/saag-calculator-serum-ascites-albumin-gradient.html",
     "category": "Health",
-    "keywords": "saag calculator – serum-ascites albumin gradient",
-    "description": "Calculate SAAG Calculator – Serum-Ascites Albumin Gradient with a stated formula, sample and limitations."
+    "keywords": "saag calculator \u2013 serum-ascites albumin gradient",
+    "description": "Calculate SAAG Calculator \u2013 Serum-Ascites Albumin Gradient with a stated formula, sample and limitations."
   },
   {
     "name": "SaaS Metrics Calculator",
@@ -22966,7 +23288,7 @@
     "url": "/calculators/sample-standard-deviation-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "sample standard deviation calculator mathematics statistics",
-    "description": "Calculate sample variance and sample standard deviation using the n − 1 denominator."
+    "description": "Calculate sample variance and sample standard deviation using the n \u2212 1 denominator."
   },
   {
     "name": "Sampling Error Calculator",
@@ -23004,11 +23326,11 @@
     "description": "Open the SAS Triangle Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "SAT® Score Calculator",
+    "name": "SAT\u00ae Score Calculator",
     "url": "/calculators/sat-score-calculator.html",
     "category": "EVERYDAY LIFE",
-    "keywords": "sat® score calculator",
-    "description": "Open the SAT® Score Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "sat\u00ae score calculator",
+    "description": "Open the SAT\u00ae Score Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Sauna Calories Burned Calculator",
@@ -23179,11 +23501,53 @@
     "description": "Free seam allowance calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Seconds Converter",
+    "url": "/calculators/seconds-converter.html",
+    "category": "CONVERSION",
+    "keywords": "seconds converter",
+    "description": "Open the Seconds Converter page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Seconds to Days Converter",
+    "url": "/calculators/seconds-to-days-converter.html",
+    "category": "Conversion",
+    "keywords": "seconds to days converter",
+    "description": "Convert s to day using a fixed unit ratio."
+  },
+  {
+    "name": "Seconds to Hours Calculator",
+    "url": "/calculators/seconds-to-hours-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "seconds to hours calculator convert seconds into hours and minutes.",
+    "description": "Convert seconds into hours and minutes."
+  },
+  {
+    "name": "Seconds to Hours Converter",
+    "url": "/calculators/seconds-to-hours-converter.html",
+    "category": "Conversion",
+    "keywords": "seconds to hours converter",
+    "description": "Convert s to h using a fixed unit ratio."
+  },
+  {
+    "name": "Seconds to Minutes Converter",
+    "url": "/calculators/seconds-to-minutes-converter.html",
+    "category": "Conversion",
+    "keywords": "seconds to minutes converter",
+    "description": "Convert s to min using a fixed unit ratio."
+  },
+  {
+    "name": "Seconds to Years Conversion",
+    "url": "/calculators/seconds-to-years-conversion.html",
+    "category": "CONVERSION",
+    "keywords": "seconds to years conversion",
+    "description": "Open the Seconds to Years Conversion page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Section 80C Deduction Calculator (Tax Saved, Unused Limit)",
     "url": "/calculators/section-80c-deduction-calculator.html",
     "category": "Finance",
     "keywords": "section 80c deduction calculator tax saved unused limit add up your 80c investments see how much of the 1 50 000 limit you use the tax it saves under the old regime and how much limit is still unused",
-    "description": "Add up your 80C investments, see how much of the ₹1,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused."
+    "description": "Add up your 80C investments, see how much of the \u20b91,50,000 limit you use, the tax it saves under the old regime and how much limit is still unused."
   },
   {
     "name": "Section 80D Health Insurance Deduction Calculator",
@@ -23351,7 +23715,7 @@
     "url": "/calculators/shannon-diversity-index-calculator.html",
     "category": "Ecology",
     "keywords": "shannon diversity index calculator",
-    "description": "Calculate Shannon diversity H′ from species counts using natural logarithms."
+    "description": "Calculate Shannon diversity H\u2032 from species counts using natural logarithms."
   },
   {
     "name": "Shannon Entropy Calculator",
@@ -23596,7 +23960,7 @@
     "url": "/calculators/linear-system-calculator.html",
     "category": "MATH",
     "keywords": "simultaneous equations calculator",
-    "description": "Solve two simultaneous linear equations and find x and y using Cramer’s rule."
+    "description": "Solve two simultaneous linear equations and find x and y using Cramer\u2019s rule."
   },
   {
     "name": "Sin 2 Theta Calculator",
@@ -23746,6 +24110,13 @@
     "description": "Free sleep cycle wake time calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Sleep Debt",
+    "url": "/calculators/sleep-debt-calculator.html",
+    "category": "Health, Fitness & Family",
+    "keywords": "sleep debt calculator estimate a sleep-duration shortfall over a selected period.",
+    "description": "Estimate a sleep-duration shortfall over a selected period."
+  },
+  {
     "name": "Sleep Time Calculator",
     "url": "/calculators/sleep-time-calculator.html",
     "category": "HEALTH",
@@ -23844,7 +24215,7 @@
     "description": "Open the Snap Score Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Snell’s Law Refraction Calculator",
+    "name": "Snell\u2019s Law Refraction Calculator",
     "url": "/calculators/snells-law-refraction-calculator.html",
     "category": "Physics",
     "keywords": "snell s law refraction calculator find the angle of refraction when light passes between two media with different refractive indices",
@@ -24243,6 +24614,13 @@
     "description": "Open the Spring Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Spring Rate",
+    "url": "/calculators/spring-rate-calculator.html",
+    "category": "PHYSICS",
+    "keywords": "spring rate calculator",
+    "description": "Open the Spring Rate page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Square Area Calculator",
     "url": "/calculators/square-area-calculator.html",
     "category": "Geometry, Measurement & Construction",
@@ -24367,6 +24745,13 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "square root calculator square root calculator calculate the principal square root of a non-negative number and verify it by squaring the result.",
     "description": "Calculate the principal square root of a non-negative number. The result is the non-negative value that, when multiplied by itself, gives the input."
+  },
+  {
+    "name": "Square Yard",
+    "url": "/calculators/square-yard-calculator.html",
+    "category": "CONSTRUCTION",
+    "keywords": "square yard calculator",
+    "description": "Open the Square Yard page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Square Yards Calculator",
@@ -24514,6 +24899,13 @@
     "category": "Everyday Life",
     "keywords": "star trail length calculator",
     "description": "Free star trail length calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Star Wars Marathon",
+    "url": "/calculators/star-wars-marathon-calculator.html",
+    "category": "EVERYDAY LIFE",
+    "keywords": "star wars marathon calculator",
+    "description": "Open the Star Wars Marathon page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Startup Runway Calculator",
@@ -24779,7 +25171,7 @@
     "url": "/calculators/subscript-generator.html",
     "category": "Calculator",
     "keywords": "subscript generator",
-    "description": "Thanks to our subscript generator, you’ll learn the definition of a subscript, see subscript examples, and discover when to use a subscript."
+    "description": "Thanks to our subscript generator, you\u2019ll learn the definition of a subscript, see subscript examples, and discover when to use a subscript."
   },
   {
     "name": "Subscription Waste Calculator",
@@ -25052,7 +25444,7 @@
     "url": "/calculators/synthetic-division-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "synthetic division polynomial divide quotient remainder x-c root coefficients polynomial long division",
-    "description": "Divide a polynomial by a monic linear divisor x − c using synthetic division and display quotient coefficients and remainder."
+    "description": "Divide a polynomial by a monic linear divisor x \u2212 c using synthetic division and display quotient coefficients and remainder."
   },
   {
     "name": "T9 to Text Converter",
@@ -25307,11 +25699,11 @@
     "description": "Open the Texas Tax Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Text to Binary Converter​",
+    "name": "Text to Binary Converter\u200b",
     "url": "/calculators/text-to-binary-converter.html",
     "category": "Calculator",
-    "keywords": "text to binary converter​",
-    "description": "The binary to text converter​ will allow you to convert strings into binary numbers, using different encodings."
+    "keywords": "text to binary converter\u200b",
+    "description": "The binary to text converter\u200b will allow you to convert strings into binary numbers, using different encodings."
   },
   {
     "name": "Text-to-Hexadecimal Converter",
@@ -25353,7 +25745,7 @@
     "url": "/calculators/theoretical-ex-rights-price-calculator.html",
     "category": "Finance",
     "keywords": "theoretical ex rights price calculator estimate a share s price after a rights issue from the cum rights price the subscription price and the rights ratio",
-    "description": "Estimate a share’s price after a rights issue from the cum-rights price, the subscription price and the rights ratio."
+    "description": "Estimate a share\u2019s price after a rights issue from the cum-rights price, the subscription price and the rights ratio."
   },
   {
     "name": "Theoretical Yield Calculator",
@@ -25472,7 +25864,7 @@
     "url": "/calculators/tier-1-capital-ratio-calculator.html",
     "category": "Finance",
     "keywords": "tier 1 capital ratio calculator calculate a bank s tier 1 capital ratio from tier 1 capital and risk weighted assets and the surplus over a required minimum",
-    "description": "Calculate a bank’s Tier 1 capital ratio from Tier 1 capital and risk-weighted assets, and the surplus over a required minimum."
+    "description": "Calculate a bank\u2019s Tier 1 capital ratio from Tier 1 capital and risk-weighted assets, and the surplus over a required minimum."
   },
   {
     "name": "TikTok Time Alternatives Calculator",
@@ -25566,11 +25958,11 @@
     "description": "Open the Time Lapse Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Time of Flight Calculator – Projectile Motion",
+    "name": "Time of Flight Calculator \u2013 Projectile Motion",
     "url": "/calculators/time-of-flight-calculator-projectile-motion.html",
     "category": "PHYSICS",
-    "keywords": "time of flight calculator – projectile motion",
-    "description": "Open the Time of Flight Calculator – Projectile Motion page to enter values, review the method and understand its assumptions."
+    "keywords": "time of flight calculator \u2013 projectile motion",
+    "description": "Open the Time of Flight Calculator \u2013 Projectile Motion page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Time Percentage Calculator",
@@ -25748,6 +26140,13 @@
     "description": "Open the Toothpaste Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Torr to atm Conversion",
+    "url": "/calculators/torr-to-atm-conversion-calculator.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "torr to atm pressure conversion pascal pa",
+    "description": "Convert torr into standard atmospheres and pascals."
+  },
+  {
     "name": "Torsional Constant Calculator",
     "url": "/calculators/torsional-constant-calculator.html",
     "category": "PHYSICS",
@@ -25794,7 +26193,7 @@
     "url": "/calculators/trade-balance-calculator.html",
     "category": "Finance",
     "keywords": "trade balance calculator calculate a country s trade balance its size relative to gdp and the export to import cover ratio",
-    "description": "Calculate a country’s trade balance, its size relative to GDP and the export-to-import cover ratio."
+    "description": "Calculate a country\u2019s trade balance, its size relative to GDP and the export-to-import cover ratio."
   },
   {
     "name": "Traffic Density Calculator",
@@ -26231,11 +26630,11 @@
     "description": "Convert tsp (US) to ml using a fixed unit ratio."
   },
   {
-    "name": "TTM Calculator – Trailing Twelve Months",
+    "name": "TTM Calculator \u2013 Trailing Twelve Months",
     "url": "/calculators/ttm-calculator-trailing-twelve-months.html",
     "category": "FINANCE",
-    "keywords": "ttm calculator – trailing twelve months",
-    "description": "Open the TTM Calculator – Trailing Twelve Months page to enter values, review the method and understand its assumptions."
+    "keywords": "ttm calculator \u2013 trailing twelve months",
+    "description": "Open the TTM Calculator \u2013 Trailing Twelve Months page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Turbo Size Calculator",
@@ -26343,6 +26742,13 @@
     "description": "Open the Tylenol Overdose Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Typing Speed Words",
+    "url": "/calculators/typing-speed-words-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "typing speed words calculator",
+    "description": "Free typing speed words calculator with formula, worked example and instant in-browser results."
+  },
+  {
     "name": "Typography Scale Calculator",
     "url": "/calculators/typography-scale-calculator.html",
     "category": "Design & Creative",
@@ -26375,7 +26781,7 @@
     "url": "/calculators/national-insurance-calculator.html",
     "category": "Tax, Salary & Payroll",
     "keywords": "UK National Insurance employee Class 1 payroll 2026 2027 thresholds",
-    "description": "Estimate employee Class 1 NI using 2026–27 standard category A rates."
+    "description": "Estimate employee Class 1 NI using 2026\u201327 standard category A rates."
   },
   {
     "name": "Uk Stamp Duty",
@@ -26669,7 +27075,7 @@
     "url": "/calculators/vapor-pressure-of-water-calculator.html",
     "category": "Biology & Chemistry",
     "keywords": "vapor pressure of water calculator saturation Antoine equation",
-    "description": "Estimate saturation vapour pressure of water between 1 °C and 100 °C using the Antoine equation."
+    "description": "Estimate saturation vapour pressure of water between 1 \u00b0C and 100 \u00b0C using the Antoine equation."
   },
   {
     "name": "Variable Annuity Calculator",
@@ -26805,11 +27211,11 @@
     "description": "Open the Video Frame Size Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Vigenère Cipher Calculator",
+    "name": "Vigen\u00e8re Cipher Calculator",
     "url": "/calculators/vigenere-cipher-calculator.html",
     "category": "Calculator",
-    "keywords": "vigenère cipher calculator",
-    "description": "Use the Vigenère cipher calculator to decrypt/encrypt any text using the Vigenère polyalphabetic encryption method."
+    "keywords": "vigen\u00e8re cipher calculator",
+    "description": "Use the Vigen\u00e8re cipher calculator to decrypt/encrypt any text using the Vigen\u00e8re polyalphabetic encryption method."
   },
   {
     "name": "Vinyl Fence Calculator",
@@ -26868,11 +27274,11 @@
     "description": "Open the VLDL Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "VO2 Max Calculator – Aerobic Capacity",
+    "name": "VO2 Max Calculator \u2013 Aerobic Capacity",
     "url": "/calculators/vo2-max-calculator-aerobic-capacity.html",
     "category": "Sports",
-    "keywords": "vo2 max calculator – aerobic capacity",
-    "description": "Calculate VO2 Max Calculator – Aerobic Capacity using a transparent, browser-only method with sample and limitations."
+    "keywords": "vo2 max calculator \u2013 aerobic capacity",
+    "description": "Calculate VO2 Max Calculator \u2013 Aerobic Capacity using a transparent, browser-only method with sample and limitations."
   },
   {
     "name": "VO2 Max Runners Calculator",
@@ -27155,6 +27561,13 @@
     "description": "Free water tank capacity calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Watt",
+    "url": "/calculators/watt-calculator.html",
+    "category": "PHYSICS",
+    "keywords": "watt calculator",
+    "description": "Open the Watt page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Wattage to Amperage Calculator",
     "url": "/calculators/wattage-to-amperage-calculator.html",
     "category": "PHYSICS",
@@ -27293,6 +27706,13 @@
     "category": "Finance",
     "keywords": "weekly pay calculator",
     "description": "Calculate Weekly Pay Calculator with a transparent formula and worked example."
+  },
+  {
+    "name": "Weeks to Months Calculator",
+    "url": "/calculators/weeks-to-months-calculator.html",
+    "category": "CONVERSION",
+    "keywords": "weeks to months calculator",
+    "description": "Open the Weeks to Months Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Weeks to Years Converter",
@@ -27502,7 +27922,7 @@
     "url": "/calculators/window-to-wall-ratio-calculator.html",
     "category": "Architecture & Built Environment",
     "keywords": "window-to-wall ratio calculator designer architecture design planning built environment",
-    "description": "Estimate window-to-wall ratio for a façade using opening area and gross wall area."
+    "description": "Estimate window-to-wall ratio for a fa\u00e7ade using opening area and gross wall area."
   },
   {
     "name": "Windsock Calculator",
@@ -28006,7 +28426,7 @@
     "url": "/calculators/daan-deduction-calculator.html",
     "category": "Tax, Salary & Payroll",
     "keywords": "daan 80g donation deduction calculator",
-    "description": "Estimate the Section 80G deduction for donations in India: 50% or 100% category, 10% qualifying limit and the ₹2,000 cash rule."
+    "description": "Estimate the Section 80G deduction for donations in India: 50% or 100% category, 10% qualifying limit and the \u20b92,000 cash rule."
   },
   {
     "name": "Monthly Budget Planner",
@@ -28016,11 +28436,11 @@
     "description": "Compare monthly income and common spending categories with a private worksheet that calculates in your browser."
   },
   {
-    "name": "₹1 Lakh Salary Hike Planner",
+    "name": "\u20b91 Lakh Salary Hike Planner",
     "url": "/calculators/sub-tools/1-lakh-salary-take-home-planner.html",
     "category": "Tax, Salary & Payroll",
     "keywords": "1 lakh salary hike planner",
-    "description": "Estimate the revised annual and monthly gross salary after applying a salary hike to ₹1 lakh annual pay."
+    "description": "Estimate the revised annual and monthly gross salary after applying a salary hike to \u20b91 lakh annual pay."
   },
   {
     "name": "10 Percent Salary Hike Calculator",
@@ -28034,28 +28454,28 @@
     "url": "/calculators/sub-tools/20-lakh-home-loan-emi-15-years.html",
     "category": "Loans, EMI & Credit",
     "keywords": "20 lakh home loan emi 15 years",
-    "description": "Calculate the monthly EMI, total repayment and estimated interest for a ₹20 lakh home loan over 15 years."
+    "description": "Calculate the monthly EMI, total repayment and estimated interest for a \u20b920 lakh home loan over 15 years."
   },
   {
     "name": "20 Lakh Home Loan EMI for 20 Years",
     "url": "/calculators/sub-tools/20-lakh-home-loan-emi-20-years.html",
     "category": "Loans, EMI & Credit",
     "keywords": "20 lakh home loan emi 20 years",
-    "description": "Calculate EMI and total interest for a ₹20 lakh home loan over 20 years using a reducing-balance estimate."
+    "description": "Calculate EMI and total interest for a \u20b920 lakh home loan over 20 years using a reducing-balance estimate."
   },
   {
     "name": "30 Lakh Home Loan EMI for 20 Years",
     "url": "/calculators/sub-tools/30-lakh-home-loan-emi-20-years.html",
     "category": "Loans, EMI & Credit",
     "keywords": "30 lakh home loan emi 20 years",
-    "description": "Estimate the monthly EMI, repayment and interest for a ₹30 lakh home loan over 20 years."
+    "description": "Estimate the monthly EMI, repayment and interest for a \u20b930 lakh home loan over 20 years."
   },
   {
     "name": "50 Lakh Home Loan EMI for 20 Years",
     "url": "/calculators/sub-tools/50-lakh-home-loan-emi-20-years.html",
     "category": "Loans, EMI & Credit",
     "keywords": "50 lakh home loan emi 20 years",
-    "description": "Estimate EMI, total repayment and interest for a ₹50 lakh home loan over 20 years."
+    "description": "Estimate EMI, total repayment and interest for a \u20b950 lakh home loan over 20 years."
   },
   {
     "name": "7th Pay Commission Fitment Factor Calculator",
@@ -28079,25 +28499,25 @@
     "description": "Calculate car-loan EMI, total repayment and estimated interest over a five-year tenure."
   },
   {
-    "name": "FD Calculator for ₹1 Lakh for 5 Years",
+    "name": "FD Calculator for \u20b91 Lakh for 5 Years",
     "url": "/calculators/sub-tools/fd-1-lakh-5-years.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "fd 1 lakh 5 years",
-    "description": "Estimate fixed-deposit maturity and interest for a ₹1 lakh deposit over five years with quarterly compounding."
+    "description": "Estimate fixed-deposit maturity and interest for a \u20b91 lakh deposit over five years with quarterly compounding."
   },
   {
-    "name": "FD Calculator for ₹5 Lakh for 5 Years",
+    "name": "FD Calculator for \u20b95 Lakh for 5 Years",
     "url": "/calculators/sub-tools/fd-5-lakh-5-years.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "fd 5 lakh 5 years",
-    "description": "Estimate maturity value and interest for a ₹5 lakh fixed deposit over five years."
+    "description": "Estimate maturity value and interest for a \u20b95 lakh fixed deposit over five years."
   },
   {
-    "name": "18% GST on ₹1 Lakh Calculator",
+    "name": "18% GST on \u20b91 Lakh Calculator",
     "url": "/calculators/sub-tools/gst-18-percent-on-1-lakh.html",
     "category": "Tax, Salary & Payroll",
     "keywords": "gst 18 percent 1 lakh",
-    "description": "Calculate GST and invoice total when 18% GST is applied to ₹1 lakh."
+    "description": "Calculate GST and invoice total when 18% GST is applied to \u20b91 lakh."
   },
   {
     "name": "Home Loan EMI for 10 Years",
@@ -28114,11 +28534,11 @@
     "description": "Estimate home-loan EMI, total repayment and interest for a 25-year tenure."
   },
   {
-    "name": "₹12 Lakh Income Tax Scenario Calculator",
+    "name": "\u20b912 Lakh Income Tax Scenario Calculator",
     "url": "/calculators/sub-tools/income-tax-12-lakh-new-regime-scenario.html",
     "category": "Tax, Salary & Payroll",
     "keywords": "income tax 12 lakh new regime",
-    "description": "Plan a ₹12 lakh annual salary scenario by applying a selected salary hike to understand revised gross pay before tax."
+    "description": "Plan a \u20b912 lakh annual salary scenario by applying a selected salary hike to understand revised gross pay before tax."
   },
   {
     "name": "Loan EMI at 9% for 20 Years",
@@ -28149,24 +28569,24 @@
     "description": "Estimate how an SBI-style home-loan prepayment may change EMI and interest under your entered rate and tenure."
   },
   {
-    "name": "SIP Calculator for ₹1,000 per Month for 10 Years",
+    "name": "SIP Calculator for \u20b91,000 per Month for 10 Years",
     "url": "/calculators/sub-tools/sip-1000-monthly-10-years.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "sip 1000 monthly 10 years",
-    "description": "Estimate SIP contributions, future value and illustrative gain for ₹1,000 per month over 10 years."
+    "description": "Estimate SIP contributions, future value and illustrative gain for \u20b91,000 per month over 10 years."
   },
   {
-    "name": "SIP Calculator for ₹10,000 per Month for 10 Years",
+    "name": "SIP Calculator for \u20b910,000 per Month for 10 Years",
     "url": "/calculators/sub-tools/sip-10000-monthly-10-years.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "sip 10000 monthly 10 years",
-    "description": "Estimate contributions, projected value and illustrative gain for a ₹10,000 monthly SIP over 10 years."
+    "description": "Estimate contributions, projected value and illustrative gain for a \u20b910,000 monthly SIP over 10 years."
   },
   {
-    "name": "SIP Calculator for ₹3,000 per Month for 10 Years",
+    "name": "SIP Calculator for \u20b93,000 per Month for 10 Years",
     "url": "/calculators/sub-tools/sip-3000-monthly-10-years.html",
     "category": "Savings, Investment & Retirement",
     "keywords": "sip 3000 monthly 10 years",
-    "description": "Estimate the future value and illustrative gain of a ₹3,000 monthly SIP over 10 years."
+    "description": "Estimate the future value and illustrative gain of a \u20b93,000 monthly SIP over 10 years."
   }
 ]
