@@ -192,6 +192,7 @@ test('legacy formula calculator configs remain compatible with default presentat
 test('supports international locale and all runtime-supported currency codes',()=>{
  const cfg=engine.cleanConfig({name:'International',mode:'custom',locale:'ja',currency:'JPY',formula:'a+b',fields:[{key:'a',label:'値 1'},{key:'b',label:'値 2'}]});
  assert.equal(cfg.locale,'ja');assert.equal(cfg.currency,'JPY');
+ const numberOnly=engine.cleanConfig({formula:'a+b',fields:[{key:'a',label:'A'},{key:'b',label:'B'}]});assert.equal(numberOnly.currency,'NONE');
  assert.doesNotThrow(()=>new Intl.NumberFormat(cfg.locale,{style:'currency',currency:cfg.currency}).format(1200));
 });
 test('supports logo shapes, size, alignment and secure SVG data',()=>{
