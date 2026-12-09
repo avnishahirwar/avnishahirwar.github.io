@@ -100,3 +100,7 @@
 .studio-builder-wide{grid-column:1/-1}
 .studio-new-calculator>label{margin-top:12px}.studio-new-calculator>input{margin-top:5px}
 @media(max-width:620px){.studio-builder-grid{grid-template-columns:1fr}.studio-builder-wide{grid-column:auto}.studio-builder-heading{align-items:flex-start;flex-wrap:wrap}}
+
+.studio-builder-actions{display:flex;gap:5px;align-items:center}
+.studio-move-button{border:1px solid var(--studio-line);background:#fff;color:var(--studio-ink);border-radius:7px;min-width:30px;min-height:30px;cursor:pointer}
+.studio-move-button:disabled{opacity:.35;cursor:not-allowed}
