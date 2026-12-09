@@ -93,17 +93,19 @@ test('cloud saves use authenticated Supabase storage and account controls',()=>{
  assert.ok(migration.includes('revoke all on table public.custom_calculator_saves from anon'));
 });
 
-test('builder exposes the full published calculator library as searchable starter references',()=>{
+test('builder offers published calculators only and hides technical field/formula setup',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  const index=require('../assets/calculator-search-index.json');
  assert.ok(index.length>1000,'the published calculator catalogue should be available');
  for(const id of ['catalog-search','catalog-load','catalog-results','catalog-status']) assert.match(html,new RegExp('id="'+id+'"'));
- assert.match(source,/calculator-search-index\.json/);
+ assert.match(source,/calculator-search-index\\.json/);
  assert.match(source,/Choose this calculator/);
- assert.match(source,/Use as editable starter/);
- assert.match(html,/preserve its original calculation logic/);
- assert.match(source,/sourceUrl/);
+ assert.doesNotMatch(html,/custom-logic-editor|calc-formula|field-list|add-field|formula-preset/);
+ assert.doesNotMatch(html,/Make an editable copy|Use as editable starter|Build from scratch/);
+ assert.doesNotMatch(source,/Use as editable starter|Make an editable copy/);
+ assert.match(html,/original fields and calculation method work automatically/);
+ assert.match(source,/mode:'source'/);
 });
 test('builder offers full-spectrum colour inputs, named colour swatches and coordinated themes',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
@@ -114,12 +116,10 @@ test('builder offers full-spectrum colour inputs, named colour swatches and coor
  assert.match(source,/THEME_PRESETS/);
  assert.ok((source.match(/\['[^']+','#(?:[0-9a-f]{6})'\]/gi)||[]).length>=30);
 });
-test('formula starters apply to the current first two field keys and common numeric operations',()=>{
+test('technical formula and manual field controls are not exposed in the builder',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
- const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
- assert.match(html,/id="formula-preset"/);
- assert.match(html,/id="apply-formula-preset"/);
- for(const preset of ['sum','difference','product','division','percentage','average','ratio','power']) assert.match(source,new RegExp(preset+':'));
+ assert.doesNotMatch(html,/Calculation formula|Calculator fields|Formula starter|Add field|Formula key/);
+ assert.doesNotMatch(html,/id="calc-formula"|id="field-list"|id="add-field"|id="apply-formula-preset"/);
 });
 test('HTML download bundles the safe calculator runtime and retains attribution',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
@@ -135,29 +135,13 @@ test('extended scientific functions remain allowlisted and reject arbitrary glob
  assert.throws(()=>engine.parseFormula('constructor(1)',{}));
 });
 
-test('popular published calculators have editable built-in formula starters',()=>{
- const templates=engine.calculatorTemplates;
- const expected={
-  '/calculators/percentage-calculator.html':'value * rate / 100',
-  '/calculators/simple-interest-calculator.html':'principal * rate * years / 100',
-  '/calculators/compound-interest-calculator.html':'principal * (1 + rate / 100) ^ years - principal',
-  '/calculators/gst-calculator.html':'amount * gstRate / 100',
-  '/calculators/discount-calculator.html':'price * (1 - discount / 100)',
-  '/calculators/rectangle-area-calculator.html':'length * width',
-  '/calculators/circle-area-calculator.html':'PI * radius ^ 2',
-  '/calculators/bmi-calculator.html':'weight / (height / 100) ^ 2',
-  '/calculators/roi-calculator.html':'(endingValue - startingValue) / startingValue * 100',
-  '/calculators/fuel-cost-calculator.html':'distance / efficiency * fuelPrice',
-  '/calculators/commission-calculator.html':'sales * commissionRate / 100',
-  '/calculators/home-loan-emi-calculator.html':'principal * (rate / 1200) * (1 + rate / 1200) ^ months / ((1 + rate / 1200) ^ months - 1)'
- };
- for(const [url,formula] of Object.entries(expected)){assert.equal(templates[url].formula,formula,url);assert.ok(templates[url].fields.length>0,url);}
- assert.equal(engine.parseFormula(templates['/calculators/percentage-calculator.html'].formula,{value:200,rate:18}),36);
- assert.equal(engine.parseFormula(templates['/calculators/simple-interest-calculator.html'].formula,{principal:10000,rate:10,years:2}),2000);
- assert.equal(engine.parseFormula(templates['/calculators/rectangle-area-calculator.html'].formula,{length:8,width:5}),40);
- assert.equal(engine.parseFormula(templates['/calculators/bmi-calculator.html'].formula,{weight:70,height:175}),70/(1.75**2));
+test('published calculators are selected by reference without exposing editable formula templates',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/Choose this calculator/);
+ assert.match(source,/sourceUrl:item\\.url/);
+ assert.doesNotMatch(html,/Make an editable copy|Formula starter|Calculator fields|Calculation formula/);
 });
-
 test('existing library calculators preserve their source and do not require manual fields',()=>{
  const cfg=engine.cleanConfig({mode:'source',sourceUrl:'/calculators/gst-calculator.html',name:'GST Calculator',fields:[],formula:''});
  assert.equal(cfg.mode,'source');
