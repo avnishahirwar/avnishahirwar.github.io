@@ -451,7 +451,9 @@ test('RD and salary calculator pages target their actual search intent and curre
   assert.ok(salary.includes('name="description" content="Free salary calculator: convert monthly gross salary into annual pay, daily wages and hourly rate. Adjust working days and hours for an instant breakdown."'));
   assert.ok(salary.includes('<h1>Salary Calculator: Monthly, Daily & Hourly Pay</h1>'));
   assert.ok(salary.includes('Explore the calculator directory for other topic-specific tools.'));
-  assert.ok(salary.includes('Calculate in-hand salary &amp; CTC'));\n  assert.ok(salary.includes('How can I estimate in-hand salary and CTC?'));\n  assert.ok(salary.includes('Salary Breakup Calculator'));
+  assert.ok(salary.includes('Calculate in-hand salary &amp; CTC'));
+  assert.ok(salary.includes('How can I estimate in-hand salary and CTC?'));
+  assert.ok(salary.includes('Salary Breakup Calculator'));
   assert.doesNotMatch(salary, /Explore all 186 browser-based tools/);
 });
 
