@@ -113,6 +113,37 @@ const navigate = async url => {
     assert.equal(palette.camera,true,'Camera logo upload is available');
     assert.equal(palette.gallery,true,'Gallery logo upload is available');
 
+    await evaluate('document.getElementById("mode-new").click()');
+    const guidedStart=await evaluate(`(() => ({
+      heading:document.getElementById('new-calculator-heading')?.textContent.trim(),
+      cards:document.querySelectorAll('#guided-template-grid [data-template]').length,
+      advancedOpen:document.querySelector('.studio-advanced-builder')?.open
+    }))()`);
+    assert.match(guidedStart.heading,/What do you want to calculate/);
+    assert.equal(guidedStart.cards,8,'Eight clear calculator starting points are available');
+    assert.equal(guidedStart.advancedOpen,false,'Technical builder starts collapsed');
+    await evaluate('document.querySelector("#guided-template-grid [data-template=\\"gst\\"]").click()');
+    const guidedEdit=await evaluate(`(() => ({
+      title:document.getElementById('guided-selected-title')?.textContent,
+      questions:document.querySelectorAll('#guided-fields input').length,
+      canPreview:!document.getElementById('create-from-template').disabled,
+      advancedOpen:document.querySelector('.studio-advanced-builder')?.open
+    }))()`);
+    assert.equal(guidedEdit.title,'GST amount');
+    assert.equal(guidedEdit.questions,2,'GST starter exposes two plain-language questions');
+    assert.equal(guidedEdit.canPreview,true,'Guided starter can be previewed without manual formula steps');
+    assert.equal(guidedEdit.advancedOpen,false,'Advanced logic remains hidden for a guided starter');
+    await evaluate('document.getElementById("create-from-template").click()');
+    const guidedPreview=await evaluate(`(() => ({
+      mode:document.getElementById('calculator-mode').value,
+      fields:document.querySelectorAll('#calculator-preview .preview-input').length,
+      heading:document.querySelector('#calculator-preview .calculator-preview h3')?.textContent
+    }))()`);
+    assert.equal(guidedPreview.mode,'custom','Guided starter creates a custom calculator');
+    assert.equal(guidedPreview.fields,2,'Live preview shows the two configured questions');
+    assert.equal(guidedPreview.heading,'GST Calculator','Live preview reflects the selected starter');
+    await navigate(new URL('/custom-calculator/', ORIGIN).href);
+
     await evaluate('document.getElementById("catalog-load").click()');
     await waitFor(() => evaluate('document.getElementById("catalog-status")?.textContent.includes("Loaded")'), 'published calculator catalogue', 20000);
     await evaluate(`(() => { const search=document.getElementById('catalog-search'); search.value='percentage-calculator.html'; search.dispatchEvent(new Event('input',{bubbles:true})); return true; })()`);
