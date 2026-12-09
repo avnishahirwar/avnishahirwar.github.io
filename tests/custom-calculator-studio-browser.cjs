@@ -108,6 +108,7 @@ const fillAndSubmit = async (first, second) => {
       width: 390, height: 844, deviceScaleFactor: 1, mobile: true
     });
     await navigate(new URL('/custom-calculator/', ORIGIN).href);
+    await evaluate('document.getElementById("switch-custom-mode").click()');
 
     const builder = await evaluate(`(() => {
       const layout = document.querySelector('.studio-layout');
