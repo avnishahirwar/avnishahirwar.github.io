@@ -28574,5 +28574,47 @@
     "category": "Religious Giving & Donations",
     "keywords": "missed fasting days and fidya planning calculator religious giving & donations donation giving charity religion",
     "description": "Plan a repayment schedule for missed fasting days using user-entered days and a voluntary per-day provision estimate."
+  },
+  {
+    "name": "Hindu Daan and Charity Calculator",
+    "url": "/calculators/hindu-daan-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "hindu daan and charity calculator hindu daan donation giving charity religion",
+    "description": "Plan a voluntary daan or charity budget from income and a percentage you choose."
+  },
+  {
+    "name": "Christian Church Offering Calculator",
+    "url": "/calculators/christian-offering-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "christian church offering calculator christian offering donation giving charity religion",
+    "description": "Estimate a church or charitable offering from income and a user-selected percentage without prescribing a tithe."
+  },
+  {
+    "name": "Buddhist Dana Generosity Calculator",
+    "url": "/calculators/buddhist-dana-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "buddhist dana generosity calculator buddhist dana donation giving charity religion",
+    "description": "Plan a voluntary dana or generosity contribution from income and a percentage you choose."
+  },
+  {
+    "name": "Sikh Dasvandh Giving Calculator",
+    "url": "/calculators/sikh-dasvandh-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "sikh dasvandh giving calculator sikh dasvandh donation giving charity religion",
+    "description": "Estimate a Dasvandh or seva budget from income using a percentage you choose with your community guidance."
+  },
+  {
+    "name": "Jain Charity and Ahimsa Giving Calculator",
+    "url": "/calculators/jain-charity-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "jain charity and ahimsa giving calculator jain charity donation giving charity religion",
+    "description": "Plan a voluntary charity or ahimsa-support budget from income and a percentage you choose."
+  },
+  {
+    "name": "Jewish Tzedakah Giving Calculator",
+    "url": "/calculators/jewish-tzedakah-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "jewish tzedakah giving calculator jewish tzedakah donation giving charity religion",
+    "description": "Estimate a voluntary tzedakah budget from income using a percentage you choose and your community guidance."
   }
 ]
