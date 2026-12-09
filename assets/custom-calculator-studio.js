@@ -124,7 +124,7 @@ function initStudio(){
   function render(){
    const q=search.value.trim().toLowerCase();results.replaceChildren();
    if(!catalog){status.textContent='Load the library to search every published calculator.';return;}
-   const matches=catalog.filter(item=>item&&typeof item.name==='string'&&typeof item.url==='string'&&item.url.startsWith('/')&&[item.name,item.category,item.keywords,item.description].join(' ').toLowerCase().includes(q)).slice(0,15);
+   const matches=catalog.filter(item=>item&&typeof item.name==='string'&&typeof item.url==='string'&&item.url.startsWith('/')&&!item.url.startsWith('//')&&[item.name,item.category,item.keywords,item.description,item.url].join(' ').toLowerCase().includes(q)).sort((a,b)=>{const score=item=>item.url.toLowerCase().endsWith('/'+q)?-2:item.name.toLowerCase()===q?-1:0;return score(a)-score(b)||a.name.localeCompare(b.name);}).slice(0,15);
    status.textContent=matches.length?(matches.length+' matching calculators · showing up to 15 results.'):'No matching calculator found. Try a shorter search.';
    matches.forEach(item=>{
     const card=el('article',{className:'studio-catalog-result'}),copyBox=el('div',{className:'studio-catalog-copy'});
