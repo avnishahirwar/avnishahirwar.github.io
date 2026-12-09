@@ -217,7 +217,7 @@ test('Studio opens only Basic details by default and keeps other groups collapse
  assert.ok(editor,'Studio editor section should exist');
  const groups=[...editor.matchAll(/<details class="studio-accordion"([^>]*)>/g)];
  assert.equal(groups.length,5,'five settings groups should be available');
- assert.equal(groups.filter(m=>/\bopen(?:\s|=|>)/.test(m[1])).length,1,'only one group should be expanded initially');
- assert.match(groups[0][1],/\bopen(?:\s|=|>)/,'Basic details should be the initially expanded group');
- assert.ok(groups.slice(1).every(m=>!/\bopen(?:\s|=|>)/.test(m[1])),'remaining settings should start collapsed');
+ assert.equal(groups.filter(m=>/\bopen\b/.test(m[1])).length,1,'only one group should be expanded initially');
+ assert.match(groups[0][1],/\bopen\b/,'Basic details should be the initially expanded group');
+ assert.ok(groups.slice(1).every(m=>!/\bopen\b/.test(m[1])),'remaining settings should start collapsed');
 });
