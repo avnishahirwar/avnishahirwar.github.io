@@ -209,3 +209,27 @@ test('share URLs and embeds include logo configuration in encoded config',()=>{
  assert.match(source,/logoUrl/);
  assert.match(source,/url\.href\.length>150000/);
 });
+
+test('guided new calculator flow is available without exposing formula or field editors',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ for(const id of ['mode-existing','mode-new','new-calculator-panel','new-calculator-template','new-calculator-name','new-calculator-description','create-from-template','existing-calculator-panel'])assert.match(html,new RegExp('id="'+id+'"'));
+ assert.match(html,/Choose existing calculator/);assert.match(html,/New calculator/);
+ assert.doesNotMatch(html,/id="calc-formula"|id="field-list"|id="add-field"/);
+ assert.match(source,/NEW_CALCULATOR_TEMPLATES/);assert.match(source,/initNewCalculatorFlow/);
+ assert.match(source,/templateId/);assert.match(source,/activeNewConfig/);
+});
+test('guided templates automatically define valid calculation inputs and formulas',()=>{
+ const templates=engine.newCalculatorTemplates;
+ assert.ok(templates.length>=20);
+ for(const item of templates){
+  assert.ok(item.id&&item.name&&item.category);
+  assert.ok(item.fields.length>=1&&item.fields.length<=12);
+  const sample=Object.fromEntries(item.fields.map(field=>[field.key,2]));
+  if(item.id==='break-even')sample.variableCost=1;
+  assert.doesNotThrow(()=>engine.parseFormula(item.formula,sample,true),item.id);
+  const cfg=engine.cleanConfig({mode:'custom',templateId:item.id,name:item.name,formula:item.formula,fields:item.fields,resultLabel:item.resultLabel,currency:item.currency});
+  assert.equal(cfg.templateId,item.id);
+  assert.equal(cfg.fields.length,item.fields.length);
+ }
+});
