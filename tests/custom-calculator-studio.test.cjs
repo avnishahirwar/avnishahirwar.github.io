@@ -12,7 +12,7 @@ test('supports powers, constants and approved functions',()=>{
  assert.equal(engine.parseFormula('max(a,b) + abs(c)',{a:2,b:5,c:-3}),8);
 });
 test('rejects arbitrary code, property access and unknown functions',()=>{
- for(const formula of ['window.alert(1)','globalThis.x=1','amount.constructor','fetch(1)','amount;rate','Math.random()','amount[0]']) {
+ for(const formula of ['constructor(1)','toString(1)','hasOwnProperty(1)','window.alert(1)','globalThis.x=1','amount.constructor','fetch(1)','amount;rate','Math.random()','amount[0]']) {
   assert.throws(()=>engine.parseFormula(formula,{amount:2,rate:3}),undefined,formula);
  }
 });
