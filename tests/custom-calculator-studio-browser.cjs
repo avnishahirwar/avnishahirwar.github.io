@@ -189,6 +189,59 @@ const fillAndSubmit = async (first, second) => {
     assert.equal(desktop.columns, 2, 'Desktop builder uses a two-column editor and preview');
     assert.ok(desktop.scrollWidth <= desktop.width + 2, 'Desktop builder has no horizontal page overflow');
 
+    const palette = await evaluate(\`(() => ({
+      swatches: document.querySelectorAll('#studio-color-swatches .studio-color-swatch').length,
+      themes: document.querySelectorAll('#studio-theme-presets .studio-theme-chip').length
+    }))()\`);
+    assert.equal(palette.swatches, 32, 'Builder renders all named colour swatches');
+    assert.equal(palette.themes, 10, 'Builder renders all coordinated theme presets');
+
+    await evaluate(\`(() => {
+      document.getElementById('formula-preset').value = 'percentage';
+      document.getElementById('apply-formula-preset').click();
+      return true;
+    })()\`);
+    const formulaShortcut = await evaluate('document.getElementById("calc-formula").value');
+    assert.equal(formulaShortcut, 'amount * rate / 100', 'Formula starter adapts to the current field keys');
+
+    await evaluate('document.getElementById("catalog-load").click()');
+    await waitFor(
+      () => evaluate('document.getElementById("catalog-status")?.textContent.includes("Loaded")'),
+      'published calculator catalogue load',
+      20000
+    );
+    await evaluate(\`(() => {
+      const search = document.getElementById('catalog-search');
+      search.value = 'Percentage Calculator';
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()\`);
+    await waitFor(
+      () => evaluate('document.querySelector(".studio-catalog-result strong")?.textContent === "Percentage Calculator"'),
+      'published calculator catalogue search',
+      20000
+    );
+    await evaluate('document.querySelector(".studio-catalog-result button").click()');
+    const starterFormula = await evaluate('document.getElementById("calc-formula").value');
+    assert.equal(starterFormula, 'value * rate / 100', 'Known catalogue entries load their built-in formula starter');
+
+    await evaluate(\`(() => {
+      window.__fcDownloadBlob = null;
+      window.__fcDownloadName = '';
+      URL.createObjectURL = blob => { window.__fcDownloadBlob = blob; return 'blob:fc-studio-test'; };
+      HTMLAnchorElement.prototype.click = function() { window.__fcDownloadName = this.download; };
+      document.getElementById('download-html').click();
+      return true;
+    })()\`);
+    await waitFor(
+      () => evaluate('!!window.__fcDownloadBlob && /\\.html$/.test(window.__fcDownloadName)'),
+      'standalone HTML download',
+      20000
+    );
+    const downloadedHtml = await evaluate('window.__fcDownloadBlob.text()');
+    assert.match(downloadedHtml, /FriendlyCalculatorStudio\\.buildCalculator/, 'Downloaded HTML bundles the calculator runtime');
+    assert.match(downloadedHtml, /Powered by/, 'Downloaded HTML retains Friendly Calculator attribution');
+
     process.stdout.write('PASS Custom Calculator Studio desktop/mobile browser smoke tests: builder, formula preview, add-field, share link, noindex viewer and attribution.\n');
   } catch (error) {
     process.stderr.write((error && error.stack) || String(error));
