@@ -28438,9 +28438,9 @@
   {
     "name": "Zakat Calculator",
     "url": "/calculators/zakat-calculator.html",
-    "category": "Savings, Investment & Retirement",
-    "keywords": "Zakat calculator zakatable wealth Nisab eligible assets liabilities 2.5 percent",
-    "description": "Estimate Zakat from eligible wealth, entered liabilities and a verified Nisab threshold."
+    "category": "Religious Giving & Donations",
+    "keywords": "zakat calculator religious giving & donations donation giving charity religion",
+    "description": "Estimate possible Zakat from entered eligible assets, deductible liabilities, a Nisab threshold and a selected rate."
   },
   {
     "name": "Zodiac Compatibility Calculator",
@@ -28546,5 +28546,33 @@
     "category": "Savings, Investment & Retirement",
     "keywords": "unified pension scheme (ups) assured payout calculator savings, investment & retirement formula estimate india",
     "description": "Estimate the indicative UPS assured payout from last-12-month average basic pay and qualifying service."
+  },
+  {
+    "name": "Sadaqah and Charity Donation Calculator",
+    "url": "/calculators/sadaqah-donation-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "sadaqah and charity donation calculator religious giving & donations donation giving charity religion",
+    "description": "Plan a voluntary charity contribution from income, savings or a fixed giving budget without assuming a religious ruling."
+  },
+  {
+    "name": "Charity Donation Goal Calculator",
+    "url": "/calculators/charity-donation-goal-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "charity donation goal calculator religious giving & donations donation giving charity religion",
+    "description": "Calculate the regular contribution needed to reach a charity or community fundraising goal by a chosen date."
+  },
+  {
+    "name": "Faith Giving and Tithe Calculator",
+    "url": "/calculators/faith-giving-tithe-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "faith giving and tithe calculator religious giving & donations donation giving charity religion",
+    "description": "Estimate weekly, monthly and annual giving from income and a user-selected percentage; the percentage is not prescribed by this tool."
+  },
+  {
+    "name": "Missed Fasting Days and Fidya Planning Calculator",
+    "url": "/calculators/missed-fasting-days-calculator.html",
+    "category": "Religious Giving & Donations",
+    "keywords": "missed fasting days and fidya planning calculator religious giving & donations donation giving charity religion",
+    "description": "Plan a repayment schedule for missed fasting days using user-entered days and a voluntary per-day provision estimate."
   }
 ]

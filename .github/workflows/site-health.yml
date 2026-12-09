@@ -68,6 +68,8 @@ jobs:
         run: node --test tests/calculator-formulas.test.cjs
       - name: Validate advanced finance calculator formulas and sources
         run: node --test tests/advanced-finance-tools.test.cjs
+      - name: Validate religious and donation calculators
+        run: node --test tests/religious-donation-tools.test.cjs
       - name: Validate UK Stamp Duty Land Tax worked example and rate content
         run: node --test tests/uk-stamp-duty-content.test.cjs
       - name: Validate international calculator formulas
