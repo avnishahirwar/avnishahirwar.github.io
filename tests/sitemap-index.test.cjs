@@ -16,11 +16,13 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   assert.match(index, /<sitemapindex\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const urls = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const expectedBase = [
-    `https://friendlycalculator.in/sitemap.xml`,
+    `https://friendlycalculator.in/sitemap-en.xml`,
     `https://friendlycalculator.in/sitemap-uk-us.xml`,
     `https://friendlycalculator.in/sitemap-architecture.xml`,
     ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
-    `https://friendlycalculator.in/sitemap-newsroom.xml`
+    `https://friendlycalculator.in/sitemap-newsroom.xml`,
+    `https://friendlycalculator.in/sitemap-additions.xml`,
+    `https://friendlycalculator.in/sitemap-daily.xml`
   ];
   assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
@@ -58,6 +60,11 @@ test('robots sitemap source does not advertise obsolete or nested sitemap files'
 
 test('locale sitemap generator flattens locale URL sets into the root index', () => {
   assert.ok(generator.includes("'sitemap-newsroom.xml'"), 'Generator must include the newsroom sitemap');
+  assert.ok(generator.includes("'sitemap-en.xml'"), 'Generator must include the English URL set');
+  assert.ok(generator.includes("'sitemap-daily.xml'"), 'Generator must include the daily sitemap');
+  assert.ok(generator.includes("file !== 'sitemap-en.xml'"), 'English URL set must not be duplicated in locale list');
+  const deploy = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
+  assert.ok(deploy.includes('cp _site/sitemap-index.xml _site/sitemap.xml'), 'Deployment must publish the master index at sitemap.xml');
   assert.ok(generator.includes('buildNewsSitemap'), 'Generator must determine News sitemap eligibility from the rolling 48-hour window');
   assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
