@@ -62,9 +62,13 @@ test('calculator studio never uses dynamic JavaScript evaluation',()=>{
 });
 test('business portal and sitemap discover the builder',()=>{
  const portal=require('node:fs').readFileSync(require('node:path').join(__dirname,'../calculator/portal.html'),'utf8');
- const sitemap=require('node:fs').readFileSync(require('node:path').join(__dirname,'../sitemap-additions.xml'),'utf8');
+ const page=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const generator=require('node:fs').readFileSync(require('node:path').join(__dirname,'../scripts/generate-locale-sitemaps.cjs'),'utf8');
  assert.match(portal,/href="\/custom-calculator\//);
- assert.match(sitemap,/<loc>https:\/\/friendlycalculator\.in\/custom-calculator\/<\/loc>/);
+ assert.match(page,/<link rel="canonical" href="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
+ assert.match(generator,/const files = walk\(ROOT\)/);
+ assert.match(generator,/if \(isNoindex\(html\)\) continue/);
+ assert.doesNotMatch(page,/<meta name="robots" content="noindex/);
 });
 
 test('supports prototype-like formula keys without inherited object collisions',()=>{
