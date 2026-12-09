@@ -233,6 +233,13 @@ const fillAndSubmit = async (first, second) => {
     assert.equal(selected.source, '/calculators/percentage-calculator.html', 'Selected calculator source is preserved');
     assert.equal(selected.iframe, selected.source, 'Preview embeds the original published calculator');
     assert.equal(selected.fieldsHidden, true, 'Manual fields are hidden for a selected existing calculator');
+    await waitFor(
+      () => evaluate('!!document.querySelector("#calculator-preview iframe")?.contentDocument?.body?.textContent?.trim()'),
+      'selected original calculator iframe load',
+      20000
+    );
+    const originalLoaded = await evaluate('document.querySelector("#calculator-preview iframe").contentDocument.body.textContent.includes("Percentage")');
+    assert.equal(originalLoaded, true, 'The selected original calculator page loads inside the preview');
 
     await evaluate(`(() => {
       document.getElementById('calculator-width').value = '72';
