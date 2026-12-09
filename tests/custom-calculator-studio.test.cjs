@@ -38,8 +38,4 @@ test('supports brand design options and rejects unsafe logo URLs',()=>{
  assert.throws(()=>engine.cleanConfig({logoUrl:'javascript:alert(1)',formula:'x',fields:[{key:'x',label:'X'}]}),/HTTPS/);
 });
 
-test('supports brand design options and rejects unsafe logo URLs',()=>{
- const cfg=engine.cleanConfig({name:'Styled',brand:'Example Co',logoUrl:'https://example.com/logo.png',color:'#123abc',background:'#ffffff',textColor:'#101010',fontFamily:'Georgia',layout:'compact',buttonLabel:'Get total',formula:'x+1',fields:[{key:'x',label:'Value'}]});
- assert.equal(cfg.fontFamily,'Georgia');assert.equal(cfg.buttonLabel,'Get total');assert.equal(cfg.layout,'compact');
- assert.throws(()=>engine.cleanConfig({logoUrl:'javascript:alert(1)',formula:'x',fields:[{key:'x',label:'X'}]}),/HTTPS/);
-});
+
