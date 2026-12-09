@@ -124,11 +124,17 @@ const navigate = async url => {
     assert.equal(guidedStart.advancedOpen,false,'Technical builder starts collapsed');
     await evaluate('document.querySelector("#guided-template-grid [data-template=\\"gst\\"]").click()');
     const guidedEdit=await evaluate(`(() => ({
+      selected:document.documentElement.dataset.guidedTemplateSelected||'',
+      panelHidden:document.getElementById('guided-edit-panel')?.hidden,
+      gridHidden:document.getElementById('guided-template-grid')?.hidden,
       title:document.getElementById('guided-selected-title')?.textContent,
       questions:document.querySelectorAll('#guided-fields input').length,
       canPreview:!document.getElementById('create-from-template').disabled,
       advancedOpen:document.querySelector('.studio-advanced-builder')?.open
     }))()`);
+    assert.equal(guidedEdit.selected,'gst','The GST choice click handler runs');
+    assert.equal(guidedEdit.panelHidden,false,'The guided question editor opens');
+    assert.equal(guidedEdit.gridHidden,true,'The template grid collapses after selection');
     assert.equal(guidedEdit.title,'GST amount');
     assert.equal(guidedEdit.questions,2,'GST starter exposes two plain-language questions');
     assert.equal(guidedEdit.canPreview,true,'Guided starter can be previewed without manual formula steps');
