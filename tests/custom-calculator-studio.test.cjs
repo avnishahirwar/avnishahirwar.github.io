@@ -89,6 +89,6 @@ test('cloud saves use authenticated Supabase storage and account controls',()=>{
  assert.match(source,/grant_type=refresh_token/);
  assert.ok(source.includes("Authorization:'Bearer '+token"));
  assert.match(migration,/enable row level security/i);
- assert.match(migration,/auth\\.uid\\(\\)/i);
+ assert.ok(migration.includes('auth.uid()'));
  assert.match(migration,/revoke all on table public\\.custom_calculator_saves from anon/i);
 });
