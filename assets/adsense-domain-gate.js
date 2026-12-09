@@ -41,9 +41,9 @@
     document.head.appendChild(safety);
   }
 
-  if (document.readyState === 'complete') {
-    loadAdsAfterCmp();
-  } else {
+  if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadAdsAfterCmp, { once: true });
+  } else {
+    loadAdsAfterCmp();
   }
 })();
