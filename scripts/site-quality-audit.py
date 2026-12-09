@@ -5,7 +5,7 @@ import os, re, sys, json, html as ihtml, collections
 ROOT = os.getcwd()
 REGIONS = set('uk us au ca in ae sa'.split())
 LOCALES = set('zh hi es ar fr bn pt id ur ru de ja pcm arz mr vi te sw ha tr pa fil ta yue wuu fa ko am th jv it gu kn yo bho nl pl ml or ne si uz ps so he my ro sd'.split())
-SKIP_DIRS = {'.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts', 'extension', 'reports'}
+SKIP_DIRS = {'.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'docs', 'extension'}
 ORIGIN = 'https://friendlycalculator.in'
 
 def walk():

@@ -56,7 +56,7 @@ for (const file of files.sort()) {
   if(missing.length)findings.push({path:rel,language:lang,rateSensitive,missing});
 }
 const report={generatedAt:new Date().toISOString(),scope:'calculator HTML pages in calculators/ and supported language calculator directories (redirect-only files excluded)',expectedLanguages:languages,counts:stats,excludedRedirects,rateSensitivePages,sharedSchema:{softwareApplicationOrWebApplication:/WebApplication|SoftwareApplication/.test(shell),faqSchemaFromVisibleFaq:sharedFaqSchema},missingFindingCount:findings.length,findings};
-const out=path.join(root,'artifacts');fs.mkdirSync(out,{recursive:true});
+const out=path.join(root,'docs','artifacts');fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'calculator-catalogue-audit.json'),JSON.stringify(report,null,2)+'\n');
 const rows=findings.map(f=>'| '+f.path+' | '+f.language+' | '+f.missing.join(', ')+' |').join('\n');
 const summary=['# Friendly Calculator — Full Catalogue Audit','','Generated: '+report.generatedAt,'','## Coverage','',
@@ -75,4 +75,4 @@ const summary=['# Friendly Calculator — Full Catalogue Audit','','Generated: '
 rows||'| None detected | — | — |',
 '','Note: static source audit only. It does not prove calculation correctness, deployed behavior, search indexing, rich-result eligibility, or live Core Web Vitals.'].join('\n')+'\n';
 fs.writeFileSync(path.join(out,'calculator-catalogue-audit.md'),summary);
-console.log(JSON.stringify({total:stats.total,english:stats.english,localized:stats.localized,byLanguage:stats.byLanguage,findings:findings.length,report:'artifacts/calculator-catalogue-audit.md'}));
+console.log(JSON.stringify({total:stats.total,english:stats.english,localized:stats.localized,byLanguage:stats.byLanguage,findings:findings.length,report:'docs/artifacts/calculator-catalogue-audit.md'}));

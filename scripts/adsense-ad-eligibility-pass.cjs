@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const DRY = process.argv.includes('--dry-run');
-const SKIP = new Set(['.git','node_modules','tests','artifacts','docs','admin','config','_data','avnish-ai']);
+const SKIP = new Set(['.git','node_modules','tests','docs','docs','admin','config','_data','avnish-ai']);
 const attrRe = /data-fc-enable-auto-ads\s*=\s*(["'])true\1/i;
 function visibleMainWords(html) {
   let s = html.replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, ' ');

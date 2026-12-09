@@ -58,8 +58,8 @@ jobs:
         with:
           name: friendly-calculator-catalogue-audit
           path: |
-            artifacts/calculator-catalogue-audit.md
-            artifacts/calculator-catalogue-audit.json
+            docs/artifacts/calculator-catalogue-audit.md
+            docs/artifacts/calculator-catalogue-audit.json
           retention-days: 14
   outbound-link-policy:
     runs-on: ubuntu-latest

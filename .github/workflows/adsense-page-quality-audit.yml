@@ -34,6 +34,6 @@ jobs:
         with:
           name: adsense-page-quality-audit
           path: |
-            artifacts/adsense-page-quality-audit.json
-            artifacts/adsense-page-quality-audit.md
+            docs/artifacts/adsense-page-quality-audit.json
+            docs/artifacts/adsense-page-quality-audit.md
           if-no-files-found: error

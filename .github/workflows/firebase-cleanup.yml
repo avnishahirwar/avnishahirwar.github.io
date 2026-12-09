@@ -93,7 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply_deletions && 'true' || 'false' }}
           CONFIRM_PREVIEW_DELETION: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_deletion && 'true' || 'false' }}
-          OUTPUT_DIR: artifacts/firebase-cleanup
+          OUTPUT_DIR: docs/artifacts/firebase-cleanup
         run: bash scripts/firebase-cleanup.sh
 
       - name: Upload cleanup inventory and logs
@@ -101,7 +101,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: firebase-hosting-cleanup-report
-          path: artifacts/firebase-cleanup/
+          path: docs/artifacts/firebase-cleanup/
           if-no-files-found: warn
           retention-days: 30
 

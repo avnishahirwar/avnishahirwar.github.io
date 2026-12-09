@@ -192,11 +192,11 @@ function renderMarkdown(report) {
 if (require.main === module) {
   const root = path.resolve(__dirname, '..');
   const report = buildInventory(root);
-  const out = path.join(root, 'artifacts');
+  const out = path.join(root, 'docs', 'artifacts');
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'calculator-concept-inventory.json'), JSON.stringify(report, null, 2) + '\n');
   fs.writeFileSync(path.join(out, 'calculator-concept-inventory.md'), renderMarkdown(report));
-  console.log(JSON.stringify({ ...report.counts, json: 'artifacts/calculator-concept-inventory.json', markdown: 'artifacts/calculator-concept-inventory.md' }));
+  console.log(JSON.stringify({ ...report.counts, json: 'docs/artifacts/calculator-concept-inventory.json', markdown: 'docs/artifacts/calculator-concept-inventory.md' }));
 }
 
 module.exports = { buildInventory, normalizeTitle, renderMarkdown };

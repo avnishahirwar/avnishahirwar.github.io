@@ -9,15 +9,15 @@ const { buildSummary, renderMarkdown, sitemapFilesFromIndex } = require('../scri
 test('daily report counts generated sitemap, RSS and News outputs', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-daily-report-'));
   try {
-    fs.mkdirSync(path.join(root, 'reports', 'daily-site'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'docs', 'reports', 'daily-site'), { recursive: true });
     fs.writeFileSync(path.join(root, 'sitemap.xml'), '<urlset><url></url><url></url></urlset>');
     fs.writeFileSync(path.join(root, 'sitemap-locales.xml'), '<sitemapindex><loc>https://friendlycalculator.in/sitemap-hi.xml</loc><loc>https://friendlycalculator.in/sitemap-es.xml</loc></sitemapindex>');
     fs.writeFileSync(path.join(root, 'sitemap-hi.xml'), '<urlset><url></url><url></url><url></url></urlset>');
     fs.writeFileSync(path.join(root, 'sitemap-es.xml'), '<urlset><url></url><url></url></urlset>');
     fs.writeFileSync(path.join(root, 'sitemap-news.xml'), '<urlset><url></url></urlset>');
     fs.writeFileSync(path.join(root, 'rss.xml'), '<rss><channel><item></item><item></item><item></item></channel></rss>');
-    fs.writeFileSync(path.join(root, 'reports', 'daily-site', 'locale-coverage-2026-12-02.md'), '# locale');
-    fs.writeFileSync(path.join(root, 'reports', 'daily-site', 'seo-url-audit-2026-12-02.json'), JSON.stringify({ totals: { issues: 4, warnings: 5 } }));
+    fs.writeFileSync(path.join(root, 'docs', 'reports', 'daily-site', 'locale-coverage-2026-12-02.md'), '# locale');
+    fs.writeFileSync(path.join(root, 'docs', 'reports', 'daily-site', 'seo-url-audit-2026-12-02.json'), JSON.stringify({ totals: { issues: 4, warnings: 5 } }));
     const summary = buildSummary(root, '2026-12-02');
     assert.equal(summary.mainSitemapUrls, 2);
     assert.equal(summary.localeSitemapCount, 2);

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'seo/programmatic-pages.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(root, 'docs/seo/programmatic-pages.json'), 'utf8'));
 const outDir = path.join(root, 'guides/emi');
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money = (n) => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);

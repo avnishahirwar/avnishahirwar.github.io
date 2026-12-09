@@ -11,7 +11,7 @@ const ROOT = process.cwd();
 const ORIGIN = 'https://friendlycalculator.in';
 const LOCALES = catalogue.locales.map(item => item.code).filter(code => code !== 'en');
 const LOCALE_SET = new Set(LOCALES);
-const SKIP = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'artifacts', 'extension']);
+const SKIP = new Set(['.git', '.github', 'node_modules', 'tests', 'admin', 'avnish-ai', 'docs', 'extension']);
 const SKIP_FILES = new Set(['404.html', 'offline.html']);
 
 function walk(dir, out = []) {

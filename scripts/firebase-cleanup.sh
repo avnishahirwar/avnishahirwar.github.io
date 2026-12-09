@@ -9,7 +9,7 @@ set -Eeuo pipefail
 
 APPLY="${APPLY:-false}"
 CONFIRM_PREVIEW_DELETION="${CONFIRM_PREVIEW_DELETION:-false}"
-OUT="${OUTPUT_DIR:-artifacts/firebase-cleanup}"
+OUT="${OUTPUT_DIR:-docs/artifacts/firebase-cleanup}"
 API="https://firebasehosting.googleapis.com/v1beta1/projects/$FIREBASE_PROJECT_ID/sites/$FIREBASE_SITE_ID"
 mkdir -p "$OUT"
 LOG="$OUT/cleanup.log"

@@ -18,7 +18,7 @@ function sitemapFilesFromIndex(xml) {
     .filter(name => /^sitemap-[a-z]{2,3}\.xml$/i.test(name));
 }
 function buildSummary(root = ROOT, date = '') {
-  const dir = path.join(root, 'reports', 'daily-site');
+  const dir = path.join(root, 'docs', 'reports', 'daily-site');
   const localePath = path.join(dir, 'locale-coverage-' + date + '.md');
   let audit = null;
   try { audit = JSON.parse(read(path.join(dir, 'seo-url-audit-' + date + '.json'))); } catch {}
@@ -93,7 +93,7 @@ function renderMarkdown(s) {
 }
 function writeDailyReport(root = ROOT, date = '') {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('REPORT_DATE must use YYYY-MM-DD (IST).');
-  const dir = path.join(root, 'reports', 'daily-site');
+  const dir = path.join(root, 'docs', 'reports', 'daily-site');
   fs.mkdirSync(dir, { recursive: true });
   const summary = buildSummary(root, date);
   const jsonPath = path.join(dir, date + '.json');

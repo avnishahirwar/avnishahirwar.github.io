@@ -19,7 +19,7 @@ env:
   # Dropping them keeps the published site under GitHub Pages' 1 GB hard limit.
   EXCLUDE_LOCALES: "am ar arz bho bn fa fil gu he id ja jv kn ko ml mr my ne nl or pa pcm pl ps pt ro ru sd si so sw ta te th tr uk ur uz vi wuu yo yue zh"
   # Repo-only working files and folders; no public page links to them.
-  INTERNAL_PATHS: "scripts tests docs reports artifacts seo supabase workers mcp-server package.json package-lock.json firebase.json .firebaserc vercel.json wrangler.jsonc v0-cms.config.ts AGENTS.md README.md roadmap.md .plugandship .cursor-plugin .v0-cms translation-pilot .github/instructions"
+  INTERNAL_PATHS: "scripts tests docs supabase workers mcp-server package.json package-lock.json firebase.json .firebaserc vercel.json wrangler.jsonc v0-cms.config.ts AGENTS.md README.md roadmap.md .gitignore .plugandship OneSignalSDK-v16-ServiceWorker.zip"
 
 jobs:
   build:

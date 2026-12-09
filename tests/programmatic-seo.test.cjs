@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'seo/programmatic-pages.json'), 'utf8'));
+const data = JSON.parse(fs.readFileSync(path.join(root, 'docs/seo/programmatic-pages.json'), 'utf8'));
 
 test('curated EMI page data has unique slugs and sensible assumptions', () => {
   const slugs = data.pages.map(page => page.slug);

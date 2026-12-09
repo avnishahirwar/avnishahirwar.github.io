@@ -4,7 +4,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
-const OUT=path.join(ROOT,'artifacts');
+const OUT=path.join(ROOT,'docs','artifacts');
 const TARGET=250;
 const CURRENT_YEAR=2026;
 const REPEATED_PARAGRAPH_MIN_PAGES=5;
@@ -19,7 +19,7 @@ const BOILERPLATE=[
 const RATE_SENSITIVE=/(ppf|ssy|sukanya|nsc|kvp|scss|post-office-(?:rd|mis)|gst|income-tax|advance-tax|tds|epf|pf-calculator|uk-stamp-duty|national-insurance|superannuation|atal-pension-yojana)/i;
 // Certain regulated/age-restricted topic routes are excluded from the report and index shortlist.
 const EXCLUDED_TOPIC=/(firearm|ammunition|explosive|weapon|gun-(?:safe|storage)|pepper-spray|stun-gun|nicotine|vape|tobacco|cannabis|marijuana|casino|gambling|porn|adult-content|alcohol-intake|alcohol-unit|drug-dose|poison|pesticide-toxicity)/i;
-const SKIP_DIRS=new Set(['.git','.github','node_modules','vendor','dist','coverage','tests','admin','avnish-ai','artifacts']);
+const SKIP_DIRS=new Set(['.git','.github','node_modules','vendor','dist','coverage','tests','admin','avnish-ai','docs']);
 const CORE_SLUGS=['emi-calculator','loan-emi-calculator','gst-calculator','sip-calculator','fd-calculator','ppf-calculator','income-tax-calculator','hra-calculator','percentage-calculator','age-calculator','bmi-calculator','unit-converter','simple-interest-calculator','compound-interest-calculator','rd-calculator'];
 
 function walk(dir,rel=''){
@@ -402,7 +402,7 @@ if(require.main===module){
   noindexRecommended:r.noindexRecommendedCount,
   manualReview:r.manualReviewCount,
   exclusions:r.excludedSensitiveTopicPages,
-  report:'artifacts/adsense-page-quality-audit.md'
+  report:'docs/artifacts/adsense-page-quality-audit.md'
  }));
 }
 module.exports={audit,auditPage,extractParagraphs,extractTitle,extractDescription,extractCanonical,hasNoindex,hasRefreshRedirect,isSelfCanonical,isHistoricalPrimaryYear,mainHeadingInfo,mainText,stripMarkup,normalizeFrequencyValue,attrValue,escapeMarkdownLinkText,escapeMarkdownTableCell};

@@ -10,7 +10,7 @@ const DEFAULT_LOCALES = languageCatalogue.locales
   .filter(code => code !== languageCatalogue.defaultLocale);
 const SKIP_DIRS = new Set([
   '.git', '.github', 'node_modules', 'vendor', 'dist', 'coverage',
-  'artifacts', 'admin', 'avnish-ai', 'tests'
+  'docs', 'admin', 'avnish-ai', 'tests'
 ]);
 const SKIP_FILES = new Set(['404.html', 'offline.html']);
 

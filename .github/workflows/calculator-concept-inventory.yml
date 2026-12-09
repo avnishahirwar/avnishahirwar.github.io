@@ -51,6 +51,6 @@ jobs:
         with:
           name: calculator-concept-inventory
           path: |
-            artifacts/calculator-concept-inventory.json
-            artifacts/calculator-concept-inventory.md
+            docs/artifacts/calculator-concept-inventory.json
+            docs/artifacts/calculator-concept-inventory.md
           retention-days: 30
