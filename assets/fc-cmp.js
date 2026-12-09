@@ -12,17 +12,18 @@
   var gtag = function () { window.dataLayer.push(arguments); };
   window.gtag = window.gtag || gtag;
 
-  // Region-aware Consent Mode v2 defaults.
-  // EEA/UK/Switzerland visitors start DENIED and wait for the Funding
-  // Choices message; everyone else starts GRANTED.
+  // Consent Mode v2 defaults.
+  // Advertising storage, user data and ad personalisation stay DENIED until
+  // the published Funding Choices message records a choice. Analytics keeps
+  // the existing region-aware behaviour, but no ad is authorised by default.
   var tz = "";
   try {
     tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   } catch (e) { tz = ""; }
   var eeaLike = tz.indexOf("Europe/") === 0 || tz === "Atlantic/Canary" || tz === "Atlantic/Reykjavik";
   var denied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", personalization_storage: "denied" };
-  var granted = { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted", personalization_storage: "granted" };
-  gtag("consent", "default", Object.assign({}, eeaLike ? denied : granted, {
+  var grantedAnalytics = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted", personalization_storage: "granted" };
+  gtag("consent", "default", Object.assign({}, eeaLike ? denied : grantedAnalytics, {
     functionality_storage: "granted",
     security_storage: "granted",
     wait_for_update: 500
