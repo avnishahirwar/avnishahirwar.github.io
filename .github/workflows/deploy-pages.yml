@@ -59,6 +59,33 @@ jobs:
 
       - name: Apply staged public SEO and policy fixes
         run: python3 scripts/deploy-public-quality-fixes.py _site
+      - name: Publish master sitemap.xml index
+        run: |
+          set -euo pipefail
+          test -s _site/sitemap.xml
+          test -s _site/sitemap-index.xml
+          # Keep the English canonical URL set available as a child sitemap.
+          cp _site/sitemap.xml _site/sitemap-en.xml
+          # Publish the complete sitemap index at the requested canonical path.
+          cp _site/sitemap-index.xml _site/sitemap.xml
+          python3 - <<'PY'
+          import pathlib
+          import xml.etree.ElementTree as ET
+          root = pathlib.Path("_site")
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          index = ET.parse(root / "sitemap.xml").getroot()
+          english = ET.parse(root / "sitemap-en.xml").getroot()
+          assert index.tag.endswith("sitemapindex"), "sitemap.xml must publish a sitemap index"
+          assert english.tag.endswith("urlset"), "sitemap-en.xml must remain a URL set"
+          refs = [node.text for node in index.findall("sm:sitemap/sm:loc", ns)]
+          assert "https://friendlycalculator.in/sitemap-en.xml" in refs
+          assert "https://friendlycalculator.in/sitemap-daily.xml" in refs
+          assert "https://friendlycalculator.in/sitemap.xml" not in refs, "master index cannot reference itself"
+          for url in refs:
+              name = url.rsplit("/", 1)[-1]
+              assert (root / name).is_file(), "missing referenced sitemap: " + name
+          print("Published master sitemap.xml index with", len(refs), "child sitemaps.")
+          PY
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
