@@ -25,7 +25,7 @@ test('validates custom calculator schema and unique field keys',()=>{
  const cfg=engine.cleanConfig({name:'Example',formula:'amount*rate/100',fields:[{key:'amount',label:'Amount'},{key:'rate',label:'Rate'}],color:'#123abc'});
  assert.equal(cfg.fields.length,2);assert.equal(cfg.color,'#123abc');
  assert.throws(()=>engine.cleanConfig({formula:'x',fields:[{key:'x',label:'X'},{key:'x',label:'Duplicate'}]}),/unique/);
- assert.throws(()=>engine.cleanConfig({formula:'x',fields:[]}),/1 to 12/);
+ assert.throws(()=>engine.cleanConfig({formula:'x',fields:[]}),/at least one input field/);
 });
 test('share configuration round-trips Unicode names and formulas',()=>{
  const cfg=engine.cleanConfig({name:'मेरा कैलकुलेटर',brand:'मेरी कंपनी',formula:'amount * rate / 100',fields:[{key:'amount',label:'राशि'},{key:'rate',label:'दर'}]});
@@ -118,7 +118,7 @@ test('builder offers full-spectrum colour inputs, named colour swatches and coor
 });
 test('technical formula and manual field controls are not exposed in the builder',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
- assert.doesNotMatch(html,/Calculation formula|Calculator fields|Formula starter|Add field|Formula key/);
+ assert.doesNotMatch(html,/Calculation formula|Calculator fields|Formula starter|Formula key/);
  assert.doesNotMatch(html,/id="calc-formula"|id="field-list"|id="add-field"|id="apply-formula-preset"/);
 });
 test('HTML download bundles the safe calculator runtime and retains attribution',()=>{
@@ -208,4 +208,44 @@ test('share URLs and embeds include logo configuration in encoded config',()=>{
  assert.match(source,/const code='<iframe src="'\+url/);
  assert.match(source,/logoUrl/);
  assert.match(source,/url\.href\.length>150000/);
+});
+
+
+test('visual builder supports custom input fields, chained calculations and safe conditions',()=>{
+ const fields=[{key:'price',label:'Price',type:'currency'},{key:'rate',label:'Discount',type:'percentage'},{key:'vip',label:'VIP',type:'checkbox'}];
+ const logic=[
+  {key:'discount',label:'Discount amount',left:'field:price',operator:'*',right:'field:rate'},
+  {key:'subtotal',label:'Price after discount',left:'field:price',operator:'-',right:'step:discount'},
+  {key:'final',label:'Final price',left:'field:vip',operator:'IF_EQ',right:'number:1',thenValue:'step:subtotal',elseValue:'field:price'}
+ ];
+ const cfg=engine.cleanConfig({mode:'custom',name:'My pricing tool',fields,logic,resultLabel:'Final price'});
+ assert.equal(cfg.logic.length,3);assert.equal(cfg.fields[0].type,'currency');
+ assert.equal(engine.evaluateLogic(cfg.logic,{price:100,rate:.1,vip:1}),90);
+ assert.equal(engine.evaluateLogic(cfg.logic,{price:100,rate:.1,vip:0}),100);
+ assert.equal(engine.evaluateLogic([{key:'total',label:'Total',left:'field:a',operator:'+',right:'field:b'}],{a:12,b:8}),20);
+});
+test('visual logic rejects forward references, duplicate outputs and divide-by-zero',()=>{
+ assert.throws(()=>engine.validateLogic([{key:'a',label:'A',left:'step:b',operator:'+',right:'number:1'},{key:'b',label:'B',left:'field:x',operator:'+',right:'number:1'}],[{key:'x'}]),/earlier/);
+ assert.throws(()=>engine.validateLogic([{key:'a',label:'A',left:'field:x',operator:'+',right:'number:1'},{key:'a',label:'Again',left:'field:x',operator:'+',right:'number:2'}],[{key:'x'}]),/unique/);
+ assert.throws(()=>engine.evaluateLogic([{key:'a',label:'A',left:'field:x',operator:'/',right:'field:y'}],{x:2,y:0}),/divide by zero/);
+});
+test('visual builder UI offers blank creation, field types and calculation operations without formula entry',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ for(const id of ['add-builder-field','builder-fields','add-builder-step','builder-steps','builder-result-label','builder-currency','create-from-template'])assert.match(html,new RegExp('id="'+id+'"'));
+ for(const type of ['number','currency','percentage','select','checkbox'])assert.match(source,new RegExp("value:'"+type+"'"));
+ assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);assert.match(source,/Minimum \(optional\)/);assert.match(source,/Maximum \(optional\)/);assert.match(source,/Move input up/);
+ assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
+});
+
+test('visual builder supports text and date inputs for IF/ELSE decisions',()=>{
+ const fields=[{key:'customerType',label:'Customer type',type:'select',options:['Retail','Wholesale']},{key:'targetType',label:'Target type',type:'text'},{key:'startDate',label:'Start date',type:'date'}];
+ const logic=[{key:'discount',label:'Discount rate',left:'field:customerType',operator:'IF_EQ',right:'field:targetType',thenValue:'number:20',elseValue:'number:5'}];
+ const cfg=engine.cleanConfig({mode:'custom',fields,logic});
+ assert.equal(cfg.fields[0].options.length,2);
+ assert.equal(engine.evaluateLogic(logic,{customerType:'Retail',targetType:'Retail',startDate:'2026-12-10'}),20);
+ assert.equal(engine.evaluateLogic(logic,{customerType:'Wholesale',targetType:'Retail',startDate:'2026-12-10'}),5);
+ const ranged=engine.cleanConfig({mode:'custom',fields:[{key:'age',label:'Age',type:'number',min:'18',max:'65'}],logic:[{key:'valid',label:'Valid age',left:'field:age',operator:'IF_GTE',right:'number:18',thenValue:'number:1',elseValue:'number:0'}]});
+ assert.equal(ranged.fields[0].min,'18');assert.equal(ranged.fields[0].max,'65');
+ assert.throws(()=>engine.cleanConfig({mode:'custom',fields:[{key:'age',label:'Age',type:'number',min:'70',max:'18'}],logic:[{key:'v',label:'V',left:'field:age',operator:'+',right:'number:1'}]}),/Minimum value cannot exceed maximum/);
 });

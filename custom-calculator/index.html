@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Friendly Calculator Studio","url":"https://friendlycalculator.in/custom-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site-shell.css">
-<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261210-compact-v1">
+<link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261210-visual-builder-v3">
 <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
 </head>
 <body>
@@ -33,10 +33,26 @@
 <section class="studio-hero">
 <p class="studio-eyebrow">FREE NO-CODE CALCULATOR BUILDER</p>
 <h1>Build a calculator that works your way.</h1>
-<p>Choose a calculator from the Friendly Calculator library. Its original input fields and calculation method work automatically—no formulas, technical setup or coding required. Then customise the name, branding and appearance before saving, sharing or embedding it.</p>
+<p>Choose an existing calculator from the Friendly Calculator library—its original input fields and calculation method work automatically and stay intact—or create your own with custom input fields and calculation steps, without writing code. Then customise the name, branding and appearance before saving, sharing or embedding it.</p>
 <div class="studio-pills"><span>Free to create</span><span>No coding required</span><span>Powered by Friendly Calculator</span></div>
 </section>
-<section class="studio-panel studio-library" aria-labelledby="catalog-heading">
+<section class="studio-mode-chooser" aria-label="Choose how to create your calculator">
+<button id="mode-existing" class="studio-mode-choice is-active" type="button" aria-pressed="true"><strong>Choose existing calculator</strong><span>Use a calculator already on Friendly Calculator</span></button>
+<button id="mode-new" class="studio-mode-choice" type="button" aria-pressed="false"><strong>New calculator बनाएं</strong><span>Build a calculator with your own inputs and logic</span></button>
+</section>
+<section id="new-calculator-panel" class="studio-panel studio-new-calculator" aria-labelledby="new-calculator-heading" hidden>
+<div class="studio-panel-heading"><div><p class="studio-step">VISUAL NO-CODE BUILDER</p><h2 id="new-calculator-heading">Create your own calculator</h2></div><span class="studio-free">FREE</span></div>
+<p class="studio-help">Start with your own inputs and calculation steps. No programming or formula writing required. Add fields first, then connect them with visual operations.</p>
+<label for="new-calculator-name">Calculator name</label><input id="new-calculator-name" maxlength="80" placeholder="e.g. My Business Calculator">
+<label for="new-calculator-description">Short description (optional)</label><input id="new-calculator-description" maxlength="180" placeholder="What this calculator is used for">
+<div class="studio-builder-section"><div class="studio-builder-heading"><div><h3>1. Your input fields</h3><p>What information should people enter?</p></div><button id="add-builder-field" class="studio-button studio-button-light" type="button">+ Add field</button></div><div id="builder-fields" class="studio-builder-list"><p class="studio-note">No input fields yet. Add the first field to begin.</p></div></div>
+<div class="studio-builder-section"><div class="studio-builder-heading"><div><h3>2. Calculation steps</h3><p>Connect inputs and earlier results to create your own logic.</p></div><button id="add-builder-step" class="studio-button studio-button-light" type="button" disabled>+ Add step</button></div><div id="builder-steps" class="studio-builder-list"><p class="studio-note">Add at least one input field before adding a calculation.</p></div></div>
+<div class="studio-builder-section"><label for="builder-result-label">Final result label</label><input id="builder-result-label" maxlength="60" value="Your result"><label for="builder-currency">Result currency</label><select id="builder-currency"><option value="NONE">No currency — Number only</option><option value="INR">₹ INR — Indian Rupee</option><option value="USD">$ USD — US Dollar</option><option value="EUR">€ EUR — Euro</option><option value="GBP">£ GBP — British Pound</option><option value="AED">د.إ AED — UAE Dirham</option></select></div>
+<div class="studio-mode-actions"><button id="create-from-template" class="studio-button" type="button" disabled>Create calculator &amp; preview</button></div>
+<div id="new-calculator-status" class="studio-status" role="status" aria-live="polite">Add input fields and at least one calculation step.</div>
+<p class="studio-note">Ready-made templates can be added as optional starting points later. Your own blank calculator and custom logic are the main builder experience.</p>
+</section>
+<section class="studio-panel studio-library" id="existing-calculator-panel" aria-labelledby="catalog-heading">
 <div class="studio-panel-heading"><div><p class="studio-step">START WITH A PUBLISHED TOOL</p><h2 id="catalog-heading">Explore the calculator library</h2></div><span class="studio-free">FULL CATALOGUE</span></div>
 <p class="studio-help">Search the complete Friendly Calculator library by name, category or keyword. Select a calculator to use its real, existing calculation—not a blank set of fields.</p>
 <div class="studio-catalog-search"><input id="catalog-search" type="search" autocomplete="off" placeholder="Search 4,000+ calculators — e.g. GST, EMI, percentage, area" aria-label="Search published calculators"><button id="catalog-load" class="studio-button" type="button">Load calculator library</button></div>
@@ -70,6 +86,7 @@
 
 </div></details>
 </section>
+<button id="studio-live-view-jump" class="studio-live-view-jump" type="button" aria-controls="calculator-preview">Live View <span aria-hidden="true">↗</span></button>
 <section class="studio-preview-column">
 <div class="studio-panel studio-preview-panel">
 <div class="studio-panel-heading"><div><p class="studio-step">LIVE PREVIEW</p><h2>Your calculator</h2></div><span class="studio-live-dot">LIVE</span></div>
@@ -124,5 +141,5 @@
 </main>
 <footer class="site-footer"><div class="site-footer-inner"><div><strong>FRIENDLY CALCULATOR</strong><br><small>Free tools for everyone.</small></div><nav class="site-footer-links"><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
 <script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
-<script src="/assets/custom-calculator-studio.js?v=20261210-no-code-v2" defer></script>
+<script src="/assets/custom-calculator-studio.js?v=20261210-visual-builder-v3" defer></script>
 </body></html>

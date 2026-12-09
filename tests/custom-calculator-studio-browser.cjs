@@ -76,6 +76,7 @@ const navigate = async url => {
       addField:!!document.getElementById('add-field'),
       editableCopy:document.body.innerText.includes('Use as editable starter') || document.body.innerText.includes('Make an editable copy'),
       preview:!!document.querySelector('#calculator-preview iframe'),
+      liveViewButton:!!document.getElementById('studio-live-view-jump'),
       layoutDisplay:getComputedStyle(document.querySelector('.studio-layout')).display,
       previewPosition:getComputedStyle(document.querySelector('.studio-preview-panel')).position,
       previewOrder:getComputedStyle(document.querySelector('.studio-preview-panel')).order,
