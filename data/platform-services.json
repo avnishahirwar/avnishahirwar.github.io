@@ -1,0 +1,101 @@
+[
+  {
+    "id": "public-calculators",
+    "name": "Free online calculators",
+    "status": "Live",
+    "audience": "Everyone",
+    "description": "Free browser-based calculators for finance, tax, salary, savings, business, mathematics, conversions and everyday questions. Open a tool, enter values and review its method.",
+    "url": "/calculator/site-directory.html",
+    "cta": "Browse calculators"
+  },
+  {
+    "id": "calculator-directory",
+    "name": "Searchable calculator directory",
+    "status": "Live",
+    "audience": "Everyone",
+    "description": "Search the catalogue by tool name or topic, then browse subject categories and individual calculator pages.",
+    "url": "/calculator/site-directory.html",
+    "cta": "Search the directory"
+  },
+  {
+    "id": "custom-studio",
+    "name": "Custom Calculator Studio",
+    "status": "Live · improving",
+    "audience": "Individuals and organisations",
+    "description": "Create and customise a calculator using Friendly Calculator's visual builder. The guided creation experience is being simplified; advanced options remain available.",
+    "url": "/custom-calculator/",
+    "cta": "Open Calculator Studio"
+  },
+  {
+    "id": "calculator-embeds",
+    "name": "Calculator embeds for websites",
+    "status": "Live for selected tools",
+    "audience": "Publishers, educators and businesses",
+    "description": "Add selected Friendly Calculator tools to a website using a copy-and-paste iframe. Visible attribution remains in the embedded experience.",
+    "url": "/embed/",
+    "cta": "Build an embed"
+  },
+  {
+    "id": "developer-api",
+    "name": "Calculator API",
+    "status": "Limited · manual review",
+    "audience": "Developers and software teams",
+    "description": "Use the documented API for the currently supported calculator set. Access, quotas and technical suitability are reviewed; self-service paid metering is not active.",
+    "url": "/calculator/api.html",
+    "cta": "Read API documentation"
+  },
+  {
+    "id": "custom-projects",
+    "name": "Custom calculator development",
+    "status": "Enquiry only",
+    "audience": "Companies, schools and institutions",
+    "description": "Discuss calculators for pricing, payroll, quotations, internal workflows and other defined use cases. Each request needs feasibility review, written scope and agreed terms before work is promised.",
+    "url": "/calculator/contact.html#business-enquiry",
+    "cta": "Discuss a project"
+  },
+  {
+    "id": "business-partnerships",
+    "name": "Business and publisher partnerships",
+    "status": "Enquiry only",
+    "audience": "Publishers, developers and organisations",
+    "description": "Submit a proposal for distribution, sponsorship, affiliate or integration opportunities. An enquiry is not a confirmed partnership or a guarantee of traffic or revenue.",
+    "url": "/business/partnerships.html",
+    "cta": "Explore partnerships"
+  },
+  {
+    "id": "international-tools",
+    "name": "International calculators",
+    "status": "Selected coverage live",
+    "audience": "Worldwide users",
+    "description": "Selected country-specific and general-purpose tools are available for international users. Jurisdiction, currency, language and calculation rules are shown separately where relevant.",
+    "url": "/international/",
+    "cta": "Explore international tools"
+  },
+  {
+    "id": "learning-content",
+    "name": "Guides, methodology and updates",
+    "status": "Live",
+    "audience": "Learners and professionals",
+    "description": "Read practical guides, worked examples, calculation methods, editorial policies and selected official updates.",
+    "url": "/calculator/calculator-learning-center.html",
+    "cta": "Visit the learning centre"
+  },
+  {
+    "id": "browser-tools",
+    "name": "Free browser tools and extensions",
+    "status": "Selected tools live",
+    "audience": "Everyday users",
+    "description": "Explore selected browser-based utilities and extension options alongside the calculator catalogue.",
+    "url": "/free-tools/",
+    "cta": "Explore free tools"
+  },
+  {
+    "id": "future-workspaces",
+    "name": "Team workspaces, premium reports and white-label services",
+    "status": "Planned · not for sale",
+    "audience": "Businesses and institutions",
+    "description": "Cross-device workspaces, saved histories, automated reports, paid API packages and white-label SaaS require further product, security, billing and support work. They cannot be purchased today.",
+    "url": "/calculator/business.html",
+    "cta": "Review service status"
+  }
+]

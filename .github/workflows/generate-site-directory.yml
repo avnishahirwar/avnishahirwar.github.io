@@ -2,11 +2,15 @@ name: Generate calculator site directory
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**']
     paths:
       - 'scripts/build-site-directory.cjs'
       - 'scripts/generate-physics-calculator-directory.cjs'
       - 'scripts/sync-calculator-counts.cjs'
+      - 'scripts/generate-platform-overview.cjs'
+      - 'data/platform-services.json'
+      - 'calculator/why-friendly-calculator.html'
+      - 'tests/platform-overview.test.cjs'
       - 'config/site-directory-category-assignments.json'
       - 'index.html'
       - 'sitemap.xml'
@@ -24,6 +28,10 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-site-directory.cjs'
+      - 'scripts/generate-platform-overview.cjs'
+      - 'data/platform-services.json'
+      - 'calculator/why-friendly-calculator.html'
+      - 'tests/platform-overview.test.cjs'
       - 'calculator/site-directory.html'
       - 'calculator/physics-calculators.html'
       - 'config/site-directory-category-assignments.json'
@@ -50,11 +58,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-platform-overview.cjs
+      - name: Test platform overview generation
+        run: node --test tests/platform-overview.test.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
@@ -66,6 +77,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -81,6 +93,10 @@ jobs:
         run: node scripts/generate-physics-calculator-directory.cjs
       - name: Synchronize homepage and catalogue counters
         run: node scripts/sync-calculator-counts.cjs
+      - name: Generate the platform overview and service catalogue
+        run: node scripts/generate-platform-overview.cjs
+      - name: Test generated platform overview
+        run: node --test tests/platform-overview.test.cjs
       - name: Commit the regenerated directory when changed
         run: |
           git config user.name "github-actions[bot]"
