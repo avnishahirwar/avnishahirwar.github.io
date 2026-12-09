@@ -29,7 +29,7 @@ function buildSummary(root = ROOT, date = '') {
     date,
     generatedAt: new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'long', timeZone: 'Asia/Kolkata' }).format(new Date()),
     site: 'https://friendlycalculator.in',
-    mainSitemapUrls: count(read(path.join(root, 'sitemap-en.xml')), 'url'),
+    mainSitemapUrls: count(read(path.join(root, 'sitemap.xml')), 'url'),
     localeSitemapCount: localeFiles.length,
     localeSitemapUrls: Object.values(localeCounts).reduce((a, b) => a + b, 0),
     localeCounts,
