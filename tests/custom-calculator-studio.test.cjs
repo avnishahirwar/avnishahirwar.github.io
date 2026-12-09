@@ -258,6 +258,11 @@ test('guided builder starts with plain-language use cases and keeps advanced log
  assert.match(html,/<details class="studio-advanced-builder">/);
  assert.match(html,/Start from blank/);
 });
+test('cloud saves serialize the config version required by the existing private-save table',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/function cloudStoredConfig\(cfg\)\{return \{\.\.\.cfg,version:1\};\}/);
+ assert.equal((source.match(/config:cloudStoredConfig\(cfg\)/g)||[]).length,2,'new saves and updates both use the database-compatible version');
+});
 test('guided starter calculations produce correct sample results',()=>{
  const cases=[
   ['sellingPrice - costPrice',{sellingPrice:1500,costPrice:1000},500],
