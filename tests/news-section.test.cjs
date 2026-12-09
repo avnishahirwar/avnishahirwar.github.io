@@ -204,7 +204,8 @@ test('Committed News sitemap is current and discovery references match the eligi
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   const index = fs.readFileSync(path.join(ROOT, 'sitemap-index.xml'), 'utf8');
   const hasRecentArticles = buildNewsSitemap({ root: ROOT }).entries.length > 0;
-  assert.equal(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-news.xml'), hasRecentArticles);
+  assert.ok(robots.includes('Sitemap: https://friendlycalculator.in/sitemap.xml'));
+  assert.equal(robots.includes('Sitemap: https://friendlycalculator.in/sitemap-news.xml'), false);
   assert.ok(/User-agent:\s*Googlebot-News[\s\S]*?Allow:\s*\//i.test(robots));
   assert.equal(index.includes('<loc>https://friendlycalculator.in/sitemap-news.xml</loc>'), hasRecentArticles);
 });
