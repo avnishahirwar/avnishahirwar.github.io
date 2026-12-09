@@ -13,3 +13,5 @@ This repository began tracking the database security-hardening migration on 2026
 **Important:** restore the earlier migration files before using `supabase db push` or treating this folder as a complete local migration history. Do not reset or recreate the hosted database from this partial directory.
 
 - `20261111041951_guard_customer_api_key_mutations_retry.sql` mirrors an idempotent retry recorded in hosted migration history; it intentionally reapplies the same trigger definition.
+
+- `20261209161753_custom_calculator_cloud_saves.sql` creates private, owner-scoped cloud storage for Custom Calculator Studio configurations. It is applied to the connected production Supabase project; row-level security is enabled and public (`anon`) access is revoked.
