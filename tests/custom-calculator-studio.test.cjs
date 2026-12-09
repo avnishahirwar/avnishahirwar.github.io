@@ -1,0 +1,33 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const engine=require('../assets/custom-calculator-studio.js');
+test('evaluates arithmetic with precedence and brackets',()=>{
+ assert.equal(engine.parseFormula('amount + rate * 2',{amount:10,rate:5}),20);
+ assert.equal(engine.parseFormula('(amount + rate) * 2',{amount:10,rate:5}),30);
+});
+test('supports powers, constants and approved functions',()=>{
+ assert.equal(engine.parseFormula('sqrt(area) + pow(rate, 2)',{area:9,rate:3}),12);
+ assert.equal(engine.parseFormula('PI * radius ^ 2',{radius:2}),Math.PI*4);
+ assert.equal(engine.parseFormula('max(a,b) + abs(c)',{a:2,b:5,c:-3}),8);
+});
+test('rejects arbitrary code, property access and unknown functions',()=>{
+ for(const formula of ['window.alert(1)','globalThis.x=1','amount.constructor','fetch(1)','amount;rate','Math.random()','amount[0]']) {
+  assert.throws(()=>engine.parseFormula(formula,{amount:2,rate:3}),undefined,formula);
+ }
+});
+test('rejects unknown fields, division by zero and non-finite results',()=>{
+ assert.throws(()=>engine.parseFormula('amount + missing',{amount:2}),/Unknown field/);
+ assert.throws(()=>engine.parseFormula('amount / rate',{amount:2,rate:0}),/divide by zero/);
+ assert.throws(()=>engine.parseFormula('sqrt(-1)',{}),/numeric range/);
+});
+test('validates custom calculator schema and unique field keys',()=>{
+ const cfg=engine.cleanConfig({name:'Example',formula:'amount*rate/100',fields:[{key:'amount',label:'Amount'},{key:'rate',label:'Rate'}],color:'#123abc'});
+ assert.equal(cfg.fields.length,2);assert.equal(cfg.color,'#123abc');
+ assert.throws(()=>engine.cleanConfig({formula:'x',fields:[{key:'x',label:'X'},{key:'x',label:'Duplicate'}]}),/unique/);
+ assert.throws(()=>engine.cleanConfig({formula:'x',fields:[]}),/1 to 12/);
+});
+test('share configuration round-trips Unicode names and formulas',()=>{
+ const cfg=engine.cleanConfig({name:'मेरा कैलकुलेटर',brand:'मेरी कंपनी',formula:'amount * rate / 100',fields:[{key:'amount',label:'राशि'},{key:'rate',label:'दर'}]});
+ assert.deepEqual(engine.decodeConfig(engine.encodeConfig(cfg)),cfg);
+});
