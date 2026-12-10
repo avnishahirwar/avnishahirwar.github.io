@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Saved Calculations | Friendly Calculator</title>
+<meta name="description" content="View and reopen calculator setups saved in this browser on Friendly Calculator.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://friendlycalculator.in/calculator/saved-calculations.html">
+<meta name="theme-color" content="#101c2c">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172638;font:16px/1.6 system-ui,sans-serif}.wrap{width:min(900px,94%);margin:28px auto 60px}.hero,.saved-card,.empty{background:#fff;border:1px solid #dfe5eb;border-radius:15px;padding:20px;margin:14px 0}.hero{background:linear-gradient(125deg,#101c2c,#294966);color:#fff;padding:28px}.hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.5rem)}.hero p{margin:0;color:#e1e9f0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions a,.actions button,.saved-card button{border:1px solid #d2dce5;border-radius:9px;padding:9px 13px;background:#fff;color:#172638;text-decoration:none;font:650 13px system-ui;cursor:pointer}.actions a.primary{background:#fff;color:#13283b}.saved-card h2{margin:0 0 4px;font-size:1.1rem}.meta{font-size:.82rem;color:#647487}.saved-card p{margin:8px 0}.saved-card ul{margin:8px 0;padding-left:20px;color:#4f6172;font-size:.9rem}.saved-card .result{padding:10px 12px;border-radius:8px;background:#f4f7fa}.empty{padding:26px;text-align:center;color:#617286}.empty h2{color:#172638}.status{min-height:22px;color:#536679;font-size:.9rem}.remove{color:#9a2d2d!important}@media(max-width:520px){.actions>*{flex:1 1 100%;text-align:center}}
+</style>
+<script src="/assets/fc-conversion-events.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><h1>My Saved Calculations</h1><p>Your saved calculator inputs stay in this browser. They are not uploaded or synced to another device.</p><div class="actions"><a class="primary" href="/calculator/site-directory.html">Find a calculator</a><a href="/calculator/what-we-do.html">Explore what we do</a><button id="clearSaved" type="button" hidden>Clear all saved</button></div></header>
+<p id="savedStatus" class="status" role="status" aria-live="polite"></p>
+<section id="savedCalculationsList" aria-live="polite"><div class="empty"><h2>Loading saved calculations…</h2></div></section>
+</main>
+<script src="/assets/saved-calculations.js" defer></script>
+<script src="/assets/site-shell.js?v=20261210-saved-calculations" defer></script>
+</body>
+</html>
