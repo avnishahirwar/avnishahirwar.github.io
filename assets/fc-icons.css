@@ -1,0 +1,12 @@
+/* Friendly Calculator — icon add-on (additive only, no colour/layout change) */
+.fc-ic{width:18px;height:18px;flex:0 0 auto;vertical-align:-3px;margin-right:8px;display:inline-block}
+.fc-ic-gold{color:#8a6d2f}
+.fc-ic-nav{color:#101c2c;width:17px;height:17px;margin-right:7px;opacity:.9}
+nav.fc-global-links a{display:inline-flex;align-items:center}
+.top20-all li a{display:inline-flex;align-items:center}
+.top20-all .fc-ic-label{display:inline}
+a.fc-cat{display:flex;align-items:center}
+a.fc-cat>svg{margin-right:10px}
+a.fc-cat>span{margin-left:auto;padding-left:10px}
+.quick-links a{display:inline-flex;align-items:center}
+@media (max-width:760px){.fc-ic{width:16px;height:16px;margin-right:7px}.fc-ic-nav{width:15px;height:15px}}
