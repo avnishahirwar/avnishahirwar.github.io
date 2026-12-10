@@ -183,7 +183,7 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       await admin.from("directory_listing_events").insert({
         listing_id: inserted.id, actor_user_id: user.id, event_type: "submitted",
-        metadata: { duplicate_domain_signal: Boolean(duplicate) }
+        metadata: { duplicate_domain_signal: Boolean(duplicate), submission_consent: true, consent_policy_version: "2026-12-10" }
       });
       return reply(req, { ok: true, reference: inserted.id, slug: inserted.slug, status: "pending_review",
         message: "Your listing has been submitted and is awaiting review." }, 201);
