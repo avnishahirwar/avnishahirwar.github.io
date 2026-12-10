@@ -141,8 +141,8 @@ test('production formula functions return correct numeric results for every shar
     ['profit & loss calculator', { cost: 1000, selling: 1250 }, [
       ['Profit', 250], ['Percentage on cost', 25]
     ]],
-    ['epf / pf calculator', { monthly: 1800, rate: 8.25, years: 20 }, [
-      ['Estimated contributions', 432000], ['Illustrative accumulated value', 1093788.39], ['Illustrative interest', 661788.39]
+    ['epf / pf calculator', { wages: 25000, ceiling: 25000, ceilingMode: 'Yes — apply ceiling', employeeRate: 12, employerRate: 12, epsRate: 8.33, rate: 8.25, growth: 0, balance: 50000, years: 20 }, [
+      ['Employee EPF contributions', 720000], ['Employer EPF contributions (after EPS)', 220080], ['Employer EPS pension allocation (not included in EPF balance)', 499920], ['Total employer contribution', 720000], ['Total EPF contributions', 940080], ['Existing EPF balance', 50000], ['Estimated EPF balance', 2639088.27], ['Illustrative interest earned', 1649008.27]
     ]],
     ['income tax calculator india', { grossSalary: 1275000, standardDeduction: 75000, age: 35, regime: 'New regime — Tax Year 2026–27', residency: 'Resident individual' }, [
       ['Estimated taxable salary income', 1200000], ['Tax before rebate', 60000], ['Section 87A rebate / marginal relief', 60000], ['Estimated tax including surcharge and cess', 0]
