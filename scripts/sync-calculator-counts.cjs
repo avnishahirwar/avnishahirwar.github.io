@@ -231,6 +231,9 @@ function updateDirectoryCounters(html, total, entries = publishedCalculatorEntri
   html = html.replace(/(<h1>)[^<]*(<\/h1>)/i, hindi
     ? `$1${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें$2`
     : `$1${total.toLocaleString('en-US')} catalog calculators$2`);
+  html = html.replace(/(<h1>)[^<]*(<\\/h1>)/i, hindi
+    ? `$1${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें$2`
+    : `$1What can you do with Friendly Calculator?$2`);
   const heroCopy = hindi
     ? `यह खोज योग्य निर्देशिका कैटलॉग के सभी ${total.toLocaleString('en-US')} सत्यापित कैलकुलेटर पेज शामिल करती है। इनमें ${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज${reviewHindi} हैं। नाम या विषय से खोजें।`
     : `This searchable directory includes all ${total.toLocaleString('en-US')} verified calculator pages in the catalog: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages${reviewSummary}. Search by tool name or topic.`;
