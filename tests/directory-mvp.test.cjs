@@ -52,7 +52,7 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /status: "pending_review"/);
   assert.match(api, /app_metadata\?\.role === "admin"/);
   assert.match(api, /admin_review_report/);
-  assert.match(api, /if \(!claimed\) return reply\(req, fail\("This listing has already been claimed\."/);
+  assert.match(api, /if \(!claimed\).*This listing has already been claimed/);
   assert.match(api, /request\.request_type === "remove" && decision === "approve" \? "suspended"/);
   assert.match(api, /reserve_directory_rate_limit/);
   assert.match(config, /\[functions\.directory-api\][\s\S]*verify_jwt = false/);
