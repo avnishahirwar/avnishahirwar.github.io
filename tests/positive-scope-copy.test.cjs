@@ -45,4 +45,13 @@ test('homepage FAQ describes the calculation role without a blanket advice denia
   assert.doesNotMatch(updated, /not professional advice/);
 });
 
+
+test('currency converter explains reference rates and provider margins positively', () => {
+  const old = 'These are reference rates, not rates you can trade at; banks and card networks add a margin. Not financial advice.';
+  const updated = applyPositiveCopy('calculators/currency-converter-calculator.html', '<p>' + old + '</p>');
+  assert.match(updated, /reference rates, not transaction quotes/);
+  assert.match(updated, /final rate and charges shown by your provider/);
+  assert.doesNotMatch(updated, /not financial advice/);
+});
+
 console.log('Positive scope-copy tests loaded.');
