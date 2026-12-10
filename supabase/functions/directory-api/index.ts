@@ -211,7 +211,7 @@ Deno.serve(async (req: Request) => {
       return reply(req, { ok: true, message: "Your request has been sent for review." }, 201);
     }
 
-    if (action === "admin_queue" || action === "admin_review" || action === "admin_review_request") {
+    if (action === "admin_queue" || action === "admin_review" || action === "admin_review_request" || action === "admin_review_report") {
       if (!isAdmin(user)) return reply(req, fail("Not authorized."), 403);
       if (action === "admin_queue") {
         const { data, error } = await admin.from("directory_listings").select("*")
@@ -220,7 +220,35 @@ Deno.serve(async (req: Request) => {
         const { data: requests, error: requestError } = await admin.from("directory_listing_requests")
           .select("*").eq("status", "pending_review").order("created_at", { ascending: true }).limit(100);
         if (requestError) throw requestError;
-        return reply(req, { listings: data || [], requests: requests || [] });
+        const { data: reports, error: reportError } = await admin.from("directory_listing_reports")
+          .select("*").eq("status", "open").order("created_at", { ascending: true }).limit(100);
+        if (reportError) throw reportError;
+        return reply(req, { listings: data || [], requests: requests || [], reports: reports || [] });
+      }
+      if (action === "admin_review_report") {
+        const reportId = clean(body.report_id, 36);
+        const decision = clean(body.decision, 12);
+        if (!/^[0-9a-f-]{36}$/i.test(reportId) || !["reviewed","dismissed","actioned"].includes(decision))
+          return reply(req, fail("Invalid report review."), 400);
+        const { data: report, error: reportFetchError } = await admin.from("directory_listing_reports")
+          .select("id,listing_id").eq("id", reportId).eq("status", "open").maybeSingle();
+        if (reportFetchError) throw reportFetchError;
+        if (!report) return reply(req, fail("Report is no longer open."), 409);
+        const { error: reportUpdateError } = await admin.from("directory_listing_reports").update({
+          status: decision, reviewed_at: new Date().toISOString(), reviewed_by: user.id
+        }).eq("id", reportId).eq("status", "open");
+        if (reportUpdateError) throw reportUpdateError;
+        if (decision === "actioned" && body.suspend_listing === true) {
+          const { error: listingUpdateError } = await admin.from("directory_listings").update({
+            status: "suspended", published_at: null, updated_at: new Date().toISOString()
+          }).eq("id", report.listing_id);
+          if (listingUpdateError) throw listingUpdateError;
+          await admin.from("directory_listing_events").insert({
+            listing_id: report.listing_id, actor_user_id: user.id, event_type: "suspended",
+            metadata: { source: "moderated_report", report_id: reportId, reason: clean(body.reason, 500) }
+          });
+        }
+        return reply(req, { ok: true, status: decision });
       }
       if (action === "admin_review_request") {
         const requestId = clean(body.request_id, 36);
