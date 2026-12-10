@@ -1,0 +1,35 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const page = fs.readFileSync(path.join(root, "directory/index.html"), "utf8");
+const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
+const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
+
+test("directory landing page has canonical, accessible search and separate curated technology link", () => {
+  assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
+  assert.match(page, /id="searchForm"/);
+  assert.match(page, /aria-live="polite"/);
+  assert.match(page, /href="\/technologies\/">curated Global Technology Directory/);
+  assert.match(page, /textContent\s*=\s*item\.title/);
+  assert.doesNotMatch(page, /innerHTML\s*=\s*item\./);
+});
+
+test("API only returns approved, unexpired public listings and requires verified email for submissions", () => {
+  assert.match(api, /\.eq\("status", "approved"\)/);
+  assert.match(api, /expires_at\.is\.null,expires_at\.gt\./);
+  assert.match(api, /email_confirmed_at/);
+  assert.match(api, /status: "pending_review"/);
+  assert.match(api, /app_metadata\?\.role === "admin"/);
+});
+
+test("database isolates all directory tables from browser roles", () => {
+  for (const table of ["directory_listings","directory_listing_requests","directory_listing_reports","directory_listing_events","directory_rate_limits"]) {
+    assert.match(sql, new RegExp("alter table public\\." + table + " enable row level security"));
+  }
+  assert.match(sql, /revoke all on public\.directory_listings[\s\S]*from anon, authenticated/);
+  assert.match(sql, /grant all on public\.directory_listings[\s\S]*to service_role/);
+  assert.match(sql, /grant execute on function public\.reserve_directory_rate_limit[\s\S]*to service_role/);
+});
