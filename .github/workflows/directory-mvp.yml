@@ -7,7 +7,7 @@ on:
       - "directory/**"
       - "supabase/config.toml"
       - "supabase/functions/directory-api/**"
-      - "supabase/migrations/*directory_mvp.sql"
+      - "supabase/migrations/*directory*.sql"
       - "scripts/build-site-directory.cjs"
       - "scripts/generate-physics-calculator-directory.cjs"
       - "calculator/site-directory.html"
