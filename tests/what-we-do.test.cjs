@@ -49,5 +49,21 @@ assert.doesNotMatch(conversionScript, /getFieldValue|email_address|phone_number/
 assert.ok(contactHtml.indexOf('fc-conversion-events.js') < contactHtml.indexOf('hsforms.net/forms/embed'),
   'The HubSpot success listener loads before the embedded form script.');
 
+
+const whyPage = fs.readFileSync(path.join(root, 'calculator/why-friendly-calculator.html'), 'utf8');
+assert.match(whyPage, /<title>Why Choose Friendly Calculator\? \| Free Online Tools<\/title>/);
+assert.match(whyPage, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculator\/why-friendly-calculator\.html">/);
+assert.match(whyPage, /"@type":"FAQPage"/);
+assert.match(whyPage, /Capability comparison: what users need and what we provide/);
+assert.match(whyPage, /How we aim to stay ahead/);
+assert.doesNotMatch(whyPage, /world'?s #1|world-class|top calculator website|most popular calculator website|trusted by \d+/i,
+  'The page must not make unsupported ranking or trust claims.');
+const whyLinks = [...whyPage.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
+assert.ok(whyLinks.every(url => url.startsWith('/') || url.startsWith('#')),
+  'The Why Friendly Calculator page keeps calculator discovery and next steps on-site.');
+assert.ok(whyLinks.includes('/calculator/what-we-do.html'));
+assert.ok(whyLinks.includes('/custom-calculator/'));
+assert.ok(whyLinks.includes('/calculator/business.html'));
+
 console.log('What We Do page and conversion tracking tests passed: ' + total.toLocaleString('en-US') +
   ' published calculator links, canonical metadata, internal routes, ItemList schema and privacy-safe lead events.');
