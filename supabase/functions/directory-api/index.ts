@@ -236,84 +236,46 @@ Deno.serve(async (req: Request) => {
         const decision = clean(body.decision, 12);
         if (!/^[0-9a-f-]{36}$/i.test(reportId) || !["reviewed","dismissed","actioned"].includes(decision))
           return reply(req, fail("Invalid report review."), 400);
-        const { data: report, error: reportFetchError } = await admin.from("directory_listing_reports")
-          .select("id,listing_id").eq("id", reportId).eq("status", "open").maybeSingle();
-        if (reportFetchError) throw reportFetchError;
-        if (!report) return reply(req, fail("Report is no longer open."), 409);
-        const { error: reportUpdateError } = await admin.from("directory_listing_reports").update({
-          status: decision, reviewed_at: new Date().toISOString(), reviewed_by: user.id
-        }).eq("id", reportId).eq("status", "open");
-        if (reportUpdateError) throw reportUpdateError;
-        if (decision === "actioned" && body.suspend_listing === true) {
-          const { error: listingUpdateError } = await admin.from("directory_listings").update({
-            status: "suspended", published_at: null, updated_at: new Date().toISOString()
-          }).eq("id", report.listing_id);
-          if (listingUpdateError) throw listingUpdateError;
-          await admin.from("directory_listing_events").insert({
-            listing_id: report.listing_id, actor_user_id: user.id, event_type: "suspended",
-            metadata: { source: "moderated_report", report_id: reportId, reason: clean(body.reason, 500) }
-          });
+        const { data, error } = await admin.rpc("directory_review_report", {
+          p_report_id: reportId, p_decision: decision,
+          p_suspend_listing: body.suspend_listing === true,
+          p_actor: user.id, p_reason: clean(body.reason, 500)
+        });
+        if (error) {
+          if (error.code === "P0002") return reply(req, fail("Report is no longer open."), 409);
+          throw error;
         }
-        return reply(req, { ok: true, status: decision });
+        return reply(req, { ok: true, status: data });
       }
       if (action === "admin_review_request") {
         const requestId = clean(body.request_id, 36);
         const decision = clean(body.decision, 12);
         if (!/^[0-9a-f-]{36}$/i.test(requestId) || !["approve","reject"].includes(decision))
           return reply(req, fail("Invalid request review."), 400);
-        const { data: request, error: requestError } = await admin.from("directory_listing_requests")
-          .select("id,listing_id,requester_user_id,request_type,proposed_changes")
-          .eq("id", requestId).eq("status", "pending_review").maybeSingle();
-        if (requestError) throw requestError;
-        if (!request) return reply(req, fail("Request is no longer pending."), 409);
-        const nextStatus = decision === "approve" ? "approved" : "rejected";
-        if (decision === "approve" && request.request_type === "claim") {
-          const { data: claimed, error } = await admin.from("directory_listings").update({
-            owner_user_id: request.requester_user_id, updated_at: new Date().toISOString()
-          }).eq("id", request.listing_id).is("owner_user_id", null).select("id").maybeSingle();
-          if (error) throw error;
-          if (!claimed) return reply(req, fail("This listing has already been claimed. Refresh the queue."), 409);
-        } else if (decision === "approve" && request.request_type === "remove") {
-          const { error } = await admin.from("directory_listings").update({
-            status: "suspended", updated_at: new Date().toISOString()
-          }).eq("id", request.listing_id);
-          if (error) throw error;
-        } else if (decision === "approve" && request.request_type === "edit") {
-          const validation = validateOwnerEditChanges(request.proposed_changes);
-          if (!validation.ok) return reply(req, fail("The proposed edit is invalid and was not applied."), 400);
-          const { error } = await admin.from("directory_listings")
-            .update({ ...validation.patch, updated_at: new Date().toISOString() })
-            .eq("id", request.listing_id);
-          if (error) throw error;
-        }
-        const { error: updateError } = await admin.from("directory_listing_requests").update({
-          status: nextStatus, reviewed_at: new Date().toISOString(), reviewed_by: user.id
-        }).eq("id", requestId).eq("status", "pending_review");
-        if (updateError) throw updateError;
-        await admin.from("directory_listing_events").insert({
-          listing_id: request.listing_id, actor_user_id: user.id,
-          event_type: request.request_type === "claim" && decision === "approve" ? "owner_assigned" :
-            request.request_type === "remove" && decision === "approve" ? "suspended" :
-            request.request_type === "edit" ? "edit_requested" :
-            request.request_type === "claim" ? "claim_requested" : "remove_requested",
-          metadata: { request_type: request.request_type, decision, reason: clean(body.reason, 500) }
+        const { data, error } = await admin.rpc("directory_review_owner_request", {
+          p_request_id: requestId, p_decision: decision, p_actor: user.id,
+          p_reason: clean(body.reason, 500)
         });
-        return reply(req, { ok: true, status: nextStatus });
+        if (error) {
+          if (error.code === "P0002" || error.code === "40001") return reply(req, fail(error.message), 409);
+          if (error.code === "22023") return reply(req, fail("The owner request contains invalid changes."), 400);
+          throw error;
+        }
+        return reply(req, { ok: true, status: data });
       }
       const listingId = clean(body.listing_id, 36);
       const status = clean(body.status, 20);
       if (!/^[0-9a-f-]{36}$/i.test(listingId) || !["approved","rejected","suspended"].includes(status))
         return reply(req, fail("Invalid moderation action."), 400);
-      const { data: listing, error } = await admin.from("directory_listings").update({
-        status, published_at: status === "approved" ? new Date().toISOString() : null, updated_at: new Date().toISOString()
-      }).eq("id", listingId).eq("status", "pending_review").select("id").maybeSingle();
-      if (error) throw error;
-      if (!listing) return reply(req, fail("Listing is no longer pending review."), 409);
-      await admin.from("directory_listing_events").insert({
-        listing_id: listingId, actor_user_id: user.id, event_type: status,
-        metadata: { reason: clean(body.reason, 500) }
+      const { data, error } = await admin.rpc("directory_moderate_listing", {
+        p_listing_id: listingId, p_status: status, p_actor: user.id, p_reason: clean(body.reason, 500)
       });
-      return reply(req, { ok: true, status });
+      if (error) {
+        if (error.code === "P0002") return reply(req, fail("Listing is no longer pending review."), 409);
+        if (error.code === "22023") return reply(req, fail("Invalid moderation action."), 400);
+        throw error;
+      }
+      return reply(req, { ok: true, status: data });
     }
     return reply(req, fail("Unsupported action."), 400);
   } catch (error) {
