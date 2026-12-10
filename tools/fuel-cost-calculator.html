@@ -23,7 +23,13 @@
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
- <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script></head>
+ <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is fuel cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Litres used = distance ÷ mileage; cost = litres × price per litre. Example: 300 km at 15 km/l and ₹105/l costs ₹2,100."}},
+{"@type":"Question","name":"How do I measure my real mileage?","acceptedAnswer":{"@type":"Answer","text":"Fill the tank, note the odometer, and at the next fill-up divide distance by litres refilled; average 2-3 trials."}},
+{"@type":"Question","name":"Does AC and traffic affect mileage?","acceptedAnswer":{"@type":"Answer","text":"Yes — heavy traffic can reduce mileage 20-40% and AC adds about 5-10%."}}]}
+</script>
+</head>
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="/">Friendly<span>Calculator</span>.in</a>
@@ -38,6 +44,18 @@
 <p class="lede" data-hi="दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।" data-en="Distance, mileage and fuel price to trip cost with per-person split.">दूरी, माइलेज और पेट्रोल दर से यात्रा खर्च — कई लोगों में बँटाने की सुविधा सहित।</p>
 <div class="field"><label for="d">दूरी (किमी, एक तरफ़ा)</label><input id="d" type="number" value="120" min="0" step="any" placeholder=""></div><div class="field"><label for="m">माइलेज (किमी/लीटर)</label><input id="m" type="number" value="18" min="0" step="any" placeholder=""></div><div class="field"><label for="p">ईंधन दर (₹/लीटर)</label><input id="p" type="number" value="105" min="0" step="any" placeholder=""></div><div class="field"><label for="pp">यात्रियों की संख्या</label><input id="pp" type="number" value="1" min="1" step="any" placeholder=""></div><div class="field"><label for="rt">रास्ता</label><select id="rt"><option value="2">वापसी सहित (×2)</option><option value="1">एक तरफ़ा</option></select></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
 <p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+
+<section class="fc-faq" style="max-width:820px;margin:28px auto;padding:0 16px;font-family:Arial,Helvetica,sans-serif">
+  <h2 data-hi="फ्यूल खर्च के अक्सर पूछे सवाल" data-en="FAQ about fuel cost">फ्यूल खर्च के अक्सर पूछे सवाल</h2>
+  <details open><summary data-hi="खर्च कैसे निकालें: दूरी ÷ mileage × दर?" data-en="How is fuel cost calculated?">खर्च कैसे निकालें: दूरी ÷ mileage × दर?</summary>
+    <p data-hi="लगे लीटर = दूरी (किमी) ÷ mileage (किमी/लीटर); खर्च = लीटर × प्रति-लीटर दर। उदाहरण: 300 किमी, 15 किमी/लीटर, ₹105/लीटर = 20 लीटर = ₹2,100।" data-en="Litres used = distance (km) ÷ mileage (km/l); cost = litres × price per litre. Example: 300 km at 15 km/l and ₹105/l = 20 litres = ₹2,100.">लगे लीटर = दूरी (किमी) ÷ mileage (किमी/लीटर); खर्च = लीटर × प्रति-लीटर दर। उदाहरण: 300 किमी, 15 किमी/लीटर, ₹105/लीटर = 20 लीटर = ₹2,100।</p></details>
+  <details><summary data-hi="मेरी bike/car का असली mileage कैसे मापें?" data-en="How do I measure my real mileage?">मेरी bike/car का असली mileage कैसे मापें?</summary>
+    <p data-hi="टंकी full करें, odometer नोट करें। अगली बार full करते समय लगे लीटर और चली दूरी देखें। mileage = दूरी ÷ लीटर। 2-3 बार दोहराकर औसत लें — यही सबसे सही तरीका है।" data-en="Fill the tank, note the odometer. At the next fill-up, divide distance travelled by litres refilled. Repeat 2-3 times and average — this is the most accurate method.">टंकी full करें, odometer नोट करें। अगली बार full करते समय लगे लीटर और चली दूरी देखें। mileage = दूरी ÷ लीटर। 2-3 बार दोहराकर औसत लें — यही सबसे सही तरीका है।</p></details>
+  <details><summary data-hi="आवागमन (commute) का मासिक खर्च?" data-en="What is my monthly commute cost?">आवागमन (commute) का मासिक खर्च?</summary>
+    <p data-hi="एक तरफ की दूरी × 2 × काम के दिन × (दर ÷ mileage)। उदाहरण: 20 किमी एक तरफ, 22 दिन, 15 किमी/लीटर, ₹105 = ₹6,160/माह। ऊपर दूरी में पूरा मासिक किमी डालकर निकालें।" data-en="One-way distance × 2 × working days × (price ÷ mileage). Example: 20 km one-way, 22 days, 15 km/l, ₹105 → ₹6,160/month. Enter total monthly km above.">एक तरफ की दूरी × 2 × काम के दिन × (दर ÷ mileage)। उदाहरण: 20 किमी एक तरफ, 22 दिन, 15 किमी/लीटर, ₹105 = ₹6,160/माह। ऊपर दूरी में पूरा मासिक किमी डालकर निकालें।</p></details>
+  <details><summary data-hi="AC और ट्रैफिक का असर कितना?" data-en="Does AC and traffic affect mileage?">AC और ट्रैफिक का असर कितना?</summary>
+    <p data-hi="हाँ — भारी ट्रैफिक में mileage 20-40% तक गिर सकती है; AC लगभग 5-10% खर्च बढ़ाता है। हाईवे वाली दूरी के लिए अलग mileage, शहर के लिए अलग डालें।" data-en="Yes — stop-and-go traffic can cut mileage 20-40%; AC adds roughly 5-10%. Use a separate mileage figure for highway vs city trips.">हाँ — भारी ट्रैफिक में mileage 20-40% तक गिर सकती है; AC लगभग 5-10% खर्च बढ़ाता है। हाईवे वाली दूरी के लिए अलग mileage, शहर के लिए अलग डालें।</p></details>
+</section>
 </main>
 <footer class="site"><div class="wrap">
   &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
