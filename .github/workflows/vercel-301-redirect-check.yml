@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  verify-redirect:
-    name: Verify permanent redirect and URL preservation
+  http-contract:
+    name: Verify exact HTTP 301 and URL preservation
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -20,24 +20,96 @@ jobs:
           expected_location='https://friendlycalculator.in/__redirect-check__/nested?verify=friendly-calculator-301'
           headers="$(mktemp)"
           trap 'rm -f "$headers"' EXIT
-
           status="$(curl --silent --show-error --max-redirs 0 --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$source_url")"
           location="$(awk 'tolower($1) == "location:" { sub(/\r$/, "", $2); print $2 }' "$headers" | tail -n 1)"
-
           echo "HTTP status: $status"
-          echo "Location: ${location:-<missing>}"
-
+          echo "Location: \${location:-<missing>}"
           if [[ "$status" != "301" ]]; then
             echo "::error::Expected HTTP 301 but received $status."
             cat "$headers"
             exit 1
           fi
-
           if [[ "$location" != "$expected_location" ]]; then
             echo "::error::Redirect destination did not preserve the requested path and query."
             echo "Expected: $expected_location"
-            echo "Received: ${location:-<missing>}"
+            echo "Received: \${location:-<missing>}"
             exit 1
           fi
-
           echo "PASS: the Vercel alias returns HTTP 301 and preserves the path and query."
+
+  playwright-browsers:
+    name: "Playwright \${{ matrix.browser }} redirect navigation"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps "\${{ matrix.browser }}"
+      - name: Verify browser follows 301 to the exact target URL
+        env:
+          FC_BROWSER: \${{ matrix.browser }}
+        run: |
+          node <<'NODE'
+          const { chromium, firefox, webkit } = require('playwright');
+          (async () => {
+            const browserType = { chromium, firefox, webkit }[process.env.FC_BROWSER];
+            const browser = await browserType.launch({ headless: true });
+            try {
+              const page = await browser.newPage();
+              const source = 'https://avnishahirwar.vercel.app/__redirect-check__/nested?verify=friendly-calculator-301';
+              const expected = 'https://friendlycalculator.in/__redirect-check__/nested?verify=friendly-calculator-301';
+              let sourceRedirectStatus = null;
+              page.on('response', response => {
+                if (response.url() === source) sourceRedirectStatus = response.status();
+              });
+              await page.goto(source, { waitUntil: 'domcontentloaded', timeout: 30000 });
+              if (sourceRedirectStatus !== 301) throw new Error('Expected source HTTP 301, got ' + sourceRedirectStatus);
+              if (page.url() !== expected) throw new Error('Unexpected final URL: ' + page.url());
+              console.log('PASS: ' + process.env.FC_BROWSER + ' observed HTTP 301 and reached ' + page.url());
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+  native-safari:
+    name: Native Safari redirect navigation
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Selenium WebDriver
+        run: npm install --no-save selenium-webdriver
+      - name: Enable Safari WebDriver
+        run: sudo safaridriver --enable
+      - name: Verify native Safari reaches the exact destination
+        run: |
+          node <<'NODE'
+          const { Builder } = require('selenium-webdriver');
+          const safari = require('selenium-webdriver/safari');
+          (async () => {
+            const driver = await new Builder().forBrowser('safari').setSafariOptions(new safari.Options()).build();
+            try {
+              const expected = 'https://friendlycalculator.in/__redirect-check__/nested?verify=friendly-calculator-301';
+              await driver.get('https://avnishahirwar.vercel.app/__redirect-check__/nested?verify=friendly-calculator-301');
+              await driver.wait(async () => (await driver.getCurrentUrl()) === expected, 15000);
+              const actual = await driver.getCurrentUrl();
+              if (actual !== expected) throw new Error('Unexpected final URL: ' + actual);
+              console.log('PASS: native Safari reached ' + actual);
+            } finally {
+              await driver.quit();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
