@@ -222,7 +222,7 @@ function build() {
       : '';
     return '<section class="section calculator-category" id="' + esc(category.id) + '" style="--fc-directory-section-size:' + desktopSize + 'px;--fc-directory-section-size-mobile:' + mobileSize + 'px"><div class="section-head"><div><h2>' + esc(category.title) + '</h2><p>' + esc(cleanDescription) + ' <strong>' + count.toLocaleString('en-US') + (count === 1 ? ' tool' : ' tools') + '</strong>' + reviewNote + '</p></div></div><div class="grid">' + cards + '</div></section>';
   });
-  const quickLinks = categories.map(category => {
+  const quickLinks = '<a class="quick" href="/directory/"><strong>Business &amp; Services Directory</strong><span>Discover providers and submit a listing for review</span></a>' + categories.map(category => {
     const count = category.urls.length + category.reviewUrls.length;
     return '<a class="quick" href="#' + esc(category.id) + '"><strong>' + esc(category.title) + '</strong><span>' + count.toLocaleString('en-US') + (count === 1 ? ' calculator' : ' calculators') + '</span></a>';
   }).join('\n');
