@@ -121,7 +121,7 @@ const navigate = async url => {
     assert.equal(palette.crop,true,'Logo crop and shape controls are available');
     assert.equal(palette.size,true,'Logo size controls are available');
     assert.equal(palette.position,true,'Logo position controls are available');
-    assert.equal(palette.radius,true,'Logo corner radius controls are available');
+    assert.equal(palette.radius,false,'Logo corner radius is not a separate control; border width and shape remain configurable');
 
     await evaluate('document.getElementById("mode-new").click()');
     const guidedStart=await evaluate(`(() => ({
