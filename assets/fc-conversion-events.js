@@ -28,6 +28,10 @@
     else if(/^mailto:/i.test(href))
       track('contact_click',{contact_method:'email'});
   });
+  window.addEventListener('fc_calculation_saved',function(){track('save_calculation',{calculator_title:document.title.slice(0,120)});});
+  window.addEventListener('fc_calculation_restored',function(){track('restore_calculation',{calculator_title:document.title.slice(0,120)});});
+  window.addEventListener('fc_calculation_shared',function(){track('share_calculation',{calculator_title:document.title.slice(0,120)});});
+  window.addEventListener('fc_calculation_printed',function(){track('print_calculation',{calculator_title:document.title.slice(0,120)});});
   window.addEventListener('hs-form-event:on-submission:success',function(event){
     var detail=event&&event.detail?event.detail:{};
     if(detail.formId&&detail.formId!==BUSINESS_FORM_ID)return;
