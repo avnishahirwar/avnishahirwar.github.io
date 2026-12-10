@@ -53,4 +53,5 @@ test("database isolates all directory tables from browser roles", () => {
   assert.match(sql, /revoke all on public\.directory_listings[\s\S]*from anon, authenticated/);
   assert.match(sql, /grant all on public\.directory_listings[\s\S]*to service_role/);
   assert.match(sql, /grant execute on function public\.reserve_directory_rate_limit[\s\S]*to service_role/);
+  assert.match(sql, /grant usage, select on sequence public\.directory_listing_events_id_seq to service_role/);
 });
