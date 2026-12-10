@@ -2,6 +2,10 @@ name: Free Vercel 301 redirect verification
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vercel-301-redirect-check.yml"
 
 permissions:
   contents: read
