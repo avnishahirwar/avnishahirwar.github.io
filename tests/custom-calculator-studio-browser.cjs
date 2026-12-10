@@ -105,13 +105,100 @@ const navigate = async url => {
     const palette = await evaluate(`(() => ({
       swatches:document.querySelectorAll('#studio-color-swatches .studio-color-swatch').length,
       themes:document.querySelectorAll('#studio-theme-presets .studio-theme-chip').length,
+      logoUrl:!!document.getElementById('logo-url'),
       camera:!!document.getElementById('logo-file-camera'),
-      gallery:!!document.getElementById('logo-file-gallery')
+      gallery:!!document.getElementById('logo-file-gallery'),
+      crop:!!document.getElementById('logo-shape'),
+      size:!!document.getElementById('logo-size'),
+      position:!!document.getElementById('logo-position'),
+      radius:!!document.getElementById('logo-border-radius')
     }))()`);
     assert.equal(palette.swatches,64,'All 64 named colour swatches render');
     assert.equal(palette.themes,10,'All 10 coordinated themes render');
+    assert.equal(palette.logoUrl,true,'The simple optional logo URL remains available');
     assert.equal(palette.camera,true,'Camera logo upload is available');
     assert.equal(palette.gallery,true,'Gallery logo upload is available');
+    assert.equal(palette.crop,true,'Logo crop and shape controls are available');
+    assert.equal(palette.size,true,'Logo size controls are available');
+    assert.equal(palette.position,true,'Logo position controls are available');
+    assert.equal(palette.radius,false,'Logo corner radius is not a separate control; border width and shape remain configurable');
+
+    await evaluate('document.getElementById("mode-new").click()');
+    const guidedStart=await evaluate(`(() => ({
+      heading:document.getElementById('new-calculator-heading')?.textContent.trim(),
+      cards:document.querySelectorAll('#guided-template-grid [data-template]').length,
+      advancedOpen:document.querySelector('.studio-advanced-builder')?.open
+    }))()`);
+    assert.match(guidedStart.heading,/What do you want to calculate/);
+    assert.equal(guidedStart.cards,8,'Eight clear calculator starting points are available');
+    assert.equal(guidedStart.advancedOpen,false,'Technical builder starts collapsed');
+    await evaluate('document.querySelector("#guided-template-grid [data-template=\\"gst\\"]").click()');
+    const guidedEdit=await evaluate(`(() => ({
+      selected:document.documentElement.dataset.guidedTemplateSelected||'',
+      panelHidden:document.getElementById('guided-edit-panel')?.hidden,
+      gridHidden:document.getElementById('guided-template-grid')?.hidden,
+      status:document.getElementById('new-calculator-status')?.textContent,
+      title:document.getElementById('guided-selected-title')?.textContent,
+      questions:document.querySelectorAll('#guided-fields input').length,
+      canPreview:!document.getElementById('create-from-template').disabled,
+      advancedOpen:document.querySelector('.studio-advanced-builder')?.open
+    }))()`);
+    assert.equal(guidedEdit.selected,'gst','The GST choice click handler runs');
+    assert.equal(guidedEdit.panelHidden,false,'The guided question editor opens');
+    assert.equal(guidedEdit.gridHidden,true,'The template grid collapses after selection');
+    assert.equal(guidedEdit.status,'Ready. Rename the questions if needed, then open the live preview.',guidedEdit.status);
+    assert.equal(guidedEdit.title,'GST amount');
+    assert.equal(guidedEdit.questions,2,'GST starter exposes two plain-language questions');
+    assert.equal(guidedEdit.canPreview,true,'Guided starter can be previewed without manual formula steps');
+    assert.equal(guidedEdit.advancedOpen,false,'Advanced logic remains hidden for a guided starter');
+    await evaluate('document.getElementById("create-from-template").click()');
+    const guidedPreview=await evaluate(`(() => ({
+      mode:document.getElementById('calculator-mode').value,
+      fields:document.querySelectorAll('#calculator-preview .preview-input').length,
+      heading:document.querySelector('#calculator-preview .calculator-preview h3')?.textContent
+    }))()`);
+    assert.equal(guidedPreview.mode,'custom','Guided starter creates a custom calculator');
+    assert.equal(guidedPreview.fields,2,'Live preview shows the two configured questions');
+    assert.equal(guidedPreview.heading,'GST Calculator','Live preview reflects the selected starter');
+    const gstResult=await evaluate(`(() => {
+      const inputs=[...document.querySelectorAll('#calculator-preview .preview-input input')];
+      inputs[0].value='1000';inputs[1].value='18';
+      document.querySelector('#calculator-preview form').requestSubmit();
+      return document.querySelector('#calculator-preview .preview-result strong')?.textContent||'';
+    })()`);
+    assert.equal(Number(gstResult.replace(/[^0-9.-]/g,'')),180,'GST 18% of 1000 calculates as 180');
+    await evaluate('document.getElementById("guided-back").click()');
+    await evaluate('document.querySelector("#guided-template-grid [data-template=\\\"discount\\\"]").click()');
+    await evaluate('document.getElementById("create-from-template").click()');
+    const discountResult=await evaluate(`(() => {
+      const inputs=[...document.querySelectorAll('#calculator-preview .preview-input input')];
+      inputs[0].value='2000';inputs[1].value='10';
+      document.querySelector('#calculator-preview form').requestSubmit();
+      return document.querySelector('#calculator-preview .preview-result strong')?.textContent||'';
+    })()`);
+    assert.equal(Number(discountResult.replace(/[^0-9.-]/g,'')),1800,'10% discount on 2000 calculates as 1800');
+    await evaluate('document.getElementById("guided-back").click()');
+    await evaluate('document.querySelector("#guided-template-grid [data-template=\\\"blank\\\"]").click()');
+    const blankStart=await evaluate(`(() => ({
+      fields:document.querySelectorAll('#builder-fields .studio-builder-card').length,
+      steps:document.querySelectorAll('#builder-steps .studio-builder-card').length,
+      advancedOpen:document.querySelector('.studio-advanced-builder')?.open,
+      name:document.getElementById('new-calculator-name')?.value
+    }))()`);
+    assert.equal(blankStart.fields,0,'Start from blank clears previously selected starter fields');
+    assert.equal(blankStart.steps,0,'Start from blank clears previously selected calculation steps');
+    assert.equal(blankStart.advancedOpen,true,'The visual builder opens for a blank calculator');
+    assert.equal(blankStart.name,'My Calculator','Blank calculator starts with a neutral name');
+    await evaluate('document.getElementById("add-builder-field").click()');
+    await evaluate('document.getElementById("add-builder-step").click()');
+    await evaluate('document.getElementById("create-from-template").click()');
+    const blankPreview=await evaluate(`(() => ({
+      fields:document.querySelectorAll('#calculator-preview .preview-input').length,
+      heading:document.querySelector('#calculator-preview .calculator-preview h3')?.textContent
+    }))()`);
+    assert.equal(blankPreview.fields,1,'Blank builder creates a calculator from a new input');
+    assert.equal(blankPreview.heading,'My Calculator','Blank builder preview uses the new calculator name');
+    await navigate(new URL('/custom-calculator/', ORIGIN).href);
 
     await evaluate('document.getElementById("catalog-load").click()');
     await waitFor(() => evaluate('document.getElementById("catalog-status")?.textContent.includes("Loaded")'), 'published calculator catalogue', 20000);

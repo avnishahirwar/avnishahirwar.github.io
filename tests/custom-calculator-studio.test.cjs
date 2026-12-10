@@ -196,9 +196,9 @@ test('rejects unsafe SVG script and external resource references',()=>{
  assert.doesNotMatch(safe,/https:\/\/evil\.example/);
  assert.doesNotMatch(safe,/<image/i);
 });
-test('builder offers logo camera/gallery, editing controls and 50 language options',()=>{
+test('builder supports camera/gallery logo selection, editing controls and 50 language options',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
- for(const id of ['logo-file-camera','logo-file-gallery','logo-shape','logo-size','logo-position','logo-transparent','logo-border-style','logo-border-color','logo-border-width','logo-border-radius','calculator-border-style','calculator-border-color','calculator-border-width','calculator-border-radius','reset-logo','calculator-language','calculator-currency']) assert.match(html,new RegExp('id="'+id+'"'));
+ for(const id of ['logo-url','logo-file-camera','logo-file-gallery','logo-shape','logo-size','logo-position','logo-transparent','logo-border-style','logo-border-color','logo-border-width','reset-logo','calculator-border-style','calculator-border-color','calculator-border-width','calculator-border-radius','reset-appearance','calculator-language','calculator-currency']) assert.match(html,new RegExp('id="'+id+'"'));
  assert.match(html,/image\/svg\+xml/);assert.match(html,/capture="environment"/);
  assert.equal((html.match(/<option value="(?:en|zh|hi|es|ar|fr|bn|pt|id|ur|ru|de|ja|pcm|arz|mr|vi|te|sw|ha|tr|pa|fil|ta|yue|wuu|fa|ko|am|th|jv|it|gu|kn|yo|bho|nl|pl|ml|or|ne|si|uk|uz|ps|so|he|my|ro|sd)">/g)||[]).length,50);
 });
@@ -248,4 +248,29 @@ test('visual builder supports text and date inputs for IF/ELSE decisions',()=>{
  const ranged=engine.cleanConfig({mode:'custom',fields:[{key:'age',label:'Age',type:'number',min:'18',max:'65'}],logic:[{key:'valid',label:'Valid age',left:'field:age',operator:'IF_GTE',right:'number:18',thenValue:'number:1',elseValue:'number:0'}]});
  assert.equal(ranged.fields[0].min,'18');assert.equal(ranged.fields[0].max,'65');
  assert.throws(()=>engine.cleanConfig({mode:'custom',fields:[{key:'age',label:'Age',type:'number',min:'70',max:'18'}],logic:[{key:'v',label:'V',left:'field:age',operator:'+',right:'number:1'}]}),/Minimum value cannot exceed maximum/);
+});
+
+test('guided builder starts with plain-language use cases and keeps advanced logic collapsed',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ for(const key of ['profit','gst','discount','quotation','marks','emi','area','blank']) assert.match(html,new RegExp('data-template="'+key+'"'));
+ assert.match(html,/What do you want to calculate\?/);
+ assert.match(html,/What should people enter\?/);
+ assert.match(html,/<details class="studio-advanced-builder">/);
+ assert.match(html,/Start from blank/);
+});
+test('cloud saves serialize the config version required by the existing private-save table',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/function cloudStoredConfig\(cfg\)\{return \{\.\.\.cfg,version:1\};\}/);
+ assert.equal((source.match(/config:cloudStoredConfig\(cfg\)/g)||[]).length,2,'new saves and updates both use the database-compatible version');
+});
+test('guided starter calculations produce correct sample results',()=>{
+ const cases=[
+  ['sellingPrice - costPrice',{sellingPrice:1500,costPrice:1000},500],
+  ['amount * rate / 100',{amount:1000,rate:18},180],
+  ['price * (1 - discount / 100)',{price:2000,discount:10},1800],
+  ['quantity * unitPrice + extra',{quantity:3,unitPrice:250,extra:100},850],
+  ['obtained / total * 100',{obtained:45,total:50},90],
+  ['length * width',{length:8,width:5},40]
+ ];
+ for(const [formula,values,expected] of cases) assert.equal(engine.parseFormula(formula,values),expected,formula);
 });
