@@ -24,7 +24,7 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(physicsGenerator, /fc-cmp\.js/);
   assert.match(siteDirectory, /fc-cmp\.js/);
   assert.match(physicsDirectory, /fc-cmp\.js/);
-  assert.match(page, /textContent\s*=\s*item\.title/);
+  assert.match(page, /node\.textContent\s*=\s*value/);
   assert.doesNotMatch(page, /innerHTML\s*=\s*item\./);
 });
 
