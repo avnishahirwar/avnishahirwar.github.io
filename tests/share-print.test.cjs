@@ -7,6 +7,8 @@ const root = path.resolve(__dirname, '..');
 const share = fs.readFileSync(path.join(root, 'assets/share-print.js'), 'utf8');
 const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
 const events = fs.readFileSync(path.join(root, 'assets/fc-conversion-events.js'), 'utf8');
+const savedPage = fs.readFileSync(path.join(root, 'calculator/saved-calculations.html'), 'utf8');
+const savedScript = fs.readFileSync(path.join(root, 'assets/saved-calculations.js'), 'utf8');
 
 test('calculator pages receive save, restore, share and print actions', () => {
   assert.match(share, /Save calculation/);
@@ -34,6 +36,11 @@ test('saved calculations remain local and contact fields are excluded from share
 test('shared site shell loads calculator save and share controls once', () => {
   assert.match(shell, /assets\/share-print\.js/);
   assert.match(shell, /script\[src="\/assets\/share-print\.js"\]/);
+  assert.match(savedPage, /<meta name="robots" content="noindex,follow">/);
+  assert.match(savedPage, /Your saved calculator inputs stay in this browser/);
+  assert.match(savedScript, /fc_saved_calculations_v1/);
+  assert.match(savedScript, /Open calculator/);
+  assert.match(savedScript, /Clear all saved/);
   for (const eventName of ['save_calculation','restore_calculation','share_calculation','print_calculation']) {
     assert.ok(events.includes("track('" + eventName + "'"), 'Missing analytics event: ' + eventName);
   }
