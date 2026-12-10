@@ -58,6 +58,13 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /rpc\("directory_review_owner_request"/);
   assert.ok(atomicSql.includes("r.request_type = 'remove'"));
   assert.match(api, /reserve_directory_rate_limit/);
+  assert.match(api, /rpc\("directory_create_report"/);
+  assert.match(api, /rpc\("directory_create_submission"/);
+  assert.match(api, /rpc\("directory_create_owner_request"/);
+  assert.doesNotMatch(api, /x-real-ip/i);
+  assert.match(atomicSql, /directory_create_submission/);
+  assert.match(atomicSql, /directory_create_report/);
+  assert.match(atomicSql, /directory_create_owner_request/);
   assert.match(config, /\[functions\.directory-api\][\s\S]*verify_jwt = false/);
   assert.match(denoConfig, /"nodeModulesDir"\s*:\s*"auto"/);
 });
