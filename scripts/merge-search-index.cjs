@@ -25,6 +25,7 @@ const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean
 const missingPages = [];
 let added = 0;
 let duplicateEntries = 0;
+let skippedNonIndexable = 0;
 
 for (const entry of additions) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
@@ -46,6 +47,17 @@ for (const entry of additions) {
     continue;
   }
 
+  const html = fs.readFileSync(page, 'utf8');
+  const robotsTag = html.match(/<meta[^>]+name="robots"[^>]*>/i);
+  const canonicalTag = html.match(/<link[^>]+rel="canonical"[^>]*>/i);
+  const canonical = canonicalTag && canonicalTag[0].match(/href="([^"]+)"/i);
+  const expectedCanonical = 'https://friendlycalculator.in' + entry.url;
+  if ((robotsTag && /noindex/i.test(robotsTag[0])) ||
+      (canonical && canonical[1] !== expectedCanonical)) {
+    skippedNonIndexable += 1;
+    continue;
+  }
+
   index.push({
     name: entry.name.trim(),
     url: entry.url,
@@ -64,7 +76,7 @@ if (missingPages.length) {
 console.log(
   'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
   ' entries (added ' + added + ', already indexed ' + duplicateEntries +
-  ', missing page ' + missingPages.length + ')'
+  ', non-indexable skipped ' + skippedNonIndexable + ', missing page ' + missingPages.length + ')'
 );
 
 if (CHECK) {
