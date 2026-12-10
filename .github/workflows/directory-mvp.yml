@@ -48,5 +48,7 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Run Directory validation behavior tests
+        run: deno test --config supabase/functions/directory-api/deno.json supabase/functions/directory-api/validation_test.ts
       - name: Type-check the Directory Edge Function
         run: deno check --config supabase/functions/directory-api/deno.json supabase/functions/directory-api/index.ts
