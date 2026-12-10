@@ -51,6 +51,8 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /\.eq\("status", "approved"\)/);
   assert.match(api, /expires_at\.is\.null,expires_at\.gt\./);
   assert.match(api, /email_confirmed_at/);
+  assert.match(api, /action === "report"[\s\S]*?authenticate\(req, admin\)[\s\S]*?directory_create_report/);
+  assert.match(page, /session\?\.user[\s\S]*?email_confirmed_at[\s\S]*?before reporting a listing/);
   assert.match(api, /body\.consent !== true/);
   assert.match(intakeSql, /submission_consent\x27,true/);
   assert.match(intakeSql, /pending_review/);
