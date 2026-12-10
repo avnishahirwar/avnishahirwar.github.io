@@ -13,6 +13,8 @@ on:
       - 'scripts/generate-daily-news.cjs'
       - 'scripts/generate-rss.py'
       - 'scripts/add-brand-trust-block.cjs'
+      - 'scripts/refresh-positive-scope-copy.cjs'
+      - 'tests/positive-scope-copy.test.cjs'
       - 'scripts/daily-site-report.cjs'
       - 'tests/brand-trust-block.test.cjs'
       - 'scripts/audit-locale-coverage.cjs'
@@ -24,7 +26,9 @@ on:
       - 'scripts/daily-site-report.cjs'
       - 'tests/daily-site-report.test.cjs'
       - 'scripts/add-brand-trust-block.cjs'
+      - 'scripts/refresh-positive-scope-copy.cjs'
       - 'tests/brand-trust-block.test.cjs'
+      - 'tests/positive-scope-copy.test.cjs'
 
 permissions:
   contents: read
@@ -43,9 +47,9 @@ jobs:
         with:
           node-version: 22
       - name: Check daily report and trust block script syntax
-        run: node --check scripts/daily-site-report.cjs && node --check scripts/add-brand-trust-block.cjs
+        run: node --check scripts/daily-site-report.cjs && node --check scripts/add-brand-trust-block.cjs && node --check scripts/refresh-positive-scope-copy.cjs
       - name: Test report metrics and workflow safety
-        run: node --test tests/daily-site-report.test.cjs tests/brand-trust-block.test.cjs
+        run: node --test tests/daily-site-report.test.cjs tests/brand-trust-block.test.cjs tests/positive-scope-copy.test.cjs
 
   generate:
     if: github.event_name != 'pull_request'
@@ -81,6 +85,8 @@ jobs:
         run: node scripts/generate-news-sitemap.cjs
       - name: Refresh source-backed Daily News readiness page
         run: node scripts/generate-daily-news.cjs
+      - name: Refresh positive scope copy across English and locale pages
+        run: node scripts/refresh-positive-scope-copy.cjs && node --test tests/positive-scope-copy.test.cjs
       - name: Add or refresh calculator trust blocks and brand icons
         run: node scripts/add-brand-trust-block.cjs && node --test tests/brand-trust-block.test.cjs
       - name: Generate RSS feed from calculator additions and NewsArticle data
@@ -104,7 +110,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml sitemap-index.xml sitemap-locales.xml sitemap-*.xml rss.xml news/daily.html docs/reports/daily-site/ calculators/
+          git add -A
           if ! git diff --cached --quiet; then
             git commit -m "chore(automation): daily sitemaps, RSS and SEO report ${REPORT_DATE}"
             git pull --rebase origin main
