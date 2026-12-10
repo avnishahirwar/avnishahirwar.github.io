@@ -117,6 +117,7 @@
       window.localStorage.setItem(storageKey, JSON.stringify(list.slice(0, 50)));
       restoreBtn.hidden = false;
       status('Saved on this device only. Contact fields are skipped.');
+      window.dispatchEvent(new CustomEvent('fc_calculation_saved'));
     } catch (_) {
       status('This browser could not save the calculation. Check its storage settings.');
     }
@@ -141,6 +142,7 @@
       restored++;
     });
     status(restored ? 'Saved inputs restored. The calculator has refreshed its result.' : 'The saved inputs no longer match this calculator version.');
+    if (restored) window.dispatchEvent(new CustomEvent('fc_calculation_restored'));
   });
 
   var shareBtn = document.createElement('button');
@@ -149,6 +151,7 @@
   shareBtn.addEventListener('click', function () {
     var text = summaryText();
     if (navigator.share) {
+      window.dispatchEvent(new CustomEvent('fc_calculation_shared'));
       navigator.share({title:pageTitle, text:text, url:window.location.origin + window.location.pathname}).catch(function () {});
     } else {
       shareMenu.open = !shareMenu.open;
@@ -158,7 +161,7 @@
   var printBtn = document.createElement('button');
   printBtn.type = 'button';
   printBtn.textContent = 'Print / Save PDF';
-  printBtn.addEventListener('click', function () { window.print(); });
+  printBtn.addEventListener('click', function () { window.dispatchEvent(new CustomEvent('fc_calculation_printed')); window.print(); });
 
   var shareMenu = document.createElement('details');
   shareMenu.className = 'fc-share-menu';
