@@ -40,7 +40,7 @@ test('shared site shell loads calculator save and share controls once', () => {
   assert.match(savedPage, /Your saved calculator inputs stay in this browser/);
   assert.match(savedScript, /fc_saved_calculations_v1/);
   assert.match(savedScript, /Open calculator/);
-  assert.match(savedScript, /Clear all saved/);
+  assert.match(savedPage, /Clear all saved/);
   for (const eventName of ['save_calculation','restore_calculation','share_calculation','print_calculation']) {
     assert.ok(events.includes("track('" + eventName + "'"), 'Missing analytics event: ' + eventName);
   }
