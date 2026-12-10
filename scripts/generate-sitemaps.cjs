@@ -122,18 +122,25 @@ function xmlEscape(value) {
 }
 
 function build() {
-  const seen = new Set();
-  const allEntries = [];
+  const entryByLoc = new Map();
   const candidates = walk(ROOT);
 
   for (const file of candidates) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     if (isNoindex(html)) continue;
     const loc = getCanonical(file, html);
-    if (!loc || !canonicalMatchesFile(file, loc) || seen.has(loc)) continue;
-    seen.add(loc);
-    allEntries.push({ loc, lastmod: getLastmod(file), file });
+    if (!loc || !canonicalMatchesFile(file, loc)) continue;
+    const existing = entryByLoc.get(loc);
+    // A localized copy that canonicalises to the English URL must not claim it:
+    // locale files are filtered out of the root sitemap afterwards, which would
+    // otherwise drop the English page from the sitemap entirely.
+    const localized = value => LANGUAGE_PREFIXES.has(value.split('/')[0]);
+    if (existing && !(localized(existing.file) && !localized(file))) continue;
+    entryByLoc.set(loc, { loc, lastmod: getLastmod(file), file });
   }
+
+  const allEntries = [...entryByLoc.values()];
+  const seen = new Set(entryByLoc.keys());
 
   if (!seen.has(SITE_ORIGIN + '/')) {
     throw new Error('The homepage was not found as an indexable canonical URL.');
