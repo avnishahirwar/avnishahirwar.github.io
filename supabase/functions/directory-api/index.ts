@@ -262,10 +262,11 @@ Deno.serve(async (req: Request) => {
         if (!request) return reply(req, fail("Request is no longer pending."), 409);
         const nextStatus = decision === "approve" ? "approved" : "rejected";
         if (decision === "approve" && request.request_type === "claim") {
-          const { error } = await admin.from("directory_listings").update({
+          const { data: claimed, error } = await admin.from("directory_listings").update({
             owner_user_id: request.requester_user_id, updated_at: new Date().toISOString()
-          }).eq("id", request.listing_id).is("owner_user_id", null);
+          }).eq("id", request.listing_id).is("owner_user_id", null).select("id").maybeSingle();
           if (error) throw error;
+          if (!claimed) return reply(req, fail("This listing has already been claimed. Refresh the queue."), 409);
         } else if (decision === "approve" && request.request_type === "remove") {
           const { error } = await admin.from("directory_listings").update({
             status: "suspended", updated_at: new Date().toISOString()
@@ -294,7 +295,10 @@ Deno.serve(async (req: Request) => {
         if (updateError) throw updateError;
         await admin.from("directory_listing_events").insert({
           listing_id: request.listing_id, actor_user_id: user.id,
-          event_type: request.request_type === "claim" && decision === "approve" ? "owner_assigned" : "edit_requested",
+          event_type: request.request_type === "claim" && decision === "approve" ? "owner_assigned" :
+            request.request_type === "remove" && decision === "approve" ? "suspended" :
+            request.request_type === "edit" ? "edit_requested" :
+            request.request_type === "claim" ? "claim_requested" : "remove_requested",
           metadata: { request_type: request.request_type, decision, reason: clean(body.reason, 500) }
         });
         return reply(req, { ok: true, status: nextStatus });
