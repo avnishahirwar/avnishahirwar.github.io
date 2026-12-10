@@ -14,6 +14,7 @@ const generator = fs.readFileSync(path.join(root, "scripts/build-site-directory.
 const physicsGenerator = fs.readFileSync(path.join(root, "scripts/generate-physics-calculator-directory.cjs"), "utf8");
 const siteDirectory = fs.readFileSync(path.join(root, "calculator/site-directory.html"), "utf8");
 const physicsDirectory = fs.readFileSync(path.join(root, "calculator/physics-calculators.html"), "utf8");
+const privacy = fs.readFileSync(path.join(root, "calculator/privacy.html"), "utf8");
 
 test("directory landing page has canonical, accessible search and separate curated technology link", () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
@@ -30,6 +31,8 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(physicsDirectory, /fc-cmp\.js/);
   assert.match(page, /node\.textContent\s*=\s*value/);
   assert.match(page, /ugc nofollow noopener noreferrer/);
+  assert.match(privacy, /Business and services directory submissions/);
+  assert.match(privacy, /Public phone numbers and email addresses are optional/);
   assert.doesNotMatch(page, /innerHTML\s*=\s*item\./);
 });
 
