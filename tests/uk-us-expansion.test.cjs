@@ -128,7 +128,7 @@ test('UK Student Loan and US Home Affordability calculators are discoverable in 
   const humanSitemap = read('sitemap.html');
   const cases = [
     {
-      name: 'UK Student Loan Calculator',
+      name: 'UK Student Loan Repayment Calculator',
       route: '/international/uk-student-loan-calculator.html',
       hub: uk
     },
@@ -151,7 +151,7 @@ test('UK Student Loan and US Home Affordability calculators are discoverable in 
 test('UK Mortgage Overpayment page uses complete branded title and non-truncated search/social descriptions', () => {
   const html = read('international/uk-mortgage-overpayment-calculator.html');
   const searchDescription = 'Use this UK mortgage overpayment calculator to estimate interest saved and payoff time from extra monthly payments or a one-off lump sum.';
-  const socialDescription = 'Estimate UK mortgage interest saved and payoff time with extra monthly payments or a one-off lump sum.';
+  const socialDescription = 'Use this UK mortgage overpayment calculator to estimate interest saved and payoff time from extra monthly payments or a one-off lump sum.';
   assert.ok(/<title>UK Mortgage Overpayment Calculator \| Save Interest/.test(html));
   assert.ok(html.includes('<meta name="description" content="' + searchDescription + '">'));
   assert.ok(/<meta property="og:title" content="UK Mortgage Overpayment Calculator/.test(html));
