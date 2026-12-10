@@ -173,7 +173,7 @@ test('Tax and Salary calculators page does not repeat Home or All Calculators in
 });
 
 
-test('All Calculators is a plain header link with no dropdown markup or behavior', () => {
+test('What We Can Do is a plain header link with no dropdown markup or behavior', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const headerStart = shell.indexOf('h.innerHTML=');
   const headerEnd = shell.indexOf('const reservedHeader', headerStart);
@@ -186,7 +186,7 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   const fallbackStart = shell.indexOf('header.innerHTML=');
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
-  assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html"') && fallbackMarkup.includes('All Calculators'));
+  assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html"') && fallbackMarkup.includes('What We Can Do'));
   assert.ok(!fallbackMarkup.includes('<details') && !fallbackMarkup.includes('<summary>'));
 });
 
