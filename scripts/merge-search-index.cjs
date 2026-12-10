@@ -17,6 +17,23 @@ const CHECK = process.argv.includes('--check');
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const additions = JSON.parse(fs.readFileSync(ADDITIONS, 'utf8'));
 
+// These legacy URLs are noindex consolidation routes and must never appear in site search.
+const CONSOLIDATED_ALIASES = new Set([
+  '/calculators/coffee-cold-brew-ratio-calculator.html',
+  '/calculators/emi-calculator.html',
+  '/calculators/dana-giving-calculator.html',
+  '/calculators/dasvandh-calculator.html',
+  '/calculators/maaser-calculator.html',
+  '/calculators/tithe-calculator.html'
+]);
+let removedConsolidated = 0;
+for (let i = index.length - 1; i >= 0; i -= 1) {
+  if (index[i] && CONSOLIDATED_ALIASES.has(index[i].url)) {
+    index.splice(i, 1);
+    removedConsolidated += 1;
+  }
+}
+
 if (!Array.isArray(index) || !Array.isArray(additions)) {
   throw new Error('Expected both files to be JSON arrays');
 }
@@ -63,8 +80,8 @@ if (missingPages.length) {
 
 console.log(
   'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
-  ' entries (added ' + added + ', already indexed ' + duplicateEntries +
-  ', missing page ' + missingPages.length + ')'
+  ' entries (added ' + added + ', removed noindex aliases ' + removedConsolidated +
+  ', already indexed ' + duplicateEntries + ', missing page ' + missingPages.length + ')'
 );
 
 if (CHECK) {
@@ -74,6 +91,6 @@ if (CHECK) {
   process.exit(0);
 }
 
-if (added > 0) {
+if (added > 0 || removedConsolidated > 0) {
   fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
 }
