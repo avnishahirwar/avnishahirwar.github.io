@@ -54,4 +54,38 @@ test('currency converter explains reference rates and provider margins positivel
   assert.doesNotMatch(updated, /not financial advice/);
 });
 
+
+test('English production-source pages contain positive task scope instead of generic trust-reducing boilerplate', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '..');
+  const checks = [
+    ['index.html', /not professional advice/i],
+    ['calculator/portal.html', /not professional advice/i],
+    ['calculator/methodology.html', /Important disclaimer|Calculator assumptions and limitations|not professional advice/i],
+    ['embed/index.html', /not a substitute for professional/i],
+    ['gst-calculator/index.html', /This page performs arithmetic only|not professional advice/i],
+    ['calculators/salary-calculator.html', /not professional advice|not a statutory payroll or take-home/i],
+    ['calculators/ratio-calculator.html', /not financial advice|Important limitations/i],
+    ['calculators/roi-calculator.html', /not financial advice|Important limitations/i],
+    ['calculators/average-calculator.html', /not financial advice|Important limitations/i],
+    ['calculators/square-root-calculator.html', /not financial advice|Important limitations/i],
+    ['calculators/simple-interest-calculator.html', /not financial advice|Important limitations/i],
+    ['calculators/rd-calculator.html', /not financial advice|Important limitations|not a bank maturity quotation/i],
+    ['calculators/compound-interest-calculator.html', /not financial advice|Important limitations/i],
+    ['calculators/roas-calculator.html', /not financial advice|Important limitations|replace professional advice/i],
+    ['calculators/grade-calculator.html', /not a substitute for professional advice/i],
+    ['calculators/subnet-calculator.html', /not a substitute for professional advice/i],
+    ['calculators/pregnancy-calculator.html', /not a substitute for professional advice|not a medical diagnosis/i],
+    ['calculators/concrete-calculator.html', /not a substitute for professional advice|rough quantity estimator only/i],
+    ['calculators/random-number-generator.html', /not a substitute for professional advice/i],
+    ['calculators/interest-rate-calculator.html', /not a substitute for professional advice/i],
+    ['calculators/currency-converter-calculator.html', /not financial advice/i]
+  ];
+  for (const [relative, forbidden] of checks) {
+    const html = fs.readFileSync(path.join(root, relative), 'utf8');
+    assert.doesNotMatch(html, forbidden, relative + ' should use positive, task-specific scope copy.');
+  }
+});
+
 console.log('Positive scope-copy tests loaded.');
