@@ -1,0 +1,52 @@
+name: Directory MVP checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "directory/**"
+      - "supabase/config.toml"
+      - "supabase/functions/directory-api/**"
+      - "supabase/migrations/*directory_mvp.sql"
+      - "scripts/build-site-directory.cjs"
+      - "scripts/generate-physics-calculator-directory.cjs"
+      - "calculator/site-directory.html"
+      - "calculator/physics-calculators.html"
+      - "tests/directory-mvp.test.cjs"
+      - ".github/workflows/directory-mvp.yml"
+  push:
+    branches: [main]
+    paths:
+      - "directory/**"
+      - "supabase/config.toml"
+      - "supabase/functions/directory-api/**"
+      - "supabase/migrations/*directory_mvp.sql"
+      - "scripts/build-site-directory.cjs"
+      - "scripts/generate-physics-calculator-directory.cjs"
+      - "calculator/site-directory.html"
+      - "calculator/physics-calculators.html"
+      - "tests/directory-mvp.test.cjs"
+      - ".github/workflows/directory-mvp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Directory source and access-control contract tests
+        run: node --test tests/directory-mvp.test.cjs
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check the Directory Edge Function
+        run: deno check supabase/functions/directory-api/index.ts
