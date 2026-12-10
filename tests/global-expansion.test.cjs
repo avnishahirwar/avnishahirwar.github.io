@@ -189,7 +189,9 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
   assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html"') && fallbackMarkup.includes('All Calculators'));
-  assert.ok(!fallbackMarkup.includes('<details') && !fallbackMarkup.includes('<summary>'));
+  assert.ok(fallbackMarkup.includes('<details class="fc-more-navigation"><summary>More</summary>'), "Fallback Header keeps the More dropdown.");
+  assert.ok(fallbackMarkup.includes('<a href="/news/">News</a>'), "News is available inside fallback More.");
+  assert.ok(!fallbackMarkup.includes('<a href="/international/">International</a>'), "International is consolidated into Global.");
 });
 
 test('shared footer has identical responsive sizing rules across all public pages', () => {
