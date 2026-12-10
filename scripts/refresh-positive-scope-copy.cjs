@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
-const SKIP = new Set(['.git', 'node_modules', 'vendor', 'dist', 'build', 'coverage', '.next']);
+const SKIP = new Set(['.git', '.github', 'docs', 'node_modules', 'vendor', 'dist', 'build', 'coverage', '.next']);
 
 const COMMON_HOW_TO = 'Review the result and use it as an estimate, not a substitute for professional advice.';
 const RULES = [
