@@ -67,7 +67,7 @@ async function rateLimit(admin: ReturnType<typeof db>, user: User, req: Request)
   const windowStart = new Date(Math.floor(now / 3600000) * 3600000).toISOString();
   const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SERVICE_KEY;
   const keys = [await sha(salt + "|user|" + user.id)];
-  const forwarded = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "";
+  const forwarded = req.headers.get("cf-connecting-ip") || "";
   if (forwarded && forwarded.length <= 100) keys.push(await sha(salt + "|ip|" + forwarded));
   for (const key of keys) {
     const { data, error } = await admin.rpc("reserve_directory_rate_limit", {
@@ -131,7 +131,7 @@ Deno.serve(async (req: Request) => {
       const reason = clean(body.reason_code, 20);
       if (!/^[0-9a-f-]{36}$/i.test(listingId) || !["spam","incorrect","duplicate","fraud","unsafe","other"].includes(reason))
         return reply(req, fail("Please check the report details."), 400);
-      const forwarded = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "";
+      const forwarded = req.headers.get("cf-connecting-ip") || "";
       if (!forwarded || forwarded.length > 100) return reply(req, fail("Report could not be accepted from this connection."), 429);
       const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SERVICE_KEY;
       const ipKey = await sha(salt + "|report|" + forwarded);
@@ -140,12 +140,10 @@ Deno.serve(async (req: Request) => {
         p_key_hash: ipKey, p_window_start: windowStart, p_max_attempts: 8
       });
       if (limitError || allowed !== true) return reply(req, fail("Report limit reached. Try again later."), 429);
-      const { data: listing } = await admin.from("directory_listings").select("id")
-        .eq("id", listingId).eq("status", "approved").maybeSingle();
-      if (!listing) return reply(req, { ok: true, message: "Thank you. Your report has been received." });
-      const { error } = await admin.from("directory_listing_reports").insert({ listing_id: listingId, reason_code: reason, details: clean(body.details, 1000) || null });
-      if (error) throw error;
-      await admin.from("directory_listing_events").insert({ listing_id: listingId, event_type: "report_received", metadata: { reason_code: reason } });
+      const { data: recorded, error: reportError } = await admin.rpc("directory_create_report", {
+        p_listing_id: listingId, p_reason_code: reason, p_details: clean(body.details, 1000)
+      });
+      if (reportError) throw reportError;
       return reply(req, { ok: true, message: "Thank you. Your report has been received." });
     }
 
@@ -175,18 +173,13 @@ Deno.serve(async (req: Request) => {
         .eq("status", "approved").limit(500);
       const duplicate = normalizedHost && (possibleDuplicates || []).some((item: any) =>
         item.website_url && (() => { try { return new URL(item.website_url).hostname.replace(/^www\./, "") === normalizedHost; } catch { return false; } })());
-      const listingSlug = slug(title);
-      const { data: inserted, error } = await admin.from("directory_listings").insert({
-        slug: listingSlug, category, title, description, website_url: website || null,
-        public_phone: phone || null, public_email: email || null, country_code: country,
-        region: region || null, city, submitted_by_user_id: user.id, status: "pending_review"
-      }).select("id,slug,status").single();
-      if (error) throw error;
-      await admin.from("directory_listing_events").insert({
-        listing_id: inserted.id, actor_user_id: user.id, event_type: "submitted",
-        metadata: { duplicate_domain_signal: Boolean(duplicate), submission_consent: true, consent_policy_version: "2026-12-10" }
+      const { data: inserted, error } = await admin.rpc("directory_create_submission", {
+        p_category: category, p_title: title, p_description: description, p_website_url: website || "",
+        p_public_phone: phone, p_public_email: email, p_country_code: country, p_region: region,
+        p_city: city, p_submitter: user.id, p_duplicate_domain_signal: Boolean(duplicate)
       });
-      return reply(req, { ok: true, reference: inserted.id, slug: inserted.slug, status: "pending_review",
+      if (error || !inserted) throw error || new Error("Submission could not be recorded.");
+      return reply(req, { ok: true, reference: inserted.id, slug: inserted.slug, status: inserted.status,
         message: "Your listing has been submitted and is awaiting review." }, 201);
     }
 
@@ -206,14 +199,12 @@ Deno.serve(async (req: Request) => {
         if (!validation.ok) return reply(req, fail(validation.error), 400);
         changes = validation.patch;
       }
-      const { error } = await admin.from("directory_listing_requests").insert({
-        listing_id: listingId, requester_user_id: user.id, request_type: requestType, proposed_changes: changes
+      const { data: created, error } = await admin.rpc("directory_create_owner_request", {
+        p_listing_id: listingId, p_requester: user.id, p_request_type: requestType,
+        p_proposed_changes: changes
       });
       if (error) throw error;
-      await admin.from("directory_listing_events").insert({
-        listing_id: listingId, actor_user_id: user.id,
-        event_type: requestType === "claim" ? "claim_requested" : requestType === "edit" ? "edit_requested" : "remove_requested"
-      });
+      if (created !== true) return reply(req, fail("Listing not found or request is not permitted."), 404);
       return reply(req, { ok: true, message: "Your request has been sent for review." }, 201);
     }
 
