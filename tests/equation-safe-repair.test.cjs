@@ -39,4 +39,12 @@ test('safe generic equation helpers have deterministic mathematical semantics', 
   assert.equal(engine.MATH.get_rounded_number(1 / 3, 2), 0.33);
   assert.equal(engine.MATH.get_combinations(10, 3), 120);
   assert.equal(engine.MATH.numberPerm(10, 3), 720);
+  assert.ok(Math.abs(engine.MATH.sec(Math.PI / 3) - 2) < 1e-12);
+  assert.ok(Math.abs(engine.MATH.csc(Math.PI / 6) - 2) < 1e-12);
+  assert.ok(Math.abs(engine.MATH.asec(2) - Math.PI / 3) < 1e-12);
+  assert.ok(Math.abs(engine.MATH.acsc(2) - Math.PI / 6) < 1e-12);
+  assert.ok(Math.abs(engine.MATH.coth(1) - 1 / Math.tanh(1)) < 1e-12);
+  assert.ok(Math.abs(engine.MATH.sech(1) - 1 / Math.cosh(1)) < 1e-12);
+  assert.ok(Math.abs(engine.MATH.csch(1) - 1 / Math.sinh(1)) < 1e-12);
+  assert.equal(engine.MATH.mean(4, 10), 7);
 });
