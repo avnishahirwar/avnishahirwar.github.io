@@ -934,7 +934,7 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const globalHeader = shell.slice(shell.indexOf('const links=['), shell.indexOf('const languageControl='));
   assert.doesNotMatch(globalHeader, /nav\.search|Search Calculator/);
   assert.match(directory, /id="siteSearch"/);
-  assert.match(directory, /<h1>What can you do with Friendly Calculator\\?<\\/h1>/);
+  assert.ok(directory.includes('<h1>What can you do with Friendly Calculator?</h1>'));
   assert.match(directory, /Custom Calculator Studio/);
   assert.match(directory, /id="why-friendly-calculator"/);
   assert.match(directory, /Calculation Scope &amp; Methodology/);
