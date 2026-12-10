@@ -19,6 +19,8 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
   assert.match(page, /id="searchForm"/);
   assert.match(page, /aria-live="polite"/);
+  assert.match(page, /fc-cmp\.js/);
+  assert.match(adminPage, /fc-cmp\.js/);
   assert.match(page, /href="\/technologies\/">curated Global Technology Directory/);
   assert.match(generator, /href="\/directory\/">/);
   assert.match(generator, /fc-cmp\.js/);
