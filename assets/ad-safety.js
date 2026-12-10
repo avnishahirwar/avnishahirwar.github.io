@@ -8,7 +8,10 @@
   var AD = '.google-auto-placed, ins.adsbygoogle, iframe[id^="aswift"], div[id^="google_ads_iframe"]';
   var PROTECTED = 'form, button, input, select, textarea, summary, nav, header, [role="button"], [role="navigation"], #calcForm, #result, .fc-global-header, .fc-global-nav, .calculator, .calculator-panel, .fc-footer-links, .fc-trust nav';
   var style = document.createElement('style');
-  style.textContent = '.google-auto-placed,ins.adsbygoogle{display:block;clear:both;margin:40px auto!important;max-width:100%;overflow:hidden}';
+  // Ads are clearly labelled and given breathing room so they are never mistaken for content or controls.
+  style.textContent = '.google-auto-placed,ins.adsbygoogle{display:block;clear:both;margin:40px auto!important;max-width:100%;overflow:hidden}' +
+    '.google-auto-placed::before{content:"Advertisement";display:block;text-align:center;font:11px/1.6 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b7a89;margin-bottom:4px}' +
+    'ins.adsbygoogle[data-ad-status="unfilled"],.google-auto-placed:has(ins[data-ad-status="unfilled"]){display:none!important}';
   document.head.appendChild(style);
 
   function tooClose(ad) {
