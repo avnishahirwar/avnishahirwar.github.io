@@ -9,7 +9,7 @@ const SITE_ORIGIN = 'https://friendlycalculator.in';
 const NEWS_DIR = path.join(ROOT, 'news');
 const NEWS_PUBLICATION_NAME = 'Friendly Calculator';
 const MAX_AGE_MS = 48 * 60 * 60 * 1000;
-const FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
+const MAX_NEWS_URLS = 1000;
 
 function xmlEscape(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -60,12 +60,11 @@ function collectNewsArticles(html, file, nowMs) {
         const headline = typeof node.headline === 'string' ? node.headline.trim() : '';
         const datePublished = typeof node.datePublished === 'string' ? node.datePublished.trim() : '';
         const publishedMs = Date.parse(datePublished);
-        const language = typeof node.inLanguage === 'string'
-          ? node.inLanguage.split('-')[0].toLowerCase()
-          : 'en';
-        if (!headline || !datePublished || !Number.isFinite(publishedMs)) continue;
-        if (!/^[a-z]{2,3}$/.test(language)) continue;
-        if (publishedMs < nowMs - MAX_AGE_MS || publishedMs > nowMs + FUTURE_TOLERANCE_MS) continue;
+        const languageTag = typeof node.inLanguage === 'string' ? node.inLanguage.toLowerCase() : 'en';
+        const language = /^(zh-cn|zh-tw)$/.test(languageTag) ? languageTag : languageTag.split('-')[0];
+        if (!headline || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(datePublished) || !Number.isFinite(publishedMs)) continue;
+        if (!/^(?:[a-z]{2,3}|zh-cn|zh-tw)$/.test(language)) continue;
+        if (publishedMs < nowMs - MAX_AGE_MS || publishedMs > nowMs) continue;
         results.push({ loc: canonical, headline, datePublished, publishedMs, language, file });
       }
       for (const value of Object.values(node)) {
@@ -104,7 +103,7 @@ function buildNewsSitemap({ root = ROOT, now = new Date() } = {}) {
   }
   const recent = [...unique.values()].sort((a, b) =>
     b.publishedMs - a.publishedMs || a.loc.localeCompare(b.loc)
-  );
+  ).slice(0, MAX_NEWS_URLS);
   const body = recent.map(entry =>
     '  <url>\n' +
     '    <loc>' + xmlEscape(entry.loc) + '</loc>\n' +
