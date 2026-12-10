@@ -8,6 +8,7 @@ const page = fs.readFileSync(path.join(root, "directory/index.html"), "utf8");
 const adminPage = fs.readFileSync(path.join(root, "directory/admin/index.html"), "utf8");
 const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
+const atomicSql = fs.readFileSync(path.join(root, "supabase/migrations/20261210120000_directory_atomic_moderation.sql"), "utf8");
 const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
 const denoConfig = fs.readFileSync(path.join(root, "supabase/functions/directory-api/deno.json"), "utf8");
 const generator = fs.readFileSync(path.join(root, "scripts/build-site-directory.cjs"), "utf8");
@@ -69,4 +70,23 @@ test("database isolates all directory tables from browser roles", () => {
   assert.match(sql, /grant all on public\.directory_listings[\s\S]*to service_role/);
   assert.match(sql, /grant execute on function public\.reserve_directory_rate_limit[\s\S]*to service_role/);
   assert.match(sql, /grant usage, select on sequence public\.directory_listing_events_id_seq to service_role/);
+});
+
+
+test("moderation transitions are atomic and restricted to the service role", () => {
+  for (const name of ["directory_moderate_listing", "directory_review_owner_request", "directory_review_report"]) {
+    const functionStart = atomicSql.indexOf("create or replace function public." + name);
+    assert.notEqual(functionStart, -1, name + " SQL function exists");
+    const nextFunction = atomicSql.indexOf("create or replace function public.", functionStart + 1);
+    const block = atomicSql.slice(functionStart, nextFunction < 0 ? atomicSql.length : nextFunction);
+    assert.match(block, /language plpgsql security definer/i);
+    assert.match(block, /set search_path = pg_catalog, public/i);
+    assert.match(block, /insert into public\.directory_listing_events/i);
+  }
+  assert.match(api, /rpc\("directory_moderate_listing"/);
+  assert.match(api, /rpc\("directory_review_owner_request"/);
+  assert.match(api, /rpc\("directory_review_report"/);
+  assert.match(atomicSql, /revoke all on function public\.directory_moderate_listing[\s\S]*from public, anon, authenticated/);
+  assert.match(atomicSql, /grant execute on function public\.directory_review_owner_request[\s\S]*to service_role/);
+  assert.match(atomicSql, /for update/i);
 });
