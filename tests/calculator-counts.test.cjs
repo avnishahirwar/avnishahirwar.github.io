@@ -202,6 +202,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   const pullRequestPaths = workflow.slice(pullRequestStart, dispatchStart);
   assert.ok(pullRequestPaths.includes("'!calculators/epf-calculator.html'"));
   assert.ok(pullRequestPaths.includes("'!calculators/epf-pf-calculator.html'"));
+  assert.ok(!pullRequestPaths.includes("'tests/calculator-counts.test.cjs'"), 'catalogue workflow tests should not trigger a generated-directory rebuild');
   for (const generated of ["'index.html'", "'sitemap.xml'", "'assets/calculator-search-index.json'", "'calculator/site-directory.html'", "'calculator/physics-calculators.html'"]) {
     assert.ok(!pullRequestPaths.includes(generated), 'PR-only content changes should not trigger a full generated-directory rebuild: ' + generated);
   }
