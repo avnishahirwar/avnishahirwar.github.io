@@ -116,12 +116,12 @@ const navigate = async url => {
     assert.equal(palette.swatches,64,'All 64 named colour swatches render');
     assert.equal(palette.themes,10,'All 10 coordinated themes render');
     assert.equal(palette.logoUrl,true,'The simple optional logo URL remains available');
-    assert.equal(palette.camera,false,'Camera upload is intentionally not exposed');
-    assert.equal(palette.gallery,false,'Gallery upload is intentionally not exposed');
-    assert.equal(palette.crop,false,'Logo crop and shape controls are not exposed');
-    assert.equal(palette.size,false,'Logo size controls are not exposed');
-    assert.equal(palette.position,false,'Logo position controls are not exposed');
-    assert.equal(palette.radius,false,'Logo corner radius controls are not exposed');
+    assert.equal(palette.camera,true,'Camera logo upload is available');
+    assert.equal(palette.gallery,true,'Gallery logo upload is available');
+    assert.equal(palette.crop,true,'Logo crop and shape controls are available');
+    assert.equal(palette.size,true,'Logo size controls are available');
+    assert.equal(palette.position,true,'Logo position controls are available');
+    assert.equal(palette.radius,true,'Logo corner radius controls are available');
 
     await evaluate('document.getElementById("mode-new").click()');
     const guidedStart=await evaluate(`(() => ({
