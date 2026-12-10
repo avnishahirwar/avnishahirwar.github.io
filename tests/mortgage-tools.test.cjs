@@ -129,6 +129,6 @@ test('native mortgage calculator skips the unused shared calculator bundle', () 
   const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'mortgage-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   assert.match(page, /<form id="mortgage-form" data-fc-native-calculator>/);
-  assert.match(shell, /document\.querySelector\('\[data-fc-native-calculator\]'\)/);
+  assert.match(shell, /querySelector\(["']\[data-fc-native-calculator\]["']\)/);
   assert.match(shell, /if\(!\[\.\.\.document\.scripts\]\.some/);
 });
