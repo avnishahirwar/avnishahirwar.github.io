@@ -197,7 +197,15 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.match(validate, /needs: generate/);
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
-  assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
+  const pullRequestStart = workflow.indexOf('  pull_request:');
+  const dispatchStart = workflow.indexOf('  workflow_dispatch:', pullRequestStart);
+  const pullRequestPaths = workflow.slice(pullRequestStart, dispatchStart);
+  assert.ok(pullRequestPaths.includes("'!calculators/epf-calculator.html'"));
+  assert.ok(pullRequestPaths.includes("'!calculators/epf-pf-calculator.html'"));
+  for (const generated of ["'index.html'", "'sitemap.xml'", "'assets/calculator-search-index.json'", "'calculator/site-directory.html'", "'calculator/physics-calculators.html'"]) {
+    assert.ok(!pullRequestPaths.includes(generated), 'PR-only content changes should not trigger a full generated-directory rebuild: ' + generated);
+  }
+  assert.ok(!workflow.includes("'.github/workflows/generate-site-directory.yml'"), 'workflow self-edits should not trigger the generated-directory workflow');
 });
 
 
