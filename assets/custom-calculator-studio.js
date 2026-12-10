@@ -220,8 +220,8 @@ function cloudStoredConfig(cfg){return {...cfg,version:1};}
    $('new-calculator-name').value=cfg.name;$('new-calculator-description').value=t.help;renderGuidedFields();document.querySelector('.studio-advanced-builder').open=false;edit.removeAttribute('hidden');edit.hidden=false;setBuilderStatus('Ready. Rename the questions if needed, then open the live preview.');
    if(grid)grid.hidden=true;
   }
-  if(grid)grid.querySelectorAll('[data-template]').forEach(button=>button.addEventListener('click',()=>chooseGuidedTemplate(button.dataset.template)));
-  $('guided-back')?.addEventListener('click',()=>{edit.hidden=true;grid.hidden=false;});
+  if(grid)grid.querySelectorAll('[data-template]').forEach(button=>button.addEventListener('click',()=>{chooseGuidedTemplate(button.dataset.template);const panel=$('guided-edit-panel');if(panel){panel.removeAttribute('hidden');panel.hidden=false;panel.style.display='block';}}));
+  $('guided-back')?.addEventListener('click',()=>{edit.hidden=true;edit.style.display='none';grid.hidden=false;});
   $('new-calculator-name').addEventListener('input',()=>{$('calc-name').value=$('new-calculator-name').value;activeNewConfig.name=$('new-calculator-name').value;updatePreview();});
   $('new-calculator-description').addEventListener('input',()=>{$('calc-description').value=$('new-calculator-description').value;activeNewConfig.description=$('new-calculator-description').value;updatePreview();});
   $('builder-result-label').addEventListener('input',()=>{if(activeNewConfig){activeNewConfig.resultLabel=$('builder-result-label').value;updatePreview();}});
