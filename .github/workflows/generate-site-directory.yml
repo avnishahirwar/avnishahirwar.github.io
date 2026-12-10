@@ -10,6 +10,10 @@ on:
       - 'scripts/generate-what-we-do.cjs'
       - 'assets/share-print.js'
       - 'assets/saved-calculations.js'
+      - 'assets/pwa-install.js'
+      - 'assets/homepage-shell.js'
+      - 'manifest.webmanifest'
+      - 'free-tools/index.html'
       - 'assets/site-shell.js'
       - 'calculator/saved-calculations.html'
       - 'calculator/what-we-do.html'
@@ -26,6 +30,7 @@ on:
       - 'tests/physics-calculator-directory.test.cjs'
       - 'tests/what-we-do.test.cjs'
       - 'tests/share-print.test.cjs'
+      - 'tests/pwa-install.test.cjs'
       - 'calculators/**'
       - '.github/workflows/generate-site-directory.yml'
   pull_request:
@@ -65,7 +70,7 @@ jobs:
         with:
           node-version: 20
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-what-we-do.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/generate-what-we-do.cjs --check && node tests/what-we-do.test.cjs && node --test tests/share-print.test.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-what-we-do.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/generate-what-we-do.cjs --check && node tests/what-we-do.test.cjs && node --test tests/share-print.test.cjs tests/pwa-install.test.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
