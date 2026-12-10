@@ -2604,3 +2604,14 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('generated calculator directories retain the consent manager', () => {
+  const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
+  const physics = fs.readFileSync(path.join(root, 'calculator/physics-calculators.html'), 'utf8');
+  const directoryGenerator = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
+  const physicsGenerator = fs.readFileSync(path.join(root, 'scripts/generate-physics-calculator-directory.cjs'), 'utf8');
+  for (const source of [directory, physics, directoryGenerator, physicsGenerator]) {
+    assert.match(source, /fc-cmp\\.js\\?v=20261208-cmp-v1/);
+  }
+});
