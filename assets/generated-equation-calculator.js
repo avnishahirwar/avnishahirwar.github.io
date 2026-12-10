@@ -239,7 +239,7 @@
   // Some pages retain an historical equation catalogue for reference but use
   // a maintained, domain-specific runtime. Never let this generic form builder
   // mount first and then compete with that runtime for the same form/button.
-  if (form.hasAttribute('data-mortgage-tool') || form.hasAttribute('data-balloon-tool')) return;
+  if (form.hasAttribute('data-mortgage-tool') || form.hasAttribute('data-balloon-tool') || form.hasAttribute('data-bitwise-tool')) return;
 
   var HI = (document.documentElement.lang || '').toLowerCase().indexOf('hi') === 0;
   function T(en, hi) { return HI ? hi : en; }

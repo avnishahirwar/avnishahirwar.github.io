@@ -7,7 +7,9 @@ const cases = [
   ['base64-encoder-and-decoder.html', { text_input: 'Hello', operation: '0' }],
   ['binary-to-text-converter.html', { t: '01001000 01101001' }],
   ['arm-mortgage-calculator.html', { loanAmount: '100000', annualRate: '8', termYears: '10', adjustmentPerReset: '1', resetCap: '2', lifetimeCap: '6', resetEveryYears: '2' }],
-  ['balloon-payment-calculator.html', { loanAmount: '100000', annualRate: '8', termYears: '10', balloonYears: '5' }]
+  ['balloon-payment-calculator.html', { loanAmount: '100000', annualRate: '8', termYears: '10', balloonYears: '5' }],
+  ['and-calculator.html', { base: '10', number1: '12', number2: '10' }],
+  ['bit-shift-calculator.html', { base: '10', number: '12', direction: 'left', shifts: '2', bits: '8' }]
 ];
 
 (async () => {
@@ -30,6 +32,8 @@ const cases = [
       assert.equal(errors.length, 0, `${file} page error: ${errors.join('; ')}`);
       assert.ok(output.length > 0, `${file} returned an empty result`);
       assert.doesNotMatch(output, /Please check the input values and try again|None of the blank fields can be solved/i, `${file} returned a generic/unsolved result`);
+      if (file === 'and-calculator.html') assert.match(output, /Result \(decimal\)[\s\S]*8/);
+      if (file === 'bit-shift-calculator.html') assert.match(output, /Result \(decimal\)[\s\S]*48/);
       await page.close();
     }
     console.log(`calculator runtime regression: ${cases.length}/${cases.length} passed`);
