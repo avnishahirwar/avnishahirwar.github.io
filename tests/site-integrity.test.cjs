@@ -2612,6 +2612,6 @@ test('generated calculator directories retain the consent manager', () => {
   const directoryGenerator = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
   const physicsGenerator = fs.readFileSync(path.join(root, 'scripts/generate-physics-calculator-directory.cjs'), 'utf8');
   for (const source of [directory, physics, directoryGenerator, physicsGenerator]) {
-    assert.match(source, /fc-cmp\\.js\\?v=20261208-cmp-v1/);
+    assert.match(source, /fc-cmp\.js\?v=20261208-cmp-v1/);
   }
 });
