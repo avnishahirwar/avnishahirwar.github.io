@@ -30,3 +30,13 @@ test('fraction-to-decimal rounding formula compiles and rounds to requested plac
   assert.equal(eqs[0].unsupported, undefined);
   assert.equal(eqs[0].fn(1, 3, 2, 0), 0.7);
 });
+
+test('safe generic equation helpers have deterministic mathematical semantics', () => {
+  assert.equal(engine.MATH.copy_function(7), 7);
+  assert.equal(engine.MATH.takeRoot(32, 1 / 5), 2);
+  assert.equal(engine.MATH.moreThanZeroCondition(1, 8, 3), 8);
+  assert.equal(engine.MATH.moreThanZeroCondition(0, 8, 3), 3);
+  assert.equal(engine.MATH.get_rounded_number(1 / 3, 2), 0.33);
+  assert.equal(engine.MATH.get_combinations(10, 3), 120);
+  assert.equal(engine.MATH.numberPerm(10, 3), 720);
+});

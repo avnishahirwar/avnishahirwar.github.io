@@ -44,6 +44,8 @@ for (const entry of additions) {
     throw new Error('Addition must have a valid calculator name and local /calculators/*.html URL');
   }
 
+  if (CONSOLIDATED_ALIASES.has(entry.url)) continue;
+
   if (existing.has(entry.url)) {
     duplicateEntries += 1;
     continue;

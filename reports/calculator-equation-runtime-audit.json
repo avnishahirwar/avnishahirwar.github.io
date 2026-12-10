@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-10T23:29:38.389Z",
+  "generatedAt": "2026-12-10T23:40:02.311Z",
   "scope": "English root equation configurations; compilation only, not a full-site correctness certificate",
   "summary": {
-    "configurations": 1833,
+    "configurations": 1794,
     "dedicatedRuntime": 17,
-    "fullyUnsupported": 114,
-    "partiallyUnsupported": 163,
-    "fullyCompiled": 1539
+    "fullyUnsupported": 110,
+    "partiallyUnsupported": 161,
+    "fullyCompiled": 1506
   },
   "pages": [
     {
@@ -2296,14 +2296,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/angstrom-to-nm-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 4,
-      "compiled": 4,
-      "unsupported": []
-    },
-    {
       "path": "calculators/angular-acceleration-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -2811,14 +2803,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/atm-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 6,
-      "compiled": 6,
-      "unsupported": []
-    },
-    {
       "path": "calculators/attenuation-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -3014,14 +2998,6 @@
     },
     {
       "path": "calculators/bar-to-atm-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/bar-to-psig-converter.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 2,
@@ -6575,14 +6551,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/central-limit-theorem-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 5,
-      "compiled": 5,
-      "unsupported": []
-    },
-    {
       "path": "calculators/centroid-of-a-triangle-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -9343,7 +9311,7 @@
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 13,
-      "compiled": 0,
+      "compiled": 2,
       "unsupported": [
         {
           "lhs": "ContrastRatio",
@@ -9356,24 +9324,6 @@
             "RLight"
           ],
           "formula": "calculate_contrast_ratio(((361/5000)*if_greater_than_else(BLight) + (447/625)*if_greater_than_else(GLight) + (1063/5000)*if_greater_than_else(RLight)), ((361/5000)*if_greater_than_else(BDark) + (447/625)*if_greater_than_else(GDark) + (1063/5000)*if_greater_than_else(RDark)))"
-        },
-        {
-          "lhs": "RL_Light",
-          "rhs": [
-            "BLight",
-            "GLight",
-            "RLight"
-          ],
-          "formula": "((361/5000)*if_greater_than_else(BLight) + (447/625)*if_greater_than_else(GLight) + (1063/5000)*if_greater_than_else(RLight))"
-        },
-        {
-          "lhs": "RL_Dark",
-          "rhs": [
-            "BDark",
-            "GDark",
-            "RDark"
-          ],
-          "formula": "((361/5000)*if_greater_than_else(BDark) + (447/625)*if_greater_than_else(GDark) + (1063/5000)*if_greater_than_else(RDark))"
         },
         {
           "lhs": "ContrastRatio_known",
@@ -10412,14 +10362,6 @@
           "formula": "lb/get_density(item, dmetal, dnmetal, dgas, dliquid)"
         }
       ]
-    },
-    {
-      "path": "calculators/cubic-inches-to-gallons-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 4,
-      "compiled": 4,
-      "unsupported": []
     },
     {
       "path": "calculators/cubic-yards-to-tons-calculator.html",
@@ -11999,14 +11941,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/degrees-to-minutes-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
       "path": "calculators/degrees-to-radians-converter.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -12686,240 +12620,6 @@
       "total": 26,
       "compiled": 26,
       "unsupported": []
-    },
-    {
-      "path": "calculators/dnd-money-conversion.html",
-      "noindex": false,
-      "dedicatedRuntime": false,
-      "total": 36,
-      "compiled": 18,
-      "unsupported": [
-        {
-          "lhs": "total_cp_entered",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)"
-        },
-        {
-          "lhs": "total_cp_perperson",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players)"
-        },
-        {
-          "lhs": "total_cp_leftover",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "(-num_players*floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players) + sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange))"
-        },
-        {
-          "lhs": "pp_out_exchange",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_pp(only_common_coins_switcher, sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange))"
-        },
-        {
-          "lhs": "gp_out_exchange",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_gp(only_common_coins_switcher, sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange))"
-        },
-        {
-          "lhs": "ep_out_exchange",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_ep(only_common_coins_switcher, sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange))"
-        },
-        {
-          "lhs": "sp_out_exchange",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_sp(only_common_coins_switcher, sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange))"
-        },
-        {
-          "lhs": "cp_out_exchange",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_cp(only_common_coins_switcher, sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange))"
-        },
-        {
-          "lhs": "pp_out_split_perperson",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_pp(only_common_coins_switcher, floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players))"
-        },
-        {
-          "lhs": "pp_out_split_leftover",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_pp(only_common_coins_switcher, (-num_players*floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players) + sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)))"
-        },
-        {
-          "lhs": "gp_out_split_perperson",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_gp(only_common_coins_switcher, floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players))"
-        },
-        {
-          "lhs": "gp_out_split_leftover",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_gp(only_common_coins_switcher, (-num_players*floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players) + sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)))"
-        },
-        {
-          "lhs": "ep_out_split_perperson",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_ep(only_common_coins_switcher, floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players))"
-        },
-        {
-          "lhs": "ep_out_split_leftover",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_ep(only_common_coins_switcher, (-num_players*floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players) + sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)))"
-        },
-        {
-          "lhs": "sp_out_split_perperson",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_sp(only_common_coins_switcher, floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players))"
-        },
-        {
-          "lhs": "sp_out_split_leftover",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_sp(only_common_coins_switcher, (-num_players*floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players) + sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)))"
-        },
-        {
-          "lhs": "cp_out_split_perperson",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_cp(only_common_coins_switcher, floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players))"
-        },
-        {
-          "lhs": "cp_out_split_leftover",
-          "rhs": [
-            "cp_in_exchange",
-            "ep_in_exchange",
-            "gp_in_exchange",
-            "num_players",
-            "only_common_coins_switcher",
-            "pp_in_exchange",
-            "sp_in_exchange"
-          ],
-          "formula": "calc_cp(only_common_coins_switcher, (-num_players*floor(sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)/num_players) + sum_to_cp(pp_in_exchange, gp_in_exchange, ep_in_exchange, sp_in_exchange, cp_in_exchange)))"
-        }
-      ]
     },
     {
       "path": "calculators/dodecagon-area-calculator.html",
@@ -13878,14 +13578,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/engineering-notation-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
       "path": "calculators/epds-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -13898,43 +13590,8 @@
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 7,
-      "compiled": 0,
+      "compiled": 4,
       "unsupported": [
-        {
-          "lhs": "employee_contribution",
-          "rhs": [
-            "basic_pay",
-            "dearness_allowance",
-            "employee_percent"
-          ],
-          "formula": "copy_function((1/100)*employee_percent*(basic_pay + dearness_allowance))"
-        },
-        {
-          "lhs": "employer_contribution",
-          "rhs": [
-            "basic_pay",
-            "dearness_allowance",
-            "employer_percent"
-          ],
-          "formula": "moreThanZeroCondition(basic_pay + dearness_allowance - 15000, copy_function((1/100)*employer_percent*(basic_pay + dearness_allowance)) + copy_function((833/10000)*basic_pay + (833/10000)*dearness_allowance - 2499/2), copy_function((1/100)*employer_percent*(basic_pay + dearness_allowance)))"
-        },
-        {
-          "lhs": "employer_contribution_main",
-          "rhs": [
-            "basic_pay",
-            "dearness_allowance",
-            "employer_percent"
-          ],
-          "formula": "copy_function((1/100)*employer_percent*(basic_pay + dearness_allowance))"
-        },
-        {
-          "lhs": "employer_contribution_eps_excess",
-          "rhs": [
-            "basic_pay",
-            "dearness_allowance"
-          ],
-          "formula": "copy_function((833/10000)*basic_pay + (833/10000)*dearness_allowance - 2499/2)"
-        },
         {
           "lhs": "epf_amt",
           "rhs": [
@@ -14159,14 +13816,6 @@
           "formula": "asinh((1/599584916)*acceleration*time_rest2)"
         }
       ]
-    },
-    {
-      "path": "calculators/expanded-form-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
     },
     {
       "path": "calculators/expected-utility-calculator.html",
@@ -14510,7 +14159,7 @@
     },
     {
       "path": "calculators/fifth-root-calculator.html",
-      "noindex": true,
+      "noindex": false,
       "dedicatedRuntime": false,
       "total": 1,
       "compiled": 1,
@@ -14841,7 +14490,7 @@
     },
     {
       "path": "calculators/fourth-root-calculator.html",
-      "noindex": true,
+      "noindex": false,
       "dedicatedRuntime": false,
       "total": 1,
       "compiled": 1,
@@ -14849,7 +14498,7 @@
     },
     {
       "path": "calculators/fraction-to-decimal-converter.html",
-      "noindex": true,
+      "noindex": false,
       "dedicatedRuntime": false,
       "total": 1,
       "compiled": 1,
@@ -17155,7 +16804,7 @@
     },
     {
       "path": "calculators/gambrel-roof-calculator.html",
-      "noindex": false,
+      "noindex": true,
       "dedicatedRuntime": false,
       "total": 137,
       "compiled": 137,
@@ -17300,14 +16949,6 @@
     },
     {
       "path": "calculators/gmat-score-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 5,
-      "compiled": 5,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/goalie-save-percentage-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 5,
@@ -18984,14 +18625,6 @@
       ]
     },
     {
-      "path": "calculators/hypothesis-testing-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
       "path": "calculators/ibuprofen-dosage-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -19457,14 +19090,6 @@
           "formula": "get_size(diameter)"
         }
       ]
-    },
-    {
-      "path": "calculators/inches-to-yard-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
     },
     {
       "path": "calculators/inclined-plane-calculator.html",
@@ -20423,14 +20048,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/kelvin-to-fahrenheit-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
       "path": "calculators/kg-to-newtons-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -20538,14 +20155,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/knots-to-mph-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 8,
-      "compiled": 8,
-      "unsupported": []
-    },
-    {
       "path": "calculators/knudsen-number-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -20559,14 +20168,6 @@
       "dedicatedRuntime": false,
       "total": 7,
       "compiled": 7,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/kpa-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 6,
-      "compiled": 6,
       "unsupported": []
     },
     {
@@ -20587,22 +20188,6 @@
     },
     {
       "path": "calculators/kpa-to-psi-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/ksi-to-mpa-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/ksi-to-psi-conversion.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 2,
@@ -20886,7 +20471,7 @@
       "noindex": false,
       "dedicatedRuntime": false,
       "total": 145,
-      "compiled": 72,
+      "compiled": 93,
       "unsupported": [
         {
           "lhs": "fresh_total_cost",
@@ -21147,41 +20732,6 @@
             "user_cup_cost"
           ],
           "formula": "-permit_cost - receipt_cost + receipt_total_cost - cost_of_cups(desired_servings, serving_size, change_cup_cost, user_cup_cost)"
-        },
-        {
-          "lhs": "receipt_total_cost_copy",
-          "rhs": [
-            "receipt_total_cost"
-          ],
-          "formula": "copy(receipt_total_cost)"
-        },
-        {
-          "lhs": "fresh_total_cost_copy",
-          "rhs": [
-            "fresh_total_cost"
-          ],
-          "formula": "copy(fresh_total_cost)"
-        },
-        {
-          "lhs": "mix_total_cost_copy",
-          "rhs": [
-            "mix_total_cost"
-          ],
-          "formula": "copy(mix_total_cost)"
-        },
-        {
-          "lhs": "mix_total_cost_2_copy",
-          "rhs": [
-            "mix_total_cost_2"
-          ],
-          "formula": "copy(mix_total_cost_2)"
-        },
-        {
-          "lhs": "conc_total_cost_copy",
-          "rhs": [
-            "conc_total_cost"
-          ],
-          "formula": "copy(conc_total_cost)"
         },
         {
           "lhs": "receipt_cost",
@@ -21542,123 +21092,6 @@
             "user_cup_cost"
           ],
           "formula": "cost_of_cups(desired_servings, serving_size, change_cup_cost, user_cup_cost)"
-        },
-        {
-          "lhs": "target_profit_goal",
-          "rhs": [
-            "target_profit"
-          ],
-          "formula": "copy(target_profit)"
-        },
-        {
-          "lhs": "receipt_profit_copy",
-          "rhs": [
-            "receipt_profit"
-          ],
-          "formula": "copy(receipt_profit)"
-        },
-        {
-          "lhs": "fresh_profit_copy",
-          "rhs": [
-            "fresh_profit"
-          ],
-          "formula": "copy(fresh_profit)"
-        },
-        {
-          "lhs": "conc_profit_copy",
-          "rhs": [
-            "conc_profit"
-          ],
-          "formula": "copy(conc_profit)"
-        },
-        {
-          "lhs": "mix_profit_copy",
-          "rhs": [
-            "mix_profit"
-          ],
-          "formula": "copy(mix_profit)"
-        },
-        {
-          "lhs": "mix_profit_2_copy",
-          "rhs": [
-            "mix_profit_2"
-          ],
-          "formula": "copy(mix_profit_2)"
-        },
-        {
-          "lhs": "fresh_ingredients_cost_copy",
-          "rhs": [
-            "fresh_ingredients_cost"
-          ],
-          "formula": "copy(fresh_ingredients_cost)"
-        },
-        {
-          "lhs": "conc_ingredients_cost_copy",
-          "rhs": [
-            "conc_ingredients_cost"
-          ],
-          "formula": "copy(conc_ingredients_cost)"
-        },
-        {
-          "lhs": "mix_ingredients_cost_copy",
-          "rhs": [
-            "mix_ingredients_cost"
-          ],
-          "formula": "copy(mix_ingredients_cost)"
-        },
-        {
-          "lhs": "mix_ingredients_cost_copy_2",
-          "rhs": [
-            "mix_ingredients_cost_2"
-          ],
-          "formula": "copy(mix_ingredients_cost_2)"
-        },
-        {
-          "lhs": "indirect_cost_copy",
-          "rhs": [
-            "indirect_cost"
-          ],
-          "formula": "copy(indirect_cost)"
-        },
-        {
-          "lhs": "receipt_cost_per_serving",
-          "rhs": [
-            "desired_servings",
-            "receipt_total_cost"
-          ],
-          "formula": "copy(receipt_total_cost/desired_servings)"
-        },
-        {
-          "lhs": "fresh_cost_per_serving",
-          "rhs": [
-            "desired_servings",
-            "fresh_total_cost"
-          ],
-          "formula": "copy(fresh_total_cost/desired_servings)"
-        },
-        {
-          "lhs": "conc_cost_per_serving",
-          "rhs": [
-            "conc_total_cost",
-            "desired_servings"
-          ],
-          "formula": "copy(conc_total_cost/desired_servings)"
-        },
-        {
-          "lhs": "mix_cost_per_serving",
-          "rhs": [
-            "desired_servings",
-            "mix_total_cost"
-          ],
-          "formula": "copy(mix_total_cost/desired_servings)"
-        },
-        {
-          "lhs": "mix_cost_per_serving_2",
-          "rhs": [
-            "desired_servings",
-            "mix_total_cost_2"
-          ],
-          "formula": "copy(mix_total_cost_2/desired_servings)"
         },
         {
           "lhs": "profit",
@@ -22246,47 +21679,8 @@
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 20,
-      "compiled": 17,
-      "unsupported": [
-        {
-          "lhs": "winning_odds",
-          "rhs": [
-            "balls_in_pool",
-            "balls_to_be_drawn",
-            "drawn_match",
-            "num_match",
-            "pool_drawn"
-          ],
-          "formula": "get_combinations(balls_in_pool, balls_to_be_drawn)/(get_combinations(balls_to_be_drawn, num_match)*get_combinations(pool_drawn, drawn_match))"
-        },
-        {
-          "lhs": "odds_bonus_ball",
-          "rhs": [
-            "balls_in_pool",
-            "balls_to_be_drawn",
-            "drawn_match_1",
-            "num_matches",
-            "pool_drawn"
-          ],
-          "formula": "pool_drawn*get_combinations(balls_in_pool, balls_to_be_drawn)/(drawn_match_1*get_combinations(balls_to_be_drawn, num_matches)*get_combinations(pool_drawn, drawn_match_1))"
-        },
-        {
-          "lhs": "odds_bonus_separate",
-          "rhs": [
-            "balls_bonus_pool",
-            "balls_in_pool",
-            "balls_to_be_drawn",
-            "balls_to_drawn",
-            "bonus_match",
-            "bonus_pool_drawn",
-            "drawn_match",
-            "matches_bonus_pool",
-            "num_match",
-            "pool_drawn"
-          ],
-          "formula": "(get_combinations(balls_bonus_pool, balls_to_drawn)*get_combinations(balls_in_pool, balls_to_be_drawn)/(get_combinations(balls_to_be_drawn, num_match)*get_combinations(balls_to_drawn, matches_bonus_pool)*get_combinations(bonus_pool_drawn, bonus_match)*get_combinations(pool_drawn, drawn_match)))"
-        }
-      ]
+      "compiled": 20,
+      "unsupported": []
     },
     {
       "path": "calculators/lottery-tax-calculator.html",
@@ -23109,14 +22503,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/metric-to-standard-converter.html",
-      "noindex": false,
-      "dedicatedRuntime": false,
-      "total": 98,
-      "compiled": 98,
-      "unsupported": []
-    },
-    {
       "path": "calculators/mews-score-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -23277,14 +22663,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/miles-per-year-calculator.html",
-      "noindex": false,
-      "dedicatedRuntime": false,
-      "total": 84,
-      "compiled": 84,
-      "unsupported": []
-    },
-    {
       "path": "calculators/miles-to-dollars-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -23364,14 +22742,6 @@
       "dedicatedRuntime": false,
       "total": 15,
       "compiled": 15,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/minutes-to-years-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 14,
-      "compiled": 14,
       "unsupported": []
     },
     {
@@ -23471,14 +22841,6 @@
       "dedicatedRuntime": false,
       "total": 31,
       "compiled": 31,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/mm-to-atm-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
       "unsupported": []
     },
     {
@@ -23745,14 +23107,6 @@
           "formula": "dose*get_methadon(dose)"
         }
       ]
-    },
-    {
-      "path": "calculators/mmhg-to-atm-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
     },
     {
       "path": "calculators/mobius-strip-calculator.html",
@@ -25048,14 +24402,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/nautical-mile-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 7,
-      "compiled": 7,
-      "unsupported": []
-    },
-    {
       "path": "calculators/navy-prt-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -25179,26 +24525,8 @@
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 2,
-      "compiled": 0,
-      "unsupported": [
-        {
-          "lhs": "combinations",
-          "rhs": [
-            "events",
-            "successes"
-          ],
-          "formula": "get_combinations(events - 1, successes - 1)"
-        },
-        {
-          "lhs": "distribution",
-          "rhs": [
-            "events",
-            "proba_of_success",
-            "successes"
-          ],
-          "formula": "(pow(proba_of_success, successes)*pow(1 - proba_of_success, events - successes)*get_combinations(events - 1, successes - 1))"
-        }
-      ]
+      "compiled": 2,
+      "unsupported": []
     },
     {
       "path": "calculators/negative-exponents-calculator.html",
@@ -25306,14 +24634,6 @@
           "formula": "TT(age - 1, risk, gestation)"
         }
       ]
-    },
-    {
-      "path": "calculators/newton-meter-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
     },
     {
       "path": "calculators/nickels-to-dollars-calculator.html",
@@ -25900,27 +25220,11 @@
       "unsupported": []
     },
     {
-      "path": "calculators/ounces-to-pounds-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 4,
-      "compiled": 4,
-      "unsupported": []
-    },
-    {
       "path": "calculators/overtime-paycheck-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 12,
       "compiled": 12,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/overweight-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 11,
-      "compiled": 11,
       "unsupported": []
     },
     {
@@ -25937,14 +25241,6 @@
       "dedicatedRuntime": false,
       "total": 7,
       "compiled": 7,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/oz-to-cc-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
       "unsupported": []
     },
     {
@@ -26284,191 +25580,8 @@
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 13,
-      "compiled": 0,
-      "unsupported": [
-        {
-          "lhs": "nume4",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(4, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume5",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(5, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume6",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(6, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume7",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(7, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume8",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(8, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume9",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(9, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume10",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(10, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume11",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(11, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume12",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(12, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol, include_symbol)"
-        },
-        {
-          "lhs": "nume13",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(13, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume14",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(14, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume15",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(15, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        },
-        {
-          "lhs": "nume16",
-          "rhs": [
-            "case_sensitive",
-            "include_number",
-            "include_symbol",
-            "include_upper_case",
-            "number_allowed",
-            "special_char_choice",
-            "special_char_exclude",
-            "special_char_include"
-          ],
-          "formula": "numberPerm(16, 26, case_sensitive, include_upper_case, number_allowed, include_number, special_char_choice, special_char_exclude, special_char_include, include_symbol)"
-        }
-      ]
+      "compiled": 13,
+      "unsupported": []
     },
     {
       "path": "calculators/password-entropy-calculator.html",
@@ -27232,7 +26345,7 @@
     },
     {
       "path": "calculators/pizza-tip-calculator.html",
-      "noindex": false,
+      "noindex": true,
       "dedicatedRuntime": false,
       "total": 27,
       "compiled": 27,
@@ -27434,23 +26547,8 @@
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 15,
-      "compiled": 13,
-      "unsupported": [
-        {
-          "lhs": "salt_to_add_copy",
-          "rhs": [
-            "salt_to_add"
-          ],
-          "formula": "copy(salt_to_add)"
-        },
-        {
-          "lhs": "replace_volume_copy",
-          "rhs": [
-            "replace_volume"
-          ],
-          "formula": "copy(replace_volume)"
-        }
-      ]
+      "compiled": 15,
+      "unsupported": []
     },
     {
       "path": "calculators/pool-shock-calculator.html",
@@ -27668,14 +26766,6 @@
     },
     {
       "path": "calculators/pounds-to-lbs-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/pounds-to-stone-converter.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 2,
@@ -28107,14 +27197,6 @@
       "dedicatedRuntime": false,
       "total": 22,
       "compiled": 22,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/pressure-unit-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 6,
-      "compiled": 6,
       "unsupported": []
     },
     {
@@ -29134,7 +28216,7 @@
     },
     {
       "path": "calculators/pte-score-calculator.html",
-      "noindex": false,
+      "noindex": true,
       "dedicatedRuntime": false,
       "total": 2,
       "compiled": 2,
@@ -30176,14 +29258,6 @@
       "dedicatedRuntime": false,
       "total": 20,
       "compiled": 20,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/reverse-time-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 12,
-      "compiled": 12,
       "unsupported": []
     },
     {
@@ -31640,14 +30714,6 @@
       "dedicatedRuntime": false,
       "total": 52,
       "compiled": 52,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/scientific-notation-equation-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
       "unsupported": []
     },
     {
@@ -34627,14 +33693,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/square-centimeters-to-square-millimeters-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
       "path": "calculators/square-feet-converter.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -34667,14 +33725,6 @@
       "unsupported": []
     },
     {
-      "path": "calculators/square-miles-to-square-km-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
       "path": "calculators/square-pyramid-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
@@ -34688,14 +33738,6 @@
       "dedicatedRuntime": false,
       "total": 24,
       "compiled": 24,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/square-yard-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 8,
-      "compiled": 8,
       "unsupported": []
     },
     {
@@ -34760,31 +33802,6 @@
       "total": 35,
       "compiled": 35,
       "unsupported": []
-    },
-    {
-      "path": "calculators/standard-form-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 2,
-      "compiled": 2,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/standard-notation-calculator.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 3,
-      "compiled": 2,
-      "unsupported": [
-        {
-          "lhs": "raw_number",
-          "rhs": [
-            "decimal",
-            "sig_fig"
-          ],
-          "formula": "round_number(decimal, sig_fig)"
-        }
-      ]
     },
     {
       "path": "calculators/standing-desk-height-calculator.html",
@@ -39668,7 +38685,7 @@
     },
     {
       "path": "calculators/weird-units-converter.html",
-      "noindex": false,
+      "noindex": true,
       "dedicatedRuntime": false,
       "total": 37,
       "compiled": 37,
@@ -39840,30 +38857,6 @@
       "dedicatedRuntime": false,
       "total": 16,
       "compiled": 16,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/yard-conversion.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 16,
-      "compiled": 16,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/yard-to-meter-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 4,
-      "compiled": 4,
-      "unsupported": []
-    },
-    {
-      "path": "calculators/yard-to-mile-converter.html",
-      "noindex": true,
-      "dedicatedRuntime": false,
-      "total": 4,
-      "compiled": 4,
       "unsupported": []
     },
     {

@@ -1,18 +1,18 @@
 # Calculator health audit
 
-Generated 2026-12-10T23:30:19.229Z. Pages checked: **4128**. Runtime keys detected: **138**.
+Generated 2026-12-10T23:40:05.022Z. Pages checked: **4128**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 
 ## Summary
 - missing calculator runtime: **2077**
-- incomplete trust/content: **1372**
-- thin/incomplete page: **200**
-- healthy by static checks: **189**
-- partially unsupported runtime: **174**
-- fully unsupported runtime: **116**
+- incomplete trust/content: **1358**
+- thin/incomplete page: **214**
+- healthy by static checks: **195**
+- partially unsupported runtime: **172**
+- fully unsupported runtime: **112**
 
-## fully unsupported runtime (116)
+## fully unsupported runtime (112)
 - calculators/acft-calculator.html — equations 0/19 compiled
 - calculators/adderall-dosage-calculator.html — equations 0/3 compiled
 - calculators/adjoint-matrix-calculator.html — equations 0/29 compiled
@@ -44,7 +44,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/cidr-calculator.html — equations 0/39 compiled
 - calculators/coin-flipper.html — equations 0/1 compiled
 - calculators/condition-number-calculator.html — equations 0/2 compiled
-- calculators/contrast-ratio-calculator.html — equations 0/13 compiled
 - calculators/coronavirus-mask-calculator.html — equations 0/5 compiled
 - calculators/credit-card-minimum-payment-calculator.html — equations 0/21 compiled
 - calculators/days-until-december-calculator.html — equations 0/1 compiled
@@ -60,7 +59,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dog-harness-size-calculator.html — equations 0/4 compiled
 - calculators/early-loan-payoff-calculator.html — equations 0/1 compiled
 - calculators/easter-calculator.html — equations 0/13 compiled
-- calculators/epf-calculator.html — equations 0/7 compiled
 - calculators/fica-tax-calculator.html — equations 0/5 compiled
 - calculators/fish-oil-calculator.html — equations 0/1 compiled
 - calculators/florida-sales-tax-calculator.html — equations 0/1 compiled
@@ -95,7 +93,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/monty-hall-problem-calculator.html — equations 0/7 compiled
 - calculators/mortgage-acceleration-calculator.html — equations 0/1 compiled
 - calculators/mortgage-refinance-calculator.html — equations 0/2 compiled
-- calculators/negative-binomial-distribution-calculator.html — equations 0/2 compiled
 - calculators/newborn-hyperbilirubinemia-assessment-calculator.html — equations 0/2 compiled
 - calculators/nor-calculator.html — equations 0/10 compiled
 - calculators/note-frequency-calculator.html — equations 0/2 compiled
@@ -103,7 +100,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/ohio-sales-tax-calculator.html — equations 0/1 compiled
 - calculators/or-calculator.html — equations 0/10 compiled
 - calculators/order-of-magnitude-calculator.html — equations 0/2 compiled
-- calculators/password-combination-calculator.html — equations 0/13 compiled
 - calculators/password-entropy-calculator.html — equations 0/1 compiled
 - calculators/pint-to-pound-conversion.html — equations 0/2 compiled
 - calculators/place-value-calculator.html — equations 0/3 compiled
@@ -130,7 +126,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/vacation-countdown-calculator.html — equations 0/5 compiled
 - calculators/wedding-countdown-calculator.html — equations 0/5 compiled
 
-## healthy by static checks (189)
+## healthy by static checks (195)
 - calculators/absolute-value-equation-calculator.html — key `absolute-value-equation`
 - calculators/absolute-value-inequalities-calculator.html — key `absolute-value-inequalities`
 - calculators/accumulated-depreciation-calculator.html — key `accumulated-depreciation`
@@ -153,6 +149,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/board-foot-calculator.html — key `board-foot`
 - calculators/body-adiposity-index-calculator.html — key `bai`
 - calculators/box-method-calculator.html — key `box-method`
+- calculators/bradford-factor-calculator.html — equations 3/3 compiled
 - calculators/brick-calculator.html — key `brick`
 - calculators/caesar-cipher-shifter.html
 - calculators/cagr-calculator.html — key `cagr`
@@ -205,8 +202,11 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/feet-to-inches-calculator.html — key `feet-to-inches`
 - calculators/fence-calculator.html — key `fence`
 - calculators/fibonacci-calculator.html — key `fibonacci`
+- calculators/fifth-root-calculator.html — equations 1/1 compiled
 - calculators/flight-carbon-footprint-calculator.html — key `flight-carbon`
 - calculators/flooring-calculator.html — key `flooring`
+- calculators/fourth-root-calculator.html — equations 1/1 compiled
+- calculators/fraction-to-decimal-converter.html — equations 1/1 compiled
 - calculators/fraction-to-percent-calculator.html — key `fraction-to-percent`
 - calculators/frequency-distribution-calculator.html — key `frequency-distribution`
 - calculators/gcd-calculator.html
@@ -227,6 +227,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/hex-to-text-converter.html
 - calculators/hours-to-minutes-calculator.html — key `hours-to-minutes`
 - calculators/image-file-size-calculator.html — key `image-file-size`
+- calculators/inches-to-yard-conversion.html
 - calculators/inequality-to-interval-notation-calculator.html — key `inequality-to-interval-notation`
 - calculators/insulation-calculator.html — key `insulation`
 - calculators/interest-only-mortgage-calculator.html — equations 8/8 compiled
@@ -280,6 +281,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/rational-or-irrational-calculator.html
 - calculators/rational-zeros-calculator.html
 - calculators/rebar-calculator.html — key `rebar`
+- calculators/relative-standard-deviation-calculator.html — equations 2/2 compiled
 - calculators/relatively-prime-calculator.html
 - calculators/residual-calculator.html
 - calculators/reverse-text-generator.html
@@ -321,7 +323,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/words-per-minute-calculator.html — key `words-per-minute`
 - calculators/z-score-calculator.html — key `z-score`
 
-## incomplete trust/content (1372)
+## incomplete trust/content (1358)
 - calculators/0-60-calculator.html — equations 3/3 compiled
 - calculators/100-day-calculator.html — equations 3/3 compiled
 - calculators/120-day-calculator.html — equations 4/4 compiled
@@ -409,7 +411,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/arterial-age-calculator.html — equations 1/1 compiled
 - calculators/arterial-blood-ph-calculator.html — equations 1/1 compiled
 - calculators/asa-triangle-calculator.html — equations 4/4 compiled
-- calculators/atm-conversion.html — equations 6/6 compiled
 - calculators/attrition-rate-calculator.html — equations 4/4 compiled
 - calculators/audio-file-size-calculator.html — equations 7/7 compiled
 - calculators/audiobook-speed-calculator.html — equations 9/9 compiled
@@ -533,7 +534,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/cent-to-square-meter-converter.html — equations 4/4 compiled
 - calculators/center-of-ellipse-calculator.html — equations 22/22 compiled
 - calculators/centimeter-calculator.html — equations 18/18 compiled
-- calculators/central-limit-theorem-calculator.html — equations 5/5 compiled
 - calculators/centroid-of-a-triangle-calculator.html — equations 8/8 compiled
 - calculators/cephalexin-for-cats-dosage-calculator.html — equations 14/14 compiled
 - calculators/cephalexin-for-dogs-dosage-calculator.html — equations 12/12 compiled
@@ -619,7 +619,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/crosswind-calculator.html — equations 14/14 compiled
 - calculators/cryptocurrency-footprint-calculator.html — equations 106/106 compiled
 - calculators/cube-density-calculator.html — equations 9/9 compiled
-- calculators/cubic-inches-to-gallons-converter.html — equations 4/4 compiled
 - calculators/cuboid-calculator.html — equations 12/12 compiled
 - calculators/cuboid-volume-calculator.html — equations 8/8 compiled
 - calculators/cups-to-gallons-converter.html — equations 4/4 compiled
@@ -688,6 +687,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dividend-payout-ratio-calculator.html — equations 9/9 compiled
 - calculators/diy-shed-cost-calculator.html — equations 12/12 compiled
 - calculators/dm-converter.html — equations 26/26 compiled
+- calculators/dnd-money-conversion.html
 - calculators/dodecagon-area-calculator.html — equations 15/15 compiled
 - calculators/dodecagon-calculator.html — equations 25/25 compiled
 - calculators/dog-bmi-calculator.html — equations 3/3 compiled
@@ -747,7 +747,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/energy-conversion-calculator.html — equations 16/16 compiled
 - calculators/engagement-rate-calculator.html — equations 31/31 compiled
 - calculators/engine-displacement-calculator.html — equations 4/4 compiled
-- calculators/engineering-notation-calculator.html — equations 2/2 compiled
 - calculators/epds-calculator.html — equations 1/1 compiled
 - calculators/epoxy-calculator.html — equations 7/7 compiled
 - calculators/epworth-sleepiness-scale-calculator.html — equations 1/1 compiled
@@ -762,7 +761,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/exclusive-pumping-calculator.html — equations 17/17 compiled
 - calculators/exhaust-diameter-calculator.html — equations 9/9 compiled
 - calculators/exit-rate-calculator.html — equations 3/3 compiled
-- calculators/expanded-form-calculator.html — equations 2/2 compiled
 - calculators/expected-utility-calculator.html — equations 5/5 compiled
 - calculators/expense-ratio-calculator.html — equations 18/18 compiled
 - calculators/exponential-distribution-calculator.html — equations 14/14 compiled
@@ -810,7 +808,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/forward-converter-calculator.html — equations 13/13 compiled
 - calculators/forward-premium-calculator.html — equations 6/6 compiled
 - calculators/forward-rate-calculator.html — equations 5/5 compiled
-- calculators/fraction-to-decimal-converter.html — equations 1/1 compiled
 - calculators/fractional-odds-calculator.html — equations 19/19 compiled
 - calculators/free-cash-flow-calculator.html — equations 18/18 compiled
 - calculators/free-fall-distance-calculator.html — equations 8/8 compiled
@@ -822,6 +819,11 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/frequency-bandwidth-calculator.html — equations 15/15 compiled
 - calculators/frequency-calculator.html — equations 2/2 compiled
 - calculators/frequency-of-light-calculator.html — equations 3/3 compiled
+- calculators/frequency-to-wavelength-calculator.html — equations 3/3 compiled
+- calculators/fresh-frozen-plasma-dose-calculator.html — equations 4/4 compiled
+- calculators/fresh-to-dry-herb-conversion-calculator.html — equations 40/40 compiled
+- calculators/fresnel-zone-calculator.html — equations 26/26 compiled
+- calculators/fret-calculator.html — equations 54/54 compiled
 
 ## missing calculator runtime (2077)
 - calculators/10k-pace-calculator.html
@@ -1325,7 +1327,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dog-nutrition-calculator.html
 - calculators/dog-pregnancy-calculator.html
 
-## partially unsupported runtime (174)
+## partially unsupported runtime (172)
 - calculators/10-1-arm-calculator.html — equations 3/4 compiled
 - calculators/100-amp-wire-size-calculator.html — equations 10/15 compiled
 - calculators/24v-wire-size-calculator.html — equations 11/16 compiled
@@ -1372,6 +1374,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/compound-growth-calculator.html — equations 3/9 compiled
 - calculators/container-loading-calculator.html — equations 8/9 compiled
 - calculators/continuity-correction-calculator.html — equations 5/7 compiled
+- calculators/contrast-ratio-calculator.html — equations 2/13 compiled
 - calculators/cosh-calculator.html — equations 10/14 compiled
 - calculators/credit-card-payment-calculator.html — equations 2/3 compiled
 - calculators/cross-stitch-calculator.html — equations 15/18 compiled
@@ -1383,7 +1386,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/diamond-carat-calculator.html — equations 46/62 compiled
 - calculators/diamond-weight-calculator.html — equations 4/8 compiled
 - calculators/discount-rate-calculator.html — equations 12/13 compiled
-- calculators/dnd-money-conversion.html — equations 18/36 compiled
 - calculators/dot-product-calculator.html — equations 15/16 compiled
 - calculators/dpmo-calculator.html — equations 10/11 compiled
 - calculators/drake-equation-for-love-calculator.html — equations 2/4 compiled
@@ -1391,6 +1393,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/egg-boiling-calculator.html — equations 2/6 compiled
 - calculators/egg-freezing-calculator.html — equations 2/6 compiled
 - calculators/ellipse-standard-form-calculator.html — equations 24/28 compiled
+- calculators/epf-calculator.html — equations 4/7 compiled
 - calculators/exact-value-of-trig-functions-calculator.html — equations 17/21 compiled
 - calculators/exoplanet-travel-planner-calculator.html — equations 93/96 compiled
 - calculators/exponential-notation-calculator.html — equations 2/6 compiled
@@ -1415,12 +1418,11 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/inches-to-ring-size-converter.html — equations 17/18 compiled
 - calculators/laser-brightness-calculator.html — equations 3/5 compiled
 - calculators/lat-long-to-utm-converter.html — equations 2/12 compiled
-- calculators/lemonade-stand-calculator.html — equations 72/145 compiled
+- calculators/lemonade-stand-calculator.html — equations 93/145 compiled
 - calculators/liquid-ethylene-density-calculator.html — equations 3/4 compiled
 - calculators/liters-to-pounds-calculator.html — equations 3/5 compiled
 - calculators/llama-calculator.html — equations 12/13 compiled
 - calculators/long-term-care-calculator.html — equations 3/4 compiled
-- calculators/lottery-calculator.html — equations 17/20 compiled
 - calculators/lottery-tax-calculator.html — equations 3/13 compiled
 - calculators/lumpsum-calculator.html — equations 3/4 compiled
 - calculators/meat-footprint-calculator.html — equations 128/129 compiled
@@ -1445,7 +1447,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/pcb-impedance-calculator.html — equations 18/42 compiled
 - calculators/percentage-return-calculator.html — equations 18/22 compiled
 - calculators/pivot-point-calculator.html — equations 100/102 compiled
-- calculators/pool-salt-calculator.html — equations 13/15 compiled
 - calculators/post-judgment-interest-calculator.html — equations 3/7 compiled
 - calculators/power-analysis-calculator.html — equations 8/20 compiled
 - calculators/power-reducing-calculator.html — equations 12/19 compiled
@@ -1472,7 +1473,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/space-travel-calculator.html — equations 92/93 compiled
 - calculators/speeds-and-feeds-calculator.html — equations 14/25 compiled
 - calculators/ssa-triangle-calculator.html — equations 12/15 compiled
-- calculators/standard-notation-calculator.html — equations 2/3 compiled
 - calculators/stillbirth-risk-calculator.html — equations 3/4 compiled
 - calculators/stop-bang-calculator.html — equations 3/12 compiled
 - calculators/student-loan-payment-calculator.html — equations 10/56 compiled
@@ -1501,7 +1501,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/water-density-calculator.html — equations 5/6 compiled
 - calculators/zulu-time-converter.html — equations 3/10 compiled
 
-## thin/incomplete page (200)
+## thin/incomplete page (214)
 - calculators/16-10-aspect-ratio-calculator.html — equations 2/2 compiled
 - calculators/16-9-aspect-ratio-calculator.html — equations 2/2 compiled
 - calculators/aaa-triangle-calculator.html — equations 3/3 compiled
@@ -1513,16 +1513,17 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/age-in-minutes-calculator.html — equations 3/3 compiled
 - calculators/age-in-months-calculator.html — equations 3/3 compiled
 - calculators/angle-of-impact-calculator.html — equations 3/3 compiled
-- calculators/angstrom-to-nm-converter.html — equations 4/4 compiled
+- calculators/angstrom-to-nm-converter.html
 - calculators/angular-resolution-calculator.html — equations 3/3 compiled
 - calculators/apc-calculator.html — equations 3/3 compiled
 - calculators/arcus-tangent-calculator.html — equations 2/2 compiled
+- calculators/atm-conversion.html
 - calculators/attenuation-calculator.html — equations 3/3 compiled
 - calculators/average-percentage-calculator.html — key `average-percentage`
 - calculators/ballistic-coefficient-calculator.html — equations 4/4 compiled
 - calculators/bandwidth-calculator.html — equations 3/3 compiled
 - calculators/bar-to-atm-conversion.html — equations 2/2 compiled
-- calculators/bar-to-psig-converter.html — equations 2/2 compiled
+- calculators/bar-to-psig-converter.html
 - calculators/beat-frequency-calculator.html — equations 3/3 compiled
 - calculators/billable-hours-calculator.html — equations 3/3 compiled
 - calculators/binomial-coefficient-calculator.html — key `binomial-coefficient`
@@ -1530,7 +1531,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/boat-loan-calculator.html — equations 8/8 compiled
 - calculators/bounce-rate-calculator.html — equations 3/3 compiled
 - calculators/bowling-average-calculator.html — equations 3/3 compiled
-- calculators/bradford-factor-calculator.html — equations 3/3 compiled
 - calculators/butter-stick-converter.html — key `butter-stick`
 - calculators/capital-gains-yield-calculator.html — equations 6/6 compiled
 - calculators/carnot-efficiency-calculator.html — equations 3/3 compiled
@@ -1538,6 +1538,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/cc-to-oz-converter.html — equations 2/2 compiled
 - calculators/ccf-to-gallons-conversion.html — equations 2/2 compiled
 - calculators/centigrade-to-celsius-converter.html — equations 2/2 compiled
+- calculators/central-limit-theorem-calculator.html
 - calculators/cents-to-euros-calculator.html — equations 2/2 compiled
 - calculators/cm-to-ft-in-converter.html — equations 2/2 compiled
 - calculators/cm-to-mm-converter.html — equations 2/2 compiled
@@ -1553,6 +1554,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/css-aspect-ratio-calculator.html — equations 3/3 compiled
 - calculators/ctr-calculator.html — equations 3/3 compiled
 - calculators/cubic-feet-to-gallons-converter.html — equations 2/2 compiled
+- calculators/cubic-inches-to-gallons-converter.html
 - calculators/cups-to-oz-converter.html — equations 2/2 compiled
 - calculators/cups-to-pints-converter.html — equations 2/2 compiled
 - calculators/cups-to-quarts-converter.html — equations 2/2 compiled
@@ -1560,7 +1562,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/days-to-years-calculator.html — equations 2/2 compiled
 - calculators/decagram-to-gram-calculator.html — key `decagram-to-gram`
 - calculators/decimal-to-percent-converter.html — key `decimal-to-percent`
-- calculators/degrees-to-minutes-converter.html — equations 2/2 compiled
+- calculators/degrees-to-minutes-converter.html
 - calculators/degrees-to-radians-converter.html — equations 2/2 compiled
 - calculators/diameter-to-radius-calculator.html — equations 2/2 compiled
 - calculators/dic-syndrome-calculator.html — equations 1/1 compiled
@@ -1575,12 +1577,12 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/ebitda-margin-calculator.html — equations 3/3 compiled
 - calculators/effective-corporate-tax-rate-calculator.html — equations 3/3 compiled
 - calculators/ellipse-area-calculator.html — equations 3/3 compiled
+- calculators/engineering-notation-calculator.html
 - calculators/excess-electrons-calculator.html — equations 3/3 compiled
+- calculators/expanded-form-calculator.html
 - calculators/fertility-by-age-calculator.html — equations 2/2 compiled
-- calculators/fifth-root-calculator.html — equations 1/1 compiled
 - calculators/floor-division-calculator.html — equations 1/1 compiled
 - calculators/floor-function-calculator.html — equations 1/1 compiled
-- calculators/fourth-root-calculator.html — equations 1/1 compiled
 - calculators/frames-to-timecode-calculator.html — key `frames-to-timecode`
 - calculators/friction-coefficient-calculator.html — equations 3/3 compiled
 - calculators/friction-force-calculator.html — equations 3/3 compiled
@@ -1589,27 +1591,30 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/gas-oil-ratio-calculator.html — equations 3/3 compiled
 - calculators/gini-coefficient-calculator.html — equations 3/3 compiled
 - calculators/glycemic-load-calculator.html — equations 3/3 compiled
+- calculators/goalie-save-percentage-calculator.html
 - calculators/gvwr-calculator.html — equations 3/3 compiled
 - calculators/gwam-calculator.html — equations 3/3 compiled
 - calculators/hat-size-calculator.html — equations 3/3 compiled
 - calculators/heart-rate-recovery-calculator.html — equations 1/1 compiled
 - calculators/hedge-ratio-calculator.html — equations 3/3 compiled
 - calculators/hour-countdown-calculator.html — equations 2/2 compiled
+- calculators/hypothesis-testing-calculator.html
 - calculators/ibuprofen-dosage-calculator.html — equations 2/2 compiled
 - calculators/inch-pounds-to-foot-pounds-calculator.html — key `inch-foot-torque`
 - calculators/inches-to-fraction-calculator.html — key `inches-to-fraction`
-- calculators/inches-to-yard-conversion.html — equations 2/2 compiled
 - calculators/interest-coverage-ratio-calculator.html — equations 3/3 compiled
 - calculators/inverse-cosine-calculator.html — equations 2/2 compiled
 - calculators/inverse-sine-calculator.html — equations 2/2 compiled
 - calculators/inverse-tangent-calculator.html — equations 2/2 compiled
-- calculators/kelvin-to-fahrenheit-converter.html — equations 2/2 compiled
+- calculators/kelvin-to-fahrenheit-converter.html
 - calculators/kg-to-stones-converter.html — equations 2/2 compiled
+- calculators/knots-to-mph-converter.html
+- calculators/kpa-converter.html
 - calculators/kpa-to-atm-conversion.html — equations 2/2 compiled
 - calculators/kpa-to-mmhg-conversion.html — equations 2/2 compiled
 - calculators/kpa-to-psi-conversion.html — equations 2/2 compiled
-- calculators/ksi-to-mpa-converter.html — equations 2/2 compiled
-- calculators/ksi-to-psi-conversion.html — equations 2/2 compiled
+- calculators/ksi-to-mpa-converter.html
+- calculators/ksi-to-psi-conversion.html
 - calculators/lbs-to-g-converter.html — equations 2/2 compiled
 - calculators/lbs-to-pounds-converter.html — equations 2/2 compiled
 - calculators/lbs-to-stone-converter.html — equations 2/2 compiled
@@ -1619,14 +1624,16 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/margin-interest-calculator.html — equations 4/4 compiled
 - calculators/mesh-to-micron-converter.html — equations 2/2 compiled
 - calculators/meter-to-mile-converter.html — equations 2/2 compiled
+- calculators/metric-to-standard-converter.html
 - calculators/mg-to-lbs-converter.html — equations 2/2 compiled
 - calculators/mil-to-inch-conversion.html — equations 2/2 compiled
 - calculators/mil-to-mm-conversion.html — equations 2/2 compiled
 - calculators/miles-to-hours-converter.html — equations 3/3 compiled
 - calculators/million-to-lakh-converter.html — equations 2/2 compiled
-- calculators/mm-to-atm-converter.html — equations 2/2 compiled
+- calculators/minutes-to-years-conversion.html
+- calculators/mm-to-atm-converter.html
 - calculators/mm-to-inches-conversion.html — equations 2/2 compiled
-- calculators/mmhg-to-atm-conversion.html — equations 2/2 compiled
+- calculators/mmhg-to-atm-conversion.html
 - calculators/mode-calculator.html — key `mode`
 - calculators/money-factor-calculator.html — equations 2/2 compiled
 - calculators/mpa-to-psi-conversion.html — equations 2/2 compiled
@@ -1634,12 +1641,15 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/mps-calculator.html — equations 3/3 compiled
 - calculators/natural-gas-converter.html — equations 2/2 compiled
 - calculators/natural-log-calculator.html — equations 2/2 compiled
+- calculators/nautical-mile-calculator.html
 - calculators/negative-exponents-calculator.html — equations 3/3 compiled
 - calculators/negative-log-calculator.html — equations 3/3 compiled
-- calculators/newton-meter-calculator.html — equations 2/2 compiled
+- calculators/newton-meter-calculator.html
 - calculators/nickels-to-dollars-calculator.html — equations 2/2 compiled
 - calculators/nm-to-m-converter.html — equations 2/2 compiled
-- calculators/oz-to-cc-converter.html — equations 2/2 compiled
+- calculators/ounces-to-pounds-converter.html
+- calculators/overweight-calculator.html
+- calculators/oz-to-cc-converter.html
 - calculators/p-hat-calculator.html — equations 3/3 compiled
 - calculators/pa-to-psi-converter.html — equations 2/2 compiled
 - calculators/parallax-calculator.html — equations 4/4 compiled
@@ -1657,19 +1667,21 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/playback-speed-calculator.html — key `playback-speed`
 - calculators/poise-stokes-converter.html — equations 3/3 compiled
 - calculators/pounds-to-lbs-converter.html — equations 2/2 compiled
-- calculators/pounds-to-stone-converter.html — equations 2/2 compiled
+- calculators/pounds-to-stone-converter.html
+- calculators/pressure-unit-conversion.html
 - calculators/psi-to-atm-conversion.html — equations 2/2 compiled
 - calculators/quarters-to-dollars-calculator.html — equations 2/2 compiled
 - calculators/radical-calculator.html — equations 3/3 compiled
 - calculators/rate-pressure-product-calculator.html — equations 1/1 compiled
 - calculators/reciprocal-calculator.html — key `reciprocal`
 - calculators/reconstitution-calculator.html — equations 3/3 compiled
-- calculators/relative-standard-deviation-calculator.html — equations 2/2 compiled
 - calculators/resuspension-calculator.html — equations 3/3 compiled
 - calculators/revenue-calculator.html — equations 3/3 compiled
+- calculators/reverse-time-calculator.html
 - calculators/rotational-stiffness-calculator.html — equations 3/3 compiled
 - calculators/rule-of-72-calculator.html — equations 2/2 compiled
 - calculators/salary-inflation-calculator.html — equations 6/6 compiled
+- calculators/scientific-notation-equation-calculator.html
 - calculators/screen-ratio-calculator.html — equations 3/3 compiled
 - calculators/screen-size-calculator.html — key `screen-size`
 - calculators/sell-through-rate-calculator.html — equations 3/3 compiled
@@ -1679,12 +1691,14 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/sin-theta-calculator.html — equations 2/2 compiled
 - calculators/sine-function-calculator.html — equations 2/2 compiled
 - calculators/sobriety-calculator.html — equations 3/3 compiled
-- calculators/square-centimeters-to-square-millimeters-converter.html — equations 2/2 compiled
+- calculators/square-centimeters-to-square-millimeters-converter.html
 - calculators/square-feet-converter.html — equations 2/2 compiled
 - calculators/square-feet-to-cubic-yards-calculator.html — key `square-feet-to-cubic-yards`
-- calculators/square-yard-calculator.html — equations 8/8 compiled
+- calculators/square-miles-to-square-km-converter.html
+- calculators/square-yard-calculator.html
 - calculators/square-yards-calculator.html — key `square-yards`
-- calculators/standard-form-calculator.html — equations 2/2 compiled
+- calculators/standard-form-calculator.html
+- calculators/standard-notation-calculator.html
 - calculators/stone-to-kg-converter.html — equations 2/2 compiled
 - calculators/subtract-time-calculator.html — equations 3/3 compiled
 - calculators/tan-inverse-calculator.html — equations 2/2 compiled
@@ -1698,7 +1712,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/uncooked-to-cooked-rice-calculator.html — key `uncooked-to-cooked-rice`
 - calculators/vldl-calculator.html — equations 4/4 compiled
 - calculators/weighted-average-calculator.html — key `weighted-average`
-- calculators/yard-conversion.html — equations 16/16 compiled
-- calculators/yard-to-meter-converter.html — equations 4/4 compiled
-- calculators/yard-to-mile-converter.html — equations 4/4 compiled
+- calculators/yard-conversion.html
+- calculators/yard-to-meter-converter.html
+- calculators/yard-to-mile-converter.html
 - calculators/yards-to-acres-calculator.html — equations 2/2 compiled

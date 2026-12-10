@@ -22,6 +22,33 @@
     ceil: Math.ceil, floor: Math.floor, round: Math.round, fix: Math.trunc,
     min: Math.min, max: Math.max, pow: Math.pow,
     mod: function (a, b) { return ((a % b) + b) % b; },
+    copy: function (x) { return x; },
+    copy_function: function (x) { return x; },
+    takeRoot: function (x, exponent) { return Math.pow(x, exponent); },
+    moreThanZeroCondition: function (condition, whenTrue, whenFalse) { return condition > 0 ? whenTrue : whenFalse; },
+    if_greater_than_else: function (condition, whenTrue, whenFalse) { return condition > 0 ? whenTrue : whenFalse; },
+    if_less_than_else: function (condition, whenTrue, whenFalse) { return condition < 0 ? whenTrue : whenFalse; },
+    if_equal_else: function (condition, whenTrue, whenFalse) { return condition === 0 ? whenTrue : whenFalse; },
+    get_rounded_number: function (value, decimals) {
+      var places = Math.max(0, Math.min(12, Math.trunc(decimals)));
+      var scale = Math.pow(10, places);
+      return Math.round(value * scale) / scale;
+    },
+    get_combinations: function (n, r) {
+      n = Math.trunc(n); r = Math.trunc(r);
+      if (n < 0 || r < 0 || r > n) return NaN;
+      r = Math.min(r, n - r);
+      var result = 1;
+      for (var i = 1; i <= r; i++) result = result * (n - r + i) / i;
+      return result;
+    },
+    numberPerm: function (n, r) {
+      n = Math.trunc(n); r = Math.trunc(r);
+      if (n < 0 || r < 0 || r > n) return NaN;
+      var result = 1;
+      for (var i = 0; i < r; i++) result *= n - i;
+      return result;
+    },
     gamma: function gamma(z) {
       if (z < 0.5) return Math.PI / (Math.sin(Math.PI * z) * gamma(1 - z));
       z -= 1;
