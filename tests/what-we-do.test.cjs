@@ -38,5 +38,16 @@ assert.match(html, /\/calculator\/business\.html/);
 assert.match(html, /\/developers\//);
 assert.match(html, /\/embed\//);
 
-console.log('What We Do page test passed: ' + total.toLocaleString('en-US') +
-  ' published calculator links, canonical metadata, internal routes and ItemList schema.');
+const conversionScript = fs.readFileSync(path.join(root, 'assets/fc-conversion-events.js'), 'utf8');
+const contactHtml = fs.readFileSync(path.join(root, 'calculator/contact.html'), 'utf8');
+assert.match(conversionScript, /hs-form-event:on-submission:success/);
+assert.match(conversionScript, /generate_lead/);
+assert.match(conversionScript, /business_enquiry_click/);
+assert.match(conversionScript, /custom_calculator_click/);
+assert.doesNotMatch(conversionScript, /getFieldValue|email_address|phone_number/,
+  'Conversion events must not send form PII to analytics.');
+assert.ok(contactHtml.indexOf('fc-conversion-events.js') < contactHtml.indexOf('hsforms.net/forms/embed'),
+  'The HubSpot success listener loads before the embedded form script.');
+
+console.log('What We Do page and conversion tracking tests passed: ' + total.toLocaleString('en-US') +
+  ' published calculator links, canonical metadata, internal routes, ItemList schema and privacy-safe lead events.');
