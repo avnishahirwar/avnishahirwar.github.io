@@ -15,6 +15,6 @@ test('calculator learning center includes reproducible formulas, examples, instr
 });
 test('shared header and footer expose the calculator learning center',()=>{
  const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
- assert.ok(shell.includes("['Calculator Learning Center',r+'calculator-learning-center.html']"));
- assert.ok(shell.includes("['Learning Center','/calculator/calculator-learning-center.html']"));
+ assert.match(shell, /\[["']Calculator Learning Center["'],\s*r\s*\+\s*["']calculator-learning-center\.html["']\]/);
+ assert.match(shell, /\[["']Learning Center["'],\s*["']\/calculator\/calculator-learning-center\.html["']\]/);
 });
