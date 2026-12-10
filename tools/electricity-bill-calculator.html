@@ -24,7 +24,13 @@
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
- <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script></head>
+ <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is one unit of electricity?","acceptedAnswer":{"@type":"Answer","text":"One unit is 1 kWh: 1000 watts running for one hour. A 100W bulb for 10 hours uses 1 unit."}},
+{"@type":"Question","name":"Why does the bill grow in slabs?","acceptedAnswer":{"@type":"Answer","text":"Electricity rates are tiered — later slabs cost more per unit, so higher usage raises the average rate and the bill grows faster than the units."}},
+{"@type":"Question","name":"How much do 5-star appliances save?","acceptedAnswer":{"@type":"Answer","text":"5-star appliances typically use 20-40% less power than 1-star equivalents."}}]}
+</script>
+</head>
 <body>
 <header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="FRIENDLY CALCULATOR Home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Main navigation"><a href="/">Home</a><a href="/extension/">Browser extension</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax.html">Tax</a><a href="/international/">Global Calculators</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/free-tools/">Free tech</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="mr">मराठी (Marathi)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="te">తెలుగు (Telugu)</option><option value="de">Deutsch (selected tools)</option><option value="ja">日本語 (selected tools)</option><option value="ru">Русский (selected tools)</option></select></label><span class="fc-language-label">Language editions:</span><a href="/calculator/languages.html" class="fc-language-editions-link">Browse all editions</a></nav></div></header>
 <main>
@@ -32,6 +38,40 @@
 <p class="lede" data-hi="महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।" data-en="Enter monthly units for an estimated bill on common Indian slab rates.">महीने के यूनिट भरें — भारतीय स्लैब दरों (0-100 ₹4.5, 101-200 ₹6, 200+ ₹7.5) से अनुमानित बिल।</p>
 <div class="field"><label for="units">मासिक यूनिट (kWh)</label><input id="units" type="number" value="250" min="0" step="any" placeholder=""></div><div class="field"><label for="fixed">फिक्स्ड चार्ज (₹/माह)</label><input id="fixed" type="number" value="90" min="0" step="any" placeholder=""></div><button class="act" onclick="run()">गणना करें</button><div class="result" id="res"></div>
 <p><a href="/tools/">&larr; सभी फ्री टूल्स देखें</a> · <a href="https://friendlycalculator.in">होमपेज</a></p>
+
+<section class="fc-faq" style="max-width:820px;margin:28px auto;padding:0 16px;font-family:Arial,Helvetica,sans-serif">
+  <h2 data-hi="बिजली बिल के अक्सर पूछे सवाल" data-en="FAQ about electricity bills">बिजली बिल के अक्सर पूछे सवाल</h2>
+  <details open><summary data-hi="1 unit बिजली क्या है?" data-en="What is one unit of electricity?">1 unit बिजली क्या है?</summary>
+    <p data-hi="1 unit = 1 kWh = 1000 watt का appliance 1 घंटा चले। उदाहरण: 100W bulb 10 घंटे = 1 unit; 1.5-ton AC (~1500W) 1 घंटा ≈ 1.5 units।" data-en="1 unit = 1 kWh = 1000 watts running for 1 hour. Example: a 100W bulb for 10 hours = 1 unit; a 1.5-ton AC (~1500W) for 1 hour ≈ 1.5 units.">1 unit = 1 kWh = 1000 watt का appliance 1 घंटा चले। उदाहरण: 100W bulb 10 घंटे = 1 unit; 1.5-ton AC (~1500W) 1 घंटा ≈ 1.5 units।</p></details>
+  <details><summary data-hi="बिल slab system में क्यों बढ़ता है?" data-en="Why does the bill grow in slabs?">बिल slab system में क्यों बढ़ता है?</summary>
+    <p data-hi="बिजली की दरें tiered होती हैं — पहले 100 units सस्ते, अगले 100 में थोड़ी ज़्यादा दर, और आगे और महँगी। ज़्यादा consumption पर औसत दर खुद बढ़ जाती है, इसलिए बिल units के हिसाब से तेज़ी से बढ़ता है।" data-en="Rates are tiered: the first 100 units are cheapest, later slabs cost more per unit. Higher usage raises your average rate, so the bill grows faster than the units.">बिजली की दरें tiered होती हैं — पहले 100 units सस्ते, अगले 100 में थोड़ी ज़्यादा दर, और आगे और महँगी। ज़्यादा consumption पर औसत दर खुद बढ़ जाती है, इसलिए बिल units के हिसाब से तेज़ी से बढ़ता है।</p></details>
+  <details><summary data-hi="5-star appliance बचाता कितना है?" data-en="How much do 5-star appliances save?">5-star appliance बचाता कितना है?</summary>
+    <p data-hi="BEE rating के हिसाब से 5-star fridge/AC 1-star से 20-40% कम बिजली लेते हैं। AC में inverter वाला 5-star model गर्मियों में हज़ारों रुपये बचा सकता है।" data-en="Per BEE ratings, 5-star fridges and ACs use 20-40% less power than 1-star. A 5-star inverter AC can save thousands of rupees over a summer.">BEE rating के हिसाब से 5-star fridge/AC 1-star से 20-40% कम बिजली लेते हैं। AC में inverter वाला 5-star model गर्मियों में हज़ारों रुपये बचा सकता है।</p></details>
+  <details><summary data-hi="मासिक बिल का अनुमान कैसे?" data-en="How do I estimate my monthly bill?">मासिक बिल का अनुमान कैसे?</summary>
+    <p data-hi="हर appliance का (watt × रोज़ के घंटे × 30) ÷ 1000 = मासिक units। सब जोड़कर अपनी slab दरों से गुणा करें — यही कैलकुलेटर अपने-आप करता है।" data-en="For each appliance: (watts × daily hours × 30) ÷ 1000 = monthly units. Add them up and apply your slab rates — exactly what the calculator automates.">हर appliance का (watt × रोज़ के घंटे × 30) ÷ 1000 = मासिक units। सब जोड़कर अपनी slab दरों से गुणा करें — यही कैलकुलेटर अपने-आप करता है।</p></details>
+</section>
+
+<section class="fc-example-table" style="max-width:820px;margin:28px auto;padding:0 16px;font-family:Arial,Helvetica,sans-serif">
+  <h2 data-hi="उदाहरण: घर के appliances का मासिक खर्च" data-en="Example: monthly cost of household appliances">उदाहरण: घर के appliances का मासिक खर्च</h2>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #d9e0e6">
+    <thead><tr style="background:#edf2f6"><th style="border:1px solid #d9e0e6;padding:9px 11px;text-align:left">Appliance</th><th style="border:1px solid #d9e0e6;padding:9px 11px;text-align:left" data-hi="मासिक units" data-en="Monthly units">मासिक units</th><th style="border:1px solid #d9e0e6;padding:9px 11px;text-align:left" data-hi="अनुमानित खर्च (₹8/unit)" data-en="Cost (₹8/unit)">अनुमानित खर्च (₹8/unit)</th></tr></thead>
+    <tbody>
+      <tr><td style="border:1px solid #d9e0e6;padding:9px 11px">1.5-ton AC (8 घंटे/दिन)</td><td style="border:1px solid #d9e0e6;padding:9px 11px">~360</td><td style="border:1px solid #d9e0e6;padding:9px 11px">₹2,880</td></tr>
+      <tr><td style="border:1px solid #d9e0e6;padding:9px 11px">Fridge (24 घंटे)</td><td style="border:1px solid #d9e0e6;padding:9px 11px">~45</td><td style="border:1px solid #d9e0e6;padding:9px 11px">₹360</td></tr>
+      <tr><td style="border:1px solid #d9e0e6;padding:9px 11px">LED lights (6 घंटे)</td><td style="border:1px solid #d9e0e6;padding:9px 11px">~9</td><td style="border:1px solid #d9e0e6;padding:9px 11px">₹72</td></tr>
+      <tr><td style="border:1px solid #d9e0e6;padding:9px 11px">TV (4 घंटे)</td><td style="border:1px solid #d9e0e6;padding:9px 11px">~24</td><td style="border:1px solid #d9e0e6;padding:9px 11px">₹192</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:#64717d;font-size:.9em;margin-top:8px" data-hi="सबसे बड़ा खर्च लगभग हमेशा AC/geyser जैसे गर्म-ठंडे appliances का होता है — इन्हीं पर ध्यान देने से बिल सबसे ज़्यादा घटता है।" data-en="Cooling and heating appliances almost always dominate the bill — optimising them saves the most.">सबसे बड़ा खर्च लगभग हमेशा AC/geyser जैसे गर्म-ठंडे appliances का होता है — इन्हीं पर ध्यान देने से बिल सबसे ज़्यादा घटता है।</p>
+  <h3 data-hi="खर्च की तुलना" data-en="Cost comparison">खर्च की तुलना</h3>
+  <svg role="img" aria-label="Monthly appliance cost comparison" style="width:100%;max-width:640px;height:auto" viewBox="0 0 640 220">
+    <rect x="0" y="0" width="640" height="220" fill="#f4f6f8" rx="8"/>
+    <rect x="55"  y="16"  width="120" height="174" fill="#b3541e"/><text x="115" y="205" text-anchor="middle" font-size="12" fill="#202b36">AC</text><text x="115" y="10"  text-anchor="middle" font-size="12" fill="#101c2c">₹2,880</text>
+    <rect x="215" y="150" width="120" height="40"  fill="#20364e"/><text x="275" y="205" text-anchor="middle" font-size="12" fill="#202b36">Fridge</text><text x="275" y="144" text-anchor="middle" font-size="12" fill="#101c2c">₹360</text>
+    <rect x="375" y="162" width="120" height="28"  fill="#8b6f35"/><text x="435" y="205" text-anchor="middle" font-size="12" fill="#202b36">TV</text><text x="435" y="156" text-anchor="middle" font-size="12" fill="#101c2c">₹192</text>
+    <rect x="535" y="168" width="90"  height="22"  fill="#101c2c"/><text x="580" y="205" text-anchor="middle" font-size="12" fill="#202b36">Lights</text><text x="580" y="162" text-anchor="middle" font-size="12" fill="#101c2c">₹72</text>
+  </svg>
+</section>
 </main>
 <footer class="site"><div class="wrap">
   &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
