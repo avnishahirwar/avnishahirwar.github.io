@@ -9,6 +9,7 @@ const adminPage = fs.readFileSync(path.join(root, "directory/admin/index.html"),
 const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
 const atomicSql = fs.readFileSync(path.join(root, "supabase/migrations/20261210120000_directory_atomic_moderation.sql"), "utf8");
+const intakeSql = fs.readFileSync(path.join(root, "supabase/migrations/20261210150000_directory_atomic_intake.sql"), "utf8");
 const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
 const denoConfig = fs.readFileSync(path.join(root, "supabase/functions/directory-api/deno.json"), "utf8");
 const generator = fs.readFileSync(path.join(root, "scripts/build-site-directory.cjs"), "utf8");
@@ -62,9 +63,9 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /rpc\("directory_create_submission"/);
   assert.match(api, /rpc\("directory_create_owner_request"/);
   assert.doesNotMatch(api, /x-real-ip/i);
-  assert.match(atomicSql, /directory_create_submission/);
-  assert.match(atomicSql, /directory_create_report/);
-  assert.match(atomicSql, /directory_create_owner_request/);
+  assert.match(intakeSql, /directory_create_submission/);
+  assert.match(intakeSql, /directory_create_report/);
+  assert.match(intakeSql, /directory_create_owner_request/);
   assert.match(config, /\[functions\.directory-api\][\s\S]*verify_jwt = false/);
   assert.match(denoConfig, /"nodeModulesDir"\s*:\s*"auto"/);
 });
