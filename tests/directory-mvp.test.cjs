@@ -9,6 +9,7 @@ const adminPage = fs.readFileSync(path.join(root, "directory/admin/index.html"),
 const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
 const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
+const denoConfig = fs.readFileSync(path.join(root, "supabase/functions/directory-api/deno.json"), "utf8");
 const generator = fs.readFileSync(path.join(root, "scripts/build-site-directory.cjs"), "utf8");
 const physicsGenerator = fs.readFileSync(path.join(root, "scripts/generate-physics-calculator-directory.cjs"), "utf8");
 const siteDirectory = fs.readFileSync(path.join(root, "calculator/site-directory.html"), "utf8");
@@ -44,6 +45,7 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /admin_review_report/);
   assert.match(api, /reserve_directory_rate_limit/);
   assert.match(config, /\[functions\.directory-api\][\s\S]*verify_jwt = false/);
+  assert.match(denoConfig, /"nodeModulesDir"\s*:\s*"auto"/);
 });
 
 test("database isolates all directory tables from browser roles", () => {
