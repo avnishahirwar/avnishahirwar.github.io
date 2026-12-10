@@ -22,7 +22,7 @@
     '.fc-share-options a:hover,.fc-share-options button:hover{background:#f1f5f8}',
     '.fc-share-status{font:12px/1.4 system-ui,sans-serif;color:#536679;flex-basis:100%;min-height:16px}',
     '@media(max-width:520px){.fc-share-print{gap:6px}.fc-share-print button,.fc-share-print summary{flex:1 1 auto;text-align:center}.fc-share-menu{flex:1 1 auto}.fc-share-menu summary{text-align:center}}',
-    '@media print{.fc-share-print,nav,header,footer,.fc-language-control,.fc-cookie-banner,.fc-cmp-banner,.ad-slot,ins.adsbygoogle,.ad-container{display:none!important}body{background:#fff!important;color:#000!important}.panel,section{break-inside:avoid}}'
+    '@media print{.fc-share-print,.fc-global-header,.fc-legacy-chrome,nav,footer,.fc-language-control,.fc-cookie-banner,.fc-cmp-banner,.ad-slot,ins.adsbygoogle,.ad-container{display:none!important}body{background:#fff!important;color:#000!important}.panel,section{break-inside:avoid}}'
   ].join('');
   document.head.appendChild(style);
 
