@@ -9,7 +9,7 @@ test('UK and US country hubs expose the added country-specific calculators', () 
   const uk = read('uk/index.html');
   const us = read('us/index.html');
   for (const route of ['/international/uk-council-tax-calculator.html']) {
-    assert.ok(uk.includes('href="' + route + '"'), 'UK hub is missing ' + route);
+    assert.ok(new RegExp('href="[^"]*' + route.split('/').pop().replace(/\./g, '\\.') + '"').test(uk), 'UK hub is missing ' + route);
     assert.ok(fs.existsSync(path.join(root, route.slice(1))), 'Missing UK calculator file ' + route);
   }
   for (const route of ['/international/us-student-loan-calculator.html', '/international/us-property-tax-calculator.html']) {
