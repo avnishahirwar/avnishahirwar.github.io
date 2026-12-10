@@ -47,10 +47,12 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Global must be a top-level Header item.");
+  assert.ok(shell.includes('["News","/news/"],["Industry",r+"industry-calculators.html"]'), "News must be inside More.");
+  assert.ok(!shell.includes('["International","/international/"]') && !shell.includes("[nav.global,globalCalculatorsUrl],...moreCategoryLinks"), "Global and International must not be duplicated inside More.");
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
-  for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
+  for(const category of ["Economics","Insurance","Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
     assert.ok(shell.includes('["'+category+'"'),category+" must be included in More navigation");
   }
   assert.ok(shell.includes('...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories.');
