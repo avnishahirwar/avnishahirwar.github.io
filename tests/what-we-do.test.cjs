@@ -40,6 +40,9 @@ assert.ok(cards.every(url => url.startsWith('/') && !url.startsWith('//')),
 assert.match(html, /\/custom-calculator\//);
 assert.match(html, /\/calculator\/business\.html/);
 assert.match(html, /\/developers\//);
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+assert.ok(sitemap.includes('https://friendlycalculator.in/calculator/what-we-do.html'));
+assert.ok(!sitemap.includes('https://friendlycalculator.in/calculator/saved-calculations.html'), 'Private saved-calculations page stays out of the sitemap.');
 assert.match(html, /\/embed\//);
 
 const conversionScript = fs.readFileSync(path.join(root, 'assets/fc-conversion-events.js'), 'utf8');
