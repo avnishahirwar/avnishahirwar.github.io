@@ -5,6 +5,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const page = fs.readFileSync(path.join(root, "directory/index.html"), "utf8");
+const adminPage = fs.readFileSync(path.join(root, "directory/admin/index.html"), "utf8");
 const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
 const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
@@ -25,6 +26,13 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(physicsDirectory, /fc-cmp\.js/);
   assert.match(page, /textContent\s*=\s*item\.title/);
   assert.doesNotMatch(page, /innerHTML\s*=\s*item\./);
+});
+
+test("moderation dashboard is noindex and delegates every privileged action to the server", () => {
+  assert.match(adminPage, /noindex,nofollow/);
+  assert.match(adminPage, /admin_queue/);
+  assert.match(adminPage, /admin_review/);
+  assert.doesNotMatch(adminPage, /service_role|SUPABASE_SECRET_KEYS|SUPABASE_SERVICE_ROLE_KEY/i);
 });
 
 test("API only returns approved, unexpired public listings and requires verified email for submissions", () => {
