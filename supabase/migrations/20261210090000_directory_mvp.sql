@@ -128,5 +128,7 @@ revoke all on public.directory_listings, public.directory_listing_requests,
 grant all on public.directory_listings, public.directory_listing_requests,
   public.directory_listing_reports, public.directory_listing_events,
   public.directory_rate_limits to service_role;
+grant usage, select on sequence public.directory_listing_events_id_seq to service_role;
+revoke all on sequence public.directory_listing_events_id_seq from public, anon, authenticated;
 revoke all on function public.reserve_directory_rate_limit(text,timestamptz,integer) from public, anon, authenticated;
 grant execute on function public.reserve_directory_rate_limit(text,timestamptz,integer) to service_role;
