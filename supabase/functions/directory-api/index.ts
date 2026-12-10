@@ -164,7 +164,7 @@ Deno.serve(async (req: Request) => {
       const publishContact = body.publish_contact === true;
       const phone = publishContact ? clean(body.public_phone, 40) : "";
       const email = publishContact ? clean(body.public_email, 254).toLowerCase() : "";
-      if (!["business","service"].includes(category) || title.length < 3 || description.length < 20 ||
+      if (body.consent !== true || !["business","service"].includes(category) || title.length < 3 || description.length < 20 ||
           city.length < 2 || !/^[A-Z]{2}$/.test(country) || website === null ||
           (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
         return reply(req, fail("Please check the required fields and website URL."), 400);
