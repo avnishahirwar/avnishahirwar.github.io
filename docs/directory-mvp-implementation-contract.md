@@ -1,6 +1,6 @@
 # Directory MVP — implementation contract
 
-**Status:** engineering design / review artifact only. This document does not create tables, deploy functions, change production settings, or publish user listings.
+**Status:** implementation foundation in a draft pull request. The static Directory UI, isolated Edge Function source, additive SQL migration, Supabase function configuration and initial CI contract tests are committed on the feature branch. Nothing has been applied to the production database, deployed, merged or made publicly live.
 
 **Related issue:** https://github.com/avnishahirwar/avnishahirwar.github.io/issues/1362  
 **Product order:** Directory first; Marketplace later.  
@@ -15,7 +15,7 @@
 - The hosted Supabase migration history is only partially represented in this repository. The existing `supabase/README.md` explicitly warns against using `supabase db push` or resetting the project from this partial migration folder. Any migration must be generated and reviewed against the connected project history before it is considered deployable.
 - Existing security posture includes strict browser-role grants. New tables must not inherit broad public privileges.
 
-## 2. User experience
+## 2. Current branch implementation\n\nThe following files are now present on `feature/directory-mvp-foundation`:\n\n- `directory/index.html` — responsive public browse/search UI, secure email-link sign-in, Businesses/Services submission form, consent-gated public contact fields, accessible status states and a link to the separate curated technology directory. Listing cards are rendered with DOM text nodes, not submitted HTML.\n- `supabase/functions/directory-api/index.ts` — isolated API for approved/unexpired public reads, verified-email submissions, reports, owner claim/edit/removal requests and server-checked admin review. It uses the server-side secret key only inside the Edge Function.\n- `supabase/migrations/20261210090000_directory_mvp.sql` — additive listing, request, report, event and rate-limit schema; RLS enabled; browser roles revoked; service-role-only table access; rate-limit RPC execution restricted to service role.\n- `supabase/config.toml` — sets `verify_jwt = false` only for the public-read Directory function; the function independently checks the publishable key and verifies user tokens for protected actions.\n- `tests/directory-mvp.test.cjs` — initial source-contract regression checks, wired into the existing PR CI workflow.\n- `calculator/site-directory.html` — adds a discovery link without changing the calculator catalogue.\n\nThe API and UI are not live until the PR is reviewed, the migration is safely applied, the function is deployed, and auth redirect/CORS settings are verified. The Supabase email-link flow depends on the project's configured email provider and allowed redirect URLs; verify those settings before launch.\n\n## 3. User experience
 
 ### Public directory
 
@@ -50,7 +50,7 @@ Route: `/directory/submit/`
 - Reports are private to moderators; reporter details are not public.
 - Do not add an admin browser dashboard until the exact admin authorization path is verified.
 
-## 3. Data model proposal (not yet a migration)
+## 4. Data model (implemented as a review-only migration file)
 
 Use separate tables so pending submissions, public records, owner requests and reports have distinct access rules.
 
@@ -97,7 +97,7 @@ Constraints/indexes: category/status/published_at; country_code/city; owner_user
 - `metadata jsonb` limited to safe before/after field names and moderation reasons; never include raw tokens, raw IPs, or private email/phone values.
 - `created_at timestamptz default now()`
 
-## 4. Authorization and RLS contract
+## 5. Authorization and RLS contract
 
 - Enable RLS on every new table.
 - Browser roles receive only the minimum `SELECT` grants needed for public listings. No browser-role INSERT/UPDATE/DELETE grants on the four tables.
@@ -108,7 +108,7 @@ Constraints/indexes: category/status/published_at; country_code/city; owner_user
 - Service-role/secret credentials remain server-side only. Never create a `SECURITY DEFINER` public function as a shortcut around RLS.
 - Use explicit grants and policies; do not change existing table grants or policies as part of this feature.
 
-## 5. Edge Function API contract
+## 6. Edge Function API contract
 
 Proposed function: `directory-api` (new, isolated from `submit-enquiry`).
 
@@ -131,14 +131,14 @@ Request safeguards:
 - Return generic errors that do not leak table names, auth internals or whether an email/listing exists.
 - Add request IDs and structured logs that exclude tokens and personal data.
 
-## 6. Search, SEO and static hosting constraints
+## 7. Search, SEO and static hosting constraints
 
 - The first indexable page is the directory landing page at `/directory/`, with unique title, description, canonical, breadcrumbs and CollectionPage/ItemList structured data only for records actually displayed.
 - The current static host cannot server-render arbitrary listing detail pages. Do not create indexable client-only detail URLs or add them to the sitemap until a safe static-generation or server-rendering strategy is reviewed.
 - Keep the listing data endpoint non-cacheable for submissions and owner/admin actions. Public reads may use short, explicitly configured caching after stale-publication behavior is tested.
 - Do not add automatic scheduled GitHub workflows or automated repository writes in this phase. The user must approve new scheduled routines.
 
-## 7. Test and release gates
+## 8. Test and release gates
 
 Before a PR can be marked ready:
 1. SQL migration is generated from the connected project's real migration history, additive only, and reviewed; no production apply in this PR.
@@ -150,6 +150,6 @@ Before a PR can be marked ready:
 7. Review free-plan email/auth quotas and function/database usage. Do not add paid services, enable billing or upgrade.
 8. Keep the PR draft until the migration, function, UI and tests are complete. Merge, deploy and production verification are separate gates.
 
-## 8. Explicitly out of scope
+## 9. Explicitly out of scope
 
 Marketplace checkout/payments, escrow, paid listings, lead resale, chat/messaging, ratings/reviews, user-to-user transactions, job applications, ads, and paid third-party services.
