@@ -26,7 +26,6 @@ on:
       - 'scripts/build-site-directory.cjs'
       - 'config/site-directory-category-assignments.json'
       - 'assets/calculator-search-index-additions.json'
-      - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
