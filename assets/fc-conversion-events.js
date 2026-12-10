@@ -32,6 +32,10 @@
   window.addEventListener('fc_calculation_restored',function(){track('restore_calculation',{calculator_title:document.title.slice(0,120)});});
   window.addEventListener('fc_calculation_shared',function(){track('share_calculation',{calculator_title:document.title.slice(0,120)});});
   window.addEventListener('fc_calculation_printed',function(){track('print_calculation',{calculator_title:document.title.slice(0,120)});});
+  window.addEventListener('fc_pwa_install_prompt_shown',function(){track('pwa_install_prompt_shown');});
+  window.addEventListener('fc_pwa_install_accepted',function(){track('pwa_install_accepted');});
+  window.addEventListener('fc_pwa_install_dismissed',function(){track('pwa_install_dismissed');});
+  window.addEventListener('fc_pwa_installed',function(){track('pwa_installed');});
   window.addEventListener('hs-form-event:on-submission:success',function(event){
     var detail=event&&event.detail?event.detail:{};
     if(detail.formId&&detail.formId!==BUSINESS_FORM_ID)return;
