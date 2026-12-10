@@ -1,5 +1,6 @@
 (function(){
   'use strict';
+  if(window.__fcConversionEventsInitialized)return;window.__fcConversionEventsInitialized=true;
   var BUSINESS_FORM_ID='024a879f-2950-48fb-ae49-be884a4d11ff';
   function track(name,params){
     var payload=Object.assign({page_path:location.pathname,page_location:location.href},params||{});
