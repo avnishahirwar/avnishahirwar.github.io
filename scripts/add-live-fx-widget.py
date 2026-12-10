@@ -19,7 +19,7 @@ BLOCK = f'''<section class="content" id="live-fx">
 <button type="button" id="fx-go">Get live rate and convert</button>
 </form>
 <p id="fx-out" role="status" aria-live="polite"></p>
-<p class="muted">Sources: ECB reference rates via api.frankfurter.dev (updated on working days) and <a href="https://www.exchangerate-api.com" rel="noopener noreferrer">Rates By Exchange Rate API</a> for currencies the ECB does not publish. These are reference rates, not rates you can trade at; banks and card networks add a margin. Not financial advice.</p>
+<p class="muted">Sources: ECB reference rates via api.frankfurter.dev (updated on working days) and <a href="https://www.exchangerate-api.com" rel="noopener noreferrer">Rates By Exchange Rate API</a> for currencies the ECB does not publish. These are reference rates, not transaction quotes; banks and card networks may apply their own margins and fees. Compare the final rate and charges shown by your provider before completing a transfer or purchase.</p>
 <script>
 (function(){{
 var go=document.getElementById('fx-go');if(!go)return;

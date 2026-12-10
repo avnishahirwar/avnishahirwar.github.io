@@ -28,11 +28,12 @@ if(languageSelect){
   });
 }
 
-/* Register offline support after the first page load. */
-if(location.protocol==='https:'&&'serviceWorker' in navigator){
-  const register=()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
-  if(document.readyState==='complete')register();
-  else window.addEventListener('load',register,{once:true});
+/* Load shared PWA install and offline support on the homepage. */
+if(!document.querySelector('script[src="/assets/pwa-install.js"]')){
+  const pwa=document.createElement('script');
+  pwa.src='/assets/pwa-install.js';
+  pwa.defer=true;
+  document.head.appendChild(pwa);
 }
 
 /* Preserve the existing GTM container, but keep it off the initial render path. */
