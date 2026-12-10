@@ -64,7 +64,7 @@ function slug(title: string) {
 async function rateLimit(admin: ReturnType<typeof db>, user: User, req: Request) {
   const now = Date.now();
   const windowStart = new Date(Math.floor(now / 3600000) * 3600000).toISOString();
-  const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SUPABASE_URL;
+  const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SERVICE_KEY;
   const keys = [await sha(salt + "|user|" + user.id)];
   const forwarded = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "";
   if (forwarded && forwarded.length <= 100) keys.push(await sha(salt + "|ip|" + forwarded));
@@ -132,7 +132,7 @@ Deno.serve(async (req: Request) => {
         return reply(req, fail("Please check the report details."), 400);
       const forwarded = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "";
       if (!forwarded || forwarded.length > 100) return reply(req, fail("Report could not be accepted from this connection."), 429);
-      const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SUPABASE_URL;
+      const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SERVICE_KEY;
       const ipKey = await sha(salt + "|report|" + forwarded);
       const windowStart = new Date(Math.floor(Date.now() / 3600000) * 3600000).toISOString();
       const { data: allowed, error: limitError } = await admin.rpc("reserve_directory_rate_limit", {
