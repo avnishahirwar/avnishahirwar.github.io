@@ -9,6 +9,9 @@ const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/in
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
 const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
 const generator = fs.readFileSync(path.join(root, "scripts/build-site-directory.cjs"), "utf8");
+const physicsGenerator = fs.readFileSync(path.join(root, "scripts/generate-physics-calculator-directory.cjs"), "utf8");
+const siteDirectory = fs.readFileSync(path.join(root, "calculator/site-directory.html"), "utf8");
+const physicsDirectory = fs.readFileSync(path.join(root, "calculator/physics-calculators.html"), "utf8");
 
 test("directory landing page has canonical, accessible search and separate curated technology link", () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
@@ -16,6 +19,10 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /href="\/technologies\/">curated Global Technology Directory/);
   assert.match(generator, /href="\/directory\/">/);
+  assert.match(generator, /fc-cmp\.js/);
+  assert.match(physicsGenerator, /fc-cmp\.js/);
+  assert.match(siteDirectory, /fc-cmp\.js/);
+  assert.match(physicsDirectory, /fc-cmp\.js/);
   assert.match(page, /textContent\s*=\s*item\.title/);
   assert.doesNotMatch(page, /innerHTML\s*=\s*item\./);
 });
