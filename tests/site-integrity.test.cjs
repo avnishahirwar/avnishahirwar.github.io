@@ -2608,3 +2608,10 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('generated Physics directory preserves consent management and current directory navigation', () => {
+  const physics = fs.readFileSync(path.join(root, 'calculator/physics-calculators.html'), 'utf8');
+  assert.ok(physics.includes('/assets/fc-cmp.js?v=20261208-cmp-v1'));
+  assert.ok(physics.includes('href="/calculator/site-directory.html">What We Can Do</a>'));
+});
