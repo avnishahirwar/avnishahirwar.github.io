@@ -11,15 +11,18 @@
     if(!link)return;
     var href=link.getAttribute('href')||'';
     var label=(link.textContent||'').trim().slice(0,80);
-    if(href.indexOf('/calculator/contact.html#business-enquiry')!==-1)
+    var url;try{url=new URL(href,location.href);}catch(_){url=null;}
+    var path=url?url.pathname:href;
+    var hash=url?url.hash:'';
+    if(path==='/calculator/contact.html'&&hash==='#business-enquiry')
       track('business_enquiry_click',{cta_text:label});
-    else if(href.indexOf('/custom-calculator/')===0)
+    else if(path==='/custom-calculator/'||path.indexOf('/custom-calculator/')===0)
       track('custom_calculator_click',{cta_text:label});
-    else if(href.indexOf('/developers/')===0)
+    else if(path==='/developers/'||path.indexOf('/developers/')===0)
       track('api_documentation_click',{cta_text:label});
-    else if(href.indexOf('/embed/')===0)
+    else if(path==='/embed/'||path.indexOf('/embed/')===0)
       track('calculator_embed_click',{cta_text:label});
-    else if(/^https:\/\/wa\.me\//i.test(href))
+    else if(url&&url.hostname==='wa.me')
       track('share_whatsapp',{share_method:'whatsapp'});
     else if(/^mailto:/i.test(href))
       track('contact_click',{contact_method:'email'});
