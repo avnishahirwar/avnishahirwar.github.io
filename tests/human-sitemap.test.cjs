@@ -25,7 +25,7 @@ test('human sitemap groups every catalogue category and has indexable metadata',
  assert.match(html,/<h1 id="sitemap-title">Friendly Calculator Sitemap<\/h1>/);
 });
 test('shared footer exposes sitemap in every supported language',()=>{
- assert.match(shell,/'\/sitemap\.html'/);
+ assert.match(shell, /["']\/sitemap\.html["']/);
  for(const label of ['Sitemap','Sitemap (Englisch)','साइटमैप (अंग्रेज़ी)','Mapa del sitio (inglés)','Plan du site (anglais)','Mapa do site (inglês)','خريطة الموقع (بالإنجليزية)','Peta situs (Inggris)','সাইটম্যাপ (ইংরেজি)','தள வரைபடம் (ஆங்கிலம்)','サイトマップ（英語）','Карта сайта (англ.)'])assert.ok(shell.includes(label),'Missing footer label '+label);
 });
 
