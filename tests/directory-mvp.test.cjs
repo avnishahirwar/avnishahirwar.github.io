@@ -44,6 +44,7 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /expires_at\.is\.null,expires_at\.gt\./);
   assert.match(api, /email_confirmed_at/);
   assert.match(api, /body\.consent !== true/);
+  assert.match(api, /submission_consent: true/);
   assert.match(api, /status: "pending_review"/);
   assert.match(api, /app_metadata\?\.role === "admin"/);
   assert.match(api, /admin_review_report/);
