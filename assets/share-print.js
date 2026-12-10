@@ -34,7 +34,8 @@
   function controls() {
     return Array.prototype.slice.call(main.querySelectorAll('input,select,textarea')).filter(function (field) {
       var type = (field.type || '').toLowerCase();
-      return !field.disabled && ['button','submit','reset','file','password','hidden'].indexOf(type) === -1;
+      var label = fieldLabel(field, 0).toLowerCase();
+      return !field.disabled && ['button','submit','reset','file','password','hidden','email','tel'].indexOf(type) === -1 && !/(e-mail|email|phone|mobile|contact|account number|customer name|full name|address)/.test(label);
     });
   }
   function fieldLabel(field, index) {
@@ -76,7 +77,7 @@
     });
     var result = currentResult();
     if (result) lines.push('Result: ' + result);
-    lines.push('Open calculator: ' + window.location.href);
+    lines.push('Open calculator: ' + (window.location.origin + window.location.pathname));
     return lines.join('\n');
   }
   function readSaved() {
@@ -106,7 +107,7 @@
       var record = {
         title: pageTitle,
         url: window.location.pathname,
-        fullUrl: window.location.href,
+        fullUrl: window.location.origin + window.location.pathname,
         savedAt: new Date().toISOString(),
         inputs: collectInputs(),
         result: currentResult()
@@ -115,7 +116,7 @@
       list.unshift(record);
       window.localStorage.setItem(storageKey, JSON.stringify(list.slice(0, 50)));
       restoreBtn.hidden = false;
-      status('Saved on this device. Your inputs stay in this browser.');
+      status('Saved on this device only. Contact fields are skipped.');
     } catch (_) {
       status('This browser could not save the calculation. Check its storage settings.');
     }
@@ -148,7 +149,7 @@
   shareBtn.addEventListener('click', function () {
     var text = summaryText();
     if (navigator.share) {
-      navigator.share({title:pageTitle, text:text, url:window.location.href}).catch(function () {});
+      navigator.share({title:pageTitle, text:text, url:window.location.origin + window.location.pathname}).catch(function () {});
     } else {
       shareMenu.open = !shareMenu.open;
     }
