@@ -296,5 +296,5 @@ test('currency options include a readable currency symbol, code and display name
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  assert.match(source,/new Intl\.DisplayNames\(\['en'\],\{type:'currency'\}\)/);
  assert.match(source,/currencyDisplay:'narrowSymbol'/);
- assert.match(source,/symbol\+'  '\+code\+' — '\+currencyNames\.of\(code\)/);
+ assert.match(source,/\(symbol\?symbol\+'  ':''\)\+code\+' — '\+currencyNames\.of\(code\)/);
 });
