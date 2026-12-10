@@ -89,7 +89,7 @@ test('checked-in physics directory is reproducible and includes canonical SEO, l
   const normalizeDate = html => html.replace(/("dateModified":")\d{4}-\d{2}-\d{2}("[,}])/g, '$1DATE$2');
   assert.equal(normalizeDate(checkedIn), normalizeDate(generated));
   assert.match(generated, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculator\/physics-calculators\.html">/);
-  assert.match(generated, /fc-cmp\\.js\\?v=20261208-cmp-v1/, 'generated Physics directory must retain the consent manager');
+  assert.match(generated, /fc-cmp\.js\?v=20261208-cmp-v1/, 'generated Physics directory must retain the consent manager');
   assert.match(generated, /<meta name="description" content="Search and browse/);
   assert.match(generated, /<label id="physics-search-label" for="physics-search-input">Search physics calculators<\/label>/);
   assert.match(generated, /role="status" aria-live="polite"/);
