@@ -1,0 +1,43 @@
+name: Free Vercel 301 redirect verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-redirect:
+    name: Verify permanent redirect and URL preservation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check Vercel alias returns exactly one 301 with preserved path and query
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_url='https://avnishahirwar.vercel.app/__redirect-check__/nested?verify=friendly-calculator-301'
+          expected_location='https://friendlycalculator.in/__redirect-check__/nested?verify=friendly-calculator-301'
+          headers="$(mktemp)"
+          trap 'rm -f "$headers"' EXIT
+
+          status="$(curl --silent --show-error --max-redirs 0 --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$source_url")"
+          location="$(awk 'tolower($1) == "location:" { sub(/\r$/, "", $2); print $2 }' "$headers" | tail -n 1)"
+
+          echo "HTTP status: $status"
+          echo "Location: ${location:-<missing>}"
+
+          if [[ "$status" != "301" ]]; then
+            echo "::error::Expected HTTP 301 but received $status."
+            cat "$headers"
+            exit 1
+          fi
+
+          if [[ "$location" != "$expected_location" ]]; then
+            echo "::error::Redirect destination did not preserve the requested path and query."
+            echo "Expected: $expected_location"
+            echo "Received: ${location:-<missing>}"
+            exit 1
+          fi
+
+          echo "PASS: the Vercel alias returns HTTP 301 and preserves the path and query."
