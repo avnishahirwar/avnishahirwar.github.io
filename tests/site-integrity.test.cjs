@@ -934,7 +934,11 @@ test('homepage, directory, About and sitemap agree on their distinct calculator 
   const globalHeader = shell.slice(shell.indexOf('const links=['), shell.indexOf('const languageControl='));
   assert.doesNotMatch(globalHeader, /nav\.search|Search Calculator/);
   assert.match(directory, /id="siteSearch"/);
-  assert.ok(directory.includes('This searchable directory includes all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' verified calculator pages in the catalog:'));
+  assert.match(directory, /<h1>What can you do with Friendly Calculator\?<\/h1>/);
+  assert.match(directory, /id="why-friendly-calculator"/);
+  assert.match(directory, /Custom Calculator Studio/);
+  assert.match(directory, /Calculation Scope &amp; Methodology/);
+  assert.ok(directory.includes("Explore " + unifiedCatalogueCount.toLocaleString("en-US") + " published calculator pages in the Friendly Calculator catalogue"));
   assert.match(directory, new RegExp('Search all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.ok(directory.includes('Showing all ' + unifiedCatalogueCount.toLocaleString('en-US') + ' catalog calculators'));
   assert.equal(categoryCount, 21, 'Expected 21 calculator-category sections; found ' + categoryCount + ': ' + [...directory.matchAll(/<section class="section calculator-category" id="([^"]+)"/g)].map(match => match[1]).join(', '));
@@ -2603,4 +2607,11 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
+});
+
+
+test('generated Physics directory preserves consent management and current directory navigation', () => {
+  const physics = fs.readFileSync(path.join(root, 'calculator/physics-calculators.html'), 'utf8');
+  assert.ok(physics.includes('/assets/fc-cmp.js?v=20261208-cmp-v1'));
+  assert.ok(physics.includes('href="/calculator/site-directory.html">What We Can Do</a>'));
 });

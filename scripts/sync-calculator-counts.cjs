@@ -230,17 +230,17 @@ function updateDirectoryCounters(html, total, entries = publishedCalculatorEntri
     `The search catalogue contains ${total.toLocaleString('en-US')} entries; this directory lists ${groupedTotal.toLocaleString('en-US')} canonical English calculator links${reviewSummary}, alongside business services and website information.`);
   html = html.replace(/(<h1>)[^<]*(<\/h1>)/i, hindi
     ? `$1${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर खोजें$2`
-    : `$1${total.toLocaleString('en-US')} catalog calculators$2`);
+    : `$1What can you do with Friendly Calculator?$2`);
   const heroCopy = hindi
     ? `यह खोज योग्य निर्देशिका कैटलॉग के सभी ${total.toLocaleString('en-US')} सत्यापित कैलकुलेटर पेज शामिल करती है। इनमें ${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त पेज${reviewHindi} हैं। नाम या विषय से खोजें।`
     : `This searchable directory includes all ${total.toLocaleString('en-US')} verified calculator pages in the catalog: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages plus ${additionalCount.toLocaleString('en-US')} additional pages${reviewSummary}. Search by tool name or topic.`;
   html = html.replace(/(<(?:header|section)\b[^>]*class="hero"[^>]*>[\s\S]*?<h1>[^<]*<\/h1>\s*<p>)[\s\S]*?(<\/p>)/i, `$1${heroCopy}$2`);
   const pageTitle = hindi
     ? `सभी ${total.toLocaleString('en-US')} कैटलॉग कैलकुलेटर | Friendly Calculator`
-    : `${total.toLocaleString('en-US')} Calculator Pages | Friendly Calculator`;
+    : `What Friendly Calculator Can Do | ${total.toLocaleString('en-US')} Online Calculators`;
   const pageDescription = hindi
     ? `Friendly Calculator के पूरे ${total.toLocaleString('en-US')} सत्यापित कैटलॉग कैलकुलेटर खोजें—${categoryLinkedCount.toLocaleString('en-US')} श्रेणियों में सूचीबद्ध और ${additionalCount.toLocaleString('en-US')} अतिरिक्त${reviewHindi}।`
-    : `Search all ${total.toLocaleString('en-US')} verified calculators: ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages and ${additionalCount.toLocaleString('en-US')} additional catalog pages${reviewSummary}.`;
+    : `Explore ${total.toLocaleString('en-US')} online calculators for finance, tax, salary, business, maths, health, science, conversions and everyday tasks. Search by name or topic and open each tool on Friendly Calculator. ${categoryLinkedCount.toLocaleString('en-US')} category-listed pages and ${additionalCount.toLocaleString('en-US')} additional catalog pages${reviewSummary}.`;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${pageTitle}</title>`);
   html = html.replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i, tag =>
     tag.replace(/\bcontent=(["'])[\s\S]*?\1/i, `content="${pageDescription}"`));
