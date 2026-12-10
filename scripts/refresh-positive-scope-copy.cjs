@@ -128,6 +128,10 @@ const RULES = [
   ]},
   {suffix:'/calculators/random-number-generator.html', pairs:[[COMMON_HOW_TO,'Use this generator for casual random selections; use a cryptographically secure generator for security-sensitive applications.']]},
   {suffix:'/calculators/interest-rate-calculator.html', pairs:[[COMMON_HOW_TO,'Compare the result with the rate, fees and payment schedule provided by the lender or financial institution.']]},
+  {suffix:'/calculators/currency-converter-calculator.html', pairs:[
+    ['Sources: ECB reference rates via api.frankfurter.dev (updated on working days) and <a href="https://www.exchangerate-api.com" rel="noopener noreferrer">Rates By Exchange Rate API</a> for currencies the ECB does not publish. These are reference rates, not rates you can trade at; banks and card networks add a margin. Not financial advice.',
+     'Sources: ECB reference rates via api.frankfurter.dev (updated on working days) and <a href="https://www.exchangerate-api.com" rel="noopener noreferrer">Rates By Exchange Rate API</a> for currencies the ECB does not publish. These are reference rates, not transaction quotes; banks and card networks may apply their own margins and fees. Compare the final rate and charges shown by your provider before completing a transfer or purchase.']
+  ]},
   {suffix:'/embed/index.html', pairs:[
     ['Calculator outputs are estimates based on the values and assumptions entered. They are educational tools, not a substitute for professional tax, legal, lending or investment advice. Explain relevant rates, dates and assumptions in your own content.',
      'Each embed uses the method and assumptions from its source calculator. Add the relevant rates, dates and jurisdiction to the page where you place it.']
