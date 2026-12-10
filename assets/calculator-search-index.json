@@ -28721,5 +28721,19 @@
     "category": "Home, Travel & Everyday Costs",
     "keywords": "dasvandh one tenth giving calculator sikh",
     "description": "Estimate Dasvandh: one-tenth of your income given in the name of the Guru, with monthly and yearly amounts."
+  },
+  {
+    "name": "Crypto DCA Calculator",
+    "url": "/calculators/crypto-dca-calculator.html",
+    "category": "Finance",
+    "keywords": "crypto dca calculator dollar cost averaging bitcoin sip",
+    "description": "Plan a dollar-cost averaging schedule and see the average buy price for a crypto asset."
+  },
+  {
+    "name": "Crypto Tax India Calculator",
+    "url": "/calculators/crypto-tax-india-calculator.html",
+    "category": "Finance",
+    "keywords": "crypto tax india calculator vda 30 percent tds",
+    "description": "Estimate Indian virtual digital asset tax at the flat 30% rate plus 1% TDS."
   }
 ]
