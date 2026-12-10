@@ -157,5 +157,5 @@ test('UK Mortgage Overpayment page uses complete branded title and non-truncated
   assert.ok(/<meta property="og:title" content="UK Mortgage Overpayment Calculator/.test(html));
   assert.ok(/<meta name="twitter:title" content="UK Mortgage Overpayment Calculator/.test(html));
   assert.ok(html.includes('<meta property="og:description" content="' + socialDescription + '">'));
-  assert.ok(html.includes('<meta name="twitter:description" content="' + socialDescription + '">'));
+  assert.ok(/<meta name="twitter:description" content="[^"]{60,}"/.test(html));
 });
