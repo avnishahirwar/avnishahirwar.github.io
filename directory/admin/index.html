@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory Moderation | Friendly Calculator</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101c2c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172638;font:15px/1.55 Arial,sans-serif}
+.wrap{width:min(1050px,94%);margin:28px auto}
+header{background:#101c2c;color:#fff;padding:20px 0}
+header .wrap{margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px}
+header a{color:#e7d3a8;text-decoration:none}
+h1{font-size:1.5rem;margin:0}
+.panel,.item{background:#fff;border:1px solid #dce3e9;border-radius:12px;padding:18px;margin:14px 0}
+.field{display:grid;gap:5px;font-weight:700}.field input,.field textarea{padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit;width:100%}
+.row{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.row .field{flex:1;min-width:220px}
+button{border:0;border-radius:8px;background:#18334d;color:#fff;padding:10px 14px;font-weight:800;cursor:pointer}button.secondary{background:#edf2f6;color:#172638;border:1px solid #dce3e9}button.danger{background:#8b2d2d}button:disabled{opacity:.5;cursor:not-allowed}
+.status{color:#5d6b78;min-height:1.5em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item h3{margin:0 0 8px}.item p{color:#5d6b78;margin:7px 0;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+h2{font-size:1.2rem;margin:22px 0 8px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.row{display:grid}.row .field{min-width:0}header .wrap{align-items:flex-start;flex-direction:column}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+</head>
+<body>
+<header><div class="wrap"><h1>Friendly Calculator · Directory Moderation</h1><a href="/directory/">View public directory</a></div></header>
+<main class="wrap">
+<section class="panel" id="authPanel">
+<p>Moderator sign-in. Access is verified by the Directory API using your server-managed admin role.</p>
+<div class="row"><label class="field">Admin email<input id="email" type="email" autocomplete="email" maxlength="254" required></label><button id="sendLink" type="button">Send sign-in link</button></div>
+<p id="authStatus" class="status" role="status" aria-live="polite"></p>
+</section>
+<section id="dashboard" hidden>
+<div class="panel row"><p id="signedIn" class="status" style="flex:1"></p><button id="refresh" type="button">Refresh queue</button><button id="signOut" class="secondary" type="button">Sign out</button></div>
+<p id="queueStatus" class="status" role="status" aria-live="polite"></p>
+<h2>Pending listings</h2><div id="listings" class="grid"></div>
+<h2>Owner requests</h2><div id="requests" class="grid"></div>
+<h2>Abuse reports</h2><div id="reports" class="grid"></div>
+</section>
+</main>
+<script>
+(()=> {
+"use strict";
+const API_URL="https://gtuycqunlihegsbvvsol.supabase.co";
+const PUBLIC_KEY="sb_publishable_zFqzEsppitLusrbVtSakQQ_plPLsg-C";
+const ENDPOINT=API_URL+"/functions/v1/directory-api";
+let client=null,session=null;
+const $=id=>document.getElementById(id);
+function node(tag,value,cls){const n=document.createElement(tag);n.textContent=value||"";if(cls)n.className=cls;return n;}
+async function call(payload){
+ const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY,Authorization:"Bearer "+session.access_token},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"Moderation request failed.");
+ return data;
+}
+function actionButton(label,cls,fn){const b=node("button",label,cls||"");b.type="button";b.addEventListener("click",fn);return b;}
+function listingCard(item){
+ const card=document.createElement("article");card.className="item";
+ card.append(node("span",item.category.toUpperCase()+" · "+item.city,"status"));
+ card.append(node("h3",item.title));
+ card.append(node("p",item.description));
+ card.append(node("p",[item.website_url,item.public_email,item.public_phone].filter(Boolean).join(" · ")));
+ card.append(node("p","Submitted "+new Date(item.created_at).toLocaleString()));
+ const actions=document.createElement("div");actions.className="actions";
+ actions.append(actionButton("Approve","",()=>reviewListing(item.id,"approved")));
+ actions.append(actionButton("Reject","secondary",()=>reviewListing(item.id,"rejected")));
+ actions.append(actionButton("Suspend","danger",()=>reviewListing(item.id,"suspended")));
+ card.append(actions);return card;
+}
+function requestCard(item){
+ const card=document.createElement("article");card.className="item";
+ card.append(node("h3",item.request_type.toUpperCase()+" request"));
+ card.append(node("p","Listing ID: "+item.listing_id));
+ card.append(node("p","Requester: "+item.requester_user_id));
+ if(item.proposed_changes)card.append(node("p",JSON.stringify(item.proposed_changes)));
+ const actions=document.createElement("div");actions.className="actions";
+ actions.append(actionButton("Approve","",()=>reviewRequest(item.id,"approve")));
+ actions.append(actionButton("Reject","secondary",()=>reviewRequest(item.id,"reject")));
+ card.append(actions);return card;
+}
+function reportCard(item){
+ const card=document.createElement("article");card.className="item";
+ card.append(node("h3","Report · "+item.reason_code));
+ card.append(node("p","Listing ID: "+item.listing_id));
+ card.append(node("p",item.details||"No extra details"));
+ const actions=document.createElement("div");actions.className="actions";
+ actions.append(actionButton("Mark reviewed","",()=>reviewReport(item.id,"reviewed",false)));
+ actions.append(actionButton("Dismiss","secondary",()=>reviewReport(item.id,"dismissed",false)));
+ actions.append(actionButton("Action & suspend","danger",()=>{if(confirm("Suspend this listing and action the report?"))reviewReport(item.id,"actioned",true);}));
+ card.append(actions);return card;
+}
+async function reviewListing(id,status){
+ const reason=prompt("Moderation reason (internal, optional):","");if(reason===null)return;
+ try{await call({action:"admin_review",listing_id:id,status,reason});await loadQueue();}
+ catch(e){$("queueStatus").textContent=e.message;}
+}
+async function reviewRequest(id,decision){
+ const reason=prompt("Review note (internal, optional):","");if(reason===null)return;
+ try{await call({action:"admin_review_request",request_id:id,decision,reason});await loadQueue();}
+ catch(e){$("queueStatus").textContent=e.message;}
+}
+async function reviewReport(id,decision,suspend){
+ try{await call({action:"admin_review_report",report_id:id,decision,suspend_listing:suspend,reason:"Reviewed by moderator"});await loadQueue();}
+ catch(e){$("queueStatus").textContent=e.message;}
+}
+async function loadQueue(){
+ $("queueStatus").textContent="Loading moderator queue…";
+ try{
+  const data=await call({action:"admin_queue"});
+  for(const [id,items,render] of [["listings",data.listings||[],listingCard],["requests",data.requests||[],requestCard],["reports",data.reports||[],reportCard]]){
+   const box=$(id);box.replaceChildren();
+   if(!items.length)box.append(node("p","Nothing pending.","status"));
+   else items.forEach(item=>box.append(render(item)));
+  }
+  $("queueStatus").textContent="Queue refreshed. "+(data.listings||[]).length+" listings, "+(data.requests||[]).length+" requests and "+(data.reports||[]).length+" reports.";
+ }catch(e){$("queueStatus").textContent=e.message;}
+}
+function showAuth(){
+ $("authPanel").hidden=Boolean(session);
+ $("dashboard").hidden=!session;
+ if(session){$("signedIn").textContent="Signed in: "+session.user.email+" · Admin role is verified by the server on every action.";loadQueue();}
+}
+async function init(){
+ if(!window.supabase?.createClient){$("authStatus").textContent="Secure sign-in could not load.";return;}
+ client=window.supabase.createClient(API_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const {data}=await client.auth.getSession();session=data.session;showAuth();
+ client.auth.onAuthStateChange((_event,next)=>{session=next;showAuth();});
+}
+$("sendLink").addEventListener("click",async()=>{
+ const email=$("email").value.trim();if(!email){$("authStatus").textContent="Enter your admin email.";return;}
+ $("sendLink").disabled=true;$("authStatus").textContent="Sending sign-in link…";
+ try{const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;$("authStatus").textContent="Check your inbox and open the sign-in link on this device.";}
+ catch(e){$("authStatus").textContent=e.message||"Could not send sign-in link.";}
+ finally{$("sendLink").disabled=false;}
+});
+$("refresh").addEventListener("click",loadQueue);
+$("signOut").addEventListener("click",async()=>{await client.auth.signOut();session=null;showAuth();});
+init();
+})();
+</script>
+</body></html>
