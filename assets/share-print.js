@@ -50,6 +50,7 @@
         index: index,
         id: field.id || '',
         name: field.name || '',
+        label: fieldLabel(field, index),
         type: (field.type || field.tagName.toLowerCase()).toLowerCase(),
         value: field.value,
         checked: !!field.checked
