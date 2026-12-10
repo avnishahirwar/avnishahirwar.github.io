@@ -19,6 +19,7 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
   assert.match(page, /id="searchForm"/);
   assert.match(page, /aria-live="polite"/);
+  assert.match(page, /name="consent" type="checkbox" value="yes" required/);
   assert.match(page, /fc-cmp\.js/);
   assert.match(adminPage, /fc-cmp\.js/);
   assert.match(page, /href="\/technologies\/">curated Global Technology Directory/);
@@ -42,6 +43,7 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /\.eq\("status", "approved"\)/);
   assert.match(api, /expires_at\.is\.null,expires_at\.gt\./);
   assert.match(api, /email_confirmed_at/);
+  assert.match(api, /body\.consent !== true/);
   assert.match(api, /status: "pending_review"/);
   assert.match(api, /app_metadata\?\.role === "admin"/);
   assert.match(api, /admin_review_report/);
