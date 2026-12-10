@@ -14,7 +14,17 @@ const INDEX = path.join(ROOT, 'assets', 'calculator-search-index.json');
 const ADDITIONS = path.join(ROOT, 'assets', 'calculator-search-index-additions.json');
 const CHECK = process.argv.includes('--check');
 
-const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+const CONSOLIDATED_ALIASES = new Set([
+  '/calculators/coffee-cold-brew-ratio-calculator.html',
+  '/calculators/emi-calculator.html',
+  '/calculators/dana-giving-calculator.html',
+  '/calculators/dasvandh-calculator.html',
+  '/calculators/maaser-calculator.html',
+  '/calculators/tithe-calculator.html'
+]);
+
+const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'))
+  .filter((entry) => !CONSOLIDATED_ALIASES.has(entry && entry.url));
 const additions = JSON.parse(fs.readFileSync(ADDITIONS, 'utf8'));
 
 if (!Array.isArray(index) || !Array.isArray(additions)) {
