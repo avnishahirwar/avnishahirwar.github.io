@@ -72,7 +72,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(collectionPage?.primaryImageOfPage?.url === 'https://friendlycalculator.in/og-friendly-calculator.png');
   assert.equal(collectionPage?.primaryImageOfPage?.width, 1200);
   assert.equal(collectionPage?.primaryImageOfPage?.height, 630);
-  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, 7);
+  assert.equal(collectionPage?.mainEntity?.itemListElement?.length, (hub.match(/<article\b[^>]*\bdata-news-card\b/g) || []).length);
   assert.ok(collectionPage.mainEntity.itemListElement.every((item) => item.name && item.url));
   assert.equal(breadcrumbs?.itemListElement?.[1]?.item, 'https://friendlycalculator.in/news/');
   for (const category of ['Finance &amp; Banking', 'Tax &amp; GST', 'Digital Payments', 'Global &amp; Technology', 'Calculator Guides', 'Education', 'Everyday Utilities']) {
@@ -121,7 +121,7 @@ test('News hub keeps Friendly Calculator calculator-first and exposes requested 
   assert.ok(hub.includes('/calculator/methodology.html'));
   assert.ok(hub.includes('/calculator/contact.html'));
   assert.ok(hub.includes('/assets/site-shell.js'));
-  assert.equal((hub.match(/class="story-image"/g) || []).length, 7, 'All 7 News cards should have matching thumbnails');
+  assert.equal((hub.match(/class="story-image"/g) || []).length, (hub.match(/<article\b[^>]*\bdata-news-card\b/g) || []).length, 'Every news card should have a thumbnail');
   for (const file of ARTICLES) {
     const slug = file.slice(0, -5);
     assert.ok(hub.includes('src="/news/images/' + slug + '.svg"'), 'News hub thumbnail missing for ' + slug);
