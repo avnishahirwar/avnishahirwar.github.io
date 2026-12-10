@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient, type User } from "npm:@supabase/supabase-js@2";
+import { validateOwnerEditChanges } from "./validation.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
 const secretBag = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
@@ -199,7 +200,12 @@ Deno.serve(async (req: Request) => {
       if (action === "claim" && listing.owner_user_id) return reply(req, fail("Listing is not available to claim."), 409);
       if (!(await rateLimit(admin, user, req))) return reply(req, fail("Request limit reached. Try again later."), 429);
       const requestType = action === "claim" ? "claim" : action === "request_edit" ? "edit" : "remove";
-      const changes = action === "request_edit" && body.proposed_changes && typeof body.proposed_changes === "object" ? body.proposed_changes : {};
+      let changes: Record<string, string | null> = {};
+      if (action === "request_edit") {
+        const validation = validateOwnerEditChanges(body.proposed_changes);
+        if (!validation.ok) return reply(req, fail(validation.error), 400);
+        changes = validation.patch;
+      }
       const { error } = await admin.from("directory_listing_requests").insert({
         listing_id: listingId, requester_user_id: user.id, request_type: requestType, proposed_changes: changes
       });
@@ -273,21 +279,12 @@ Deno.serve(async (req: Request) => {
           }).eq("id", request.listing_id);
           if (error) throw error;
         } else if (decision === "approve" && request.request_type === "edit") {
-          const allowedFields = ["title","description","website_url","city","region","country_code","public_phone","public_email"];
-          const patch: Record<string, string | null> = {};
-          for (const key of allowedFields) {
-            const value = request.proposed_changes?.[key];
-            if (typeof value === "string") patch[key] = clean(value, key === "description" ? 2000 : key === "website_url" ? 500 : 120);
-          }
-          if (patch.website_url) {
-            const safeUrl = validWebsite(patch.website_url);
-            if (safeUrl === null) return reply(req, fail("Proposed website URL is invalid."), 400);
-            patch.website_url = safeUrl;
-          }
-          if (Object.keys(patch).length) {
-            const { error } = await admin.from("directory_listings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", request.listing_id);
-            if (error) throw error;
-          }
+          const validation = validateOwnerEditChanges(request.proposed_changes);
+          if (!validation.ok) return reply(req, fail("The proposed edit is invalid and was not applied."), 400);
+          const { error } = await admin.from("directory_listings")
+            .update({ ...validation.patch, updated_at: new Date().toISOString() })
+            .eq("id", request.listing_id);
+          if (error) throw error;
         }
         const { error: updateError } = await admin.from("directory_listing_requests").update({
           status: nextStatus, reviewed_at: new Date().toISOString(), reviewed_by: user.id
