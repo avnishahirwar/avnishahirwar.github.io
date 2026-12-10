@@ -27,7 +27,7 @@ jobs:
           status="$(curl --silent --show-error --max-redirs 0 --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$source_url")"
           location="$(awk 'tolower($1) == "location:" { sub(/\r$/, "", $2); print $2 }' "$headers" | tail -n 1)"
           echo "HTTP status: $status"
-          echo "Location: \${location:-<missing>}"
+          echo "Location: ${location:-<missing>}"
           if [[ "$status" != "301" ]]; then
             echo "::error::Expected HTTP 301 but received $status."
             cat "$headers"
@@ -36,13 +36,13 @@ jobs:
           if [[ "$location" != "$expected_location" ]]; then
             echo "::error::Redirect destination did not preserve the requested path and query."
             echo "Expected: $expected_location"
-            echo "Received: \${location:-<missing>}"
+            echo "Received: ${location:-<missing>}"
             exit 1
           fi
           echo "PASS: the Vercel alias returns HTTP 301 and preserves the path and query."
 
   playwright-browsers:
-    name: "Playwright \${{ matrix.browser }} redirect navigation"
+    name: "Playwright ${{ matrix.browser }} redirect navigation"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -57,10 +57,10 @@ jobs:
       - name: Install Playwright and browser
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps "\${{ matrix.browser }}"
+          npx playwright install --with-deps "${{ matrix.browser }}"
       - name: Verify browser follows 301 to the exact target URL
         env:
-          FC_BROWSER: \${{ matrix.browser }}
+          FC_BROWSER: ${{ matrix.browser }}
         run: |
           node <<'NODE'
           const { chromium, firefox, webkit } = require('playwright');
