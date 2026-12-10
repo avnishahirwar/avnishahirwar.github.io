@@ -35,7 +35,6 @@ const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean
 const missingPages = [];
 let added = 0;
 let duplicateEntries = 0;
-let excludedAliases = 0;
 
 for (const entry of additions) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
@@ -46,13 +45,6 @@ for (const entry of additions) {
   }
 
   if (CONSOLIDATED_ALIASES.has(entry.url)) continue;
-
-  // Consolidated noindex aliases must stay out of the search index even when
-  // a stale pending-additions file still contains them.
-  if (CONSOLIDATED_ALIASES.has(entry.url)) {
-    excludedAliases += 1;
-    continue;
-  }
 
   if (existing.has(entry.url)) {
     duplicateEntries += 1;
@@ -84,7 +76,7 @@ if (missingPages.length) {
 console.log(
   'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
   ' entries (added ' + added + ', already indexed ' + duplicateEntries +
-  ', excluded consolidated aliases ' + excludedAliases + ', missing page ' + missingPages.length + ')'
+  ', missing page ' + missingPages.length + ')'
 );
 
 if (CHECK) {
