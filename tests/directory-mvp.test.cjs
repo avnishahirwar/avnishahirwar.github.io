@@ -22,6 +22,8 @@ test("directory landing page has canonical, accessible search and separate curat
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /name="consent" type="checkbox" value="yes" required/);
   assert.match(page, /fc-cmp\.js/);
+  assert.match(page, /assets\/site-shell\.css/);
+  assert.match(page, /assets\/site-shell\.js/);
   assert.match(adminPage, /fc-cmp\.js/);
   assert.match(page, /href="\/technologies\/">curated Global Technology Directory/);
   assert.match(generator, /href="\/directory\/">/);
