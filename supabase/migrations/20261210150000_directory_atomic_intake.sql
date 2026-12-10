@@ -22,7 +22,7 @@ declare
   v_slug text;
 begin
   if p_submitter is null
-     or p_category not in ('business','service')
+     or coalesce(p_category,'') not in ('business','service')
      or char_length(btrim(coalesce(p_title,''))) not between 3 and 120
      or char_length(btrim(coalesce(p_description,''))) not between 20 and 2000
      or char_length(btrim(coalesce(p_city,''))) not between 2 and 80
@@ -69,7 +69,7 @@ declare
   v_report_id uuid;
   v_listing_id uuid;
 begin
-  if p_reason_code not in ('spam','incorrect','duplicate','fraud','unsafe','other')
+  if coalesce(p_reason_code,'') not in ('spam','incorrect','duplicate','fraud','unsafe','other')
      or char_length(coalesce(p_details,'')) > 1000 then
     raise exception 'Invalid Directory report' using errcode = '22023';
   end if;
@@ -103,7 +103,7 @@ declare
   v_request_id uuid;
   v_event text;
 begin
-  if p_requester is null or p_request_type not in ('claim','edit','remove')
+  if p_requester is null or coalesce(p_request_type,'') not in ('claim','edit','remove')
      or jsonb_typeof(coalesce(p_proposed_changes,'{}'::jsonb)) <> 'object'
      or pg_column_size(coalesce(p_proposed_changes,'{}'::jsonb)) > 8192
      or (p_request_type = 'edit' and coalesce(p_proposed_changes,'{}'::jsonb) = '{}'::jsonb)
