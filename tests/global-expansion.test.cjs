@@ -47,10 +47,12 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],["News","/news/"]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Global must be a top-level Header item.");
+  assert.ok(shell.includes('["News","/news/"],["Industry",r+"industry-calculators.html"]'), "News must be inside More.");
+  assert.ok(!shell.includes('["International","/international/"]') && !shell.includes("[nav.global,globalCalculatorsUrl],...moreCategoryLinks"), "Global and International must not be duplicated inside More.");
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
-  for(const category of ["Economics","Insurance","Agriculture","International","Mathematics","Physics","Chemistry","Biology","Science"]){
+  for(const category of ["Economics","Insurance","Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
     assert.ok(shell.includes('["'+category+'"'),category+" must be included in More navigation");
   }
   assert.ok(shell.includes('...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories.');
@@ -187,7 +189,9 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
   assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html"') && fallbackMarkup.includes('All Calculators'));
-  assert.ok(!fallbackMarkup.includes('<details') && !fallbackMarkup.includes('<summary>'));
+  assert.ok(fallbackMarkup.includes('<details class="fc-more-navigation"><summary>More</summary>'), "Fallback Header keeps the More dropdown.");
+  assert.ok(fallbackMarkup.includes('<a href="/news/">News</a>'), "News is available inside fallback More.");
+  assert.ok(!fallbackMarkup.includes('<a href="/international/">International</a>'), "International is consolidated into Global.");
 });
 
 test('shared footer has identical responsive sizing rules across all public pages', () => {

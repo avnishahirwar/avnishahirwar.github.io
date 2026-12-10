@@ -246,3 +246,6 @@ main.wrap>header.hero .fc-favourite-toggle{position:absolute;top:8px;right:0;mar
 .home-intro .home-founder-credit,.home-intro .home-related-tool{display:block!important;margin:.3rem 0!important;font-size:.92rem;color:#4f5d6b;max-width:none!important;padding:0!important}
 .home-intro .home-related-tool{line-height:1.7}
 .home-intro::after,.home-intro .page-wrap::after{display:none!important}
+
+/* Keep the shared Header and Footer brand marks visually consistent. */
+header.fc-global-header .fc-brand-mark{width:34px!important;height:34px!important;flex:0 0 34px!important;}
