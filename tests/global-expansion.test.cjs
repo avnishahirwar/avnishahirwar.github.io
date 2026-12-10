@@ -47,13 +47,17 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Global must be a top-level Header item.");
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
-  for(const category of ["Economics","Insurance","Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
-    assert.ok(shell.includes('["'+category+'"'),category+" must be included in More navigation");
+  for(const category of ["Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
+    assert.ok(shell.includes('["'+category+'"'),category+" must remain included in More navigation");
   }
-  assert.ok(shell.includes('...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the new subject categories.');
+  const moreCategoryStart=shell.indexOf("moreCategoryLinks=[");
+  const moreCategoryEnd=shell.indexOf("],moreLinks=",moreCategoryStart);
+  const moreCategoryMarkup=shell.slice(moreCategoryStart,moreCategoryEnd);
+  assert.ok(!moreCategoryMarkup.includes("Economics") && !moreCategoryMarkup.includes("Insurance"), "Economics and Insurance must not remain in More.");
+  assert.ok(shell.includes('moreLinks=[...productLinks,...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the remaining subject categories.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
@@ -187,6 +191,7 @@ test('All Calculators is a plain header link with no dropdown markup or behavior
   const fallbackEnd = shell.indexOf('document.body.prepend(header)', fallbackStart);
   const fallbackMarkup = shell.slice(fallbackStart, fallbackEnd);
   assert.ok(fallbackMarkup.includes('href="/calculator/site-directory.html"') && fallbackMarkup.includes('All Calculators'));
+  for (const route of ["/calculator/business-calculators.html","/calculator/economic-calculators.html","/calculator/insurance-calculators.html"]) assert.ok(fallbackMarkup.includes('href="'+route+'"'), "Fallback Header must include "+route);
   assert.ok(fallbackMarkup.includes('<details class="fc-more-navigation"><summary>More</summary>'), "Fallback Header keeps the More dropdown.");
   assert.ok(fallbackMarkup.includes('<a href="/news/">News</a>'), "News is available inside fallback More.");
   assert.ok(!fallbackMarkup.includes('<a href="/international/">International</a>'), "International is consolidated into Global.");
