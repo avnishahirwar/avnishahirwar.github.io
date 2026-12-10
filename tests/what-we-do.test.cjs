@@ -12,6 +12,10 @@ const {total, entries} = catalogueStats();
 assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculator\/what-we-do\.html">/);
 assert.match(html, /<meta name="robots" content="index,follow,max-image-preview:large">/);
 assert.match(html, /What can you do with Friendly Calculator\?/);
+const pageTitle = html.match(/<title>(.*?)<\\/title>/)?.[1] || '';
+const metaDescription = html.match(/<meta name=\"description\" content=\"([^\"]+)\"/)?.[1] || '';
+assert.match(pageTitle, /Friendly Calculator: .* Free Online Calculators/);
+assert.ok(metaDescription.length >= 120 && metaDescription.length <= 160, 'Search description stays within a concise snippet length.');
 assert.match(html, new RegExp(total.toLocaleString('en-US') + ' published calculator pages'));
 assert.equal((html.match(/class="tool-card"/g) || []).length, entries.length,
   'The generated page lists every published catalogue entry exactly once.');
