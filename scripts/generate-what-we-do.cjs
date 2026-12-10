@@ -65,9 +65,9 @@ function buildPage(entries, total) {
     name: item.name,
     url: ORIGIN + item.url
   }));
-  const title = 'What Can You Do with Friendly Calculator? | ' + total.toLocaleString('en-US') + ' Free Calculators';
+  const title = 'Friendly Calculator: ' + total.toLocaleString('en-US') + ' Free Online Calculators';
   const description = 'Explore ' + total.toLocaleString('en-US') +
-    ' free online calculators for finance, GST, salary, business, maths, science, health, conversions and everyday planning. Find the right tool and calculate on Friendly Calculator.';
+    ' free online calculators for finance, GST, salary, business, maths, science, health and everyday tasks. Search by keyword or category.';
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
