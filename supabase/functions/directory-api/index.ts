@@ -97,15 +97,19 @@ Deno.serve(async (req: Request) => {
       const category = clean(body.category, 12);
       const query = clean(body.query, 80);
       const country = clean(body.country_code, 2).toUpperCase();
-      const city = clean(body.city, 80);
+      const city = clean(body.city, 80).replace(/[^\\p{L}\\p{N} .'-]/gu, "");
+      const safeQuery = query.replace(/[^\\p{L}\\p{N} .'-]/gu, "");
       const page = Math.max(0, Math.min(1000, Number.isInteger(body.page) ? Number(body.page) : 0));
+      const expiry = new Date().toISOString();
       let q = admin.from("directory_listings").select(publicFields, { count: "exact" })
-        .eq("status", "approved").or("expires_at.is.null,expires_at.gt." + new Date().toISOString())
+        .eq("status", "approved")
         .order("published_at", { ascending: false, nullsFirst: false }).range(page * 20, page * 20 + 19);
       if (category === "business" || category === "service") q = q.eq("category", category);
       if (country && /^[A-Z]{2}$/.test(country)) q = q.eq("country_code", country);
-      if (city) q = q.ilike("city", "%" + city.replace(/[%_,]/g, "") + "%");
-      if (query) q = q.or("title.ilike.%" + query.replace(/[%_,]/g, "") + "%,description.ilike.%" + query.replace(/[%_,]/g, "") + "%");
+      if (city) q = q.ilike("city", "%" + city + "%");
+      const expiryFilter = "or(expires_at.is.null,expires_at.gt." + expiry + ")";
+      if (safeQuery) q = q.or("and(" + expiryFilter + ",or(title.ilike.%" + safeQuery + "%,description.ilike.%" + safeQuery + "%))");
+      else q = q.or("expires_at.is.null,expires_at.gt." + expiry);
       const { data, count, error } = await q;
       if (error) throw error;
       return reply(req, { listings: data || [], total: count || 0, page, page_size: 20 });
@@ -126,6 +130,15 @@ Deno.serve(async (req: Request) => {
       const reason = clean(body.reason_code, 20);
       if (!/^[0-9a-f-]{36}$/i.test(listingId) || !["spam","incorrect","duplicate","fraud","unsafe","other"].includes(reason))
         return reply(req, fail("Please check the report details."), 400);
+      const forwarded = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "";
+      if (!forwarded || forwarded.length > 100) return reply(req, fail("Report could not be accepted from this connection."), 429);
+      const salt = Deno.env.get("DIRECTORY_RATE_LIMIT_SALT") || SUPABASE_URL;
+      const ipKey = await sha(salt + "|report|" + forwarded);
+      const windowStart = new Date(Math.floor(Date.now() / 3600000) * 3600000).toISOString();
+      const { data: allowed, error: limitError } = await admin.rpc("reserve_directory_rate_limit", {
+        p_key_hash: ipKey, p_window_start: windowStart, p_max_attempts: 8
+      });
+      if (limitError || allowed !== true) return reply(req, fail("Report limit reached. Try again later."), 429);
       const { data: listing } = await admin.from("directory_listings").select("id")
         .eq("id", listingId).eq("status", "approved").maybeSingle();
       if (!listing) return reply(req, { ok: true, message: "Thank you. Your report has been received." });
@@ -198,7 +211,7 @@ Deno.serve(async (req: Request) => {
       return reply(req, { ok: true, message: "Your request has been sent for review." }, 201);
     }
 
-    if (action === "admin_queue" || action === "admin_review") {
+    if (action === "admin_queue" || action === "admin_review" || action === "admin_review_request") {
       if (!isAdmin(user)) return reply(req, fail("Not authorized."), 403);
       if (action === "admin_queue") {
         const { data, error } = await admin.from("directory_listings").select("*")
@@ -208,6 +221,55 @@ Deno.serve(async (req: Request) => {
           .select("*").eq("status", "pending_review").order("created_at", { ascending: true }).limit(100);
         if (requestError) throw requestError;
         return reply(req, { listings: data || [], requests: requests || [] });
+      }
+      if (action === "admin_review_request") {
+        const requestId = clean(body.request_id, 36);
+        const decision = clean(body.decision, 12);
+        if (!/^[0-9a-f-]{36}$/i.test(requestId) || !["approve","reject"].includes(decision))
+          return reply(req, fail("Invalid request review."), 400);
+        const { data: request, error: requestError } = await admin.from("directory_listing_requests")
+          .select("id,listing_id,requester_user_id,request_type,proposed_changes")
+          .eq("id", requestId).eq("status", "pending_review").maybeSingle();
+        if (requestError) throw requestError;
+        if (!request) return reply(req, fail("Request is no longer pending."), 409);
+        const nextStatus = decision === "approve" ? "approved" : "rejected";
+        if (decision === "approve" && request.request_type === "claim") {
+          const { error } = await admin.from("directory_listings").update({
+            owner_user_id: request.requester_user_id, updated_at: new Date().toISOString()
+          }).eq("id", request.listing_id).is("owner_user_id", null);
+          if (error) throw error;
+        } else if (decision === "approve" && request.request_type === "remove") {
+          const { error } = await admin.from("directory_listings").update({
+            status: "suspended", updated_at: new Date().toISOString()
+          }).eq("id", request.listing_id);
+          if (error) throw error;
+        } else if (decision === "approve" && request.request_type === "edit") {
+          const allowedFields = ["title","description","website_url","city","region","country_code","public_phone","public_email"];
+          const patch: Record<string, string | null> = {};
+          for (const key of allowedFields) {
+            const value = request.proposed_changes?.[key];
+            if (typeof value === "string") patch[key] = clean(value, key === "description" ? 2000 : key === "website_url" ? 500 : 120);
+          }
+          if (patch.website_url) {
+            const safeUrl = validWebsite(patch.website_url);
+            if (safeUrl === null) return reply(req, fail("Proposed website URL is invalid."), 400);
+            patch.website_url = safeUrl;
+          }
+          if (Object.keys(patch).length) {
+            const { error } = await admin.from("directory_listings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", request.listing_id);
+            if (error) throw error;
+          }
+        }
+        const { error: updateError } = await admin.from("directory_listing_requests").update({
+          status: nextStatus, reviewed_at: new Date().toISOString(), reviewed_by: user.id
+        }).eq("id", requestId).eq("status", "pending_review");
+        if (updateError) throw updateError;
+        await admin.from("directory_listing_events").insert({
+          listing_id: request.listing_id, actor_user_id: user.id,
+          event_type: request.request_type === "claim" && decision === "approve" ? "owner_assigned" : "edit_requested",
+          metadata: { request_type: request.request_type, decision, reason: clean(body.reason, 500) }
+        });
+        return reply(req, { ok: true, status: nextStatus });
       }
       const listingId = clean(body.listing_id, 36);
       const status = clean(body.status, 20);
