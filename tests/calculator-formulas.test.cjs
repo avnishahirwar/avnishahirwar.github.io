@@ -141,8 +141,8 @@ test('production formula functions return correct numeric results for every shar
     ['profit & loss calculator', { cost: 1000, selling: 1250 }, [
       ['Profit', 250], ['Percentage on cost', 25]
     ]],
-    ['epf / pf calculator', { wage: 25000, ceiling: 25000, balance: 0, employeeRate: 12, employerRate: 12, epsRate: 8.33, rate: 8.25, increment: 0, years: 20 }, [
-      ['Projected EPF maturity balance', 2396874.90], ['Total employee EPF contributions', 720000], ['Total employer EPF contributions (after assumed EPS allocation)', 220200], ['Estimated EPS allocation (not included in EPF balance)', 499800], ['Estimated EPF interest', 1456674.90]
+    ['epf / pf calculator', { wage: 25000, epfCeiling: 25000, epsCeiling: 15000, balance: 0, employeeRate: 12, employerRate: 12, epsRate: 8.33, rate: 8.25, increment: 0, years: 20 }, [
+      ['Projected EPF maturity balance', 2906535.85], ['Total employee EPF contributions', 720000], ['Total employer EPF contributions (after assumed EPS allocation)', 420120], ['Estimated EPS allocation (not included in EPF balance)', 299880], ['Estimated EPF interest', 1766415.85]
     ]],
     ['income tax calculator india', { grossSalary: 1275000, standardDeduction: 75000, age: 35, regime: 'New regime — Tax Year 2026–27', residency: 'Resident individual' }, [
       ['Estimated taxable salary income', 1200000], ['Tax before rebate', 60000], ['Section 87A rebate / marginal relief', 60000], ['Estimated tax including surcharge and cess', 0]
@@ -191,7 +191,7 @@ test('production formula functions return correct numeric results for every shar
   }
 });
 
-test('EPF formula rejects negative and non-finite inputs', () => {\n  const epf = loadFormulaDefinitions()['epf / pf calculator'];\n  const valid = { wage: 25000, ceiling: 25000, balance: 0, employeeRate: 12, employerRate: 12, epsRate: 8.33, rate: 8.25, increment: 0, years: 20 };\n  assert.ok(epf.calc(valid).length > 0);\n  for (const patch of [{ wage: -1 }, { balance: -1 }, { employeeRate: -1 }, { employerRate: 101 }, { epsRate: -0.1 }, { rate: -1 }, { increment: -1 }, { years: 61 }, { wage: NaN }]) {\n    assert.deepEqual(epf.calc({ ...valid, ...patch }), [], 'Expected invalid EPF input to be rejected: ' + JSON.stringify(patch));\n  }\n});\n\ntest('fixed deposit defaults to quarterly compounding and distinguishes nominal rate from effective yield', () => {
+test('EPF formula rejects negative and non-finite inputs', () => {\n  const epf = loadFormulaDefinitions()['epf / pf calculator'];\n  const valid = { wage: 25000, epfCeiling: 25000, epsCeiling: 15000, balance: 0, employeeRate: 12, employerRate: 12, epsRate: 8.33, rate: 8.25, increment: 0, years: 20 };\n  assert.ok(epf.calc(valid).length > 0);\n  for (const patch of [{ wage: -1 }, { balance: -1 }, { employeeRate: -1 }, { employerRate: 101 }, { epsRate: -0.1 }, { rate: -1 }, { increment: -1 }, { years: 61 }, { wage: NaN }]) {\n    assert.deepEqual(epf.calc({ ...valid, ...patch }), [], 'Expected invalid EPF input to be rejected: ' + JSON.stringify(patch));\n  }\n});\n\ntest('fixed deposit defaults to quarterly compounding and distinguishes nominal rate from effective yield', () => {
   const defs = loadFormulaDefinitions();
   const fd = defs['fixed deposit calculator'];
   const rows = fd.calc({ principal: 350000, rate: 6.5, years: 1, frequency: '4' });
