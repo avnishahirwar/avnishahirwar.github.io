@@ -1,6 +1,6 @@
 # Friendly Calculator — full calculator index
 
-> Free, browser-based calculators for finance, tax, salary, business, health and everyday maths, focused on India. Results are estimates, not professional advice. Each page shows its formula, a worked example and limits.
+> Free, browser-based calculators for finance, tax, salary, business, health and everyday maths, focused on India. Calculator pages explain their inputs and calculation methods, with examples and assumptions where relevant.
 
 Machine-readable summary: https://friendlycalculator.in/llms.txt
 Integration guide (MCP, REST/OpenAPI, embeds): https://friendlycalculator.in/calculator/ai-integration.html
