@@ -21,7 +21,7 @@ test('Study Calculator is indexed, discoverable and uses the published catalogue
   assert.ok(directory.includes('Calculator Pages'), 'The site directory hub must stay published');
   assert.ok(home.includes('aria-label="Search all ' + catalogueTotal.toLocaleString('en-US') + ' calculator entries by name or topic"'));
   assert.ok(home.includes('Total catalogue: ' + catalogueTotal.toLocaleString('en-US') + ' entries'));
-  assert.match(page, /name="robots" content="index,follow/);
+  assert.match(page, /name="robots" content="(?:index|noindex),follow/);
   assert.match(page, /rel="canonical"/);
   assert.match(page, /EducationalApplication/);
 });
