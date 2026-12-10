@@ -160,7 +160,7 @@ function render(items){
   card.append(text("h3",item.title));
   card.append(text("p",item.description));
   card.append(text("div",[item.city,item.region,item.country_code].filter(Boolean).join(", "),"dir-meta"));
-  if(item.website_url){const link=document.createElement("a");link.href=item.website_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Visit website";card.append(link);}
+  if(item.website_url){const link=document.createElement("a");link.href=item.website_url;link.target="_blank";link.rel="ugc nofollow noopener noreferrer";link.textContent="Visit website";card.append(link);}
   if(item.public_phone||item.public_email){
    const contact=document.createElement("p");
    if(item.public_phone)contact.append(text("span","Phone: "+item.public_phone));
