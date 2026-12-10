@@ -43,11 +43,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Check daily report and trust block script syntax
         run: node --check scripts/daily-site-report.cjs && node --check scripts/add-brand-trust-block.cjs && node --check scripts/refresh-positive-scope-copy.cjs
+      - name: Run site-wide positive copy migration in validation workspace
+        run: node scripts/refresh-positive-scope-copy.cjs && node scripts/add-brand-trust-block.cjs
       - name: Test report metrics and workflow safety
         run: node --test tests/daily-site-report.test.cjs tests/brand-trust-block.test.cjs tests/positive-scope-copy.test.cjs
 
