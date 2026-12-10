@@ -169,7 +169,7 @@ function render(items){
   }
   const actions=document.createElement("div");actions.className="dir-card-actions";
   const report=document.createElement("button");report.type="button";report.className="dir-btn secondary";report.textContent="Report listing";
-  report.addEventListener("click",async()=>{const reason=window.prompt("Reason: spam, incorrect, duplicate, fraud, unsafe or other","incorrect");if(!reason)return;try{await api({action:"report",listing_id:item.id,reason_code:reason.toLowerCase()});report.textContent="Report received";report.disabled=true;}catch(e){window.alert(e.message);}});
+  report.addEventListener("click",async()=>{if(!session?.user||!session.user.email_confirmed_at){authStatus.textContent="Sign in with a verified email address before reporting a listing.";document.getElementById("authEmail").focus();return;}const reason=window.prompt("Reason: spam, incorrect, duplicate, fraud, unsafe or other","incorrect");if(!reason)return;try{await api({action:"report",listing_id:item.id,reason_code:reason.toLowerCase()});report.textContent="Report received";report.disabled=true;}catch(e){window.alert(e.message);}});
   actions.append(report);card.append(actions);results.append(card);
  }
 }
