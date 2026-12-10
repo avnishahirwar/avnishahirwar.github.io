@@ -21,6 +21,31 @@ if (!Array.isArray(index) || !Array.isArray(additions)) {
   throw new Error('Expected both files to be JSON arrays');
 }
 
+const originalIndexCount = index.length;
+let removedNonIndexable = 0;
+
+function isIndexablePage(page, url) {
+  const html = fs.readFileSync(page, 'utf8');
+  const robotsTag = html.match(/<meta[^>]+name="robots"[^>]*>/i);
+  const canonicalTag = html.match(/<link[^>]+rel="canonical"[^>]*>/i);
+  const canonical = canonicalTag && canonicalTag[0].match(/href="([^"]+)"/i);
+  const expectedCanonical = 'https://friendlycalculator.in' + url;
+  return !(robotsTag && /noindex/i.test(robotsTag[0])) &&
+    !(canonical && canonical[1] !== expectedCanonical);
+}
+
+for (let i = index.length - 1; i >= 0; i -= 1) {
+  const entry = index[i];
+  if (!entry || typeof entry.url !== 'string' || !entry.url.startsWith('/calculators/')) continue;
+  const page = path.resolve(ROOT, entry.url.slice(1));
+  const calculatorRoot = path.join(ROOT, 'calculators') + path.sep;
+  if (!page.startsWith(calculatorRoot) || !fs.existsSync(page) || !fs.statSync(page).isFile()) continue;
+  if (!isIndexablePage(page, entry.url)) {
+    index.splice(i, 1);
+    removedNonIndexable += 1;
+  }
+}
+
 const existing = new Set(index.map((entry) => entry && entry.url).filter(Boolean));
 const missingPages = [];
 let added = 0;
@@ -47,13 +72,7 @@ for (const entry of additions) {
     continue;
   }
 
-  const html = fs.readFileSync(page, 'utf8');
-  const robotsTag = html.match(/<meta[^>]+name="robots"[^>]*>/i);
-  const canonicalTag = html.match(/<link[^>]+rel="canonical"[^>]*>/i);
-  const canonical = canonicalTag && canonicalTag[0].match(/href="([^"]+)"/i);
-  const expectedCanonical = 'https://friendlycalculator.in' + entry.url;
-  if ((robotsTag && /noindex/i.test(robotsTag[0])) ||
-      (canonical && canonical[1] !== expectedCanonical)) {
+  if (!isIndexablePage(page, entry.url)) {
     skippedNonIndexable += 1;
     continue;
   }
@@ -74,18 +93,18 @@ if (missingPages.length) {
 }
 
 console.log(
-  'calculator-search-index: ' + (index.length - added) + ' -> ' + index.length +
+  'calculator-search-index: ' + originalIndexCount + ' -> ' + index.length +
   ' entries (added ' + added + ', already indexed ' + duplicateEntries +
-  ', non-indexable skipped ' + skippedNonIndexable + ', missing page ' + missingPages.length + ')'
+  ', non-indexable removed ' + removedNonIndexable + ', non-indexable skipped ' + skippedNonIndexable + ', missing page ' + missingPages.length + ')'
 );
 
 if (CHECK) {
-  if (added === 0 && missingPages.length === 0) {
+  if (added === 0 && removedNonIndexable === 0 && missingPages.length === 0) {
     console.log('Search index is already up to date.');
   }
   process.exit(0);
 }
 
-if (added > 0) {
+if (added > 0 || removedNonIndexable > 0) {
   fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
 }
