@@ -6144,5 +6144,19 @@
     "category": "Savings, Investment & Retirement",
     "keywords": "sip 3000 monthly 10 years",
     "description": "Estimate the future value and illustrative gain of a ₹3,000 monthly SIP over 10 years."
+  },
+  {
+    "name": "Crypto DCA Calculator",
+    "url": "/calculators/crypto-dca-calculator.html",
+    "category": "Finance",
+    "keywords": "crypto dca calculator dollar cost averaging bitcoin sip",
+    "description": "Plan a dollar-cost averaging schedule and see the average buy price for a crypto asset."
+  },
+  {
+    "name": "Crypto Tax India Calculator",
+    "url": "/calculators/crypto-tax-india-calculator.html",
+    "category": "Finance",
+    "keywords": "crypto tax india calculator vda 30 percent tds",
+    "description": "Estimate Indian virtual digital asset tax at the flat 30% rate plus 1% TDS."
   }
 ]
