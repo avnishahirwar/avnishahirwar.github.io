@@ -39,7 +39,7 @@
     });
   }
   function fieldLabel(field, index) {
-    var label = field.id ? document.querySelector('label[for="' + CSS.escape(field.id) + '"]') : null;
+    var label = field.id ? Array.prototype.find.call(document.querySelectorAll('label[for]'), function (node) { return node.htmlFor === field.id; }) : null;
     return ((label && label.textContent) || field.getAttribute('aria-label') || field.name || field.placeholder || ('Input ' + (index + 1))).trim().slice(0, 90);
   }
   function collectInputs() {
