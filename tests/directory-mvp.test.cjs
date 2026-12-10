@@ -8,12 +8,14 @@ const page = fs.readFileSync(path.join(root, "directory/index.html"), "utf8");
 const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
 const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
+const generator = fs.readFileSync(path.join(root, "scripts/build-site-directory.cjs"), "utf8");
 
 test("directory landing page has canonical, accessible search and separate curated technology link", () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
   assert.match(page, /id="searchForm"/);
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /href="\/technologies\/">curated Global Technology Directory/);
+  assert.match(generator, /href="\/directory\/">/);
   assert.match(page, /textContent\s*=\s*item\.title/);
   assert.doesNotMatch(page, /innerHTML\s*=\s*item\./);
 });
