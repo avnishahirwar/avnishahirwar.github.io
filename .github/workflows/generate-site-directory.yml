@@ -7,6 +7,8 @@ on:
       - 'scripts/build-site-directory.cjs'
       - 'scripts/generate-physics-calculator-directory.cjs'
       - 'scripts/sync-calculator-counts.cjs'
+      - 'scripts/generate-what-we-do.cjs'
+      - 'calculator/what-we-do.html'
       - 'config/site-directory-category-assignments.json'
       - 'index.html'
       - 'sitemap.xml'
@@ -54,7 +56,7 @@ jobs:
         with:
           node-version: 20
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/generate-what-we-do.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
@@ -81,6 +83,8 @@ jobs:
         run: node scripts/generate-physics-calculator-directory.cjs
       - name: Synchronize homepage and catalogue counters
         run: node scripts/sync-calculator-counts.cjs
+      - name: Generate the auto-updating What We Do page and refresh sitemap indexes
+        run: node scripts/generate-what-we-do.cjs && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs
       - name: Commit the regenerated directory when changed
         run: |
           git config user.name "github-actions[bot]"
