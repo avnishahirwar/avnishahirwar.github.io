@@ -68,6 +68,7 @@ assert.ok(whyLinks.every(url => url.startsWith('/') || url.startsWith('#')),
 assert.ok(whyLinks.includes('/calculator/what-we-do.html'));
 assert.ok(whyLinks.includes('/custom-calculator/'));
 assert.ok(whyLinks.includes('/calculator/business.html'));
+assert.ok(html.includes('/calculator/saved-calculations.html'), 'What We Do includes the saved calculations feature.');
 
 console.log('What We Do page and conversion tracking tests passed: ' + total.toLocaleString('en-US') +
   ' published calculator links, canonical metadata, internal routes, ItemList schema and privacy-safe lead events.');
