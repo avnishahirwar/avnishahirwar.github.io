@@ -20,12 +20,16 @@ on:
       - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
+      - 'tests/what-we-do.test.cjs'
       - 'calculators/**'
       - '.github/workflows/generate-site-directory.yml'
   pull_request:
     branches: [main]
     paths:
       - 'scripts/build-site-directory.cjs'
+      - 'scripts/generate-what-we-do.cjs'
+      - 'calculator/what-we-do.html'
+      - 'tests/what-we-do.test.cjs'
       - 'calculator/site-directory.html'
       - 'calculator/physics-calculators.html'
       - 'config/site-directory-category-assignments.json'
