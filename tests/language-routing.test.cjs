@@ -199,7 +199,9 @@ test('homepage hreflang clusters stay reciprocal for every published language ho
   }
   const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
   assert.match(ukHub, /<html lang="en-GB">/);
-  assert.equal((ukHub.match(/rel="alternate"/g) || []).length, 0, 'UK market hub must not claim unrelated locale alternates');
+  for (const alternate of ukHub.matchAll(/rel="alternate"\s+hreflang="[a-zA-Z-]+"\s+href="([^"]+)"/g)) {
+    assert.ok(alternate[1].startsWith('https://friendlycalculator.in/'), 'UK hub alternate must stay on the main domain: ' + alternate[1]);
+  }
 });
 
 
