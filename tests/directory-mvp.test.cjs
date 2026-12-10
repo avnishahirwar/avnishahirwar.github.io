@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "..");
 const page = fs.readFileSync(path.join(root, "directory/index.html"), "utf8");
 const api = fs.readFileSync(path.join(root, "supabase/functions/directory-api/index.ts"), "utf8");
 const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261210090000_directory_mvp.sql"), "utf8");
+const config = fs.readFileSync(path.join(root, "supabase/config.toml"), "utf8");
 
 test("directory landing page has canonical, accessible search and separate curated technology link", () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/directory\/">/);
@@ -23,6 +24,9 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /email_confirmed_at/);
   assert.match(api, /status: "pending_review"/);
   assert.match(api, /app_metadata\?\.role === "admin"/);
+  assert.match(api, /admin_review_report/);
+  assert.match(api, /reserve_directory_rate_limit/);
+  assert.match(config, /\[functions\.directory-api\][\s\S]*verify_jwt = false/);
 });
 
 test("database isolates all directory tables from browser roles", () => {
