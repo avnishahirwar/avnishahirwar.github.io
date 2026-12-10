@@ -117,6 +117,7 @@ body{background:var(--dir-paper);color:var(--dir-ink);font:16px/1.55 Arial,Helve
 <label class="dir-field">City<input name="city" maxlength="80" required></label>
 <label class="dir-field wide">State / region (optional)<input name="region" maxlength="80"></label>
 <div class="dir-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="dir-consent wide"><input name="consent" type="checkbox" value="yes" required><span>I confirm I am authorized to submit this information and agree to the <a href="/calculator/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
 <label class="dir-consent wide"><input name="publish_contact" type="checkbox" value="yes"><span>I explicitly agree to publish the contact details entered below on the public listing.</span></label>
 <label class="dir-field">Public phone (optional)<input name="public_phone" type="tel" maxlength="40"></label>
 <label class="dir-field">Public email (optional)<input name="public_email" type="email" maxlength="254"></label>
@@ -205,7 +206,7 @@ document.getElementById("signOut").addEventListener("click",async()=>{await clie
 document.getElementById("listingForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!session?.access_token){submitStatus.textContent="Please sign in again.";return;}
  const form=e.currentTarget,fd=new FormData(form),publish=fd.get("publish_contact")==="yes";
- const payload={action:"submit",category:fd.get("category"),title:fd.get("title"),description:fd.get("description"),website_url:fd.get("website_url"),country_code:fd.get("country_code"),city:fd.get("city"),region:fd.get("region"),publish_contact:publish,public_phone:publish?fd.get("public_phone"):"",public_email:publish?fd.get("public_email"):"",website:fd.get("website")};
+ const payload={action:"submit",category:fd.get("category"),title:fd.get("title"),description:fd.get("description"),website_url:fd.get("website_url"),country_code:fd.get("country_code"),city:fd.get("city"),region:fd.get("region"),publish_contact:publish,consent:fd.get("consent")==="yes",public_phone:publish?fd.get("public_phone"):"",public_email:publish?fd.get("public_email"):"",website:fd.get("website")};
  const button=form.querySelector('button[type="submit"]');button.disabled=true;submitStatus.textContent="Submitting securely…";
  try{const data=await api(payload,session.access_token);submitStatus.textContent=data.message+" Reference: "+data.reference;form.reset();form.elements.country_code.value="IN";}
  catch(err){submitStatus.textContent=err.message;}
