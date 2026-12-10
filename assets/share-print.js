@@ -1,6 +1,8 @@
 /* Friendly Calculator — Save, restore, share and print calculator setups. */
 (function () {
   'use strict';
+  if (window.__fcSharePrintInitialized) return;
+  window.__fcSharePrintInitialized = true;
   var path = window.location.pathname || '';
   if (document.querySelector('.fc-share-print') ||
       !/^\/(?:[a-z]{2,3}\/)?(?:calculators|gst-calculator|donation)\//i.test(path)) return;
