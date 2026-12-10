@@ -8792,13 +8792,6 @@
     "description": "Split the employer’s provident fund contribution between the EPF account and the pension (EPS) account using the salary ceiling and the standard rates."
   },
   {
-    "name": "EPF Calculator",
-    "url": "/calculators/epf-calculator.html",
-    "category": "FINANCE",
-    "keywords": "epf calculator",
-    "description": "Open the EPF Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Epoxy Calculator",
     "url": "/calculators/epoxy-calculator.html",
     "category": "CONSTRUCTION",
