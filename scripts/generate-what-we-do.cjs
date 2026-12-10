@@ -121,4 +121,5 @@ function main() {
   fs.writeFileSync(TARGET, html);
   console.log('Generated what-we-do.html with ' + total.toLocaleString('en-US') + ' published calculator pages.');
 }
-main();
+if (require.main === module) main();
+module.exports = {buildPage, categoryLabel, slug};
