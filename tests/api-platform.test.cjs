@@ -166,10 +166,15 @@ test('API documentation uses the current public calculator catalogue count', () 
   const sitemapOnly = expectedSearchIndexUrls.filter(url => !searchUrls.has(url));
   // Pages deliberately set to noindex stay searchable on-site but are not in the sitemap.
   const isNoindex = url => { try { return /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(path.join(root, url.replace(/^\//, '')), 'utf8')); } catch (_) { return false; } };
-  const indexOnly = [...searchUrls].filter(url => !expectedSearchIndexUrls.includes(url) && !isNoindex(url));
+  const sitemapUrls = new Set();
+  for (const name of fs.readdirSync(root).filter(entry => /^sitemap.*\.xml$/.test(entry))) {
+    const xml = fs.readFileSync(path.join(root, name), 'utf8');
+    for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) sitemapUrls.add(match[1].trim());
+  }
+  // Compare against the published sitemaps themselves: hub pages live in the sitemap without
+  // belonging to the curated calculator catalogue, so the catalogue list cannot answer this.
+  const indexOnly = [...searchUrls].filter(url => !sitemapUrls.has('https://friendlycalculator.in' + url) && !sitemapUrls.has(url) && !isNoindex(url));
   assert.equal(sitemapOnly.length, 0, 'Sitemap routes missing from the calculator search index: ' + sitemapOnly.join(', '));
-  // The sitemap generator keeps a deliberate exclusion list, so index entries it leaves out are
-  // reported here instead of failing the build; the reverse direction above stays enforced.
   if (indexOnly.length) console.log('Search-index routes missing from the sitemap: ' + indexOnly.join(', '));
   assert.ok(searchUrls.size > 0, 'The calculator search index must not be empty');
   assert.ok(docs.includes('The full website directory contains ' + indexedCatalogue.core.toLocaleString('en-US') + ' core calculator pages plus ' + indexedCatalogue.international.toLocaleString('en-US') + ' international calculator pages'));
