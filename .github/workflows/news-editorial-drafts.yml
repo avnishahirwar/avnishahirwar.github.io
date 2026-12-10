@@ -1,0 +1,73 @@
+name: Prepare editorial news drafts
+on:
+  schedule:
+    - cron: '43 4 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/generate-news-drafts.mjs'
+      - 'scripts/publish-cms-news.mjs'
+      - 'v0-cms.config.ts'
+      - 'tests/news-editorial-drafts.test.mjs'
+      - '.github/workflows/news-editorial-drafts.yml'
+permissions:
+  contents: read
+concurrency:
+  group: news-editorial-drafts
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/news-editorial-drafts.test.mjs tests/cms-news-publishing.test.cjs
+  draft:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare draft branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin automation/news-editorial-drafts >/dev/null; then
+            git fetch origin automation/news-editorial-drafts
+            git switch -c automation/news-editorial-drafts FETCH_HEAD
+            git merge --no-edit origin/main
+          else
+            git switch -c automation/news-editorial-drafts
+          fi
+      - run: npm ci
+      - name: Generate review-only drafts
+        run: node scripts/generate-news-drafts.mjs
+      - name: Commit draft files and open review request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add .v0-cms/newsArticles
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore(news): prepare source leads for editorial review'
+          fi
+          if [ "$(git rev-list --count origin/main..HEAD)" -eq 0 ]; then
+            echo 'No new editorial drafts.'
+            exit 0
+          fi
+          git push origin HEAD:automation/news-editorial-drafts
+          if [ -z "$(gh pr list --head automation/news-editorial-drafts --base main --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head automation/news-editorial-drafts --title 'Review official-source news drafts' --body 'These are source leads, not finished articles. Verify each source, write and review original reporting, add an appropriate image, and set the actual publication time before publishing. Drafts are not public.'
+          fi

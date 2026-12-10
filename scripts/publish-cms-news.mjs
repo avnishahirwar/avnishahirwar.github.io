@@ -17,7 +17,9 @@ function validateEntry(entry) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`Invalid news slug: ${slug}`)
   if (!data.image.startsWith('/news/images/') || !/^\/news\/images\/[a-z0-9-]+\.(?:png|jpg|jpeg|webp|svg)$/.test(data.image)) throw new Error(`Invalid local image for ${slug}`)
   if (new URL(data.sourceUrl).protocol !== 'https:') throw new Error(`Source must use HTTPS for ${slug}`)
+  if (!data.imageAlt.trim()) throw new Error(`Missing image description for ${slug}`)
   if (!body.trim()) throw new Error(`Missing article body for ${slug}`)
+  if (body.includes('EDITORIAL_REVIEW_REQUIRED')) throw new Error(`Editorial review required for ${slug}`)
   if (Date.parse(data.modifiedAt) < Date.parse(data.publishedAt)) throw new Error(`Modified date precedes publication for ${slug}`)
 }
 

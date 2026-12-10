@@ -33,4 +33,9 @@ test('CMS publication builds published articles and removes withdrawn drafts fro
   assert.equal(fs.existsSync(page), false);
   assert.doesNotMatch(fs.readFileSync(path.join(dir, 'news/index.html'), 'utf8'), new RegExp(slug));
   assert.doesNotMatch(fs.readFileSync(path.join(dir, 'sitemap-cms-news.xml'), 'utf8'), new RegExp(slug));
+  fs.writeFileSync(article, source + '\nEDITORIAL_REVIEW_REQUIRED\n');
+  const blocked = spawnSync(process.execPath, [path.join(dir, 'scripts/publish-cms-news.mjs')], { encoding: 'utf8' });
+  assert.notEqual(blocked.status, 0);
+  assert.match(blocked.stderr, /Editorial review required/);
+  assert.equal(fs.existsSync(page), false);
 });
