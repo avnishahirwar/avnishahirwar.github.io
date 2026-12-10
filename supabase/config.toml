@@ -1,0 +1,5 @@
+# Supabase CLI function configuration for this repository.
+# The directory API serves anonymous public reads; authentication and authorization
+# are enforced in the function for write/admin actions.
+[functions.directory-api]
+verify_jwt = false
