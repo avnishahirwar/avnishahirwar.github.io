@@ -49,4 +49,12 @@
     script.src = "https://fundingchoicesmessages.google.com/i/pub-7201974268016404?ers=1";
     document.head.appendChild(script);
   }
+
+  // Optional, opt-in browser notifications (banner only; no automatic permission prompt).
+  if (!document.querySelector('script[src*="/assets/fc-push.js"]')) {
+    var push = document.createElement("script");
+    push.defer = true;
+    push.src = "/assets/fc-push.js?v=20261210";
+    document.head.appendChild(push);
+  }
 })();
