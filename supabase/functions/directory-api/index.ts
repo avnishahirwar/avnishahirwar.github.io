@@ -127,6 +127,8 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "report") {
+      const reporter = await authenticate(req, admin);
+      if (!reporter) return reply(req, fail("Sign in with a verified email address to report a listing."), 401);
       const listingId = clean(body.listing_id, 36);
       const reason = clean(body.reason_code, 20);
       if (!/^[0-9a-f-]{36}$/i.test(listingId) || !["spam","incorrect","duplicate","fraud","unsafe","other"].includes(reason))
