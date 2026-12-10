@@ -28590,13 +28590,6 @@
     "description": "Estimate the future value and illustrative gain of a ₹3,000 monthly SIP over 10 years."
   },
   {
-    "name": "Cold Brew Ratio Calculator",
-    "url": "/calculators/coffee-cold-brew-ratio-calculator.html",
-    "category": "Everyday Life",
-    "keywords": "cold brew ratio calculator",
-    "description": "Scale coffee and water for cold brew concentrate."
-  },
-  {
     "name": "CPM Calculator",
     "url": "/calculators/cost-per-thousand-impressions-calculator.html",
     "category": "Everyday Life",
@@ -28714,12 +28707,5 @@
     "category": "Education",
     "keywords": "typing speed wpm calculator",
     "description": "Free Typing Speed WPM with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Dasvandh Calculator – Sikh One-Tenth Giving Estimate",
-    "url": "/calculators/dasvandh-calculator.html",
-    "category": "Home, Travel & Everyday Costs",
-    "keywords": "dasvandh one tenth giving calculator sikh",
-    "description": "Estimate Dasvandh: one-tenth of your income given in the name of the Guru, with monthly and yearly amounts."
   }
 ]
