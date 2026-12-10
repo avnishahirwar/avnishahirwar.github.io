@@ -49,4 +49,4 @@ jobs:
         with:
           deno-version: v2.x
       - name: Type-check the Directory Edge Function
-        run: deno check supabase/functions/directory-api/index.ts
+        run: deno check --config supabase/functions/directory-api/deno.json supabase/functions/directory-api/index.ts
