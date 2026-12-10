@@ -56,7 +56,7 @@ test("API only returns approved, unexpired public listings and requires verified
   assert.match(api, /app_metadata\?\.role === "admin"/);
   assert.match(api, /admin_review_report/);
   assert.match(api, /rpc\("directory_review_owner_request"/);
-  assert.match(atomicSql, /request_type = "remove"/);
+  assert.ok(atomicSql.includes("r.request_type = 'remove'"));
   assert.match(api, /reserve_directory_rate_limit/);
   assert.match(config, /\[functions\.directory-api\][\s\S]*verify_jwt = false/);
   assert.match(denoConfig, /"nodeModulesDir"\s*:\s*"auto"/);
