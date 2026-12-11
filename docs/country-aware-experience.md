@@ -5,8 +5,8 @@ Show country-relevant recommendations by default while keeping the canonical web
 
 ## Implementation
 - GitHub Pages and the canonical domain remain unchanged.
-- A separate Cloudflare Worker on geo.friendlycalculator.in returns only an ISO country code from Cloudflare request metadata.
-- The lookup endpoint is a country-level response only. It does not return or store IP address, city, postal location or browser identifiers.
+- A separate Cloudflare Worker on geo.friendlycalculator.in returns a validated country code plus optional continent, city, first-level region, timezone and ASN/ASN-organisation metadata supplied by Cloudflare request metadata.
+- The endpoint never returns the raw IP address, precise coordinates or postal code. Optional city/region/network metadata is kept only in page memory for the current visit; it is not persisted to browser storage, the Friendly Calculator database or visitor analytics.
 - Browser requests omit credentials and use no-store caching. Only the canonical domain and its www hostname are allowed as CORS origins.
 - The shared locale shell loads the country experience on pages using the standard site chrome.
 - No IP-based redirect is performed; crawlers continue to see explicit country URLs and canonical pages.
@@ -31,7 +31,7 @@ Dedicated hubs currently exist for Australia, Bangladesh, Brazil, Canada, China 
 
 ## Limitations
 - Country-level IP geolocation is approximate; VPNs, proxies, mobile carrier routing and corporate gateways can affect the detected country.
-- The public Privacy Policy explains that Cloudflare processes request metadata, the application receives only the country code, and country/currency/format/unit preferences may be stored in browser local storage.
+- The public Privacy Policy explains that Cloudflare processes request metadata, the page may receive coarse region and ASN context for the current visit, only the selected country/currency/format/unit preferences may be persisted, and raw IP, coordinates and postal code are not stored by the application.
 - Country and language are separate settings. The country experience does not silently switch the visitor's preferred UI language.
 - A directory entry does not mean a country's local tax or legal rules are automated. The destination hub must clearly disclose coverage and limitations.
 
