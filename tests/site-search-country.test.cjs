@@ -7,6 +7,7 @@ const source = fs.readFileSync(new URL('../assets/site-search.js', 'file://' + _
 
 async function runSearch(country, query, rows) {
   const handlers = {};
+  const windowHandlers = {};
   let rendered = '';
   const box = { contains: () => true };
   const input = { value: query, addEventListener: (name, fn) => { handlers['input:' + name] = fn; } };
@@ -33,7 +34,7 @@ async function runSearch(country, query, rows) {
     addEventListener: (name, fn) => { handlers['document:' + name] = fn; }
   };
   const context = {
-    document, window: { location: { href: '' } }, location: { origin: 'https://friendlycalculator.in' },
+    document, window: { location: { href: '' }, addEventListener: (name, fn) => { windowHandlers[name] = fn; } }, location: { origin: 'https://friendlycalculator.in' },
     fetch: async () => ({ ok: true, json: async () => rows }),
     setTimeout: fn => { fn(); return 1; }, clearTimeout: () => {},
     URL, console
@@ -41,7 +42,7 @@ async function runSearch(country, query, rows) {
   vm.runInNewContext(source, context);
   handlers['input:input']();
   await new Promise(resolve => setTimeout(resolve, 0));
-  return { html: rendered, status: live.textContent, list };
+  return { html: rendered, status: live.textContent, list, setCountry: async code => { document.documentElement.dataset.fcCountry = code; if(windowHandlers['fc:country-detected']) windowHandlers['fc:country-detected'](); await new Promise(resolve => setTimeout(resolve, 0)); return rendered; } };
 }
 
 const rows = [
@@ -78,4 +79,11 @@ test('global fallback does not filter country results when country is unknown', 
   assert.match(r.html, /GST Calculator India/);
   assert.match(r.html, /US Federal Income Tax/);
   assert.match(r.html, /UK Income Tax/);
+});
+test('already-open site search refreshes when a visitor changes country', async () => {
+  const r = await runSearch('IN', 'tax', rows);
+  assert.match(r.html, /GST Calculator India/);
+  const changed = await r.setCountry('CN');
+  assert.match(changed, /China Calculators/);
+  assert.doesNotMatch(changed, /GST Calculator India|US Federal Income Tax|UK Income Tax|Canada Income Tax/);
 });
