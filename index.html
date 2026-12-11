@@ -419,6 +419,7 @@ async function search(){
   const retry=results.querySelector('.home-search-retry');if(retry)retry.addEventListener('click',()=>{cataloguePromise=null;search();});
  }
 }
+ window.addEventListener('fc:country-detected',()=>{if(input.value.trim())search();});
  input.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();moveSuggestion(1);}else if(event.key==='ArrowUp'){event.preventDefault();moveSuggestion(-1);}else if(event.key==='Escape'){hideAutocomplete();input.setAttribute('aria-activedescendant','');}else if(event.key==='Enter'&&suggestionIndex>=0&&suggestionItems[suggestionIndex]){event.preventDefault();location.href=suggestionItems[suggestionIndex].url;}});
  input.addEventListener('blur',()=>window.setTimeout(hideAutocomplete,180));
 input.addEventListener('focus',()=>{loadCatalogue().catch(()=>{});},{once:true});
