@@ -1,0 +1,8 @@
+name = "fc-country-geo"
+main = "worker.mjs"
+compatibility_date = "2026-12-11"
+workers_dev = false
+
+[[routes]]
+pattern = "geo.friendlycalculator.in/*"
+zone_name = "friendlycalculator.in"
