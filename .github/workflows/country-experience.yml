@@ -1,0 +1,37 @@
+name: Country-aware website checks
+
+on:
+  pull_request:
+    paths:
+      - "assets/fc-geo.js"
+      - "assets/global-locale.js"
+      - "assets/site-shell.js"
+      - "workers/fc-country-geo/**"
+      - "tests/fc-country-*"
+      - ".github/workflows/country-experience.yml"
+  push:
+    branches: [main]
+    paths:
+      - "assets/fc-geo.js"
+      - "assets/global-locale.js"
+      - "assets/site-shell.js"
+      - "workers/fc-country-geo/**"
+      - "tests/fc-country-*"
+
+permissions:
+  contents: read
+
+jobs:
+  country-experience:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check shared JavaScript syntax
+        run: node --check assets/fc-geo.js && node --check assets/global-locale.js && node --check assets/site-shell.js && node --check workers/fc-country-geo/worker.mjs
+      - name: Test country preference, localization and edge response
+        run: node --test tests/fc-country-experience.test.cjs tests/fc-country-worker.test.mjs
