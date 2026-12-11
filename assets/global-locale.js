@@ -13,16 +13,14 @@ const detectedFormat=Object.hasOwn(LOCALES,browserLocale)?browserLocale:(REGION_
 // ISO 3166 territory defaults mapped to the current primary tender currency (CLDR/Babel data snapshot).
 const COUNTRY_CURRENCY=Object.fromEntries("AD:EUR AE:AED AF:AFN AG:XCD AI:XCD AL:ALL AM:AMD AO:AOA AR:ARS AS:USD AT:EUR AU:AUD AW:AWG AX:EUR AZ:AZN BA:BAM BB:BBD BD:BDT BE:EUR BF:XOF BG:BGN BH:BHD BI:BIF BJ:XOF BL:EUR BM:BMD BN:BND BO:BOB BQ:USD BR:BRL BS:BSD BT:BTN BV:NOK BW:BWP BY:BYN BZ:BZD CA:CAD CC:AUD CD:CDF CF:XAF CG:XAF CH:CHF CI:XOF CK:NZD CL:CLP CM:XAF CN:CNY CO:COP CR:CRC CU:CUP CV:CVE CW:XCG CX:AUD CY:EUR CZ:CZK DE:EUR DJ:DJF DK:DKK DM:XCD DO:DOP DZ:DZD EC:USD EE:EUR EG:EGP EH:MAD ER:ERN ES:EUR ET:ETB FI:EUR FJ:FJD FK:FKP FM:USD FO:DKK FR:EUR GA:XAF GB:GBP GD:XCD GE:GEL GF:EUR GG:GBP GH:GHS GI:GIP GL:DKK GM:GMD GN:GNF GP:EUR GQ:XAF GR:EUR GS:GBP GT:GTQ GU:USD GW:XOF GY:GYD HK:HKD HM:AUD HN:HNL HR:EUR HT:USD HU:HUF ID:IDR IE:EUR IL:ILS IM:GBP IN:INR IO:USD IQ:IQD IR:IRR IS:ISK IT:EUR JE:GBP JM:JMD JO:JOD JP:JPY KE:KES KG:KGS KH:KHR KI:AUD KM:KMF KN:XCD KP:KPW KR:KRW KW:KWD KY:KYD KZ:KZT LA:LAK LB:LBP LC:XCD LI:CHF LK:LKR LR:LRD LS:LSL LT:EUR LU:EUR LV:EUR LY:LYD MA:MAD MC:EUR MD:MDL ME:EUR MF:EUR MG:MGA MH:USD MK:MKD ML:XOF MM:MMK MN:MNT MO:MOP MP:USD MQ:EUR MR:MRU MS:XCD MT:EUR MU:MUR MV:MVR MW:MWK MX:MXN MY:MYR MZ:MZN NA:NAD NC:XPF NE:XOF NF:AUD NG:NGN NI:NIO NL:EUR NO:NOK NP:NPR NR:AUD NU:NZD NZ:NZD OM:OMR PA:USD PE:PEN PF:XPF PG:PGK PH:PHP PK:PKR PL:PLN PM:EUR PN:NZD PR:USD PS:JOD PT:EUR PW:USD PY:PYG QA:QAR RE:EUR RO:RON RS:RSD RU:RUB RW:RWF SA:SAR SB:SBD SC:SCR SD:SDG SE:SEK SG:SGD SH:SHP SI:EUR SJ:NOK SK:EUR SL:SLE SM:EUR SN:XOF SO:SOS SR:SRD SS:SSP ST:STN SV:USD SX:XCG SY:SYP SZ:SZL TC:USD TD:XAF TF:EUR TG:XOF TH:THB TJ:TJS TK:NZD TL:USD TM:TMT TN:TND TO:TOP TR:TRY TT:TTD TV:AUD TW:TWD TZ:TZS UA:UAH UG:UGX UM:USD US:USD UY:UYU UZ:UZS VA:EUR VC:XCD VE:VES VG:USD VI:USD VN:VND VU:VUV WF:XPF WS:WST YE:YER YT:EUR ZA:ZAR ZM:ZMW ZW:ZWG".split(' ').map(pair=>pair.split(':')));
 // Add display names for all currencies used by the country map; Intl supplies localized names.
-try{
-  const currencyDisplayNames=new Intl.DisplayNames(['en'],{type:'currency'});
-  Object.values(COUNTRY_CURRENCY).forEach(code=>{
-    if(!Object.hasOwn(CURRENCIES,code)){
-      let label=code;
-      try{label=currencyDisplayNames.of(code)||code;}catch(_){}
-      CURRENCIES[code]=code+' · '+label;
-    }
-  });
-}catch(_){}
+const currencyDisplayNames=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames(['en'],{type:'currency'}):null;
+Object.values(COUNTRY_CURRENCY).forEach(code=>{
+  if(!Object.hasOwn(CURRENCIES,code)){
+    let label=code;
+    try{label=currencyDisplayNames?currencyDisplayNames.of(code)||code:code;}catch(_){}
+    CURRENCIES[code]=code+' · '+label;
+  }
+});
 const COUNTRY_LOCALE={IN:'en-IN',US:'en-US',GB:'en-GB',CA:'en-CA',AU:'en-AU',AE:'ar-AE',SA:'ar-SA',DE:'de-DE',FR:'fr-FR',BR:'pt-BR',MX:'es-MX',ID:'id-ID',PH:'fil-PH',NG:'en-NG',ZA:'en-ZA',PK:'en-PK',BD:'bn-BD',ES:'es-ES',JP:'ja-JP',CN:'zh-CN',RU:'ru-RU',TR:'tr-TR',KR:'ko-KR',VN:'vi-VN',AR:'es-AR',CL:'es-CL',CO:'es-CO',SG:'en-SG',NZ:'en-AU',CH:'de-CH',MY:'ms-MY',IE:'en-IE',IT:'it-IT',NL:'nl-NL',PT:'pt-PT',SE:'sv-SE',NO:'nb-NO',DK:'da-DK',IL:'he-IL',EG:'ar-EG',QA:'ar-QA',KW:'ar-KW',OM:'ar-OM'};
 // India-first defaults: India and Hindi routes prefer INR when no currency is saved.
 // India routes: /in, Indian-language locale folders, and India-specific tax/savings calculators under /calculators/.
