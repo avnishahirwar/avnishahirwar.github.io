@@ -48,7 +48,7 @@ jobs:
             exit 1
           fi
 
-      - name: Test deploy-time link repair
+      - name: Generate domain-restricted IPinfo Lite client config\n        env:\n          IPINFO_LITE_TOKEN: ${{ secrets.IPINFO_LITE_TOKEN }}\n        run: |\n          set -euo pipefail\n          mkdir -p _site/assets\n          printf '/* Generated during deployment; this client token must be domain-restricted in IPinfo. */\\nwindow.FC_IPINFO_TOKEN = %s;\\n' \"$(node -e 'process.stdout.write(JSON.stringify(process.env.IPINFO_LITE_TOKEN || ""))')\" > _site/assets/ipinfo-config.js\n\n      - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
       - name: Test staged public quality fixes
