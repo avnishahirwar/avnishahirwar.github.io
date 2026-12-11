@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { visibleMainWords, isIneligible } = require('../scripts/adsense-ad-eligibility-pass.cjs');
+const { visibleMainWords, isIneligible, applyAdEligibility } = require('../scripts/adsense-ad-eligibility-pass.cjs');
 
 const substantive = '<main><h1>Calculator</h1>' + '<p>Useful page-specific method example assumptions and limitations. '.repeat(70) + '</main>';
 
@@ -20,4 +20,19 @@ test('suppresses ads on thin, noindex, redirect-only, and missing-main pages', (
 test('ignores non-visible script and template text', () => {
   const html = '<main><script>' + 'hidden '.repeat(500) + '</script><template>' + 'hidden '.repeat(500) + '</template><p>' + 'visible '.repeat(20) + '</p></main>';
   assert.ok(visibleMainWords(html) < 400);
+});
+
+test('removes hard-coded ad loaders and automatic-ad opt-in from ineligible pages', () => {
+  const loader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-test" crossorigin="anonymous"></script>';
+  const noindex = '<html data-fc-enable-auto-ads="true"><head><meta name="robots" content="noindex,follow">' + loader + '</head><body>' + substantive + '</body></html>';
+  const result = applyAdEligibility(noindex);
+  assert.doesNotMatch(result, /adsbygoogle\.js/);
+  assert.match(result, /data-fc-enable-auto-ads="false"/);
+  assert.equal(applyAdEligibility(result), result, 'cleanup is idempotent');
+});
+
+test('retains the ad loader on substantive indexable pages', () => {
+  const loader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-test" crossorigin="anonymous"></script>';
+  const indexable = '<html data-fc-enable-auto-ads="true"><head><meta name="robots" content="index,follow">' + loader + '</head><body>' + substantive + '</body></html>';
+  assert.equal(applyAdEligibility(indexable), indexable);
 });

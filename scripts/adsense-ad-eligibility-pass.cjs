@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DRY = process.argv.includes('--dry-run');
 const SKIP = new Set(['.git','node_modules','tests','docs','docs','admin','config','_data','avnish-ai']);
 const attrRe = /data-fc-enable-auto-ads\s*=\s*(["'])true\1/i;
+const directAdScriptRe = /<script\b(?=[^>]*\bsrc\s*=\s*["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'])[^>]*>\s*<\/script\s*>/gi;
 function visibleMainWords(html) {
   let s = html.replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, ' ');
   const main = s.match(/<main\b[\s\S]*?<\/main\s*>/i);
@@ -26,6 +27,12 @@ function isIneligible(html) {
   if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) return true;
   return visibleMainWords(html) < 400;
 }
+function applyAdEligibility(html) {
+  if (!isIneligible(html)) return html;
+  // The data attribute controls dynamic automatic ads, but older templates also
+  // contain a hard-coded loader. Remove both paths on ineligible pages.
+  return html.replace(attrRe, 'data-fc-enable-auto-ads="false"').replace(directAdScriptRe, '');
+}
 function walk(dir, out=[]) {
   for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
     if (SKIP.has(ent.name)) continue;
@@ -35,7 +42,7 @@ function walk(dir, out=[]) {
   }
   return out;
 }
-let eligible=0, suppressed=0, alreadyFalse=0, candidates=0;
+let eligible=0, suppressed=0, alreadyFalse=0, candidates=0, directLoadersRemoved=0;
 const changed=[];
 function run() {
 for (const file of walk(ROOT)) {
@@ -43,16 +50,19 @@ for (const file of walk(ROOT)) {
   if (!/<html\b/i.test(html)) continue;
   const ineligible = isIneligible(html);
   if (ineligible) {
-    if (attrRe.test(html)) {
-      candidates++;
-      const next = html.replace(attrRe, 'data-fc-enable-auto-ads="false"');
+    const hadOptIn = attrRe.test(html);
+    const hadDirectLoader = directAdScriptRe.test(html);
+    directAdScriptRe.lastIndex = 0;
+    const next = applyAdEligibility(html);
+    if (next !== html) {
+      if (hadOptIn) { candidates++; suppressed++; }
+      if (hadDirectLoader) directLoadersRemoved++;
       if (!DRY) fs.writeFileSync(file, next);
       changed.push(file);
-      suppressed++;
     } else if (/data-fc-enable-auto-ads\s*=\s*["']false["']/i.test(html)) alreadyFalse++;
   } else if (/data-fc-enable-auto-ads\s*=\s*["']true["']/i.test(html)) eligible++;
 }
-console.log(JSON.stringify({dryRun:DRY, eligible, suppressed, alreadyFalse, candidates, changed:changed.length}, null, 2));
+console.log(JSON.stringify({dryRun:DRY, eligible, suppressed, alreadyFalse, candidates, directLoadersRemoved, changed:changed.length}, null, 2));
 }
 if (require.main === module) run();
-module.exports = {visibleMainWords, isIneligible};
+module.exports = {visibleMainWords, isIneligible, applyAdEligibility};
