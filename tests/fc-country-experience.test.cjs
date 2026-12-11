@@ -78,6 +78,13 @@ test("client calls the country endpoint without credentials, cookies or raw IP c
   assert.doesNotMatch(workerSource, /cf-connecting-ip|x-forwarded-for|ipinfo\.io/i);
 });
 
+test("browser fallback checks a known regional time zone before language preference", () => {
+  const timezone = experience.indexOf('const zone = Intl.DateTimeFormat().resolvedOptions().timeZone');
+  const language = experience.indexOf('const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase()');
+  assert.ok(timezone > -1 && language > timezone);
+  assert.match(experience, /"Asia\\/Kolkata":"IN"/);
+});
+
 test("manual country choice is rechecked after the async lookup resolves", () => {
   const guard = experience.indexOf('if (get(MANUAL_KEY) === "1") return;');
   const apply = experience.indexOf("window.FCLocale.setCountry(code)");
