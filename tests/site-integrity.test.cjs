@@ -653,7 +653,8 @@ test('EPF and PPF calculators are localized and discoverable in all eight indexa
         assert.ok(html.includes('id="calculate"') && html.includes('id="result"'), 'Calculator controls missing on ' + locale + '/' + slug);
       }
       assert.ok(html.includes('/assets/site-shell.js'));
-      assert.ok(sitemap.includes(url), 'Missing sitemap URL: ' + url);
+      const localeSitemap = fs.readFileSync(path.join(root, 'sitemap-' + locale + '.xml'), 'utf8');
+      assert.ok(localeSitemap.includes(url), 'Missing locale sitemap URL: ' + url);
     }
   }
   // Tamil EPF/PPF files are intentionally noindex placeholders until their translations are complete.
@@ -663,7 +664,8 @@ test('EPF and PPF calculators are localized and discoverable in all eight indexa
     assert.ok(tamilFile && fs.existsSync(tamilFile), 'Tamil placeholder page must remain available for editorial work: ' + slug);
     const tamilHtml = fs.readFileSync(tamilFile, 'utf8');
     assert.match(tamilHtml, /<meta name="robots" content="noindex,follow"/i, 'Incomplete Tamil page must stay noindex: ' + slug);
-    assert.ok(!sitemap.includes(tamilUrl), 'Incomplete Tamil placeholder must stay out of the sitemap: ' + slug);
+    const tamilSitemap = fs.readFileSync(path.join(root, 'sitemap-ta.xml'), 'utf8');
+    assert.ok(!tamilSitemap.includes(tamilUrl), 'Incomplete Tamil placeholder must stay out of the locale sitemap: ' + slug);
   }
   const epfHindi = fs.readFileSync(path.join(root, 'hi/calculators/epf-pf-calculator.html'), 'utf8');
   assert.ok(epfHindi.includes('Math.pow(1+r,n)-1)/r'), 'EPF monthly contribution formula must be preserved');
