@@ -1,0 +1,146 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const workerSource = fs.readFileSync(path.join(root, "workers/fc-country-geo/worker.js"), "utf8");
+const experience = fs.readFileSync(path.join(root, "assets/fc-country-experience.js"), "utf8");
+const geo = fs.readFileSync(path.join(root, "assets/fc-geo.js"), "utf8");
+const locale = fs.readFileSync(path.join(root, "assets/global-locale.js"), "utf8");
+const homepage = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const countries = fs.readFileSync(path.join(root, "international/countries/index.html"), "utf8");
+const shell = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
+const privacy = fs.readFileSync(path.join(root, "privacy-policy.html"), "utf8");
+
+function loadWorker() {
+  const source = workerSource.replace("export default {", "module.exports = {");
+  const sandbox = { module: { exports: {} }, Set, URL, Response, JSON, Boolean };
+  vm.runInNewContext(source, sandbox, { filename: "fc-country-geo-worker.js" });
+  return sandbox.module.exports;
+}
+
+test("Cloudflare edge worker returns only the country code and uses private no-store responses", async () => {
+  const worker = loadWorker();
+  const request = {
+    url: "https://geo.friendlycalculator.in/country",
+    method: "GET",
+    headers: { get: name => name === "Origin" ? "https://friendlycalculator.in" : null },
+    cf: { country: "CN", continent: "AS" }
+  };
+  const response = await worker.fetch(request);
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.countryCode, "CN");
+  assert.deepEqual(Object.keys(body).sort(), ["countryCode", "detected", "source"]);
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://friendlycalculator.in");
+});
+
+test("Cloudflare pseudo-country codes and unknown locations are not treated as countries", async () => {
+  const worker = loadWorker();
+  for (const candidate of ["T1", "XX", "", null]) {
+    const response = await worker.fetch({
+      url: "https://geo.friendlycalculator.in/country",
+      method: "GET",
+      headers: { get: () => "https://friendlycalculator.in" },
+      cf: { country: candidate }
+    });
+    const body = await response.json();
+    assert.equal(body.countryCode, null);
+    assert.equal(body.detected, false);
+  }
+});
+
+test("edge lookup rejects non-site browser origins and unsupported methods", async () => {
+  const worker = loadWorker();
+  const denied = await worker.fetch({
+    url: "https://geo.friendlycalculator.in/country",
+    method: "GET",
+    headers: { get: () => "https://untrusted.example" },
+    cf: { country: "IN" }
+  });
+  assert.equal(denied.status, 403);
+  const method = await worker.fetch({
+    url: "https://geo.friendlycalculator.in/country",
+    method: "POST",
+    headers: { get: () => "https://friendlycalculator.in" },
+    cf: { country: "IN" }
+  });
+  assert.equal(method.status, 405);
+});
+
+test("client calls the country endpoint without credentials, cookies or raw IP collection", () => {
+  assert.match(experience, /https:\/\/geo\.friendlycalculator\.in\/country/);
+  assert.match(experience, /credentials:\s*"omit"/);
+  assert.match(experience, /cache:\s*"no-store"/);
+  assert.doesNotMatch(experience, /cf-connecting-ip|x-forwarded-for|ipinfo\.io|sendBeacon/i);
+  assert.doesNotMatch(workerSource, /cf-connecting-ip|x-forwarded-for|ipinfo\.io/i);
+});
+
+test("browser fallback checks a known regional time zone before language preference", () => {
+  const timezone = experience.indexOf('const zone = Intl.DateTimeFormat().resolvedOptions().timeZone');
+  const language = experience.indexOf('const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase()');
+  assert.ok(timezone > -1 && language > timezone);
+  assert.ok(experience.includes('"Asia/Kolkata":"IN"'));
+});
+
+test("manual country choice is rechecked after the async lookup resolves", () => {
+  const guard = experience.indexOf('if (get(MANUAL_KEY) === "1") return;');
+  const apply = experience.indexOf("window.FCLocale.setCountry(code)");
+  assert.ok(guard > -1, "manual preference is checked after fetch resolution");
+  assert.ok(apply > guard, "auto-detection is applied only after that guard");
+  assert.match(experience, /set\(MANUAL_KEY, "1"\)/);
+});
+
+test("privacy policy discloses Cloudflare country detection and local preference storage", () => {
+  assert.match(privacy, /Country detection and regional preferences/);
+  assert.match(privacy, /Cloudflare/);
+  assert.match(privacy, /local storage/i);
+  assert.match(privacy, /does not receive or store the visitor’s raw IP address/);
+});
+
+test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
+  assert.match(experience, /announce\(null, "global-fallback"\)/);
+  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
+  assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
+});
+
+test("homepage shows India and US recommendations only in the matching country edition", () => {
+  assert.match(homepage, /id="top-20-calculators"/);
+  assert.match(homepage, /id="world-top-20-calculators"/);
+  assert.match(homepage, /<article data-fc-country="US"><h3><a href="\/calculators\/401k-calculator\.html">US 401\(k\) Growth Calculator/);
+  assert.match(homepage, /<section class="home-learning" data-fc-country="IN" aria-labelledby="home-learning-title">/);
+  assert.match(homepage, /data-fc-country="IN" href="\/calculator\/tax\.html"/);
+});
+
+test("China has an original Simplified Chinese country hub and both directories link to it", () => {
+  const china = fs.readFileSync(path.join(root, "zh/international/china/index.html"), "utf8");
+  assert.match(experience, /CN:"\\/zh\\/international\\/china\\/"/);
+  assert.match(china, /<html lang="zh-CN">/);
+  assert.match(china, /CNY 人民币/);
+  assert.match(china, /尚未将中国个人所得税、社保、公积金/);
+  assert.match(china, /meta name="robots" content="index,follow/);
+  assert.match(countries, /data-name="china"><strong>China<\\/strong><span>Country hub available<\\/span><a href="\\/zh\\/international\\/china\\/"/);
+  assert.match(fs.readFileSync(path.join(root, "zh/international/countries/index.html"), "utf8"), /data-name="china"><strong>China<\\/strong><span>已提供中国专区<\\/span><a href="\\/zh\\/international\\/china\\/"/);
+});
+
+test("country directory accepts a country code query and focuses that market", () => {
+  assert.match(countries, /get\('country'\)/);
+  assert.match(countries, /scrollIntoView\(\{block:'center'\}\)/);
+});
+
+test("manual currency, format and unit preferences are retained independently from country detection", () => {
+  assert.match(locale, /fc-currency-user-selected/);
+  assert.match(locale, /fc-locale-user-selected/);
+  assert.match(locale, /fc-unit-user-selected/);
+  assert.match(locale, /if\(localStorage\.getItem\('fc-currency-user-selected'\)!=='1'/);
+});
+
+test("country picker receives ISO country entries and country detection loads with the shared locale shell", () => {
+  assert.match(locale, /COUNTRY_CODES/);
+  assert.match(experience, /COUNTRY_HUBS/);
+  assert.match(locale, /fc-country-experience\.js/);
+  assert.match(shell, /global-locale\.js/);
+});
