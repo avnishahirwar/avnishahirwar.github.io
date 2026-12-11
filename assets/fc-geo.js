@@ -1,29 +1,43 @@
-(function () {
-  'use strict';
-  try {
-    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    var isIndia = tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta';
-    if (!isIndia) {
-      document.documentElement.classList.add('fc-intl');
-      var style = document.createElement('style');
-      style.id = 'fc-geo-style';
-      style.textContent =
-        '[data-region="in"],.fc-india-only{display:none !important}' +
-        '#top-20-calculators{display:none !important}';
-      document.head.appendChild(style);
-      // Put the worldwide Top 20 first when the page has both sections
-      function reorder() {
-        var world = document.getElementById('world-top-20-calculators');
-        var india = document.getElementById('top-20-calculators');
-        if (world && india && world.parentNode) {
-          india.parentNode.insertBefore(world, india);
-        }
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', reorder);
-      } else { reorder(); }
+(() => {
+  "use strict";
+
+  const style = document.createElement("style");
+  style.id = "fc-geo-style";
+  style.textContent = "#top-20-calculators,#world-top-20-calculators,[data-fc-country]{display:none!important}";
+  document.head.appendChild(style);
+
+  function applyCountry(country) {
+    const isIndia = country === "IN";
+    const isKnown = typeof country === "string" && /^[A-Z]{2}$/.test(country);
+    document.documentElement.classList.toggle("fc-in", isIndia);
+    document.documentElement.classList.toggle("fc-intl", !isIndia);
+    const rules = [];
+    if (isIndia) {
+      rules.push("#top-20-calculators{display:block!important}");
+      rules.push("#world-top-20-calculators{display:none!important}");
     } else {
-      document.documentElement.classList.add('fc-in');
+      rules.push("#top-20-calculators{display:none!important}");
+      rules.push("#world-top-20-calculators{display:block!important}");
     }
-  } catch (e) { /* never block the page */ }
+    if (isKnown) {
+      rules.push('[data-fc-country]:not([data-fc-country="' + country + '"]){display:none!important}');
+    } else {
+      rules.push("[data-fc-country]{display:none!important}");
+    }
+    style.textContent = rules.join("\n");
+
+    if (!isIndia) {
+      const world = document.getElementById("world-top-20-calculators");
+      const india = document.getElementById("top-20-calculators");
+      if (world && india && india.parentNode) india.parentNode.insertBefore(world, india);
+    }
+  }
+
+  window.addEventListener("fc:country-detected", (event) => {
+    applyCountry(event.detail && event.detail.countryCode);
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyCountry(document.documentElement.dataset.fcCountry || "");
+  }, { once: true });
 })();

@@ -20,8 +20,8 @@ function boot(initial={},browserLocale='',pathname='/') {
  vm.runInNewContext(source,context);
  return {api:context.window.FCLocale,values,events,elements,listeners};
 }
-test('global locale defaults to Indian rupees and Indian number format',()=>{
- const x=boot();assert.equal(x.api.getCurrency(),'INR');assert.equal(x.api.getLocale(),'en-IN');
+test('India browser locale defaults to Indian rupees and Indian number format',()=>{
+ const x=boot({},'en-IN');assert.equal(x.api.getCurrency(),'INR');assert.equal(x.api.getLocale(),'en-IN');
  assert.equal(x.api.formatNumber(1234567.89),'12,34,567.89');assert.ok(x.api.formatCurrency(1250).includes('₹'));
 });
 test('country format selection changes separators and date formatting',()=>{
@@ -47,7 +47,7 @@ test('international VAT page is canonical, indexable and uses the shared locale 
 });
 
 test('currency formatting follows the selected display currency without altering the calculation value',()=>{
- const x=boot();const inr=x.api.formatCurrency(1000);assert.ok(inr.includes('₹'));
+ const x=boot({},'en-IN');const inr=x.api.formatCurrency(1000);assert.ok(inr.includes('₹'));
  x.api.setCurrency('USD');assert.ok(x.api.formatCurrency(1000).includes('$'));
  assert.equal(x.api.getCurrency(),'USD');
 });
