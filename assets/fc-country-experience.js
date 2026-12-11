@@ -95,10 +95,11 @@
       contentScope.id = "fc-country-content-scope";
       document.head.appendChild(contentScope);
     }
+    tagCountryLinks();
+    const scopeCountry = activeCountry();
     const scopeRules = [];
-    if (validCode && validCode !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
-    if (validCode) scopeRules.push('[data-fc-country]:not([data-fc-country="' + validCode + '"]){display:none!important}');
-    else scopeRules.push("[data-fc-country]{display:none!important}");
+    if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
+    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
     contentScope.textContent = scopeRules.join("\n");
     renderBanner(code);
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
@@ -145,14 +146,6 @@
   const savedCountry = get(COUNTRY_KEY).toUpperCase();
   const savedSource = get(SOURCE_KEY);
   const manual = get(MANUAL_KEY) === "1" || (valid(savedCountry) && savedSource !== "auto");
-  if (manual && valid(savedCountry)) {
-    set(MANUAL_KEY, "1");
-    set(SOURCE_KEY, "manual");
-    announce(savedCountry, "manual");
-    return;
-  }
-
-
   function countryForUrl(url) {
     var path = '';
     try { path = new URL(url, location.origin || 'https://friendlycalculator.in').pathname.toLowerCase(); }
@@ -186,17 +179,41 @@
     return '';
   }
 
+  function activeCountry() {
+    return countryForUrl(location.pathname) ||
+      (document.documentElement.dataset.fcCountry || "").toUpperCase();
+  }
+
+  function tagCountryLinks() {
+    document.querySelectorAll("a[href]").forEach(link => {
+      if (link.hasAttribute("data-fc-country") && !link.hasAttribute("data-fc-country-auto")) return;
+      const inferred = countryForUrl(link.getAttribute("href") || link.href);
+      if (inferred) {
+        link.setAttribute("data-fc-country", inferred);
+        link.setAttribute("data-fc-country-auto", "1");
+      } else if (link.hasAttribute("data-fc-country-auto")) {
+        link.removeAttribute("data-fc-country");
+        link.removeAttribute("data-fc-country-auto");
+      }
+    });
+  }
+
   window.FCCountryExperience = Object.freeze({
-    getCountry: function () {
-      return (document.documentElement.dataset.fcCountry || '').toUpperCase();
-    },
+    getCountry: activeCountry,
     countryForUrl: countryForUrl,
     allowsUrl: function (url) {
-      var current = (document.documentElement.dataset.fcCountry || '').toUpperCase();
+      var current = activeCountry();
       var pageCountry = countryForUrl(url);
       return !current || !pageCountry || current === pageCountry;
     }
   });
+
+  if (manual && valid(savedCountry)) {
+    set(MANUAL_KEY, "1");
+    set(SOURCE_KEY, "manual");
+    announce(savedCountry, "manual");
+    return;
+  }
 
   fetch(ENDPOINT, {
     method: "GET",
