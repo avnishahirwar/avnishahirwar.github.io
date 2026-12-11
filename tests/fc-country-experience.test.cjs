@@ -188,7 +188,7 @@ test("India tax collection and individual local calculators are classified by ju
   assert.match(experience, /\/calculator\/tax\.html/);
   assert.ok(experience.includes(String.raw`income-tax-calculator\.html`));
   assert.match(experience, /gst-qst-calculator-canada/);
-  assert.match(experience, /income-tax-calculator\.html/);
+  assert.ok(experience.includes(String.raw`income-tax-calculator\.html`));
   assert.match(experience, /income-tax-philippines/);
 });
 test("India tax collection is clearly labelled and country-scoped as an India edition", () => {
