@@ -146,6 +146,7 @@
   const savedCountry = get(COUNTRY_KEY).toUpperCase();
   const savedSource = get(SOURCE_KEY);
   const manual = get(MANUAL_KEY) === "1" || (valid(savedCountry) && savedSource !== "auto");
+  // India legacy collection routes include /calculator/tax.html and /calculator/indian-ca-tax-calculators.html.
   function countryForUrl(url) {
     var path = '';
     try { path = new URL(url, location.origin || 'https://friendlycalculator.in').pathname.toLowerCase(); }
