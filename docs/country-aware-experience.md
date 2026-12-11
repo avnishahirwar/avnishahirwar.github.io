@@ -26,7 +26,7 @@ Show country-relevant recommendations by default while keeping the canonical web
 - Global-purpose calculators remain available to every country. Tax, payroll, pension and regulatory calculators must only be recommended as country-specific when their documented scope matches the selected jurisdiction.
 
 ## Dedicated hub coverage
-Dedicated hubs currently exist for Australia, Bangladesh, Brazil, Canada, Germany, India, Indonesia, Mexico, Saudi Arabia, Singapore, Spain, UAE, UK and USA. Other countries are directed to the filtered country directory and currently available general-purpose tools. Do not create near-identical thin country pages simply to claim 195 fully localized hubs.
+Dedicated hubs currently exist for Australia, Bangladesh, Brazil, Canada, China (Simplified Chinese), Germany, India, Indonesia, Mexico, Saudi Arabia, Singapore, Spain, UAE, UK and USA. Other countries are directed to the filtered country directory and currently available general-purpose tools. The China hub explicitly identifies the lack of verified China-specific tax, payroll, social-security, housing-fund and lender-rule calculators rather than borrowing another country's rules. Do not create near-identical thin country pages simply to claim 195 fully localized hubs.
 
 ## Limitations
 - Country-level IP geolocation is approximate; VPNs, proxies, mobile carrier routing and corporate gateways can affect the detected country.
