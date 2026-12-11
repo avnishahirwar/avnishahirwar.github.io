@@ -1,0 +1,8 @@
+# Keep repository metadata and local-only files out of public Worker assets.
+**/.git
+**/node_modules
+**/.wrangler
+**/.env*
+**/.dev.vars*
+**/translation-drafts
+**/.DS_Store
