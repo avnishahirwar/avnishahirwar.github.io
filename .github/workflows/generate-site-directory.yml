@@ -19,6 +19,8 @@ on:
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
+      - '!calculators/epf-calculator.html'
+      - '!calculators/epf-pf-calculator.html'
       - '.github/workflows/generate-site-directory.yml'
   pull_request:
     branches: [main]
