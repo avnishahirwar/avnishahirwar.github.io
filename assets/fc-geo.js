@@ -14,7 +14,10 @@
     CN:{name:'China',path:'/international/countries/',flag:'🇨🇳'}
   };
   function get(key){try{return localStorage.getItem(key)||'';}catch(_){return '';}}
-  function supported(code){return /^[A-Z]{2}$/.test(code||'')&&(!window.FCLocale||!window.FCLocale.countries||window.FCLocale.countries.indexOf(code)!==-1);}
+  function supported(code){return /^[A-Z]{2}$/.test(code||'')&&code!=='XX'&&code!=='T1';}
+  function countryName(code){
+    try{return new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code;}catch(_){return code;}
+  }
   function fromPath(path){
     var routes=[[/^\/(?:in)(?:\/|$)/i,'IN'],[/^\/(?:us)(?:\/|$)/i,'US'],[/^\/(?:uk)(?:\/|$)/i,'GB'],[/^\/(?:au)(?:\/|$)/i,'AU'],[/^\/(?:ca)(?:\/|$)/i,'CA'],
       [/^\/international\/bangladesh(?:\/|$)/i,'BD'],[/^\/international\/brazil(?:\/|$)/i,'BR'],[/^\/international\/germany(?:\/|$)/i,'DE'],[/^\/international\/indonesia(?:\/|$)/i,'ID'],
@@ -38,7 +41,7 @@
     var main=document.querySelector('.home-main');
     if(!main)return;
     var existing=document.getElementById('fc-country-experience');
-    var hub=country&&hubs[country],name=hub?hub.name:(country||''),flag=hub?hub.flag:'🌍';
+    var hub=country&&hubs[country],name=hub?hub.name:(country?countryName(country):''),flag=hub?hub.flag:'🌍';
     var path=hub?hub.path:'/international/countries/';
     var heading=country?flag+' Calculators for '+name:'🌍 Choose your country';
     var body=country?'Your country preference is active. Country-specific tools are linked where a dedicated edition is available. General-purpose global calculators remain available separately.':'We could not confirm your country automatically. Choose a country from Country & format or browse the directory. Global calculators remain available.';
@@ -50,7 +53,11 @@
   }
   function applyCountry(country){
     if(!supported(country))return false;
-    try{if(window.FCLocale&&typeof window.FCLocale.setCountry==='function')window.FCLocale.setCountry(country,{source:'auto'});localStorage.setItem(COUNTRY_KEY,country);localStorage.setItem(CACHE_AT_KEY,String(Date.now()));}catch(_){}
+    try{
+      var known=window.FCLocale&&window.FCLocale.countries&&window.FCLocale.countries.indexOf(country)!==-1;
+      if(known&&typeof window.FCLocale.setCountry==='function')window.FCLocale.setCountry(country,{source:'auto'});
+      localStorage.setItem(COUNTRY_KEY,country);localStorage.setItem(CACHE_AT_KEY,String(Date.now()));
+    }catch(_){}
     applyRegion(country);return true;
   }
   function fallback(){
