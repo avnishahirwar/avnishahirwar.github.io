@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/assets
-          node -e 'const fs=require("fs"); fs.writeFileSync("_site/assets/ipinfo-config.js", "/* Generated at build time; restrict this token to the production domain in IPinfo. */\\nwindow.FC_IPINFO_TOKEN = " + JSON.stringify(process.env.IPINFO_LITE_TOKEN || "") + ";\\n")'
+          node -e 'const fs=require("fs"); fs.writeFileSync("_site/assets/ipinfo-config.js", "/* Generated at build time; restrict this token to the production domain in IPinfo. */\nwindow.FC_IPINFO_TOKEN = " + JSON.stringify(process.env.IPINFO_LITE_TOKEN || "") + ";\n")'
 
       - name: Run IPinfo country personalization regression tests
         run: node --test tests/fc-ipinfo-country.test.cjs
