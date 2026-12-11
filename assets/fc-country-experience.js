@@ -1,0 +1,168 @@
+(() => {
+  "use strict";
+  const COUNTRY_KEY = "fc-preferred-country";
+  const SOURCE_KEY = "fc-country-source";
+  const MANUAL_KEY = "fc-country-user-selected";
+  const ENDPOINT = "https://geo.friendlycalculator.in/country";
+  const ISO_COUNTRIES = new Set("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" "));
+  const COUNTRY_HUBS = {
+    AU:"/au/", BD:"/international/bangladesh/", BR:"/international/brazil/",
+    CA:"/ca/", DE:"/international/germany/", IN:"/in/",
+    ID:"/international/indonesia/", MX:"/international/mexico/",
+    SA:"/international/saudi-arabia/", SG:"/international/singapore/",
+    ES:"/international/spain/", AE:"/international/uae/", GB:"/uk/", US:"/us/"
+  };
+  const get = (key) => { try { return localStorage.getItem(key) || ""; } catch (_) { return ""; } };
+  const set = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
+  const valid = (code) => typeof code === "string" && ISO_COUNTRIES.has(code.toUpperCase());
+  function nameFor(code) {
+    try { return new Intl.DisplayNames(["en"], { type: "region" }).of(code) || code; }
+    catch (_) { return code; }
+  }
+  function linkFor(code) {
+    if (code === "CN") {
+      const language = (document.documentElement.lang || safeGet("fc-language-preference") || "").toLowerCase().split("-")[0];
+      return language === "zh" ? "/zh/international/china/" : "/international/china/";
+    }
+    return COUNTRY_HUBS[code] || "/international/countries/?country=" + encodeURIComponent(code);
+  }
+  function addCountryOptions() {
+    const select = document.getElementById("fc-country-select");
+    if (select) {
+      const existing = new Set(Array.from(select.options).map(option => option.value));
+      ISO_COUNTRIES.forEach(code => {
+        if (existing.has(code)) return;
+        const option = document.createElement("option");
+        option.value = code;
+        option.textContent = nameFor(code);
+        select.appendChild(option);
+      });
+    }
+    const combined = document.getElementById("fc-country-format-display");
+    if (combined) {
+      const existing = new Set(Array.from(combined.options).map(option => (option.value.split("|")[0] || "").toUpperCase()));
+      const locale = window.FCLocale?.getLocale?.() || "en-US";
+      ISO_COUNTRIES.forEach(code => {
+        if (existing.has(code)) return;
+        const option = document.createElement("option");
+        option.value = code + "|" + locale;
+        option.textContent = nameFor(code) + " · " + locale;
+        combined.appendChild(option);
+      });
+    }
+  }
+  function renderBanner(code) {
+    if (!document.body) {
+      document.addEventListener("DOMContentLoaded", () => renderBanner(code), { once: true });
+      return;
+    }
+    let banner = document.getElementById("fc-country-edition-banner");
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "fc-country-edition-banner";
+      banner.className = "fc-country-edition-banner";
+      banner.setAttribute("aria-label", "Country-specific calculator edition");
+      const message = document.createElement("span");
+      message.className = "fc-country-edition-message";
+      const link = document.createElement("a");
+      link.className = "fc-country-edition-link";
+      banner.append(message, link);
+      const style = document.createElement("style");
+      style.id = "fc-country-edition-style";
+      style.textContent = ".fc-country-edition-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:8px 4%;background:#f3f6f8;border-bottom:1px solid #d9e0e6;color:#304253;font:600 .86rem/1.4 system-ui,sans-serif;text-align:center}.fc-country-edition-banner a{color:#174d72;font-weight:800;text-decoration:underline}.fc-country-edition-banner[hidden]{display:none}";
+      document.head.appendChild(style);
+      const header = document.querySelector("header.fc-global-header");
+      if (header) header.insertAdjacentElement("afterend", banner);
+      else document.body.insertBefore(banner, document.body.firstChild);
+    }
+    if (!code || !valid(code)) { banner.hidden = true; return; }
+    banner.querySelector(".fc-country-edition-message").textContent = "Country edition detected: " + nameFor(code) + ".";
+    const link = banner.querySelector(".fc-country-edition-link");
+    link.textContent = "Explore " + nameFor(code) + " tools";
+    link.href = linkFor(code);
+    banner.hidden = false;
+  }
+  function announce(code, source) {
+    if (code && valid(code)) document.documentElement.dataset.fcCountry = code;
+    else delete document.documentElement.dataset.fcCountry;
+    renderBanner(code);
+    window.dispatchEvent(new CustomEvent("fc:country-detected", {
+      detail: { countryCode: code || null, source: source || "unknown" }
+    }));
+  }
+  function browserFallback() {
+    // Prefer a small list of reliable time-zone signals before the browser's
+    // language region, which may reflect a language preference rather than
+    // the visitor's actual country.
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      const reliableZones = {
+        "Asia/Kolkata":"IN", "Asia/Calcutta":"IN", "Asia/Shanghai":"CN",
+        "Asia/Dubai":"AE", "Asia/Tokyo":"JP", "Asia/Singapore":"SG",
+        "Europe/London":"GB", "Europe/Paris":"FR", "Europe/Berlin":"DE",
+        "America/New_York":"US", "America/Chicago":"US", "America/Denver":"US",
+        "America/Los_Angeles":"US", "America/Toronto":"CA", "Australia/Sydney":"AU"
+      };
+      if (reliableZones[zone]) return reliableZones[zone];
+    } catch (_) {}
+    try {
+      const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase();
+      const match = locale.match(/-([A-Z]{2})(?:-|$)/);
+      if (match && valid(match[1])) return match[1];
+    } catch (_) {}
+    return null;
+  }
+
+  function markManual(code) {
+    if (!valid(code)) return;
+    code = code.toUpperCase();
+    set(MANUAL_KEY, "1");
+    set(SOURCE_KEY, "manual");
+    announce(code, "manual");
+  }
+
+  addCountryOptions();
+  const countrySelect = document.getElementById("fc-country-select");
+  if (countrySelect) countrySelect.addEventListener("change", () => markManual(countrySelect.value));
+
+  const savedCountry = get(COUNTRY_KEY).toUpperCase();
+  const savedSource = get(SOURCE_KEY);
+  const manual = get(MANUAL_KEY) === "1" || (valid(savedCountry) && savedSource !== "auto");
+  if (manual && valid(savedCountry)) {
+    set(MANUAL_KEY, "1");
+    set(SOURCE_KEY, "manual");
+    announce(savedCountry, "manual");
+    return;
+  }
+
+  fetch(ENDPOINT, {
+    method: "GET",
+    mode: "cors",
+    credentials: "omit",
+    cache: "no-store",
+    headers: { "Accept": "application/json" }
+  }).then(response => {
+    if (!response.ok) throw new Error("Country lookup unavailable");
+    return response.json();
+  }).then(data => {
+    // Re-check after the asynchronous lookup so a manual choice made mid-request wins.
+    if (get(MANUAL_KEY) === "1") return;
+    const detected = data && valid(data.countryCode) ? data.countryCode.toUpperCase() : null;
+    const code = detected || browserFallback();
+    if (!code || get(MANUAL_KEY) === "1") {
+      announce(null, "global-fallback");
+      return;
+    }
+    if (window.FCLocale && typeof window.FCLocale.setCountry === "function") {
+      window.FCLocale.setCountry(code);
+    }
+    set(SOURCE_KEY, "auto");
+    announce(code, detected ? "cloudflare-edge" : "browser-fallback");
+  }).catch(() => {
+    if (get(MANUAL_KEY) === "1") return;
+    const code = browserFallback();
+    if (code && window.FCLocale?.setCountry) window.FCLocale.setCountry(code);
+    set(SOURCE_KEY, "auto");
+    announce(code, "browser-fallback");
+  });
+})();
