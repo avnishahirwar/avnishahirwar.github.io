@@ -42,6 +42,21 @@ test('China falls back to general tools and hides the India and mixed sections',
   assert.match(elements['fc-local-tools'].children[4].textContent, /not available yet/);
 });
 
+test('country selector includes countries and territories beyond the original short list', () => {
+  const { elements } = boot('en-US');
+  const select = elements['fc-local-tools'].children[3];
+  assert.equal(select.children.length, 250);
+  for (const code of ['IN', 'CN', 'IS', 'AF', 'ZW', 'FJ']) {
+    assert.ok(select.children.some(option => option.value === code), code);
+  }
+});
+
+test('countries with an available hub link to their own hub', () => {
+  const { elements } = boot('de-DE', 'DE');
+  const links = elements['fc-local-tools'].children.at(-1).children;
+  assert.equal(links[0].href, '/international/germany/');
+});
+
 test('changing the saved country updates the homepage', () => {
   const page = boot('en-US');
   page.storage.value = 'IN';

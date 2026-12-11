@@ -28,7 +28,13 @@ test('country format selection changes separators and date formatting',()=>{
  const x=boot();assert.equal(x.api.setLocale('en-US'),true);assert.equal(x.api.formatNumber(1234567.89),'1,234,567.89');
  assert.equal(x.api.getLocale(),'en-US');assert.equal(x.api.setLocale('xx-XX'),false);
 });
-test('currency selection persists without changing entered numeric values',()=>{
+test('countries without currency presets can be selected and restored without changing the display currency',()=>{
+ const x=boot({},'en-US');assert.equal(x.api.setCountry('IS'),true);
+ assert.equal(x.api.getCountry(),'IS');assert.equal(x.values.get('fc-preferred-country'),'IS');
+ assert.equal(x.api.getCurrency(),'USD');assert.equal(boot(Object.fromEntries(x.values),'en-US').api.getCountry(),'IS');
+ assert.equal(x.api.setCountry('invalid'),false);
+});
+ test('currency selection persists without changing entered numeric values',()=>{
  const x=boot();assert.equal(x.api.setCurrency('USD'),true);assert.equal(x.api.getCurrency(),'USD');
  assert.equal(x.values.get('fc-preferred-currency'),'USD');assert.ok(x.api.formatCurrency(100).includes('$'));
  assert.equal(x.api.setCurrency('BAD'),false);
