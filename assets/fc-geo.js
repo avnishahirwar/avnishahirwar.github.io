@@ -54,8 +54,8 @@
     applyRegion(country);return true;
   }
   function fallback(){
-    var region='';try{region=((navigator.language||'').match(/-([A-Z]{2})(?:-|$)/)||[])[1]||'';}catch(_){}
-    if(supported(region))applyCountry(region);else applyRegion('');
+    // A language setting is not proof of residence; unknown or failed geo stays global.
+    applyRegion('');
   }
   function detect(){
     var pathCountry=fromPath(location.pathname);
