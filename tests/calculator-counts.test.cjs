@@ -199,6 +199,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
   assert.equal((workflow.match(/!calculators\/epf-(?:pf-)?calculator\.html/g) || []).length, 4, 'both EPF routes should be excluded from push and pull-request directory generation');
+  assert.equal((workflow.match(/!\.github\/workflows\/generate-site-directory\.yml/g) || []).length, 2, 'directory workflow edits should not trigger the catalogue generator itself');
 });
 
 
