@@ -13,6 +13,8 @@ const homepage = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const countries = fs.readFileSync(path.join(root, "international/countries/index.html"), "utf8");
 const shell = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
 const privacy = fs.readFileSync(path.join(root, "privacy-policy.html"), "utf8");
+const taxCollection = fs.readFileSync(path.join(root, "calculator/tax.html"), "utf8");
+const financeDirectory = fs.readFileSync(path.join(root, "calculator/finance-calculators.html"), "utf8");
 
 function loadWorker() {
   const source = workerSource.replace("export default {", "module.exports = {");
@@ -182,4 +184,19 @@ test("India tax collection and individual local calculators are classified by ju
   assert.match(experience, /gst-qst-calculator-canada/);
   assert.match(experience, /income-tax-calculator-pakistan/);
   assert.match(experience, /income-tax-philippines/);
+});
+test("India tax collection is clearly labelled and country-scoped as an India edition", () => {
+  assert.match(taxCollection, /<title>India Tax &amp; Salary Calculators/);
+  assert.match(taxCollection, /<h1>India Tax &amp; Salary Calculators<\/h1>/);
+  assert.match(taxCollection, /India edition:/);
+  assert.match(experience, /\/calculator\/(?:tax|indian-ca-tax-calculators)\\.html\$/);
+});
+
+test("mixed finance directory tags country-specific links without hiding global calculators", () => {
+  assert.match(experience, /function tagCountryLinks\(\)/);
+  assert.match(experience, /link\.setAttribute\("data-fc-country", inferred\)/);
+  assert.match(experience, /data-fc-country\]:not\(\[data-fc-country=/);
+  assert.match(financeDirectory, /href="\/calculators\/income-tax-calculator\.html"/);
+  assert.match(financeDirectory, /href="\/international\/uk-student-loan-calculator\.html"/);
+  assert.match(financeDirectory, /href="\/calculators\/percentage-calculator\.html"|Percentage Calculator/);
 });
