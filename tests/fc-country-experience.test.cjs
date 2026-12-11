@@ -179,7 +179,7 @@ test("homepage search and popular shortcuts apply country-specific filtering", (
 test("country policy is available even when a saved manual preference short-circuits IP lookup", () => {
   assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));
   assert.match(experience, /function activeCountry\(\)/);
-  assert.match(experience, /return countryForUrl\(location\.pathname\)/);
+  assert.match(experience, /return \(document\.documentElement\.dataset\.fcCountry \|\| ""\)\.toUpperCase\(\) \|\|\s*countryForUrl\(location\.pathname\)/);
   assert.match(experience, /function tagCountryLinks\(\)/);
   assert.match(experience, /data-fc-country-auto/);
 });
