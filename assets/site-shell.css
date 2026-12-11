@@ -255,3 +255,5 @@ header.fc-global-header .fc-more-menu a{color:#f7f9fc!important;background:#182e
 header.fc-global-header .fc-more-menu a:hover,header.fc-global-header .fc-more-menu a:focus-visible{background:#263f59!important;color:#f3d78f!important;border-color:#d8bd82!important}
 /* Keep the footer brand mark aligned with the 38px shared-header mark across page layouts. */
 footer.fc-global-footer .fc-footer-mark{width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:contain}
+/* Align footer logo with the 38px header mark; match the existing !important selector specificity. */
+footer.fc-global-footer .fc-footer-intro .fc-footer-mark{grid-row:1 / span 2!important;width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:contain}
