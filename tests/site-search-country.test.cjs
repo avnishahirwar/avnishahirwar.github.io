@@ -51,7 +51,12 @@ const rows = [
   {u:'https://friendlycalculator.in/international/uk-income-tax-calculator.html',t:'UK Income Tax',d:'United Kingdom tax calculator',h:'UK tax'},
   {u:'https://friendlycalculator.in/international/china/',t:'China Calculators',d:'China tax CNY calculator tools',h:'China hub'},
   {u:'https://friendlycalculator.in/calculators/percentage-calculator.html',t:'Percentage Calculator',d:'General tax calculation tool for worldwide use',h:'Worldwide'},
-  {u:'https://friendlycalculator.in/international/canada-income-tax-calculator.html',t:'Canada Income Tax',d:'Canada tax calculator',h:'Canada'}
+  {u:'https://friendlycalculator.in/international/canada-income-tax-calculator.html',t:'Canada Income Tax',d:'Canada tax calculator',h:'Canada'},
+  {u:'https://friendlycalculator.in/calculators/gst-qst-calculator-canada.html',t:'Canada GST QST Calculator',d:'Canada tax calculator',h:'Canada'},
+  {u:'https://friendlycalculator.in/calculators/income-tax-calculator-pakistan.html',t:'Pakistan Income Tax Calculator',d:'Pakistan tax calculator',h:'Pakistan'},
+  {u:'https://friendlycalculator.in/calculators/income-tax-philippines-calculator.html',t:'Philippines Income Tax Calculator',d:'Philippines tax calculator',h:'Philippines'},
+  {u:'https://friendlycalculator.in/calculators/national-insurance-calculator.html',t:'UK National Insurance Calculator',d:'UK tax calculator',h:'UK'},
+  {u:'https://friendlycalculator.in/calculators/rmd-calculator-required-minimum-distributions.html',t:'US RMD Calculator',d:'US tax calculator',h:'US IRS'}
 ];
 
 test('India site search hides foreign-country local pages but retains India and global tools', async () => {
@@ -86,4 +91,27 @@ test('already-open site search refreshes when a visitor changes country', async 
   const changed = await r.setCountry('CN');
   assert.match(changed, /China Calculators/);
   assert.doesNotMatch(changed, /GST Calculator India|US Federal Income Tax|UK Income Tax|Canada Income Tax/);
+});
+test('India search excludes other-country GST and tax systems', async () => {
+  const r = await runSearch('IN', 'tax', rows);
+  assert.match(r.html, /GST Calculator India/);
+  assert.doesNotMatch(r.html, /Canada GST QST|Pakistan Income Tax|Philippines Income Tax|UK National Insurance|US RMD/);
+});
+
+test('country-specific Canada, Pakistan, Philippines, UK and US calculators stay with their jurisdiction', async () => {
+  const ca = await runSearch('CA', 'tax', rows);
+  assert.match(ca.html, /Canada GST QST/);
+  assert.doesNotMatch(ca.html, /GST Calculator India|Pakistan Income Tax|Philippines Income Tax/);
+  const pk = await runSearch('PK', 'tax', rows);
+  assert.match(pk.html, /Pakistan Income Tax/);
+  assert.doesNotMatch(pk.html, /GST Calculator India|Canada GST QST/);
+  const ph = await runSearch('PH', 'tax', rows);
+  assert.match(ph.html, /Philippines Income Tax/);
+  assert.doesNotMatch(ph.html, /GST Calculator India|Pakistan Income Tax/);
+  const gb = await runSearch('GB', 'tax', rows);
+  assert.match(gb.html, /UK National Insurance/);
+  assert.doesNotMatch(gb.html, /GST Calculator India|US RMD/);
+  const us = await runSearch('US', 'tax', rows);
+  assert.match(us.html, /US RMD/);
+  assert.doesNotMatch(us.html, /GST Calculator India|UK National Insurance/);
 });
