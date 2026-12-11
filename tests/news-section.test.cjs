@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { buildNewsSitemap, MAX_AGE_MS } = require('../scripts/generate-news-sitemap.cjs');
+const { buildNewsSitemap, collectNewsArticles, MAX_AGE_MS } = require('../scripts/generate-news-sitemap.cjs');
 const { lintNews } = require('../scripts/lint-news-metadata.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -195,6 +195,34 @@ test('News sitemap includes only valid NewsArticle URLs published within the las
   assert.ok(expired.xml.includes('</urlset>'));
 });
 
+test('News sitemap rejects future and malformed dates and preserves Chinese variants', () => {
+  const now = Date.parse('2026-12-10T12:00:00Z');
+  function article(datePublished, inLanguage = 'en') {
+    return '<link rel="canonical" href="https://friendlycalculator.in/news/example.html">' +
+      '<script type="application/ld+json">' + JSON.stringify({ '@type': 'NewsArticle', headline: 'Example', datePublished, inLanguage }) + '</script>';
+  }
+  assert.equal(collectNewsArticles(article('2026-12-10T12:01:00Z'), 'example.html', now).length, 0);
+  assert.equal(collectNewsArticles(article('December 10, 2026'), 'example.html', now).length, 0);
+  assert.equal(collectNewsArticles(article('2026-12-10T12:00:00'), 'example.html', now).length, 0);
+  assert.equal(collectNewsArticles(article('2026-12-10T12:00:00Z', 'zh-CN'), 'example.html', now)[0].language, 'zh-cn');
+});
+
+test('News sitemap contains no more than 1,000 articles', (t) => {
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'news-sitemap-test-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const news = path.join(root, 'news');
+  fs.mkdirSync(news);
+  for (let i = 0; i < 1001; i++) {
+    const name = 'article-' + i + '.html';
+    const schema = { '@type': 'NewsArticle', headline: 'Rates & prices', datePublished: '2026-12-10T10:00:00Z' };
+    fs.writeFileSync(path.join(news, name), '<link rel="canonical" href="https://friendlycalculator.in/news/' + name + '"><script type="application/ld+json">' + JSON.stringify(schema) + '</script>');
+  }
+  const { xml, entries } = buildNewsSitemap({ root, now: new Date('2026-12-10T12:00:00Z') });
+  assert.equal(entries.length, 1000);
+  assert.equal((xml.match(/<news:news>/g) || []).length, 1000);
+  assert.ok(xml.includes('Rates &amp; prices'));
+});
+
 test('Committed News sitemap is current and discovery references match the eligible article set', () => {
   const result = spawnSync(process.execPath, [
     path.join(ROOT, 'scripts', 'generate-news-sitemap.cjs'), '--check',
@@ -231,10 +259,13 @@ test('News pages load the shared dark-mode overrides without changing Light Mode
   }
 });
 
-test('News sitemap refresh workflow runs every six hours', () => {
+test('News sitemap and discovery references refresh hourly and scheduled changes are deployed', () => {
   const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'news-sitemap.yml'), 'utf8');
-  assert.ok(workflow.includes("cron: '15 */6 * * *'"), 'The rolling News sitemap needs a frequent enough scheduled refresh');
-  assert.ok(workflow.includes("'sitemap-news.xml'"), 'Direct News sitemap edits must also trigger validation');
+  const deploy = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'deploy-pages.yml'), 'utf8');
+  assert.ok(workflow.includes("cron: '15 * * * *'"));
+  assert.ok(workflow.includes("'sitemap-news.xml'"));
+  assert.match(workflow, /git add sitemap-news\.xml sitemap-index\.xml robots\.txt/);
+  assert.match(deploy, /schedule:\s*\n\s*- cron: '40 \* \* \* \*'/);
 });
 
 test('Evergreen calculator guides use Article markup, formulas, examples, sources and matching calculators', () => {

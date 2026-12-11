@@ -20,7 +20,7 @@ on:
       - 'tests/news-section.test.cjs'
       - '.github/workflows/news-sitemap.yml'
   schedule:
-    - cron: '15 */6 * * *' # Refresh every six hours (UTC) to keep every article within Google's two-day news-sitemap window.
+    - cron: '15 * * * *' # Refresh the rolling two-day window hourly (UTC).
   workflow_dispatch:
 
 permissions:
@@ -61,9 +61,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap-news.xml
+          git add sitemap-news.xml sitemap-index.xml robots.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore(news): refresh rolling Google News sitemap"
+            git pull --rebase origin main
             git push
           else
             echo "Google News sitemap is already current."
