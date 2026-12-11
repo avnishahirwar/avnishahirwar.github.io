@@ -54,7 +54,37 @@ async function checkFinancialCalculatorInteractions(browser, name) {
     shared: [...document.scripts].some(script => (script.src || '').includes('/assets/page-calculators.js'))
   }));
   assert.notEqual(incomeTaxBundles.focused, incomeTaxBundles.shared, name + ': exactly one Income Tax calculator bundle is loaded');
-  await incomeTax.locator('#live-page-calculator button[type="submit"]').click();
+  const taxSubmit = incomeTax.locator('#live-page-calculator button[type="submit"]');
+  try {
+    await taxSubmit.click({ timeout: 30000 });
+  } catch (error) {
+    const diagnostic = await incomeTax.evaluate(() => {
+      const button = document.querySelector('#live-page-calculator button[type="submit"]');
+      const chain = [];
+      for (let node = button; node && chain.length < 7; node = node.parentElement) {
+        const css = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        chain.push({
+          tag: node.tagName, id: node.id || '', className: typeof node.className === 'string' ? node.className : '',
+          hidden: node.hidden, inlineStyle: node.getAttribute('style') || '',
+          display: css.display, visibility: css.visibility, opacity: css.opacity,
+          position: css.position, overflow: css.overflow,
+          width: Math.round(rect.width), height: Math.round(rect.height)
+        });
+      }
+      return {
+        documentReady: document.readyState,
+        calculatorBusy: document.querySelector('#live-page-calculator')?.getAttribute('aria-busy'),
+        buttonOuterHTML: button?.outerHTML || '',
+        chain,
+        matchingRules: [...document.querySelectorAll('style')].map(style => style.textContent)
+          .filter(text => /live-page-calculator|button|form/i.test(text)).map(text => text.slice(0, 3000)),
+        stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href)
+      };
+    });
+    throw new Error(name + ': Income Tax submit button not visible; diagnostic=' + JSON.stringify(diagnostic) +
+      '; pageErrors=' + JSON.stringify(incomeTaxErrors) + '; original=' + error.message);
+  }
   const incomeTaxResult = await incomeTax.locator('#live-page-calculator tbody tr').filter({ hasText: 'Estimated tax including surcharge and cess' }).locator('td').innerText();
   assert.match(incomeTaxResult, /0(?:\\.00)?/, name + ': Income Tax zero-tax rebate boundary');
   assert.deepEqual(incomeTaxErrors, [], name + ': Income Tax JavaScript errors');
