@@ -48,6 +48,17 @@ jobs:
             exit 1
           fi
 
+      - name: Generate domain-restricted IPinfo Lite client config
+        env:
+          IPINFO_LITE_TOKEN: ${{ secrets.IPINFO_LITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets
+          node -e 'const fs=require("fs"); fs.writeFileSync("_site/assets/ipinfo-config.js", "/* Generated at build time; restrict this token to the production domain in IPinfo. */\nwindow.FC_IPINFO_TOKEN = " + JSON.stringify(process.env.IPINFO_LITE_TOKEN || "") + ";\n")'
+
+      - name: Run IPinfo country personalization regression tests
+        run: node --test tests/fc-ipinfo-country.test.cjs
+
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
