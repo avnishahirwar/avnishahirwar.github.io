@@ -185,7 +185,7 @@ test("country policy is available even when a saved manual preference short-circ
 });
 
 test("selected visitor country overrides a different country encoded by the current page URL", () => {
-  const activeCountryFunction = experience.match(/function activeCountry\\(\\) \\{[\\s\\S]*?\\n  \\}/);
+  const activeCountryFunction = experience.match(/function activeCountry\(\) \{[\s\S]*?\n  \}/);
   assert.ok(activeCountryFunction, "activeCountry implementation is present");
   const evaluate = (selectedCountry, pathname) => vm.runInNewContext(
     "(" + activeCountryFunction[0] + ")()",
