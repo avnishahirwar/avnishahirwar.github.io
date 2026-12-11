@@ -20,3 +20,7 @@
 @media(max-width:760px){.fc-site-search{order:9;flex-basis:100%;margin:8px 0 4px}
   .fc-site-search input{width:100%;max-width:none;font-size:14px}
   #fc-site-search-results{width:100%;left:0;right:0}}
+/* when injected into non-flex legacy headers */
+header > .fc-site-search{float:right;margin:6px 8px}
+header .fc-site-search input{width:200px}
+@media(max-width:760px){header > .fc-site-search{float:none;margin:8px 0}}
