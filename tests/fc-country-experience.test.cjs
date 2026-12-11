@@ -107,6 +107,17 @@ test("homepage shows India and US recommendations only in the matching country e
   assert.match(homepage, /data-fc-country="IN" href="\/calculator\/tax\.html"/);
 });
 
+test("China has an original Simplified Chinese country hub and both directories link to it", () => {
+  const china = fs.readFileSync(path.join(root, "zh/international/china/index.html"), "utf8");
+  assert.match(experience, /CN:"\\/zh\\/international\\/china\\/"/);
+  assert.match(china, /<html lang="zh-CN">/);
+  assert.match(china, /CNY 人民币/);
+  assert.match(china, /尚未将中国个人所得税、社保、公积金/);
+  assert.match(china, /meta name="robots" content="index,follow/);
+  assert.match(countries, /data-name="china"><strong>China<\\/strong><span>Country hub available<\\/span><a href="\\/zh\\/international\\/china\\/"/);
+  assert.match(fs.readFileSync(path.join(root, "zh/international/countries/index.html"), "utf8"), /data-name="china"><strong>China<\\/strong><span>已提供中国专区<\\/span><a href="\\/zh\\/international\\/china\\/"/);
+});
+
 test("country directory accepts a country code query and focuses that market", () => {
   assert.match(countries, /get\('country'\)/);
   assert.match(countries, /scrollIntoView\(\{block:'center'\}\)/);
