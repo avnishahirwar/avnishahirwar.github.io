@@ -19,10 +19,7 @@ on:
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
-      - '!calculators/epf-calculator.html'
-      - '!calculators/epf-pf-calculator.html'
       - '.github/workflows/generate-site-directory.yml'
-      - '!.github/workflows/generate-site-directory.yml'
   pull_request:
     branches: [main]
     paths:
@@ -38,10 +35,10 @@ on:
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
+      - '.github/workflows/generate-site-directory.yml'
       - '!calculators/epf-calculator.html'
       - '!calculators/epf-pf-calculator.html'
       - '!.github/workflows/generate-site-directory.yml'
-      - '.github/workflows/generate-site-directory.yml'
   workflow_dispatch:
 
 permissions:
