@@ -41,10 +41,16 @@ test('returns not found for unsupported routes and rejects write methods',async(
   assert.equal(method.status,405);
 });
 
-test('returns a safe null country when edge metadata is unavailable',async()=>{
+test('returns a safe null country when edge metadata is unavailable or unknown',async()=>{
   const response=await worker.fetch(request({cf:{}}));
   assert.equal(response.status,200);
   const data=await response.json();
   assert.equal(data.countryCode,null);
   assert.equal(data.detected,false);
+  for (const unknown of ['XX','T1']) {
+    const unknownResponse=await worker.fetch(request({cf:{country:unknown}}));
+    const unknownData=await unknownResponse.json();
+    assert.equal(unknownData.countryCode,null);
+    assert.equal(unknownData.detected,false);
+  }
 });
