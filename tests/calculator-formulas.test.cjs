@@ -141,8 +141,8 @@ test('production formula functions return correct numeric results for every shar
     ['profit & loss calculator', { cost: 1000, selling: 1250 }, [
       ['Profit', 250], ['Percentage on cost', 25]
     ]],
-    ['epf / pf calculator', { monthly: 1800, rate: 8.25, years: 20 }, [
-      ['Estimated contributions', 432000], ['Illustrative accumulated value', 1093788.39], ['Illustrative interest', 661788.39]
+    ['epf / pf calculator', { wage: 25000, epfCeiling: 25000, epsCeiling: 25000, balance: 0, employeeRate: 12, employerRate: 12, epsRate: 8.33, epsEligibility: 'Eligible / applicable', rate: 8.25, increment: 0, years: 20 }, [
+      ['Projected EPF maturity balance', 2310618.98], ['Total employee EPF contributions', 720000], ['Total employer EPF contributions (after assumed EPS allocation)', 220200], ['Estimated EPS allocation (not included in EPF balance)', 499800], ['Estimated EPF interest', 1370418.98]
     ]],
     ['income tax calculator india', { grossSalary: 1275000, standardDeduction: 75000, age: 35, regime: 'New regime — Tax Year 2026–27', residency: 'Resident individual' }, [
       ['Estimated taxable salary income', 1200000], ['Tax before rebate', 60000], ['Section 87A rebate / marginal relief', 60000], ['Estimated tax including surcharge and cess', 0]
@@ -1429,4 +1429,36 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   dom.get('x-value').listeners.input();
   assert.equal(dom.get('result-value').textContent, '—');
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
+});
+
+test('EPF calculator defaults to the 2026 EPS wage ceiling', () => {
+  const defs = loadFormulaDefinitions();
+  const epsField = defs['epf / pf calculator'].fields.find(([id]) => id === 'epsCeiling');
+  assert.equal(epsField[3], 25000);
+});
+
+test('EPF projection rejects periods shorter than one modeled month', () => {
+  const defs = loadFormulaDefinitions();
+  const base = { wage:25000, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0 };
+  const tooShort = defs['epf / pf calculator'].calc({ ...base, years:0.03125 });
+  assert.deepEqual(Array.from(tooShort), []);
+  const oneMonth = defs['epf / pf calculator'].calc({ ...base, years:1/12 });
+  const values = Object.fromEntries(oneMonth.map(([label,value])=>[label,value]));
+  assert.equal(values['Projection period (months)'], 1);
+  assert.ok(values['Projected EPF maturity balance'] > 0);
+});
+
+test('EPF projection handles zero interest and EPS-ineligible members', () => {
+  const defs = loadFormulaDefinitions();
+  const result = defs['epf / pf calculator'].calc({ wage:25000, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Not eligible / not applicable', rate:0, increment:0, years:20 });
+  const values = Object.fromEntries(result.map(([label,value])=>[label,value]));
+  closeTo(values['Projected EPF maturity balance'], 1440000);
+  closeTo(values['Estimated EPS allocation (not included in EPF balance)'], 0);
+  closeTo(values['Estimated EPF interest'], 0);
+});
+
+test('EPF projection rejects invalid wage inputs', () => {
+  const defs = loadFormulaDefinitions();
+  const result = defs['epf / pf calculator'].calc({ wage:0, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0, years:20 });
+  assert.deepEqual(Array.from(result), []);
 });
