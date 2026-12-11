@@ -12,6 +12,7 @@ const locale = fs.readFileSync(path.join(root, "assets/global-locale.js"), "utf8
 const homepage = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const countries = fs.readFileSync(path.join(root, "international/countries/index.html"), "utf8");
 const shell = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
+const privacy = fs.readFileSync(path.join(root, "privacy-policy.html"), "utf8");
 
 function loadWorker() {
   const source = workerSource.replace("export default {", "module.exports = {");
@@ -93,6 +94,13 @@ test("manual country choice is rechecked after the async lookup resolves", () =>
   assert.match(experience, /set\(MANUAL_KEY, "1"\)/);
 });
 
+test("privacy policy discloses Cloudflare country detection and local preference storage", () => {
+  assert.match(privacy, /Country detection and regional preferences/);
+  assert.match(privacy, /Cloudflare/);
+  assert.match(privacy, /local storage/i);
+  assert.match(privacy, /does not receive or store the visitor’s raw IP address/);
+});
+
 test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
   assert.match(experience, /announce\(null, "global-fallback"\)/);
   assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
@@ -107,15 +115,20 @@ test("homepage shows India and US recommendations only in the matching country e
   assert.match(homepage, /data-fc-country="IN" href="\/calculator\/tax\.html"/);
 });
 
-test("China has an original Simplified Chinese country hub and both directories link to it", () => {
-  const china = fs.readFileSync(path.join(root, "zh/international/china/index.html"), "utf8");
-  assert.match(experience, /CN:"\\/zh\\/international\\/china\\/"/);
-  assert.match(china, /<html lang="zh-CN">/);
-  assert.match(china, /CNY 人民币/);
-  assert.match(china, /尚未将中国个人所得税、社保、公积金/);
-  assert.match(china, /meta name="robots" content="index,follow/);
-  assert.match(countries, /data-name="china"><strong>China<\\/strong><span>Country hub available<\\/span><a href="\\/zh\\/international\\/china\\/"/);
-  assert.match(fs.readFileSync(path.join(root, "zh/international/countries/index.html"), "utf8"), /data-name="china"><strong>China<\\/strong><span>已提供中国专区<\\/span><a href="\\/zh\\/international\\/china\\/"/);
+test("China has English and Simplified Chinese country hubs linked from matching country directories", () => {
+  const chinaZh = fs.readFileSync(path.join(root, "zh/international/china/index.html"), "utf8");
+  const chinaEn = fs.readFileSync(path.join(root, "international/china/index.html"), "utf8");
+  const countriesZh = fs.readFileSync(path.join(root, "zh/international/countries/index.html"), "utf8");
+  assert.ok(experience.includes('return language === "zh" ? "/zh/international/china/" : "/international/china/";'));
+  assert.match(chinaZh, /<html lang="zh-CN">/);
+  assert.match(chinaZh, /CNY 人民币/);
+  assert.match(chinaZh, /尚未将中国个人所得税、社保、公积金/);
+  assert.match(chinaZh, /meta name="robots" content="index,follow/);
+  assert.match(chinaEn, /<html lang="en">/);
+  assert.match(chinaEn, /CNY/);
+  assert.match(chinaEn, /does not yet publish verified China-specific personal-income-tax/);
+  assert.ok(countries.includes('data-name="china"><strong>China</strong><span>Country hub available</span><a href="/international/china/">Open China hub</a>'));
+  assert.ok(countriesZh.includes('data-name="china"><strong>China</strong><span>已提供中国专区</span><a href="/zh/international/china/">打开中国专区</a>'));
 });
 
 test("country directory accepts a country code query and focuses that market", () => {
