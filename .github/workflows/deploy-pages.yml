@@ -51,7 +51,7 @@ jobs:
           fi
 
       - name: Validate country-aware homepage and geo preferences
-        run: node --test tests/fc-country-experience.test.cjs
+        run: node --test tests/fc-country-experience.test.cjs tests/fc-country-worker.test.mjs
 
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
