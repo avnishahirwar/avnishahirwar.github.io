@@ -83,8 +83,20 @@
     banner.hidden = false;
   }
   function announce(code, source) {
-    if (code && valid(code)) document.documentElement.dataset.fcCountry = code;
+    const validCode = code && valid(code) ? code.toUpperCase() : null;
+    if (validCode) document.documentElement.dataset.fcCountry = validCode;
     else delete document.documentElement.dataset.fcCountry;
+    let contentScope = document.getElementById("fc-country-content-scope");
+    if (!contentScope) {
+      contentScope = document.createElement("style");
+      contentScope.id = "fc-country-content-scope";
+      document.head.appendChild(contentScope);
+    }
+    const scopeRules = [];
+    if (validCode && validCode !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
+    if (validCode) scopeRules.push('[data-fc-country]:not([data-fc-country="' + validCode + '"]){display:none!important}');
+    else scopeRules.push("[data-fc-country]{display:none!important}");
+    contentScope.textContent = scopeRules.join("\\n");
     renderBanner(code);
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
       detail: { countryCode: code || null, source: source || "unknown" }
