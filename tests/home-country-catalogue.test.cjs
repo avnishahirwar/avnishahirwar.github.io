@@ -24,6 +24,8 @@ test('local search and static popular links use the same country filter', () => 
   const geo = fs.readFileSync(path.join(root, 'assets/fc-geo.js'), 'utf8');
   assert.match(html, /FCHomeCountryCatalogue\.isLocal\(item\.url,selectedCountry\)/);
   assert.match(html, /fc:homecountrychange/);
+  assert.match(html, /fc-home-world-search/);
+  assert.match(html, /Worldwide · check local rules/);
   assert.match(html, /not yet been reviewed/);
   assert.match(geo, /FCHomeCountryCatalogue\.isLocal\(link\.getAttribute\('href'\), selectedCountry\)/);
 });

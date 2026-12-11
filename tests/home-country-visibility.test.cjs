@@ -73,8 +73,10 @@ test('country selector includes countries and territories beyond the original sh
 
 test('countries with an available hub link to their own hub', () => {
   const { elements } = boot('de-DE', 'DE');
-  const links = elements['fc-local-tools'].children.at(-1).children;
+  const links = elements['fc-local-tools'].children.at(-2).children;
   assert.equal(links[0].href, '/international/germany/');
+  assert.ok(links.some(link => link.href === '/international/'));
+  assert.ok(links.some(link => link.href === '/calculator/site-directory.html'));
 });
 
 test('changing the saved country updates the homepage', () => {

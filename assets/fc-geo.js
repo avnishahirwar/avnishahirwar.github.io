@@ -13,6 +13,7 @@
   var selectedCountry = '';
   var detectedCountry = '';
   var manualSelection = false;
+  var showWorldwide = false;
   var localeCountry = window.FCLocale && window.FCLocale.getCountry ? window.FCLocale.getCountry() : '';
 
   function initialCountry() {
@@ -50,7 +51,7 @@
     var world = document.getElementById('world-top-20-calculators');
     if (!india || !world) return;
     india.hidden = selectedCountry !== 'IN';
-    world.hidden = true;
+    world.hidden = !showWorldwide;
 
     var panel = document.getElementById('fc-local-tools');
     if (!panel) {
@@ -111,14 +112,28 @@
     addLink(links, 'Basic calculator', '/calculators/basic-calculator.html');
     addLink(links, 'Percentage calculator', '/calculators/percentage-calculator.html');
     addLink(links, 'Age calculator', '/calculators/age-calculator.html');
+    addLink(links, 'Browse worldwide calculators', '/international/');
+    addLink(links, 'Complete calculator directory', '/calculator/site-directory.html');
     panel.appendChild(links);
+    var worldToggle = document.createElement('button');
+    worldToggle.type = 'button';
+    worldToggle.textContent = showWorldwide ? 'Hide worldwide sections' : 'Show worldwide sections';
+    worldToggle.setAttribute('aria-expanded', String(showWorldwide));
+    worldToggle.addEventListener('click', function () {
+      showWorldwide = !showWorldwide;
+      render();
+      var updatedToggle = document.getElementById('fc-worldwide-toggle');
+      if (updatedToggle) updatedToggle.focus();
+    });
+    worldToggle.id = 'fc-worldwide-toggle';
+    panel.appendChild(worldToggle);
 
     if (document.querySelectorAll && window.FCHomeCountryCatalogue) {
       document.querySelectorAll('.home-popular-tools a').forEach(function (link) {
         link.hidden = !window.FCHomeCountryCatalogue.isLocal(link.getAttribute('href'), selectedCountry);
       });
       document.querySelectorAll('.home-category-index, .home-category-directory, .home-category-extra, .home-related-tool, [aria-labelledby="global-calculators-title"]').forEach(function (section) {
-        section.hidden = true;
+        section.hidden = !showWorldwide;
       });
       document.querySelectorAll('[aria-labelledby="home-learning-title"]').forEach(function (section) {
         section.hidden = selectedCountry !== 'IN';
