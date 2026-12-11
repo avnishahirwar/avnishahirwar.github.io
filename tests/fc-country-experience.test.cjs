@@ -9,9 +9,9 @@ const geo = fs.readFileSync(path.join(root, 'assets/fc-geo.js'), 'utf8');
 const locale = fs.readFileSync(path.join(root, 'assets/global-locale.js'), 'utf8');
 const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
 
-function harness({ pathname='/', saved={}, countryCode='US', reject=false, language='en-US' }={}) {
+function harness({ pathname='/', saved={}, countryCode='US', reject=false, deferred=false, language='en-US' }={}) {
   const values=new Map(Object.entries(saved)), classes=new Set(), events=[];
-  let fetchCalls=0;
+  let fetchCalls=0, releaseFetch=null;
   const india={hidden:false}, world={hidden:false};
   const main={children:[india,world],insertBefore(node,before){const i=this.children.indexOf(before);if(i<0)this.children.unshift(node);else this.children.splice(i,0,node);}};
   const document={
@@ -24,9 +24,9 @@ function harness({ pathname='/', saved={}, countryCode='US', reject=false, langu
   const valid=['IN','US','GB','CA','AU','AE','SA','DE','FR','BR','MX','ID','PH','NG','ZA','PK','BD','ES','JP','CN','RU','TR','KR','VN','AR','CL','CO','SG','NZ','CH','MY','IE','IT','NL','PT','PL','SE','NO','DK','KE','NP','IL','EG','QA','KW','OM'];
   const window={FCLocale:{countries:valid,setCountry(code,options){events.push({code,options});values.set('fc-preferred-country',code);},getCountry(){return values.get('fc-preferred-country')||'IN';}}};
   const localStorage={getItem(k){return values.has(k)?values.get(k):null;},setItem(k,v){values.set(k,String(v));}};
-  const fetch=async url=>{fetchCalls++;assert.equal(url,'https://geo.friendlycalculator.in/country');if(reject)throw new Error('offline');return{ok:true,json:async()=>({countryCode})};};
+  const fetch=url=>{fetchCalls++;assert.equal(url,'https://geo.friendlycalculator.in/country');if(deferred)return new Promise(resolve=>{releaseFetch=resolve;});if(reject)return Promise.reject(new Error('offline'));return Promise.resolve({ok:true,json:async()=>({countryCode})});};
   vm.runInNewContext(geo,{window,document,localStorage,fetch,location:{pathname},navigator:{language},Date,setTimeout});
-  return new Promise(resolve=>setImmediate(()=>resolve({values,classes,events,fetchCalls,document,india,world,main})));
+  return new Promise(resolve=>setImmediate(()=>resolve({values,classes,events,fetchCalls,document,india,world,main,window,releaseGeo(code){if(releaseFetch)releaseFetch({ok:true,json:async()=>({countryCode:code})});}})));
 }
 
 test('IP-detected China activates CNY country context and keeps the global block visible',async()=>{
@@ -54,6 +54,16 @@ test('older saved country preference is migrated as a manual choice',async()=>{
   assert.match(r.document.getElementById('fc-country-experience').innerHTML,/United Kingdom/);
 });
 
+test('manual country choice made while geo lookup is pending cannot be overwritten',async()=>{
+  const r=await harness({deferred:true,countryCode:'IN'});
+  r.window.FCLocale.setCountry('GB');
+  r.releaseGeo('IN');
+  await new Promise(resolve=>setImmediate(resolve));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(r.values.get('fc-country-user-selected'),'1');
+  assert.equal(r.values.get('fc-preferred-country'),'GB');
+  assert.equal(r.events[0].code,'GB');
+});
 test('country hub path is authoritative and does not call the geo endpoint',async()=>{
   const r=await harness({pathname:'/uk/',countryCode:'IN'});
   assert.equal(r.fetchCalls,0);assert.equal(r.events[0].code,'GB');
