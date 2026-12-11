@@ -48,6 +48,17 @@ jobs:
             exit 1
           fi
 
+      - name: Generate IPinfo Lite client configuration
+        env:
+          IPINFO_LITE_TOKEN: ${{ secrets.IPINFO_LITE_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p _site/assets
+          node -e 'const fs=require("fs"); fs.writeFileSync("_site/assets/ipinfo-config.js", "/* Generated at build time; restrict the browser token to friendlycalculator.in and www.friendlycalculator.in in IPinfo. */\\nwindow.FC_IPINFO_TOKEN = " + JSON.stringify(process.env.IPINFO_LITE_TOKEN || "") + ";\\n")'
+
+      - name: Test country-aware experience
+        run: node --test tests/fc-country-experience.test.cjs
+
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
