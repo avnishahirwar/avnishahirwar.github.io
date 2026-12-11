@@ -107,7 +107,7 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.match(privacy, /local storage/i);
   assert.match(privacy, /page’s memory/);
   assert.match(privacy, /not written to browser storage, Friendly Calculator databases or visitor analytics/);
-  assert.match(privacy, /does not receive or store the raw IP address/);
+  assert.ok(privacy.includes("does not read or store the visitor’s raw IP address"));
 });
 
 test("regional content markers are scoped across shared pages", () => {
@@ -186,7 +186,7 @@ test("country policy is available even when a saved manual preference short-circ
 
 test("India tax collection and individual local calculators are classified by jurisdiction", () => {
   assert.match(experience, /\/calculator\/tax\.html/);
-  assert.match(experience, /income-tax-calculator\.html/);
+  assert.ok(experience.includes(String.raw`income-tax-calculator\.html`));
   assert.match(experience, /gst-qst-calculator-canada/);
   assert.match(experience, /income-tax-calculator\.html/);
   assert.match(experience, /income-tax-philippines/);
