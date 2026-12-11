@@ -29,6 +29,14 @@ function harness({ pathname='/', saved={}, countryCode='US', reject=false, defer
   return new Promise(resolve=>setImmediate(()=>resolve({values,classes,events,fetchCalls,document,india,world,main,window,releaseGeo(code){if(releaseFetch)releaseFetch({ok:true,json:async()=>({countryCode:code})});}})));
 }
 
+test('country-specific homepage content is filtered by the active country',async()=>{
+  const china=await harness({countryCode:'CN'});
+  assert.match(china.document.style.textContent,/\[data-country\]:not\(\[data-country="CN"\]\)/);
+  const india=await harness({countryCode:'IN'});
+  assert.match(india.document.style.textContent,/\[data-country\]:not\(\[data-country="IN"\]\)/);
+  assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/class="home-learning fc-india-only" data-country="IN"/);
+  assert.match(fs.readFileSync(path.join(root,'index.html'),'utf8'),/<article data-country="US"><h3><a href="\/calculators\/401k-calculator.html">/);
+});
 test('IP-detected China activates CNY country context and keeps the global block visible',async()=>{
   const r=await harness({countryCode:'CN'});
   assert.equal(r.events[0].code,'CN');assert.equal(r.events[0].options.source,'auto');
