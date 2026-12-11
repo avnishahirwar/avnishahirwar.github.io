@@ -123,8 +123,9 @@ test("unknown locations use global content rather than defaulting every non-Indi
 });
 
 test("homepage shows India and US recommendations only in the matching country edition", () => {
-  assert.match(homepage, /id="top-20-calculators"/);
+  assert.match(homepage, /<section class="home-top20" id="top-20-calculators" data-fc-country="IN"/);
   assert.match(homepage, /id="world-top-20-calculators"/);
+  assert.ok(experience.includes("#world-top-20-calculators{display:none!important}"), "India visitors see the India top 20 instead of the worldwide list");
   assert.match(homepage, /<article data-fc-country="US"><h3><a href="\/calculators\/401k-calculator\.html">US 401\(k\) Growth Calculator/);
   assert.match(homepage, /<section class="home-learning" data-fc-country="IN" aria-labelledby="home-learning-title">/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculator\/tax\.html"/);
