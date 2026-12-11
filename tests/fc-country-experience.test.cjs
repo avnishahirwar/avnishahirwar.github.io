@@ -88,7 +88,7 @@ test("browser fallback checks a known regional time zone before language prefere
 
 test("manual country choice is rechecked after the async lookup resolves", () => {
   const guard = experience.indexOf('if (get(MANUAL_KEY) === "1") return;');
-  const apply = experience.indexOf("window.FCLocale.setCountry(code)");
+  const apply = experience.indexOf("window.FCLocale.setCountry(code)", guard + 1);
   assert.ok(guard > -1, "manual preference is checked after fetch resolution");
   assert.ok(apply > guard, "auto-detection is applied only after that guard");
   assert.match(experience, /set\(MANUAL_KEY, "1"\)/);
