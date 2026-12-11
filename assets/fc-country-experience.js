@@ -96,7 +96,7 @@
     if (validCode && validCode !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
     if (validCode) scopeRules.push('[data-fc-country]:not([data-fc-country="' + validCode + '"]){display:none!important}');
     else scopeRules.push("[data-fc-country]{display:none!important}");
-    contentScope.textContent = scopeRules.join("\\n");
+    contentScope.textContent = scopeRules.join("\n");
     renderBanner(code);
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
       detail: { countryCode: code || null, source: source || "unknown" }
