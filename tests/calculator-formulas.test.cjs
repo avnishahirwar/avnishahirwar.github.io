@@ -1431,6 +1431,12 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
 });
 
+test('EPF calculator defaults to the 2026 EPS wage ceiling', () => {
+  const defs = loadFormulaDefinitions();
+  const epsField = defs['epf / pf calculator'].fields.find(([id]) => id === 'epsCeiling');
+  assert.equal(epsField[3], 25000);
+});
+
 test('EPF projection rejects periods shorter than one modeled month', () => {
   const defs = loadFormulaDefinitions();
   const base = { wage:25000, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0 };
