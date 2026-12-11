@@ -5,7 +5,6 @@
   "egg-freezing-calculator.html",
   "popcorn-calculator.html",
   "katha-to-square-feet-converter.html",
-  "arch-calculator.html",
   "gambrel-roof-calculator.html",
   "pte-score-calculator.html",
   "fish-mercury-calculator.html",
@@ -27,6 +26,7 @@
   "metric-to-standard-converter",
   "dnd-money-conversion",
   "miles-per-year-calculator",
-  "reverse-time-calculator"
+  "reverse-time-calculator",
+  "arch-calculator"
  ]
 }
