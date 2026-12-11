@@ -198,6 +198,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
+  assert.equal((workflow.match(/!calculators\/epf-(?:pf-)?calculator\.html/g) || []).length, 4, 'both EPF routes should be excluded from push and pull-request directory generation');
 });
 
 
