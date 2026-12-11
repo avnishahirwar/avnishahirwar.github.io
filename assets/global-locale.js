@@ -23,8 +23,8 @@ const detectedCountry=pathCountry||(isIndiaPath?'IN':(Object.hasOwn(COUNTRY_CURR
 const explicitCountryChoice=(()=>{try{return localStorage.getItem('fc-country-user-selected')==='1';}catch(_){return false;}})();
 let country=pathCountry&&!explicitCountryChoice?pathCountry:read(COUNTRY_KEY,detectedCountry,v=>Object.hasOwn(COUNTRY_CURRENCY,v));
 let currencyDefault=country==='IN'?'INR':(COUNTRY_CURRENCY[country]||browserCurrency);
-let currency=read(CURRENCY_KEY,currencyDefault,v=>Object.hasOwn(CURRENCIES,v));
-let formatLocale=read(LOCALE_KEY,COUNTRY_LOCALE[country]||detectedFormat,v=>Object.hasOwn(LOCALES,v));
+let currency=pathCountry&&!explicitCountryChoice?currencyDefault:read(CURRENCY_KEY,currencyDefault,v=>Object.hasOwn(CURRENCIES,v));
+let formatLocale=pathCountry&&!explicitCountryChoice?(COUNTRY_LOCALE[country]||detectedFormat):read(LOCALE_KEY,COUNTRY_LOCALE[country]||detectedFormat,v=>Object.hasOwn(LOCALES,v));
 let unitSystem=read(UNIT_KEY,browserRegion==='US'?'imperial':'metric',v=>v==='metric'||v==='imperial');
 const formatNumber=(value,options={})=>new Intl.NumberFormat(formatLocale,options).format(Number(value));
 const formatCurrency=(value,code=currency,options={})=>{const selected=Object.hasOwn(CURRENCIES,code)?code:'INR';return new Intl.NumberFormat(formatLocale,{style:'currency',currency:selected,maximumFractionDigits:2,...options}).format(Number(value));};
