@@ -60,7 +60,7 @@ test('country hub path is authoritative and does not call the geo endpoint',asyn
 });
 
 test('failed lookup uses neutral global presentation rather than guessing a country',async()=>{
-  const r=await harness({reject:true,language:'en'});
+  const r=await harness({reject:true,language:'en-US'});
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(r.events.length,0);assert.equal(r.india.hidden,true);assert.equal(r.world.hidden,false);
   assert.match(r.document.getElementById('fc-country-experience').innerHTML,/Choose your country/);
