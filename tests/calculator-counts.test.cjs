@@ -198,8 +198,14 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
-  assert.equal((workflow.match(/!calculators\/epf-(?:pf-)?calculator\.html/g) || []).length, 4, 'both EPF routes should be excluded from push and pull-request directory generation');
-  assert.equal((workflow.match(/!\.github\/workflows\/generate-site-directory\.yml/g) || []).length, 2, 'directory workflow edits should not trigger the catalogue generator itself');
+  const pushPaths = workflow.split('  pull_request:')[0];
+  const pullRequestPaths = workflow.split('  pull_request:')[1].split('  workflow_dispatch:')[0];
+  assert.ok(pushPaths.includes("      - 'calculators/**'"), 'pushes should regenerate the directory when calculator routes change');
+  assert.ok(!pushPaths.includes("!calculators/epf-"), 'push path filters must include EPF changes so generated indexes refresh after merge');
+  assert.ok(pushPaths.includes("      - '.github/workflows/generate-site-directory.yml'"), 'workflow changes should be validated on push');
+  assert.ok(pullRequestPaths.includes("      - '!calculators/epf-calculator.html'"));
+  assert.ok(pullRequestPaths.includes("      - '!calculators/epf-pf-calculator.html'"));
+  assert.ok(pullRequestPaths.includes("      - '!.github/workflows/generate-site-directory.yml'"), 'the PR workflow should not self-trigger on its own workflow edit');
 });
 
 
