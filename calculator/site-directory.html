@@ -2526,28 +2526,12 @@ const routeFor=card=>{try{return new URL(card.getAttribute('href'),location.orig
 const groupLabels=new Map();
 groups.forEach(group=>{const heading=group.querySelector('.section-head h2,h2'),label=(heading&&heading.textContent||group.id||'Other calculators').replace(/\s+/g,' ').trim();groupLabels.set(group.id,label);});
 cards.forEach(card=>{const group=card.closest('.calculator-category,#additional-catalog-calculators');card.dataset.directoryCategory=group?.id||'resources';});
-	function fcDirectoryCountryAllows(card){
- let country='WORLD';try{country=localStorage.getItem('fc-preferred-country')||'WORLD';}catch(_){}
- let path='';try{path=new URL(card.getAttribute('href'),location.origin).pathname;}catch(_){path=card.getAttribute('href')||'';}
- const routes={
-  IN:/^\/(?:in\/|calculator\/(?:tax|india-calculators|indian-ca-tax-calculators)\.html$|calculators\/(?:gst|income-tax|hra|ppf|epf|nps|ctc|gratuity|professional-tax|tds|salary-breakup)(?:-[^/]+)?\.html$)/i,
-  US:/^\/(?:us\/|international\/us-[^/]+)/i,GB:/^\/(?:uk\/|international\/uk-[^/]+)/i,
-  AE:/^\/(?:ae\/|international\/(?:uae|emirates)-[^/]+)/i,SA:/^\/(?:sa\/|international\/saudi-[^/]+)/i,
-  AU:/^\/(?:au\/|international\/australia\/)/i,CA:/^\/(?:ca\/|international\/canada\/)/i,
-  DE:/^\/international\/germany\//i,ES:/^\/international\/spain\//i,BR:/^\/international\/brazil\//i,
-  MX:/^\/international\/mexico\//i,ID:/^\/international\/indonesia\//i,BD:/^\/international\/bangladesh\//i,
-  SG:/^\/international\/singapore\//i,CN:/^\/cn\//i
- };
- for(const code in routes)if(routes[code].test(path))return country===code;
- const text=((card.dataset.search||'')+' '+(card.textContent||'')).toLowerCase();
- return country==='IN'||!/(?:gst|ppf|hra|tds|epf|aadhaar|aadhar|pan card|indian tax|india tax|indian income tax|professional tax|nps contribution)/.test(text);
-}
-function filter(){
+	function filter(){
 	 const query=normalize(input.value),category=categoryFilter.value,calculatorRoutes=new Set(),reviewRoutes=new Set(),resourceRoutes=new Set();
  for(const card of cards){
   const matchesText=!query||normalize((card.textContent||'')+' '+(card.dataset.search||'')).includes(query);
   const matchesCategory=!category||card.dataset.directoryCategory===category;
-  const matches=matchesText&&matchesCategory&&fcDirectoryCountryAllows(card); card.hidden=!matches;
+  const matches=matchesText&&matchesCategory; card.hidden=!matches;
 	  if(matches&&(query||category)){const path=routeFor(card);if(card.dataset.indexingStatus==='quality-review')reviewRoutes.add(path);else if(card.dataset.type==='calculator'||/^\/(?:calculators|international)\//.test(path))calculatorRoutes.add(path);else resourceRoutes.add(path);}
  }
  for(const group of groups){const visible=[...group.querySelectorAll('a.card[data-search]')].some(card=>!card.hidden);group.hidden=!!(query||category)&&!visible;}
