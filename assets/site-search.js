@@ -19,27 +19,25 @@
     try{path=new URL(url,location.origin||'https://friendlycalculator.in').pathname.toLowerCase();}
     catch(_){path=String(url||'').toLowerCase().split(/[?#]/)[0];}
     var rules=[
-      ['IN',[/^\/(?:in|india-tools)\//,/^\/international\/india(?:\/|[-/])/,
-        /^\/calculator\/(?:india|indian|bhopal)-/,/^\/research\/india-/,
-        /^\/news\/(?:india-|rbi-|upi-)/,/^\/calculators\/(?:gst|ppf|epf|hra|tds|nps|gratuity|professional-tax|indian-)/,
-        /^\/blog\/(?:gst-|hra-|tds-|ppf-|epf-|new-vs-old-tax-regime|old-vs-new-tax-regime|india-)/]],
-      ['US',[/^\/us\//,/^\/international\/us(?:\/|[-/])/,
-        /^\/calculators\/(?:401k|us-)/,/^\/blog\/us-/]],
-      ['GB',[/^\/uk\//,/^\/international\/uk(?:\/|[-/])/,
-        /^\/blog\/uk-/]],
-      ['CN',[/^\/international\/china(?:\/|[-/])/ ,/^\/zh\/international\/china(?:\/|[-/])/]],
-      ['AU',[/^\/au\//,/^\/international\/australia(?:\/|[-/])/,
-        /^\/calculators\/(?:superannuation|australian-)/]],
-      ['CA',[/^\/ca\//,/^\/international\/canada(?:\/|[-/])/]],
-      ['AE',[/^\/ae\//,/^\/international\/(?:uae|united-arab-emirates)(?:\/|[-/])/]],
-      ['SA',[/^\/sa\//,/^\/international\/saudi(?:-arabia)?(?:\/|[-/])/]],
-      ['SG',[/^\/international\/singapore(?:\/|[-/])/]],
-      ['BD',[/^\/international\/bangladesh(?:\/|[-/])/]],
-      ['BR',[/^\/international\/brazil(?:\/|[-/])/]],
-      ['DE',[/^\/international\/germany(?:\/|[-/])/]],
-      ['ID',[/^\/international\/indonesia(?:\/|[-/])/]],
-      ['MX',[/^\/international\/mexico(?:\/|[-/])/]],
-      ['ES',[/^\/international\/spain(?:\/|[-/])/]]
+      ['IN', [/^\/(?:in|india-tools)\//, /^\/international\/india(?:\/|[-/])/, /^\/calculator\/(?:india|indian|bhopal)-/, /^\/research\/india-/, /^\/news\/(?:india-|rbi-|upi-)/,
+        /^\/calculators\/(?:deduction-optimizer-inr|crore-to-lakh|crypto-tax-india|ctc-salary|daan-deduction|epf-pf|fd-calculator|floating-loan-reset|gratuity|gst-|hra-|income-tax-calculator\.html|income-tax-advance-installment|insurance-surrender-value|land-record-circle|mutual-fund-overlap|nps-|number-to-words-indian|ppf-|india-property-tax|rd-|stamp-duty-registration|tax-harvesting|salary-breakup|tds-)/,
+        /^\/blog\/(?:gst-|hra-|tds-|ppf-|epf-|new-vs-old-tax-regime|old-vs-new-tax-regime|income-tax-|india-)/]],
+      ['US', [/^\/us\//, /^\/international\/us(?:\/|[-/])/, /^\/calculators\/(?:401k|rmd-calculator|california-(?:stimulus|overtime|sales-tax|tax)-)/, /^\/blog\/us-/]],
+      ['GB', [/^\/uk\//, /^\/international\/uk(?:\/|[-/])/, /^\/calculators\/(?:capital-gains-tax-uk|national-insurance-calculator|uk-(?:coin-weight|stamp-duty))/, /^\/blog\/uk-/]],
+      ['CN', [/^\/international\/china(?:\/|[-/])/, /^\/zh\/international\/china(?:\/|[-/])/]],
+      ['AU', [/^\/au\//, /^\/international\/australia(?:\/|[-/])/, /^\/calculators\/(?:superannuation|income-tax-cuts-calculator-australia)/]],
+      ['CA', [/^\/ca\//, /^\/international\/canada(?:\/|[-/])/, /^\/calculators\/(?:canada-gst-hst|gst-qst-calculator-canada)/]],
+      ['PK', [/^\/international\/pakistan(?:\/|[-/])/, /^\/calculators\/(?:gpa-calculator-pakistan|income-tax-calculator-pakistan)/]],
+      ['PH', [/^\/international\/philippines(?:\/|[-/])/, /^\/calculators\/income-tax-philippines/]],
+      ['AE', [/^\/ae\//, /^\/international\/(?:uae|united-arab-emirates)(?:\/|[-/])/]],
+      ['SA', [/^\/sa\//, /^\/international\/saudi(?:-arabia)?(?:\/|[-/])/]],
+      ['SG', [/^\/international\/singapore(?:\/|[-/])/]],
+      ['BD', [/^\/international\/bangladesh(?:\/|[-/])/]],
+      ['BR', [/^\/international\/brazil(?:\/|[-/])/]],
+      ['DE', [/^\/international\/germany(?:\/|[-/])/]],
+      ['ID', [/^\/international\/indonesia(?:\/|[-/])/]],
+      ['MX', [/^\/international\/mexico(?:\/|[-/])/]],
+      ['ES', [/^\/international\/spain(?:\/|[-/])/]]
     ];
     for(var i=0;i<rules.length;i++){
       for(var j=0;j<rules[i][1].length;j++){
