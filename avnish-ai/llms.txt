@@ -1,4 +1,4 @@
-# AVNISH AI
+# Friendly Calculator AI
 
 > Free online calculators for everyday personal and small-business calculations in India.
 
@@ -6,7 +6,7 @@
 - https://friendlycalculator.in/avnish-ai/ — GST, loan EMI, fixed deposit, discount, EPF/PF, savings interest, salary, SIP, inflation, BMI, fuel cost, income-tax estimate, age, electricity bill, salary TDS estimate, and profit/loss calculators.
 
 ## Information
-- https://friendlycalculator.in/avnish-ai/about.html — About AVNISH AI
+- https://friendlycalculator.in/avnish-ai/about.html — About Friendly Calculator AI
 - https://friendlycalculator.in/avnish-ai/api.html — Limited calculator API documentation and access request
 - https://friendlycalculator.in/avnish-ai/privacy.html — Privacy policy
 - https://friendlycalculator.in/avnish-ai/terms.html — Terms of use
