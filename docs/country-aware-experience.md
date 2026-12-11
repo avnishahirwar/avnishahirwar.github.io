@@ -1,0 +1,37 @@
+# Country-aware website experience
+
+## Goal
+Show country-relevant recommendations by default while keeping the canonical website crawlable and allowing every visitor to choose a different country.
+
+## Implementation
+- GitHub Pages and the canonical domain remain unchanged.
+- A separate Cloudflare Worker on geo.friendlycalculator.in returns only an ISO country code from Cloudflare request metadata.
+- The lookup endpoint is a country-level response only. It does not return or store IP address, city, postal location or browser identifiers.
+- Browser requests omit credentials and use no-store caching. Only the canonical domain and its www hostname are allowed as CORS origins.
+- The shared locale shell loads the country experience on pages using the standard site chrome.
+- No IP-based redirect is performed; crawlers continue to see explicit country URLs and canonical pages.
+
+## Country experience
+- Country is automatically detected on first visit when edge metadata is available.
+- Unsupported or unknown locations use the global experience rather than being misclassified as the United States or India.
+- Existing manual country selection wins over a country lookup already in flight and remains saved across visits.
+- Manual currency, date/number locale and measurement-unit preferences are kept independent from country detection.
+- Country names in the selector use the browser's Intl.DisplayNames where available.
+- Visitors can open a dedicated country hub when one exists; otherwise the country link opens the filtered 195-market directory.
+
+## Homepage country rules
+- India: show the India Top 20 calculators and India-focused finance/tax guides.
+- Non-India: show the worldwide Top 20 list instead of the India Top 20 and hide India-focused homepage guides.
+- United States: show the US 401(k) card; other country editions do not show that country-specific recommendation.
+- Global-purpose calculators remain available to every country. Tax, payroll, pension and regulatory calculators must only be recommended as country-specific when their documented scope matches the selected jurisdiction.
+
+## Dedicated hub coverage
+Dedicated hubs currently exist for Australia, Bangladesh, Brazil, Canada, Germany, India, Indonesia, Mexico, Saudi Arabia, Singapore, Spain, UAE, UK and USA. Other countries are directed to the filtered country directory and currently available general-purpose tools. Do not create near-identical thin country pages simply to claim 195 fully localized hubs.
+
+## Limitations
+- Country-level IP geolocation is approximate; VPNs, proxies, mobile carrier routing and corporate gateways can affect the detected country.
+- Country and language are separate settings. The country experience does not silently switch the visitor's preferred UI language.
+- A directory entry does not mean a country's local tax or legal rules are automated. The destination hub must clearly disclose coverage and limitations.
+
+## Verification
+Run the focused Node tests and the existing site integrity, locale coverage, calculator formula, SEO and desktop/mobile browser checks. An external-network request to the Worker endpoint must also be verified before claiming production verification.
