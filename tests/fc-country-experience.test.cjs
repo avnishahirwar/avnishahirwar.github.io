@@ -152,6 +152,7 @@ test("manual currency, format and unit preferences are retained independently fr
 test("country picker receives ISO country entries and country detection loads with the shared locale shell", () => {
   assert.match(locale, /COUNTRY_CODES/);
   assert.match(experience, /COUNTRY_HUBS/);
-  assert.match(locale, /fc-country-experience\.js/);
   assert.match(shell, /global-locale\.js/);
+  assert.match(shell, /fc-country-experience\.js/);
+  assert.ok(shell.indexOf("global-locale.js") < shell.indexOf("fc-country-experience.js"));
 });
