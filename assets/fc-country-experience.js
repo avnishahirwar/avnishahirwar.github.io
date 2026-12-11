@@ -87,11 +87,9 @@
     }));
   }
   function browserFallback() {
-    try {
-      const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase();
-      const match = locale.match(/-([A-Z]{2})(?:-|$)/);
-      if (match && valid(match[1])) return match[1];
-    } catch (_) {}
+    // Prefer a small list of reliable time-zone signals before the browser's
+    // language region, which may reflect a language preference rather than
+    // the visitor's actual country.
     try {
       const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
       const reliableZones = {
@@ -101,9 +99,16 @@
         "America/New_York":"US", "America/Chicago":"US", "America/Denver":"US",
         "America/Los_Angeles":"US", "America/Toronto":"CA", "Australia/Sydney":"AU"
       };
-      return reliableZones[zone] || null;
-    } catch (_) { return null; }
+      if (reliableZones[zone]) return reliableZones[zone];
+    } catch (_) {}
+    try {
+      const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase();
+      const match = locale.match(/-([A-Z]{2})(?:-|$)/);
+      if (match && valid(match[1])) return match[1];
+    } catch (_) {}
+    return null;
   }
+
   function markManual(code) {
     if (!valid(code)) return;
     code = code.toUpperCase();
