@@ -114,7 +114,41 @@ async function checkPage(browser, url, label, viewport) {
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   const response = await page.goto(new URL(url, origin).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
   assert.ok(response && response.ok(), label + ': HTTP response');
-  await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 20000 });
+  try {
+    await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 20000 });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => {
+      const node = document.querySelector('header.fc-global-header');
+      const chain = [];
+      for (let current = node; current && chain.length < 5; current = current.parentElement) {
+        const css = getComputedStyle(current);
+        const rect = current.getBoundingClientRect();
+        chain.push({
+          tag: current.tagName,
+          className: typeof current.className === 'string' ? current.className : '',
+          hidden: current.hidden,
+          inlineStyle: current.getAttribute('style') || '',
+          display: css.display,
+          visibility: css.visibility,
+          opacity: css.opacity,
+          width: Math.round(rect.width),
+          height: Math.round(rect.height)
+        });
+      }
+      return {
+        readyState: document.readyState,
+        bodyClass: document.body?.className || '',
+        headerExists: !!node,
+        headerOuterHTML: node?.outerHTML.slice(0, 1800) || '',
+        ancestorChain: chain,
+        stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href),
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean)
+      };
+    });
+    throw new Error(label + ': shared Header not visible; diagnostic=' + JSON.stringify(diagnostic) +
+      '; pageErrors=' + JSON.stringify(errors) + '; consoleErrors=' + JSON.stringify(consoleErrors) +
+      '; original=' + error.message);
+  }
   try {
     await page.locator('footer.fc-global-footer').waitFor({ state: 'visible', timeout: 20000 });
   } catch (error) {
