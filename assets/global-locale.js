@@ -23,6 +23,7 @@ let currencyDefault=country==='IN'?'INR':(COUNTRY_CURRENCY[country]||browserCurr
 let currency=read(CURRENCY_KEY,currencyDefault,v=>Object.hasOwn(CURRENCIES,v));
 let formatLocale=read(LOCALE_KEY,COUNTRY_LOCALE[country]||detectedFormat,v=>Object.hasOwn(LOCALES,v));
 let unitSystem=read(UNIT_KEY,browserRegion==='US'?'imperial':'metric',v=>v==='metric'||v==='imperial');
+try{const source=localStorage.getItem('fc-country-source')||'';if(source!=='auto'){if(localStorage.getItem(CURRENCY_KEY))localStorage.setItem('fc-currency-user-selected','1');if(localStorage.getItem(LOCALE_KEY))localStorage.setItem('fc-locale-user-selected','1');if(localStorage.getItem(UNIT_KEY))localStorage.setItem('fc-unit-user-selected','1');}}catch(_){}
 const formatNumber=(value,options={})=>new Intl.NumberFormat(formatLocale,options).format(Number(value));
 const formatCurrency=(value,code=currency,options={})=>{const selected=Object.hasOwn(CURRENCIES,code)?code:'INR';return new Intl.NumberFormat(formatLocale,{style:'currency',currency:selected,maximumFractionDigits:2,...options}).format(Number(value));};
 const formatDate=(value,options={})=>new Intl.DateTimeFormat(formatLocale,{year:'numeric',month:'short',day:'numeric',...options}).format(value instanceof Date?value:new Date(value));
