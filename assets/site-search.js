@@ -94,6 +94,7 @@
   var tmr;
   input.addEventListener('input',function(){ clearTimeout(tmr); var v=input.value; tmr=setTimeout(function(){ load(function(){render(v);}); },180); });
   input.addEventListener('focus',function(){ load(function(){ if(input.value.trim()) render(input.value); }); });
+  window.addEventListener('fc:country-detected',function(){if(input.value.trim())load(function(){render(input.value);});});
   input.addEventListener('keydown',function(e){
     if(e.key==='ArrowDown'){e.preventDefault();move(1);}
     else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}
