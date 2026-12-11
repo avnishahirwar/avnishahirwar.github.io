@@ -33,7 +33,11 @@
     else delete document.documentElement.dataset.fcCountry;
     var style=document.getElementById('fc-geo-style');
     if(!style){style=document.createElement('style');style.id='fc-geo-style';document.head.appendChild(style);}
+    var countryVisibility=country
+      ? '[data-country]:not([data-country="'+country+'"]){display:none!important}'
+      : '[data-country]{display:none!important}';
     style.textContent=(home?(india?'#world-top-20-calculators{display:none!important}':'#top-20-calculators{display:none!important}'):'')+
+      countryVisibility+
       '.fc-country-experience{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:18px 20px;background:#fff;border:1px solid #d9e0e6;border-left:4px solid #d8bd82;border-radius:8px}.fc-country-experience h2{margin:2px 0 6px;font-size:1.16rem;color:#172638}.fc-country-experience p{margin:4px 0;color:#5f6b76}.fc-country-experience-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.09em}.fc-country-experience-actions{display:flex;flex-wrap:wrap;gap:14px}.fc-country-experience-actions a{font-weight:750}';
     if(!home)return;
     var inSection=document.getElementById('top-20-calculators'),worldSection=document.getElementById('world-top-20-calculators');
