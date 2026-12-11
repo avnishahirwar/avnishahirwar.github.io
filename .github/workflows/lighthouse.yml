@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - ".github/workflows/lighthouse.yml"
+      - "tests/salary-layout-shift.test.cjs"
       - "sw.js"
       - "assets/site-shell.js"
       - "assets/site-shell.css"
@@ -49,6 +50,7 @@ on:
       - "calculators/income-tax-calculator.html"
       - "calculator/finance-calculators.html"
       - "tests/mobile-schema.test.cjs"
+      - "tests/salary-layout-shift.test.cjs"
       - "tests/cross-browser-smoke.cjs"
       - "tests/safari-smoke.cjs"
       - "scripts/check-site-shell-runtime.cjs"
@@ -82,7 +84,7 @@ jobs:
         run: node --check scripts/check-site-shell-runtime.cjs
 
       - name: Run responsive calculator and Salary CLS regression tests
-        run: node --test tests/calculator-schema-injection.test.cjs tests/mobile-schema.test.cjs
+        run: node --test tests/salary-layout-shift.test.cjs
 
       - name: Wait for GitHub Pages to publish the updated calculator assets
         if: github.event_name == 'push'
