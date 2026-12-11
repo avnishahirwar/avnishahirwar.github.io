@@ -1,4 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://friendlycalculator.in/news/compound-interest-one-formula-every-saver-should-know.html</loc>
+    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T10:00:00+05:30</news:publication_date><news:title>Compound Interest: The One Formula Every Saver Should Know</news:title></news:news>
+  </url>
+  <url>
+    <loc>https://friendlycalculator.in/news/fixed-vs-floating-interest-rates-which-fits-you.html</loc>
+    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T10:00:00+05:30</news:publication_date><news:title>Fixed vs Floating Interest Rates: Which One Fits You?</news:title></news:news>
+  </url>
+  <url>
+    <loc>https://friendlycalculator.in/news/gst-registration-who-needs-it-and-how-to-register.html</loc>
+    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T10:00:00+05:30</news:publication_date><news:title>GST Registration in India: Who Needs It and How to Register</news:title></news:news>
+  </url>
+  <url>
+    <loc>https://friendlycalculator.in/news/how-central-bank-rates-affect-loans-and-savings-worldwide.html</loc>
+    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T10:00:00+05:30</news:publication_date><news:title>How Central Bank Rate Decisions Affect Your Loans and Savings Worldwide</news:title></news:news>
+  </url>
+  <url>
+    <loc>https://friendlycalculator.in/news/how-credit-score-is-calculated-in-india-and-how-to-improve-it.html</loc>
+    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T10:00:00+05:30</news:publication_date><news:title>How Your Credit Score Is Calculated in India and How to Improve It</news:title></news:news>
+  </url>
+  <url>
+    <loc>https://friendlycalculator.in/news/how-currency-exchange-rates-are-set-a-global-guide.html</loc>
+    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T10:00:00+05:30</news:publication_date><news:title>How Currency Exchange Rates Are Set: A Global Guide</news:title></news:news>
+  </url>
 </urlset>

@@ -27,5 +27,6 @@ test('local search and static popular links use the same country filter', () => 
   assert.match(html, /fc-home-world-search/);
   assert.match(html, /Worldwide · check local rules/);
   assert.match(html, /not yet been reviewed/);
-  assert.match(geo, /FCHomeCountryCatalogue\.isLocal\(link\.getAttribute\('href'\), selectedCountry\)/);
+  assert.match(html, /id="fc-home-world-search" checked/);
+  assert.doesNotMatch(geo, /link\.hidden\s*=/);
 });
