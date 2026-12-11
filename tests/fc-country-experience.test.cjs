@@ -204,7 +204,8 @@ test("India tax collection is clearly labelled and country-scoped as an India ed
   assert.match(taxCollection, /<title>India Tax &amp; Salary Calculators/);
   assert.match(taxCollection, /<h1>India Tax &amp; Salary Calculators<\/h1>/);
   assert.match(taxCollection, /India edition:/);
-  assert.match(experience, /\/calculator\/(?:tax|indian-ca-tax-calculators)\.html$/);
+  assert.match(experience, /\/calculator\/tax\.html/);
+  assert.match(experience, /\/calculator\/indian-ca-tax-calculators\.html/);
 });
 
 test("mixed finance directory tags country-specific links without hiding global calculators", () => {
