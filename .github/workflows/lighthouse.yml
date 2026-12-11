@@ -88,6 +88,7 @@ jobs:
           set -euo pipefail
           for attempt in {1..30}; do
             html="$(curl -fsSL "${BASE_URL}/calculators/loan-emi-calculator.html?deploy=${GITHUB_SHA}" || true)"
+            salary="$(curl -fsSL "${BASE_URL}/calculators/salary-calculator.html?deploy=${GITHUB_SHA}" || true)"
             js="$(curl -fsSL "${BASE_URL}/assets/loan-emi-calculator.js?deploy=${GITHUB_SHA}" || true)"
             directory="$(curl -fsSL "${BASE_URL}/calculator/site-directory.html?deploy=${GITHUB_SHA}" || true)"
             legal="$(curl -fsSL "${BASE_URL}/calculator/legal-compliance.html?deploy=${GITHUB_SHA}" || true)"
@@ -95,7 +96,7 @@ jobs:
             shell="$(curl -fsSL "${BASE_URL}/assets/site-shell.js?deploy=${GITHUB_SHA}" || true)"
             shell_css="$(curl -fsSL "${BASE_URL}/assets/site-shell.css?deploy=${GITHUB_SHA}" || true)"
             service_worker="$(curl -fsSL "${BASE_URL}/sw.js?deploy=${GITHUB_SHA}" || true)"
-            if grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" <<<"$service_worker" && grep -q "__fc_home_refresh" <<<"$service_worker" && grep -q 'src="/assets/loan-emi-calculator.js"' <<<"$html" && grep -q "function calculateLoanEmi" <<<"$js" && grep -q 'fetchpriority="high"' <<<"$directory" && grep -q '<title>Legal &amp; Compliance | Friendly Calculator</title>' <<<"$legal" && grep -q '.hero .links a{color:#e6d6b2' <<<"$international" && grep -q "const footerNavigation=document.querySelector('footer.fc-global-footer .fc-global-footer-links')" <<<"$shell" && grep -q "const assistantLauncher=document.getElementById('fc-ai-lazy-launch')" <<<"$shell" && grep -q "quickActions.appendChild(installButton)" <<<"$shell" && grep -q '#fc-ai-lazy-launch{position:fixed' <<<"$shell_css"; then
+            if grep -Eq "const CACHE_NAME = 'friendly-calculator-public-v[0-9]+'" <<<"$service_worker" && grep -q "__fc_home_refresh" <<<"$service_worker" && grep -q 'src="/assets/loan-emi-calculator.js"' <<<"$html" && grep -q '<header class="fc-global-header">' <<<"$salary" && grep -q 'id="salary-rate-result" class="salary-result" role="status" aria-live="polite"><div class="salary-result-grid">' <<<"$salary" && grep -q "function calculateLoanEmi" <<<"$js" && grep -q 'fetchpriority="high"' <<<"$directory" && grep -q '<title>Legal &amp; Compliance | Friendly Calculator</title>' <<<"$legal" && grep -q '.hero .links a{color:#e6d6b2' <<<"$international" && grep -q "const footerNavigation=document.querySelector('footer.fc-global-footer .fc-global-footer-links')" <<<"$shell" && grep -q "const assistantLauncher=document.getElementById('fc-ai-lazy-launch')" <<<"$shell" && grep -q "quickActions.appendChild(installButton)" <<<"$shell" && grep -q '#fc-ai-lazy-launch{position:fixed' <<<"$shell_css"; then
               echo "Production calculator assets and refreshed service worker match commit ${GITHUB_SHA}."
               exit 0
             fi
