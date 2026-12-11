@@ -99,7 +99,7 @@ jobs:
       - name: Validate multilingual route switching
         run: node --test tests/language-routing.test.cjs
       - name: Validate country-aware homepage and geo preferences
-        run: node --test tests/fc-country-experience.test.cjs
+        run: node --test tests/fc-country-experience.test.cjs tests/fc-country-worker.test.mjs
       - name: Validate Arabic SEO description and social metadata parity
         run: node --test tests/ar-meta-description-parity.test.cjs
       - name: Validate Hindi rural calculator localization
