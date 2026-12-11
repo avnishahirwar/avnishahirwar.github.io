@@ -38,28 +38,8 @@ export default {
     const cf = request.cf || {};
     const candidate = typeof cf.country === "string" ? cf.country.toUpperCase() : "";
     const countryCode = ISO_COUNTRIES.has(candidate) ? candidate : null;
-    const safeLabel = (value, maxLength = 100) => {
-      if (typeof value !== "string") return null;
-      const trimmed = value.trim();
-      if (!trimmed || trimmed.length > maxLength) return null;
-      for (let index = 0; index < trimmed.length; index++) {
-        const charCode = trimmed.charCodeAt(index);
-        if (charCode < 32 || charCode === 127) return null;
-      }
-      return trimmed;
-    };
-    const continentCandidate = typeof cf.continent === "string" ? cf.continent.toUpperCase() : "";
-    const continentCode = /^[A-Z]{2}$/.test(continentCandidate) ? continentCandidate : null;
-    const asn = Number.isSafeInteger(cf.asn) && cf.asn > 0 ? cf.asn : null;
     return new Response(JSON.stringify({
       countryCode,
-      continentCode,
-      region: safeLabel(cf.region),
-      regionCode: safeLabel(cf.regionCode, 16),
-      city: safeLabel(cf.city),
-      timezone: safeLabel(cf.timezone, 64),
-      asn,
-      asOrganization: safeLabel(cf.asOrganization, 120),
       source: "cloudflare-edge",
       detected: Boolean(countryCode)
     }), { status: 200, headers: headersFor(origin) });
