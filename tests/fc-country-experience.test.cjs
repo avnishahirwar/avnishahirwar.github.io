@@ -102,7 +102,7 @@ test("privacy policy discloses Cloudflare country detection and local preference
 });
 
 test("regional content markers are scoped across shared pages", () => {
-  assert.match(experience, /data-region=\\"in\\"/);
+  assert.ok(experience.includes('[data-region="in"]'));
   assert.match(experience, /fc-india-only/);
   assert.match(experience, /data-fc-country/);
 });
