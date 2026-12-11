@@ -48,6 +48,8 @@ jobs:
         run: node --test tests/superannuation-calculator.test.cjs
       - name: Validate global expansion landing pages
         run: node --test tests/global-expansion.test.cjs
+      - name: Validate country-aware site experience and Cloudflare edge lookup
+        run: node --input-type=module --check < workers/fc-country-geo/worker.js && node --check assets/fc-country-experience.js && node --test tests/fc-country-experience.test.cjs
       - name: Validate global sector calculator directory
         run: node --test tests/sector-directory.test.cjs
       - name: Validate browser extension manifests and privacy copy
