@@ -8,7 +8,7 @@
   const COUNTRY_HUBS = {
     AU:"/au/", BD:"/international/bangladesh/", BR:"/international/brazil/",
     CA:"/ca/", DE:"/international/germany/", IN:"/in/",
-    ID:"/international/indonesia/", CN:"/zh/international/china/", MX:"/international/mexico/",
+    ID:"/international/indonesia/", MX:"/international/mexico/",
     SA:"/international/saudi-arabia/", SG:"/international/singapore/",
     ES:"/international/spain/", AE:"/international/uae/", GB:"/uk/", US:"/us/"
   };
@@ -20,6 +20,10 @@
     catch (_) { return code; }
   }
   function linkFor(code) {
+    if (code === "CN") {
+      const language = (document.documentElement.lang || safeGet("fc-language-preference") || "").toLowerCase().split("-")[0];
+      return language === "zh" ? "/zh/international/china/" : "/international/china/";
+    }
     return COUNTRY_HUBS[code] || "/international/countries/?country=" + encodeURIComponent(code);
   }
   function addCountryOptions() {
