@@ -21,7 +21,7 @@
   }
   function linkFor(code) {
     if (code === "CN") {
-      const language = (document.documentElement.lang || safeGet("fc-language-preference") || "").toLowerCase().split("-")[0];
+      const language = (safeGet("fc-language-preference") || document.documentElement.lang || "").toLowerCase().split("-")[0];
       return language === "zh" ? "/zh/international/china/" : "/international/china/";
     }
     return COUNTRY_HUBS[code] || "/international/countries/?country=" + encodeURIComponent(code);
