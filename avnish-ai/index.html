@@ -344,11 +344,11 @@ const calculatorSearchAliases={
  'calc-fuel-distance':['petrol cost','diesel cost','fuel expense']
 };
 function normalizeCalculatorSearch(value){
- return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
+ return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 }
 function filterCalculators(){
  const query=normalizeCalculatorSearch(calculatorSearch.value);
- const terms=query.split(/\\s+/).filter(Boolean);
+ const terms=query.split(/\s+/).filter(Boolean);
  const category=calculatorCategory.value;
  let visible=0;
  calculatorCards.forEach(card=>{
