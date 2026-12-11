@@ -20,8 +20,12 @@ Review date: 11 December 2026 (UTC).
 - On a 390 px mobile viewport, News shows a visible Partnerships link. Selecting it opens `https://friendlycalculator.in/business/partnerships.html`, displays the Partner Outreach Pack heading, and produces no HTTP failures.
 - A European-timezone browser test loaded the Funding Choices script and established denied advertising and analytics defaults. The test environment's IP location is not evidence of an EEA/UK/Swiss visit; it did not prove the regional European message, acceptance, refusal or later preference-change journeys.
 
-## Verification still required after deployment
+## Production verification completed
 
-- Confirm representative cleaned primary and localized pages no longer request `adsbygoogle.js` and still render their content.
-- Confirm a substantive indexable page retains its existing advertising behavior.
-- The account owner must confirm the European regulations message is published in AdSense and test it from representative EEA, UK and Switzerland locations. This source change does not claim AdSense approval or legal compliance.
+- `calculators/mpg-calculator.html` and `hi/calculators/time-calculator.html` both return 200, display their calculator headings and make zero `adsbygoogle.js` requests.
+- The substantive indexable News page retains its ad loader. The mobile checks reported no JavaScript page errors or same-origin HTTP failures.
+- The corrected Cookie Policy is live with the 11 December 2026 revision and the qualified regional-verification wording.
+
+## Account-side verification still required
+
+The account owner must confirm the European regulations message is published in AdSense and test it from representative EEA, UK and Switzerland locations. This source change does not claim AdSense approval or legal compliance.
