@@ -112,8 +112,24 @@
     addLink(links, 'Percentage calculator', '/calculators/percentage-calculator.html');
     addLink(links, 'Age calculator', '/calculators/age-calculator.html');
     panel.appendChild(links);
+
+    if (document.querySelectorAll && window.FCHomeCountryCatalogue) {
+      document.querySelectorAll('.home-popular-tools a').forEach(function (link) {
+        link.hidden = !window.FCHomeCountryCatalogue.isLocal(link.getAttribute('href'), selectedCountry);
+      });
+      document.querySelectorAll('.home-category-index, .home-category-directory, .home-category-extra, .home-related-tool, [aria-labelledby="global-calculators-title"]').forEach(function (section) {
+        section.hidden = true;
+      });
+      document.querySelectorAll('[aria-labelledby="home-learning-title"]').forEach(function (section) {
+        section.hidden = selectedCountry !== 'IN';
+      });
+    }
+    if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('fc:homecountrychange', { detail: { country: selectedCountry } }));
+    }
   }
 
+  window.FCHomeCountry = { getCountry: function () { return selectedCountry; } };
   selectedCountry = initialCountry();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
