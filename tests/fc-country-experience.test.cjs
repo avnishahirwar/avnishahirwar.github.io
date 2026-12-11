@@ -22,7 +22,7 @@ function harness({ pathname='/', saved={}, countryCode='US', reject=false, defer
     createElement(){return{id:'',className:'',hidden:false,innerHTML:'',setAttribute(k,v){this[k]=v;}};}
   };
   const valid=['IN','US','GB','CA','AU','AE','SA','DE','FR','BR','MX','ID','PH','NG','ZA','PK','BD','ES','JP','CN','RU','TR','KR','VN','AR','CL','CO','SG','NZ','CH','MY','IE','IT','NL','PT','PL','SE','NO','DK','KE','NP','IL','EG','QA','KW','OM'];
-  const window={FCLocale:{countries:valid,setCountry(code,options){events.push({code,options});values.set('fc-preferred-country',code);},getCountry(){return values.get('fc-preferred-country')||'IN';}}};
+  const window={FCLocale:{countries:valid,setCountry(code,options){events.push({code,options});values.set('fc-preferred-country',code);if(!options||options.source!=='auto')values.set('fc-country-user-selected','1');},getCountry(){return values.get('fc-preferred-country')||'IN';}}};
   const localStorage={getItem(k){return values.has(k)?values.get(k):null;},setItem(k,v){values.set(k,String(v));}};
   const fetch=url=>{fetchCalls++;assert.equal(url,'https://geo.friendlycalculator.in/country');if(deferred)return new Promise(resolve=>{releaseFetch=resolve;});if(reject)return Promise.reject(new Error('offline'));return Promise.resolve({ok:true,json:async()=>({countryCode})});};
   vm.runInNewContext(geo,{window,document,localStorage,fetch,location:{pathname},navigator:{language},Date,setTimeout});
