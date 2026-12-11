@@ -1,15 +1,15 @@
 # Calculator health audit
 
-Generated 2026-12-11T00:31:49.346Z. Pages checked: **4146**. Runtime keys detected: **138**.
+Generated 2026-12-11T22:36:32.569Z. Pages checked: **4166**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 
 ## Summary
-- missing calculator runtime: **2096**
+- missing calculator runtime: **2117**
 - incomplete trust/content: **1364**
 - thin/incomplete page: **212**
 - healthy by static checks: **197**
-- partially unsupported runtime: **166**
+- partially unsupported runtime: **165**
 - fully unsupported runtime: **111**
 
 ## fully unsupported runtime (111)
@@ -826,7 +826,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/fresh-to-dry-herb-conversion-calculator.html — equations 40/40 compiled
 - calculators/fresnel-zone-calculator.html — equations 26/26 compiled
 
-## missing calculator runtime (2096)
+## missing calculator runtime (2117)
 - calculators/10k-pace-calculator.html
 - calculators/12-hour-shift-pay-calculator.html
 - calculators/180-day-calculator.html
@@ -957,6 +957,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/bench-press-one-rep-max-calculator.html
 - calculators/bench-press-pyramid-calculator.html
 - calculators/benford-s-law-calculator.html
+- calculators/bible-reading-plan-calculator-extended.html
 - calculators/bible-reading-plan-calculator.html
 - calculators/biblical-chronology-calculator.html
 - calculators/biblical-currency-converter.html
@@ -1010,6 +1011,8 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/bsa-calculator-body-surface-area.html
 - calculators/bsfc-calculator.html
 - calculators/buddhist-dana-calculator.html
+- calculators/buddhist-era-converter.html
+- calculators/buddhist-mala-repetition-calculator.html
 - calculators/budget-calculator.html
 - calculators/budget-split-payday-calculator.html
 - calculators/buffer-capacity-calculator.html
@@ -1135,6 +1138,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/combustion-analysis-calculator.html
 - calculators/combustion-reaction-calculator.html
 - calculators/commission-calculator.html
+- calculators/community-meal-budget-calculator.html
 - calculators/commute-cost-calculator.html
 - calculators/complex-number-calculator.html
 - calculators/complex-root-calculator.html
@@ -1231,9 +1235,11 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/daily-light-integral-calculator.html
 - calculators/daily-sodium-intake.html
 - calculators/dairy-free-calcium.html
+- calculators/dana-budget-calculator.html
 - calculators/dana-giving-calculator.html
 - calculators/dart-averages.html
 - calculators/dasvandh-calculator.html
+- calculators/dasvandh-giving-calculator.html
 - calculators/data-center-pue-energy-calculator.html
 - calculators/data-storage-bandwidth-calculator.html
 - calculators/data-transfer-calculator.html
@@ -1291,6 +1297,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/design-spacing-scale-calculator.html
 - calculators/desk-height-calculator.html
 - calculators/development-profit-margin-calculator.html
+- calculators/dhammapada-reading-plan-calculator.html
 - calculators/diagonal-of-a-square-calculator.html
 - calculators/diameter-of-a-circle-calculator.html
 - calculators/diaper-size-calculator.html
@@ -1320,15 +1327,8 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dividend-calculator.html
 - calculators/dividend-capture-window.html
 - calculators/dividend-discount-model-calculator.html
-- calculators/dividend-yield-calculator.html
-- calculators/division-calculator.html
-- calculators/diy-sports-drink-calculator.html
-- calculators/dj-set-energy-timeline.html
-- calculators/dna-concentration-calculator.html
-- calculators/dna-copy-number-calculator.html
-- calculators/dna-to-mrna-converter.html
 
-## partially unsupported runtime (166)
+## partially unsupported runtime (165)
 - calculators/10-1-arm-calculator.html — equations 3/4 compiled
 - calculators/100-amp-wire-size-calculator.html — equations 10/15 compiled
 - calculators/24v-wire-size-calculator.html — equations 11/16 compiled
@@ -1394,7 +1394,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/egg-boiling-calculator.html — equations 2/6 compiled
 - calculators/egg-freezing-calculator.html — equations 2/6 compiled
 - calculators/ellipse-standard-form-calculator.html — equations 24/28 compiled
-- calculators/epf-calculator.html — equations 4/7 compiled
 - calculators/exoplanet-travel-planner-calculator.html — equations 93/96 compiled
 - calculators/exponential-notation-calculator.html — equations 2/6 compiled
 - calculators/final-grade-calculator.html — equations 37/41 compiled
