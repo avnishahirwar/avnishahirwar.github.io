@@ -6158,5 +6158,138 @@
     "category": "Islamic Finance",
     "keywords": "fitrana calculator sadaqah fitr zakat al fitr per person",
     "description": "Work out Fitrana payable per person from the current staple-food rate."
+  },
+  {
+    "name": "Easter Date Calculator",
+    "url": "/calculators/easter-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Christian calendar Easter date Gregorian computus",
+    "description": "Easter Date Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Liturgical Calendar Calculator",
+    "url": "/calculators/liturgical-calendar-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "liturgical calendar Ash Wednesday Easter Pentecost Advent",
+    "description": "Liturgical Calendar Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Lectionary Cycle Calculator",
+    "url": "/calculators/lectionary-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "lectionary cycle A B C liturgical season",
+    "description": "Lectionary Cycle Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Chronology Calculator",
+    "url": "/calculators/biblical-chronology-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical chronology BCE CE timeline",
+    "description": "Biblical Chronology Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Genealogy Calculator",
+    "url": "/calculators/biblical-genealogy-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical genealogy generation estimate",
+    "description": "Biblical Genealogy Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Weights and Measures Converter",
+    "url": "/calculators/biblical-weights-and-measures-converter.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical weights measures shekel cubit mina talent converter",
+    "description": "Biblical Weights and Measures Converter with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Currency Converter",
+    "url": "/calculators/biblical-currency-converter.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical currency shekel denarius drachma talent modern value",
+    "description": "Biblical Currency Converter with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Pastor Housing Allowance Calculator",
+    "url": "/calculators/pastor-housing-allowance-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "pastor clergy minister housing allowance planning",
+    "description": "Pastor Housing Allowance Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Clergy Tax Calculator",
+    "url": "/calculators/clergy-tax-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "clergy pastor minister tax estimate housing allowance",
+    "description": "Clergy Tax Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Attendance Calculator",
+    "url": "/calculators/church-attendance-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church attendance average weekly attendance",
+    "description": "Church Attendance Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Growth Rate Calculator",
+    "url": "/calculators/church-growth-rate-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church attendance growth rate CAGR",
+    "description": "Church Growth Rate Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Per Capita Giving Calculator",
+    "url": "/calculators/per-capita-giving-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church per capita giving donation planning",
+    "description": "Per Capita Giving Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Lent Fasting Days Calculator",
+    "url": "/calculators/lent-fasting-days-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Lent fasting days Ash Wednesday Holy Saturday",
+    "description": "Lent Fasting Days Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Advent Date Calculator",
+    "url": "/calculators/advent-date-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Advent start date calculator",
+    "description": "Advent Date Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Pentecost Date Calculator",
+    "url": "/calculators/pentecost-date-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Pentecost date Easter plus 49 days",
+    "description": "Pentecost Date Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Ash Wednesday Date Calculator",
+    "url": "/calculators/ash-wednesday-date-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Ash Wednesday date Lent calculator",
+    "description": "Ash Wednesday Date Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Bible Reading Plan Calculator",
+    "url": "/calculators/bible-reading-plan-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Bible reading plan chapters per day",
+    "description": "Bible Reading Plan Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Budget Calculator",
+    "url": "/calculators/church-budget-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church budget income expenses missions facilities",
+    "description": "Church Budget Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Mission Trip Fundraising Calculator",
+    "url": "/calculators/mission-trip-fundraising-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "mission trip fundraising target donor event",
+    "description": "Mission Trip Fundraising Calculator with transparent formulas, assumptions and planning guidance."
   }
 ]

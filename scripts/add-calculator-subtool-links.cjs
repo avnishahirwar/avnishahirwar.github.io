@@ -71,6 +71,21 @@ function relatedFor(item) {
     seen.add(candidate.url); picked.push(candidate);
     if (picked.length === 6) break;
   }
+  if (picked.length < 3) {
+    const fallbackUrls = [
+      '/calculators/liturgical-calendar-calculator.html',
+      '/calculators/advent-date-calculator.html',
+      '/calculators/pentecost-date-calculator.html',
+      '/calculators/ash-wednesday-date-calculator.html',
+      '/calculators/easter-calculator.html'
+    ];
+    for (const url of fallbackUrls) {
+      const candidate = all.get(url);
+      if (!candidate || !candidate.eligible || candidate.url === item.url || seen.has(candidate.url)) continue;
+      seen.add(candidate.url); picked.push(candidate);
+      if (picked.length === 6) break;
+    }
+  }
   return picked;
 }
 

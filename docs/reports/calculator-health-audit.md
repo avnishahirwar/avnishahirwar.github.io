@@ -1,18 +1,18 @@
 # Calculator health audit
 
-Generated 2026-12-11T00:21:11.959Z. Pages checked: **4128**. Runtime keys detected: **138**.
+Generated 2026-12-11T00:31:49.346Z. Pages checked: **4146**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 
 ## Summary
-- missing calculator runtime: **2077**
+- missing calculator runtime: **2096**
 - incomplete trust/content: **1364**
 - thin/incomplete page: **212**
 - healthy by static checks: **197**
 - partially unsupported runtime: **166**
-- fully unsupported runtime: **112**
+- fully unsupported runtime: **111**
 
-## fully unsupported runtime (112)
+## fully unsupported runtime (111)
 - calculators/acft-calculator.html — equations 0/19 compiled
 - calculators/adderall-dosage-calculator.html — equations 0/3 compiled
 - calculators/adjoint-matrix-calculator.html — equations 0/29 compiled
@@ -58,7 +58,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/discretionary-income-calculator.html — equations 0/2 compiled
 - calculators/dog-harness-size-calculator.html — equations 0/4 compiled
 - calculators/early-loan-payoff-calculator.html — equations 0/1 compiled
-- calculators/easter-calculator.html — equations 0/13 compiled
 - calculators/fica-tax-calculator.html — equations 0/5 compiled
 - calculators/fish-oil-calculator.html — equations 0/1 compiled
 - calculators/florida-sales-tax-calculator.html — equations 0/1 compiled
@@ -827,7 +826,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/fresh-to-dry-herb-conversion-calculator.html — equations 40/40 compiled
 - calculators/fresnel-zone-calculator.html — equations 26/26 compiled
 
-## missing calculator runtime (2077)
+## missing calculator runtime (2096)
 - calculators/10k-pace-calculator.html
 - calculators/12-hour-shift-pay-calculator.html
 - calculators/180-day-calculator.html
@@ -860,6 +859,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/adjusted-gross-income-agi-calculator.html
 - calculators/advance-tax-calculator.html
 - calculators/advanced-math-calculator.html
+- calculators/advent-date-calculator.html
 - calculators/affo-calculator-adjusted-funds-from-operations.html
 - calculators/afr-calculator-air-fuel-ratio.html
 - calculators/age-calculator.html
@@ -911,6 +911,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/arrhenius-equation-calculator.html
 - calculators/arrow-foc-calculator.html
 - calculators/arv-calculator-after-repair-value.html
+- calculators/ash-wednesday-date-calculator.html
 - calculators/assignment-grade-weighted-calculator.html
 - calculators/astrology-chart-element-calculator.html
 - calculators/astronomical-unit-calculator.html
@@ -956,6 +957,11 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/bench-press-one-rep-max-calculator.html
 - calculators/bench-press-pyramid-calculator.html
 - calculators/benford-s-law-calculator.html
+- calculators/bible-reading-plan-calculator.html
+- calculators/biblical-chronology-calculator.html
+- calculators/biblical-currency-converter.html
+- calculators/biblical-genealogy-calculator.html
+- calculators/biblical-weights-and-measures-converter.html
 - calculators/bicycle-lubricant-cost-to-run-calculator.html
 - calculators/bigha-to-sq-ft-calculator.html
 - calculators/bike-chain-life-calculator.html
@@ -1088,6 +1094,9 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/christmas-light-length.html
 - calculators/christmas-tree-footprint-calculator.html
 - calculators/chronological-age-calculator.html
+- calculators/church-attendance-calculator.html
+- calculators/church-budget-calculator.html
+- calculators/church-growth-rate-calculator.html
 - calculators/churn-rate-calculator.html
 - calculators/cidr-subnet-calculator.html
 - calculators/cigarette-butts-cleanup-calculator.html
@@ -1101,6 +1110,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/circumference-calculator.html
 - calculators/claim-settlement-ratio-calculator.html
 - calculators/claims-triangle-chain-ladder-reserve-calculator.html
+- calculators/clergy-tax-calculator.html
 - calculators/clock-angle-calculator.html
 - calculators/closet-designer.html
 - calculators/cloud-base-height.html
@@ -1317,17 +1327,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dna-concentration-calculator.html
 - calculators/dna-copy-number-calculator.html
 - calculators/dna-to-mrna-converter.html
-- calculators/dns-ttl-planner.html
-- calculators/dog-age-calculator.html
-- calculators/dog-age-to-human.html
-- calculators/dog-chocolate-toxicity-calculator.html
-- calculators/dog-fence-wire-length.html
-- calculators/dog-food-portion-calculator.html
-- calculators/dog-food-portion.html
-- calculators/dog-heat-cycle-calculator.html
-- calculators/dog-life-expectancy-calculator.html
-- calculators/dog-nutrition-calculator.html
-- calculators/dog-pregnancy-calculator.html
 
 ## partially unsupported runtime (166)
 - calculators/10-1-arm-calculator.html — equations 3/4 compiled
