@@ -43,7 +43,7 @@ function runGeo({ token = '', savedChoice = '', savedCountry = '', countryCode =
     return { ok: true, json: async () => ({ country_code: countryCode }) };
   };
   vm.runInNewContext(geo, { window, document, localStorage, fetch, Intl, encodeURIComponent });
-  return Promise.resolve().then(() => Promise.resolve()).then(() => ({ fetchCalls, applied, classes, style: document.style || style, values, listeners }));
+  return new Promise(resolve => setImmediate(() => resolve({ fetchCalls, applied, classes, style: document.style || style, values, listeners })));
 }
 
 test('homepage loads the generated IPinfo config before country detection', () => {
