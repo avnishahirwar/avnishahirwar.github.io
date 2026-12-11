@@ -41,7 +41,12 @@ export default {
     const safeLabel = (value, maxLength = 100) => {
       if (typeof value !== "string") return null;
       const trimmed = value.trim();
-      return trimmed && trimmed.length <= maxLength && !/[\\u0000-\\u001f\\u007f]/.test(trimmed) ? trimmed : null;
+      if (!trimmed || trimmed.length > maxLength) return null;
+      for (let index = 0; index < trimmed.length; index++) {
+        const charCode = trimmed.charCodeAt(index);
+        if (charCode < 32 || charCode === 127) return null;
+      }
+      return trimmed;
     };
     const continentCandidate = typeof cf.continent === "string" ? cf.continent.toUpperCase() : "";
     const continentCode = /^[A-Z]{2}$/.test(continentCandidate) ? continentCandidate : null;
