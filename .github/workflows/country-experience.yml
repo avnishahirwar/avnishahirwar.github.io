@@ -35,3 +35,12 @@ jobs:
         run: node --check assets/fc-geo.js && node --check assets/global-locale.js && node --check assets/site-shell.js && node --check workers/fc-country-geo/worker.mjs
       - name: Test country preference, localization and edge response
         run: node --test tests/fc-country-experience.test.cjs tests/fc-country-worker.test.mjs
+
+      - name: Smoke test live country endpoint and CORS policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          body=$(curl --fail --silent --show-error --max-time 20 -H "Origin: https://friendlycalculator.in" https://geo.friendlycalculator.in/country)
+          node -e 'const d=JSON.parse(process.argv[1]); if(d.source!=="cloudflare-edge" || (d.detected && !/^[A-Z]{2}$/.test(d.countryCode))) process.exit(1); console.log("Country endpoint responded with a valid country-level payload.")' "$body"
+          status=$(curl --silent --output /dev/null --write-out "%{http_code}" --max-time 20 -H "Origin: https://example.com" https://geo.friendlycalculator.in/country)
+          test "$status" = "403"
