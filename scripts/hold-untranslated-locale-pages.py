@@ -9,7 +9,7 @@ For every HTML page under a locale folder whose <html lang> is not English,
 this script compares the page's visible text with the English page at the same
 path (3-word shingle overlap):
 
-* overlap >= THRESHOLD  -> robots becomes "noindex,follow" and the tag is marked
+* overlap >= THRESHOLD, or the text still reads as English -> robots becomes "noindex,follow" and the tag is marked
   data-fc-hold="untranslated-locale" (the page stays online for visitors and
   links keep passing value; nothing is deleted).
 * a page this script held earlier that is now really translated
@@ -59,6 +59,22 @@ def shingles(text: str) -> set:
     return set(zip(words, words[1:], words[2:]))
 
 
+ENGLISH_STOPWORDS = frozenset(
+    "the and of to is for with your this that are you be by from as it an or can not use when what how which".split()
+)
+# English function-word share of the visible text. Full translations score
+# about 0.00-0.01 and English copies about 0.20-0.30. Hysteresis keeps mixed
+# pages stable: hold at HOLD_LIMIT or above, release only below RELEASE_LIMIT.
+ENGLISH_HOLD_LIMIT = 0.10
+ENGLISH_RELEASE_LIMIT = 0.05
+
+
+def english_share(text: str) -> float:
+    words = re.findall(r"[a-z]+", text.lower())
+    total = len(re.findall(r"\w+", text))
+    return sum(w in ENGLISH_STOPWORDS for w in words) / total if total else 0.0
+
+
 def locale_dirs() -> list[str]:
     out = []
     for entry in sorted(os.listdir(ROOT)):
@@ -85,9 +101,12 @@ def check(rel: str):
         return None
     theirs = shingles(visible_text(english.read_text(encoding="utf-8", errors="ignore")))
     overlap = len(mine & theirs) / len(mine)
-    if overlap >= THRESHOLD and not held:
+    # A stale English copy can drift away from a rewritten English source and
+    # look "translated" by overlap alone; it must also not read as English.
+    share = english_share(visible_text(html))
+    if (overlap >= THRESHOLD or share >= ENGLISH_HOLD_LIMIT) and not held:
         return ("hold", rel, round(overlap, 3))
-    if overlap < THRESHOLD and held:
+    if overlap < THRESHOLD and share < ENGLISH_RELEASE_LIMIT and held:
         return ("release", rel, round(overlap, 3))
     return ("keep-held" if held else "keep-indexed", rel, round(overlap, 3))
 
