@@ -109,6 +109,9 @@ test('shared site shell loads locale, IPinfo config and country experience site-
   assert.match(shell, /global-locale\.js/);
   assert.match(shell, /ipinfo-config\.js/);
   assert.match(shell, /fc-geo\.js\?v=20261211-country-v1/);
+  assert.match(locale, /countryPathMatch=.*in|us|uk|au/);
+  assert.match(locale, /pathCountry&&!explicitCountryChoice/);
+  assert.match(locale, /localStorage\.setItem\('fc-country-user-selected','1'\)/);
   assert.match(workflow, /secrets\.IPINFO_LITE_TOKEN/);
   assert.match(workflow, /IPinfo Lite client configuration/);
   assert.match(health, /fc-country-experience\.test\.cjs/);
