@@ -168,3 +168,18 @@ test("homepage search and popular shortcuts apply country-specific filtering", (
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/salary-calculator\.html"/);
 });
+test("country policy is available even when a saved manual preference short-circuits IP lookup", () => {
+  assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));
+  assert.match(experience, /function activeCountry\(\)/);
+  assert.match(experience, /return countryForUrl\(location\.pathname\)/);
+  assert.match(experience, /function tagCountryLinks\(\)/);
+  assert.match(experience, /data-fc-country-auto/);
+});
+
+test("India tax collection and individual local calculators are classified by jurisdiction", () => {
+  assert.match(experience, /\/calculator\/tax\.html/);
+  assert.match(experience, /income-tax-calculator\\\.html/);
+  assert.match(experience, /gst-qst-calculator-canada/);
+  assert.match(experience, /income-tax-calculator-pakistan/);
+  assert.match(experience, /income-tax-philippines/);
+});
