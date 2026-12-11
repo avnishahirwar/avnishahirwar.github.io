@@ -84,8 +84,11 @@
   }
   function announce(code, source) {
     const validCode = code && valid(code) ? code.toUpperCase() : null;
-    if (validCode) document.documentElement.dataset.fcCountry = validCode;
-    else delete document.documentElement.dataset.fcCountry;
+    if (validCode) {
+      document.documentElement.dataset.fcCountry = validCode;
+      const countrySelect = document.getElementById("fc-country-select");
+      if (countrySelect) countrySelect.value = validCode;
+    } else delete document.documentElement.dataset.fcCountry;
     let contentScope = document.getElementById("fc-country-content-scope");
     if (!contentScope) {
       contentScope = document.createElement("style");
@@ -128,8 +131,10 @@
   function markManual(code) {
     if (!valid(code)) return;
     code = code.toUpperCase();
+    set(COUNTRY_KEY, code);
     set(MANUAL_KEY, "1");
     set(SOURCE_KEY, "manual");
+    if (window.FCLocale?.setCountry) window.FCLocale.setCountry(code);
     announce(code, "manual");
   }
 
@@ -168,13 +173,20 @@
     if (window.FCLocale && typeof window.FCLocale.setCountry === "function") {
       window.FCLocale.setCountry(code);
     }
+    set(COUNTRY_KEY, code);
     set(SOURCE_KEY, "auto");
     announce(code, detected ? "cloudflare-edge" : "browser-fallback");
   }).catch(() => {
     if (get(MANUAL_KEY) === "1") return;
     const code = browserFallback();
-    if (code && window.FCLocale?.setCountry) window.FCLocale.setCountry(code);
-    set(SOURCE_KEY, "auto");
+    if (code) {
+      if (window.FCLocale?.setCountry) window.FCLocale.setCountry(code);
+      set(COUNTRY_KEY, code);
+      set(SOURCE_KEY, "auto");
+    } else {
+      set(COUNTRY_KEY, "");
+      set(SOURCE_KEY, "global");
+    }
     announce(code, "browser-fallback");
   });
 })();
