@@ -30,7 +30,9 @@ on:
       - "calculators/mortgage-calculator.html"
       - "calculators/sip-calculator.html"
       - "calculators/income-tax-calculator.html"
+      - "calculators/salary-calculator.html"
       - "calculators/salary-breakup-calculator.html"
+      - "calculators/salary-calculator.html"
   pull_request:
     paths:
       - ".github/workflows/lighthouse.yml"
@@ -284,6 +286,7 @@ jobs:
           gst-calculator|/calculators/gst-calculator.html
           income-tax|/calculators/income-tax-calculator.html
           salary-breakup|/calculators/salary-breakup-calculator.html
+          salary-calculator|/calculators/salary-calculator.html
           mortgage-calculator|/calculators/mortgage-calculator.html
           hindi-home|/hi/index.html
           international-home|/international/
