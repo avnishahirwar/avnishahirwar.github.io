@@ -50,6 +50,47 @@ jobs:
         run: node --test tests/global-expansion.test.cjs
       - name: Validate country-aware site experience and Cloudflare edge lookup
         run: node --input-type=module --check < workers/fc-country-geo/worker.js && node --check assets/fc-country-experience.js && node --test tests/fc-country-experience.test.cjs
+      - name: Smoke-test deployed Cloudflare country endpoint
+        run: |
+          node --input-type=module <<'NODE'
+          const endpoint = 'https://geo.friendlycalculator.in/country';
+          const origin = 'https://friendlycalculator.in';
+          let lastError;
+          for (let attempt = 1; attempt <= 4; attempt++) {
+            try {
+              const response = await fetch(endpoint, {
+                headers: { Origin: origin, Accept: 'application/json' },
+                cache: 'no-store',
+                signal: AbortSignal.timeout(10000)
+              });
+              if (!response.ok) throw new Error(`GET returned HTTP ${response.status}`);
+              if (response.headers.get('access-control-allow-origin') !== origin) {
+                throw new Error('CORS origin does not match the production site');
+              }
+              if (!/private,\s*no-store/i.test(response.headers.get('cache-control') || '')) {
+                throw new Error('Country response is not marked private, no-store');
+              }
+              const data = await response.json();
+              const keys = Object.keys(data).sort().join(',');
+              if (keys !== 'countryCode,detected,source') throw new Error('Unexpected response fields');
+              if (data.detected && !/^[A-Z]{2}$/.test(data.countryCode || '')) throw new Error('Invalid country code');
+              if (!data.detected && data.countryCode !== null) throw new Error('Unknown country must be null');
+              const preflight = await fetch(endpoint, {
+                method: 'OPTIONS',
+                headers: { Origin: origin, 'Access-Control-Request-Method': 'GET' },
+                cache: 'no-store',
+                signal: AbortSignal.timeout(10000)
+              });
+              if (preflight.status !== 204) throw new Error(`CORS preflight returned HTTP ${preflight.status}`);
+              console.log('Cloudflare country endpoint is reachable; CORS and privacy headers verified.');
+              process.exit(0);
+            } catch (error) {
+              lastError = error;
+              if (attempt < 4) await new Promise(resolve => setTimeout(resolve, attempt * 3000));
+            }
+          }
+          throw lastError;
+          NODE
       - name: Validate global sector calculator directory
         run: node --test tests/sector-directory.test.cjs
       - name: Validate browser extension manifests and privacy copy
