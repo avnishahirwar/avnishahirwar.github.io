@@ -31,7 +31,6 @@ on:
       - "calculators/mortgage-calculator.html"
       - "calculators/sip-calculator.html"
       - "calculators/income-tax-calculator.html"
-      - "calculators/salary-calculator.html"
       - "calculators/salary-breakup-calculator.html"
       - "calculators/salary-calculator.html"
   pull_request:
