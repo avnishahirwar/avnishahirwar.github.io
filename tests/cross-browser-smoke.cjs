@@ -79,7 +79,32 @@ async function checkFinancialCalculatorInteractions(browser, name) {
         chain,
         matchingRules: [...document.querySelectorAll('style')].map(style => style.textContent)
           .filter(text => /live-page-calculator|button|form/i.test(text)).map(text => text.slice(0, 3000)),
-        stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href)
+        stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href),
+        rootHideRules: (() => {
+          const matches = [];
+          const walk = (rules, sheetUrl) => {
+            for (const rule of Array.from(rules || [])) {
+              if (rule.cssRules) {
+                try { walk(rule.cssRules, sheetUrl); } catch (_) {}
+                continue;
+              }
+              if (!rule.selectorText || !rule.style) continue;
+              let targetsRoot = false;
+              for (const selector of rule.selectorText.split(',')) {
+                try { if (document.documentElement.matches(selector.trim())) { targetsRoot = true; break; } } catch (_) {}
+              }
+              if (targetsRoot && rule.style.getPropertyValue('display').trim() === 'none') {
+                matches.push({ sheet: sheetUrl, selector: rule.selectorText, css: rule.cssText.slice(0, 1200) });
+              }
+            }
+          };
+          for (const sheet of Array.from(document.styleSheets)) {
+            try { walk(sheet.cssRules, sheet.href || 'inline'); } catch (error) {
+              matches.push({ sheet: sheet.href || 'inline', inaccessible: error.name });
+            }
+          }
+          return matches.slice(0, 40);
+        })()
       };
     });
     throw new Error(name + ': Income Tax submit button not visible; diagnostic=' + JSON.stringify(diagnostic) +
