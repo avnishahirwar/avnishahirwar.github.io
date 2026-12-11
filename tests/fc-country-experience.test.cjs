@@ -98,7 +98,8 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.match(privacy, /Country detection and regional preferences/);
   assert.match(privacy, /Cloudflare/);
   assert.match(privacy, /local storage/i);
-  assert.match(privacy, /does not receive or store the visitor’s raw IP address/);
+  assert.match(privacy, /application code reads only the resulting two-letter country code/);
+  assert.match(privacy, /does not read or store the visitor’s raw IP address/);
 });
 
 test("regional content markers are scoped across shared pages", () => {
@@ -155,4 +156,9 @@ test("country picker receives ISO country entries and country detection loads wi
   assert.match(shell, /global-locale\.js/);
   assert.match(shell, /fc-country-experience\.js/);
   assert.ok(shell.indexOf("global-locale.js") < shell.indexOf("fc-country-experience.js"));
+});
+test("manual and detected country codes persist independently of available currency presets", () => {
+  assert.match(experience, /set\(COUNTRY_KEY, code\)/);
+  assert.match(experience, /if \(countrySelect\) countrySelect\.value = validCode/);
+  assert.match(experience, /if \(window\.FCLocale\?\.setCountry\) window\.FCLocale\.setCountry\(code\)/);
 });
