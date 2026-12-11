@@ -246,3 +246,10 @@ main.wrap>header.hero .fc-favourite-toggle{position:absolute;top:8px;right:0;mar
 .home-intro .home-founder-credit,.home-intro .home-related-tool{display:block!important;margin:.3rem 0!important;font-size:.92rem;color:#4f5d6b;max-width:none!important;padding:0!important}
 .home-intro .home-related-tool{line-height:1.7}
 .home-intro::after,.home-intro .page-wrap::after{display:none!important}
+
+/* "More" menu: stay inside the viewport, scroll when long, keep labels readable */
+header.fc-global-header .fc-global-nav{position:relative}
+header.fc-global-header details.fc-more-navigation{position:static}
+header.fc-global-header details.fc-more-navigation[open]>.fc-more-menu{position:absolute!important;top:100%!important;right:0!important;left:auto!important;width:min(380px,100%)!important;max-width:100%!important;max-height:min(70vh,520px)!important;overflow-y:auto!important;background:#102238!important;border:1px solid #40536a!important;border-radius:10px!important;padding:8px!important;box-sizing:border-box!important;z-index:2147482500!important;box-shadow:0 14px 34px rgba(0,0,0,.35)!important}
+header.fc-global-header .fc-more-menu a{color:#f7f9fc!important;background:#182e43!important;border:1px solid #3b536a!important;border-radius:8px!important}
+header.fc-global-header .fc-more-menu a:hover,header.fc-global-header .fc-more-menu a:focus-visible{background:#263f59!important;color:#f3d78f!important;border-color:#d8bd82!important}
