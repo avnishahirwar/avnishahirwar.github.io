@@ -74,6 +74,21 @@ test('native Minutes-to-Hours page reserves the shared header before shell hydra
 });
 
 
+test('Salary Calculator renders its shared header and result cards before hydration to prevent CLS', () => {
+  const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
+  assert.ok(salary.includes('<header class="fc-global-header"><div class="fc-global-nav">'));
+  assert.ok(salary.includes('id="fc-primary-navigation"'));
+  assert.doesNotMatch(salary, /<header class="fc-header">/);
+  assert.match(salary, /id="salary-rate-result" class="salary-result" role="status" aria-live="polite"><div class="salary-result-grid">/);
+  assert.ok(salary.includes('₹3,60,000.00'));
+  assert.ok(salary.includes('₹1,363.64'));
+  assert.ok(salary.includes('₹170.45'));
+  assert.match(salary, /\.salary-result\{[^}]*min-height:160px/);
+  assert.match(salary, /@media\(max-width:600px\)\{\.salary-result\{min-height:260px\}\}/);
+  assert.match(salary, /@media\(max-width:360px\)\{\.salary-result\{min-height:340px\}\}/);
+  assert.ok(salary.includes("form.addEventListener('input',calculate)"));
+});
+
 test('priority pages render the shared header before shell hydration to prevent mobile layout shift', () => {
   for (const [name, html] of [['directory', directory], ['GST', gstCalculator], ['Loan EMI', loanEmi]]) {
     assert.ok(html.includes('<header class="fc-global-header"><div class="fc-global-nav">'), name + ' must render the shared header in initial HTML');
