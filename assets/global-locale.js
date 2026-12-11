@@ -17,7 +17,9 @@ const COUNTRY_LOCALE={IN:'en-IN',US:'en-US',GB:'en-GB',CA:'en-CA',AU:'en-AU',AE:
 const INDIA_ROUTE_RE=/^\/(?:in|hi|mr|ta|te|bn|gu|kn|ml|pa|or|bho)(?:\/|$)|^\/calculators\/(?:income-tax|gst|hra|ppf|epf|nps|ctc|gratuity|professional-tax|stamp-duty|tds)[a-z0-9-]*\.html$/i;
 const isIndiaPath=INDIA_ROUTE_RE.test(location.pathname||'');
 const isHindiPath=/^\/hi(?:\/|$)/i.test(location.pathname||'');
-const detectedCountry=isIndiaPath?'IN':(Object.hasOwn(COUNTRY_CURRENCY,browserRegion)?browserRegion:'IN');
+const countryPathMatch=/^\/(in|us|uk|au)(?:\/|$)/i.exec(location.pathname||'');
+const pathCountry=countryPathMatch?({in:'IN',us:'US',uk:'GB',au:'AU'}[countryPathMatch[1].toLowerCase()]||''):'';
+const detectedCountry=pathCountry||(isIndiaPath?'IN':(Object.hasOwn(COUNTRY_CURRENCY,browserRegion)?browserRegion:'IN'));
 let country=read(COUNTRY_KEY,detectedCountry,v=>Object.hasOwn(COUNTRY_CURRENCY,v));
 let currencyDefault=country==='IN'?'INR':(COUNTRY_CURRENCY[country]||browserCurrency);
 let currency=read(CURRENCY_KEY,currencyDefault,v=>Object.hasOwn(CURRENCIES,v));
@@ -37,7 +39,7 @@ setUnitSystem(value){if(value!=='metric'&&value!=='imperial')return false;unitSy
 });
 window.FCLocale=api;
 const countrySelect=document.getElementById('fc-country-select'),currencySelect=document.getElementById('fc-currency-select'),localeSelect=document.getElementById('fc-locale-select'),unitSelect=document.getElementById('fc-unit-system-select');
-if(countrySelect){countrySelect.value=country;countrySelect.addEventListener('change',()=>api.setCountry(countrySelect.value));}
+if(countrySelect){countrySelect.value=country;countrySelect.addEventListener('change',()=>{try{localStorage.setItem('fc-country-user-selected','1');}catch(_){}api.setCountry(countrySelect.value);});}
 if(currencySelect){currencySelect.title='Display currency only. Changing it does not convert existing numeric inputs.';currencySelect.value=currency;currencySelect.addEventListener('change',()=>api.setCurrency(currencySelect.value));}
 if(localeSelect){localeSelect.value=formatLocale;localeSelect.addEventListener('change',()=>api.setLocale(localeSelect.value));}
 if(unitSelect){unitSelect.value=unitSystem;unitSelect.addEventListener('change',()=>api.setUnitSystem(unitSelect.value));}
