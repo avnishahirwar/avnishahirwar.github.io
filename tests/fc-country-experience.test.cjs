@@ -23,33 +23,24 @@ function loadWorker() {
   return sandbox.module.exports;
 }
 
-test("Cloudflare edge worker returns only the country code and uses private no-store responses", async () => {
+test("Cloudflare edge worker returns only a validated country code with private no-store responses", async () => {
   const worker = loadWorker();
   const request = {
     url: "https://geo.friendlycalculator.in/country",
     method: "GET",
     headers: { get: name => name === "Origin" ? "https://friendlycalculator.in" : null },
-    cf: {
-      country: "CN", continent: "AS", region: "Shanghai", regionCode: "SH",
-      city: "Shanghai", timezone: "Asia/Shanghai", asn: 4134, asOrganization: "CHINANET"
-    }
+    cf: { country: "CN", continent: "AS", region: "Shanghai", regionCode: "SH", city: "Shanghai", timezone: "Asia/Shanghai", asn: 4134, asOrganization: "CHINANET" }
   };
   const response = await worker.fetch(request);
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.equal(body.countryCode, "CN");
-  assert.equal(body.continentCode, "AS");
-  assert.equal(body.region, "Shanghai");
-  assert.equal(body.regionCode, "SH");
-  assert.equal(body.city, "Shanghai");
-  assert.equal(body.asn, 4134);
-  assert.equal(body.asOrganization, "CHINANET");
-  assert.equal(body.timezone, "Asia/Shanghai");
-  assert.equal("ip" in body, false);
-  assert.equal("postalCode" in body, false);
-  assert.equal("latitude" in body, false);
-  assert.equal("longitude" in body, false);
-  assert.deepEqual(Object.keys(body).sort(), ["asn", "asOrganization", "city", "continentCode", "countryCode", "detected", "region", "regionCode", "source", "timezone"]);
+  assert.equal(body.source, "cloudflare-edge");
+  assert.equal(body.detected, true);
+  assert.deepEqual(Object.keys(body).sort(), ["countryCode", "detected", "source"]);
+  for (const key of ["ip", "postalCode", "latitude", "longitude", "city", "region", "regionCode", "continentCode", "asn", "asOrganization", "timezone"]) {
+    assert.equal(key in body, false, key + " must not be returned to the browser");
+  }
   assert.equal(response.headers.get("cache-control"), "private, no-store");
   assert.equal(response.headers.get("access-control-allow-origin"), "https://friendlycalculator.in");
 });
@@ -216,9 +207,10 @@ test("mixed finance directory tags country-specific links without hiding global 
   assert.match(financeDirectory, /href="\/international\/uk-student-loan-calculator\.html"/);
   assert.match(financeDirectory, /href="\/calculators\/percentage-calculator\.html"|Percentage Calculator/);
 });
-test("city, region, ASN and continent metadata stay in page memory and are not persisted", () => {
-  assert.match(experience, /let locationContext = null/);
-  assert.match(experience, /getLocationContext: function \(\)/);
-  assert.match(experience, /locationContext = detected \?/);
-  assert.doesNotMatch(experience, /set\([^\n]*(?:city|region|asn|continent)/i);
+test("country-only geolocation never returns or persists city, region, network or precise location data", () => {
+  assert.match(experience, /https:\/\/geo\.friendlycalculator\.in\/country/);
+  assert.doesNotMatch(experience, /locationContext|getLocationContext|\.city|\.region|\.asn|continentCode|asOrganization/);
+  assert.doesNotMatch(workerSource, /cf\.city|cf\.region|cf\.asn|cf\.continent|cf\.asOrganization|latitude|longitude|postalCode/);
+  assert.match(workerSource, /countryCode/);
+  assert.doesNotMatch(experience, /localStorage\.setItem\([^\n]*(?:city|region|asn|continent)/i);
 });
