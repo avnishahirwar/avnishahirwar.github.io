@@ -29,13 +29,27 @@ test("Cloudflare edge worker returns only the country code and uses private no-s
     url: "https://geo.friendlycalculator.in/country",
     method: "GET",
     headers: { get: name => name === "Origin" ? "https://friendlycalculator.in" : null },
-    cf: { country: "CN", continent: "AS" }
+    cf: {
+      country: "CN", continent: "AS", region: "Shanghai", regionCode: "SH",
+      city: "Shanghai", timezone: "Asia/Shanghai", asn: 4134, asOrganization: "CHINANET"
+    }
   };
   const response = await worker.fetch(request);
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.equal(body.countryCode, "CN");
-  assert.deepEqual(Object.keys(body).sort(), ["countryCode", "detected", "source"]);
+  assert.equal(body.continentCode, "AS");
+  assert.equal(body.region, "Shanghai");
+  assert.equal(body.regionCode, "SH");
+  assert.equal(body.city, "Shanghai");
+  assert.equal(body.asn, 4134);
+  assert.equal(body.asOrganization, "CHINANET");
+  assert.equal(body.timezone, "Asia/Shanghai");
+  assert.equal("ip" in body, false);
+  assert.equal("postalCode" in body, false);
+  assert.equal("latitude" in body, false);
+  assert.equal("longitude" in body, false);
+  assert.deepEqual(Object.keys(body).sort(), ["asn", "asOrganization", "city", "continentCode", "countryCode", "detected", "region", "regionCode", "source", "timezone"]);
   assert.equal(response.headers.get("cache-control"), "private, no-store");
   assert.equal(response.headers.get("access-control-allow-origin"), "https://friendlycalculator.in");
 });
@@ -100,7 +114,9 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.match(privacy, /Country detection and regional preferences/);
   assert.match(privacy, /Cloudflare/);
   assert.match(privacy, /local storage/i);
-  assert.match(privacy, /application code reads only the resulting two-letter country code/);
+  assert.match(privacy, /page’s memory/);
+  assert.match(privacy, /not written to browser storage, Friendly Calculator databases or visitor analytics/);
+  assert.match(privacy, /does not receive or store the raw IP address/);
   assert.match(privacy, /does not read or store the visitor’s raw IP address/);
 });
 
@@ -199,4 +215,10 @@ test("mixed finance directory tags country-specific links without hiding global 
   assert.match(financeDirectory, /href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(financeDirectory, /href="\/international\/uk-student-loan-calculator\.html"/);
   assert.match(financeDirectory, /href="\/calculators\/percentage-calculator\.html"|Percentage Calculator/);
+});
+test("city, region, ASN and continent metadata stay in page memory and are not persisted", () => {
+  assert.match(experience, /let locationContext = null/);
+  assert.match(experience, /getLocationContext: function \(\)/);
+  assert.match(experience, /locationContext = detected \?/);
+  assert.doesNotMatch(experience, /set\([^\n]*(?:city|region|asn|continent)/i);
 });
