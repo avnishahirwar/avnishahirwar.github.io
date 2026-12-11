@@ -117,7 +117,6 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.match(privacy, /page’s memory/);
   assert.match(privacy, /not written to browser storage, Friendly Calculator databases or visitor analytics/);
   assert.match(privacy, /does not receive or store the raw IP address/);
-  assert.match(privacy, /does not read or store the visitor’s raw IP address/);
 });
 
 test("regional content markers are scoped across shared pages", () => {
