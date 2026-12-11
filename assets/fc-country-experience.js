@@ -4,7 +4,6 @@
   const SOURCE_KEY = "fc-country-source";
   const MANUAL_KEY = "fc-country-user-selected";
   const ENDPOINT = "https://geo.friendlycalculator.in/country";
-  let locationContext = null;
   const ISO_COUNTRIES = new Set("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" "));
   const COUNTRY_HUBS = {
     AU:"/au/", BD:"/international/bangladesh/", BR:"/international/brazil/",
@@ -77,8 +76,7 @@
       else document.body.insertBefore(banner, document.body.firstChild);
     }
     if (!code || !valid(code)) { banner.hidden = true; return; }
-    const place = locationContext ? [locationContext.city, locationContext.region].filter(Boolean).join(", ") : "";
-    banner.querySelector(".fc-country-edition-message").textContent = "Country edition detected: " + nameFor(code) + (place ? " · " + place : "") + ".";
+    banner.querySelector(".fc-country-edition-message").textContent = "Country edition detected: " + nameFor(code) + ".";
     const link = banner.querySelector(".fc-country-edition-link");
     link.textContent = "Explore " + nameFor(code) + " tools";
     link.href = linkFor(code);
@@ -208,9 +206,6 @@
       var pageCountry = countryForUrl(url);
       return !current || !pageCountry || current === pageCountry;
     },
-    getLocationContext: function () {
-      return locationContext ? Object.assign({}, locationContext) : null;
-    }
   });
 
   if (manual && valid(savedCountry)) {
@@ -233,15 +228,6 @@
     // Re-check after the asynchronous lookup so a manual choice made mid-request wins.
     if (get(MANUAL_KEY) === "1") return;
     const detected = data && valid(data.countryCode) ? data.countryCode.toUpperCase() : null;
-    locationContext = detected ? {
-      continentCode: typeof data.continentCode === "string" ? data.continentCode : null,
-      region: typeof data.region === "string" ? data.region : null,
-      regionCode: typeof data.regionCode === "string" ? data.regionCode : null,
-      city: typeof data.city === "string" ? data.city : null,
-      timezone: typeof data.timezone === "string" ? data.timezone : null,
-      asn: Number.isSafeInteger(data.asn) ? data.asn : null,
-      asOrganization: typeof data.asOrganization === "string" ? data.asOrganization : null
-    } : null;
     const code = detected || browserFallback();
     if (!code || get(MANUAL_KEY) === "1") {
       announce(null, "global-fallback");
@@ -255,7 +241,6 @@
     announce(code, detected ? "cloudflare-edge" : "browser-fallback");
   }).catch(() => {
     if (get(MANUAL_KEY) === "1") return;
-    locationContext = null;
     const code = browserFallback();
     if (code) {
       if (window.FCLocale?.setCountry) window.FCLocale.setCountry(code);
