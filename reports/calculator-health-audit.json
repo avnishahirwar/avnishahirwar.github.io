@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:36:32.569Z",
+  "generatedAt": "2026-12-11T22:38:47.687Z",
   "scope": "HTML files under calculators/; static checks only, not a browser correctness certificate",
   "runtimeKeys": 138,
   "pages": [
@@ -5208,28 +5208,23 @@
       "key": null,
       "title": "Arch Calculator | Friendly Calculator",
       "h1": "Arch Calculator",
-      "wordCount": 340,
+      "wordCount": 246,
       "noindex": true,
       "robots": "noindex,follow",
       "form": false,
       "fields": false,
       "output": false,
       "shared": false,
-      "fixed": false,
+      "fixed": true,
       "curated": false,
       "mathBatch": false,
-      "equationRuntime": true,
-      "runtimeType": "equation",
+      "equationRuntime": false,
+      "runtimeType": "fixed",
       "formula": true,
       "source": true,
       "faq": false,
-      "equation": {
-        "variables": 6,
-        "equations": 9,
-        "compiled": 9,
-        "unsupported": 0
-      },
-      "category": "incomplete trust/content"
+      "equation": null,
+      "category": "thin/incomplete page"
     },
     {
       "path": "calculators/archimedes-principle-calculator.html",
@@ -104783,10 +104778,10 @@
     }
   ],
   "counts": {
-    "incomplete trust/content": 1364,
+    "incomplete trust/content": 1363,
     "partially unsupported runtime": 165,
     "missing calculator runtime": 2117,
-    "thin/incomplete page": 212,
+    "thin/incomplete page": 213,
     "healthy by static checks": 197,
     "fully unsupported runtime": 111
   }

@@ -1,13 +1,13 @@
 # Calculator health audit
 
-Generated 2026-12-11T22:36:32.569Z. Pages checked: **4166**. Runtime keys detected: **138**.
+Generated 2026-12-11T22:38:47.687Z. Pages checked: **4166**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 
 ## Summary
 - missing calculator runtime: **2117**
-- incomplete trust/content: **1364**
-- thin/incomplete page: **212**
+- incomplete trust/content: **1363**
+- thin/incomplete page: **213**
 - healthy by static checks: **197**
 - partially unsupported runtime: **165**
 - fully unsupported runtime: **111**
@@ -324,7 +324,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/words-per-minute-calculator.html — key `words-per-minute`
 - calculators/z-score-calculator.html — key `z-score`
 
-## incomplete trust/content (1364)
+## incomplete trust/content (1363)
 - calculators/0-60-calculator.html — equations 3/3 compiled
 - calculators/100-day-calculator.html — equations 3/3 compiled
 - calculators/120-day-calculator.html — equations 4/4 compiled
@@ -406,7 +406,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/api-gravity-calculator.html — equations 6/6 compiled
 - calculators/appliance-wattage-calculator.html — equations 43/43 compiled
 - calculators/apri-calculator.html — equations 4/4 compiled
-- calculators/arch-calculator.html — equations 9/9 compiled
 - calculators/archimedes-principle-calculator.html — equations 31/31 compiled
 - calculators/army-body-fat-calculator.html — equations 2/2 compiled
 - calculators/arterial-age-calculator.html — equations 1/1 compiled
@@ -825,6 +824,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/fresh-frozen-plasma-dose-calculator.html — equations 4/4 compiled
 - calculators/fresh-to-dry-herb-conversion-calculator.html — equations 40/40 compiled
 - calculators/fresnel-zone-calculator.html — equations 26/26 compiled
+- calculators/fret-calculator.html — equations 54/54 compiled
 
 ## missing calculator runtime (2117)
 - calculators/10k-pace-calculator.html
@@ -1495,7 +1495,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/water-density-calculator.html — equations 5/6 compiled
 - calculators/zulu-time-converter.html — equations 3/10 compiled
 
-## thin/incomplete page (212)
+## thin/incomplete page (213)
 - calculators/16-10-aspect-ratio-calculator.html — equations 2/2 compiled
 - calculators/16-9-aspect-ratio-calculator.html — equations 2/2 compiled
 - calculators/aaa-triangle-calculator.html — equations 3/3 compiled
@@ -1510,6 +1510,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/angstrom-to-nm-converter.html
 - calculators/angular-resolution-calculator.html — equations 3/3 compiled
 - calculators/apc-calculator.html — equations 3/3 compiled
+- calculators/arch-calculator.html
 - calculators/arcus-tangent-calculator.html — equations 2/2 compiled
 - calculators/atm-conversion.html
 - calculators/attenuation-calculator.html — equations 3/3 compiled
