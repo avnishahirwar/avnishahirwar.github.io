@@ -19,7 +19,8 @@ const cases = [
       const page = await browser.newPage();
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(`${base}/calculators/${file}`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/calculators/${file}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(500);
       const fixedTool = page.locator('#fc-tool');
       const isFixedTool = await fixedTool.count() > 0;
       for (const [name, value] of Object.entries(values)) {
