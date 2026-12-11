@@ -75,7 +75,16 @@
     if(supported(saved)&&savedAt&&Date.now()-savedAt<CACHE_TTL){applyRegion(saved);return;}
     fetch(endpoint,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store'})
       .then(function(response){if(!response.ok)throw new Error('Country lookup unavailable');return response.json();})
-      .then(function(data){if(!data||!supported(data.countryCode)){fallback();return;}applyCountry(data.countryCode);})
+      .then(function(data){
+        // A visitor may change Country & format while the network request is pending.
+        if(get(MANUAL_KEY)==='1'){
+          var chosen=get(COUNTRY_KEY);
+          if(supported(chosen))applyRegion(chosen);else fallback();
+          return;
+        }
+        if(!data||!supported(data.countryCode)){fallback();return;}
+        applyCountry(data.countryCode);
+      })
       .catch(fallback);
   }
   try{detect();}catch(_){fallback();}
