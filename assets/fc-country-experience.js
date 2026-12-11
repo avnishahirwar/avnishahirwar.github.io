@@ -99,6 +99,7 @@
     const scopeCountry = activeCountry();
     const scopeRules = [];
     if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
+    if (scopeCountry === "IN") scopeRules.push('#world-top-20-calculators{display:none!important}');
     if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
     contentScope.textContent = scopeRules.join("\n");
     renderBanner(code);

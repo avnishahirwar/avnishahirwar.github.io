@@ -54,7 +54,62 @@ async function checkFinancialCalculatorInteractions(browser, name) {
     shared: [...document.scripts].some(script => (script.src || '').includes('/assets/page-calculators.js'))
   }));
   assert.notEqual(incomeTaxBundles.focused, incomeTaxBundles.shared, name + ': exactly one Income Tax calculator bundle is loaded');
-  await incomeTax.locator('#live-page-calculator button[type="submit"]').click();
+  const taxSubmit = incomeTax.locator('#live-page-calculator button[type="submit"]');
+  try {
+    await taxSubmit.click({ timeout: 30000 });
+  } catch (error) {
+    const diagnostic = await incomeTax.evaluate(() => {
+      const button = document.querySelector('#live-page-calculator button[type="submit"]');
+      const chain = [];
+      for (let node = button; node && chain.length < 7; node = node.parentElement) {
+        const css = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        chain.push({
+          tag: node.tagName, id: node.id || '', className: typeof node.className === 'string' ? node.className : '',
+          hidden: node.hidden, inlineStyle: node.getAttribute('style') || '',
+          display: css.display, visibility: css.visibility, opacity: css.opacity,
+          position: css.position, overflow: css.overflow,
+          width: Math.round(rect.width), height: Math.round(rect.height)
+        });
+      }
+      return {
+        documentReady: document.readyState,
+        calculatorBusy: document.querySelector('#live-page-calculator')?.getAttribute('aria-busy'),
+        buttonOuterHTML: button?.outerHTML || '',
+        chain,
+        matchingRules: [...document.querySelectorAll('style')].map(style => style.textContent)
+          .filter(text => /live-page-calculator|button|form/i.test(text)).map(text => text.slice(0, 3000)),
+        stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href),
+        rootHideRules: (() => {
+          const matches = [];
+          const walk = (rules, sheetUrl) => {
+            for (const rule of Array.from(rules || [])) {
+              if (rule.cssRules) {
+                try { walk(rule.cssRules, sheetUrl); } catch (_) {}
+                continue;
+              }
+              if (!rule.selectorText || !rule.style) continue;
+              let targetsRoot = false;
+              for (const selector of rule.selectorText.split(',')) {
+                try { if (document.documentElement.matches(selector.trim())) { targetsRoot = true; break; } } catch (_) {}
+              }
+              if (targetsRoot && rule.style.getPropertyValue('display').trim() === 'none') {
+                matches.push({ sheet: sheetUrl, selector: rule.selectorText, css: rule.cssText.slice(0, 1200) });
+              }
+            }
+          };
+          for (const sheet of Array.from(document.styleSheets)) {
+            try { walk(sheet.cssRules, sheet.href || 'inline'); } catch (error) {
+              matches.push({ sheet: sheet.href || 'inline', inaccessible: error.name });
+            }
+          }
+          return matches.slice(0, 40);
+        })()
+      };
+    });
+    throw new Error(name + ': Income Tax submit button not visible; diagnostic=' + JSON.stringify(diagnostic) +
+      '; pageErrors=' + JSON.stringify(incomeTaxErrors) + '; original=' + error.message);
+  }
   const incomeTaxResult = await incomeTax.locator('#live-page-calculator tbody tr').filter({ hasText: 'Estimated tax including surcharge and cess' }).locator('td').innerText();
   assert.match(incomeTaxResult, /0(?:\\.00)?/, name + ': Income Tax zero-tax rebate boundary');
   assert.deepEqual(incomeTaxErrors, [], name + ': Income Tax JavaScript errors');
@@ -114,7 +169,41 @@ async function checkPage(browser, url, label, viewport) {
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   const response = await page.goto(new URL(url, origin).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
   assert.ok(response && response.ok(), label + ': HTTP response');
-  await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 20000 });
+  try {
+    await page.locator('header.fc-global-header').waitFor({ state: 'visible', timeout: 20000 });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => {
+      const node = document.querySelector('header.fc-global-header');
+      const chain = [];
+      for (let current = node; current && chain.length < 5; current = current.parentElement) {
+        const css = getComputedStyle(current);
+        const rect = current.getBoundingClientRect();
+        chain.push({
+          tag: current.tagName,
+          className: typeof current.className === 'string' ? current.className : '',
+          hidden: current.hidden,
+          inlineStyle: current.getAttribute('style') || '',
+          display: css.display,
+          visibility: css.visibility,
+          opacity: css.opacity,
+          width: Math.round(rect.width),
+          height: Math.round(rect.height)
+        });
+      }
+      return {
+        readyState: document.readyState,
+        bodyClass: document.body?.className || '',
+        headerExists: !!node,
+        headerOuterHTML: node?.outerHTML.slice(0, 1800) || '',
+        ancestorChain: chain,
+        stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.href),
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean)
+      };
+    });
+    throw new Error(label + ': shared Header not visible; diagnostic=' + JSON.stringify(diagnostic) +
+      '; pageErrors=' + JSON.stringify(errors) + '; consoleErrors=' + JSON.stringify(consoleErrors) +
+      '; original=' + error.message);
+  }
   try {
     await page.locator('footer.fc-global-footer').waitFor({ state: 'visible', timeout: 20000 });
   } catch (error) {
