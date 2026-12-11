@@ -21,10 +21,30 @@
       .then(function(j){ DATA=j; IDX=j.map(function(r){return norm(r.t+' '+r.d+' '+r.h+' '+r.u);}); cb(); })
       .catch(function(){ list.innerHTML='<li class="fc-ss-empty">Search is unavailable right now. <a href="/calculator/site-directory.html">Browse all calculators</a>.</li>'; list.hidden=false; });
   }
+  
+  function countryForUrl(url){
+    var p=String(url||'').split(/[?#]/)[0],rules={
+      IN:['/in/','/calculator/tax.html','/calculator/india-calculators.html','/calculator/indian-ca-tax-calculators.html','/calculators/gst-','/calculators/income-tax-','/calculators/hra-','/calculators/ppf-','/calculators/epf-','/calculators/nps-','/calculators/ctc-','/calculators/gratuity-','/calculators/professional-tax-','/calculators/tds-','/calculators/salary-breakup-'],
+      US:['/us/','/international/us-'],GB:['/uk/','/international/uk-'],AE:['/ae/','/international/uae-','/international/emirates-'],SA:['/sa/','/international/saudi-'],
+      AU:['/au/','/international/australia/'],CA:['/ca/','/international/canada/'],DE:['/international/germany/'],ES:['/international/spain/'],
+      BR:['/international/brazil/'],MX:['/international/mexico/'],ID:['/international/indonesia/'],BD:['/international/bangladesh/'],SG:['/international/singapore/'],CN:['/cn/']
+    };
+    for(var code in rules)if(rules[code].some(function(prefix){return p.indexOf(prefix)===0;}))return code;
+    return '';
+  }
+  function countryAllows(row){
+    var country='WORLD';try{country=localStorage.getItem('fc-preferred-country')||'WORLD';}catch(_){}
+    var local=countryForUrl(row.u);if(local)return local===country;
+    var words=['gst','ppf','hra','tds','epf','aadhaar','aadhar','pan card','indian tax','india tax','indian income tax','professional tax','nps contribution'];
+    var text=[row.t,row.d,row.h].join(' ').toLowerCase();
+    return country==='IN'||!words.some(function(term){return text.indexOf(term)>=0;});
+  }
+
   function render(q){
     var terms=expand(q); if(!terms.length){ list.hidden=true; list.innerHTML=''; live.textContent=''; return; }
     var scored=[];
     for(var i=0;i<IDX.length;i++){
+      if(!countryAllows(DATA[i]))continue;
       var s=IDX[i], sc=0, ok=true;
       for(var t=0;t<terms.length;t++){
         var w=terms[t]; if(w.length<2) continue;
