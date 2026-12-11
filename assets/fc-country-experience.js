@@ -158,6 +158,7 @@
     try { path = new URL(url, location.origin || 'https://friendlycalculator.in').pathname.toLowerCase(); }
     catch (_) { path = String(url || '').toLowerCase().split(/[?#]/)[0]; }
     var rules = [
+      ['CA', [/^\/ca\//, /^\/international\/canada(?:\/|[-/])/, /^\/calculators\/(?:canada-gst-hst|gst-qst-calculator-canada)/]],
       ['IN', [/^\/(?:in|india-tools)\//, /^\/international\/india(?:\/|[-/])/, /^\/calculator\/(?:india|indian|bhopal)-/, /^\/research\/india-/, /^\/news\/(?:india-|rbi-|upi-)/,
         /^\/calculators\/(?:deduction-optimizer-inr|crore-to-lakh|crypto-tax-india|ctc-salary|daan-deduction|epf-pf|fd-calculator|floating-loan-reset|gratuity|gst-|hra-|income-tax-calculator\.html|income-tax-advance-installment|insurance-surrender-value|land-record-circle|mutual-fund-overlap|nps-|number-to-words-indian|ppf-|india-property-tax|rd-|stamp-duty-registration|tax-harvesting|salary-breakup|tds-)/,
         /^\/blog\/(?:gst-|hra-|tds-|ppf-|epf-|new-vs-old-tax-regime|old-vs-new-tax-regime|income-tax-|india-)/]],
@@ -165,7 +166,6 @@
       ['GB', [/^\/uk\//, /^\/international\/uk(?:\/|[-/])/, /^\/calculators\/(?:capital-gains-tax-uk|national-insurance-calculator|uk-(?:coin-weight|stamp-duty))/, /^\/blog\/uk-/]],
       ['CN', [/^\/international\/china(?:\/|[-/])/, /^\/zh\/international\/china(?:\/|[-/])/]],
       ['AU', [/^\/au\//, /^\/international\/australia(?:\/|[-/])/, /^\/calculators\/(?:superannuation|income-tax-cuts-calculator-australia)/]],
-      ['CA', [/^\/ca\//, /^\/international\/canada(?:\/|[-/])/, /^\/calculators\/(?:canada-gst-hst|gst-qst-calculator-canada)/]],
       ['PK', [/^\/international\/pakistan(?:\/|[-/])/, /^\/calculators\/(?:gpa-calculator-pakistan|income-tax-calculator-pakistan)/]],
       ['PH', [/^\/international\/philippines(?:\/|[-/])/, /^\/calculators\/income-tax-philippines/]],
       ['AE', [/^\/ae\//, /^\/international\/(?:uae|united-arab-emirates)(?:\/|[-/])/]],
