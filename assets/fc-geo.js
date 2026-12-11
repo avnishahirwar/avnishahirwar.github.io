@@ -36,16 +36,17 @@
     var inSection=document.getElementById('top-20-calculators'),worldSection=document.getElementById('world-top-20-calculators');
     if(inSection)inSection.hidden=!india;if(worldSection)worldSection.hidden=india;
     var main=document.querySelector('.home-main');
-    if(!main||document.getElementById('fc-country-experience'))return;
+    if(!main)return;
+    var existing=document.getElementById('fc-country-experience');
     var hub=country&&hubs[country],name=hub?hub.name:(country||''),flag=hub?hub.flag:'🌍';
     var path=hub?hub.path:'/international/countries/';
     var heading=country?flag+' Calculators for '+name:'🌍 Choose your country';
     var body=country?'Your country preference is active. Country-specific tools are linked where a dedicated edition is available. General-purpose global calculators remain available separately.':'We could not confirm your country automatically. Choose a country from Country & format or browse the directory. Global calculators remain available.';
     var label=hub&&country!=='CN'?'Explore '+name+' calculators':'Browse countries and available tools';
-    var card=document.createElement('section');card.id='fc-country-experience';card.className='fc-country-experience';
+    var card=existing||document.createElement('section');card.id='fc-country-experience';card.className='fc-country-experience';
     card.setAttribute('aria-label','Country-specific calculator experience');
     card.innerHTML='<div><p class="fc-country-experience-eyebrow">YOUR REGIONAL EXPERIENCE</p><h2>'+heading+'</h2><p>'+body+'</p></div><p class="fc-country-experience-actions"><a href="'+path+'">'+label+' →</a><a href="/international/">Global calculators</a></p>';
-    main.insertBefore(card,inSection||main.firstChild);
+    if(!existing)main.insertBefore(card,inSection||main.firstChild);
   }
   function applyCountry(country){
     if(!supported(country))return false;
@@ -71,4 +72,7 @@
       .catch(fallback);
   }
   try{detect();}catch(_){fallback();}
+  try{window.addEventListener('fc:localechange',function(){
+    if(window.FCLocale&&typeof window.FCLocale.getCountry==='function')applyRegion(window.FCLocale.getCountry());
+  });}catch(_){}
 })();
