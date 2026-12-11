@@ -24,5 +24,5 @@ test('Salary Calculator renders stable header and result geometry before hydrati
   assert.match(salary, /\.salary-result-grid div\{min-height:84px/);
   assert.ok(salary.includes("form.addEventListener('input',calculate)"), 'input-driven recalculation must remain active');
   assert.ok(salary.includes('/assets/adsense-domain-gate.js?v=20261211'), 'AdSense must use the production-host gate');
-  assert.doesNotMatch(salary, /pagead\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/, 'direct AdSense loading must not run on preview hosts');
+  assert.ok(!salary.includes('pagead.googlesyndication.com/pagead/js/adsbygoogle.js'), 'direct AdSense loading must not run on preview hosts');
 });
