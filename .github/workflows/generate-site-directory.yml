@@ -22,6 +22,7 @@ on:
       - '!calculators/epf-calculator.html'
       - '!calculators/epf-pf-calculator.html'
       - '.github/workflows/generate-site-directory.yml'
+      - '!.github/workflows/generate-site-directory.yml'
   pull_request:
     branches: [main]
     paths:
