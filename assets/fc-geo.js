@@ -24,7 +24,7 @@
     } else {
       rules.push("[data-fc-country]{display:none!important}");
     }
-    style.textContent = rules.join("\\n");
+    style.textContent = rules.join("\n");
 
     if (!isIndia) {
       const world = document.getElementById("world-top-20-calculators");
