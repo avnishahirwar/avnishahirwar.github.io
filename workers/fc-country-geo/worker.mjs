@@ -51,7 +51,8 @@ export default {
     }
 
     const cf = request.cf || {};
-    const code = typeof cf.country === "string" && /^[A-Z]{2}$/.test(cf.country)
+    const code = typeof cf.country === "string" && /^[A-Z]{2}$/.test(cf.country) &&
+      cf.country !== "XX" && cf.country !== "T1"
       ? cf.country
       : null;
 
