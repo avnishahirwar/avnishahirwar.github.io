@@ -50,12 +50,12 @@ const rows = [
   {u:'https://friendlycalculator.in/international/us-income-tax-calculator.html',t:'US Federal Income Tax',d:'United States tax calculator',h:'US federal'},
   {u:'https://friendlycalculator.in/international/uk-income-tax-calculator.html',t:'UK Income Tax',d:'United Kingdom tax calculator',h:'UK tax'},
   {u:'https://friendlycalculator.in/international/china/',t:'China Calculators',d:'China tax CNY calculator tools',h:'China hub'},
-  {u:'https://friendlycalculator.in/calculators/percentage-calculator.html',t:'Percentage Calculator',d:'General worldwide calculator',h:'Worldwide'},
+  {u:'https://friendlycalculator.in/calculators/percentage-calculator.html',t:'Percentage Calculator',d:'General tax calculation tool for worldwide use',h:'Worldwide'},
   {u:'https://friendlycalculator.in/international/canada-income-tax-calculator.html',t:'Canada Income Tax',d:'Canada tax calculator',h:'Canada'}
 ];
 
 test('India site search hides foreign-country local pages but retains India and global tools', async () => {
-  const r = await runSearch('IN', 'calculator', rows);
+  const r = await runSearch('IN', 'tax', rows);
   assert.match(r.html, /GST Calculator India/);
   assert.match(r.html, /Percentage Calculator/);
   assert.doesNotMatch(r.html, /US Federal Income Tax|UK Income Tax|China Calculators|Canada Income Tax/);
@@ -68,7 +68,7 @@ test('China site search hides India and other countries local tax pages', async 
 });
 
 test('US site search hides India tax tools but keeps US and global results', async () => {
-  const r = await runSearch('US', 'calculator', rows);
+  const r = await runSearch('US', 'tax', rows);
   assert.match(r.html, /US Federal Income Tax/);
   assert.match(r.html, /Percentage Calculator/);
   assert.doesNotMatch(r.html, /GST Calculator India|UK Income Tax|China Calculators|Canada Income Tax/);
