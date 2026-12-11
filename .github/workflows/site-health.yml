@@ -56,6 +56,8 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
       - name: Validate GitHub Pages deploy-time fixes and homepage language links
         run: python3 tests/deploy-public-quality-fixes.test.py
+      - name: Validate country-aware experience
+        run: node --test tests/fc-country-experience.test.cjs
       - name: Validate duplicate-route consolidation
         run: node --test tests/duplicate-consolidation.test.cjs
       - name: Validate sitemap, metadata and local links
