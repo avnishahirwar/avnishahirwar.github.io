@@ -82,7 +82,7 @@ test("browser fallback checks a known regional time zone before language prefere
   const timezone = experience.indexOf('const zone = Intl.DateTimeFormat().resolvedOptions().timeZone');
   const language = experience.indexOf('const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase()');
   assert.ok(timezone > -1 && language > timezone);
-  assert.match(experience, /"Asia\\/Kolkata":"IN"/);
+  assert.ok(experience.includes('"Asia/Kolkata":"IN"'));
 });
 
 test("manual country choice is rechecked after the async lookup resolves", () => {
