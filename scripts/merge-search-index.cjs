@@ -20,7 +20,8 @@ const CONSOLIDATED_ALIASES = new Set([
   '/calculators/dana-giving-calculator.html',
   '/calculators/dasvandh-calculator.html',
   '/calculators/maaser-calculator.html',
-  '/calculators/tithe-calculator.html'
+  '/calculators/tithe-calculator.html',
+  '/calculators/epf-calculator.html'
 ]);
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'))

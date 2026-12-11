@@ -36,6 +36,9 @@ on:
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
       - '.github/workflows/generate-site-directory.yml'
+      - '!calculators/epf-calculator.html'
+      - '!calculators/epf-pf-calculator.html'
+      - '!.github/workflows/generate-site-directory.yml'
   workflow_dispatch:
 
 permissions:
