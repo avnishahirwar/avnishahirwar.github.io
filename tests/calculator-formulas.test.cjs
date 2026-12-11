@@ -1440,6 +1440,17 @@ test('EPF projection handles zero interest and EPS-ineligible members', () => {
   closeTo(values['Estimated EPF interest'], 0);
 });
 
+test('EPF projection rejects periods shorter than one modeled month', () => {
+  const defs = loadFormulaDefinitions();
+  const base = { wage:25000, epfCeiling:25000, epsCeiling:15000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0 };
+  const tooShort = defs['epf / pf calculator'].calc({ ...base, years:0.03125 });
+  assert.deepEqual(Array.from(tooShort), []);
+  const oneMonth = defs['epf / pf calculator'].calc({ ...base, years:1/12 });
+  const values = Object.fromEntries(oneMonth.map(([label,value])=>[label,value]));
+  assert.equal(values['Projection period (months)'], 1);
+  assert.ok(values['Projected EPF maturity balance'] > 0);
+});
+
 test('EPF projection rejects invalid wage inputs', () => {
   const defs = loadFormulaDefinitions();
   const result = defs['epf / pf calculator'].calc({ wage:0, epfCeiling:25000, epsCeiling:15000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0, years:20 });
