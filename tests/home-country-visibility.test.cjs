@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(require('node:path').join(__dirname, '../assets/fc-geo.js'), 'utf8');
-function boot(language, saved = '') {
+function boot(language, saved = '', options = {}) {
   const listeners = {};
   const elements = {};
   function element(tag) {
@@ -21,11 +21,31 @@ function boot(language, saved = '') {
   const context = {
     Intl, navigator: { language }, localStorage: storage,
     document: { readyState: 'complete', getElementById: id => elements[id], createElement: element },
-    window: { addEventListener(type, callback) { listeners[type] = callback; } }
+    window: { location: { hostname: options.hostname || 'localhost' }, fetch: options.fetch,
+      addEventListener(type, callback) { listeners[type] = callback; } }
   };
   vm.runInNewContext(source, context);
   return { elements, storage, listeners };
 }
+
+test('network location suggests a country without saving it', async () => {
+  const page = boot('en-US', '', { hostname: 'friendlycalculator.in', fetch: async () => ({ ok: true, text: async () => 'loc=IN\n' }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(page.elements['fc-local-tools'].children[0].textContent, 'Calculators for India');
+  assert.equal(page.storage.value, '');
+});
+
+test('saved country takes precedence over network location', async () => {
+  const page = boot('en-US', 'CN', { hostname: 'friendlycalculator.in', fetch: async () => ({ ok: true, text: async () => 'loc=IN\n' }) });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(page.elements['fc-local-tools'].children[0].textContent, 'Calculators for China');
+});
+
+test('unavailable network location falls back to browser region', async () => {
+  const page = boot('en-US', '', { hostname: 'friendlycalculator.in', fetch: async () => { throw new Error('unavailable'); } });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(page.elements['fc-local-tools'].children[0].textContent, 'Calculators for United States');
+});
 
 test('India preference shows India tools without the mixed worldwide section', () => {
   const { elements } = boot('en-US', 'IN');

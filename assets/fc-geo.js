@@ -11,12 +11,16 @@
     'TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
   var names = { IN: 'India', US: 'United States', GB: 'United Kingdom', CA: 'Canada', AU: 'Australia', AE: 'United Arab Emirates', SA: 'Saudi Arabia', BD: 'Bangladesh', BR: 'Brazil', ES: 'Spain', CN: 'China' };
   var selectedCountry = '';
+  var detectedCountry = '';
+  var manualSelection = false;
+  var localeCountry = window.FCLocale && window.FCLocale.getCountry ? window.FCLocale.getCountry() : '';
 
   function initialCountry() {
     try {
       var saved = localStorage.getItem(countryKey);
       if (/^[A-Z]{2}$/.test(saved || '')) return saved;
     } catch (_) {}
+    if (detectedCountry) return detectedCountry;
     try {
       var region = new Intl.Locale(navigator.language).region;
       if (region && /^[A-Z]{2}$/.test(region)) return region;
@@ -63,8 +67,8 @@
     panel.appendChild(heading);
     var description = document.createElement('p');
     description.textContent = selectedCountry
-      ? 'Country is suggested from your browser settings or your saved selection, not your physical location.'
-      : 'Choose your country to see relevant tools. Your browser did not provide a country.';
+      ? 'Country is suggested from your saved selection, approximate network location or browser settings. You can change it below.'
+      : 'Choose your country to see relevant tools.';
     panel.appendChild(description);
     var label = document.createElement('label');
     label.htmlFor = 'fc-home-country';
@@ -85,7 +89,12 @@
     select.value = selectedCountry;
     select.addEventListener('change', function () {
       if (!select.value) return;
-      if (window.FCLocale && window.FCLocale.setCountry && window.FCLocale.setCountry(select.value)) return;
+      manualSelection = true;
+      if (window.FCLocale && window.FCLocale.setCountry && window.FCLocale.setCountry(select.value)) {
+        selectedCountry = select.value;
+        render();
+        return;
+      }
       selectedCountry = select.value;
       try { localStorage.setItem(countryKey, selectedCountry); } catch (_) {}
       render();
@@ -108,13 +117,36 @@
   selectedCountry = initialCountry();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
+
+  // Cloudflare's same-origin diagnostic endpoint is optional and may be unavailable.
+  // Never persist the network-derived country or override an explicit choice.
+  if (window.location && /^(?:www\.)?friendlycalculator\.in$/.test(window.location.hostname) && typeof window.fetch === 'function') {
+    window.fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (response) { return response.ok ? response.text() : ''; })
+      .then(function (text) {
+        var match = text.match(/^loc=([A-Z]{2})\s*$/m);
+        if (!match || countries.indexOf(match[1]) === -1 || manualSelection) return;
+        try { if (localStorage.getItem(countryKey)) return; } catch (_) {}
+        detectedCountry = match[1];
+        selectedCountry = initialCountry();
+        render();
+      }).catch(function () {});
+  }
   window.addEventListener('fc:localechange', function () {
-    selectedCountry = initialCountry();
+    var current = window.FCLocale && window.FCLocale.getCountry ? window.FCLocale.getCountry() : '';
+    if (current && current !== localeCountry) {
+      manualSelection = true;
+      localeCountry = current;
+      selectedCountry = current;
+    } else {
+      selectedCountry = initialCountry();
+    }
     render();
   });
   window.addEventListener('storage', function (event) {
     if (event.key === countryKey) {
-      selectedCountry = /^[A-Z]{2}$/.test(event.newValue || '') ? event.newValue : initialCountry();
+      manualSelection = /^[A-Z]{2}$/.test(event.newValue || '');
+      selectedCountry = manualSelection ? event.newValue : initialCountry();
       render();
     }
   });
