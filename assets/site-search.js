@@ -49,6 +49,8 @@
     return '';
   }
   function countryAllows(url){
+    var policy=window.FCCountryExperience;
+    if(policy&&typeof policy.allowsUrl==='function') return policy.allowsUrl(url);
     var current=(document.documentElement&&document.documentElement.dataset&&document.documentElement.dataset.fcCountry||'').toUpperCase();
     var pageCountry=countryForUrl(url);
     return !current||!pageCountry||current===pageCountry;
