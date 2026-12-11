@@ -1431,6 +1431,13 @@ test('e^x calculator evaluates the natural exponential and validates floating-po
   assert.match(dom.get('result-status').textContent, /enter a real number/i);
 });
 
+test('EPF page documents the 2026 wage ceiling and interest assumptions', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/epf-pf-calculator.html'), 'utf8');
+  assert.match(html, /wage ceiling for mandatory EPFO coverage increased to ₹25,000 per month from 17 September 2026/);
+  assert.match(html, /8\.25%/);
+  assert.match(html, /separate 1\.16% EPS contribution/);
+});
+
 test('EPF calculator defaults to the 2026 EPS wage ceiling', () => {
   const defs = loadFormulaDefinitions();
   const epsField = defs['epf / pf calculator'].fields.find(([id]) => id === 'epsCeiling');
