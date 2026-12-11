@@ -152,6 +152,48 @@
     return;
   }
 
+
+  function countryForUrl(url) {
+    var path = '';
+    try { path = new URL(url, location.origin || 'https://friendlycalculator.in').pathname.toLowerCase(); }
+    catch (_) { path = String(url || '').toLowerCase().split(/[?#]/)[0]; }
+    var rules = [
+      ['IN', [/^\/(?:in|india-tools)\//, /^\/international\/india(?:\/|[-/])/, /^\/calculator\/(?:india|indian|bhopal)-/, /^\/research\/india-/, /^\/news\/(?:india-|rbi-|upi-)/, /^\/calculators\/(?:income-tax|salary|gst|ppf|epf|hra|tds|nps|gratuity|professional-tax|indian-)/, /^\/blog\/(?:gst-|hra-|tds-|ppf-|epf-|new-vs-old-tax-regime|old-vs-new-tax-regime|income-tax-|india-)/]],
+      ['US', [/^\/us\//, /^\/international\/us(?:\/|[-/])/, /^\/calculators\/(?:401k|us-)/, /^\/blog\/us-/]],
+      ['GB', [/^\/uk\//, /^\/international\/uk(?:\/|[-/])/, /^\/blog\/uk-/]],
+      ['CN', [/^\/international\/china(?:\/|[-/])/, /^\/zh\/international\/china(?:\/|[-/])/]],
+      ['AU', [/^\/au\//, /^\/international\/australia(?:\/|[-/])/, /^\/calculators\/(?:superannuation|australian-)/]],
+      ['CA', [/^\/ca\//, /^\/international\/canada(?:\/|[-/])/]],
+      ['AE', [/^\/ae\//, /^\/international\/(?:uae|united-arab-emirates)(?:\/|[-/])/]],
+      ['SA', [/^\/sa\//, /^\/international\/saudi(?:-arabia)?(?:\/|[-/])/]],
+      ['SG', [/^\/international\/singapore(?:\/|[-/])/]],
+      ['BD', [/^\/international\/bangladesh(?:\/|[-/])/]],
+      ['BR', [/^\/international\/brazil(?:\/|[-/])/]],
+      ['DE', [/^\/international\/germany(?:\/|[-/])/]],
+      ['ID', [/^\/international\/indonesia(?:\/|[-/])/]],
+      ['MX', [/^\/international\/mexico(?:\/|[-/])/]],
+      ['ES', [/^\/international\/spain(?:\/|[-/])/]]
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      for (var j = 0; j < rules[i][1].length; j++) {
+        if (rules[i][1][j].test(path)) return rules[i][0];
+      }
+    }
+    return '';
+  }
+
+  window.FCCountryExperience = Object.freeze({
+    getCountry: function () {
+      return (document.documentElement.dataset.fcCountry || '').toUpperCase();
+    },
+    countryForUrl: countryForUrl,
+    allowsUrl: function (url) {
+      var current = (document.documentElement.dataset.fcCountry || '').toUpperCase();
+      var pageCountry = countryForUrl(url);
+      return !current || !pageCountry || current === pageCountry;
+    }
+  });
+
   fetch(ENDPOINT, {
     method: "GET",
     mode: "cors",
