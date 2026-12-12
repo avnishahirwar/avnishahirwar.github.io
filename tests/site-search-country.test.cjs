@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(new URL('../assets/site-search.js', 'file://' + __filename), 'utf8');
+const searchIndex = JSON.parse(fs.readFileSync(new URL('../assets/site-search-index.json', 'file://' + __filename), 'utf8'));
 
 async function runSearch(country, query, rows) {
   const handlers = {};
@@ -101,4 +102,13 @@ test('country-specific Canada, Pakistan, Philippines, UK and US calculators are 
   for (const title of ['UK National Insurance','GST Calculator India','US RMD','Canada GST QST','Pakistan Income Tax','Philippines Income Tax']) assert.match(gb.html, new RegExp(title));
   const us = await runSearch('US', 'jurisdiction', rows);
   for (const title of ['US RMD','GST Calculator India','UK National Insurance','Canada GST QST','Pakistan Income Tax','Philippines Income Tax']) assert.match(us.html, new RegExp(title));
+});
+
+test('published China country hubs and the 195-market directory are indexed for site-wide search', () => {
+  const indexed = new Set(searchIndex.map(item => item.u));
+  for (const url of [
+    'https://friendlycalculator.in/international/china/',
+    'https://friendlycalculator.in/zh/international/china/',
+    'https://friendlycalculator.in/international/countries/index.html'
+  ]) assert.ok(indexed.has(url), url + ' must be searchable by every visitor');
 });
