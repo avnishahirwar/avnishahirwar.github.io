@@ -17,6 +17,10 @@ function htmlFiles(directory) {
   });
 }
 
+test('homepage category directory link meets the minimum touch target height', () => {
+  assert.match(homepage, /\.home-category-directory-link\{[^}]*display:inline-flex[^}]*min-height:24px/);
+});
+
 test('homepage keeps the primary calculator intent ahead of business integrations', () => {
   assert.doesNotMatch(homepage, /fc-workflows-title|home-partnership-cta/);
   assert.doesNotMatch(homepage, /href="\/calculator\/api\.html"/);
