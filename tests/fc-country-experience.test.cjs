@@ -118,24 +118,25 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.ok(privacy.includes("does not read or store the visitor’s raw IP address"));
 });
 
-test("regional content markers are scoped across shared pages", () => {
-  assert.ok(experience.includes('[data-region="in"]'));
-  assert.match(experience, /fc-india-only/);
-  assert.match(experience, /data-fc-country/);
+test("country detection never hides public country-specific or global content", () => {
+  assert.doesNotMatch(experience, /fc-country-content-scope|display:none/);
+  assert.doesNotMatch(geo, /display:none/);
+  assert.match(experience, /allowsUrl: function \(\) \{ return true; \}/);
 });
 
-test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
+test("unknown locations preserve global content without selecting a false country", () => {
   assert.match(experience, /announce\(null, "global-fallback"\)/);
-  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
+  assert.doesNotMatch(geo, /display:none/);
   assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
 });
 
-test("homepage shows India and US recommendations only in the matching country edition", () => {
+test("homepage retains India and worldwide recommendations for every visitor", () => {
   assert.match(homepage, /id="top-20-calculators"/);
   assert.match(homepage, /id="world-top-20-calculators"/);
   assert.match(homepage, /<article data-fc-country="US"><h3><a href="\/calculators\/401k-calculator\.html">US 401\(k\) Growth Calculator/);
   assert.match(homepage, /<section class="home-learning" data-fc-country="IN" aria-labelledby="home-learning-title">/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculator\/tax\.html"/);
+  assert.doesNotMatch(geo, /display:none/);
 });
 
 test("China has English and Simplified Chinese country hubs linked from matching country directories", () => {
@@ -180,8 +181,9 @@ test("manual and detected country codes persist independently of available curre
   assert.match(experience, /if \(countrySelect\) countrySelect\.value = validCode/);
   assert.match(experience, /if \(window\.FCLocale\?\.setCountry\) window\.FCLocale\.setCountry\(code\)/);
 });
-test("homepage search and popular shortcuts apply country-specific filtering", () => {
+test("homepage search and popular shortcuts keep every country link accessible", () => {
   assert.match(homepage, /window\.FCCountryExperience\.allowsUrl\(item\.url\)/);
+  assert.match(experience, /allowsUrl: function \(\) \{ return true; \}/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/gst-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/salary-calculator\.html"/);
@@ -190,8 +192,8 @@ test("country policy is available even when a saved manual preference short-circ
   assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));
   assert.match(experience, /function activeCountry\(\)/);
   assert.match(experience, /return countryForUrl\(location\.pathname\)/);
-  assert.match(experience, /function tagCountryLinks\(\)/);
-  assert.match(experience, /data-fc-country-auto/);
+  assert.match(experience, /allowsUrl: function \(\) \{ return true; \}/);
+  assert.doesNotMatch(experience, /tagCountryLinks|data-fc-country-auto/);
 });
 
 test("India tax collection and individual local calculators are classified by jurisdiction", () => {
@@ -209,10 +211,8 @@ test("India tax collection is clearly labelled and country-scoped as an India ed
   assert.match(experience, /\/calculator\/indian-ca-tax-calculators\.html/);
 });
 
-test("mixed finance directory tags country-specific links without hiding global calculators", () => {
-  assert.match(experience, /function tagCountryLinks\(\)/);
-  assert.match(experience, /link\.setAttribute\("data-fc-country", inferred\)/);
-  assert.match(experience, /data-fc-country\]:not\(\[data-fc-country-auto\]\):not\(\[data-fc-country=/);
+test("mixed finance directory keeps country-specific and global links accessible", () => {
+  assert.match(experience, /allowsUrl: function \(\) \{ return true; \}/);
   assert.match(financeDirectory, /href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(financeDirectory, /href="\/international\/uk-student-loan-calculator\.html"/);
   assert.match(financeDirectory, /href="\/calculators\/percentage-calculator\.html"|Percentage Calculator/);
