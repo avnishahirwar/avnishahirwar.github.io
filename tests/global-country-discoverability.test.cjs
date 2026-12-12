@@ -28,8 +28,8 @@ test('country tagging never hides public links or country sections', () => {
   assert.ok(country.includes('data-fc-country-auto'));
   assert.doesNotMatch(country, /fc-country-content-scope|display:none!important/);
   assert.doesNotMatch(geo, /display:none!important/);
-  assert.match(country, /allowsUrl: function \\(\\)\\s*\\{[\\s\\S]*?return true;/);
-  assert.match(search, /function countryAllows\\(\\)\\s*\\{[\\s\\S]*?return true;/);
+  assert.match(country, /allowsUrl: function \(\)\s*\{[\s\S]*?return true;/);
+  assert.match(search, /function countryAllows\(\)\s*\{[\s\S]*?return true;/);
 });
 test('worldwide search indexes 195 country names and normalizes accents', () => {
   assert.ok(search.includes("normalize('NFD')"));
