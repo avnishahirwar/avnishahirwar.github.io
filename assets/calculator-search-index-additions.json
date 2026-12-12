@@ -6711,5 +6711,47 @@
     "category": "Everyday Life",
     "keywords": "youtube thumbnail size checker calculator",
     "description": "Free youtube thumbnail size checker calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "BCE to CE Year Difference Calculator",
+    "url": "/calculators/bce-ce-year-difference-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "BCE CE year difference calculator historical chronology no year zero years between BCE and CE",
+    "description": "Calculate the years between BCE and CE dates while accounting for the absence of year zero."
+  },
+  {
+    "name": "Hijri to Gregorian Converter (Tabular Islamic Calendar)",
+    "url": "/calculators/hijri-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Hijri Gregorian converter Islamic calendar tabular arithmetic date conversion civil epoch 30 year leap cycle",
+    "description": "Convert dates between the Gregorian calendar and the tabular Hijri Islamic calendar using its stated civil epoch and leap-cycle method."
+  },
+  {
+    "name": "Kali Yuga Year Calculator",
+    "url": "/calculators/kali-yuga-year-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Kali Yuga year calculator Gregorian year Hindu panchang traditional Kali era",
+    "description": "Convert a Gregorian year to the traditional Kali Yuga year count using the stated historical epoch."
+  },
+  {
+    "name": "Shaka Samvat to Gregorian Converter (Indian National Calendar)",
+    "url": "/calculators/shaka-samvat-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Shaka Samvat Saka Samvat Gregorian converter Indian national calendar date conversion Chaitra",
+    "description": "Convert dates between the Indian national Saka calendar and Gregorian calendar using the stated month-start rules."
+  },
+  {
+    "name": "Vikram Samvat to Gregorian Converter",
+    "url": "/calculators/vikram-samvat-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Vikram Samvat Gregorian converter Hindu calendar year conversion Vikram era",
+    "description": "Convert years between Vikram Samvat and the Gregorian calendar using the stated seasonal year offset."
+  },
+  {
+    "name": "Years Since a Historical Event Calculator",
+    "url": "/calculators/years-since-historical-event-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "years since historical event calculator elapsed years months days historical dates India world history",
+    "description": "Count the years, months and days elapsed since selected historical events using the event date and current date."
   }
 ]
