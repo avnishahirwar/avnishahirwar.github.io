@@ -7,6 +7,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const workerSource = fs.readFileSync(path.join(root, "workers/fc-country-geo/worker.js"), "utf8");
 const experience = fs.readFileSync(path.join(root, "assets/fc-country-experience.js"), "utf8");
+const siteSearch = fs.readFileSync(path.join(root, "assets/site-search.js"), "utf8");
 const geo = fs.readFileSync(path.join(root, "assets/fc-geo.js"), "utf8");
 const locale = fs.readFileSync(path.join(root, "assets/global-locale.js"), "utf8");
 const homepage = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -116,6 +117,11 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.match(privacy, /page’s memory/);
   assert.match(privacy, /not written to browser storage, Friendly Calculator databases or visitor analytics/);
   assert.ok(privacy.includes("does not read or store the visitor’s raw IP address"));
+});
+
+test("site-wide search never filters pages by the visitor's country", () => {
+  assert.match(siteSearch, /function countryAllows\(\)\{ return true; \}/);
+  assert.doesNotMatch(siteSearch, /return !current\|\|!pageCountry\|\|current===pageCountry/);
 });
 
 test("country detection never hides public country-specific or global content", () => {
