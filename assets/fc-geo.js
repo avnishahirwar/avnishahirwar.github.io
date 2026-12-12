@@ -9,19 +9,13 @@
     const isIndia = code === "IN";
     document.documentElement.classList.toggle("fc-in", isIndia);
     document.documentElement.classList.toggle("fc-intl", !isIndia);
-    // Both curated Top 20 collections stay visible to visitors worldwide.
-    const rules = [
+    // Both Top 20 collections and every public country section remain visible worldwide.
+    style.textContent = [
       "#top-20-calculators{display:block!important}",
       "#world-top-20-calculators{display:block!important}"
-    ];
-    // Hide only manually scoped regional content, never auto-tagged public links.
-    if (isKnown) {
-      rules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + code + '"]){display:none!important}');
-    } else {
-      rules.push("[data-fc-country]:not([data-fc-country-auto]){display:none!important}");
-    }
-    style.textContent = rules.join("\n");
+    ].join("\\n");
   }
+
   window.addEventListener("fc:country-detected", (event) => applyCountry(event.detail && event.detail.countryCode));
   document.addEventListener("DOMContentLoaded", () => {
     applyCountry(document.documentElement.dataset.fcCountry || "");
