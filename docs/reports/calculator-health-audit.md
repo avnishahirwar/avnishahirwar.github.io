@@ -1,6 +1,6 @@
 # Calculator health audit
 
-Generated 2026-12-12T01:39:56.945Z. Pages checked: **4206**. Runtime keys detected: **138**.
+Generated 2026-12-12T02:07:45.640Z. Pages checked: **4206**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 

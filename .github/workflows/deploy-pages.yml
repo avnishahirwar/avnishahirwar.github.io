@@ -38,8 +38,10 @@ jobs:
           for P in $INTERNAL_PATHS; do rm -rf "_site/$P"; done
           for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
           touch _site/.nojekyll
-          # Owner decision: show all public pages to Google (keep noindex,nofollow on private pages).
-          find _site -name '*.html' -print0 | xargs -0 -r sed -i -E 's/<meta name="robots" content="noindex,follow([^"]*)"[^>]*>/<meta name="robots" content="index,follow\1">/'
+          # Preserve each page's source robots policy. Noindex is intentional for
+          # untranslated locale copies, thin/redirect aliases, utility endpoints,
+          # and private pages; changing it at deploy time reopens those URLs to
+          # search engines and can also re-enable ineligible ad surfaces.
           [ -f _site/CNAME ] || echo "friendlycalculator.in" > _site/CNAME
           SIZE=$(du -sm _site | cut -f1)
           FILES=$(find _site -type f | wc -l)

@@ -78,14 +78,14 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
- <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="es" href="https://friendlycalculator.in/es/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="fr" href="https://friendlycalculator.in/fr/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="pt" href="https://friendlycalculator.in/pt/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="ar" href="https://friendlycalculator.in/ar/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="id" href="https://friendlycalculator.in/id/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="bn" href="https://friendlycalculator.in/bn/calculators/option-greeks-calculator.html">
-<link rel="alternate" hreflang="ta" href="https://friendlycalculator.in/ta/calculators/option-greeks-calculator.html">
+ <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
 </head><body>
 <main class="wrap">
 <nav class="foot"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Option Greeks Calculator</nav>
@@ -213,7 +213,7 @@ days=parseFloat($('gDays').value),r=parseFloat($('gRate').value)/100,type=$('gTy
   how.innerHTML='<strong>How was this calculation performed?</strong><ol>'+
     '<li>Inputs: S = '+S+', K = '+K+', σ = '+$('gVol').value+'%, days = '+days+', r = '+$('gRate').value+'%, type = '+type+'.</li>'+
     '<li>Time to expiry T = '+days+' ÷ 365 = '+fmt(T,6)+' years.</li>'+
-    '<li>d₁ 
+    '<li>d₁
 = [ln('+S+'/'+K+') + ('+fmt(r,4)+' + '+fmt(vol*vol/2,6)+') × '+fmt(T,4)+'] ÷ ('+fmt(vol,4)+' × √'+fmt(T,4)+') = '+fmt(d1,4)+'.</li>'+
     '<li>d₂ = d₁ − σ√T = '+fmt(d2,4)+'.</li>'+
     '<li>N(d₁) = '+fmt(N(d1),4)+', N(d₂) = '+fmt(N(d2),4)+'.</li>'+
