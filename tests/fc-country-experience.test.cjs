@@ -194,8 +194,11 @@ test("country-aware homepage styling hides only manually scoped content, never a
   assert.doesNotMatch(geo, /\[data-fc-country\]\{display:none!important\}/);
 });
 
-test("the public country directory lists 195 markets and provides a country-preselected worldwide calculator", () => {
-  assert.equal((countries.match(/<li class="country"/g) || []).length, 195);
+test("the public country directory lists 195 unique, globally visible markets with a preselected worldwide calculator", () => {
+  const rows = [...countries.matchAll(/<li class="country" data-name="([^"]+)"([^>]*)>/g)];
+  assert.equal(rows.length, 195);
+  assert.equal(new Set(rows.map(row => row[1])).size, 195, "country directory entries must be unique");
+  assert.ok(rows.every(row => !/\\bdata-fc-country=/.test(row[2])), "country rows must not be hidden by regional content scoping");
   assert.equal((countries.match(/class="mortgage-link" href="\/international\/global-mortgage-calculator\.html#country=/g) || []).length, 195);
 });
 test("country policy is available even when a saved manual preference short-circuits IP lookup", () => {
