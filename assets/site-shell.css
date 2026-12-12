@@ -259,3 +259,8 @@ html,body{display:block!important;visibility:visible!important;opacity:1!importa
 .fc-share-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 1rem;font-size:.9rem}
 .fc-share-link{display:inline-block;padding:.25rem .7rem;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.85}
 .fc-share-link:hover{opacity:1}
+
+/* Google Funding Choices consent dialog: keep text controls readable on mobile and desktop. */
+.fc-dialog-content .fc-faq-header{background-color:#f1f3f4!important;color:#202124!important}
+.fc-dialog-content .fc-faq-label{background-color:#f1f3f4!important;color:#202124!important}
+.fc-dialog-content .fc-vendors-list-dialog{background-color:#f1f3f4!important;color:#202124!important}

@@ -2378,9 +2378,9 @@ test('homepage critical CSS keeps the shared regional Header readable before def
 test('visible brand text is included in accessible names and homepage feature icons meet contrast', () => {
   const shell = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
   const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR® Free Online Calculators for India and Worldwide."'));
-  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations. Friendly Calculator home"'));
-  assert.ok(homepage.includes('aria-label="FRIENDLY CALCULATOR Home"'));
+  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR"'));
+  assert.ok(shell.includes('aria-label="FRIENDLY CALCULATOR Free tools. Clear calculations."'));
+  assert.ok(homepage.includes('aria-label="Friendly Calculator"'));
   assert.ok(homepage.includes('.fc-feature-icon{color:#80632f}'));
   assert.ok(!homepage.includes('.fc-feature-icon{color:#caa347}'));
 });

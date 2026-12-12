@@ -17,6 +17,20 @@ function htmlFiles(directory) {
   });
 }
 
+test('homepage category directory link meets the minimum touch target height', () => {
+  assert.match(homepage, /\.home-category-directory-link\{[^}]*display:inline-flex[^}]*min-height:24px/);
+});
+
+test('homepage brand accessible name matches its visible brand text', () => {
+  assert.match(homepage, /class="fc-global-brand"[^>]*aria-label="Friendly Calculator"/);
+});
+
+test('Google consent dialog controls keep readable foreground and light backgrounds', () => {
+  const shellCss = fs.readFileSync(path.join(root, 'assets', 'site-shell.css'), 'utf8');
+  assert.match(shellCss, /\.fc-dialog-content \.fc-faq-header\{[^}]*background-color:#f1f3f4!important[^}]*color:#202124!important/);
+  assert.match(shellCss, /\.fc-dialog-content \.fc-vendors-list-dialog\{[^}]*background-color:#f1f3f4!important[^}]*color:#202124!important/);
+});
+
 test('homepage keeps the primary calculator intent ahead of business integrations', () => {
   assert.doesNotMatch(homepage, /fc-workflows-title|home-partnership-cta/);
   assert.doesNotMatch(homepage, /href="\/calculator\/api\.html"/);
