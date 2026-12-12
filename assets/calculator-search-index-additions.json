@@ -329,6 +329,13 @@
     "description": "Calculate measured battery storage round-trip efficiency from charged and discharged energy on a consistent measurement boundary."
   },
   {
+    "name": "BCE to CE Year Difference Calculator",
+    "url": "/calculators/bce-ce-year-difference-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "BCE CE year difference calculator Gregorian calendar no year zero historical year conversion",
+    "description": "Calculate the number of years between any BCE and CE years. The Gregorian timeline has no year zero, so 1 BCE is followed directly by 1 CE."
+  },
+  {
     "name": "Bedsheet Size Calculator",
     "url": "/calculators/bedsheet-size-calculator.html",
     "category": "Everyday Life",
@@ -2646,6 +2653,13 @@
     "description": "Check how your investable assets compare with the common US$1 million high-net-worth, US$5 million very-high-net-worth and US$30 million ultra-high-net-worth thresholds."
   },
   {
+    "name": "Hijri to Gregorian Converter",
+    "url": "/calculators/hijri-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Hijri Gregorian converter Islamic calendar tabular arithmetic civil epoch date conversion 30 year leap cycle",
+    "description": "Convert dates between the Gregorian calendar and the tabular (arithmetic) Hijri Islamic calendar, using the civil epoch of 16 July 622 CE and the standard 30-year leap cycle."
+  },
+  {
     "name": "Hiking Trail Time Calculator",
     "url": "/calculators/hiking-trail-time.html",
     "category": "Travel",
@@ -3099,6 +3113,13 @@
     "category": "Everyday Life",
     "keywords": "kaleidoscope mirror length calculator",
     "description": "Free Kaleidoscope Mirror Length with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Kali Yuga Year Calculator",
+    "url": "/calculators/kali-yuga-year-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Kali Yuga year calculator Gregorian year traditional Hindu era panchang astronomical tradition",
+    "description": "Convert a Gregorian year to the traditional Kali era year count used in Hindu panchangs and astronomical tradition."
   },
   {
     "name": "Karah Prasad Ratio Calculator",
@@ -5999,6 +6020,13 @@
     "description": "Shaka Samvat to Gregorian Converter with visible assumptions, method, example and history."
   },
   {
+    "name": "Shaka Samvat to Gregorian Converter",
+    "url": "/calculators/shaka-samvat-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Shaka Samvat Saka Samvat Gregorian converter Indian national calendar date conversion Chaitra",
+    "description": "Convert dates between the Indian national calendar (Saka Samvat) and the Gregorian calendar, month by month, using the official fixed month starts."
+  },
+  {
     "name": "Share Buyback Impact Calculator",
     "url": "/calculators/share-buyback-impact-calculator.html",
     "category": "Finance",
@@ -6524,6 +6552,13 @@
     "description": "Vikram Samvat to Gregorian Converter with visible assumptions, method, example and history."
   },
   {
+    "name": "Vikram Samvat to Gregorian Converter",
+    "url": "/calculators/vikram-samvat-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Vikram Samvat Gregorian converter Hindu calendar year date conversion Indian traditional calendar",
+    "description": "Convert years between Vikram Samvat and the Gregorian calendar, accounting for the lunar new year and the calendar's approximate 56- or 57-year offset."
+  },
+  {
     "name": "VO2max Cooper Calculator",
     "url": "/calculators/vo2max-cooper-calculator.html",
     "category": "Sports",
@@ -6676,6 +6711,13 @@
     "category": "Everyday Life",
     "keywords": "yarn length calculator",
     "description": "Free yarn length calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Years Since a Historical Event Calculator",
+    "url": "/calculators/years-since-historical-event-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "years since historical event calculator elapsed years months days Indian world history date duration",
+    "description": "Count the years, months and days elapsed since key events of Indian and world history."
   },
   {
     "name": "Yeast Water Temperature Calculator",
