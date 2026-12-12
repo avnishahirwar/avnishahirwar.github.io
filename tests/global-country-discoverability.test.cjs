@@ -1,0 +1,45 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const geo = fs.readFileSync(path.join(root, 'assets/fc-geo.js'), 'utf8');
+const country = fs.readFileSync(path.join(root, 'assets/fc-country-experience.js'), 'utf8');
+const search = fs.readFileSync(path.join(root, 'assets/site-search.js'), 'utf8');
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/site-search-index.json'), 'utf8'));
+
+test('India and World Top 20 remain visible for visitors in every country', () => {
+  assert.ok(geo.includes('#top-20-calculators{display:block!important}'));
+  assert.ok(geo.includes('#world-top-20-calculators{display:block!important}'));
+  assert.ok(!geo.includes('#top-20-calculators{display:none!important}'));
+  assert.ok(!geo.includes('#world-top-20-calculators{display:none!important}'));
+});
+
+test('automatic public navigation links are not hidden by country preference', () => {
+  assert.ok(geo.includes('data-fc-country-auto'));
+  assert.match(country, /allowsUrl: function \(\)\s*\{[\s\S]*?return true;/);
+  assert.match(search, /function countryAllows\(\)\s*\{[\s\S]*?return true;/);
+});
+
+test('worldwide search indexes 195 country names and normalizes accents', () => {
+  assert.ok(search.includes("normalize('NFD')"));
+  assert.ok(search.includes("(r.k||'')"));
+  const directory = index.find(item => item.u === 'https://friendlycalculator.in/international/countries/');
+  assert.ok(directory && directory.k);
+  for (const name of ['Afghanistan','India','Pakistan','China','United States','United Kingdom','Côte d\'Ivoire','Cote d\'Ivoire','Zimbabwe']) {
+    assert.ok(directory.k.toLowerCase().includes(name.toLowerCase()), 'Missing searchable country: ' + name);
+  }
+});
+
+test('country directory has one canonical search route and both China hubs are discoverable', () => {
+  const urls = index.map(item => item.u);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(urls.includes('https://friendlycalculator.in/international/china/'));
+  assert.ok(urls.includes('https://friendlycalculator.in/zh/international/china/'));
+  assert.ok(!urls.includes('https://friendlycalculator.in/international/countries/index.html'));
+});
+
+test('country geo script is deferred to avoid blocking first render', () => {
+  assert.ok(home.includes('<script src="/assets/fc-geo.js?v=3" defer>'));
+});
