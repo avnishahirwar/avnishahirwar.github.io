@@ -29274,5 +29274,47 @@
     "category": "Religious & Community",
     "keywords": "youth group camp registration and bus cost calculator",
     "description": "Estimate camp and transport cost per participant from registration, bus and leader assumptions."
+  },
+  {
+    "name": "BCE CE Year Difference Calculator",
+    "url": "/calculators/bce-ce-year-difference-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "bce ce year difference calculator historical year difference no year zero",
+    "description": "Calculate the number of years between BCE and CE years, accounting for the absence of year zero."
+  },
+  {
+    "name": "Hijri Gregorian Converter",
+    "url": "/calculators/hijri-gregorian-converter.html",
+    "category": "Everyday Life",
+    "keywords": "hijri gregorian converter islamic calendar date conversion",
+    "description": "Convert dates between the Gregorian calendar and the tabular Hijri Islamic calendar."
+  },
+  {
+    "name": "Kali Yuga Year Calculator",
+    "url": "/calculators/kali-yuga-year-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "kali yuga year calculator hindu era",
+    "description": "Convert a Gregorian year to the traditional Kali Yuga era year count."
+  },
+  {
+    "name": "Shaka Samvat Gregorian Converter",
+    "url": "/calculators/shaka-samvat-gregorian-converter.html",
+    "category": "Everyday Life",
+    "keywords": "shaka samvat gregorian converter saka calendar",
+    "description": "Convert dates between the Indian national Saka calendar and the Gregorian calendar."
+  },
+  {
+    "name": "Vikram Samvat Gregorian Converter",
+    "url": "/calculators/vikram-samvat-gregorian-converter.html",
+    "category": "Everyday Life",
+    "keywords": "vikram samvat gregorian converter vikram era",
+    "description": "Convert years between Vikram Samvat and the Gregorian calendar."
+  },
+  {
+    "name": "Years Since Historical Event Calculator",
+    "url": "/calculators/years-since-historical-event-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "years since historical event calculator elapsed time history",
+    "description": "Count the time elapsed since selected historical events."
   }
 ]
