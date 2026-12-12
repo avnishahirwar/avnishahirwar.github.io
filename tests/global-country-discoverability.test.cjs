@@ -7,7 +7,14 @@ const geo = fs.readFileSync(path.join(root, 'assets/fc-geo.js'), 'utf8');
 const country = fs.readFileSync(path.join(root, 'assets/fc-country-experience.js'), 'utf8');
 const search = fs.readFileSync(path.join(root, 'assets/site-search.js'), 'utf8');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const physics = fs.readFileSync(path.join(root, 'calculator/physics-calculators.html'), 'utf8');
 const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/site-search-index.json'), 'utf8'));
+
+test('World Top 20 appears first in homepage source', () => {
+  const worldPosition = home.indexOf('id="world-top-20-calculators"');
+  const indiaPosition = home.indexOf('id="top-20-calculators"');
+  assert.ok(worldPosition >= 0 && indiaPosition >= 0 && worldPosition < indiaPosition);
+});
 
 test('India and World Top 20 remain visible for visitors in every country', () => {
   assert.ok(geo.includes('#top-20-calculators{display:block!important}'));
@@ -42,4 +49,8 @@ test('country directory has one canonical search route and both China hubs are d
 
 test('country geo script is deferred to avoid blocking first render', () => {
   assert.ok(home.includes('<script src="/assets/fc-geo.js?v=3" defer>'));
+});
+
+test('Physics directory retains the consent manager loader', () => {
+  assert.match(physics, /<script src="\\/assets\\/fc-cmp\\.js\\?v=20261208-cmp-v1" defer><\\/script>/);
 });
