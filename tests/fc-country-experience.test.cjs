@@ -212,7 +212,7 @@ test("India tax collection is clearly labelled and country-scoped as an India ed
 test("mixed finance directory tags country-specific links without hiding global calculators", () => {
   assert.match(experience, /function tagCountryLinks\(\)/);
   assert.match(experience, /link\.setAttribute\("data-fc-country", inferred\)/);
-  assert.match(experience, /data-fc-country\]:not\(\[data-fc-country-auto\]\):not\(\[data-fc-country=/);
+  assert.match(experience, /body \[data-fc-country\]:not\(\[data-fc-country-auto\]\):not\(\[data-fc-country=/);
   assert.match(financeDirectory, /href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(financeDirectory, /href="\/international\/uk-student-loan-calculator\.html"/);
   assert.match(financeDirectory, /href="\/calculators\/percentage-calculator\.html"|Percentage Calculator/);

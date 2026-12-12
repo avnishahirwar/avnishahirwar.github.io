@@ -28,7 +28,8 @@
           "#top-20-calculators{display:none!important}",
           "#world-top-20-calculators{display:block!important}"
         ];
-    rules.push('[data-fc-country]:not([data-fc-country="' + code + '"]){display:none!important}');
+    // Never match <html>/<body> (they carry data-fc-country as state) and never hide auto-tagged navigation links.
+    rules.push('body [data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + code + '"]){display:none!important}');
     style.textContent = rules.join("\n");
 
     if (!isIndia) {

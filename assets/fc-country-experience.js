@@ -73,7 +73,7 @@
     if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
     // Only hand-tagged homepage recommendation blocks are swapped by country.
     // Auto-tagged navigation links stay visible: every visitor may open every public page.
-    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
+    if (scopeCountry) scopeRules.push('body [data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
     contentScope.textContent = scopeRules.join("\n");
     renderBanner();
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
