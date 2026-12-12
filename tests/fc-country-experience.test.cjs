@@ -239,3 +239,7 @@ test("country-only geolocation never returns or persists city, region, network o
   assert.match(workerSource, /countryCode/);
   assert.doesNotMatch(experience, /localStorage\.setItem\([^\n]*(?:city|region|asn|continent)/i);
 });
+
+test("homepage loads the country presentation script without blocking HTML parsing", () => {
+  assert.match(homepage, /<script src="\\/assets\\/fc-geo\\.js\\?v=2" defer><\\/script>/);
+});
