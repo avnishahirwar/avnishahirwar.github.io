@@ -189,9 +189,25 @@ test("homepage search and popular shortcuts apply country-specific filtering", (
 test("country policy is available even when a saved manual preference short-circuits IP lookup", () => {
   assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));
   assert.match(experience, /function activeCountry\(\)/);
-  assert.match(experience, /return countryForUrl\(location\.pathname\)/);
+  assert.match(experience, /return \(document\.documentElement\.dataset\.fcCountry \|\| ""\)\.toUpperCase\(\) \|\|\s*countryForUrl\(location\.pathname\)/);
   assert.match(experience, /function tagCountryLinks\(\)/);
   assert.match(experience, /data-fc-country-auto/);
+});
+
+test("selected visitor country overrides a different country encoded by the current page URL", () => {
+  const activeCountryFunction = experience.match(/function activeCountry\(\) \{[\s\S]*?\n  \}/);
+  assert.ok(activeCountryFunction, "activeCountry implementation is present");
+  const evaluate = (selectedCountry, pathname) => vm.runInNewContext(
+    "(" + activeCountryFunction[0] + ")()",
+    {
+      document: { documentElement: { dataset: selectedCountry ? { fcCountry: selectedCountry } : {} } },
+      location: { pathname },
+      countryForUrl: route => route === "/in/" ? "IN" : ""
+    }
+  );
+  assert.equal(evaluate("US", "/in/"), "US", "manual/detected US selection must survive an India calculator route");
+  assert.equal(evaluate("CN", "/in/"), "CN", "manual/detected China selection must survive an India calculator route");
+  assert.equal(evaluate("", "/in/"), "IN", "URL classification remains the fallback without a selected market");
 });
 
 test("India tax collection and individual local calculators are classified by jurisdiction", () => {

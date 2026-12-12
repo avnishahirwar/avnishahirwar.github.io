@@ -155,8 +155,10 @@
   }
 
   function activeCountry() {
-    return countryForUrl(location.pathname) ||
-      (document.documentElement.dataset.fcCountry || "").toUpperCase();
+    // The visitor's detected or manually selected market takes priority over
+    // the URL. Route classification is only a fallback when no market is known.
+    return (document.documentElement.dataset.fcCountry || "").toUpperCase() ||
+      countryForUrl(location.pathname);
   }
 
   function tagCountryLinks() {
