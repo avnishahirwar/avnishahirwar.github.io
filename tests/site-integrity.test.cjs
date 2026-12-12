@@ -2588,19 +2588,24 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary pages load GTM through canonical production-host gates', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
+  const homepageShell = fs.readFileSync(path.join(root, 'assets/homepage-shell.js'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+
+  assert.match(homepage, /assets\/homepage-shell\.js/, 'homepage must use its dedicated shell');
+  assert.match(salary, /assets\/site-shell\.js/, 'salary calculator must use the shared shell');
+  assert.match(homepageShell, /const fcAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]\.includes\(String\(location\.hostname\|\|''\)\.toLowerCase\(\)\)/,
+    'homepage GTM must be gated to the canonical production hostnames');
+  assert.match(homepageShell, /gtm\.js\?id=GTM-MGJQH4DB/,
+    'homepage analytics must use the existing GTM container');
+  assert.match(shell, /isProductionAnalyticsHost=\["friendlycalculator\.in","www\.friendlycalculator\.in"\]\.includes\(location\.hostname\.toLowerCase\(\)\)/,
+    'shared-shell GTM must be gated to the canonical production hostnames');
+  assert.match(shell, /gtm\.js\?id=GTM-MGJQH4DB/,
+    'calculator analytics must use the existing GTM container');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-/,
+      name + ' must not bypass the shared, hostname-gated GTM loader with a direct GA4 script');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
 });
