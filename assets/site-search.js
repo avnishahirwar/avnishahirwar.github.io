@@ -46,13 +46,8 @@
     }
     return '';
   }
-  function countryAllows(url){
-    var policy=window.FCCountryExperience;
-    if(policy&&typeof policy.allowsUrl==='function') return policy.allowsUrl(url);
-    var current=(document.documentElement&&document.documentElement.dataset&&document.documentElement.dataset.fcCountry||'').toUpperCase();
-    var pageCountry=countryForUrl(url);
-    return !current||!pageCountry||current===pageCountry;
-  }
+  // Country affects presentation, not whether a public calculator is discoverable.
+  function countryAllows(){ return true; }
   function load(cb){
     if(DATA){cb();return;}
     fetch('/assets/site-search-index.json',{credentials:'same-origin'})

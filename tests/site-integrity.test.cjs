@@ -2321,7 +2321,7 @@ test('legacy All Pages footer links are excluded while Sitemap remains', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /isFooterDirectoryLink=link=>/);
   assert.match(shell, /!isFooterDirectoryLink\(link\)/);
-  assert.ok(shell.includes("['Sitemap','/sitemap.html']"));
+  assert.match(shell, /\[\s*["']Sitemap["']\s*,\s*["']\/sitemap\.html["']\s*\]/);
   assert.doesNotMatch(shell, /'All Pages Directory'/);
   assert.doesNotMatch(shell, /'सभी पेज'/);
 });
@@ -2329,7 +2329,7 @@ test('legacy All Pages footer links are excluded while Sitemap remains', () => {
 test('Open Assistant stays lazy-loaded as a live on-page action outside Settings', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /document\.body\.appendChild\(launcher\)/);
-  assert.match(shell, /document\.querySelector\('#fc-ai-launch'\)\?\.click\(\)/);
+  assert.match(shell, /document\.querySelector\(["']#fc-ai-launch["']\)\?\.click\(\)/);
   assert.match(shell, /const assistantLauncher=document\.getElementById\('fc-ai-lazy-launch'\)/);
   assert.doesNotMatch(shell, /quickActions\.appendChild\(assistantLauncher\)/);
   const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
@@ -2344,7 +2344,7 @@ test('all localized legacy page-directory footer links are filtered by path and 
   assert.match(shell, /فهرس الصفحات/);
   assert.doesNotMatch(shell, /'Startseite','Verzeichnis'/);
   assert.doesNotMatch(shell, /'الرئيسية','الدليل'/);
-  assert.ok(shell.includes("['Sitemap','/sitemap.html']"));
+  assert.match(shell, /\[\s*["']Sitemap["']\s*,\s*["']\/sitemap\.html["']\s*\]/);
 });
 
 

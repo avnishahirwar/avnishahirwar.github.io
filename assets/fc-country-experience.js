@@ -176,11 +176,8 @@
   window.FCCountryExperience = Object.freeze({
     getCountry: activeCountry,
     countryForUrl: countryForUrl,
-    allowsUrl: function (url) {
-      var current = activeCountry();
-      var pageCountry = countryForUrl(url);
-      return !current || !pageCountry || current === pageCountry;
-    },
+    // Country selection personalizes content and defaults; it never blocks public URLs.
+    allowsUrl: function () { return true; },
   });
 
   if (manual && valid(savedCountry)) {
