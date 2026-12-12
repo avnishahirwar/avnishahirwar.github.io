@@ -90,6 +90,7 @@ test('checked-in physics directory is reproducible and includes canonical SEO, l
   assert.equal(normalizeDate(checkedIn), normalizeDate(generated));
   assert.match(generated, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/calculator\/physics-calculators\.html">/);
   assert.match(generated, /<meta name="description" content="Search and browse/);
+  assert.match(generated, /<script src="\/assets\/fc-cmp\.js\?v=20261208-cmp-v1" defer><\/script>/, 'generated physics directory must load the site consent manager');
   assert.match(generated, /<label id="physics-search-label" for="physics-search-input">Search physics calculators<\/label>/);
   assert.match(generated, /role="status" aria-live="polite"/);
   assert.match(generated, /Mechanics, motion &amp; energy/);
@@ -106,6 +107,8 @@ test('homepage, all-calculator directory and both sitemap files link to the phys
   assert.match(homepage, /href="\/calculator\/physics-calculators\.html"/);
   assert.match(siteDirectory, /href="\/calculator\/physics-calculators\.html"/);
   assert.match(siteDirectory, /Search all [\d,]+ catalog calculators/);
+  assert.equal((siteDirectory.match(/<script src="\\/assets\\/fc-cmp\\.js\\?v=20261208-cmp-v1" defer><\\/script>/g) || []).length, 1,
+    'main Calculator Directory must retain exactly one deferred consent manager loader');
   for (const sitemapFile of ['sitemap.xml', 'sitemap-en.xml']) {
     const sitemap = fs.readFileSync(path.join(root, sitemapFile), 'utf8');
     assert.ok(sitemap.includes('https://friendlycalculator.in/calculator/physics-calculators.html'), `${sitemapFile} is missing the physics directory`);
