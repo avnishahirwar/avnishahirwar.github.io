@@ -240,8 +240,9 @@ test('expanded More navigation renders every secondary link as a full-width menu
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\[open\]>\.fc-more-menu\{[\s\S]*?display:grid!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation>\.fc-more-menu>a\{[^}]*width:100%!important[^}]*min-height:46px!important/);
   assert.match(serviceWorker, /friendly-calculator-public-v18/);
-  assert.match(serviceWorker, /__fc_home_refresh/);
-  assert.match(serviceWorker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
+  assert.match(serviceWorker, /cache:\s*'default'/);
+  assert.match(serviceWorker, /setTimeout\(\(\) => controller\.abort\(\), 15000\)/);
+  assert.doesNotMatch(serviceWorker, /__fc_home_refresh/);
 });
 
 test('shared Footer omits category links already available in the header', () => {
