@@ -122,9 +122,36 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;
 <div class="actions"><button type="submit">Calculate salary breakup</button><button class="secondary" type="reset">Reset example</button></div>
 </form>
 <p class="small">Enter monthly amounts. If a bonus is paid annually, divide the expected annual amount by 12 before entering it. Set any component to zero when it does not apply.</p>
-<div id="salaryResults" aria-live="polite" hidden>
-<h2>Estimated monthly summary</h2><div class="results" id="summaryCards"></div>
-<h3>Component-wise breakup</h3><div id="breakupTable"></div>
+<div id="salaryResults" aria-live="polite">
+<h2>Estimated monthly summary</h2>
+<div class="results" id="summaryCards">
+<div class="result-row"><span>Monthly gross earnings</span><strong>₹52,000.00</strong></div>
+<div class="result-row"><span>Total employee deductions</span><strong>₹4,800.00</strong></div>
+<div class="result-row"><span>Estimated monthly take-home</span><strong>₹47,200.00</strong></div>
+<div class="result-row"><span>Estimated monthly CTC</span><strong>₹57,543.00</strong></div>
+<div class="result-row"><span>Estimated annual CTC</span><strong>₹6,90,516.00</strong></div>
+<div class="result-row"><span>Annual take-home estimate</span><strong>₹5,66,400.00</strong></div>
+</div>
+<h3>Component-wise breakup</h3>
+<div id="breakupTable">
+<table><thead><tr><th>Salary component</th><th>Monthly amount</th></tr></thead><tbody>
+<tr><td>Basic salary</td><td>₹30,000.00</td></tr>
+<tr><td>HRA</td><td>₹12,000.00</td></tr>
+<tr><td>Special allowance</td><td>₹8,000.00</td></tr>
+<tr><td>Other fixed allowances</td><td>₹2,000.00</td></tr>
+<tr><td>Monthly-equivalent variable pay</td><td>₹0.00</td></tr>
+<tr><td>Gross earnings</td><td>₹52,000.00</td></tr>
+<tr><td>Employee PF deduction</td><td>-₹3,600.00</td></tr>
+<tr><td>Professional tax</td><td>-₹200.00</td></tr>
+<tr><td>Estimated TDS</td><td>-₹1,000.00</td></tr>
+<tr><td>Other employee deductions</td><td>₹0.00</td></tr>
+<tr><td>Estimated take-home pay</td><td>₹47,200.00</td></tr>
+<tr><td>Employer PF (CTC component)</td><td>₹3,600.00</td></tr>
+<tr><td>Gratuity provision (CTC component)</td><td>₹1,443.00</td></tr>
+<tr><td>Employer insurance / benefits</td><td>₹500.00</td></tr>
+<tr><td>Estimated monthly CTC</td><td>₹57,543.00</td></tr>
+</tbody></table>
+</div>
 </div>
 </section>
 <section class="panel"><h2>How the salary breakup is calculated</h2>
