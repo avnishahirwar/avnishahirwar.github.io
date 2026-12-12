@@ -1,11 +1,11 @@
 # Calculator health audit
 
-Generated 2026-12-11T22:38:47.687Z. Pages checked: **4166**. Runtime keys detected: **138**.
+Generated 2026-12-12T01:29:20.493Z. Pages checked: **4186**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 
 ## Summary
-- missing calculator runtime: **2117**
+- missing calculator runtime: **2137**
 - incomplete trust/content: **1363**
 - thin/incomplete page: **213**
 - healthy by static checks: **197**
@@ -826,7 +826,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/fresnel-zone-calculator.html — equations 26/26 compiled
 - calculators/fret-calculator.html — equations 54/54 compiled
 
-## missing calculator runtime (2117)
+## missing calculator runtime (2137)
 - calculators/10k-pace-calculator.html
 - calculators/12-hour-shift-pay-calculator.html
 - calculators/180-day-calculator.html
@@ -860,6 +860,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/advance-tax-calculator.html
 - calculators/advanced-math-calculator.html
 - calculators/advent-date-calculator.html
+- calculators/advent-season-length-calculator.html
 - calculators/affo-calculator-adjusted-funds-from-operations.html
 - calculators/afr-calculator-air-fuel-ratio.html
 - calculators/age-calculator.html
@@ -875,6 +876,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/alcohol-dilution-calculator.html
 - calculators/alcohol-unit-calculator.html
 - calculators/all-in-one-converter.html
+- calculators/all-saints-all-souls-date-calculator.html
 - calculators/allele-frequency-calculator.html
 - calculators/alligation-calculator.html
 - calculators/anc-calculator-absolute-neutrophil-count.html
@@ -911,6 +913,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/arrhenius-equation-calculator.html
 - calculators/arrow-foc-calculator.html
 - calculators/arv-calculator-after-repair-value.html
+- calculators/ascension-day-date-calculator.html
 - calculators/ash-wednesday-date-calculator.html
 - calculators/assignment-grade-weighted-calculator.html
 - calculators/astrology-chart-element-calculator.html
@@ -938,6 +941,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/baking-scaling-calculator.html
 - calculators/balance-transfer-savings-calculator.html
 - calculators/bank-fee-impact-calculator.html
+- calculators/baptism-of-the-lord-date-calculator.html
 - calculators/bar-to-psi-conversion.html
 - calculators/barcode-length-calculator.html
 - calculators/base64-encoder-and-decoder.html
@@ -1092,6 +1096,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/chimney-draft.html
 - calculators/chinese-zodiac-calculator.html
 - calculators/chocolate-tempering-calculator.html
+- calculators/christ-the-king-sunday-calculator.html
 - calculators/christian-offering-calculator.html
 - calculators/christmas-countdown-calculator.html
 - calculators/christmas-light-length.html
@@ -1160,6 +1165,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/cord-of-wood-calculator.html
 - calculators/cork-board-area.html
 - calculators/corn-yield-estimate.html
+- calculators/corpus-christi-date-calculator.html
 - calculators/correlation-coefficient-calculator-matthews.html
 - calculators/correlation-coefficient-calculator.html
 - calculators/cost-averaging-calculator.html
@@ -1321,12 +1327,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dishwasher-cost-per-load-calculator.html
 - calculators/dishwasher-load-cost.html
 - calculators/distance-between-two-points-calculator.html
-- calculators/distance-converter.html
-- calculators/distance-formula-calculator.html
-- calculators/distance-modulus-calculator.html
-- calculators/dividend-calculator.html
-- calculators/dividend-capture-window.html
-- calculators/dividend-discount-model-calculator.html
 
 ## partially unsupported runtime (165)
 - calculators/10-1-arm-calculator.html — equations 3/4 compiled

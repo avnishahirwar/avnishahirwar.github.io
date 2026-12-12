@@ -1,5 +1,8 @@
 # Attachment calculator inventory
 
+- Current verified batch: Christian reference batch 02 (20 pages) includes calendar offsets, transparent giving and declared lectionary conventions.
+- Additional batch page: [/calculators/advent-season-length-calculator.html](/calculators/advent-season-length-calculator.html), a distinct season-length planning intent related to the existing Advent date page.
+
 - Requested calculator names: **1000**
 - Source attachment: `pasted_content.txt`
 - Current search-index entries checked: **4,124**
@@ -338,28 +341,28 @@ The attachment mixes simple arithmetic planners with astronomy, astrology, relig
 
 | # | Requested calculator | Indexed canonical URL |
 |---:|---|---|
-| 301 | Gross vs Net Income Tithe Calculator | To be implemented after formula/source verification |
-| 302 | Firstfruits Offering Calculator | To be implemented after formula/source verification |
-| 303 | Grace Giving / Beyond-the-Tithe Percentage Calculator | To be implemented after formula/source verification |
+| 301 | Gross vs Net Income Tithe Calculator | /calculators/gross-net-income-tithe-calculator.html |
+| 302 | Firstfruits Offering Calculator | /calculators/firstfruits-offering-calculator.html |
+| 303 | Grace Giving / Beyond-the-Tithe Percentage Calculator | /calculators/grace-giving-percentage-calculator.html |
 | 304 | Computus (Gregorian Easter Algorithm) Calculator | To be implemented after formula/source verification |
-| 305 | Orthodox Pascha (Julian Easter) Calculator | To be implemented after formula/source verification |
-| 306 | Mardi Gras / Shrove Tuesday Date Calculator | To be implemented after formula/source verification |
-| 307 | Maundy Thursday Date Calculator | To be implemented after formula/source verification |
-| 308 | Good Friday Date Calculator | To be implemented after formula/source verification |
-| 309 | Holy Saturday Date Calculator | To be implemented after formula/source verification |
-| 310 | Ascension Day (40 Days After Easter) Date Calculator | To be implemented after formula/source verification |
+| 305 | Orthodox Pascha (Julian Easter) Calculator | /calculators/orthodox-pascha-date-calculator.html |
+| 306 | Mardi Gras / Shrove Tuesday Date Calculator | /calculators/mardi-gras-date-calculator.html |
+| 307 | Maundy Thursday Date Calculator | /calculators/maundy-thursday-date-calculator.html |
+| 308 | Good Friday Date Calculator | /calculators/good-friday-date-calculator.html |
+| 309 | Holy Saturday Date Calculator | /calculators/holy-saturday-date-calculator.html |
+| 310 | Ascension Day (40 Days After Easter) Date Calculator | /calculators/ascension-day-date-calculator.html |
 | 311 | Pentecost Sunday (50 Days After Easter) Date Calculator | To be implemented after formula/source verification |
-| 312 | Trinity Sunday Date Calculator | To be implemented after formula/source verification |
-| 313 | Corpus Christi Date Calculator | To be implemented after formula/source verification |
-| 314 | Christ the King Sunday Date Calculator | To be implemented after formula/source verification |
+| 312 | Trinity Sunday Date Calculator | /calculators/trinity-sunday-date-calculator.html |
+| 313 | Corpus Christi Date Calculator | /calculators/corpus-christi-date-calculator.html |
+| 314 | Christ the King Sunday Date Calculator | /calculators/christ-the-king-sunday-calculator.html |
 | 315 | First Sunday of Advent Calculator | To be implemented after formula/source verification |
-| 316 | Gaudete Sunday & Laetare Sunday Calculator | To be implemented after formula/source verification |
-| 317 | Epiphany (Three Kings Day) Calculator | To be implemented after formula/source verification |
-| 318 | Baptism of the Lord Sunday Calculator | To be implemented after formula/source verification |
-| 319 | Transfiguration Sunday Calculator | To be implemented after formula/source verification |
-| 320 | All Saints' Day & All Souls' Day Calculator | To be implemented after formula/source verification |
-| 321 | Liturgical Year Cycle (Year A, B, C - Sunday Lectionary) Calculator | To be implemented after formula/source verification |
-| 322 | Weekday Lectionary Cycle (Year I & Year II) Calculator | To be implemented after formula/source verification |
+| 316 | Gaudete Sunday & Laetare Sunday Calculator | /calculators/gaudete-laetare-sunday-calculator.html |
+| 317 | Epiphany (Three Kings Day) Calculator | /calculators/epiphany-date-calculator.html |
+| 318 | Baptism of the Lord Sunday Calculator | /calculators/baptism-of-the-lord-date-calculator.html |
+| 319 | Transfiguration Sunday Calculator | /calculators/transfiguration-sunday-calculator.html |
+| 320 | All Saints' Day & All Souls' Day Calculator | /calculators/all-saints-all-souls-date-calculator.html |
+| 321 | Liturgical Year Cycle (Year A, B, C - Sunday Lectionary) Calculator | /calculators/liturgical-cycle-calculator.html |
+| 322 | Weekday Lectionary Cycle (Year I & Year II) Calculator | /calculators/weekday-lectionary-cycle-calculator.html |
 | 323 | Liturgical Vestment Color Calculator (Green, Purple, White, Red, Rose) | To be implemented after formula/source verification |
 | 324 | Catholic Holy Days of Obligation Calculator | To be implemented after formula/source verification |
 | 325 | Catholic Fasting & Abstinence Days Calculator | To be implemented after formula/source verification |

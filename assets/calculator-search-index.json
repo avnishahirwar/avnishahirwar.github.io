@@ -28994,5 +28994,145 @@
     "category": "Religious & Community",
     "keywords": "community meal budget ingredient calculator",
     "description": "Community Meal Budget Calculator with visible assumptions, method, example and history."
+  },
+  {
+    "name": "Advent Season Length Calculator",
+    "url": "/calculators/advent-season-length-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "advent season length calculator",
+    "description": "Calculate the number of calendar days from the Western Advent start to Christmas Eve."
+  },
+  {
+    "name": "All Saints and All Souls Date Calculator",
+    "url": "/calculators/all-saints-all-souls-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "all saints and all souls date calculator",
+    "description": "Return the common November 1 All Saints and November 2 All Souls reference dates."
+  },
+  {
+    "name": "Ascension Day Date Calculator",
+    "url": "/calculators/ascension-day-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "ascension day date calculator",
+    "description": "Calculate Ascension Day as the traditional fortieth day after Easter Sunday."
+  },
+  {
+    "name": "Baptism of the Lord Sunday Calculator",
+    "url": "/calculators/baptism-of-the-lord-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "baptism of the lord sunday calculator",
+    "description": "Calculate the Sunday on or after January 7 used by this Western planning model."
+  },
+  {
+    "name": "Christ the King Sunday Calculator",
+    "url": "/calculators/christ-the-king-sunday-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "christ the king sunday calculator",
+    "description": "Find the final Sunday before the Western Advent season begins."
+  },
+  {
+    "name": "Corpus Christi Date Calculator",
+    "url": "/calculators/corpus-christi-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "corpus christi date calculator",
+    "description": "Calculate the traditional Thursday date of Corpus Christi from Western Easter."
+  },
+  {
+    "name": "Epiphany Three Kings Day Calculator",
+    "url": "/calculators/epiphany-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "epiphany three kings day calculator",
+    "description": "Return January 6 as the fixed Western Epiphany date for a chosen year."
+  },
+  {
+    "name": "Firstfruits Offering Calculator",
+    "url": "/calculators/firstfruits-offering-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "firstfruits offering calculator",
+    "description": "Estimate a firstfruits offering from an entered income or harvest base and percentage."
+  },
+  {
+    "name": "Gaudete and Laetare Sunday Calculator",
+    "url": "/calculators/gaudete-laetare-sunday-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "gaudete and laetare sunday calculator",
+    "description": "Calculate the third Sunday of Advent and the fourth Sunday of Lent in a Western calendar model."
+  },
+  {
+    "name": "Good Friday Date Calculator",
+    "url": "/calculators/good-friday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "good friday date calculator",
+    "description": "Calculate the Western Gregorian date of Good Friday for a chosen year."
+  },
+  {
+    "name": "Grace Giving Beyond-the-Tithe Calculator",
+    "url": "/calculators/grace-giving-percentage-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "grace giving beyond-the-tithe calculator",
+    "description": "Estimate a voluntary giving amount from income, percentage and payment periods."
+  },
+  {
+    "name": "Gross vs Net Income Tithe Calculator",
+    "url": "/calculators/gross-net-income-tithe-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "gross vs net income tithe calculator",
+    "description": "Compare a user-selected giving percentage against gross and net income assumptions."
+  },
+  {
+    "name": "Holy Saturday Date Calculator",
+    "url": "/calculators/holy-saturday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "holy saturday date calculator",
+    "description": "Calculate the Western Gregorian date of Holy Saturday for a chosen year."
+  },
+  {
+    "name": "Liturgical Year Cycle A B C Calculator",
+    "url": "/calculators/liturgical-cycle-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "liturgical year cycle a b c calculator",
+    "description": "Identify an approximate Western Sunday lectionary cycle from a calendar year."
+  },
+  {
+    "name": "Mardi Gras and Shrove Tuesday Date Calculator",
+    "url": "/calculators/mardi-gras-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "mardi gras and shrove tuesday date calculator",
+    "description": "Find Mardi Gras or Shrove Tuesday as the day before Ash Wednesday in the Western calendar model."
+  },
+  {
+    "name": "Maundy Thursday Date Calculator",
+    "url": "/calculators/maundy-thursday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "maundy thursday date calculator",
+    "description": "Calculate the Western Gregorian date of Maundy Thursday for a chosen year."
+  },
+  {
+    "name": "Orthodox Pascha Date Calculator",
+    "url": "/calculators/orthodox-pascha-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "orthodox pascha date calculator",
+    "description": "Calculate an educational Julian-calendar Pascha date and its Gregorian display date for a chosen year."
+  },
+  {
+    "name": "Transfiguration Date Calculator",
+    "url": "/calculators/transfiguration-sunday-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "transfiguration date calculator",
+    "description": "Return the August 6 civil date used for the Transfiguration feast in this reference model."
+  },
+  {
+    "name": "Trinity Sunday Date Calculator",
+    "url": "/calculators/trinity-sunday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "trinity sunday date calculator",
+    "description": "Calculate Trinity Sunday in the Western calendar model."
+  },
+  {
+    "name": "Weekday Lectionary Cycle I and II Calculator",
+    "url": "/calculators/weekday-lectionary-cycle-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "weekday lectionary cycle i and ii calculator",
+    "description": "Identify the declared weekday lectionary cycle for a selected year."
   }
 ]
