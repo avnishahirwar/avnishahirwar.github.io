@@ -14,7 +14,6 @@ on:
       - 'calculator/site-directory.html'
       - 'calculator/physics-calculators.html'
       - 'hi/calculator/site-directory.html'
-      - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
