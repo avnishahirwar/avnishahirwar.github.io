@@ -59,59 +59,47 @@ const rows = [
   {u:'https://friendlycalculator.in/calculators/rmd-calculator-required-minimum-distributions.html',t:'US RMD Calculator',d:'US tax calculator for this jurisdiction',h:'US IRS'}
 ];
 
-test('India site search hides foreign-country local pages but retains India and global tools', async () => {
+
+test('India site search exposes India, US, UK, China, Canada and global results', async () => {
   const r = await runSearch('IN', 'jurisdiction', rows);
-  assert.match(r.html, /GST Calculator India/);
-  assert.match(r.html, /Percentage Calculator/);
-  assert.doesNotMatch(r.html, /US Federal Income Tax|UK Income Tax|China Calculators|Canada Income Tax/);
+  for (const label of ['GST Calculator India','US Federal Income Tax','UK Income Tax','China Calculators','Canada Income Tax','Percentage Calculator']) {
+    assert.ok(r.html.includes(label), label + ' remains discoverable');
+  }
 });
 
-test('China site search hides India and other countries local tax pages', async () => {
+test('China site search keeps other countries public and searchable', async () => {
   const r = await runSearch('CN', 'jurisdiction', rows);
-  assert.match(r.html, /China Calculators/);
-  assert.doesNotMatch(r.html, /GST Calculator India|US Federal Income Tax|UK Income Tax|Canada Income Tax/);
+  for (const label of ['China Calculators','GST Calculator India','US Federal Income Tax','UK Income Tax','Canada Income Tax']) {
+    assert.ok(r.html.includes(label), label + ' remains discoverable');
+  }
 });
 
-test('US site search hides India tax tools but keeps US and global results', async () => {
+test('US site search keeps India, UK, China, Canada and global results available', async () => {
   const r = await runSearch('US', 'jurisdiction', rows);
-  assert.match(r.html, /US Federal Income Tax/);
-  assert.match(r.html, /Percentage Calculator/);
-  assert.doesNotMatch(r.html, /GST Calculator India|UK Income Tax|China Calculators|Canada Income Tax/);
+  for (const label of ['US Federal Income Tax','GST Calculator India','UK Income Tax','China Calculators','Canada Income Tax','Percentage Calculator']) {
+    assert.ok(r.html.includes(label), label + ' remains discoverable');
+  }
 });
 
-test('global fallback does not filter country results when country is unknown', async () => {
+test('unknown country fallback continues to expose all public search results', async () => {
   const r = await runSearch('', 'jurisdiction', rows);
-  assert.match(r.html, /GST Calculator India/);
-  assert.match(r.html, /US Federal Income Tax/);
-  assert.match(r.html, /UK Income Tax/);
-});
-test('already-open site search refreshes when a visitor changes country', async () => {
-  const r = await runSearch('IN', 'jurisdiction', rows);
-  assert.match(r.html, /GST Calculator India/);
-  const changed = await r.setCountry('CN');
-  assert.match(changed, /China Calculators/);
-  assert.doesNotMatch(changed, /GST Calculator India|US Federal Income Tax|UK Income Tax|Canada Income Tax/);
-});
-test('India search excludes other-country GST and tax systems', async () => {
-  const r = await runSearch('IN', 'jurisdiction', rows);
-  assert.match(r.html, /GST Calculator India/);
-  assert.doesNotMatch(r.html, /Canada GST QST|Pakistan Income Tax|Philippines Income Tax|UK National Insurance|US RMD/);
+  for (const label of ['GST Calculator India','US Federal Income Tax','UK Income Tax','China Calculators','Canada Income Tax']) {
+    assert.ok(r.html.includes(label), label + ' remains discoverable');
+  }
 });
 
-test('country-specific Canada, Pakistan, Philippines, UK and US calculators stay with their jurisdiction', async () => {
-  const ca = await runSearch('CA', 'jurisdiction', rows);
-  assert.match(ca.html, /Canada GST QST/);
-  assert.doesNotMatch(ca.html, /GST Calculator India|Pakistan Income Tax|Philippines Income Tax/);
-  const pk = await runSearch('PK', 'jurisdiction', rows);
-  assert.match(pk.html, /Pakistan Income Tax/);
-  assert.doesNotMatch(pk.html, /GST Calculator India|Canada GST QST/);
-  const ph = await runSearch('PH', 'jurisdiction', rows);
-  assert.match(ph.html, /Philippines Income Tax/);
-  assert.doesNotMatch(ph.html, /GST Calculator India|Pakistan Income Tax/);
-  const gb = await runSearch('GB', 'jurisdiction', rows);
-  assert.match(gb.html, /UK National Insurance/);
-  assert.doesNotMatch(gb.html, /GST Calculator India|US RMD/);
-  const us = await runSearch('US', 'jurisdiction', rows);
-  assert.match(us.html, /US RMD/);
-  assert.doesNotMatch(us.html, /GST Calculator India|UK National Insurance/);
+test('changing country preference does not remove any search result', async () => {
+  const r = await runSearch('IN', 'jurisdiction', rows);
+  const before = r.html;
+  const after = await r.setCountry('CN');
+  assert.equal(after, before);
+});
+
+test('jurisdiction-specific tax and payroll calculators remain searchable worldwide', async () => {
+  const r = await runSearch('IN', 'jurisdiction', rows);
+  for (const label of ['Canada GST QST','Pakistan Income Tax','Philippines Income Tax','UK National Insurance']) {
+    assert.ok(r.html.includes(label), label + ' remains discoverable');
+  }
+  const rmd = await runSearch('IN', 'RMD', rows);
+  assert.ok(rmd.html.includes('US RMD'), 'US RMD remains discoverable');
 });
