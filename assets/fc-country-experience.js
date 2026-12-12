@@ -52,6 +52,11 @@
     }
   }
   function renderBanner(code) {
+    // Policy: no country-detection banner (no layout shift, nothing blocks the page).
+    // Detection only sets currency/format defaults and the local selector value.
+    const old = document.getElementById("fc-country-edition-banner");
+    if (old) old.remove();
+    return;
     if (!document.body) {
       document.addEventListener("DOMContentLoaded", () => renderBanner(code), { once: true });
       return;
@@ -99,7 +104,9 @@
     const scopeCountry = activeCountry();
     const scopeRules = [];
     if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
-    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
+    // Only hand-tagged homepage recommendation blocks are swapped by country.
+    // Auto-tagged navigation links (data-fc-country-auto) stay visible: every visitor may open every public page.
+    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
     contentScope.textContent = scopeRules.join("\n");
     renderBanner(code);
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
