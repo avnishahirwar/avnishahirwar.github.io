@@ -38,3 +38,9 @@ test('site shell conditionally loads finance visuals', () => {
   assert.match(shell, /data-fc-finance-visuals/);
   assert.match(shell, /finance-result-visuals\.js\?v=20261206/);
 });
+
+test('blank finance inputs are ignored instead of being interpreted as zero', () => {
+  assert.match(visualScript, /String\(value\)\.trim\(\) === ''\) return null/);
+  assert.match(visualScript, /const parsed = Number\(value\)/);
+  assert.match(visualScript, /Number\.isFinite\(parsed\) \? parsed : null/);
+});
