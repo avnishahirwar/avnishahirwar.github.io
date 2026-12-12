@@ -176,10 +176,9 @@
   window.FCCountryExperience = Object.freeze({
     getCountry: activeCountry,
     countryForUrl: countryForUrl,
-    allowsUrl: function (url) {
-      var current = activeCountry();
-      var pageCountry = countryForUrl(url);
-      return !current || !pageCountry || current === pageCountry;
+    allowsUrl: function () {
+      // Country and jurisdiction are context, not a restriction on public URLs.
+      return true;
     },
   });
 
