@@ -16,3 +16,8 @@ test('slow navigation requests time out and fall back to cached or offline conte
   assert.match(sw, /clearTimeout\(timeout\)/);
   assert.match(sw, /caches\.match\(request\).*caches\.match\(OFFLINE_URL\)/s);
 });
+
+test('server overload and rate-limit navigation responses use cached or offline content', () => {
+  assert.match(sw, /response\.status === 429 \|\| response\.status >= 500/);
+  assert.match(sw, /caches\.match\(request\)[\s\S]*caches\.match\(OFFLINE_URL\)[\s\S]*\|\|\s*response/);
+});
