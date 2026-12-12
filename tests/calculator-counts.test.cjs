@@ -203,6 +203,25 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.ok(pushPaths.includes("      - 'calculators/**'"), 'pushes should regenerate the directory when calculator routes change');
   assert.ok(!pushPaths.includes("!calculators/epf-"), 'push path filters must include EPF changes so generated indexes refresh after merge');
   assert.ok(!pushPaths.includes("      - '.github/workflows/generate-site-directory.yml'"), 'workflow-only edits must not run the write-enabled generator on push');
+  for (const generatedOrTestOnlyPath of [
+    "      - 'index.html'",
+    "      - 'sitemap.xml'",
+    "      - 'assets/calculator-search-index.json'",
+    "      - 'calculator/site-directory.html'",
+    "      - 'calculator/physics-calculators.html'",
+    "      - 'hi/calculator/site-directory.html'",
+    "      - 'tests/site-integrity.test.cjs'"
+  ]) {
+    assert.ok(!pushPaths.includes(generatedOrTestOnlyPath), generatedOrTestOnlyPath + ' must not trigger the write-enabled generator');
+  }
+  for (const generatedOrTestOnlyPath of [
+    "      - 'assets/calculator-search-index.json'",
+    "      - 'tests/site-integrity.test.cjs'"
+  ]) {
+    assert.ok(!pullRequestPaths.includes(generatedOrTestOnlyPath), generatedOrTestOnlyPath + ' must not trigger PR regeneration');
+  }
+  assert.ok(pushPaths.includes("      - 'assets/calculator-search-index-additions.json'"), 'new search additions must trigger regeneration on main');
+  assert.ok(pullRequestPaths.includes("      - 'assets/calculator-search-index-additions.json'"), 'new search additions must trigger PR validation');
   assert.ok(pullRequestPaths.includes("      - '!calculators/epf-calculator.html'"));
   assert.ok(pullRequestPaths.includes("      - '!calculators/epf-pf-calculator.html'"));
   assert.ok(pullRequestPaths.includes("      - '!.github/workflows/generate-site-directory.yml'"), 'the PR workflow should not self-trigger on its own workflow edit');
