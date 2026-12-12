@@ -121,7 +121,7 @@ for (const relPath of walk(ROOT)) {
   if (result.changed) {
     changed++;
     if (write) fs.writeFileSync(absolute, result.html);
-    else if (changed <= 30) console.log(`needs repair: ${relPath}`);
+    else console.log(`needs repair: ${relPath}`);
   }
 }
 console.log(`Scanned ${scanned} HTML files; ${skipped} excluded or lacking public metadata; ${changed} need repair${write ? ' and were updated' : ''}.`);
