@@ -18,3 +18,10 @@ test('homepage does not load the geo script that can hide or reorder Top 20 sect
   assert.doesNotMatch(home, /<script[^>]+src=["']\/assets\/fc-geo\.js/i);
   assert.match(home, /Homepage country hiding is intentionally disabled/);
 });
+
+test('homepage keeps the platform brand-first and leaves founder identity to the About page', () => {
+  const about = fs.readFileSync(path.join(root, 'calculator', 'about.html'), 'utf8');
+  assert.doesNotMatch(home, /Avnish Ahirwar/i, 'founder name must not appear on the homepage');
+  assert.doesNotMatch(home, /founder-avnish-profile|founder\.html#person/i, 'homepage must not publish founder profile markup');
+  assert.match(about, /Avnish Ahirwar/i, 'founder identity must remain on the About page');
+});
