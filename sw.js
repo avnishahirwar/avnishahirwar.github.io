@@ -57,26 +57,20 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const networkUrl = new URL(request.url);
-        // The homepage HTML can remain stale at an intermediary edge cache even
-        // when the browser requests a reload. Add a stable query key for root
-        // navigations so the CDN must fetch the current published document.
-        if (networkUrl.pathname === '/' || networkUrl.pathname === '/index.html') {
-          networkUrl.searchParams.set('__fc_home_refresh', CACHE_NAME);
+        // Reuse the browser HTTP cache where its response headers permit it.
+        // Forced cache reloads on every navigation can leave mobile visitors on
+        // a blank loading screen when the connection is slow or intermittent.
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        let response;
+        try {
+          response = await fetch(new Request(request, {
+            cache: 'default',
+            signal: controller.signal
+          }));
+        } finally {
+          clearTimeout(timeout);
         }
-        const networkRequest = networkUrl.href === request.url
-          ? new Request(request, { cache: 'reload' })
-          : new Request(networkUrl.href, {
-              method: 'GET',
-              mode: 'same-origin',
-              credentials: request.credentials,
-              headers: request.headers,
-              redirect: 'follow',
-              referrer: request.referrer,
-              referrerPolicy: request.referrerPolicy,
-              cache: 'reload'
-            });
-        const response = await fetch(networkRequest);
         if (isSafeResponse(response)) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
