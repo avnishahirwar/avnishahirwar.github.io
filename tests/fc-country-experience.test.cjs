@@ -124,33 +124,36 @@ test("site-wide search never filters pages by the visitor's country", () => {
   assert.doesNotMatch(siteSearch, /return !current\|\|!pageCountry\|\|current===pageCountry/);
 });
 
-test("country detection never hides public country-specific or global content", () => {
-  assert.doesNotMatch(experience, /fc-country-content-scope|display:none/);
-  assert.doesNotMatch(geo, /display:none/);
+test("country detection personalizes country-only content without blocking public URLs", () => {
+  assert.match(experience, /fc-country-content-scope/);
+  assert.match(experience, /data-region="in"/);
+  assert.match(experience, /data-fc-country-auto/);
   assert.match(experience, /allowsUrl: function \(\) \{ return true; \}/);
 });
 
-test("unknown locations preserve global content without selecting a false country", () => {
+test("unknown locations retain worldwide recommendations without defaulting to a false country", () => {
   assert.match(experience, /announce\(null, "global-fallback"\)/);
-  assert.doesNotMatch(geo, /display:none/);
+  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
+  assert.match(geo, /#top-20-calculators\{display:none!important\}/);
   assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
 });
 
-test("World Top 20 appears before India Top 20 on the homepage for every country", () => {
+test("World Top 20 appears first globally and India Top 20 is shown only in India", () => {
+  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
+  assert.match(geo, /#top-20-calculators\{display:block!important\}/);
+  assert.match(geo, /#top-20-calculators\{display:none!important\}/);
   assert.match(geo, /world\.parentNode\.insertBefore\(world, india\)/);
-  assert.match(geo, /Show World Top 20 first for every visitor/);
-  assert.doesNotMatch(geo, /if \(isIndia\).*insertBefore/s);
   assert.match(homepage, /id="world-top-20-calculators"/);
   assert.match(homepage, /id="top-20-calculators"/);
 });
 
-test("homepage retains India and worldwide recommendations for every visitor", () => {
+test("homepage retains public links while prioritizing matching country content", () => {
   assert.match(homepage, /id="top-20-calculators"/);
   assert.match(homepage, /id="world-top-20-calculators"/);
   assert.match(homepage, /<article data-fc-country="US"><h3><a href="\/calculators\/401k-calculator\.html">US 401\(k\) Growth Calculator/);
   assert.match(homepage, /<section class="home-learning" data-fc-country="IN" aria-labelledby="home-learning-title">/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculator\/tax\.html"/);
-  assert.doesNotMatch(geo, /display:none/);
+  assert.match(geo, /data-fc-country/);
 });
 
 test("China has English and Simplified Chinese country hubs linked from matching country directories", () => {
@@ -207,7 +210,8 @@ test("country policy is available even when a saved manual preference short-circ
   assert.match(experience, /function activeCountry\(\)/);
   assert.match(experience, /return countryForUrl\(location\.pathname\)/);
   assert.match(experience, /allowsUrl: function \(\) \{ return true; \}/);
-  assert.doesNotMatch(experience, /tagCountryLinks|data-fc-country-auto/);
+  assert.match(experience, /function tagCountryLinks\(\)/);
+  assert.match(experience, /data-fc-country-auto/);
 });
 
 test("India tax collection and individual local calculators are classified by jurisdiction", () => {
