@@ -1,5 +1,7 @@
 # Attachment calculator inventory
 
+- Current verified batch: church planning batch 03 (20 pages) covers edition-aware reading schedules and user-entered church/community planning assumptions.
+
 - Current verified batch: Christian reference batch 02 (20 pages) includes calendar offsets, transparent giving and declared lectionary conventions.
 - Additional batch page: [/calculators/advent-season-length-calculator.html](/calculators/advent-season-length-calculator.html), a distinct season-length planning intent related to the existing Advent date page.
 
@@ -407,30 +409,30 @@ The attachment mixes simple arithmetic planners with astronomy, astrology, relig
 | 364 | Biblical Gerah, Bekah, Shekel, Mina & Talent Weight Converter | To be implemented after formula/source verification |
 | 365 | Roman Denarius, Assarion, Quadrans & Lepton (Widow's Mite) Value Converter | To be implemented after formula/source verification |
 | 366 | Greek Drachma, Didrachma & Stater Value Converter | To be implemented after formula/source verification |
-| 367 | Bible Word & Verse Count Calculator (KJV, NIV, ESV, NRSV) | To be implemented after formula/source verification |
-| 368 | Chronological Bible Reading Plan Generator | To be implemented after formula/source verification |
-| 369 | M'Cheyne Bible Reading Plan Calculator | To be implemented after formula/source verification |
-| 370 | Bible in 90 Days Pages-Per-Day Calculator | To be implemented after formula/source verification |
-| 371 | New Testament in 30 Days Chapter Calculator | To be implemented after formula/source verification |
-| 372 | Psalms & Proverbs Daily Reading Calculator | To be implemented after formula/source verification |
-| 373 | Sermon Length & Word Count (WPM) Calculator | To be implemented after formula/source verification |
-| 374 | Worship Service Setlist & Timing Calculator | To be implemented after formula/source verification |
-| 375 | Church Sound System & Sanctuary Seating Capacity Calculator | To be implemented after formula/source verification |
-| 376 | Church Parking Lot Space Requirement Calculator | To be implemented after formula/source verification |
-| 377 | Sunday School Teacher-to-Child Ratio Calculator | To be implemented after formula/source verification |
-| 378 | VBS (Vacation Bible School) Supply & Budget Calculator | To be implemented after formula/source verification |
-| 379 | Church Planting Launch Budget Calculator | To be implemented after formula/source verification |
+| 367 | Bible Word & Verse Count Calculator (KJV, NIV, ESV, NRSV) | /calculators/bible-word-verse-count-calculator.html |
+| 368 | Chronological Bible Reading Plan Generator | /calculators/chronological-bible-reading-plan-calculator.html |
+| 369 | M'Cheyne Bible Reading Plan Calculator | /calculators/mcheyne-bible-reading-plan-calculator.html |
+| 370 | Bible in 90 Days Pages-Per-Day Calculator | /calculators/bible-in-90-days-calculator.html |
+| 371 | New Testament in 30 Days Chapter Calculator | /calculators/new-testament-30-days-chapter-calculator.html |
+| 372 | Psalms & Proverbs Daily Reading Calculator | /calculators/psalms-proverbs-daily-reading-calculator.html |
+| 373 | Sermon Length & Word Count (WPM) Calculator | /calculators/sermon-length-word-count-calculator.html |
+| 374 | Worship Service Setlist & Timing Calculator | /calculators/worship-service-setlist-timing-calculator.html |
+| 375 | Church Sound System & Sanctuary Seating Capacity Calculator | /calculators/church-sound-seating-capacity-calculator.html |
+| 376 | Church Parking Lot Space Requirement Calculator | /calculators/church-parking-lot-space-requirement-calculator.html |
+| 377 | Sunday School Teacher-to-Child Ratio Calculator | /calculators/sunday-school-teacher-child-ratio-calculator.html |
+| 378 | VBS (Vacation Bible School) Supply & Budget Calculator | /calculators/vbs-supply-budget-calculator.html |
+| 379 | Church Planting Launch Budget Calculator | /calculators/church-planting-launch-budget-calculator.html |
 | 380 | Pastor Salary Package & Benefits Benchmarking Calculator | To be implemented after formula/source verification |
 | 381 | SECA (Self-Employment Contributions Act) Clergy Tax Offset Calculator | To be implemented after formula/source verification |
 | 382 | Accountable Reimbursement Plan Calculator for Ministers | To be implemented after formula/source verification |
-| 383 | Church Building Campaign / Capital Stewardship Pledge Calculator | To be implemented after formula/source verification |
-| 384 | Missionary Support Raising (Monthly Donors Needed) Calculator | To be implemented after formula/source verification |
+| 383 | Church Building Campaign / Capital Stewardship Pledge Calculator | /calculators/church-building-campaign-pledge-calculator.html |
+| 384 | Missionary Support Raising (Monthly Donors Needed) Calculator | /calculators/missionary-support-raising-calculator.html |
 | 385 | Short-Term Mission Trip Support Letter & Budget Calculator | To be implemented after formula/source verification |
-| 386 | Christian School Tuition & Scholarship Aid Calculator | To be implemented after formula/source verification |
-| 387 | Seminary Credit Hour & Tuition Cost Calculator | To be implemented after formula/source verification |
-| 388 | Youth Group Camp Registration & Bus Cost Calculator | To be implemented after formula/source verification |
-| 389 | Church Small Group Multiplication Rate Calculator | To be implemented after formula/source verification |
-| 390 | First-Time Visitor Retention Rate Calculator | To be implemented after formula/source verification |
+| 386 | Christian School Tuition & Scholarship Aid Calculator | /calculators/christian-school-tuition-scholarship-calculator.html |
+| 387 | Seminary Credit Hour & Tuition Cost Calculator | /calculators/seminary-credit-hour-tuition-cost-calculator.html |
+| 388 | Youth Group Camp Registration & Bus Cost Calculator | /calculators/youth-group-camp-registration-bus-cost-calculator.html |
+| 389 | Church Small Group Multiplication Rate Calculator | /calculators/church-small-group-multiplication-rate-calculator.html |
+| 390 | First-Time Visitor Retention Rate Calculator | /calculators/first-time-visitor-retention-rate-calculator.html |
 | 391 | Baptism & Membership Conversion Ratio Calculator | To be implemented after formula/source verification |
 | 392 | Online Church Live Stream Engagement Calculator | To be implemented after formula/source verification |
 | 393 | Benevolence Fund Allocation Calculator | To be implemented after formula/source verification |

@@ -343,11 +343,25 @@
     "description": "Estimate your one-rep max bench press safely."
   },
   {
+    "name": "Bible in 90 Days Pages Per Day Calculator",
+    "url": "/calculators/bible-in-90-days-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "bible in 90 days pages per day calculator",
+    "description": "Calculate pages and minutes per day for a 90-day Bible reading target."
+  },
+  {
     "name": "Bible Reading Plan Calculator",
     "url": "/calculators/bible-reading-plan-calculator.html",
     "category": "Religious & Church",
     "keywords": "Bible reading plan chapters per day",
     "description": "Bible Reading Plan Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Bible Word and Verse Count Calculator",
+    "url": "/calculators/bible-word-verse-count-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "bible word and verse count calculator",
+    "description": "Calculate reading time from edition-specific word or verse counts entered by the user."
   },
   {
     "name": "Biblical Chronology Calculator",
@@ -693,11 +707,25 @@
     "description": "Find the final Sunday before the Western Advent season begins."
   },
   {
+    "name": "Christian School Tuition and Scholarship Aid Calculator",
+    "url": "/calculators/christian-school-tuition-scholarship-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "christian school tuition and scholarship aid calculator",
+    "description": "Estimate net tuition after scholarship aid and a monthly payment plan."
+  },
+  {
     "name": "Christmas Light Length Calculator",
     "url": "/calculators/christmas-light-length.html",
     "category": "Everyday Life",
     "keywords": "christmas light length calculator",
     "description": "Total light strand length for a house gable outline."
+  },
+  {
+    "name": "Chronological Bible Reading Plan Calculator",
+    "url": "/calculators/chronological-bible-reading-plan-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "chronological bible reading plan calculator",
+    "description": "Create a neutral chronological reading schedule from total units, days and reading speed."
   },
   {
     "name": "Church Attendance Calculator",
@@ -714,11 +742,46 @@
     "description": "Church Budget Calculator with transparent formulas, assumptions and planning guidance."
   },
   {
+    "name": "Church Building Campaign Pledge Calculator",
+    "url": "/calculators/church-building-campaign-pledge-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church building campaign pledge calculator",
+    "description": "Estimate campaign commitments, remaining target and average pledge from entered donor and pledge assumptions."
+  },
+  {
     "name": "Church Growth Rate Calculator",
     "url": "/calculators/church-growth-rate-calculator.html",
     "category": "Religious & Church",
     "keywords": "church attendance growth rate CAGR",
     "description": "Church Growth Rate Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Parking Lot Space Requirement Calculator",
+    "url": "/calculators/church-parking-lot-space-requirement-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church parking lot space requirement calculator",
+    "description": "Estimate parking spaces and approximate lot area from attendance, vehicle occupancy and space assumptions."
+  },
+  {
+    "name": "Church Planting Launch Budget Calculator",
+    "url": "/calculators/church-planting-launch-budget-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church planting launch budget calculator",
+    "description": "Estimate a launch budget from venue, staffing, equipment, outreach and contingency assumptions."
+  },
+  {
+    "name": "Church Small Group Multiplication Rate Calculator",
+    "url": "/calculators/church-small-group-multiplication-rate-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church small group multiplication rate calculator",
+    "description": "Measure new small groups created and the multiplication rate over a selected period."
+  },
+  {
+    "name": "Church Sound System and Seating Capacity Calculator",
+    "url": "/calculators/church-sound-seating-capacity-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church sound system and seating capacity calculator",
+    "description": "Estimate seating capacity and a simple sound-channel count from room area and planning assumptions."
   },
   {
     "name": "Cinder Block Wall Calculator",
@@ -1923,6 +1986,13 @@
     "category": "Home & Garden",
     "keywords": "firewood cord volume calculator",
     "description": "Stack volume in cords and cubic metres."
+  },
+  {
+    "name": "First-Time Visitor Retention Rate Calculator",
+    "url": "/calculators/first-time-visitor-retention-rate-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "first-time visitor retention rate calculator",
+    "description": "Calculate the percentage of first-time visitors who return within a defined follow-up window."
   },
   {
     "name": "Firstfruits Offering Calculator",
@@ -3591,6 +3661,13 @@
     "description": "Free Lychee Tree Spacing with formula, worked example and instant in-browser results."
   },
   {
+    "name": "M’Cheyne Bible Reading Plan Calculator",
+    "url": "/calculators/mcheyne-bible-reading-plan-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "m’cheyne bible reading plan calculator",
+    "description": "Plan a M’Cheyne-style multi-track reading schedule using user-entered daily unit counts."
+  },
+  {
     "name": "Machine Hours Depreciation Calculator",
     "url": "/calculators/machine-hours-depreciation.html",
     "category": "Business",
@@ -3920,6 +3997,13 @@
     "description": "Mission Trip Fundraising Calculator with transparent formulas, assumptions and planning guidance."
   },
   {
+    "name": "Missionary Support Raising Calculator",
+    "url": "/calculators/missionary-support-raising-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "missionary support raising calculator",
+    "description": "Calculate monthly donors needed and the remaining support gap for a missionary budget."
+  },
+  {
     "name": "Miter Saw Cut Count Calculator",
     "url": "/calculators/miter-saw-cut-count.html",
     "category": "Construction & DIY",
@@ -4156,6 +4240,13 @@
     "category": "Technology, Computing & AI",
     "keywords": "network high speed line rate payload goodput transfer time throughput efficiency bandwidth Mbps MB/s TCP data movement",
     "description": "Estimate useful payload throughput and file-transfer time from nominal network line rate and an explicit, user-selected payload-efficiency assumption."
+  },
+  {
+    "name": "New Testament in 30 Days Chapter Calculator",
+    "url": "/calculators/new-testament-30-days-chapter-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "new testament in 30 days chapter calculator",
+    "description": "Calculate a 30-day New Testament chapter schedule from the edition’s chapter count."
   },
   {
     "name": "Newborn Feed Amount Calculator",
@@ -5124,6 +5215,13 @@
     "description": "Free Pruning Sealer Coverage with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Psalms and Proverbs Daily Reading Calculator",
+    "url": "/calculators/psalms-proverbs-daily-reading-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "psalms and proverbs daily reading calculator",
+    "description": "Plan daily Psalms and Proverbs reading with separate unit targets and reading speeds."
+  },
+  {
     "name": "Pudding Portion Cups Calculator",
     "url": "/calculators/pudding-portion-cups.html",
     "category": "Everyday Life",
@@ -5873,6 +5971,20 @@
     "description": "Grade points average by credits."
   },
   {
+    "name": "Seminary Credit Hour and Tuition Cost Calculator",
+    "url": "/calculators/seminary-credit-hour-tuition-cost-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "seminary credit hour and tuition cost calculator",
+    "description": "Estimate tuition and fees from credit hours, per-credit price and fixed charges."
+  },
+  {
+    "name": "Sermon Length and Word Count Calculator",
+    "url": "/calculators/sermon-length-word-count-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "sermon length and word count calculator",
+    "description": "Estimate sermon duration from word count and speaking speed, or estimate words from a target duration."
+  },
+  {
     "name": "Sewing Thread Length Calculator",
     "url": "/calculators/lock-stitch-thread-length.html",
     "category": "Everyday Life",
@@ -6181,6 +6293,13 @@
     "description": "Compute sugar and water for a syrup at a chosen sweetness stage."
   },
   {
+    "name": "Sunday School Teacher to Child Ratio Calculator",
+    "url": "/calculators/sunday-school-teacher-child-ratio-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "sunday school teacher to child ratio calculator",
+    "description": "Estimate teachers needed from children, target children per teacher and reserve coverage."
+  },
+  {
     "name": "Sunscreen Amount Calculator",
     "url": "/calculators/sunscreen-amount-calculator.html",
     "category": "Everyday Life",
@@ -6377,6 +6496,13 @@
     "description": "Free utilities split calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "VBS Supply and Budget Calculator",
+    "url": "/calculators/vbs-supply-budget-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "vbs supply and budget calculator",
+    "description": "Estimate VBS supply and staffing costs from participants, days, per-person supplies and fixed costs."
+  },
+  {
     "name": "Vehicle Resale Value Calculator",
     "url": "/calculators/vehicle-resale-value-calculator.html",
     "category": "Everyday Life",
@@ -6538,6 +6664,13 @@
     "description": "Free Work Lunch Pack Cost with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Worship Service Setlist Timing Calculator",
+    "url": "/calculators/worship-service-setlist-timing-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "worship service setlist timing calculator",
+    "description": "Add songs, readings, sermon and transitions to estimate total worship-service time."
+  },
+  {
     "name": "Yarn Length Calculator",
     "url": "/calculators/yarn-length-calculator.html",
     "category": "Everyday Life",
@@ -6564,6 +6697,13 @@
     "category": "Religious & Community",
     "keywords": "yojana kos kilometer distance converter",
     "description": "Yojana and Kos to Kilometers Converter with visible assumptions, method, example and history."
+  },
+  {
+    "name": "Youth Group Camp Registration and Bus Cost Calculator",
+    "url": "/calculators/youth-group-camp-registration-bus-cost-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "youth group camp registration and bus cost calculator",
+    "description": "Estimate camp and transport cost per participant from registration, bus and leader assumptions."
   },
   {
     "name": "YouTube Thumbnail Size Checker Calculator",

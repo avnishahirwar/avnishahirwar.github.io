@@ -1,11 +1,11 @@
 # Calculator health audit
 
-Generated 2026-12-12T01:29:20.493Z. Pages checked: **4186**. Runtime keys detected: **138**.
+Generated 2026-12-12T01:39:56.945Z. Pages checked: **4206**. Runtime keys detected: **138**.
 
 This is a bounded static audit. It does not certify domain correctness; formula tests and browser tests are separate.
 
 ## Summary
-- missing calculator runtime: **2137**
+- missing calculator runtime: **2157**
 - incomplete trust/content: **1363**
 - thin/incomplete page: **213**
 - healthy by static checks: **197**
@@ -826,7 +826,7 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/fresnel-zone-calculator.html — equations 26/26 compiled
 - calculators/fret-calculator.html — equations 54/54 compiled
 
-## missing calculator runtime (2137)
+## missing calculator runtime (2157)
 - calculators/10k-pace-calculator.html
 - calculators/12-hour-shift-pay-calculator.html
 - calculators/180-day-calculator.html
@@ -961,8 +961,10 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/bench-press-one-rep-max-calculator.html
 - calculators/bench-press-pyramid-calculator.html
 - calculators/benford-s-law-calculator.html
+- calculators/bible-in-90-days-calculator.html
 - calculators/bible-reading-plan-calculator-extended.html
 - calculators/bible-reading-plan-calculator.html
+- calculators/bible-word-verse-count-calculator.html
 - calculators/biblical-chronology-calculator.html
 - calculators/biblical-currency-converter.html
 - calculators/biblical-genealogy-calculator.html
@@ -1098,13 +1100,20 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/chocolate-tempering-calculator.html
 - calculators/christ-the-king-sunday-calculator.html
 - calculators/christian-offering-calculator.html
+- calculators/christian-school-tuition-scholarship-calculator.html
 - calculators/christmas-countdown-calculator.html
 - calculators/christmas-light-length.html
 - calculators/christmas-tree-footprint-calculator.html
 - calculators/chronological-age-calculator.html
+- calculators/chronological-bible-reading-plan-calculator.html
 - calculators/church-attendance-calculator.html
 - calculators/church-budget-calculator.html
+- calculators/church-building-campaign-pledge-calculator.html
 - calculators/church-growth-rate-calculator.html
+- calculators/church-parking-lot-space-requirement-calculator.html
+- calculators/church-planting-launch-budget-calculator.html
+- calculators/church-small-group-multiplication-rate-calculator.html
+- calculators/church-sound-seating-capacity-calculator.html
 - calculators/churn-rate-calculator.html
 - calculators/cidr-subnet-calculator.html
 - calculators/cigarette-butts-cleanup-calculator.html
@@ -1318,15 +1327,6 @@ This is a bounded static audit. It does not certify domain correctness; formula 
 - calculators/dinghy-sail-area.html
 - calculators/dinner-party-wine.html
 - calculators/dio-calculator.html
-- calculators/direct-mail-response.html
-- calculators/direct-variation-calculator.html
-- calculators/discount-calculator.html
-- calculators/discount-hidden-compare.html
-- calculators/discounted-cash-flow-calculator-dcf.html
-- calculators/discretionary-spending.html
-- calculators/dishwasher-cost-per-load-calculator.html
-- calculators/dishwasher-load-cost.html
-- calculators/distance-between-two-points-calculator.html
 
 ## partially unsupported runtime (165)
 - calculators/10-1-arm-calculator.html — equations 3/4 compiled
