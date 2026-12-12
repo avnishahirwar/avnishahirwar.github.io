@@ -191,6 +191,7 @@ test("country policy is available even when a saved manual preference short-circ
   assert.match(experience, /function activeCountry\(\)/);
   assert.match(experience, /return \(document\.documentElement\.dataset\.fcCountry \|\| ""\)\.toUpperCase\(\) \|\|\s*countryForUrl\(location\.pathname\)/);
   assert.match(experience, /function tagCountryLinks\(\)/);
+  assert.match(experience, /data-fc-country-auto/);
 });
 
 test("selected visitor country overrides a different country encoded by the current page URL", () => {
@@ -207,8 +208,6 @@ test("selected visitor country overrides a different country encoded by the curr
   assert.equal(evaluate("US", "/in/"), "US", "selected US market must survive an India route");
   assert.equal(evaluate("CN", "/in/"), "CN", "selected China market must survive an India route");
   assert.equal(evaluate("", "/in/"), "IN", "route classification remains the fallback");
-});
-  assert.match(experience, /data-fc-country-auto/);
 });
 
 test("India tax collection and individual local calculators are classified by jurisdiction", () => {
