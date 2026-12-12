@@ -8,6 +8,7 @@ const country = fs.readFileSync(path.join(root, 'assets/fc-country-experience.js
 const search = fs.readFileSync(path.join(root, 'assets/site-search.js'), 'utf8');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const physics = fs.readFileSync(path.join(root, 'calculator/physics-calculators.html'), 'utf8');
+const directoryPage = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
 const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/site-search-index.json'), 'utf8'));
 
 test('World Top 20 appears first in homepage source', () => {
@@ -51,6 +52,8 @@ test('country geo script is deferred to avoid blocking first render', () => {
   assert.ok(home.includes('<script src="/assets/fc-geo.js?v=3" defer>'));
 });
 
-test('Physics directory retains the consent manager loader', () => {
-  assert.ok(physics.includes('<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>'));
+test('Physics and main calculator directories retain the consent manager loader', () => {
+  const loader = '<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>';
+  assert.ok(physics.includes(loader));
+  assert.ok(directoryPage.includes(loader));
 });
