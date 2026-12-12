@@ -51,7 +51,6 @@ const rows = [
   {u:'https://friendlycalculator.in/international/uk-income-tax-calculator.html',t:'UK Income Tax',d:'United Kingdom tax calculator for this jurisdiction',h:'UK tax'},
   {u:'https://friendlycalculator.in/international/china/',t:'China Calculators',d:'China tax CNY calculator tools for this jurisdiction',h:'China hub'},
   {u:'https://friendlycalculator.in/calculators/percentage-calculator.html',t:'Percentage Calculator',d:'General calculation tool for all jurisdictions worldwide',h:'Worldwide'},
-  {u:'https://friendlycalculator.in/international/canada-income-tax-calculator.html',t:'Canada Income Tax',d:'Canada tax calculator for this jurisdiction',h:'Canada'},
   {u:'https://friendlycalculator.in/calculators/gst-qst-calculator-canada.html',t:'Canada GST QST Calculator',d:'Canada tax calculator for this jurisdiction',h:'Canada'},
   {u:'https://friendlycalculator.in/calculators/income-tax-calculator-pakistan.html',t:'Pakistan Income Tax Calculator',d:'Pakistan tax calculator for this jurisdiction',h:'Pakistan'},
   {u:'https://friendlycalculator.in/calculators/income-tax-philippines-calculator.html',t:'Philippines Income Tax Calculator',d:'Philippines tax calculator for this jurisdiction',h:'Philippines'},
@@ -61,17 +60,17 @@ const rows = [
 
 test('India site search includes public country pages from every jurisdiction', async () => {
   const r = await runSearch('IN', 'jurisdiction', rows);
-  for (const title of ['GST Calculator India','Percentage Calculator','US Federal Income Tax','UK Income Tax','China Calculators','Canada Income Tax']) assert.match(r.html, new RegExp(title));
+  for (const title of ['GST Calculator India','Percentage Calculator','US Federal Income Tax','UK Income Tax','China Calculators','Canada GST QST']) assert.match(r.html, new RegExp(title));
 });
 
 test("China site search includes India and other countries public pages", async () => {
   const r = await runSearch('CN', 'jurisdiction', rows);
-  for (const title of ['China Calculators','GST Calculator India','US Federal Income Tax','UK Income Tax','Canada Income Tax']) assert.match(r.html, new RegExp(title));
+  for (const title of ['China Calculators','GST Calculator India','US Federal Income Tax','UK Income Tax','Canada GST QST']) assert.match(r.html, new RegExp(title));
 });
 
 test("US site search includes India and other countries public pages", async () => {
   const r = await runSearch('US', 'jurisdiction', rows);
-  for (const title of ['US Federal Income Tax','Percentage Calculator','GST Calculator India','UK Income Tax','China Calculators','Canada Income Tax']) assert.match(r.html, new RegExp(title));
+  for (const title of ['US Federal Income Tax','Percentage Calculator','GST Calculator India','UK Income Tax','China Calculators','Canada GST QST']) assert.match(r.html, new RegExp(title));
 });
 
 test("all countries public results remain available when the detected country is unknown", async () => {
@@ -82,9 +81,9 @@ test("all countries public results remain available when the detected country is
 });
 test('already-open site search retains worldwide results when a visitor changes country', async () => {
   const r = await runSearch('IN', 'jurisdiction', rows);
-  for (const title of ['GST Calculator India','US Federal Income Tax','UK Income Tax','China Calculators','Canada Income Tax']) assert.match(r.html, new RegExp(title));
+  for (const title of ['GST Calculator India','US Federal Income Tax','UK Income Tax','China Calculators','Canada GST QST']) assert.match(r.html, new RegExp(title));
   const changed = await r.setCountry('CN');
-  for (const title of ['GST Calculator India','US Federal Income Tax','UK Income Tax','China Calculators','Canada Income Tax']) assert.match(changed, new RegExp(title));
+  for (const title of ['GST Calculator India','US Federal Income Tax','UK Income Tax','China Calculators','Canada GST QST']) assert.match(changed, new RegExp(title));
 });
 test('India search includes other-country GST and tax systems', async () => {
   const r = await runSearch('IN', 'jurisdiction', rows);
