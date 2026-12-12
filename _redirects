@@ -22,6 +22,9 @@
 /partner/ /business/partnerships.html 301
 /calculator/partner.html /business/partnerships.html 301
 
+# Browser extension aliases.
+/extension.html /extension/ 301
+
 # Official Firefox extension landing page.
 /firefox-extension /firefox-extension/ 301
 /calculators/coffee-cold-brew-ratio-calculator.html /calculators/cold-brew-ratio-calculator.html 301
