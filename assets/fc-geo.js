@@ -3,27 +3,32 @@
 
   const style = document.createElement("style");
   style.id = "fc-geo-style";
-  style.textContent = "#top-20-calculators,#world-top-20-calculators,[data-fc-country]{display:none!important}";
   document.head.appendChild(style);
 
   function applyCountry(country) {
-    const isIndia = country === "IN";
-    const isKnown = typeof country === "string" && /^[A-Z]{2}$/.test(country);
+    const code = typeof country === "string" ? country.toUpperCase() : "";
+    const isKnown = /^[A-Z]{2}$/.test(code);
+    const isIndia = code === "IN";
+
+    if (!isKnown) {
+      document.documentElement.classList.remove("fc-in", "fc-intl");
+      style.textContent = "#top-20-calculators,#world-top-20-calculators{display:block!important}";
+      return;
+    }
+
     document.documentElement.classList.toggle("fc-in", isIndia);
     document.documentElement.classList.toggle("fc-intl", !isIndia);
-    const rules = [];
-    if (isIndia) {
-      rules.push("#top-20-calculators{display:block!important}");
-      rules.push("#world-top-20-calculators{display:none!important}");
-    } else {
-      rules.push("#top-20-calculators{display:none!important}");
-      rules.push("#world-top-20-calculators{display:block!important}");
-    }
-    if (isKnown) {
-      rules.push('[data-fc-country]:not([data-fc-country="' + country + '"]){display:none!important}');
-    } else {
-      rules.push("[data-fc-country]{display:none!important}");
-    }
+
+    const rules = isIndia
+      ? [
+          "#top-20-calculators{display:block!important}",
+          "#world-top-20-calculators{display:none!important}"
+        ]
+      : [
+          "#top-20-calculators{display:none!important}",
+          "#world-top-20-calculators{display:block!important}"
+        ];
+    rules.push('[data-fc-country]:not([data-fc-country="' + code + '"]){display:none!important}');
     style.textContent = rules.join("\n");
 
     if (!isIndia) {
