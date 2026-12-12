@@ -10,6 +10,7 @@ on:
       - "assets/site-shell.js"
       - "assets/site-shell.css"
       - "tests/no-google-programmable-search.test.cjs"
+      - "tests/share-bar-layout-stability.test.cjs"
   push:
     branches: [main]
     paths:
@@ -17,6 +18,7 @@ on:
       - "assets/site-shell.js"
       - "assets/site-shell.css"
       - "tests/no-google-programmable-search.test.cjs"
+      - "tests/share-bar-layout-stability.test.cjs"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +42,8 @@ jobs:
           node-version: 22
       - name: Check shared shell JavaScript syntax
         run: node --check assets/site-shell.js
+      - name: Verify reserved share-bar geometry and homepage touch targets
+        run: node --test tests/share-bar-layout-stability.test.cjs
       - name: Verify Google PSE is absent and native calculator search remains
         run: node --test tests/no-google-programmable-search.test.cjs
       - name: Verify Vercel Git deployments are disabled
