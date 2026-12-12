@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Print every affected path in check mode so large SEO metadata backlogs can be repaired completely.
+// Check mode is read-only; page files are changed only when --write is explicitly supplied.
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://friendlycalculator.in';
 const DEFAULT_IMAGE = `${ORIGIN}/og-friendly-calculator.png`;
