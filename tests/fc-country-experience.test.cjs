@@ -180,11 +180,23 @@ test("manual and detected country codes persist independently of available curre
   assert.match(experience, /if \(countrySelect\) countrySelect\.value = validCode/);
   assert.match(experience, /if \(window\.FCLocale\?\.setCountry\) window\.FCLocale\.setCountry\(code\)/);
 });
-test("homepage search and popular shortcuts apply country-specific filtering", () => {
+test("homepage search exposes country-specific calculator URLs to every visitor", () => {
   assert.match(homepage, /window\.FCCountryExperience\.allowsUrl\(item\.url\)/);
+  assert.match(experience, /allowsUrl: function \(\) \{\s*return true;/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/gst-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/salary-calculator\.html"/);
+});
+
+test("country-aware homepage styling hides only manually scoped content, never auto-tagged country links", () => {
+  assert.match(geo, /\[data-fc-country\]:not\(\[data-fc-country-auto\]\)/);
+  assert.match(geo, /\[data-fc-country\]:not\(\[data-fc-country-auto\]\):not\(\[data-fc-country=/);
+  assert.doesNotMatch(geo, /\[data-fc-country\]\{display:none!important\}/);
+});
+
+test("the public country directory lists 195 markets and provides a country-preselected worldwide calculator", () => {
+  assert.equal((countries.match(/<li class="country"/g) || []).length, 195);
+  assert.equal((countries.match(/class="mortgage-link" href="\/international\/global-mortgage-calculator\.html#country=/g) || []).length, 195);
 });
 test("country policy is available even when a saved manual preference short-circuits IP lookup", () => {
   assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));

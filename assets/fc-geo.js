@@ -3,7 +3,7 @@
 
   const style = document.createElement("style");
   style.id = "fc-geo-style";
-  style.textContent = "#top-20-calculators,#world-top-20-calculators,[data-fc-country]{display:none!important}";
+  style.textContent = "#top-20-calculators,#world-top-20-calculators,[data-fc-country]:not([data-fc-country-auto]){display:none!important}";
   document.head.appendChild(style);
 
   function applyCountry(country) {
@@ -20,9 +20,9 @@
       rules.push("#world-top-20-calculators{display:block!important}");
     }
     if (isKnown) {
-      rules.push('[data-fc-country]:not([data-fc-country="' + country + '"]){display:none!important}');
+      rules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + country + '"]){display:none!important}');
     } else {
-      rules.push("[data-fc-country]{display:none!important}");
+      rules.push("[data-fc-country]:not([data-fc-country-auto]){display:none!important}");
     }
     style.textContent = rules.join("\n");
 

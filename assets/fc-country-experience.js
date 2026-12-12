@@ -176,10 +176,10 @@
   window.FCCountryExperience = Object.freeze({
     getCountry: activeCountry,
     countryForUrl: countryForUrl,
-    allowsUrl: function (url) {
-      var current = activeCountry();
-      var pageCountry = countryForUrl(url);
-      return !current || !pageCountry || current === pageCountry;
+    // Country classification is for local defaults and labels only.
+    // Public URLs from every country must remain discoverable to every visitor.
+    allowsUrl: function () {
+      return true;
     },
   });
 
