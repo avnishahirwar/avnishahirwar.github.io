@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Print every affected path in check mode so large SEO metadata backlogs can be repaired completely.
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://friendlycalculator.in';
 const DEFAULT_IMAGE = `${ORIGIN}/og-friendly-calculator.png`;
