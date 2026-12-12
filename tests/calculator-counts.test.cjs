@@ -197,7 +197,7 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   assert.match(validate, /needs: generate/);
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
-  assert.ok(workflow.includes("'.github/workflows/generate-site-directory.yml'"));
+  assert.ok(workflow.includes("'!.github/workflows/generate-site-directory.yml'"), "workflow edits must be explicitly excluded from PR generator triggers");
   const pushPaths = workflow.split('  pull_request:')[0];
   const pullRequestPaths = workflow.split('  pull_request:')[1].split('  workflow_dispatch:')[0];
   assert.ok(pushPaths.includes("      - 'calculators/**'"), 'pushes should regenerate the directory when calculator routes change');
