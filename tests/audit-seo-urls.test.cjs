@@ -87,6 +87,23 @@ test('existing redirect chains are reported as warnings, not blocking URL valida
 
 
 
+test('public calendar calculator pages have page-specific document titles', () => {
+  const pages = [
+    'bce-ce-year-difference-calculator.html',
+    'hijri-gregorian-converter.html',
+    'kali-yuga-year-calculator.html',
+    'shaka-samvat-gregorian-converter.html',
+    'vikram-samvat-gregorian-converter.html',
+    'years-since-historical-event-calculator.html'
+  ];
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(__dirname, '../calculators', page), 'utf8');
+    const title = html.match(/<title>\s*([^<]+?)\s*<\/title>/i);
+    assert.ok(title && title[1].trim(), page + ' should have a non-empty document title');
+    assert.match(html, /<meta\s+property=["']og:title["']/i, page + ' should retain its social title');
+  }
+});
+
 test('legacy singular calculator and partnership paths are listed in redirect rules', () => {
   const redirects = fs.readFileSync(path.join(__dirname, '../_redirects'), 'utf8');
   for (const [route, target] of [
