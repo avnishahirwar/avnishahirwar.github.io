@@ -118,12 +118,12 @@ test("privacy policy discloses Cloudflare country detection and local preference
   assert.ok(privacy.includes("does not read or store the visitor’s raw IP address"));
 });
 
-test("regional content markers are scoped across shared pages", () => {
-  assert.ok(experience.includes('[data-region="in"]'));
-  assert.match(experience, /fc-india-only/);
-  assert.match(experience, /data-fc-country/);
+test("regional content remains visible and country markers are informational", () => {
+  assert.ok(homepage.includes('data-fc-country="IN"'));
+  assert.match(experience, /function tagCountryLinks\\(\\)/);
+  assert.doesNotMatch(experience, /fc-country-content-scope|display:none!important/);
+  assert.doesNotMatch(geo, /display:none!important/);
 });
-
 test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
   assert.match(experience, /announce\(null, "global-fallback"\)/);
   assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
