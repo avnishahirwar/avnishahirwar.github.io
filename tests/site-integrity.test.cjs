@@ -2575,7 +2575,7 @@ test('AI search and model-training crawlers can access public pages while restri
     const rules = group(agent);
     assert.match(rules, /Disallow: \/calculator\/admin\.html/);
     assert.match(rules, /Disallow: \/tests\//);
-    assert.match(rules, /Disallow: \/avnish-ai\//);
+    assert.doesNotMatch(rules, /Disallow: \/avnish-ai\//, 'removed microsite routes must remain crawlable so search engines can process their removal');
     assert.match(rules, /Disallow: \/admin\//);
   }
 });
