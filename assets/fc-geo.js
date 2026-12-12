@@ -3,7 +3,9 @@
 
   const style = document.createElement("style");
   style.id = "fc-geo-style";
-  style.textContent = "#top-20-calculators,#world-top-20-calculators,[data-fc-country]{display:none!important}";
+  // Keep public links visible while country preference is being resolved.
+  // Only manually scoped regional content may be hidden.
+  style.textContent = "[data-fc-country]:not([data-fc-country-auto]){display:none!important}";
   document.head.appendChild(style);
 
   function applyCountry(country) {
@@ -11,26 +13,23 @@
     const isKnown = typeof country === "string" && /^[A-Z]{2}$/.test(country);
     document.documentElement.classList.toggle("fc-in", isIndia);
     document.documentElement.classList.toggle("fc-intl", !isIndia);
-    const rules = [];
-    if (isIndia) {
-      rules.push("#top-20-calculators{display:block!important}");
-      rules.push("#world-top-20-calculators{display:none!important}");
-    } else {
-      rules.push("#top-20-calculators{display:none!important}");
-      rules.push("#world-top-20-calculators{display:block!important}");
-    }
+    const rules = [
+      "#world-top-20-calculators{display:block!important}",
+      isIndia
+        ? "#top-20-calculators{display:block!important}"
+        : "#top-20-calculators{display:none!important}"
+    ];
     if (isKnown) {
-      rules.push('[data-fc-country]:not([data-fc-country="' + country + '"]){display:none!important}');
+      rules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + country + '"]){display:none!important}');
     } else {
-      rules.push("[data-fc-country]{display:none!important}");
+      rules.push("[data-fc-country]:not([data-fc-country-auto]){display:none!important}");
     }
     style.textContent = rules.join("\n");
 
-    if (!isIndia) {
-      const world = document.getElementById("world-top-20-calculators");
-      const india = document.getElementById("top-20-calculators");
-      if (world && india && india.parentNode) india.parentNode.insertBefore(world, india);
-    }
+    // World Top 20 is always first; India Top 20 follows only for India.
+    const world = document.getElementById("world-top-20-calculators");
+    const india = document.getElementById("top-20-calculators");
+    if (world && india && india.parentNode) india.parentNode.insertBefore(world, india);
   }
 
   window.addEventListener("fc:country-detected", (event) => {
