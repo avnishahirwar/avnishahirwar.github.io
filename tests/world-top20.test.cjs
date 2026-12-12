@@ -25,7 +25,7 @@ test('homepage renders World Top 20 before India Top 20 and keeps crawlable link
   const world = html.indexOf('id="world-top-20-calculators"');
   const search = html.indexOf('id="home-tool-search-title"');
   assert.ok(world >= 0 && india > world && india < search);
-  assert.doesNotMatch(html, /\\/assets\\/fc-geo\\.js/i, 'homepage must not load the geo script that can hide or reorder sections');
+  assert.equal(html.includes('/assets/fc-geo.js'), false, 'homepage must not load the geo script that can hide or reorder sections');
   assert.ok(html.includes('data-world20'));
   const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
   assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
