@@ -11,7 +11,6 @@ Allow: /
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
 
-
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
@@ -48,4 +47,3 @@ Sitemap: https://friendlycalculator.in/sitemap-index.xml
 Sitemap: https://friendlycalculator.in/sitemap-daily.xml
 Sitemap: https://friendlycalculator.in/sitemap-uk-us.xml
 Sitemap: https://friendlycalculator.in/sitemap-news.xml
-Sitemap: https://friendlycalculator.in/sitemap-locales.xml
