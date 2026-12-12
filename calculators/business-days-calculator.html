@@ -116,4 +116,4 @@ const r=FC.business(s,e,o);out.innerHTML='<p class="big">'+FC.plural(r.business,
 else{const n=$('n').valueAsNumber;if(!Number.isInteger(n)||Math.abs(n)>20000){out.textContent='Enter a whole number of business days (up to 20,000).';return}
 if(wk.length===7){out.textContent='At least one day of the week must be a working day.';return}
 const d=FC.addBusiness(s,n,o);out.innerHTML='<p class="big">'+fmt(d)+'</p><p>'+FC.plural(Math.abs(n),'business day')+' '+(n<0?'before ':'after ')+fmt(s)+'. The start date itself is not counted.</p>'}}catch(err){out.textContent='Please check the values; this range could not be calculated.'}}
-$('calculate').addEventListener('click',run);})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$('calculate').addEventListener('click',run);})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

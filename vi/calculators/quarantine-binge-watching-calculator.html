@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const e=FC.v('ep'),l=FC.v('len'),s=FC.v('skip')||0,h=FC.v('hpd');if(!FC.ok(e,l,h)||e<=0||l<=s||h<=0){out.textContent='Enter episodes, an episode length longer than the skipped time, and hours per day.';return}
 const t=e*(l-s);out.innerHTML=FC.big('Total: '+FC.dur(t))+FC.table([['In days of non-stop viewing',FC.num(t/1440,2)],['Days at '+FC.num(h,2)+' h a day',FC.plural(Math.ceil(t/(h*60)),'day')],['Episodes per day',FC.num(h*60/(l-s),1)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

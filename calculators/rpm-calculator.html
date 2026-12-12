@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const v=FC.v('v'),g=FC.v('g'),fd=FC.v('fd'),d=FC.v('d');if(!FC.ok(v,g,fd,d)||v<0||g<=0||fd<=0||d<=0){out.textContent='Enter speed, ratios and tire diameter.';return}
 const c=Math.PI*d/1000,w=v*1000/60/c,e=w*g*fd;out.innerHTML=FC.big(FC.num(e,0)+' engine RPM')+FC.table([['Wheel RPM',FC.num(w,1)],['Tire circumference',FC.num(c,3)+' m'],['Overall ratio',FC.num(g*fd,3)+' : 1'],['Speed per 1,000 RPM',FC.num(v/e*1000,1)+' km/h']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

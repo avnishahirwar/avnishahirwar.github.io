@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const c=FC.v('cap'),a=FC.v('a'),b=FC.v('b'),e=FC.v('eff'),r=FC.v('r'),w=FC.v('whkm');if(!FC.ok(c,a,b,e,r,w)||b<=a||a<0||b>100||e<=0){out.textContent='Enter a target charge above the starting charge, and positive values.';return}
 const kb=c*(b-a)/100,kg=kb/(e/100),cost=kg*r,km=kb*1000/w;out.innerHTML=FC.big('Charging cost: '+FC.fix(cost))+FC.table([['Energy added to battery',FC.num(kb,2)+' kWh'],['Energy drawn from the grid',FC.num(kg,2)+' kWh'],['Range added',FC.num(km,0)+' km'],['Cost per km',FC.fix(cost/km)],['Full 0–100% charge',FC.fix(c/(e/100)*r)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

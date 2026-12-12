@@ -46,4 +46,4 @@ function run(){const a=FC.tm('a'),b=FC.tm('b'),h=FC.v('hrs');if(!FC.ok(a,b)){out
 let d=b-a;if(d<0)d+=1440;const rows=[['Hours and minutes',FC.dur(d)],['Seconds',FC.num(d*60,0)],['Decimal hours',FC.num(d/60,4)]];
 if(Number.isFinite(h)&&h>=0)rows.push([FC.num(h,4)+' hours',FC.num(h*60,2)+' minutes = '+FC.num(h*3600,0)+' seconds']);
 out.innerHTML=FC.big(FC.num(d,0)+' minutes')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

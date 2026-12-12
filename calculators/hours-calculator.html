@@ -46,4 +46,4 @@ function run(){const a=FC.tm('a'),b=FC.tm('b'),br=FC.v('br')||0,r=FC.v('rate');i
 let span=b-a;const night=span<=0;if(night)span+=1440;const w=span-br;if(w<0){out.textContent='The break is longer than the time between start and end.';return}
 const rows=[['Time between start and end',FC.dur(span)+(night?' (ends next day)':'')],['Break',FC.num(br,0)+' min'],['Decimal hours',FC.num(w/60,2)]];if(Number.isFinite(r)&&r>0)rows.push(['Pay at '+FC.num(r)+' per hour',FC.fix(w/60*r)]);
 out.innerHTML=FC.big('Hours worked: '+FC.dur(w))+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

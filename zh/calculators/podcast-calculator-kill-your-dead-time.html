@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const m=FC.v('m'),d=FC.v('d'),L=FC.v('len'),sp=Number($('sp').value),bk=FC.v('back');if(!FC.ok(m,d,L)||m<=0||L<=0){out.textContent='Enter listening minutes and an episode length above zero.';return}
 const ep=m*d*sp/L,rows=[['Episodes per week',FC.num(ep,1)],['Time saved by speed per week',FC.dur(m*d*sp-m*d)]];if(bk>0)rows.push(['Weeks to clear '+FC.num(bk,0)+' episodes',FC.num(bk/ep,1)]);
 out.innerHTML=FC.big('About '+FC.num(ep*52,0)+' episodes a year')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

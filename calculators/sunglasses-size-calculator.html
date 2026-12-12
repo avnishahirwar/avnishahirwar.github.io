@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const f=FC.v('fw'),b=FC.v('br'),l=FC.v('lw');if(!FC.ok(f,b)||f<=0||b<=0){out.textContent='Enter your face width and a bridge width.';return}
 const lens=(f-b-10)/2,cat=lens<50?'Small':lens<=54?'Medium':'Large',rows=[['Suggested frame width',FC.num(f,0)+' mm (±5 mm)'],['Size category',cat]];if(l>0){const fr=2*l+b+10,d=fr-f;rows.push(['Frame '+l+'-'+b+' total width',FC.num(fr,0)+' mm ('+(Math.abs(d)<=5?'good fit':d>0?FC.num(d,0)+' mm wider than your face':FC.num(-d,0)+' mm narrower than your face')+')'])}
 out.innerHTML=FC.big('Look for a lens width of about '+FC.num(lens,1)+' mm')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

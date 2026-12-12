@@ -61,4 +61,4 @@ function run(){const a=$('a').value;if(!FC.ok(a)){out.textContent='Enter a valid
 const y=Number(a.slice(0,4)),v=$('bd').value;const lo=FC.addDays(FC.addYMD(a,-(n+1),0,0),1),hi=FC.addYMD(a,-n,0,0);
 if(v==='unk'){out.innerHTML='<p class="big">'+(y-n-1)+' or '+(y-n)+'</p><p>Born between '+FC.fmt(lo)+' and '+FC.fmt(hi)+'.</p>';return}
 const by=v==='yes'?y-n:y-n-1;out.innerHTML='<p class="big">Born in '+by+'</p>'+FC.table([['Age',FC.plural(n,'year')+' on '+FC.long(a)],['Birthday this year',v==='yes'?'Already happened':'Still to come'],['Full possible range',FC.fmt(lo)+' to '+FC.fmt(hi)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const c=FC.v('c'),t=FC.v('t'),g=FC.v('g'),tr=FC.v('tr')||0,ev=FC.v('ev');if(!FC.ok(c,t,g,ev)||t<=c||g<=0||ev<=0){out.textContent='Enter a target longer than the current length and a growth rate above zero.';return}
 const net=g-tr/ev;if(net<=0){out.textContent='Your trims remove as much as grows; trim less or less often.';return}const m=(t-c)/net;out.innerHTML=FC.big('About '+FC.num(m,1)+' months ('+FC.num(m/12,1)+' years)')+FC.table([['Net growth per month',FC.num(net,2)+' cm'],['Length to grow',FC.num(t-c,1)+' cm'],['Without trims',FC.num((t-c)/g,1)+' months']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

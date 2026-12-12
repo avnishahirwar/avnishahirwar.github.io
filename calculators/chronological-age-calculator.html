@@ -113,4 +113,4 @@ else{h='<p class="big">'+P(wk,'week')+' and '+P(wd,'day')+' old</p><table class=
 if(due){const g=FC.dnum(due)-FC.dnum(dob);if(g<=0){h+='<tr><th scope="row">Corrected age</th><td>Not needed: due date is on or before the birth date.</td></tr>'}else if(FC.dnum(asof)<FC.dnum(due)){h+='<tr><th scope="row">Corrected age</th><td>Not yet started: the due date ('+due+') has not been reached. Born '+P(Math.floor(g/7),'week')+' and '+P(g%7,'day')+' early.</td></tr>'}else{const c=FC.ymd(due,asof);h+='<tr><th scope="row">Born early by</th><td>'+P(Math.floor(g/7),'week')+' and '+P(g%7,'day')+'</td></tr><tr><th scope="row">Corrected (adjusted) age</th><td>'+P(Math.floor(c.total/7),'week')+' and '+P(c.total%7,'day')+' ('+P(c.months,'month')+' and '+P(c.d,'day')+')</td></tr>'}}
 h+='</tbody></table>'}
 out.innerHTML=h}
-$('calculate').addEventListener('click',run);})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$('calculate').addEventListener('click',run);})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

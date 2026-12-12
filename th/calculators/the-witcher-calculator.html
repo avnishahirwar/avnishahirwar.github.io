@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const b=FC.v('b'),p=FC.v('p'),r=FC.v('pph'),m=FC.v('mpd');if(!FC.ok(b,p,r,m)||b<=0||p<=0||r<=0||m<=0){out.textContent='All values must be above zero.';return}
 const P=b*p,h=P/r,days=Math.ceil(h*60/m);out.innerHTML=FC.big(FC.num(h,1)+' hours of reading')+FC.table([['Total pages',FC.num(P,0)],['Days at '+m+' minutes a day',FC.num(days,0)],['Days per book',FC.num(days/b,1)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

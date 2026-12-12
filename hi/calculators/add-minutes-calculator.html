@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const s=FC.tm('st'),m=FC.v('mn');if(!FC.ok(s,m)||m<0||!Number.isInteger(m)){out.textContent='Enter a start time and a whole number of minutes.';return}
 const t=s+($('op').value==='add'?m:-m),d=Math.floor(t/1440);
 out.innerHTML=FC.big('Result: '+FC.clock(t))+FC.table([['Change',($('op').value==='add'?'+':'−')+' '+FC.dur(m)],['Day',d===0?'Same day':d>0?FC.num(d,0)+' day'+(d>1?'s':'')+' later':FC.num(-d,0)+' day'+(d<-1?'s':'')+' earlier']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

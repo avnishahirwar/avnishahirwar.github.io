@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 const F={d:[0.832,42.6],p:[0.745,43.4]};function run(){const ff=FC.v('ff'),p=FC.v('pw'),f=F[$('fuel').value];if(!FC.ok(ff,p)||ff<=0||p<=0){out.textContent='Enter fuel flow and power above zero.';return}
 const kw=$('pu').value==='hp'?p*0.745699872:p,gh=ff*f[0]*1000,b=gh/kw;out.innerHTML=FC.big('BSFC: '+FC.num(b,1)+' g/kWh')+FC.table([['In lb/(hp·h)',FC.num(b/608.277,4)],['Fuel mass flow',FC.num(gh/1000,3)+' kg/h'],['Brake thermal efficiency',FC.num(3600/(b*f[1])*100,1)+'%']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

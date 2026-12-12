@@ -124,7 +124,7 @@ function convert(){const t=$('type').value,n=Number($('value').value);if(!Number
 $('type').addEventListener('change',fill);$('rule').addEventListener('change',fill);['value','rate','custom'].forEach(id=>$(id).addEventListener('input',convert));['from','to'].forEach(id=>$(id).addEventListener('change',convert));$('convert').addEventListener('click',convert);$('swap').addEventListener('click',()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;convert()});$('reset').addEventListener('click',()=>{$('value').value=1;$('rate').value=1;$('rule').value='9.5';$('custom').value=9.5;fill()});fill();
 })();
 </script>
-<script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
+<script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script>
 <script defer src="/assets/share-print.js?v=20261207"></script>
 </body>
 </html>

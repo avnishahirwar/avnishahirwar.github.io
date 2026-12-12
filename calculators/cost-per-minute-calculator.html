@@ -36,4 +36,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const c=FC.v('c'),h=FC.v('h')||0,m=FC.v('m')||0,pp=FC.v('pp')||1,t=h*60+m;if(!(c>=0)||t<=0||pp<1){out.textContent='Enter a cost and a duration above zero.';return}
 out.innerHTML=FC.big(FC.fix(c/t)+' per minute')+FC.table([['Per hour',FC.fix(c/t*60)],['Per second',FC.num(c/t/60,4)],['Duration',FC.dur(t)],['Per person per minute',FC.fix(c/t/pp)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -47,4 +47,4 @@ function run(){const w=FC.v('w1'),a=FC.v('a1'),r=FC.v('r1');if(!FC.ok(w,a,r)||w<
 const rows=[['Sidewall height',FC.num(t.sw,1)+' mm'],['Circumference',FC.num(t.c,0)+' mm'],['Revolutions per km',FC.num(1e6/t.c,1)]];const w2=FC.v('w2'),a2=FC.v('a2'),r2=FC.v('r2');
 if(w2>0&&a2>0&&r2>0){const n=tyre(w2,a2,r2),p=(n.d/t.d-1)*100;rows.push(['New size '+w2+'/'+a2+'R'+r2+' diameter',FC.num(n.d,1)+' mm ('+(p>=0?'+':'')+FC.num(p,2)+'%)'],['When the speedometer shows 100',FC.num(100*n.d/t.d,1)+' actual']) }
 out.innerHTML=FC.big(w+'/'+a+'R'+r+': '+FC.num(t.d,1)+' mm diameter')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

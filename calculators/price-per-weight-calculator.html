@@ -36,4 +36,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 const G={g:1,kg:1000,oz:28.349523125,lb:453.59237};function run(){const p=FC.v('p'),w=FC.v('w');if(!FC.ok(p,w)||p<0||w<=0){out.textContent='Enter a price and a weight above zero.';return}const g=w*G[$('u').value],pg=p/g;
 out.innerHTML=FC.big(FC.fix(pg*1000)+' per kg')+FC.table([['Per 100 g',FC.fix(pg*100)],['Per gram',FC.num(pg,4)],['Per pound',FC.fix(pg*G.lb)],['Per ounce',FC.fix(pg*G.oz)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

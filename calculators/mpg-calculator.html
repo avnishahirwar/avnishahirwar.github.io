@@ -37,4 +37,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const mi=FC.v('mi'),g=FC.v('g'),p=FC.v('p');if(!FC.ok(mi,g)||mi<=0||g<=0){out.textContent='Enter miles and gallons above zero.';return}
 const mpg=mi/g,L=g*($('gu').value==='us'?3.785411784:4.54609),km=mi*1.609344,rows=[['L/100 km',FC.num(L/km*100,2)],['km per litre',FC.num(km/L,2)]];if(p>0)rows.push(['Fuel cost per mile',FC.fix(p/mpg)]);
 out.innerHTML=FC.big(FC.num(mpg,1)+' MPG')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

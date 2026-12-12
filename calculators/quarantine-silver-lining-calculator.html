@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const d=FC.v('days'),cm=FC.v('cm')||0,cc=FC.v('cc')||0,oc=FC.v('oc')||0,x=FC.v('extra')||0;if(!(d>0)){out.textContent='Enter the number of days.';return}
 const net=(cc+oc-x)*d;out.innerHTML=FC.big('Time saved: '+FC.num(cm*d/60,1)+' hours')+FC.table([['Money saved before extra costs',FC.fix((cc+oc)*d)],['Extra home costs',FC.fix(x*d)],['Net money saved',FC.fix(net)],['Commute time in 8-hour days',FC.num(cm*d/480,1)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

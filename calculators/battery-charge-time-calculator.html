@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const c=FC.v('c'),i=FC.v('i'),a=FC.v('a'),b=FC.v('b'),e=FC.v('e');if(!FC.ok(c,i,a,b,e)||c<=0||i<=0||b<=a||e<=0){out.textContent='Enter a capacity, a charging rate above zero and a target above the start.';return}
 const h=c*(b-a)/100/i/(e/100);out.innerHTML=FC.big('About '+FC.dur(h*60))+FC.table([['Hours (decimal)',FC.num(h,2)],['Charge added',FC.num(c*(b-a)/100,1)+' '+({mah:'mAh',ah:'Ah',wh:'Wh'})[$('u').value]],['Without losses',FC.dur(c*(b-a)/100/i*60)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

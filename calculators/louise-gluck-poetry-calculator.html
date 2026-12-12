@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const p=FC.v('po'),l=FC.v('li'),w=FC.v('wl'),s=FC.v('sil'),a=FC.v('alo'),pd=FC.v('daily');if(!FC.ok(p,l,w,s,a)||p<=0||l<=0||w<=0||s<=0||a<=0){out.textContent='All values must be above zero.';return}
 const W=p*l*w,rows=[['Words',FC.num(W,0)],['Reading aloud at '+a+' wpm',FC.dur(W/a)],['Average poem, silently',FC.num(l*w/s*60,0)+' seconds']];if(pd>0)rows.push(['Days at '+pd+' poems a day',FC.plural(Math.ceil(p/pd),'day')]);
 out.innerHTML=FC.big('Silent reading: about '+FC.dur(W/s))+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

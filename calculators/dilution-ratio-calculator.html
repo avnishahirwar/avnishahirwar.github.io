@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const n=FC.v('n'),v=FC.v('v'),u=FC.esc($('u').value.trim()||'ml'),c1=FC.v('c1');if(!FC.ok(n,v)||n<0||v<=0){out.textContent='Enter a ratio and a final volume above zero.';return}
 const c=v/(n+1),rows=[['Water',FC.num(v-c,2)+' '+u],['Concentrate share',FC.num(100/(n+1),2)+'%']];if(c1>0)rows.push(['Final strength',FC.num(c1/(n+1),3)+'%']);
 out.innerHTML=FC.big('Concentrate: '+FC.num(c,2)+' '+u)+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

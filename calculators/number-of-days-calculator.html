@@ -62,4 +62,4 @@ function run(){const md=$('mode').value;if(md==='range'){let a=$('a').value,b=$(
 const y=Number($('yr').value);if(!Number.isInteger(y)||y<1000||y>9999){out.textContent='Enter a year from 1000 to 9999.';return}
 if(md==='month'){const m=Number($('mo').value),n=FC.dim(y,m);out.innerHTML='<p class="big">'+n+' days</p><p>'+FC.MN[m]+' '+y+' starts on '+FC.DN[FC.dow(FC.dnum(y+'-'+FC.pad(m+1)+'-01'))]+' and ends on '+FC.DN[FC.dow(FC.dnum(y+'-'+FC.pad(m+1)+'-'+n))]+'.'+(m===1?(FC.isLeap(y)?' '+y+' is a leap year.':' '+y+' is not a leap year.'):'')+'</p>';return}
 const L=FC.isLeap(y);out.innerHTML='<p class="big">'+(L?366:365)+' days</p><p>'+y+(L?' is a leap year, so February has 29 days.':' is a common year, so February has 28 days.')+'</p>'}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

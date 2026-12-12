@@ -119,4 +119,4 @@ if(KIND==='until'){const e=$('e').value;if(!e){out.textContent='Pick a date and 
 const tick=()=>{const sec=Math.round((target-new Date())/1000);out.innerHTML=sec>=0?'<p class="big">'+FC.fmtSecs(sec)+'</p><p>until '+name.replace(/[<>&]/g,'')+' ('+target.toLocaleString()+'). That is '+FC.fmtNum(sec/86400,2)+' days or '+FC.fmtNum(sec/3600,1)+' hours.</p>':'<p class="big">'+FC.fmtSecs(-sec)+' ago</p><p>'+name.replace(/[<>&]/g,'')+' has already passed.</p>'};tick();timer=setInterval(tick,1000)}}
 $('calculate').addEventListener('click',run);const nb=$('now');if(nb)nb.addEventListener('click',()=>{$('e').value=local(new Date())});
 if(KIND==='until'){const d=new Date();$('e').value=(d.getFullYear()+1)+'-01-01T00:00'}
-if(KIND==='span'){$('s').value='2026-12-01T09:00';$('e').value='2026-12-03T17:30'}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+if(KIND==='span'){$('s').value='2026-12-01T09:00';$('e').value='2026-12-03T17:30'}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

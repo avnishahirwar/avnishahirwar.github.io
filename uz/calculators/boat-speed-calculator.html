@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const l=FC.v('lwl'),d=FC.v('dist'),t=(FC.v('h')||0)+(FC.v('m')||0)/60;if(!(l>0)){out.textContent='Enter the waterline length.';return}
 const hs=1.34*Math.sqrt(l),rows=[['Hull speed in km/h',FC.num(hs*1.852,1)],['Hull speed in mph',FC.num(hs*1.150779,1)],['Waterline length in metres',FC.num(l*0.3048,2)]];if(d>0&&t>0){const k=d/t;rows.push(['Trip average speed',FC.num(k,2)+' kn = '+FC.num(k*1.852,1)+' km/h = '+FC.num(k*1.150779,1)+' mph'])}
 out.innerHTML=FC.big('Hull speed: '+FC.num(hs,2)+' knots')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

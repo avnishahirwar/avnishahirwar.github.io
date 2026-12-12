@@ -46,4 +46,4 @@ function run(){const mo=$('mode').value,d=FC.v('d'),v=FC.v('v'),t=(FC.v('h')||0)
 if(mo==='v'){if(!(d>=0)||t<=0){out.textContent='Enter distance and a time above zero.';return}const s=d/t;out.innerHTML=FC.big(FC.num(s,2)+' km/h')+FC.table([['mph',FC.num(s/1.609344,2)],['m/s',FC.num(s/3.6,2)],['Pace',FC.num(60/s,2)+' min per km']]);return}
 if(mo==='d'){if(!(v>=0)||t<=0){out.textContent='Enter speed and time.';return}out.innerHTML=FC.big(FC.num(v*t,2)+' km')+FC.table([['Miles',FC.num(v*t/1.609344,2)]]);return}
 if(!(d>=0)||!(v>0)){out.textContent='Enter distance and a speed above zero.';return}out.innerHTML=FC.big(FC.dur(d/v*60))+FC.table([['Decimal hours',FC.num(d/v,3)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

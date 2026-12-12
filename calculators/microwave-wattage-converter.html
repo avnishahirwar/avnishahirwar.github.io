@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const m=FC.v('m')||0,s=FC.v('s')||0,a=FC.v('w1'),b=FC.v('w2');if(!FC.ok(a,b)||a<=0||b<=0||m*60+s<=0){out.textContent='Enter a cooking time and both wattages.';return}
 const t=Math.round((m*60+s)*a/b);out.innerHTML=FC.big('Cook for '+Math.floor(t/60)+' min '+FC.pad(t%60)+' s')+FC.table([['Total seconds',FC.num(t,0)],['Change',(t>=m*60+s?'+':'−')+' '+Math.abs(t-(m*60+s))+' s']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

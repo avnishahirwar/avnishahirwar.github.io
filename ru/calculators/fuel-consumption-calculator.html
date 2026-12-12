@@ -87,4 +87,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const d=FC.v('d'),f=FC.v('f'),p=FC.v('p');if(!FC.ok(d,f)||d<=0||f<=0){out.textContent='Enter distance and fuel above zero.';return}
 const km=$('du').value==='mi'?d*1.609344:d,L=f*({l:1,us:3.785411784,uk:4.54609})[$('fu').value],l100=L/km*100,rows=[['km per litre',FC.num(km/L,2)],['MPG (US)',FC.num(235.214583/l100,1)],['MPG (UK)',FC.num(282.480936/l100,1)]];if(p>0)rows.push(['Fuel cost per km',FC.fix(L*p/km)]);
 out.innerHTML=FC.big(FC.num(l100,2)+' L/100 km')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

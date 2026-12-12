@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const h=FC.v('h'),v=FC.v('v'),mi=FC.v('mi');if(!FC.ok(h,v)||h<0||v<=0){out.textContent='Enter engine hours and an average speed above zero.';return}
 const m=h*v,rows=[['Kilometres',FC.num(m*1.609344,0)+' km'],['Average speed',FC.num(v,1)+' mph = '+FC.num(v*1.609344,1)+' km/h']];if(mi>0)rows.push([FC.num(mi,0)+' miles',FC.num(mi/v,1)+' engine hours']);
 out.innerHTML=FC.big(FC.num(m,0)+' miles')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

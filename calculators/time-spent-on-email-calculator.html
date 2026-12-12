@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const e=FC.v('e'),m=FC.v('m'),dw=FC.v('dw'),wy=FC.v('wy'),hw=FC.v('hw');if(!FC.ok(e,m,dw,wy,hw)||e<0||m<0||dw<1||wy<1||hw<=0){out.textContent='Check the inputs; all values must be zero or more.';return}
 const d=e*m,w=d*dw,y=w*wy;out.innerHTML=FC.big(FC.num(y/60,1)+' hours a year on email')+FC.table([['Per day',FC.dur(d)],['Per week',FC.num(w/60,1)+' hours'],['Share of working week',FC.num(w/60/hw*100,1)+'%'],['Per year, in 8-hour workdays',FC.num(y/480,1)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

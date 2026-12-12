@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const m=FC.v('m'),p=FC.v('p'),y=FC.v('y');if(!FC.ok(m,p,y)||m<0||p<0||y<1){out.textContent='Check the inputs.';return}
 const s=m*12*y;out.innerHTML=FC.big(FC.num(s,0)+' single socks lost')+FC.table([['Pairs broken (worst case)',FC.num(s,0)+' → '+FC.fix(s*p)],['Pairs lost (if both go together)',FC.num(s/2,0)+' → '+FC.fix(s/2*p)],['Odd socks left behind (worst case)',FC.num(s,0)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

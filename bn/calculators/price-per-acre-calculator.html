@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 const M={ac:4046.8564224,ha:10000,sqft:0.09290304,sqm:1,sqyd:0.83612736};
 function run(){const p=FC.v('p'),a=FC.v('a');if(!FC.ok(p,a)||p<0||a<=0){out.textContent='Enter a price and an area above zero.';return}const m=a*M[$('u').value],pm=p/m;
 out.innerHTML=FC.big(FC.fix(pm*M.ac)+' per acre')+FC.table([['Per hectare',FC.fix(pm*M.ha)],['Per square foot',FC.fix(pm*M.sqft)],['Per square metre',FC.fix(pm)],['Per square yard',FC.fix(pm*M.sqyd)],['Area in acres',FC.num(m/M.ac,4)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const h=FC.v('h'),w=FC.v('w'),f=+$('exp').value,hr=FC.v('hrs'),re=FC.v('re'),d=FC.v('days'),bt=FC.v('bt');if(!FC.ok(h,w,hr,re,d,bt)||h<=0||w<=0||re<=0||bt<=0){out.textContent='Check the inputs.';return}
 const bsa=Math.sqrt(h*w/3600),g=bsa*1e4*f*2/1000,n=Math.max(1,Math.ceil(hr/re)),tot=g*n*d;out.innerHTML=FC.big(FC.num(g,1)+' ml per application')+FC.table([['Body surface area (Mosteller)',FC.num(bsa,2)+' m²'],['Applications per day',n],['Total for '+FC.plural(d,'day'),FC.num(tot,0)+' ml'],['Bottles of '+FC.num(bt,0)+' ml',FC.num(Math.ceil(tot/bt),0)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

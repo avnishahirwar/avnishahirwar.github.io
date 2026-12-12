@@ -51,4 +51,4 @@ window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 $('a').value=FC.addYMD(FC.today(),0,-6,0);$('b').value=FC.today();
 function run(){let a=$('a').value,b=$('b').value;if(!FC.ok(a)||!FC.ok(b)){out.textContent='Enter two valid dates.';return}if(FC.dnum(b)<FC.dnum(a))[a,b]=[b,a];const r=FC.ymd(a,b);
 out.innerHTML='<p class="big">'+FC.plural(r.months,'month')+(r.d?' and '+FC.plural(r.d,'day'):'')+'</p>'+FC.table([['From',FC.fmt(a)],['To',FC.fmt(b)],['Years, months, days',FC.ymdText(r)],['Total days',FC.num(r.total)],['Approximate decimal months',FC.num(r.total/30.436875,2)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

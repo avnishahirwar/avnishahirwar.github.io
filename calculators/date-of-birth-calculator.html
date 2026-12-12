@@ -62,4 +62,4 @@ window.FCdob=dob;
 function run(){const a=$('a').value;if(!FC.ok(a)){out.textContent='Enter a valid date.';return}const y=FC.int('y',0,150),m=FC.int('m',0,11),d=FC.int('d',0,31);if([y,m,d].includes(null)){out.textContent='Enter whole numbers: years 0–150, months 0–11, days 0–31.';return}
 const b=dob(a,y,m,d);if(!FC.ok(b)){out.textContent='The result is outside years 1000 to 9999.';return}const chk=FC.ymd(b,a);
 out.innerHTML='<p class="big">'+FC.fmt(b)+'</p>'+FC.table([['Age entered',FC.ymdText({y,m,d})+' on '+FC.long(a)],['Check: age on that date',FC.ymdText(chk)],['Days lived',FC.num(chk.total)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

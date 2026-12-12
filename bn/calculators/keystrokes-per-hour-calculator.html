@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const k=FC.v('k'),m=FC.v('min'),er=FC.v('err')||0;if(!FC.ok(k,m)||k<0||m<=0||er<0||er>k){out.textContent='Enter the keystrokes, a time above zero and errors no more than the keystrokes.';return}
 const kpm=k/m,net=(k-er)/m;out.innerHTML=FC.big(FC.num(kpm*60,0)+' keystrokes per hour')+FC.table([['Keystrokes per minute',FC.num(kpm,1)],['Approximate words per minute',FC.num(kpm/5,1)],['Net KPH (excluding error keystrokes)',FC.num(net*60,0)],['Accuracy',FC.num(k?((k-er)/k*100):0,1)+'%']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

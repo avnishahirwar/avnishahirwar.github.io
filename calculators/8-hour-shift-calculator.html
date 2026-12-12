@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const s=FC.tm('st'),h=FC.v('hr'),b=FC.v('br');if(!FC.ok(s,h,b)||h<=0||h>24||b<0||b>240){out.textContent='Enter a start time, shift length from 0.25 to 24 hours and a break from 0 to 240 minutes.';return}
 const unp=$('unp').checked,span=h*60+(unp?b:0),end=s+span,days=Math.floor(end/1440);
 out.innerHTML=FC.big('Shift ends at '+FC.clock(end)+(days?' the next day':''))+FC.table([['Paid time',FC.dur(h*60)],['Break',FC.num(b,0)+' min '+(unp?'(unpaid)':'(paid, inside the shift)')],['Total time at work',FC.dur(span)],['Paid hours as a decimal',FC.num(h,2)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -36,4 +36,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const p=FC.v('p'),k=FC.v('k'),i=FC.v('i'),d=FC.v('d')||0;if(!FC.ok(p,k,i)||p<0||k<1||i<1||d<0||d>100){out.textContent='Enter a price, packs and items per pack.';return}
 const n=k*i,t=p*(1-d/100),u=t/n;out.innerHTML=FC.big(FC.fix(u)+' per item')+FC.table([['Items in total',FC.num(n,0)],['Price after discount',FC.fix(t)],['Per pack',FC.fix(t/k)],['Per dozen',FC.fix(u*12)],['Per 100 items',FC.fix(u*100)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

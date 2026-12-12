@@ -88,4 +88,4 @@ function fit(x,k){for(const r of C)if(x<=r[k]+1e-9)return r[0];return null}
 function run(){let b=FC.v('b'),w=FC.v('w'),h=FC.v('h');if(!FC.ok(b,w,h)||b<=0||w<=0||h<=0){out.textContent='Enter all three measurements.';return}if($('un').value==='cm'){b/=2.54;w/=2.54;h/=2.54}
 const s=[fit(b,1),fit(w,2),fit(h,3)];if(s.includes(null)){out.textContent='One or more measurements is above this chart (US 20); check a plus-size chart from the brand.';return}const us=Math.max(...s);
 out.innerHTML=FC.big('US '+us+' · UK '+(us+4)+' · EU '+(us+30))+FC.table([['By bust','US '+s[0]],['By waist','US '+s[1]],['By hips','US '+s[2]]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

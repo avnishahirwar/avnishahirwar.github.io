@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const c=FC.v('ch'),h=FC.v('ht');if(!FC.ok(c,h)||c<28||c>62||h<140){out.textContent='Enter a chest measurement of 28–62 inches and your height.';return}
 const s=Math.round(c),L=h<173?'S':h<=183?'R':'L',N={S:'Short',R:'Regular',L:'Long'}[L];out.innerHTML=FC.big('Jacket size '+s+L)+FC.table([['US/UK size',s+' '+N],['EU size',(s+10)+' (approx.)'],['Chest in cm',FC.num(c*2.54,1)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

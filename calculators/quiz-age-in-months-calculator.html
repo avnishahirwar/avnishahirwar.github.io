@@ -65,4 +65,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 if(!$('asof').value)$('asof').value=FC.today();
 function run(){const a=$('dob').value,b=$('asof').value;if(!FC.ok(a)||!FC.ok(b)||FC.dnum(b)<FC.dnum(a)){out.textContent='Enter a date of birth on or before the “age on” date.';return}
 const r=FC.ymd(a,b);out.innerHTML=FC.big(FC.num(r.months,0)+' months'+(r.d?' and '+FC.plural(r.d,'day'):''))+FC.table([['Years, months, days',FC.ymdText(r)],['Weeks',FC.wd(r.total)],['Days',FC.num(r.total,0)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

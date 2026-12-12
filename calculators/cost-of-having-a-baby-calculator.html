@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const g=id=>FC.v(id)||0,ins=g('ins');if(ins<0||ins>100){out.textContent='Insurance share must be 0–100%.';return}
 const med=(g('pre')+g('del'))*(1-ins/100),mon=g('dia')+g('food')+g('clo')+g('care')+g('hc'),mo=g('mo')||12,t=med+g('gear')+mon*mo;
 out.innerHTML=FC.big('Estimated total: '+FC.fix(t))+FC.table([['Medical costs you pay',FC.fix(med)],['One-time items',FC.fix(g('gear'))],['Monthly costs',FC.fix(mon)+' × '+mo+' = '+FC.fix(mon*mo)],['Average per month',FC.fix(t/mo)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

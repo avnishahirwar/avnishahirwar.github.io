@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const h=FC.v('h'),c=FC.v('c'),r=FC.v('r'),s=FC.v('s')||0,v=FC.v('v')||0;if(!FC.ok(h,c,r)||h<0||c<1||r<0){out.textContent='Check the inputs.';return}
 const pv=h*c*r+s;out.innerHTML=FC.big(FC.fix(pv)+' per visit')+FC.table([['Labour per visit',FC.fix(h*c*r)],['Per month',FC.fix(pv*v)],['Per year',FC.fix(pv*v*12)],['Cleaner-hours per month',FC.num(h*c*v,1)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

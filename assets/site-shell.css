@@ -256,3 +256,6 @@ header.fc-global-header .fc-more-menu a:hover,header.fc-global-header .fc-more-m
 
 /* render guard: html/body must never stay hidden by JS or state scripts */
 html,body{display:block!important;visibility:visible!important;opacity:1!important}
+.fc-share-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 1rem;font-size:.9rem}
+.fc-share-link{display:inline-block;padding:.25rem .7rem;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.85}
+.fc-share-link:hover{opacity:1}

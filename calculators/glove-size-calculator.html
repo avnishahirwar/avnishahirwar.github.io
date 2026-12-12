@@ -36,4 +36,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){let c=FC.v('c');if(!(c>0)){out.textContent='Enter your hand circumference.';return}if($('un').value==='cm')c/=2.54;const n=Math.round(c*2)/2;
 const L=n<=6.5?'XS':n<=7?'S':n<=8?'M':n<=9?'L':n<=10?'XL':'XXL';out.innerHTML=FC.big('Glove size '+FC.num(n,1)+' ('+L+')')+FC.table([['Circumference',FC.num(c,2)+' in = '+FC.num(c*2.54,1)+' cm']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

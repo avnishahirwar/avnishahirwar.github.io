@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){let w=FC.v('w');const p=FC.v('p'),wpp=FC.v('wpp'),s=FC.v('wpm'),d=FC.v('daily');if(!(w>0)&&p>0&&wpp>0)w=p*wpp;if(!(w>0)||!(s>0)||!(d>0)){out.textContent='Enter a word count (or pages), reading speed and daily minutes.';return}
 const m=w/s;out.innerHTML=FC.big('About '+FC.dur(m)+' of reading')+FC.table([['Words',FC.num(w,0)],['At '+FC.num(d,0)+' minutes a day',FC.plural(Math.ceil(m/d),'day')],['Reading aloud (about 150 wpm)',FC.dur(w/150)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

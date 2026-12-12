@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const f=FC.v('f'),t=FC.v('t'),pp=FC.v('pp'),pd=FC.v('pd');if(!FC.ok(f,t,pp,pd)||f<=0||t<0||pp<0||pd<1){out.textContent='Enter a fare above zero and valid pass details.';return}
 const trips=t/7*pd,single=trips*f,be=pp/f,d=single-pp;out.innerHTML=FC.big(d>0?'Buy the pass — it saves '+FC.fix(d):d<0?'Pay per trip — it saves '+FC.fix(-d):'Both cost the same')+FC.table([['Trips in '+pd+' days',FC.num(trips,1)],['Cost paying per trip',FC.fix(single)],['Pass price',FC.fix(pp)],['Break-even',FC.num(be,1)+' trips per pass ('+FC.num(be/pd*7,1)+' a week)']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

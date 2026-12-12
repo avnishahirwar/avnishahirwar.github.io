@@ -59,4 +59,4 @@ window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 $('a').value=FC.addYMD(FC.today(),-10,0,0);$('b').value=FC.today();
 function run(){let a=$('a').value,b=$('b').value;if(!FC.ok(a)||!FC.ok(b)){out.textContent='Enter two valid dates.';return}if(FC.dnum(b)<FC.dnum(a))[a,b]=[b,a];const r=FC.ymd(a,b);
 out.innerHTML='<p class="big">'+FC.plural(r.y,'full year')+'</p>'+FC.table([['From',FC.fmt(a)],['To',FC.fmt(b)],['Exact gap',FC.ymdText(r)],['Total months',FC.num(r.months)],['Total days',FC.num(r.total)],['Decimal years',FC.num(r.total/365.2425,2)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

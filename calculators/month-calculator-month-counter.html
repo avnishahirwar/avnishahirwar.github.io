@@ -63,4 +63,4 @@ if($('mode').value==='add'){const n=Number($('n').value);if(!Number.isInteger(n)
 out.innerHTML='<p class="big">'+FC.fmt(r)+'</p>'+FC.table([['Start',FC.fmt(a)],['Change',(n<0?'− ':'+ ')+FC.plural(Math.abs(n),'month')+' ('+FC.plural(Math.floor(Math.abs(n)/12),'year')+' and '+FC.plural(Math.abs(n)%12,'month')+')'],['Days between',FC.num(Math.abs(FC.dnum(r)-FC.dnum(a)))]]);return}
 let b=$('b').value,s=a;if(!FC.ok(b)){out.textContent='Enter a valid end date.';return}if(FC.dnum(b)<FC.dnum(s))[s,b]=[b,s];const r=FC.ymd(s,b);
 out.innerHTML='<p class="big">'+FC.plural(r.months,'month')+(r.d?' and '+FC.plural(r.d,'day'):'')+'</p>'+FC.table([['From',FC.fmt(s)],['To',FC.fmt(b)],['Years and months',FC.ymdText(r)],['Total days',FC.num(r.total)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

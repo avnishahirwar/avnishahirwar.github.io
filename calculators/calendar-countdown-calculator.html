@@ -61,4 +61,4 @@ function run(){const a=$('a').value,b=$('b').value;if(!FC.ok(a)||!FC.ok(b)){out.
 const n=FC.dnum(b)-FC.dnum(a);if(n<=0){out.textContent=n===0?'The event is on the start date.':'The event date is before the start date. It was '+FC.plural(-n,'day')+' earlier.';return}if(n>36600){out.textContent='Please keep the range under 100 years.';return}
 const c=FC.weekdays(FC.addDays(a,1),b);let sat=0;for(let k=FC.dnum(a)+1;k<=FC.dnum(b);k++)if(FC.dow(k)===6)sat++;const r=FC.ymd(a,b);
 out.innerHTML='<p class="big">'+FC.plural(n,'day')+' left</p>'+FC.table([['From',FC.fmt(a)],['Event',FC.fmt(b)],['Weeks',FC.wd(n)],['Months and days',FC.ymdText(r)],['Weekdays (Mon–Fri)',FC.num(c.w)],['Weekend days',FC.num(c.we)+' ('+FC.plural(sat,'weekend')+')']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

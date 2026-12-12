@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const b=FC.v('b'),f=FC.v('f'),m=FC.v('m'),dt=FC.v('dt'),ef=FC.v('eff'),r=FC.v('r'),wp=FC.v('wp');if(!FC.ok(b,f,m,dt,ef,r,wp)||f<=0||ef<=0){out.textContent='Check the inputs.';return}
 const kw=L=>L*4.186*dt/3600/(ef/100),cost=L=>kw(L)*r+L/1000*wp,s=f*m,win=s<b?'The shower uses less':s>b?'The bath uses less':'They use the same';
 out.innerHTML=FC.big(win+' ('+FC.num(Math.abs(b-s),1)+' litres difference)')+FC.table([['Bath',FC.num(b,1)+' L · '+FC.num(kw(b),2)+' kWh · '+FC.fix(cost(b))],['Shower',FC.num(s,1)+' L · '+FC.num(kw(s),2)+' kWh · '+FC.fix(cost(s))],['Shower length that equals the bath',FC.num(b/f,1)+' minutes']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

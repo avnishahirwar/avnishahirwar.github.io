@@ -61,4 +61,4 @@ function lab(a){return a<=0?(1-a)+' BC':'AD '+a}
 function run(){const y1=Number($('y1').value),y2=Number($('y2').value);if(![y1,y2].every(v=>Number.isInteger(v)&&v>=1&&v<=10000)){out.textContent='Enter years from 1 to 10,000 (there is no year 0).';return}
 const a=astro(y1,$('e1').value),b=astro(y2,$('e2').value),n=Math.abs(b-a);
 out.innerHTML='<p class="big">'+FC.plural(n,'year')+'</p>'+FC.table([['From',lab(Math.min(a,b))+' (astronomical year '+Math.min(a,b)+')'],['To',lab(Math.max(a,b))+' (astronomical year '+Math.max(a,b)+')'],['Crosses the BC–AD boundary',(Math.min(a,b)<=0&&Math.max(a,b)>=1)?'Yes, so one year is subtracted for the missing year 0':'No']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

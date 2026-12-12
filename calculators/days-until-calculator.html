@@ -62,4 +62,4 @@ function run(){const a=$('a').value;if(!FC.ok(a)){out.textContent='Enter a valid
 if(ev.value==='custom'){t=$('t').value;if(!FC.ok(t)){out.textContent='Enter a valid target date.';return}label='Your date'}else{const y=Number(a.slice(0,4));t=y+'-'+ev.value;if(FC.dnum(t)<FC.dnum(a))t=(y+1)+'-'+ev.value;label=ev.options[ev.selectedIndex].text}
 const n=FC.dnum(t)-FC.dnum(a);if(n<0){out.innerHTML='<p class="big">'+FC.plural(-n,'day')+' ago</p><p>'+FC.fmt(t)+' has already passed.</p>';return}
 out.innerHTML='<p class="big">'+(n===0?'Today':FC.plural(n,'day'))+'</p>'+FC.table([['Occasion',label],['Date',FC.fmt(t)],['Weeks',FC.wd(n)],['Counting from',FC.fmt(a)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

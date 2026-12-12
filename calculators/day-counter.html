@@ -62,4 +62,4 @@ if(FC.dnum(b)<FC.dnum(a))[a,b]=[b,a];if(FC.dnum(b)-FC.dnum(a)>36600){out.textCon
 let s=a,e=b;if(!$('incS').checked)s=FC.addDays(s,1);if(!$('incE').checked)e=FC.addDays(e,-1);
 if(FC.dnum(e)<FC.dnum(s)){out.innerHTML='<p class="big">0 days</p><p>No days remain after excluding the first and last date.</p>';return}
 const c=FC.weekdays(s,e),n=c.w+c.we;out.innerHTML='<p class="big">'+FC.plural(n,'day')+'</p>'+FC.table([['Range counted',FC.fmt(s)+' to '+FC.fmt(e)],['Weekdays (Mon–Fri)',FC.num(c.w)],['Weekend days (Sat–Sun)',FC.num(c.we)],['In weeks',FC.wd(n)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

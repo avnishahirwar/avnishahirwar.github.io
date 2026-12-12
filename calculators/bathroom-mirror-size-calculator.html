@@ -45,4 +45,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const vw=FC.v('vw'),i=FC.v('in')||0,vh=FC.v('vh'),g=FC.v('gap')||0,t=FC.v('tall'),c=FC.v('ceil');if(!FC.ok(vw,vh,t,c)||vw<=2*i){out.textContent='Enter a vanity wider than twice the inset, and the heights.';return}
 const w=vw-2*i,bot=vh+g,top=Math.min(t+5,c-10),h=top-bot;if(h<=0){out.textContent='There is no room for a mirror between the vanity and the ceiling.';return}
 out.innerHTML=FC.big('Mirror up to '+FC.num(w,1)+' cm wide × '+FC.num(h,1)+' cm high')+FC.table([['Bottom edge from floor',FC.num(bot,1)+' cm'],['Top edge from floor',FC.num(top,1)+' cm'],['Centre height from floor',FC.num((bot+top)/2,1)+' cm']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

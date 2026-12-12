@@ -44,4 +44,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const c=FC.v('c'),pk=FC.v('pk'),pr=FC.v('pr'),d=FC.v('d');if(!FC.ok(c,pk,pr,d)||c<0||pk<1||pr<0||d<0){out.textContent='Check the inputs.';return}
 const per=pr/pk,cig=c*d;out.innerHTML=FC.big('Saved so far: '+FC.fix(cig*per))+FC.table([['Cigarettes not smoked',FC.num(cig,0)],['Packs not bought',FC.num(cig/pk,1)],['Saving per year',FC.fix(c*365*per)],['Saving over 10 years',FC.fix(c*3652.5*per)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>
