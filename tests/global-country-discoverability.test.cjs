@@ -57,3 +57,9 @@ test('Physics and main calculator directories retain the consent manager loader'
   assert.ok(physics.includes(loader));
   assert.ok(directoryPage.includes(loader));
 });
+
+test('manual country personalization never injects CSS that hides another public country section', () => {
+  assert.ok(country.includes('Country is a personalization signal only'));
+  assert.doesNotMatch(country, /fc-country-content-scope|display:none!important|data-region="in".*display:none/);
+  assert.match(country, /allowsUrl: function \\(\\)\\s*\\{[\\s\\S]*?return true;/);
+});
