@@ -15,6 +15,6 @@ test('World Top 20 appears before India Top 20 in the static homepage', () => {
 });
 
 test('homepage does not load the geo script that can hide or reorder Top 20 sections', () => {
-  assert.doesNotMatch(home, /<script[^>]+src=["']\\/assets\\/fc-geo\\.js/i);
+  assert.doesNotMatch(home, /<script[^>]+src=["']\/assets\/fc-geo\.js/i);
   assert.match(home, /Homepage country hiding is intentionally disabled/);
 });
