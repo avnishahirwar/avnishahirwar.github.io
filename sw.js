@@ -71,6 +71,13 @@ self.addEventListener('fetch', event => {
         } finally {
           clearTimeout(timeout);
         }
+        // A reachable server can still return an outage response. Prefer a
+        // previously cached public page, then the offline page, for 429/5xx.
+        if (response.status === 429 || response.status >= 500) {
+          return (await caches.match(request)) ||
+            (await caches.match(OFFLINE_URL)) ||
+            response;
+        }
         if (isSafeResponse(response)) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
