@@ -104,6 +104,11 @@ test('country-specific Canada, Pakistan, Philippines, UK and US calculators are 
   for (const title of ['US RMD','GST Calculator India','UK National Insurance','Canada GST QST','Pakistan Income Tax','Philippines Income Tax']) assert.match(us.html, new RegExp(title));
 });
 
+test('site-wide search index has one record per public URL', () => {
+  const urls = searchIndex.map(item => item.u);
+  assert.equal(new Set(urls).size, urls.length, 'search index must not contain duplicate public URLs');
+});
+
 test('published China country hubs and the 195-market directory are indexed for site-wide search', () => {
   const indexed = new Set(searchIndex.map(item => item.u));
   for (const url of [
