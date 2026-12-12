@@ -38,6 +38,8 @@ jobs:
         run: node --test tests/india-hub-discoverability.test.cjs
       - name: Run Salary Breakup Calculator regression tests
         run: node --test tests/salary-breakup-calculator.test.cjs
+      - name: Run Customer Metrics Calculator regression tests
+        run: node --test tests/customer-metrics-calculator.test.cjs
       - name: Run Loan and Credit Hub regression tests
         run: node --test tests/loan-credit-hub.test.cjs
       - name: Run calculator regression tests
