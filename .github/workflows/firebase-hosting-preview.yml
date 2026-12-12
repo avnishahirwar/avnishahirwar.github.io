@@ -1,4 +1,4 @@
-name: Firebase Hosting Preview
+name: Local PR Preview (no external hosting)
 
 on:
   pull_request:
@@ -8,25 +8,93 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  checks: write
 
 concurrency:
-  group: firebase-preview-pr-${{ github.event.pull_request.number }}
+  group: local-pr-preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   preview:
+    name: preview
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out pull request
         uses: actions/checkout@v4
 
-      - name: Deploy isolated Firebase preview channel
-        uses: FirebaseExtended/action-hosting-deploy@v0.10.0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FRIENDLYCALCULATORIN }}
-          projectId: friendlycalculatorin
-          channelId: pr-${{ github.event.pull_request.number }}
-          expires: 7d
+      - name: Serve the exact PR files locally and smoke-test public routes
+        run: |
+          node <<'NODE'
+          const http = require('node:http');
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+
+          const root = process.cwd();
+          const mime = {
+            '.html': 'text/html; charset=utf-8',
+            '.xml': 'application/xml; charset=utf-8',
+            '.txt': 'text/plain; charset=utf-8',
+            '.js': 'text/javascript; charset=utf-8',
+            '.css': 'text/css; charset=utf-8',
+            '.json': 'application/json; charset=utf-8',
+            '.svg': 'image/svg+xml'
+          };
+
+          const server = http.createServer((req, res) => {
+            let pathname;
+            try { pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); }
+            catch { res.writeHead(400).end('Bad request'); return; }
+
+            const target = path.resolve(root, '.' + pathname);
+            if (target !== root && !target.startsWith(root + path.sep)) {
+              res.writeHead(403).end('Forbidden');
+              return;
+            }
+
+            let file = target;
+            try {
+              if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+              const body = fs.readFileSync(file);
+              res.writeHead(200, {
+                'content-type': mime[path.extname(file).toLowerCase()] || 'application/octet-stream',
+                'content-length': body.length,
+                'x-content-type-options': 'nosniff'
+              });
+              res.end(body);
+            } catch {
+              res.writeHead(404).end('Not found');
+            }
+          });
+
+          const routes = [
+            '/',
+            '/sitemap.xml',
+            '/robots.txt',
+            '/calculators/gpa-calculator-pakistan.html',
+            '/assets/fc-geo.js',
+            '/assets/fc-country-experience.js'
+          ];
+
+          server.listen(0, '127.0.0.1', async () => {
+            const origin = 'http://127.0.0.1:' + server.address().port;
+            try {
+              for (const route of routes) {
+                const response = await fetch(origin + route);
+                assert.equal(response.status, 200, route + ' must return HTTP 200 from the PR artifact');
+                const body = await response.text();
+                assert.ok(body.trim().length > 0, route + ' must not be empty');
+                if (route.endsWith('.html') || route === '/') {
+                  assert.match(body, /<title>\s*[^<]+<\/title>/i, route + ' must have a non-empty title');
+                  assert.match(body, /rel=["']canonical["']/i, route + ' must declare a canonical URL');
+                }
+                console.log('PASS ' + route + ' (' + body.length + ' bytes)');
+              }
+              console.log('Local PR preview smoke tests passed. No Firebase, Netlify, Cloudflare or production host was contacted.');
+              server.close(() => process.exit(0));
+            } catch (error) {
+              console.error(error);
+              server.close(() => process.exit(1));
+            }
+          });
+          NODE
