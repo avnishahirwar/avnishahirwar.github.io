@@ -55,7 +55,7 @@
     if(DATA){cb();return;}
     fetch('/assets/site-search-index.json',{credentials:'same-origin'})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){ DATA=j; IDX=j.map(function(r){return norm(r.t+' '+r.d+' '+r.h+' '+r.u);}); cb(); })
+      .then(function(j){ DATA=j; IDX=j.map(function(r){return norm(r.t+' '+r.d+' '+r.h+' '+r.u+' '+(r.k||''));}); cb(); })
       .catch(function(){ list.innerHTML='<li class="fc-ss-empty">Search is unavailable right now. <a href="/calculator/site-directory.html">Browse all calculators</a>.</li>'; list.hidden=false; });
   }
   function render(q){
