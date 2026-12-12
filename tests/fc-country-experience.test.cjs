@@ -120,7 +120,7 @@ test("privacy policy discloses Cloudflare country detection and local preference
 
 test("regional content remains visible and country markers are informational", () => {
   assert.ok(homepage.includes('data-fc-country="IN"'));
-  assert.match(experience, /function tagCountryLinks\\(\\)/);
+  assert.match(experience, /function tagCountryLinks\(\)/);
   assert.doesNotMatch(experience, /fc-country-content-scope|display:none!important/);
   assert.doesNotMatch(geo, /display:none!important/);
 });
