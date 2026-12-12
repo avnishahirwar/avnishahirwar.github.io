@@ -22,3 +22,6 @@
 #extraResult .result-row strong{text-align:right;overflow-wrap:anywhere}
 #extraResult .small{grid-column:1/-1;color:#596b7c;font-size:.9rem;margin:6px 0 0}
 @media(max-width:600px){#extraResult .result-row{flex-direction:column;gap:3px}#extraResult .result-row strong{text-align:left}}
+
+/* render guard: html/body must never stay hidden by JS or state scripts */
+html,body{display:block!important;visibility:visible!important;opacity:1!important}
