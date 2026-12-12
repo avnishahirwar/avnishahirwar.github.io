@@ -52,5 +52,5 @@ test('country geo script is deferred to avoid blocking first render', () => {
 });
 
 test('Physics directory retains the consent manager loader', () => {
-  assert.match(physics, /<script src="\\/assets\\/fc-cmp\\.js\\?v=20261208-cmp-v1" defer><\\/script>/);
+  assert.ok(physics.includes('<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>'));
 });
