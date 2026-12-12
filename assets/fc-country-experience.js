@@ -61,6 +61,21 @@
       const countrySelect = document.getElementById("fc-country-select");
       if (countrySelect) countrySelect.value = validCode;
     } else delete document.documentElement.dataset.fcCountry;
+    let contentScope = document.getElementById("fc-country-content-scope");
+    if (!contentScope) {
+      contentScope = document.createElement("style");
+      contentScope.id = "fc-country-content-scope";
+      document.head.appendChild(contentScope);
+    }
+    tagCountryLinks();
+    const scopeCountry = activeCountry();
+    const scopeRules = [];
+    if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
+    // Only hand-tagged homepage recommendation blocks are swapped by country.
+    // Auto-tagged navigation links stay visible: every visitor may open every public page.
+    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
+    contentScope.textContent = scopeRules.join("\n");
+    renderBanner();
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
       detail: { countryCode: code || null, source: source || "unknown" }
     }));
@@ -144,10 +159,24 @@
       (document.documentElement.dataset.fcCountry || "").toUpperCase();
   }
 
+  function tagCountryLinks() {
+    document.querySelectorAll("a[href]").forEach(link => {
+      if (link.hasAttribute("data-fc-country") && !link.hasAttribute("data-fc-country-auto")) return;
+      const inferred = countryForUrl(link.getAttribute("href") || link.href);
+      if (inferred) {
+        link.setAttribute("data-fc-country", inferred);
+        link.setAttribute("data-fc-country-auto", "1");
+      } else if (link.hasAttribute("data-fc-country-auto")) {
+        link.removeAttribute("data-fc-country");
+        link.removeAttribute("data-fc-country-auto");
+      }
+    });
+  }
+
   window.FCCountryExperience = Object.freeze({
     getCountry: activeCountry,
     countryForUrl: countryForUrl,
-    // Country is a preference only; every public URL remains accessible.
+    // Country selection personalizes content and defaults; it never blocks public URLs.
     allowsUrl: function () { return true; },
   });
 
