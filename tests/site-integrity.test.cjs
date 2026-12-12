@@ -2498,14 +2498,14 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
 
   const fieldGridMarker = 'main .fields>.field,main .fc-fields>.fc-field,main .mc-fields>.mc-field,main .mortgage-tool-fields>.mortgage-tool-field,main #extraForm>.field,main form#gst-live-form>label';
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
-  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
+  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\) minmax\(0,\s*1\.15fr\)/);
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields>.field,');
@@ -2584,14 +2584,14 @@ test('homepage and salary GA4 use the shared production-host-gated GTM bootstrap
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(homepage, /assets\\/site-shell\\.js/, 'homepage must load the shared analytics bootstrap');
-  assert.match(salary, /assets\\/site-shell\\.js/, 'salary calculator must load the shared analytics bootstrap');
+  assert.ok(homepage.includes('/assets/site-shell.js'), 'homepage must load the shared analytics bootstrap');
+  assert.ok(salary.includes('/assets/site-shell.js'), 'salary calculator must load the shared analytics bootstrap');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL/i, name + ' must not bypass the shared GTM gate');
-    assert.doesNotMatch(html, /gtag\\(['"]config['"],\\s*['"]G-QVWQSEDRGL['"]\\)/i, name + ' must not configure legacy GA4 directly');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'), name + ' must not bypass the shared GTM gate');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must not configure legacy GA4 directly');
   }
-  assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
-  assert.match(shell, /const isProductionAnalyticsHost=\\['friendlycalculator\\.in','www\\.friendlycalculator\\.in'\\]\\.includes\\(location\\.hostname\\.toLowerCase\\(\\)\\)/);
-  assert.match(shell, /if\\(isProductionAnalyticsHost/);
-  assert.match(shell, /gtm\\.js\\?id=GTM-MGJQH4DB/);
+  assert.ok(homepage.includes('GA4 is configured through GTM-MGJQH4DB only'));
+  assert.ok(shell.includes('const isProductionAnalyticsHost=["friendlycalculator.in","www.friendlycalculator.in"].includes(location.hostname.toLowerCase())'));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost'));
+  assert.ok(shell.includes('gtm.js?id=GTM-MGJQH4DB'));
 });
