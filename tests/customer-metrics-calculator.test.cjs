@@ -79,6 +79,50 @@ test('rejects fractional customer counts and unsupported currencies', () => {
   assert.throws(() => calculateCustomerMetrics({ ...sample, currency: 'XYZ' }), /supported reporting currency/);
 });
 
+test('form submission recalculates visible metrics and displays validation errors', () => {
+  const { mountCustomerMetricsCalculator } = require('../assets/customer-metrics-calculator.js');
+  const values = { ...sample };
+  const form = {
+    elements: Object.entries(values).map(([name, value]) => ({ name, value: String(value) })),
+    submitHandler: null,
+    addEventListener(type, handler) {
+      if (type === 'submit') this.submitHandler = handler;
+    }
+  };
+  const errorNode = { textContent: '' };
+  const noteNode = { textContent: '' };
+  const outputs = new Map([
+    'customerAcquisitionCost','customerLifetimeValue','ltvCacRatio','cacPaybackMonths',
+    'retentionRatePercent','churnRatePercent','monthlyRevenuePerCustomer','averageCustomers'
+  ].map(key => [key, { textContent: '' }]));
+  const doc = {
+    getElementById(id) {
+      if (id === 'customer-metrics-form') return form;
+      if (id === 'customer-metrics-error') return errorNode;
+      if (id === 'customer-metrics-results-note') return noteNode;
+      return null;
+    },
+    querySelector(selector) {
+      const prefix = '[data-metric="';
+      if (!selector.startsWith(prefix) || !selector.endsWith('"]')) return null;
+      return outputs.get(selector.slice(prefix.length, -2)) || null;
+    }
+  };
+
+  assert.equal(mountCustomerMetricsCalculator(doc), true);
+  assert.equal(typeof form.submitHandler, 'function');
+  assert.equal(outputs.get('customerAcquisitionCost').textContent, '₹1,300.00');
+  assert.equal(outputs.get('customerLifetimeValue').textContent, '₹1,454.55');
+  assert.equal(outputs.get('retentionRatePercent').textContent, '90.00%');
+
+  values.marketingSpend = '-1';
+  form.elements = Object.entries(values).map(([name, value]) => ({ name, value: String(value) }));
+  let prevented = false;
+  form.submitHandler({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.match(errorNode.textContent, /Marketing spend/);
+});
+
 test('customer calculator page is indexable, useful and discoverable', () => {
   const page = fs.readFileSync(path.join(__dirname, '../calculators/customer-calculator.html'), 'utf8');
   const business = fs.readFileSync(path.join(__dirname, '../calculator/business-calculators.html'), 'utf8');
