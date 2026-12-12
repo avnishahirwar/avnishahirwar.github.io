@@ -227,8 +227,8 @@ test("country-only geolocation never returns or persists city, region, network o
 
 test("country layout script is deferred and World Top 20 remains first for every visitor", () => {
   assert.ok(homepage.includes('<script src="/assets/fc-geo.js?v=3" defer></script>'));
-  assert.match(geo, /#world-top-20-calculators\\{display:block!important\\}/);
-  assert.match(geo, /insertBefore\\(world, india\\)/);
-  assert.match(geo, /data-fc-country-auto/);
-  assert.doesNotMatch(geo, /#top-20-calculators,#world-top-20-calculators/);
+  assert.ok(geo.includes('"#world-top-20-calculators{display:block!important}"'));
+  assert.ok(geo.includes("insertBefore(world, india)"));
+  assert.ok(geo.includes("data-fc-country-auto"));
+  assert.ok(!geo.includes("#top-20-calculators,#world-top-20-calculators"));
 });
