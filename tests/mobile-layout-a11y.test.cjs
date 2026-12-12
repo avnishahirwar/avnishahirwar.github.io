@@ -35,3 +35,9 @@ test('visible Friendly Calculator brand text matches its accessible name', () =>
   assert.match(shell, /aria-label="FRIENDLY CALCULATOR"/);
   assert.doesNotMatch(home, /aria-label="FRIENDLY CALCULATOR Home"/);
 });
+
+test('mobile header reservation matches the shared header minimum height before hydration', () => {
+  assert.match(shellCss, /\.fc-header-reservation\{height:141px;min-height:141px;flex-basis:141px\}/);
+  assert.match(shellCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?\.fc-header-reservation\{height:141px/);
+  assert.match(shellCss, /@media\s*\(max-width:\s*760px\)[\s\S]*?header\.fc-global-header\{min-height:141px/);
+});
