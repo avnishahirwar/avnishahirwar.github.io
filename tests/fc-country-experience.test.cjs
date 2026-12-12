@@ -136,6 +136,14 @@ test("unknown locations preserve global content without selecting a false countr
   assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
 });
 
+test("World Top 20 appears before India Top 20 on the homepage for every country", () => {
+  assert.match(geo, /world\.parentNode\.insertBefore\(world, india\)/);
+  assert.match(geo, /Show World Top 20 first for every visitor/);
+  assert.doesNotMatch(geo, /if \(isIndia\).*insertBefore/s);
+  assert.match(homepage, /id="world-top-20-calculators"/);
+  assert.match(homepage, /id="top-20-calculators"/);
+});
+
 test("homepage retains India and worldwide recommendations for every visitor", () => {
   assert.match(homepage, /id="top-20-calculators"/);
   assert.match(homepage, /id="world-top-20-calculators"/);
