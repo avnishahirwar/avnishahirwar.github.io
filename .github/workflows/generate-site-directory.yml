@@ -18,7 +18,6 @@ on:
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
-      - '.github/workflows/generate-site-directory.yml'
   pull_request:
     branches: [main]
     paths:
@@ -26,11 +25,9 @@ on:
       - 'config/site-directory-category-assignments.json'
       - 'assets/calculator-search-index.json'
       - 'assets/calculator-search-index-additions.json'
-      - 'tests/calculator-counts.test.cjs'
       - 'tests/site-integrity.test.cjs'
       - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
-      - '.github/workflows/generate-site-directory.yml'
       - '!calculators/epf-calculator.html'
       - '!calculators/epf-pf-calculator.html'
       - '!.github/workflows/generate-site-directory.yml'
