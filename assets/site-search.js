@@ -46,7 +46,7 @@
     }
     return '';
   }
-  // Country selection personalizes defaults; it never filters public search results.
+  // Country affects presentation, not whether a public calculator is discoverable.
   function countryAllows(){ return true; }
   function load(cb){
     if(DATA){cb();return;}
