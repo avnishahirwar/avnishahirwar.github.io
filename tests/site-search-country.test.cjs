@@ -5,6 +5,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(new URL('../assets/site-search.js', 'file://' + __filename), 'utf8');
 const searchIndex = JSON.parse(fs.readFileSync(new URL('../assets/site-search-index.json', 'file://' + __filename), 'utf8'));
+const countryDirectory = fs.readFileSync(new URL('../international/countries/index.html', 'file://' + __filename), 'utf8');
 
 async function runSearch(country, query, rows) {
   const handlers = {};
@@ -121,6 +122,9 @@ test('published China country hubs and the 195-market directory are indexed for 
 test('site-wide search finds the 195-market directory by country name', async () => {
   const directory = searchIndex.find(item => item.u === 'https://friendlycalculator.in/international/countries/');
   assert.ok(directory && directory.k, 'country names must be included in the searchable directory index');
+  const slugs = [...countryDirectory.matchAll(/<li class="country" data-name="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(slugs.length, 195);
+  for (const slug of slugs) assert.ok(directory.k.toLowerCase().includes(slug.toLowerCase()), slug + ' must be searchable');
   for (const country of ['Pakistan', 'Nigeria', 'Brazil', 'Japan', 'Cote d\'Ivoire']) {
     const result = await runSearch('IN', country, [directory]);
     assert.match(result.html, /Country Calculator Directory/);
