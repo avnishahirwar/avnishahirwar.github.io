@@ -61,20 +61,7 @@
       const countrySelect = document.getElementById("fc-country-select");
       if (countrySelect) countrySelect.value = validCode;
     } else delete document.documentElement.dataset.fcCountry;
-    let contentScope = document.getElementById("fc-country-content-scope");
-    if (!contentScope) {
-      contentScope = document.createElement("style");
-      contentScope.id = "fc-country-content-scope";
-      document.head.appendChild(contentScope);
-    }
-    tagCountryLinks();
-    const scopeCountry = activeCountry();
-    const scopeRules = [];
-    if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
-    // Only hand-tagged homepage recommendation blocks are swapped by country.
-    // Auto-tagged navigation links stay visible: every visitor may open every public page.
-    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
-    contentScope.textContent = scopeRules.join("\n");
+    // Country preference may change local formatting, but must never hide public content or links.
     renderBanner();
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
       detail: { countryCode: code || null, source: source || "unknown" }
@@ -176,11 +163,8 @@
   window.FCCountryExperience = Object.freeze({
     getCountry: activeCountry,
     countryForUrl: countryForUrl,
-    allowsUrl: function (url) {
-      var current = activeCountry();
-      var pageCountry = countryForUrl(url);
-      return !current || !pageCountry || current === pageCountry;
-    },
+    // Keep every public calculator discoverable from every country.
+    allowsUrl: function () { return true; },
   });
 
   if (manual && valid(savedCountry)) {
