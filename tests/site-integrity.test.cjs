@@ -1282,17 +1282,18 @@ test('homepage category cards and headings match the calculator links in each ca
 });
 
 
-test('Avnish Ahirwar founder identity is crawlable and consistently linked', () => {
+test('founder identity remains on About and the profile page, not the homepage', () => {
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const founder = fs.readFileSync(path.join(root, 'calculator/founder.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  assert.match(home, /Founded by <a href="\/calculator\/founder\.html">Avnish Ahirwar<\/a>/);
-  assert.match(home, /"@type":"Person","@id":"https:\/\/friendlycalculator\.in\/calculator\/founder\.html#person","name":"Avnish Ahirwar"/);
+  assert.doesNotMatch(home, /Avnish Ahirwar/i, 'homepage must remain brand-first');
+  assert.doesNotMatch(home, /founder\.html#person/i, 'homepage must not publish the founder Person node');
   assert.match(founder, /"@type":"ProfilePage"/);
   assert.match(founder, /"name":"Avnish Ahirwar"/);
   assert.ok(founder.includes('<title>Avnish Ahirwar | Founder and Owner of Friendly Calculator</title>'));
-  assert.match(about, /<a href="\/calculator\/founder\.html">Avnish Ahirwar — Founder and Owner<\/a>/);
+  assert.match(about, /Avnish Ahirwar/);
+  assert.match(about, /href="\/calculator\/founder\.html"/);
   assert.match(sitemap, /<loc>https:\/\/friendlycalculator\.in\/calculator\/founder\.html<\/loc>/);
 });
 
