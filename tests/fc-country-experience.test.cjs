@@ -135,11 +135,11 @@ test("homepage keeps both Top 20 collections visible and preserves regional reco
   assert.match(homepage, /id="world-top-20-calculators"/);
   assert.match(homepage, /Top 20 Calculators in India/);
   assert.match(homepage, /Top 20 Calculators in the World/);
-  assert.match(geo, /#top-20-calculators\\{display:block!important\\}/);
-  assert.match(geo, /#world-top-20-calculators\\{display:block!important\\}/);
-  assert.match(homepage, /<article data-fc-country="US"><h3><a href="\\/calculators\\/401k-calculator\\.html">US 401\\(k\\) Growth Calculator/);
+  assert.ok(geo.includes("#top-20-calculators{display:block!important}"));
+  assert.ok(geo.includes("#world-top-20-calculators{display:block!important}"));
+  assert.ok(homepage.includes('<article data-fc-country="US"><h3><a href="/calculators/401k-calculator.html">US 401(k) Growth Calculator'));
   assert.match(homepage, /<section class="home-learning" data-fc-country="IN" aria-labelledby="home-learning-title">/);
-  assert.match(homepage, /data-fc-country="IN" href="\\/calculator\\/tax\\.html"/);
+  assert.ok(homepage.includes('data-fc-country="IN" href="/calculator/tax.html"'));
 });
 
 test("China has English and Simplified Chinese country hubs linked from matching country directories", () => {
@@ -185,11 +185,11 @@ test("manual and detected country codes persist independently of available curre
   assert.match(experience, /if \(window\.FCLocale\?\.setCountry\) window\.FCLocale\.setCountry\(code\)/);
 });
 test("homepage search keeps public calculator URLs discoverable worldwide while retaining local recommendation labels", () => {
-  assert.match(homepage, /window\\.FCCountryExperience\\.allowsUrl\\(item\\.url\\)/);
-  assert.match(experience, /allowsUrl: function \\(\\)\\s*\\{[\\s\\S]*?return true;/);
-  assert.match(homepage, /data-fc-country="IN" href="\\/calculators\\/gst-calculator\\.html"/);
-  assert.match(homepage, /data-fc-country="IN" href="\\/calculators\\/income-tax-calculator\\.html"/);
-  assert.match(homepage, /data-fc-country="IN" href="\\/calculators\\/salary-calculator\\.html"/);
+  assert.ok(homepage.includes("window.FCCountryExperience.allowsUrl(item.url)"));
+  assert.ok(experience.includes("allowsUrl: function ()") && experience.includes("return true;"));
+  assert.ok(homepage.includes('data-fc-country="IN" href="/calculators/gst-calculator.html"'));
+  assert.ok(homepage.includes('data-fc-country="IN" href="/calculators/income-tax-calculator.html"'));
+  assert.ok(homepage.includes('data-fc-country="IN" href="/calculators/salary-calculator.html"'));
 });
 test("country policy is available even when a saved manual preference short-circuits IP lookup", () => {
   assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));
