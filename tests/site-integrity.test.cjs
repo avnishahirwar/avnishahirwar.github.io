@@ -2480,7 +2480,7 @@ test('shared header omits Google Programmable Search and retains native calculat
 
 
 test('calculator page forms use consistent line-by-line input rows and preserve result regions', () => {
-  const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
+  const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8').replace(/\s*>\s*/g, ' > ');
   const cssRuleBody = (source, marker) => {
     const start = source.indexOf(marker);
     assert.notEqual(start, -1, 'Missing CSS rule marker: ' + marker);
@@ -2515,7 +2515,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
   assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
 
-  const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
+  const mobileMediaRule = cssRuleBody(styles, '@media(max-width:620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
   assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
 
@@ -2588,19 +2588,15 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics load only through the production-host-gated GTM container', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
-  for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
-  }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+
+  assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
+  assert.match(salary, /assets\\/site-shell\\.js/);
+  assert.doesNotMatch(homepage, /G-QVWQSEDRGL|gtag\\(['"]config['"]/i);
+  assert.doesNotMatch(salary, /G-QVWQSEDRGL|gtag\\(['"]config['"]/i);
+  assert.match(shell, /isProductionAnalyticsHost=\\["friendlycalculator\\.in","www\\.friendlycalculator\\.in"\\]\\.includes\\(location\\.hostname\\.toLowerCase\\(\\)\\);if\\(isProductionAnalyticsHost/);
+  assert.match(shell, /gtm\\.js\\?id=GTM-MGJQH4DB/);
 });
