@@ -111,15 +111,17 @@ test("privacy policy discloses Cloudflare country detection and local preference
 });
 
 test("country detection never hides public country-specific or global content", () => {
-  assert.doesNotMatch(experience, /fc-country-content-scope|display:\\s*none|fc-india-only/);
-  assert.match(experience, /allowsUrl: function \\(\\) \\{ return true; \\}/);
-  assert.match(experience, /document\\.documentElement\\.dataset\\.fcCountry = validCode/);
+  assert.ok(experience.includes("document.documentElement.dataset.fcCountry = validCode"));
+  assert.ok(experience.includes("allowsUrl: function () { return true; }"));
+  assert.doesNotMatch(experience, /fc-country-content-scope|renderBanner|fc-country-edition-banner/);
+  assert.doesNotMatch(geo, /display\\s*:\\s*none/);
 });
 
-test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
-  assert.match(experience, /announce\(null, "global-fallback"\)/);
-  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
-  assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
+test("unknown locations preserve all global content without selecting a false country", () => {
+  assert.match(experience, /announce\\(null, "global-fallback"\\)/);
+  assert.match(geo, /fc-intl/);
+  assert.doesNotMatch(geo, /display\\s*:\\s*none/);
+  assert.doesNotMatch(experience, /!\\s*isIndia\\s*\\?\\s*"US"/);
 });
 
 test("homepage retains India and worldwide recommendations for every visitor", () => {
@@ -127,7 +129,7 @@ test("homepage retains India and worldwide recommendations for every visitor", (
   assert.match(homepage, /id="world-top-20-calculators"/);
   assert.match(homepage, /data-fc-country="US"/);
   assert.match(homepage, /data-fc-country="IN"/);
-  assert.doesNotMatch(geo, /display:none|display:\\s*none/);
+  assert.doesNotMatch(geo, /display\\s*:\\s*none/);
 });
 
 test("China has English and Simplified Chinese country hubs linked from matching country directories", () => {
@@ -178,9 +180,9 @@ test("homepage search and popular shortcuts apply country-specific filtering", (
 });
 test("country policy remains available without tagging or blocking links", () => {
   assert.ok(experience.indexOf("window.FCCountryExperience = Object.freeze") < experience.indexOf("if (manual && valid(savedCountry))"));
-  assert.match(experience, /function activeCountry\\(\\)/);
-  assert.match(experience, /return countryForUrl\\(location\\.pathname\\)/);
-  assert.match(experience, /allowsUrl: function \\(\\) \\{ return true; \\}/);
+  assert.ok(experience.includes("function activeCountry()"));
+  assert.ok(experience.includes("return countryForUrl(location.pathname)"));
+  assert.ok(experience.includes("allowsUrl: function () { return true; }"));
   assert.doesNotMatch(experience, /tagCountryLinks|data-fc-country-auto/);
 });
 
