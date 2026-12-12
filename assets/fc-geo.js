@@ -9,13 +9,12 @@
     if (code) document.documentElement.dataset.fcCountry = code;
     else delete document.documentElement.dataset.fcCountry;
 
-    // Keep every country-specific and global section visible. Only reorder
-    // the local recommendation section; never gate or hide public content.
+    // Show World Top 20 first for every visitor. Country only personalizes
+    // local defaults; it never hides or replaces the worldwide section.
     const world = document.getElementById("world-top-20-calculators");
     const india = document.getElementById("top-20-calculators");
-    if (world && india && india.parentNode) {
-      if (isIndia) india.parentNode.insertBefore(india, world);
-      else world.parentNode.insertBefore(world, india);
+    if (world && india && world.parentNode && india.parentNode === world.parentNode) {
+      world.parentNode.insertBefore(world, india);
     }
   }
 
