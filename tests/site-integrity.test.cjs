@@ -2609,7 +2609,7 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
 test('Firebase Hosting does not redirect the homepage or every path back to the same canonical host', () => {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
   const redirects = config.hosting.redirects || [];
-  assert.equal(redirects.some(rule => rule.source === '/' && /^https:\\/\\/friendlycalculator\\.in\\/$/.test(rule.destination)), false);
+  assert.equal(redirects.some(rule => rule.source === '/' && rule.destination === 'https://friendlycalculator.in/'), false);
   assert.equal(redirects.some(rule => rule.source === '/:path*'), false);
   assert.equal(redirects.some(rule => rule.source === '/hi/schema/_homepage.html'), true);
 });
