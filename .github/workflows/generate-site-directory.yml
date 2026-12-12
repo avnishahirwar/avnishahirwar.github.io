@@ -15,7 +15,6 @@ on:
       - 'calculator/physics-calculators.html'
       - 'hi/calculator/site-directory.html'
       - 'tests/site-integrity.test.cjs'
-      - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
   pull_request:
     branches: [main]
@@ -25,7 +24,6 @@ on:
       - 'assets/calculator-search-index.json'
       - 'assets/calculator-search-index-additions.json'
       - 'tests/site-integrity.test.cjs'
-      - 'tests/physics-calculator-directory.test.cjs'
       - 'calculators/**'
       - '!calculators/epf-calculator.html'
       - '!calculators/epf-pf-calculator.html'
