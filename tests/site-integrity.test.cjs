@@ -2580,8 +2580,7 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
-  const homepage = test('homepage and salary GA4 use the shared production-host-gated GTM bootstrap', () => {
+test('homepage and salary GA4 use the shared production-host-gated GTM bootstrap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
