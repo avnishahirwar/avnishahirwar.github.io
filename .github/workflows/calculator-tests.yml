@@ -36,6 +36,8 @@ jobs:
         run: node --test tests/india-80c-optimizer.test.cjs
       - name: Validate India hub calculator discoverability
         run: node --test tests/india-hub-discoverability.test.cjs
+      - name: Run automatic country detection and global access regression tests
+        run: node --test tests/fc-country-experience.test.cjs
       - name: Run Salary Breakup Calculator regression tests
         run: node --test tests/salary-breakup-calculator.test.cjs
       - name: Run Loan and Credit Hub regression tests
