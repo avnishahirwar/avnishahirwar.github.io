@@ -51,37 +51,6 @@
       });
     }
   }
-  function renderBanner(code) {
-    if (!document.body) {
-      document.addEventListener("DOMContentLoaded", () => renderBanner(code), { once: true });
-      return;
-    }
-    let banner = document.getElementById("fc-country-edition-banner");
-    if (!banner) {
-      banner = document.createElement("div");
-      banner.id = "fc-country-edition-banner";
-      banner.className = "fc-country-edition-banner";
-      banner.setAttribute("aria-label", "Country-specific calculator edition");
-      const message = document.createElement("span");
-      message.className = "fc-country-edition-message";
-      const link = document.createElement("a");
-      link.className = "fc-country-edition-link";
-      banner.append(message, link);
-      const style = document.createElement("style");
-      style.id = "fc-country-edition-style";
-      style.textContent = ".fc-country-edition-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:8px 4%;background:#f3f6f8;border-bottom:1px solid #d9e0e6;color:#304253;font:600 .86rem/1.4 system-ui,sans-serif;text-align:center}.fc-country-edition-banner a{color:#174d72;font-weight:800;text-decoration:underline}.fc-country-edition-banner[hidden]{display:none}";
-      document.head.appendChild(style);
-      const header = document.querySelector("header.fc-global-header");
-      if (header) header.insertAdjacentElement("afterend", banner);
-      else document.body.insertBefore(banner, document.body.firstChild);
-    }
-    if (!code || !valid(code)) { banner.hidden = true; return; }
-    banner.querySelector(".fc-country-edition-message").textContent = "Country edition detected: " + nameFor(code) + ".";
-    const link = banner.querySelector(".fc-country-edition-link");
-    link.textContent = "Explore " + nameFor(code) + " tools";
-    link.href = linkFor(code);
-    banner.hidden = false;
-  }
   function announce(code, source) {
     const validCode = code && valid(code) ? code.toUpperCase() : null;
     if (validCode) {
@@ -89,19 +58,6 @@
       const countrySelect = document.getElementById("fc-country-select");
       if (countrySelect) countrySelect.value = validCode;
     } else delete document.documentElement.dataset.fcCountry;
-    let contentScope = document.getElementById("fc-country-content-scope");
-    if (!contentScope) {
-      contentScope = document.createElement("style");
-      contentScope.id = "fc-country-content-scope";
-      document.head.appendChild(contentScope);
-    }
-    tagCountryLinks();
-    const scopeCountry = activeCountry();
-    const scopeRules = [];
-    if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
-    if (scopeCountry) scopeRules.push('[data-fc-country]:not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
-    contentScope.textContent = scopeRules.join("\n");
-    renderBanner(code);
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
       detail: { countryCode: code || null, source: source || "unknown" }
     }));
@@ -185,28 +141,11 @@
       (document.documentElement.dataset.fcCountry || "").toUpperCase();
   }
 
-  function tagCountryLinks() {
-    document.querySelectorAll("a[href]").forEach(link => {
-      if (link.hasAttribute("data-fc-country") && !link.hasAttribute("data-fc-country-auto")) return;
-      const inferred = countryForUrl(link.getAttribute("href") || link.href);
-      if (inferred) {
-        link.setAttribute("data-fc-country", inferred);
-        link.setAttribute("data-fc-country-auto", "1");
-      } else if (link.hasAttribute("data-fc-country-auto")) {
-        link.removeAttribute("data-fc-country");
-        link.removeAttribute("data-fc-country-auto");
-      }
-    });
-  }
-
   window.FCCountryExperience = Object.freeze({
     getCountry: activeCountry,
     countryForUrl: countryForUrl,
-    allowsUrl: function (url) {
-      var current = activeCountry();
-      var pageCountry = countryForUrl(url);
-      return !current || !pageCountry || current === pageCountry;
-    },
+    // Country detection personalizes defaults; it never restricts public pages.
+    allowsUrl: function () { return true; },
   });
 
   if (manual && valid(savedCountry)) {
