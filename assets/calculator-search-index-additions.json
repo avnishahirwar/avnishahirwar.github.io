@@ -329,6 +329,13 @@
     "description": "Calculate measured battery storage round-trip efficiency from charged and discharged energy on a consistent measurement boundary."
   },
   {
+    "name": "BCE CE Year Difference Calculator",
+    "url": "/calculators/bce-ce-year-difference-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "bce ce year difference calculator historical year difference no year zero",
+    "description": "Calculate the number of years between BCE and CE years, accounting for the absence of year zero."
+  },
+  {
     "name": "Bedsheet Size Calculator",
     "url": "/calculators/bedsheet-size-calculator.html",
     "category": "Everyday Life",
@@ -2646,6 +2653,13 @@
     "description": "Check how your investable assets compare with the common US$1 million high-net-worth, US$5 million very-high-net-worth and US$30 million ultra-high-net-worth thresholds."
   },
   {
+    "name": "Hijri Gregorian Converter",
+    "url": "/calculators/hijri-gregorian-converter.html",
+    "category": "Everyday Life",
+    "keywords": "hijri gregorian converter islamic calendar date conversion",
+    "description": "Convert dates between the Gregorian calendar and the tabular Hijri Islamic calendar."
+  },
+  {
     "name": "Hiking Trail Time Calculator",
     "url": "/calculators/hiking-trail-time.html",
     "category": "Travel",
@@ -3099,6 +3113,13 @@
     "category": "Everyday Life",
     "keywords": "kaleidoscope mirror length calculator",
     "description": "Free Kaleidoscope Mirror Length with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Kali Yuga Year Calculator",
+    "url": "/calculators/kali-yuga-year-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "kali yuga year calculator hindu era",
+    "description": "Convert a Gregorian year to the traditional Kali Yuga era year count."
   },
   {
     "name": "Karah Prasad Ratio Calculator",
@@ -5992,6 +6013,13 @@
     "description": "Free Sewing Thread Length with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Shaka Samvat Gregorian Converter",
+    "url": "/calculators/shaka-samvat-gregorian-converter.html",
+    "category": "Everyday Life",
+    "keywords": "shaka samvat gregorian converter saka calendar",
+    "description": "Convert dates between the Indian national Saka calendar and the Gregorian calendar."
+  },
+  {
     "name": "Shaka Samvat to Gregorian Converter",
     "url": "/calculators/shaka-samvat-to-gregorian-converter.html",
     "category": "Religious & Community",
@@ -6265,6 +6293,13 @@
     "description": "Estimate wood usage over a heating season."
   },
   {
+    "name": "Study Calculator",
+    "url": "/calculators/study-calculator.html",
+    "category": "Education & Academic Tools",
+    "keywords": "study calculator study sessions focus breaks weekly study time",
+    "description": "Plan study sessions and estimate daily and weekly focused study time and breaks."
+  },
+  {
     "name": "Study Time Planner Calculator",
     "url": "/calculators/study-time-planner-calculator.html",
     "category": "Everyday Life",
@@ -6517,6 +6552,13 @@
     "description": "Estimate airflow from room volume and an assumed air-changes-per-hour target."
   },
   {
+    "name": "Vikram Samvat Gregorian Converter",
+    "url": "/calculators/vikram-samvat-gregorian-converter.html",
+    "category": "Everyday Life",
+    "keywords": "vikram samvat gregorian converter vikram era",
+    "description": "Convert years between Vikram Samvat and the Gregorian calendar."
+  },
+  {
     "name": "Vikram Samvat to Gregorian Converter",
     "url": "/calculators/vikram-samvat-to-gregorian-converter.html",
     "category": "Religious & Community",
@@ -6676,6 +6718,13 @@
     "category": "Everyday Life",
     "keywords": "yarn length calculator",
     "description": "Free yarn length calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Years Since Historical Event Calculator",
+    "url": "/calculators/years-since-historical-event-calculator.html",
+    "category": "Everyday Life",
+    "keywords": "years since historical event calculator elapsed time history",
+    "description": "Count the time elapsed since selected historical events."
   },
   {
     "name": "Yeast Water Temperature Calculator",
