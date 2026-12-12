@@ -1183,6 +1183,13 @@
     "description": "Fabric metres for curtains at your window width."
   },
   {
+    "name": "Customer Metrics Calculator",
+    "url": "/calculators/customer-calculator.html",
+    "category": "Business, Sales & Operations",
+    "keywords": "customer calculator, customer metrics calculator, customer acquisition cost, cac, customer lifetime value, clv, cltv, ltv cac ratio, customer payback period, customer retention, customer churn, revenue per customer",
+    "description": "Calculate CAC, gross-profit customer lifetime value, LTV:CAC ratio, payback, customer retention and churn from aggregate business inputs."
+  },
+  {
     "name": "Cycle Commute Savings Calculator",
     "url": "/calculators/cycle-commute-savings.html",
     "category": "Everyday Life",
