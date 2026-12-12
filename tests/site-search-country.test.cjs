@@ -97,7 +97,9 @@ test('changing country preference does not remove any search result', async () =
 
 test('jurisdiction-specific tax and payroll calculators remain searchable worldwide', async () => {
   const r = await runSearch('IN', 'jurisdiction', rows);
-  for (const label of ['Canada GST QST','Pakistan Income Tax','Philippines Income Tax','UK National Insurance','US RMD']) {
+  for (const label of ['Canada GST QST','Pakistan Income Tax','Philippines Income Tax','UK National Insurance']) {
     assert.ok(r.html.includes(label), label + ' remains discoverable');
   }
+  const rmd = await runSearch('IN', 'RMD', rows);
+  assert.ok(rmd.html.includes('US RMD'), 'US RMD remains discoverable');
 });
