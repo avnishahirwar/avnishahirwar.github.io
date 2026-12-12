@@ -224,3 +224,10 @@ test("country-only geolocation never returns or persists city, region, network o
   assert.match(workerSource, /countryCode/);
   assert.doesNotMatch(experience, /localStorage\.setItem\([^\n]*(?:city|region|asn|continent)/i);
 });
+
+test("homepage renders World Top 20 before India Top 20 without fc-geo hiding", () => {
+  const worldIndex = homepage.indexOf('id="world-top-20-calculators"');
+  const indiaIndex = homepage.indexOf('id="top-20-calculators"');
+  assert.ok(worldIndex >= 0 && indiaIndex >= 0 && worldIndex < indiaIndex);
+  assert.ok(!homepage.includes("/assets/fc-geo.js"));
+});
