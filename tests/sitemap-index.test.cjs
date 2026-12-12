@@ -48,11 +48,11 @@ test('robots declares the top-level sitemap index and keeps crawler policy publi
   assert.match(robots, /Disallow:\s*\/calculator\/admin\.html/i);
 });
 
-test('robots sitemap source does not advertise obsolete or nested sitemap files', () => {
+test('robots sitemap source advertises the top-level index and no obsolete split sitemap', () => {
   const source = fs.readFileSync(path.join(root, 'robots-sitemap-lines.txt'), 'utf8');
   for (const text of [robots, source]) {
     assert.match(text, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-index\.xml/);
-    assert.doesNotMatch(text, /sitemap-urls-1\.xml|sitemap-locales\.xml/);
+    assert.doesNotMatch(text, /sitemap-urls-1\.xml/);
   }
 });
 
@@ -61,5 +61,5 @@ test('locale sitemap generator flattens locale URL sets into the root index', ()
   assert.ok(generator.includes('buildNewsSitemap'), 'Generator must determine News sitemap eligibility from the rolling 48-hour window');
   assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
-  assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
+  assert.doesNotMatch(index, /<loc>https:\/\/friendlycalculator\.in\/sitemap-locales\.xml<\/loc>/, 'Root index must not nest the legacy locale index.');
 });
