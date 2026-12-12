@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
 const shellCss = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
 const gpa = fs.readFileSync(path.join(root, 'calculators/gpa-calculator-pakistan.html'), 'utf8');
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 test('calculator share toolbar is appended after main content without shifting the hero', () => {
   assert.match(shell, /const main=document\.querySelector\("main"\);if\(main\)\{main\.appendChild\(bar\)\}/);
@@ -27,4 +28,10 @@ test('shared shell fixes consent dialog text contrast and homepage directory hit
   assert.match(shellCss, /\.fc-dialog-content \.fc-vendors-list-dialog[\s\S]*?color:\s*#fff\s*!important/i);
   assert.match(shellCss, /\.home-category-directory-link\s*\{[^}]*min-height:\s*24px/i);
   assert.match(shellCss, /\.home-category-directory-link\s*\{[^}]*display:\s*inline-flex/i);
+});
+
+test('visible Friendly Calculator brand text matches its accessible name', () => {
+  assert.match(home, /<a class="fc-global-brand"[^>]*aria-label="FRIENDLY CALCULATOR"/);
+  assert.match(shell, /aria-label="FRIENDLY CALCULATOR"/);
+  assert.doesNotMatch(home, /aria-label="FRIENDLY CALCULATOR Home"/);
 });
