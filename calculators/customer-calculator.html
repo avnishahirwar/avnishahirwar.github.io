@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7201974268016404">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Metrics Calculator | CAC, CLV &amp; Retention</title>
+<meta name="description" content="Calculate customer acquisition cost, lifetime value, LTV:CAC, payback, retention and churn from your own business figures.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/calculators/customer-calculator.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<link rel="stylesheet" href="/assets/site-search.css?v=1">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="Customer Metrics Calculator | CAC, CLV &amp; Retention">
+<meta property="og:description" content="Calculate customer acquisition cost, lifetime value, LTV:CAC, payback, retention and churn from your own business figures.">
+<meta property="og:url" content="https://friendlycalculator.in/calculators/customer-calculator.html">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta property="og:image:alt" content="Friendly Calculator — Customer Metrics Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Customer Metrics Calculator | CAC, CLV &amp; Retention">
+<meta name="twitter:description" content="Calculate CAC, customer lifetime value, payback, retention and churn with transparent formulas.">
+<meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta name="twitter:image:alt" content="Friendly Calculator — Customer Metrics Calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Customer Metrics Calculator | CAC, CLV & Retention","description":"Calculate customer acquisition cost, lifetime value, LTV:CAC, payback, retention and churn from your own business figures.","url":"https://friendlycalculator.in/calculators/customer-calculator.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}},
+{"@type":"WebApplication","name":"Customer Metrics Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/customer-calculator.html","description":"A browser-based business calculator for CAC, gross-profit customer lifetime value, LTV:CAC ratio, payback, customer retention and churn."},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Friendly Calculator","item":"https://friendlycalculator.in/"},
+{"@type":"ListItem","position":2,"name":"Business Calculators","item":"https://friendlycalculator.in/calculator/business-calculators.html"},
+{"@type":"ListItem","position":3,"name":"Customer Metrics Calculator","item":"https://friendlycalculator.in/calculators/customer-calculator.html"}
+]}]}
+</script>
+<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<style>
+.customer-calculator{width:min(1040px,94%);margin:0 auto 40px}
+.customer-calculator .hero{padding:28px 0 14px}
+.customer-calculator .eyebrow{font-size:.76rem;letter-spacing:.12em;font-weight:800;color:#8b6b32}
+.customer-calculator .panel{background:#fff;border:1px solid #dfe5eb;border-radius:14px;padding:22px;margin:18px 0}
+.customer-calculator .muted{color:#5f6b76}
+.customer-calculator .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.customer-calculator fieldset{min-width:0;border:1px solid #dfe5eb;border-radius:10px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.customer-calculator legend{font-weight:800;padding:0 6px}
+.customer-calculator label{display:grid;gap:5px;font-weight:650;font-size:.93rem}
+.customer-calculator input,.customer-calculator select{width:100%;min-width:0;border:1px solid #acb8c4;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:#172638}
+.customer-calculator .btn{grid-column:1/-1;justify-self:start;border:0;border-radius:8px;background:#101c2c;color:#fff;padding:12px 18px;font-weight:750;cursor:pointer}
+.customer-calculator .btn:focus-visible,.customer-calculator input:focus-visible,.customer-calculator select:focus-visible{outline:3px solid #b58b3d;outline-offset:2px}
+.customer-calculator .error{color:#9b1c1c;font-weight:650;min-height:1.5em}
+.customer-calculator .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.customer-calculator .metric-card{border:1px solid #dfe5eb;border-radius:10px;padding:15px;min-width:0}
+.customer-calculator .metric-card h3{margin:0 0 8px;font-size:1rem}
+.customer-calculator .metric-card strong{display:block;font-size:clamp(1.25rem,2.8vw,1.7rem);line-height:1.25;overflow-wrap:anywhere}
+.customer-calculator .metric-card p{margin:7px 0 0;color:#5f6b76;font-size:.88rem}
+.customer-calculator .methodology-note{color:#5f6b76;font-size:.9rem;padding:0 0 18px}
+.customer-calculator .breadcrumb{font-size:.9rem;color:#5f6b76;margin:14px 0}
+.customer-calculator .panel li{margin:5px 0}
+@media(max-width:760px){.customer-calculator .fields{grid-template-columns:1fr}.customer-calculator fieldset{grid-template-columns:1fr}.customer-calculator .metric-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.customer-calculator .metric-grid{grid-template-columns:1fr}.customer-calculator .panel{padding:16px}}
+</style>
+<meta name="publisher" content="Friendly Calculator">
+</head>
+<body>
+<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="Friendly Calculator"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Choose website language"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax-calculators.html">Tax</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option></select></label><div class="fc-site-search" id="fc-site-search" role="search"><svg class="fc-ss-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><label for="fc-site-search-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the whole website</label><input id="fc-site-search-input" type="search" autocomplete="off" placeholder="Search site… (EMI, GST, blog)" aria-describedby="fc-site-search-status" aria-controls="fc-site-search-results"><ul id="fc-site-search-results" hidden></ul><span id="fc-site-search-status" role="status" aria-live="polite"></span></div></nav></div></header>
+<main id="fc-main-content" class="customer-calculator wrap">
+<nav aria-label="Breadcrumb" class="breadcrumb"><a href="/">Home</a> / <a href="/calculator/business-calculators.html">Business Calculators</a> / Customer Metrics Calculator</nav>
+<header class="hero">
+<p class="eyebrow">BUSINESS · CUSTOMER METRICS</p>
+<h1>Customer Metrics Calculator</h1>
+<p>Bring customer acquisition, revenue, lifetime value and retention into one business view. Calculate CAC, gross-profit CLV, LTV:CAC, CAC payback, retention and churn from the same reporting period.</p>
+</header>
+
+<section class="panel" aria-labelledby="inputs-title">
+<h2 id="inputs-title">Enter your business figures</h2>
+<p class="muted">Use the same currency and reporting period for all spending, revenue and customer counts. The calculation runs in your browser.</p>
+<form id="customer-metrics-form" class="fields">
+<fieldset>
+<legend>Acquisition cost</legend>
+<label for="currency">Reporting currency</label>
+<select id="currency" name="currency">
+<option value="INR" selected>INR — Indian rupee</option>
+<option value="USD">USD — US dollar</option>
+<option value="GBP">GBP — Pound sterling</option>
+<option value="EUR">EUR — Euro</option>
+<option value="AED">AED — UAE dirham</option>
+<option value="AUD">AUD — Australian dollar</option>
+<option value="CAD">CAD — Canadian dollar</option>
+<option value="SGD">SGD — Singapore dollar</option>
+<option value="PKR">PKR — Pakistani rupee</option>
+<option value="BDT">BDT — Bangladeshi taka</option>
+</select>
+<label for="marketing-spend">Marketing spend</label>
+<input id="marketing-spend" name="marketingSpend" type="number" min="0" step="any" value="80000" required>
+<label for="sales-spend">Sales team and commissions</label>
+<input id="sales-spend" name="salesSpend" type="number" min="0" step="any" value="40000" required>
+<label for="other-acquisition-spend">Other acquisition costs</label>
+<input id="other-acquisition-spend" name="otherAcquisitionSpend" type="number" min="0" step="any" value="10000" required>
+<label for="acquired-customers">New customers acquired during the period</label>
+<input id="acquired-customers" name="acquiredCustomers" type="number" min="0" step="1" value="100" required>
+</fieldset>
+<fieldset>
+<legend>Revenue and customer base</legend>
+<label for="period-revenue">Revenue during the reporting period</label>
+<input id="period-revenue" name="periodRevenue" type="number" min="0" step="any" value="200000" required>
+<label for="period-months">Reporting period length (months)</label>
+<input id="period-months" name="periodMonths" type="number" min="0.01" max="120" step="0.01" value="1" required>
+<label for="customers-start">Customers at start of period</label>
+<input id="customers-start" name="customersAtStart" type="number" min="0" step="1" value="1000" required>
+<label for="customers-end">Customers at end of period</label>
+<input id="customers-end" name="customersAtEnd" type="number" min="0" step="1" value="980" required>
+<label for="new-customers-still-active">New customers from this period still active at period end</label>
+<input id="new-customers-still-active" name="newCustomersStillActive" type="number" min="0" step="1" value="80" required>
+</fieldset>
+<fieldset>
+<legend>Customer value assumptions</legend>
+<label for="gross-margin">Gross margin (%)</label>
+<input id="gross-margin" name="grossMarginPercent" type="number" min="0" max="100" step="any" value="60" required>
+<label for="customer-lifespan">Average customer lifespan (months)</label>
+<input id="customer-lifespan" name="customerLifespanMonths" type="number" min="0.01" max="600" step="any" value="12" required>
+</fieldset>
+<button class="btn" type="submit">Calculate customer metrics</button>
+</form>
+<p id="customer-metrics-error" class="error" role="alert" aria-live="polite"></p>
+</section>
+
+<section id="customer-metrics-results" class="panel results-panel" aria-labelledby="results-title" aria-live="polite">
+<h2 id="results-title">Your customer metrics</h2>
+<p id="customer-metrics-results-note" class="muted">Illustrative result from the default values above. Change any input and calculate again.</p>
+<div class="metric-grid">
+<article class="metric-card"><h3>Customer acquisition cost (CAC)</h3><strong data-metric="customerAcquisitionCost">₹1,300.00</strong><p>Acquisition spend divided by new customers acquired.</p></article>
+<article class="metric-card"><h3>Customer lifetime value (CLV)</h3><strong data-metric="customerLifetimeValue">₹1,454.55</strong><p>Estimated lifetime gross profit per customer.</p></article>
+<article class="metric-card"><h3>LTV:CAC ratio</h3><strong data-metric="ltvCacRatio">1.12×</strong><p>Estimated customer lifetime value divided by CAC.</p></article>
+<article class="metric-card"><h3>CAC payback period</h3><strong data-metric="cacPaybackMonths">10.73 months</strong><p>Estimated months of gross profit needed to recover CAC.</p></article>
+<article class="metric-card"><h3>Customer retention rate</h3><strong data-metric="retentionRatePercent">90.00%</strong><p>Share of starting customers retained at period end.</p></article>
+<article class="metric-card"><h3>Customer churn rate</h3><strong data-metric="churnRatePercent">10.00%</strong><p>Share of starting customers not retained in the period.</p></article>
+<article class="metric-card"><h3>Monthly revenue per customer</h3><strong data-metric="monthlyRevenuePerCustomer">₹202.02</strong><p>Reporting-period revenue divided by average customers and months.</p></article>
+<article class="metric-card"><h3>Average active customers</h3><strong data-metric="averageCustomers">990</strong><p>Average of starting and ending customer counts.</p></article>
+</div>
+</section>
+
+<section class="panel">
+<h2>Formula and calculation method</h2>
+<ul>
+<li><strong>Total acquisition spend</strong> = marketing spend + sales spend + other acquisition costs.</li>
+<li><strong>CAC</strong> = total acquisition spend ÷ new customers acquired.</li>
+<li><strong>Average customers</strong> = (customers at start + customers at end) ÷ 2.</li>
+<li><strong>Monthly revenue per customer</strong> = reporting-period revenue ÷ reporting-period months ÷ average customers.</li>
+<li><strong>Monthly gross profit per customer</strong> = monthly revenue per customer × gross margin.</li>
+<li><strong>Gross-profit CLV</strong> = monthly gross profit per customer × average customer lifespan in months.</li>
+<li><strong>LTV:CAC</strong> = gross-profit CLV ÷ CAC.</li>
+<li><strong>CAC payback</strong> = CAC ÷ monthly gross profit per customer.</li>
+<li><strong>Retention</strong> = (customers at end − new customers still active at period end) ÷ customers at start × 100.</li>
+<li><strong>Churn</strong> = 100% − retention rate.</li>
+</ul>
+<p>CLV here is a simple gross-profit estimate, not a discounted cash-flow valuation. It does not subtract overhead, capital costs, taxes or discount rates.</p>
+</section>
+
+<section class="panel">
+<h2>Worked example</h2>
+<p>Suppose a business spends ₹80,000 on marketing, ₹40,000 on sales and commissions, and ₹10,000 on other acquisition costs to acquire 100 new customers. CAC is ₹1,300. If the reporting period has ₹2,00,000 revenue, lasts one month and averages 990 customers, monthly revenue per customer is about ₹202.02. At a 60% gross margin and a 12-month lifespan, gross-profit CLV is about ₹1,454.55, giving an LTV:CAC ratio of about 1.12× and an estimated payback period of 10.73 months.</p>
+<p>For retention, start with 1,000 customers, end with 980, and assume 80 of the ending customers are newly acquired during the period and remain active at period end. The retained starting-customer count is 900, so retention is 90% and churn is 10%.</p>
+</section>
+
+<section class="panel">
+<h2>Assumptions and limitations</h2>
+<ul>
+<li>All spend and revenue figures must use the selected currency and the same reporting-period basis.</li>
+<li>Acquisition spend is treated as attributable to the acquired customers in the same period; blended CAC can hide channel or cohort differences.</li>
+<li>Average customer count uses the arithmetic average of beginning and ending counts; it is not a daily weighted average.</li>
+<li>For retention, enter only new customers from this period who are still active at period end. New customers who joined and churned before period end are not counted in that field.</li>
+<li>CLV assumes the reported monthly revenue and gross margin stay constant over the customer lifespan. It excludes discounting, refunds, variable customer service costs and changes in purchasing behavior.</li>
+<li>The tool does not forecast customer growth, creditworthiness, profitability or business outcomes. Results depend on the data and assumptions entered.</li>
+</ul>
+<p>This is an educational business estimate, not accounting, tax, investment or legal advice. Keep customer-level personal data out of this form; it uses aggregate counts and totals only.</p>
+</section>
+
+<section class="panel">
+<h2>Frequently asked questions</h2>
+<h3>What does the Customer Metrics Calculator show?</h3>
+<p>It estimates CAC, gross-profit customer lifetime value, LTV:CAC ratio, CAC payback, retention, churn and monthly revenue per average customer from aggregate business inputs.</p>
+<h3>What is the difference between CAC and CLV?</h3>
+<p>CAC estimates how much it costs to acquire one new customer. CLV estimates the gross profit expected from a customer over the average lifespan entered in the form.</p>
+<h3>Why is CLV based on gross profit?</h3>
+<p>Revenue alone does not account for the direct cost of delivering the product or service. Applying gross margin estimates customer-level gross profit before overhead and other indirect costs.</p>
+<h3>Can retention and churn be calculated if the business has no starting customers?</h3>
+<p>No. A retention rate needs a starting customer base. The tool displays a dash for retention and churn when the starting count is zero.</p>
+<h3>Does a high LTV:CAC ratio guarantee a profitable business?</h3>
+<p>No. The ratio excludes fixed overhead, cash timing, discounting, refunds and other costs. It is one operating metric, not a profitability guarantee.</p>
+</section>
+<p class="methodology-note">Calculations run locally in your browser. The calculator does not send the figures entered in the form to Friendly Calculator.</p>
+</main>
+<script src="/assets/customer-metrics-calculator.js?v=1" defer></script>
+<script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script>
+<script src="/assets/site-chrome.js?v=1" defer></script>
+</body>
+</html>
