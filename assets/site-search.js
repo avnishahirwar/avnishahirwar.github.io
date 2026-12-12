@@ -11,7 +11,7 @@
     'blog':'blog lekh article','news':'news samachar','calculator':'calculator ganak','loan':'loan rin',
     'insurance':'insurance bima','health':'health swasthya','date':'date tareekh','age':'age umar',
     'percent':'percent pratishat','interest':'interest byaj','saving':'saving bachat'};
-  function norm(s){ return (s||'').toLowerCase().replace(/[\u0900-\u097F]/g,function(c){return c;}).replace(/\s+/g,' ').trim(); }
+  function norm(s){ return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u0900-\u097F]/g,function(c){return c;}).replace(/\s+/g,' ').trim(); }
   function expand(q){ var w=norm(q).split(' ').filter(Boolean), out=w.slice();
     w.forEach(function(x){ if(DICT[x]) out=out.concat(DICT[x].split(' ')); }); return out; }
   function countryForUrl(url){
@@ -46,18 +46,15 @@
     }
     return '';
   }
-  function countryAllows(url){
-    var policy=window.FCCountryExperience;
-    if(policy&&typeof policy.allowsUrl==='function') return policy.allowsUrl(url);
-    var current=(document.documentElement&&document.documentElement.dataset&&document.documentElement.dataset.fcCountry||'').toUpperCase();
-    var pageCountry=countryForUrl(url);
-    return !current||!pageCountry||current===pageCountry;
+  function countryAllows(){
+    // Every published public calculator page is discoverable worldwide.
+    return true;
   }
   function load(cb){
     if(DATA){cb();return;}
     fetch('/assets/site-search-index.json',{credentials:'same-origin'})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){ DATA=j; IDX=j.map(function(r){return norm(r.t+' '+r.d+' '+r.h+' '+r.u);}); cb(); })
+      .then(function(j){ DATA=j; IDX=j.map(function(r){return norm(r.t+' '+r.d+' '+r.h+' '+r.u+' '+(r.k||''));}); cb(); })
       .catch(function(){ list.innerHTML='<li class="fc-ss-empty">Search is unavailable right now. <a href="/calculator/site-directory.html">Browse all calculators</a>.</li>'; list.hidden=false; });
   }
   function render(q){
