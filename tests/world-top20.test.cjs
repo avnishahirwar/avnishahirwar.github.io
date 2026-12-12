@@ -19,12 +19,12 @@ test('all world calculators return valid default results', () => {
     for (const row of result.rows) assert.ok(row[1] !== undefined && !/NaN|Infinity/.test(String(row[1])), c.id + ' returned an invalid value');
   }
 });
-test('homepage renders the world section directly after India Top 20 and loads its script', () => {
+test('homepage renders World Top 20 before India Top 20 and keeps crawlable links', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const india = html.indexOf('id="top-20-calculators"');
   const world = html.indexOf('id="world-top-20-calculators"');
   const search = html.indexOf('id="home-tool-search-title"');
-  assert.ok(india >= 0 && world > india && world < search);
+  assert.ok(world >= 0 && india > world && india < search);
   assert.ok(html.includes('data-world20'));
   const lazyLoader = fs.readFileSync(path.join(root, 'assets/homepage-lazy-widgets.js'), 'utf8');
   assert.ok(html.includes('/assets/homepage-lazy-widgets.js'));
@@ -32,7 +32,6 @@ test('homepage renders the world section directly after India Top 20 and loads i
   const section = html.slice(world, html.indexOf('</section>', world));
   for (const c of W.CALCS) assert.ok(section.includes('href="' + c.url + '"'), c.id + ' crawlable link missing');
 });
-
 
 test('monthly-payment tools reject terms shorter than one payment period', () => {
   const invalid = { years: 0.01, rate: 0, principal: 1000, target: 1000, current: 0 };
