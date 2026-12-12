@@ -2509,16 +2509,16 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields>.field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /form#gst-live-form\\s*>\\s*label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /\.fc-fields > \.fc-field/);
-  assert.match(styles, /\.mc-fields > \.mc-field/);
-  assert.match(styles, /\.mortgage-tool-fields > \.mortgage-tool-field/);
+  assert.match(styles, /\.fields\s*>\s*\.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
+  assert.match(styles, /form#gst-live-form\s*>\s*label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
+  assert.match(styles, /\.fc-fields\s*>\s*\.fc-field/);
+  assert.match(styles, /\.mc-fields\s*>\s*\.mc-field/);
+  assert.match(styles, /\.mortgage-tool-fields\s*>\s*\.mortgage-tool-field/);
   assert.match(styles, /form#gst-live-form/);
   assert.match(styles, /#live-page-calculator \.fc-result-chart/);
-  assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5\\s*!important/);
+  assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5\s*!important/);
 });
 
 
