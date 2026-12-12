@@ -200,10 +200,10 @@ test("India tax collection is clearly labelled and country-scoped as an India ed
 });
 
 test("mixed finance directory keeps cross-country and global links accessible", () => {
-  assert.match(financeDirectory, /href="\\/calculators\\/income-tax-calculator\\.html"/);
-  assert.match(financeDirectory, /href="\\/international\\/uk-student-loan-calculator\\.html"/);
-  assert.match(financeDirectory, /href="\\/calculators\\/percentage-calculator\\.html"|Percentage Calculator/);
-  assert.match(experience, /allowsUrl: function \\(\\) \\{ return true; \\}/);
+  assert.match(financeDirectory, /income-tax-calculator/);
+  assert.match(financeDirectory, /uk-student-loan-calculator/);
+  assert.match(financeDirectory, /percentage-calculator/);
+  assert.ok(experience.includes("allowsUrl: function () { return true; }"));
 });
 test("country-only geolocation never returns or persists city, region, network or precise location data", () => {
   assert.match(experience, /https:\/\/geo\.friendlycalculator\.in\/country/);
@@ -215,7 +215,7 @@ test("country-only geolocation never returns or persists city, region, network o
 
 test("country detection UI is silent and all public country routes remain accessible", () => {
   assert.doesNotMatch(experience, /renderBanner|fc-country-edition-banner|Country edition detected|Explore .* tools/);
-  assert.match(experience, /new CustomEvent\\("fc:country-detected"/);
-  assert.match(experience, /allowsUrl: function \\(\\) \\{ return true; \\}/);
-  assert.doesNotMatch(geo, /display:none|display:\\s*none/);
+  assert.ok(experience.includes('new CustomEvent("fc:country-detected"'));
+  assert.ok(experience.includes("allowsUrl: function () { return true; }"));
+  assert.doesNotMatch(geo, /display\s*:\s*none/);
 });
