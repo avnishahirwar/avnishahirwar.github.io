@@ -24,12 +24,13 @@ test('India and World Top 20 remain visible for visitors in every country', () =
   assert.ok(!geo.includes('#world-top-20-calculators{display:none!important}'));
 });
 
-test('automatic public navigation links are not hidden by country preference', () => {
-  assert.ok(geo.includes('data-fc-country-auto'));
-  assert.match(country, /allowsUrl: function \(\)\s*\{[\s\S]*?return true;/);
-  assert.match(search, /function countryAllows\(\)\s*\{[\s\S]*?return true;/);
+test('country tagging never hides public links or country sections', () => {
+  assert.ok(country.includes('data-fc-country-auto'));
+  assert.doesNotMatch(country, /fc-country-content-scope|display:none!important/);
+  assert.doesNotMatch(geo, /display:none!important/);
+  assert.match(country, /allowsUrl: function \\(\\)\\s*\\{[\\s\\S]*?return true;/);
+  assert.match(search, /function countryAllows\\(\\)\\s*\\{[\\s\\S]*?return true;/);
 });
-
 test('worldwide search indexes 195 country names and normalizes accents', () => {
   assert.ok(search.includes("normalize('NFD')"));
   assert.ok(search.includes("(r.k||'')"));
