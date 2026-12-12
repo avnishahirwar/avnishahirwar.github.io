@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "policy": "human-review-required",
+  "defaultLocale": "en",
+  "approvals": [],
+  "requiredChecks": [
+    "visibleCopy",
+    "navigationAndControls",
+    "metadataAndStructuredData",
+    "calculatorBehavior",
+    "jurisdictionalAssumptions",
+    "canonicalAndHreflang",
+    "accessibilityAndDirection",
+    "mobileLayout"
+  ],
+  "notes": [
+    "A language in the catalogue is not proof that its pages are fully localized.",
+    "Only explicitly approved page paths with a matching English-source SHA-256 may pass the release gate.",
+    "Machine-generated drafts and pages with English fallback metadata are not eligible for production indexation.",
+    "Each approval must include targetSha256 for the exact localized HTML file so post-review edits invalidate the approval."
+  ]
+}
