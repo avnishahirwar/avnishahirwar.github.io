@@ -112,3 +112,12 @@ test('published China country hubs and the 195-market directory are indexed for 
     'https://friendlycalculator.in/international/countries/index.html'
   ]) assert.ok(indexed.has(url), url + ' must be searchable by every visitor');
 });
+
+test('site-wide search finds the 195-market directory by country name', async () => {
+  const directory = searchIndex.find(item => item.u === 'https://friendlycalculator.in/international/countries/index.html');
+  assert.ok(directory && directory.k, 'country names must be included in the searchable directory index');
+  for (const country of ['Pakistan', 'Nigeria', 'Brazil', 'Japan', 'Cote d\'Ivoire']) {
+    const result = await runSearch('IN', country, [directory]);
+    assert.match(result.html, /Country Calculator Directory/);
+  }
+});
