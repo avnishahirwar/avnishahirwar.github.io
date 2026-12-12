@@ -57,7 +57,7 @@ test('Explicit language routes remain authoritative; root defaults to saved or b
   assert.match(shell, /const preferredUiLocale=Object\.hasOwn\(supportedUiLocales,savedUiLocale\)\?savedUiLocale:browserUiLocale/);
   assert.ok(shell.includes("currentLocale=p==='/'?requestedUiLocale&&Object.hasOwn(supportedUiLocales,requestedUiLocale)?requestedUiLocale:preferredUiLocale:"));
   assert.match(shell, /Country and language preferences are non-blocking: the current public URL remains unchanged/);
-  assert.doesNotMatch(shell, /location\\.replace\\(localeHome\\[currentLocale\\]/, 'language preference must not redirect the current public URL');
+  assert.doesNotMatch(shell, /location\.replace\(localeHome\[currentLocale\]/, 'language preference must not redirect the current public URL');
   assert.match(shell, /routeLanguageSelect\.value=currentLocale/);
   assert.match(shell, /setItem\('fc-language-source','manual'\)/);
   assert.match(shell, /p\.startsWith\('\/hi\/'\)/);
