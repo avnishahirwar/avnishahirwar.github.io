@@ -1,0 +1,35 @@
+{
+  "siteOrigin": "https://friendlycalculator.in",
+  "countryExperience": {
+    "countryPaths": "/{iso2}/",
+    "allVisitorsMayUseGlobalTools": true,
+    "forcedRedirect": false,
+    "detectionBanner": false,
+    "reloadOnDetection": false,
+    "detectionPurpose": ["currency defaults", "number and date formats", "measurement units", "local recommendations"],
+    "unknownCountryFallback": "/international/",
+    "countryDirectory": "/international/countries/",
+    "countrySpecificRules": "Only recommend a tax, payroll, legal, pension, social-security, property or regulatory tool when its jurisdiction and assumptions are explicitly documented."
+  },
+  "languageExperience": {
+    "primaryLanguage": "en",
+    "supportedLocaleCatalogue": "/config/language-catalogue.json",
+    "nativeContentRequiredForIndexing": true,
+    "machineTranslatedFallback": "noindex,follow",
+    "hreflangRule": "Publish reciprocal hreflang only between actual indexable pages with matching route intent.",
+    "missingPageRule": "Do not create a thin language copy merely to fill a matrix cell; link to the global English page or keep the missing route unpublished."
+  },
+  "seoRules": {
+    "oneCanonicalPerPublicPage": true,
+    "sitemapIncludesOnlyIndexablePages": true,
+    "countryDirectoryIsDiscoverable": true,
+    "queryCountryViewsAreNavigationOnly": true,
+    "unknownRoutesMustReturn404": true
+  },
+  "launchStatus": {
+    "globalSite": "live",
+    "countryDirectory": "live for all listed ISO markets",
+    "dedicatedCountryHubs": "published only where verified country-specific content exists",
+    "fullCountryByLanguageMatrix": "not claimed until each cell has original, reviewed, useful content"
+  }
+}

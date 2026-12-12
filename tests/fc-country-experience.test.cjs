@@ -86,6 +86,14 @@ test("client calls the country endpoint without credentials, cookies or raw IP c
   assert.doesNotMatch(workerSource, /cf-connecting-ip|x-forwarded-for|ipinfo\.io/i);
 });
 
+test("country detection is non-blocking and never renders a banner", () => {
+  assert.match(experience, /must never add a banner or interrupt the current public URL/);
+  assert.match(experience, /function renderBanner\(\) \{\}/);
+  assert.doesNotMatch(experience, /fc-country-edition-banner/);
+  assert.doesNotMatch(shell, /location\.replace\(localeHome\[currentLocale\]/);
+  assert.doesNotMatch(shell, /fc-language-redirected/);
+});
+
 test("browser fallback checks a known regional time zone before language preference", () => {
   const timezone = experience.indexOf('const zone = Intl.DateTimeFormat().resolvedOptions().timeZone');
   const language = experience.indexOf('const locale = (navigator.languages?.[0] || navigator.language || "").toUpperCase()');
@@ -149,6 +157,8 @@ test("China has English and Simplified Chinese country hubs linked from matching
 test("country directory accepts a country code query and focuses that market", () => {
   assert.match(countries, /get\('country'\)/);
   assert.match(countries, /scrollIntoView\(\{block:'center'\}\)/);
+  assert.match(countries, /General calculators available/);
+  assert.match(countries, /Country hub available/);
 });
 
 test("manual currency, format and unit preferences are retained independently from country detection", () => {

@@ -82,7 +82,8 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
   assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
-  assert.ok(shell.includes('p==="/"&&currentLocale!=="en"&&location.replace(localeHome[currentLocale]+location.search+location.hash)'), 'The root page must respect a saved or browser-supported language preference by default.');
+  assert.ok(shell.includes('Country and language preferences are non-blocking'), 'Country and language preferences must not redirect the current public URL.');
+  assert.doesNotMatch(shell, /location\.replace\(localeHome\[currentLocale\]/, 'The root page must remain on the requested public URL.');
   assert.ok(!headerMarkup.includes('Sitemap'), 'Sitemap must not appear in the All Calculators dropdown.');
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))') && shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'), 'Only the current page item should be highlighted in each navigation region.');
   assert.ok(shell.includes('const activeHeader=h;'), 'Active state must target the mounted canonical header, not a replaced legacy node.');
