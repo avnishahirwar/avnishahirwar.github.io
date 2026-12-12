@@ -8,7 +8,9 @@ const root = path.join(__dirname, '..');
 const cases = [
   { file: 'calculators/distance-converter.html', main: 'wrap', control: 'id="v"' },
   { file: 'international/uk-mortgage-calculator.html', main: null, control: 'id="uk-mortgage-form"' },
-  { file: 'international/uk-mortgage-overpayment-calculator.html', main: null, control: 'id="uk-overpayment-form"' }
+  { file: 'international/uk-mortgage-overpayment-calculator.html', main: null, control: 'id="uk-overpayment-form"' },
+  { file: 'calculators/salary-calculator.html', main: null, control: 'id="salary-rate-form"' },
+  { file: 'calculators/credit-utilization-calculator.html', main: null, control: 'id="extraForm"' }
 ];
 
 for (const item of cases) {
