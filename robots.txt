@@ -4,13 +4,11 @@ Allow: /
 Disallow: /admin/
 Disallow: /calculator/admin.html
 Disallow: /tests/
-Disallow: /avnish-ai/
 
 User-agent: Googlebot-News
 Allow: /
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
-
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -18,7 +16,6 @@ Disallow: /admin/
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
 Disallow: /tests/
-Disallow: /avnish-ai/
 
 User-agent: ChatGPT-User
 Allow: /
@@ -26,7 +23,6 @@ Disallow: /admin/
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
 Disallow: /tests/
-Disallow: /avnish-ai/
 
 User-agent: GPTBot
 Allow: /
@@ -34,7 +30,6 @@ Disallow: /admin/
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
 Disallow: /tests/
-Disallow: /avnish-ai/
 
 User-agent: Google-Extended
 Allow: /
@@ -42,7 +37,6 @@ Disallow: /admin/
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
 Disallow: /tests/
-Disallow: /avnish-ai/
 
 Sitemap: https://friendlycalculator.in/sitemap-index.xml
 Sitemap: https://friendlycalculator.in/sitemap-daily.xml
