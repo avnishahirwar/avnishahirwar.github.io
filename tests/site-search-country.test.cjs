@@ -64,17 +64,17 @@ test('India site search includes public country pages from every jurisdiction', 
   for (const title of ['GST Calculator India','Percentage Calculator','US Federal Income Tax','UK Income Tax','China Calculators','Canada Income Tax']) assert.match(r.html, new RegExp(title));
 });
 
-test('China site search includes India and other countries' public pages', async () => {
+test("China site search includes India and other countries public pages", async () => {
   const r = await runSearch('CN', 'jurisdiction', rows);
   for (const title of ['China Calculators','GST Calculator India','US Federal Income Tax','UK Income Tax','Canada Income Tax']) assert.match(r.html, new RegExp(title));
 });
 
-test('US site search includes India and other countries' public pages', async () => {
+test("US site search includes India and other countries public pages", async () => {
   const r = await runSearch('US', 'jurisdiction', rows);
   for (const title of ['US Federal Income Tax','Percentage Calculator','GST Calculator India','UK Income Tax','China Calculators','Canada Income Tax']) assert.match(r.html, new RegExp(title));
 });
 
-test('all countries' public results remain available when the detected country is unknown', async () => {
+test("all countries public results remain available when the detected country is unknown", async () => {
   const r = await runSearch('', 'jurisdiction', rows);
   assert.match(r.html, /GST Calculator India/);
   assert.match(r.html, /US Federal Income Tax/);
