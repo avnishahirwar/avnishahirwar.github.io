@@ -225,10 +225,9 @@ test("country-only geolocation never returns or persists city, region, network o
   assert.doesNotMatch(experience, /localStorage\.setItem\([^\n]*(?:city|region|asn|continent)/i);
 });
 
-test("country layout script is deferred and World Top 20 remains first for every visitor", () => {
-  assert.ok(homepage.includes('<script src="/assets/fc-geo.js?v=3" defer></script>'));
-  assert.ok(geo.includes('"#world-top-20-calculators{display:block!important}"'));
-  assert.ok(geo.includes("insertBefore(world, india)"));
-  assert.ok(geo.includes("data-fc-country-auto"));
-  assert.ok(!geo.includes("#top-20-calculators,#world-top-20-calculators"));
+test("homepage renders World Top 20 before India Top 20 without the geo-hiding script", () => {
+  const worldIndex = homepage.indexOf('id="world-top-20-calculators"');
+  const indiaIndex = homepage.indexOf('id="top-20-calculators"');
+  assert.ok(worldIndex >= 0 && indiaIndex >= 0 && worldIndex < indiaIndex);
+  assert.ok(!homepage.includes("/assets/fc-geo.js"));
 });
