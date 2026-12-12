@@ -214,3 +214,11 @@ test("country-only geolocation never returns or persists city, region, network o
   assert.match(workerSource, /countryCode/);
   assert.doesNotMatch(experience, /localStorage\.setItem\([^\n]*(?:city|region|asn|continent)/i);
 });
+
+
+test("country detection is silent while country routing and detection events remain active", () => {
+  assert.doesNotMatch(experience, /renderBanner|fc-country-edition-banner|Country edition detected|Explore .* tools/);
+  assert.match(experience, /window\.dispatchEvent\(new CustomEvent\("fc:country-detected"/);
+  assert.match(experience, /document\.documentElement\.dataset\.fcCountry = validCode/);
+  assert.match(experience, /function markManual\(code\)/);
+});
