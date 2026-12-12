@@ -17,5 +17,6 @@ test('country hiding rules cannot match <html>, <body> or auto-tagged navigation
 
 test('country detection does not render a banner', () => {
   const src = read('fc-country-experience.js');
-  assert.match(src, /function renderBanner\(code\) \{\s*\/\/ Policy: no country-detection banner/);
+  assert.doesNotMatch(src, /fc-country-edition-banner["']\)?;?\s*\n?\s*banner\.className|createElement\("div"\)[^;]*banner/);
+  assert.match(src, /function renderBanner\([^)]*\) \{(\s*\/\/[^\n]*\n)*[^}]*\}/);
 });
