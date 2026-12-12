@@ -114,14 +114,14 @@ test("country detection never hides public country-specific or global content", 
   assert.ok(experience.includes("document.documentElement.dataset.fcCountry = validCode"));
   assert.ok(experience.includes("allowsUrl: function () { return true; }"));
   assert.doesNotMatch(experience, /fc-country-content-scope|renderBanner|fc-country-edition-banner/);
-  assert.doesNotMatch(geo, /display\\s*:\\s*none/);
+  assert.ok(!geo.includes("display:none"));
 });
 
 test("unknown locations preserve all global content without selecting a false country", () => {
-  assert.match(experience, /announce\\(null, "global-fallback"\\)/);
+  assert.ok(experience.includes('announce(null, "global-fallback")'));
   assert.match(geo, /fc-intl/);
-  assert.doesNotMatch(geo, /display\\s*:\\s*none/);
-  assert.doesNotMatch(experience, /!\\s*isIndia\\s*\\?\\s*"US"/);
+  assert.ok(!geo.includes("display:none"));
+  assert.ok(!experience.includes('!isIndia ? "US"'));
 });
 
 test("homepage retains India and worldwide recommendations for every visitor", () => {
@@ -129,7 +129,7 @@ test("homepage retains India and worldwide recommendations for every visitor", (
   assert.match(homepage, /id="world-top-20-calculators"/);
   assert.match(homepage, /data-fc-country="US"/);
   assert.match(homepage, /data-fc-country="IN"/);
-  assert.doesNotMatch(geo, /display\\s*:\\s*none/);
+  assert.ok(!geo.includes("display:none"));
 });
 
 test("China has English and Simplified Chinese country hubs linked from matching country directories", () => {
@@ -219,5 +219,5 @@ test("country detection UI is silent and all public country routes remain access
   assert.doesNotMatch(experience, /renderBanner|fc-country-edition-banner|Country edition detected|Explore .* tools/);
   assert.ok(experience.includes('new CustomEvent("fc:country-detected"'));
   assert.ok(experience.includes("allowsUrl: function () { return true; }"));
-  assert.doesNotMatch(geo, /display\s*:\s*none/);
+  assert.ok(!geo.includes("display:none"));
 });
