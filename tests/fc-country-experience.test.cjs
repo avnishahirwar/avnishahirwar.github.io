@@ -224,3 +224,8 @@ test("country-only geolocation never returns or persists city, region, network o
   assert.match(workerSource, /countryCode/);
   assert.doesNotMatch(experience, /localStorage\.setItem\([^\n]*(?:city|region|asn|continent)/i);
 });
+
+
+test("homepage does not load the country geo-hiding script", () => {
+  assert.doesNotMatch(homepage, /\/assets\/fc-geo\.js(?:\?|["\'])/);
+});
