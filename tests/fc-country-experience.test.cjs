@@ -126,7 +126,8 @@ test("country detection never hides region-specific or public content", () => {
 
 test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
   assert.match(experience, /announce\(null, "global-fallback"\)/);
-  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
+  assert.ok(!geo.includes("display:none"));
+  assert.ok(geo.includes("same order for every visitor"));
   assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
 });
 
@@ -214,7 +215,7 @@ test("mixed finance directory keeps every country and global link accessible", (
   assert.doesNotMatch(experience, /fc-country-content-scope|scopeRules|display:none/);
   assert.ok(financeDirectory.includes('/calculators/income-tax-calculator.html'));
   assert.ok(financeDirectory.includes('/international/uk-student-loan-calculator.html'));
-  assert.ok(financeDirectory.includes('/calculators/percentage-calculator.html'));
+  assert.ok(financeDirectory.includes('/calculators/compound-interest-calculator.html'));
 });
 test("country-only geolocation never returns or persists city, region, network or precise location data", () => {
   assert.match(experience, /https:\/\/geo\.friendlycalculator\.in\/country/);
