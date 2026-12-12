@@ -53,6 +53,10 @@ assert.match(html, /Gross salary vs net salary vs CTC/);
 assert.ok(html.includes('href="/calculators/salary-calculator.html"'), 'salary breakup page should link to the salary conversion calculator');
 const salaryConversionPage = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'salary-calculator.html'), 'utf8');
 assert.ok(salaryConversionPage.includes('href="/calculators/salary-breakup-calculator.html"'), 'salary conversion page should link to the salary breakup calculator');
+assert.match(html, /<div id="salaryResults" aria-live="polite">/, 'default results should be present in the initial HTML to avoid a post-load layout shift');
+for (const sample of ['₹52,000.00', '₹4,800.00', '₹47,200.00', '₹57,543.00', '₹6,90,516.00']) {
+  assert.ok(html.includes(sample), 'initial HTML should include the default calculated sample ' + sample);
+}
 assert.match(html, /How to use this salary breakup calculator/);
 for (const id of requiredFields) {
   assert.match(html, new RegExp('id="' + id + '"'), 'required input ' + id + ' should exist');
