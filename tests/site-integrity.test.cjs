@@ -305,9 +305,12 @@ test('the Admin dashboard remains private from public navigation and indexing', 
   const dashboard = fs.readFileSync(path.join(root, 'calculator/admin.html'), 'utf8');
   assert.match(dashboard, /name="robots" content="noindex,nofollow"/);
   assert.match(dashboard, /app_metadata\?\.role!==['"]admin['"]/);
+  const localizedDashboard = fs.readFileSync(path.join(root, 'hi/calculator/admin.html'), 'utf8');
+  assert.match(localizedDashboard, /name="robots" content="noindex,nofollow"/);
+  const privateDashboardPages = new Set(['calculator/admin.html', 'hi/calculator/admin.html']);
   const publicAdminLinks=[];
   for (const file of fs.readdirSync(root, {recursive:true})) {
-    if (!String(file).endsWith('.html') || /(^|\/)admin\//.test(String(file))) continue;
+    if (!String(file).endsWith('.html') || privateDashboardPages.has(String(file)) || /(^|\/)admin\//.test(String(file))) continue;
     const html=fs.readFileSync(path.join(root,file),'utf8');
     const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     if (/href=["'][^"']*\/calculator\/admin\.html/i.test(markup)) publicAdminLinks.push(file);
