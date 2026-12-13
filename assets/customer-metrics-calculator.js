@@ -54,6 +54,10 @@
       throw new RangeError("New customers still active cannot exceed total customers at period end.");
     }
 
+    if (newCustomersStillActive > acquiredCustomers) {
+      throw new RangeError("New customers still active cannot exceed new customers acquired during the period.");
+    }
+
     const retainedStartingCustomers = customersAtEnd - newCustomersStillActive;
     if (retainedStartingCustomers > customersAtStart) {
       throw new RangeError("Retained starting customers cannot exceed customers at the start of the period. Check the period counts.");
