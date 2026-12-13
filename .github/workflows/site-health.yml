@@ -103,6 +103,16 @@ jobs:
         run: node --test tests/duplicate-consolidation.test.cjs
       - name: Validate country-aware site search filtering
         run: node --test tests/site-search-country.test.cjs
+      - name: Rebuild canonical sitemap and catalogue surfaces after generated SEO pages
+        run: |
+          node scripts/adsense-quality-pass.cjs --threshold=300
+          node scripts/generate-sitemaps.cjs
+          node scripts/build-site-directory.cjs
+          node scripts/generate-physics-calculator-directory.cjs
+          node scripts/sync-calculator-counts.cjs
+          node scripts/generate-human-sitemap.cjs
+          node scripts/sync-calculator-counts.cjs --check
+          node scripts/generate-human-sitemap.cjs --check
       - name: Apply the same public Pages fixes before sitemap-level validation
         run: python3 scripts/deploy-public-quality-fixes.py .
       - name: Validate sitemap, metadata and local links
