@@ -6,14 +6,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Friendship Calculator – Fun Friendship Score | Friendly Calculator</title>
-<meta name="description" content="Try a fun friendship calculator with two names and get a playful friendship score. Just for entertainment—not a measure of real friendship or compatibility.">
+<meta name="description" content="Friendship calculator: answer 5 simple questions about how long you have known each other, how often you talk, trust and support. See exactly how your score is added up. For fun, not a real measure.">
 
 <link rel="canonical" href="https://friendlycalculator.in/calculators/friendship-calculator.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
 <meta property="og:title" content="Friendship Calculator – Fun Friendship Score">
-<meta property="og:description" content="Enter two names to generate a playful friendship score. For entertainment only.">
+<meta property="og:description" content="Answer five questions about your friendship and see how the score is added up. For fun only.">
 <meta property="og:url" content="https://friendlycalculator.in/calculators/friendship-calculator.html">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -28,15 +28,15 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
 .fc-wrap{width:min(900px,92%);margin:0 auto}.fc-hero{padding:34px 0 12px}.fc-hero h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;margin:.35rem 0}.fc-muted{color:var(--muted)}
 .fc-panel,.fc-content{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
-.fc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fc-field{display:grid;gap:6px;font-weight:700}.fc-field input{width:100%;padding:12px;border:1px solid #aebbc7;border-radius:8px;font:inherit}
-.fc-btn{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;margin-top:16px}.fc-btn:focus-visible,.fc-field input:focus-visible{outline:3px solid #b28a43;outline-offset:2px}
+.fc-questions{margin-top:14px}.fc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fc-field{display:grid;gap:6px;font-weight:700}.fc-field input,.fc-field select{width:100%;background:#fff;padding:12px;border:1px solid #aebbc7;border-radius:8px;font:inherit}
+.fc-btn{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;margin-top:16px}.fc-btn:focus-visible,.fc-field input:focus-visible,.fc-field select:focus-visible{outline:3px solid #b28a43;outline-offset:2px}
 .fc-result{display:block;margin-top:18px;padding:20px;background:#edf3f7;border-radius:12px;text-align:center}.fc-result[hidden]{display:none}.fc-score{display:block;font-size:clamp(2.6rem,8vw,4rem);line-height:1.15;font-weight:850;color:var(--navy)}
 .fc-note{border-left:4px solid #b28a43;padding:12px 15px;background:#faf7ef}.fc-faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0}.fc-faq summary{font-weight:750;cursor:pointer}.fc-faq p{color:var(--muted);margin-bottom:0}
 @media(max-width:620px){.fc-fields{grid-template-columns:1fr}.fc-panel,.fc-content{padding:17px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Friendship Calculator","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/friendship-calculator.html","description":"A light-hearted name-based friendship score generator for entertainment only. It does not measure real friendship or compatibility."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Friendship Calculator","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/friendship-calculator.html","description":"A friendship score calculator that adds up points from five answers you choose, shown step by step. For entertainment only; it does not measure real friendship."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"All Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},{"@type":"ListItem","position":3,"name":"Friendship Calculator","item":"https://friendlycalculator.in/calculators/friendship-calculator.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the friendship score scientifically accurate?","acceptedAnswer":{"@type":"Answer","text":"No. It is a playful name-based result created for entertainment and cannot measure trust, loyalty, personality or friendship quality."}},{"@type":"Question","name":"Are the names stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator processes the names locally in the browser and does not send them to a server."}},{"@type":"Question","name":"Will the same names give the same result?","acceptedAnswer":{"@type":"Answer","text":"Yes. The deterministic score is repeatable for the same pair of names, while remaining a game rather than a real assessment."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the friendship score scientifically accurate?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a simple points total of the answers you choose, made for fun. It cannot measure trust, loyalty, personality or the real quality of a friendship."}}, {"@type": "Question", "name": "Can a low score mean we are not good friends?", "acceptedAnswer": {"@type": "Answer", "text": "No. A new friendship scores lower on \"how long\" simply because it is new. A good friendship is built through mutual respect, honesty, kindness and how people treat one another."}}, {"@type": "Question", "name": "Are the names and answers stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. This calculator works locally in your browser and does not send them to a server."}}, {"@type": "Question", "name": "Will the same answers give the same result?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The score is the plain total of the points shown, so identical answers always give the same score. The names do not change it."}}]}</script>
 
 <meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
@@ -49,7 +49,7 @@
 <body>
 <main class="fc-wrap">
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Friendship Calculator</nav>
-<header class="fc-hero"><p class="fc-muted">FUN &amp; ENTERTAINMENT</p><h1>Friendship Calculator</h1><p class="fc-muted">Enter two first names to generate a light-hearted friendship score. Share the result for a little fun with friends.</p></header>
+<header class="fc-hero"><p class="fc-muted">FUN &amp; ENTERTAINMENT</p><h1>Friendship Calculator</h1><p class="fc-muted">Enter two first names and answer five quick questions about your friendship. The score is simply the points from your own answers, shown step by step.</p></header>
 <section class="fc-panel" aria-labelledby="friendship-form-title">
 <h2 id="friendship-form-title">Calculate your fun friendship score</h2>
 <form id="friendshipForm" novalidate>
@@ -57,73 +57,71 @@
 <div class="fc-field"><label for="friendOne">Your name</label><input id="friendOne" name="friendOne" type="text" maxlength="40" autocomplete="given-name" required placeholder="Enter first name"></div>
 <div class="fc-field"><label for="friendTwo">Friend's name</label><input id="friendTwo" name="friendTwo" type="text" maxlength="40" required placeholder="Enter friend's first name"></div>
 </div>
+<div class="fc-fields fc-questions"><div class="fc-field"><label for="fq0">How long have you known each other?</label><select id="fq0" name="fq0" required><option value="">Choose an answer</option><option value="4">Less than 1 year</option><option value="8">1–3 years</option><option value="14">3–7 years</option><option value="20">More than 7 years</option></select></div><div class="fc-field"><label for="fq1">How often do you stay in touch?</label><select id="fq1" name="fq1" required><option value="">Choose an answer</option><option value="4">Rarely</option><option value="9">About monthly</option><option value="15">About weekly</option><option value="20">Almost every day</option></select></div><div class="fc-field"><label for="fq2">How often do you help each other in tough times?</label><select id="fq2" name="fq2" required><option value="">Choose an answer</option><option value="2">Not really</option><option value="8">Sometimes</option><option value="14">Usually</option><option value="20">Always</option></select></div><div class="fc-field"><label for="fq3">How honest and trusting are you with each other?</label><select id="fq3" name="fq3" required><option value="">Choose an answer</option><option value="4">Not very</option><option value="10">Somewhat</option><option value="15">Mostly</option><option value="20">Completely</option></select></div><div class="fc-field"><label for="fq4">How much do you enjoy spending time together?</label><select id="fq4" name="fq4" required><option value="">Choose an answer</option><option value="4">Rarely</option><option value="9">Sometimes</option><option value="15">Often</option><option value="20">Always</option></select></div></div>
 <button class="fc-btn" id="calculateFriendship" type="submit">Calculate friendship score</button>
 </form>
 <p id="formStatus" class="fc-muted" role="alert" aria-live="assertive"></p>
 <div id="friendshipResult" class="fc-result" aria-live="polite" hidden>
 <p id="resultNames"></p><strong class="fc-score" id="resultScore"></strong><h3 id="resultMessage"></h3>
-<p class="fc-muted" id="resultHow" style="font-size:.92rem"></p>
-<p class="fc-muted">This score is generated from the names for entertainment. It does not assess your relationship.</p>
+<div id="resultHow" class="fc-muted" style="font-size:.95rem"></div>
+<p class="fc-muted">This score only adds up your own answers. It does not assess your relationship.</p>
 <button class="fc-btn" id="shareResult" type="button">Copy result</button>
 <p id="copyStatus" class="fc-muted" role="status"></p>
 </div>
-<p class="fc-note"><strong>Just for fun:</strong> a name-based score is not scientific and cannot tell how strong, healthy or meaningful a friendship is. Real friendships grow through trust, kindness, communication and shared experiences.</p>
+<p class="fc-note"><strong>Just for fun:</strong> this score only adds up the answers you choose. It is not scientific and cannot tell how strong, healthy or meaningful a friendship really is. Real friendships grow through trust, kindness, communication and shared experiences.</p>
 </section>
-<section class="fc-content"><h2>How this friendship calculator works</h2><p>The tool normalizes both names with Unicode compatibility normalization, sorts the pair so the order does not matter, and applies a deterministic 32-bit hash to produce a playful score from 1 to 100. The same pair of spellings produces the same score. The result is an entertainment feature, not a psychological test, prediction or compatibility assessment.</p><h2>How to use it</h2><ol><li>Enter your first name.</li><li>Enter your friend's first name.</li><li>Select <strong>Calculate friendship score</strong> or press Enter to see the result.</li><li>Use Copy result if you want to share the text.</li></ol><h2>Privacy</h2><p>The calculation runs in your browser. The names are not submitted to a server or saved by this calculator. Avoid entering sensitive personal information.</p></section>
+<section class="fc-content"><h2>How this friendship calculator works</h2><p>You answer five questions about your friendship. Each answer is worth between 2 and 20 points, and the five answers add up to a score out of 100. The questions are: how long you have known each other, how often you stay in touch, how often you help each other in tough times, how honest and trusting you are, and how much you enjoy time together. After you calculate, the result shows the points for every answer so you can see exactly where the score came from. The names are only used to personalise the result and do not change the score.</p><h2>How to use it</h2><ol><li>Enter your first name and your friend's first name.</li><li>Choose the answer that fits each of the five questions.</li><li>Select <strong>Calculate friendship score</strong> to see the total and the points for each answer.</li><li>Use Copy result if you want to share the text.</li></ol><h2>Privacy</h2><p>The calculation runs in your browser. The names and answers are not submitted to a server or saved by this calculator. Avoid entering sensitive personal information.</p></section>
 <section class="fc-content fc-faq"><h2>Frequently asked questions</h2>
-<details><summary>Is the friendship score scientifically accurate?</summary><p>No. It is a playful name-based result created for entertainment. It cannot measure trust, loyalty, personality or the quality of a friendship.</p></details>
-<details><summary>Can a low score mean we are not good friends?</summary><p>No. The score has no real-world meaning. A good friendship is built through mutual respect, honesty, kindness and how people treat one another.</p></details>
-<details><summary>Are the names stored?</summary><p>No. This calculator processes the entered names locally in your browser and does not send them to a server.</p></details>
-<details><summary>Will the same names give the same result?</summary><p>Yes. The score is repeatable for the same pair of names, but it remains a game and not a real assessment.</p></details>
+<details><summary>Is the friendship score scientifically accurate?</summary><p>No. It is a simple points total of the answers you choose, made for fun. It cannot measure trust, loyalty, personality or the real quality of a friendship.</p></details>
+<details><summary>Can a low score mean we are not good friends?</summary><p>No. A new friendship scores lower on &quot;how long&quot; simply because it is new. A good friendship is built through mutual respect, honesty, kindness and how people treat one another.</p></details>
+<details><summary>Are the names and answers stored?</summary><p>No. This calculator works locally in your browser and does not send them to a server.</p></details>
+<details><summary>Will the same answers give the same result?</summary><p>Yes. The score is the plain total of the points shown, so identical answers always give the same score. The names do not change it.</p></details>
 </section>
 <section class="fc-content"><h2>Related calculators</h2><p>Explore the <a href="/calculator/site-directory.html">complete calculator directory</a> for more free tools.</p></section>
 <section class="content" id="related-calculators"><h2>Related calculators</h2><p>More free tools from the Home, Travel &amp; Everyday Costs collection:</p><ul><li><a href="/calculators/fuel-cost-calculator.html">Fuel Cost Calculator</a></li><li><a href="/calculators/fuel-injector-calculator.html">Fuel Injector Calculator</a></li><li><a href="/calculators/fuel-pump-calculator.html">Fuel Pump Calculator</a></li><li><a href="/calculators/garbage-bag-size-calculator.html">Garbage Bag Size Calculator</a></li><li><a href="/calculators/gas-vs-electric-dryer-calculator.html">Gas vs Electric Dryer Calculator</a></li><li><a href="/calculators/gmat-score-calculator.html">GMAT Score Calculator</a></li></ul><p><a href="/calculator/site-directory.html">Browse all calculators</a></p></section>
 <section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="fc-formula-source-title"><h2 id="fc-formula-source-title">Formula and source</h2><p><strong>Formula or method used:</strong> This tool applies the operation described by its input and result labels in the calculator above. It is a conversion, lookup, or multi-step tool rather than one single algebraic formula; review the displayed method and assumptions before relying on the result.</p><p><strong>Source and verification:</strong> The calculation is implemented locally from the page-specific method and assumptions. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> for our implementation and rounding policy. This page does not imply a live rate, official eligibility decision, or professional advice; for rule-, tax-, health-, legal-, or finance-related results, use the official source links already shown on this page and confirm the current notice or provider terms.</p><p class="fc-source-page"><strong>Calculator:</strong> Friendship Calculator. <strong>Review:</strong> Recheck inputs, units, dates and rounding before using the result.</p></section><section class="panel seo-guide" data-fc-writers-guide="fc-writers-guide-2026">
-<h2>How the Friendship Calculator works: the fun score, honestly explained</h2>
-<p>The Friendship Calculator is an entertainment tool, and it says so plainly: type your name and your friend's name, and the page returns a playful "friendship score". It is a party trick — the kind of thing people share in group chats — and this guide explains what happens behind the result so nobody mistakes it for a psychological assessment.</p>
+<h2>How the Friendship Calculator works: the score, honestly explained</h2>
+<p>The Friendship Calculator is an entertainment tool. You answer five questions about your friendship and the page adds up the points from your own answers. It is a conversation starter for friends, not a psychological assessment, and this guide shows exactly how the total is built.</p>
 <h3>Method used</h3>
-<p>The score is generated locally from the normalized, alphabetically ordered pair of names using a fixed 32-bit hash routine. Two things follow from this. First, the same pair of names always produces the same score — try it twice. Second, the score measures a reproducible pattern in spelling, not the actual relationship, so it should never be interpreted as a compatibility or personality assessment.</p>
+<p>Five questions, each worth up to 20 points: time known (4 to 20), staying in touch (4 to 20), help in tough times (2 to 20), honesty and trust (4 to 20), and enjoying time together (4 to 20). The total is the sum of the five answers, out of 100. The score bands are 80 and above, 60 to 79, 40 to 59, and below 40, each with a short friendly message.</p>
 <h3>Worked example</h3>
-<p>Enter "Rahul" and "Rohit": several shared letters push the score high. Enter "Rahul" and "Zara": fewer matches pull it down. Now the revealing test — enter your best friend's name against yours and then a stranger's: the scores have no reliable relationship to how much you actually trust each other. That is exactly what makes the tool fun rather than informative, and why the page labels the output as a game.</p>
-<h3>How to use this calculator</h3>
-<p>Enter both names as spelled normally (capitals do not change the result), press calculate, and screenshot the score for the group. Use it for icebreakers, birthday posts and friendly banter — not for decisions, obviously.</p>
+<p>Say you have known a friend for 7 or more years (20 points), talk about weekly (15), usually help each other (14), are mostly honest and trusting (15) and often enjoy time together (15). The total is 20 + 15 + 14 + 15 + 15 = 79 out of 100. Change one answer and you can see the total change by exactly that difference.</p>
 <h3>Tips and common questions</h3>
-<p>Is there any science here? No — real friendship research uses questionnaires about trust, time and support, which letters cannot capture. Can I improve a low score? Only by respelling, which is part of the joke. For tools that measure real things, the age calculator gives exact years-months-days, and the percentage calculator handles the arithmetic this page simulates. Enjoy the score, share it, and take it exactly as seriously as a fortune cookie.</p>
+<p>Is there any science here? No. Real friendship research uses longer, validated questionnaires, and even those describe a moment in time. A new friend will score lower on time known, which says nothing about quality. For tools that measure real things, the age calculator gives exact years, months and days, and the percentage calculator handles percentage arithmetic.</p>
 </section>
 </main>
 <script>
 (()=>{'use strict';
+const T={"m": ["A very strong bond, going by your own answers!", "A solid, warm friendship, going by your own answers.", "A friendship with good foundations and room to grow.", "A friendship that could use a little more time and care."], "e1": "Enter both names to continue.", "e2": "Please enter two different names.", "e3": "Please answer all five questions.", "t": "Total", "p": "points", "cp": "Result copied.", "nc": "Copy is unavailable in this browser. You can select and copy the result text.", "q": ["How long have you known each other?", "How often do you stay in touch?", "How often do you help each other in tough times?", "How honest and trusting are you with each other?", "How much do you enjoy spending time together?"], "pre": "Friendship Calculator: \u0001A + \u0001B = \u0001S/100 (from our own answers, just for fun) — https://friendlycalculator.in/calculators/friendship-calculator.html"};
 const form=document.getElementById('friendshipForm'),one=document.getElementById('friendOne'),two=document.getElementById('friendTwo'),result=document.getElementById('friendshipResult'),formStatus=document.getElementById('formStatus');
 let shareText='';
-function scoreFor(a,b){
- const pair=[a.normalize('NFKC').trim().toLocaleLowerCase(),b.normalize('NFKC').trim().toLocaleLowerCase()].sort().join('|');
- let hash=2166136261;
- for(let i=0;i<pair.length;i++){hash^=pair.charCodeAt(i);hash=Math.imul(hash,16777619);}
- const u=hash>>>0;return {score:u%100+1,pair:pair,hash:u};
-}
 function calculate(event){
-	 event.preventDefault();
-	 const a=one.value.trim(),b=two.value.trim();
-	 formStatus.textContent='';
-	 if(!a||!b){result.hidden=true;formStatus.textContent='Enter both names to calculate a score.';(a?two:one).focus();return;}
-	 if(a.localeCompare(b,undefined,{sensitivity:'base'})===0){result.hidden=true;formStatus.textContent='Please enter two different names.';two.focus();return;}
- const sf=scoreFor(a,b),score=sf.score,pair=sf.pair,hash=sf.hash;
- const message=score>=80?'A great score for a fun friendship game!':score>=60?'A cheerful result for your friendship game!':score>=40?'A little score, lots of room for shared memories!':'Scores are just numbers—friendship is about how you treat each other!';
+ event.preventDefault();
+ const a=one.value.trim(),b=two.value.trim();
+ formStatus.textContent='';
+ if(!a||!b){result.hidden=true;formStatus.textContent=T.e1;(a?two:one).focus();return;}
+ if(a.localeCompare(b,undefined,{sensitivity:'base'})===0){result.hidden=true;formStatus.textContent=T.e2;two.focus();return;}
+ const sel=T.q.map((_,i)=>document.getElementById('fq'+i));
+ if(sel.some(s=>s.value==='')){result.hidden=true;formStatus.textContent=T.e3;sel.find(s=>s.value==='').focus();return;}
+ const pts=sel.map(s=>Number(s.value)),score=pts.reduce((x,y)=>x+y,0);
+ const message=score>=80?T.m[0]:score>=60?T.m[1]:score>=40?T.m[2]:T.m[3];
  document.getElementById('resultNames').textContent=a+' + '+b;
  document.getElementById('resultScore').textContent=score+'/100';
  document.getElementById('resultMessage').textContent=message;
+ const how=document.getElementById('resultHow');how.textContent='';
+ const ul=document.createElement('ul');ul.style.cssText='text-align:left;margin:10px 0;padding-left:20px';
+ sel.forEach((s,i)=>{const li=document.createElement('li');li.textContent=T.q[i]+' '+s.options[s.selectedIndex].text+' = '+pts[i]+' '+T.p;ul.appendChild(li);});
+ const tot=document.createElement('li');tot.style.fontWeight='700';tot.textContent=T.t+': '+pts.join(' + ')+' = '+score+'/100';ul.appendChild(tot);how.appendChild(ul);
  document.getElementById('copyStatus').textContent='';
- shareText='Friendship Calculator: '+a+' + '+b+' = '+score+'/100 (for fun only) — https://friendlycalculator.in/calculators/friendship-calculator.html';
- document.getElementById('resultHow').textContent='Names sorted and lower-cased: “'+pair.split('|').join('” and “')+'” → fingerprint number '+hash+' → remainder after dividing by 100, plus 1 = '+score+'. It is a fixed name-based game, not a measure of your friendship. The same two names always give the same score.';
+ shareText=T.pre.replace('\u0001A',a).replace('\u0001B',b).replace('\u0001S',score);
  result.hidden=false;
-	 if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});
+ if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});
 }
 form.addEventListener('submit',calculate);
-document.getElementById('calculateFriendship').addEventListener('click',event=>calculate(event));
 document.getElementById('shareResult').addEventListener('click',async()=>{
  const status=document.getElementById('copyStatus');
- try{await navigator.clipboard.writeText(shareText);status.textContent='Result copied.';}
- catch(error){status.textContent='Copy is unavailable in this browser. You can select and copy the result text.';}
+ try{await navigator.clipboard.writeText(shareText);status.textContent=T.cp;}
+ catch(error){status.textContent=T.nc;}
 });
 })();
 </script>
