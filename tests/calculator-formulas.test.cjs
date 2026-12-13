@@ -614,7 +614,7 @@ function runExtraCalculator(slug, values) {
 }
 
 function extraResultNumber(html, label) {
-  const escaped = label.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\  const escaped = label.replace(/[.*+?^${}()|[\]\]/g, '\$&');');
   const match = html.match(new RegExp('<span>' + escaped + '</span><strong>₹([0-9,]+(?:\.[0-9]+)?)</strong>'));
   assert.ok(match, 'Missing currency result row: ' + label);
   return Number(match[1].replace(/,/g, ''));
