@@ -51,6 +51,26 @@ class PublicQualityFixTests(unittest.TestCase):
             sitemap_html = sitemap.read_text(encoding='utf-8')
             self.assertNotIn('/calculators/age-in-weeks-calculator.html', sitemap_html)
 
+    def test_legacy_sitewide_adsense_loader_is_removed_and_slot_gate_is_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root/'calculator').mkdir()
+            (root/'calculators').mkdir()
+            legacy = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script>'
+            gate = '<script src="/assets/adsense-domain-gate.js" defer></script>'
+            (root/'index.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            (root/'calculator/contact.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            (root/'calculators/loan-emi-calculator.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            eligible = root/'calculators/eligible.html'
+            eligible.write_text('<head>' + legacy + gate + '</head><body><div class="ad-slot"></div></body>', encoding='utf-8')
+
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+
+            for relative in ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html', 'calculators/eligible.html']:
+                html = (root/relative).read_text(encoding='utf-8')
+                self.assertNotIn('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', html)
+            self.assertIn('/assets/adsense-domain-gate.js', eligible.read_text(encoding='utf-8'))
+
     def test_homepage_language_discovery_links_removed_without_hiding_selector(self):
         root = SCRIPT.resolve().parents[1]
         locales = (
