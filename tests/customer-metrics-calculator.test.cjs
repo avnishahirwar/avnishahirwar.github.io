@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { calculateCustomerMetrics } = require('../assets/customer-metrics-calculator.js');
+const { calculateCustomerMetrics, mountCustomerMetricsForm } = require('../assets/customer-metrics-calculator.js');
 
 const sample = {
   currency: 'INR',
