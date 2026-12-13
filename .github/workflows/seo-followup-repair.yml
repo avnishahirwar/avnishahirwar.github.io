@@ -5,6 +5,9 @@ on:
       - seo/repair-public-metadata-734-20261213
     paths:
       - .github/workflows/seo-followup-repair.yml
+      - scripts/repair-priority-hreflang.cjs
+      - tests/calculator-formulas.test.cjs
+      - tests/global-fx-hreflang.test.cjs
 permissions:
   contents: write
 jobs:
