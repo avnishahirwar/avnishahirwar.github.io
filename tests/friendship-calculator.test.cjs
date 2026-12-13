@@ -7,9 +7,11 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'calculators/friendship-
 
 test('Friendship Calculator has crawlable metadata and shared site navigation', () => {
   assert.ok(html.includes('<title>Friendship Calculator'));
+  assert.ok(html.includes('name="robots" content="index,follow'));
   assert.ok(html.includes('rel="canonical" href="https://friendlycalculator.in/calculators/friendship-calculator.html"'));
   assert.ok(html.includes('name="description"'));
   assert.ok(html.includes('application/ld+json'));
+  assert.ok(html.includes('"@type":"FAQPage"'));
   assert.ok(html.includes('/calculator/site-directory.html'));
   assert.ok(html.includes('/assets/site-shell.js'));
 });
@@ -38,4 +40,13 @@ test('Friendship Calculator exposes accessible result and copy feedback', () => 
   assert.ok(html.includes('id="shareResult"'));
   assert.ok(html.includes('id="copyStatus"'));
   assert.ok(html.includes('role="status"'));
+  assert.ok(html.includes('id="formStatus"'));
+  assert.ok(html.includes('id="calculateFriendship"'));
+});
+
+test('Friendship Calculator documents the deterministic method used by its runtime', () => {
+  assert.ok(html.includes('Unicode compatibility normalization'));
+  assert.ok(html.includes('deterministic 32-bit hash'));
+  assert.ok(html.includes('normalized, alphabetically ordered pair'));
+  assert.ok(!html.includes('letter-counting routine'));
 });
