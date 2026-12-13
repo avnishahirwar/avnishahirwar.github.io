@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { calculateCustomerMetrics } = require('../assets/customer-metrics-calculator.js');
+const { calculateCustomerMetrics, mountCustomerMetricsForm } = require('../assets/customer-metrics-calculator.js');
 
 const sample = {
   currency: 'INR',
@@ -94,4 +94,62 @@ test('customer calculator page is indexable, useful and discoverable', () => {
   assert.match(page, /fc-cmp\.js/);
   assert.match(business, /href="\/calculators\/customer-calculator\.html"/);
   assert.ok(additions.some(entry => entry.url === '/calculators/customer-calculator.html' && entry.name === 'Customer Metrics Calculator'));
+});
+
+
+test('binds form submissions to visible customer metrics and reports invalid inputs', () => {
+  const inputs = Object.fromEntries(Object.entries(sample).map(([name, value]) => [name, { value: String(value) }]));
+  const listeners = {};
+  const form = {
+    dataset: {},
+    elements: {
+      namedItem(name) {
+        return inputs[name] || null;
+      }
+    },
+    addEventListener(type, callback) {
+      listeners[type] = callback;
+    }
+  };
+  const errorNode = { textContent: '' };
+  const metricNames = [
+    'customerAcquisitionCost',
+    'customerLifetimeValue',
+    'ltvCacRatio',
+    'cacPaybackMonths',
+    'retentionRatePercent',
+    'churnRatePercent',
+    'monthlyRevenuePerCustomer',
+    'averageCustomers'
+  ];
+  const metricNodes = metricNames.map(name => ({
+    textContent: '',
+    getAttribute(attribute) {
+      return attribute === 'data-metric' ? name : null;
+    }
+  }));
+  const document = {
+    getElementById(id) {
+      if (id === 'customer-metrics-form') return form;
+      if (id === 'customer-metrics-error') return errorNode;
+      return null;
+    },
+    querySelectorAll(selector) {
+      return selector === '[data-metric]' ? metricNodes : [];
+    }
+  };
+
+  assert.equal(mountCustomerMetricsForm(document), true);
+  const cac = metricNodes.find(node => node.getAttribute('data-metric') === 'customerAcquisitionCost');
+  assert.match(cac.textContent, /1,300\.00/, 'initial results should be calculated from the default form values');
+
+  inputs.marketingSpend.value = '100000';
+  let prevented = false;
+  listeners.submit({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true, 'form submission must not navigate away');
+  assert.match(cac.textContent, /1,500\.00/, 'changing an input and submitting should update the result');
+
+  inputs.newCustomersStillActive.value = '1000';
+  listeners.submit({ preventDefault() {} });
+  assert.match(errorNode.textContent, /cannot exceed total customers/i, 'inconsistent customer counts must be shown to the user');
 });
