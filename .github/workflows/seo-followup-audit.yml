@@ -1,0 +1,32 @@
+name: Audit hreflang and News sitemap follow-up repair
+on:
+  push:
+    branches:
+      - seo/repair-public-metadata-734-20261213
+    paths:
+      - .github/workflows/seo-followup-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dry-run noindex hreflang cleanup
+        run: python3 scripts/prune-noindex-hreflang.py
+      - name: Dry-run complete locale cluster reconstruction
+        run: node scripts/repair-locale-hreflang.cjs
+      - name: Dry-run only unambiguous reciprocal alternates
+        run: node scripts/add-hreflang-reciprocals.cjs
+      - name: Count current eligible NewsArticle URLs
+        run: node -e "const {buildNewsSitemap}=require('./scripts/generate-news-sitemap.cjs'); console.log('Eligible NewsArticle URLs:', buildNewsSitemap().entries.length)"
+      - name: Verify the existing metadata repair remains complete
+        run: node scripts/repair-public-social-metadata.cjs --check && node --test tests/public-seo-quality.test.cjs
