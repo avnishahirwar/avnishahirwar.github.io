@@ -522,6 +522,30 @@ test('language switcher dynamically checks existing locale calculator pages with
   }
 });
 
+test('legacy calculator and privacy URLs have safe canonical fallbacks and the root ICO is valid', () => {
+  const ico = fs.readFileSync(path.join(root, 'favicon.ico'));
+  assert.ok(ico.length >= 22, 'favicon.ico must contain an ICO header and image payload');
+  assert.equal(ico.readUInt16LE(0), 0, 'ICO reserved field must be zero');
+  assert.equal(ico.readUInt16LE(2), 1, 'ICO type must be 1');
+  assert.ok(ico.readUInt16LE(4) >= 1, 'ICO must contain at least one image');
+  assert.equal(ico.readUInt32LE(18), 22, 'first ICO image data must start after its directory entry');
+
+  const aliases = [
+    ['calculator/percentage-calculator.html', '/calculators/percentage-calculator.html'],
+    ['calculator/bmi-calculator.html', '/calculators/bmi-calculator.html'],
+    ['privacy.html', '/privacy-policy.html'],
+    ['privacy/index.html', '/privacy-policy.html']
+  ];
+  for (const [file, target] of aliases) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.ok(html.includes('location.replace("' + target + '"'), file + ' must forward to its canonical page');
+    assert.ok(html.includes('href="https://friendlycalculator.in' + target + '"'), file + ' must declare the canonical destination');
+  }
+  const policy = fs.readFileSync(path.join(root, 'privacy-policy.html'), 'utf8');
+  assert.match(policy, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/privacy-policy\.html">/);
+  assert.match(policy, /<meta property="og:url" content="https:\/\/friendlycalculator\.in\/privacy-policy\.html">/);
+});
+
 test('every public sitemap page has a valid favicon reference and matching asset MIME type', () => {
   const failures = [];
   const shellJs = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
@@ -537,8 +561,12 @@ test('every public sitemap page has a valid favicon reference and matching asset
       .map(match => match[0])
       .filter(tag => /\brel=["'][^"']*\bicon\b[^"']*["']/i.test(tag));
     if (!iconLinks.length) {
-      if (!html.includes('/assets/site-shell.js') || !shellNormalizesFavicons) {
-        failures.push(relativePage + ' (no favicon link or shared-shell fallback)');
+      // Browsers request /favicon.ico by default when a page has no explicit icon link.
+      // A valid root ICO is therefore a site-wide fallback even on legacy pages without the shared shell.
+      const rootIco = path.join(root, 'favicon.ico');
+      const hasDefaultIco = fs.existsSync(rootIco);
+      if (!hasDefaultIco && (!html.includes('/assets/site-shell.js') || !shellNormalizesFavicons)) {
+        failures.push(relativePage + ' (no favicon link, root ICO or shared-shell fallback)');
       }
       continue;
     }
