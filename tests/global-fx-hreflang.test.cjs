@@ -17,9 +17,17 @@ const noindexOf=html=>[...headOf(html).matchAll(/<meta\b[^>]*>/gi)].some(match=>
 });
 const alternatesOf=html=>[...headOf(html).matchAll(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["']([^"']+)["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)].map(m=>[m[1],m[2]]);
 const pageFor=(locale,route)=>path.join(root,locale==='en'?'':locale,'calculators',route);
+const expectedCanonical=(locale,route)=>origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route;
+const hasSelfCanonical=(html,locale,route)=>{
+ const head=headOf(html);
+ const tag=head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i);
+ return !!tag&&tag[1]===expectedCanonical(locale,route);
+};
 const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
  const file=pageFor(locale,route);
- return fs.existsSync(file)&&!noindexOf(fs.readFileSync(file,'utf8'));
+ if(!fs.existsSync(file)) return false;
+ const html=fs.readFileSync(file,'utf8');
+ return !noindexOf(html)&&hasSelfCanonical(html,locale,route);
 });
 const expectedPairs=(locales,route)=>[
  ...locales.map(locale=>[locale,origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route]),
@@ -31,7 +39,7 @@ test('all existing localized currency converters load the shared reference-rate 
  for(const locale of locales){
   const html=fs.readFileSync(path.join(root,locale,'calculators/currency-converter-calculator.html'),'utf8');
   assert.match(html,/\/assets\/currency-converter-live\.js/,'missing shared FX client: '+locale);
-  if(noindexOf(html)) assert.deepEqual(alternatesOf(html),[],locale+' noindex page must not carry hreflang');
+  if(noindexOf(html)||!hasSelfCanonical(html,locale,'currency-converter-calculator.html')) assert.deepEqual(alternatesOf(html),[],locale+' non-canonical or noindex page must not carry hreflang');
   else assert.match(html,/hreflang="x-default"/,'missing x-default hreflang: '+locale);
  }
 });
@@ -81,8 +89,8 @@ test('simple-interest English and Bengali hreflang alternates match indexable pu
  for(const locale of ['en','bn']){
   const file=pageFor(locale,route);
   const html=fs.readFileSync(file,'utf8');
-  if(noindexOf(html)){
-   assert.deepEqual(alternatesOf(html),[],locale+'/'+route+' noindex page must not carry hreflang');
+  if(noindexOf(html)||!hasSelfCanonical(html,locale,route)){
+   assert.deepEqual(alternatesOf(html),[],locale+'/'+route+' non-canonical or noindex page must not carry hreflang');
    continue;
   }
   assert.deepEqual(sorted(alternatesOf(html)),sorted(expected),locale+'/'+route);
@@ -108,7 +116,7 @@ test('priority calculator hreflang clusters are complete and reciprocal across i
    if(!fs.existsSync(file)) continue;
    const html=fs.readFileSync(file,'utf8');
    const actual=alternatesOf(html);
-   if(noindexOf(html)) assert.deepEqual(actual,[],locale+'/'+route+' noindex page must not carry hreflang');
+   if(noindexOf(html)||!hasSelfCanonical(html,locale,route)) assert.deepEqual(actual,[],locale+'/'+route+' non-canonical or noindex page must not carry hreflang');
    else assert.deepEqual(sorted(actual),sorted(expected),locale+'/'+route);
   }
  }
