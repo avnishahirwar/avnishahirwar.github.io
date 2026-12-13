@@ -30,6 +30,16 @@ for dirpath, _, filenames in os.walk(root):
             continue
         out = html
 
+        # Remove the old site-wide Auto Ads tag from the published HTML.
+        # Ads remain disabled unless an eligible page explicitly opts in through
+        # the existing canonical-host/content gate; no ad slots are created here.
+        out = re.sub(
+            r'<script\\b(?=[^>]*\\bsrc\\s*=\\s*["\\']https://pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*</script\\s*>',
+            '',
+            out,
+            flags=re.I,
+        )
+
         # Keep all public privacy links on one canonical policy route.
         out = out.replace('href="/privacy-policy.html"', 'href="/calculator/privacy.html"')
         out = out.replace('href="https://friendlycalculator.in/privacy-policy.html"', 'href="https://friendlycalculator.in/calculator/privacy.html"')
