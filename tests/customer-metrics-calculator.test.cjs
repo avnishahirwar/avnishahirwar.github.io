@@ -95,6 +95,7 @@ test('customer calculator page is indexable, useful and discoverable', () => {
   assert.match(page, /fc-cmp\.js/);
   assert.match(business, /href="\/calculators\/customer-calculator\.html"/);
   assert.ok(additions.some(entry => entry.url === '/calculators/customer-calculator.html' && entry.name === 'Customer Metrics Calculator'));
+  assert.match(page, /cannot exceed the number acquired during the reporting period/i);
 });
 
 
