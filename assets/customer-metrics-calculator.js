@@ -206,7 +206,8 @@
       start();
     }
   }
-\n  const api = Object.freeze({ calculateCustomerMetrics, mountCustomerMetricsForm, currencies: Object.freeze([...CURRENCIES]) });
+
+  const api = Object.freeze({ calculateCustomerMetrics, mountCustomerMetricsForm, currencies: Object.freeze([...CURRENCIES]) });
   root.FCCustomerMetrics = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
