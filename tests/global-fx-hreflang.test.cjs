@@ -20,7 +20,7 @@ const pageFor=(locale,route)=>path.join(root,locale==='en'?'':locale,'calculator
 const expectedCanonical=(locale,route)=>origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route;
 const hasSelfCanonical=(html,locale,route)=>{
  const head=headOf(html);
- const tag=head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i);
+ const tag=head.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
  return !!tag&&tag[1]===expectedCanonical(locale,route);
 };
 const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
