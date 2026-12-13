@@ -59,6 +59,17 @@ test('all catalog-driven counts are synchronized and repeatable', () => {
   assert.equal(sync({check:true}).changed.length, 0);
 });
 
+test('public calculator counts exclude subject-hub and policy resource pages', () => {
+  const entries = publishedCalculatorEntries();
+  assert.ok(entries.every(entry => entry.url.startsWith('/calculators/') || entry.url.startsWith('/international/')));
+  for (const url of [
+    '/calculator/analysis-probability-finance-tools.html',
+    '/calculator/global-home-loan-investment-calculators.html',
+    '/calculator/knowledge-engine.html',
+    '/calculator/property-finance-calculators.html'
+  ]) assert.ok(!entries.some(entry => entry.url === url), url + ' is a subject hub, not a calculator tool');
+});
+
 test('About lists the same unified catalogue total, including international routes', () => {
   const {total, entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
