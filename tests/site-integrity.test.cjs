@@ -403,7 +403,11 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  // sitemap.xml contains the three English brand-image pages. The Hindi homepage is
+  // published in its separate locale URL-set, not duplicated into the compact English sitemap.
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  assert.match(hindiSitemap, /<loc>https:\/\/friendlycalculator\.in\/hi\/index\.html<\/loc>/);
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
