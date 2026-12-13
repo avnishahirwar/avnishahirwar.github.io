@@ -92,6 +92,14 @@ for dirpath, _, filenames in os.walk(root):
         except UnicodeDecodeError:
             continue
         out = xml
+        # This is copy/paste embed markup, not an indexable standalone document.
+        embed_snippet_url = origin + '/embed/promotional-widget-snippet.html'
+        out = re.sub(
+            r'[ \\t]*<url>.*?<loc>' + re.escape(embed_snippet_url) + r'</loc>.*?</url>\\n?',
+            '',
+            out,
+            flags=re.I | re.S,
+        )
         for slug in age_variants:
             url = origin + '/calculators/' + slug
             out = re.sub(r'[ \t]*<url>.*?<loc>' + re.escape(url) + r'</loc>.*?</url>\n?', '', out, flags=re.I|re.S)
