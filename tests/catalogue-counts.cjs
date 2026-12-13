@@ -9,8 +9,15 @@ module.exports = function getCatalogueCounts(root) {
   const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
   const sitemapCalculatorUrls = [...new Set(sitemapUrls.map(url => new URL(url).pathname).filter(url => url.startsWith('/calculators/')))].sort();
   // Thin pages marked by scripts/adsense-quality-pass.cjs are published (searchable, listed) but kept out of the sitemap.
-  const qualityPassUrls = fs.readdirSync(path.join(root, 'calculators')).filter(name => name.endsWith('.html') &&
-    fs.readFileSync(path.join(root, 'calculators', name), 'utf8').includes('data-quality-pass="thin"')).map(name => '/calculators/' + name);
+  const qualityPassUrls = fs.readdirSync(path.join(root, 'calculators')).filter(name => {
+    if (!name.endsWith('.html')) return false;
+    const url = '/calculators/' + name;
+    const html = fs.readFileSync(path.join(root, url), 'utf8');
+    if (!html.includes('data-quality-pass="thin"')) return false;
+    const canonicalTag = html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i);
+    const canonical = canonicalTag && canonicalTag[0].match(/\\bhref=["']([^"']+)["']/i);
+    return !!canonical && canonical[1] === 'https://friendlycalculator.in' + url;
+  }).map(name => '/calculators/' + name);
   const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls])].sort();
   const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
   const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories

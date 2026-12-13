@@ -30,6 +30,45 @@ for dirpath, _, filenames in os.walk(root):
             continue
         out = html
 
+        # Remove the old site-wide Auto Ads tag from the published HTML.
+        # Ads remain disabled unless an eligible page explicitly opts in through
+        # the existing canonical-host/content gate; no ad slots are created here.
+        out = re.sub(
+            r'<script\b(?=[^>]*\bsrc\s*=\s*["\']https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script\s*>',
+            '',
+            out,
+            flags=re.I,
+        )
+
+        # Fill only missing document metadata; preserve every existing title and icon.
+        has_document_head = re.search(r"<head\b[^>]*>", out, flags=re.I)
+        if has_document_head:
+            if not re.search(r"<title\b[^>]*>.*?</title\s*>", out, flags=re.I | re.S):
+                og_title = re.search(
+                    r"<meta\b(?=[^>]*\bproperty=['\"]og:title['\"])[^>]*\bcontent=['\"]([^'\"]+)['\"]",
+                    out,
+                    flags=re.I,
+                )
+                h1_title = re.search(r"<h1\b[^>]*>(.*?)</h1\s*>", out, flags=re.I | re.S)
+                title_value = (og_title.group(1) if og_title else
+                               re.sub(r"<[^>]+>", "", h1_title.group(1)).strip() if h1_title else "")
+                if title_value:
+                    out = re.sub(
+                        r"(<head\b[^>]*>)",
+                        lambda match: match.group(1) + '\n<title>' + title_value + '</title>',
+                        out,
+                        count=1,
+                        flags=re.I,
+                    )
+            if not re.search(r"<link\b[^>]*\brel=['\"][^'\"]*\bicon\b[^'\"]*['\"]", out, flags=re.I):
+                out = re.sub(
+                    r"</head\s*>",
+                    '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n</head>',
+                    out,
+                    count=1,
+                    flags=re.I,
+                )
+
         # Keep all public privacy links on one canonical policy route.
         out = out.replace('href="/privacy-policy.html"', 'href="/calculator/privacy.html"')
         out = out.replace('href="https://friendlycalculator.in/privacy-policy.html"', 'href="https://friendlycalculator.in/calculator/privacy.html"')
@@ -82,9 +121,17 @@ for dirpath, _, filenames in os.walk(root):
         except UnicodeDecodeError:
             continue
         out = xml
+        # This is copy/paste embed markup, not an indexable standalone document.
+        embed_snippet_url = origin + '/embed/promotional-widget-snippet.html'
+        out = re.sub(
+            r'[ \t]*<url>(?:(?!<url>).)*?<loc>' + re.escape(embed_snippet_url) + r'</loc>(?:(?!</url>).)*</url>\n?',
+            '',
+            out,
+            flags=re.I | re.S,
+        )
         for slug in age_variants:
             url = origin + '/calculators/' + slug
-            out = re.sub(r'[ \t]*<url>.*?<loc>' + re.escape(url) + r'</loc>.*?</url>\n?', '', out, flags=re.I|re.S)
+            out = re.sub(r'[ \t]*<url>(?:(?!<url>).)*?<loc>' + re.escape(url) + r'</loc>(?:(?!</url>).)*</url>\n?', '', out, flags=re.I|re.S)
         if out != xml:
             open(path, 'w', encoding='utf-8').write(out)
             changed += 1

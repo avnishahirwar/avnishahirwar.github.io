@@ -33,6 +33,12 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   }
 });
 
+test('raw promotional embed snippet is not advertised as an indexable sitemap page', () => {
+  assert.doesNotMatch(sitemap, /https:\/\/friendlycalculator\.in\/embed\/promotional-widget-snippet\.html/);
+  const sitemapGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  assert.match(sitemapGenerator, /embed\/promotional-widget-snippet\.html/);
+});
+
 test('canonical sitemap gives every public URL a valid lastmod date', () => {
   const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
   assert.ok(entries.length > 0, 'canonical sitemap contains URL entries');
