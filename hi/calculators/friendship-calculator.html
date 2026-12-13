@@ -59,6 +59,7 @@
 </form>
 <div id="friendshipResult" class="fc-result" aria-live="polite" hidden>
 <p id="resultNames"></p><strong class="fc-score" id="resultScore"></strong><h3 id="resultMessage"></h3>
+<p class="fc-muted" id="resultHow" style="font-size:.92rem"></p>
 <p class="fc-muted">यह स्कोर मनोरंजन के लिए नामों से बनाया गया है। यह आपके रिश्ते का आकलन नहीं करता।</p>
 <button class="fc-btn" id="shareResult" type="button">नतीजा कॉपी करें</button>
 <p id="copyStatus" class="fc-muted" role="status"></p>
@@ -82,20 +83,21 @@ function scoreFor(a,b){
  const pair=[a.normalize('NFKC').trim().toLocaleLowerCase(),b.normalize('NFKC').trim().toLocaleLowerCase()].sort().join('|');
  let hash=2166136261;
  for(let i=0;i<pair.length;i++){hash^=pair.charCodeAt(i);hash=Math.imul(hash,16777619);}
- return (hash>>>0)%100+1;
+ const u=hash>>>0;return {score:u%100+1,pair:pair,hash:u};
 }
 form.addEventListener('submit',event=>{
  event.preventDefault();
  const a=one.value.trim(),b=two.value.trim();
  if(!a||!b){result.hidden=true;(a?two:one).focus();return;}
  if(a.localeCompare(b,undefined,{sensitivity:'base'})===0){result.hidden=true;two.setCustomValidity('Enter two different names.');two.reportValidity();two.setCustomValidity('');return;}
- const score=scoreFor(a,b);
+ const sf=scoreFor(a,b),score=sf.score,pair=sf.pair,hash=sf.hash;
  const message=score>=80?'A great score for a fun friendship game!':score>=60?'A cheerful result for your friendship game!':score>=40?'A little score, lots of room for shared memories!':'Scores are just numbers—friendship is about how you treat each other!';
  document.getElementById('resultNames').textContent=a+' + '+b;
  document.getElementById('resultScore').textContent=score+'/100';
  document.getElementById('resultMessage').textContent=message;
  document.getElementById('copyStatus').textContent='';
  shareText='Friendship Calculator: '+a+' + '+b+' = '+score+'/100 (for fun only) — https://friendlycalculator.in/hi/calculators/friendship-calculator.html';
+ document.getElementById('resultHow').textContent='दोनों नाम छोटे अक्षरों में करके क्रम से लगाए: “'+pair.split('|').join('” और “')+'” → पहचान संख्या '+hash+' → 100 से भाग देने पर शेष + 1 = '+score+'। यह नामों पर आधारित एक तय मज़ाकिया खेल है, आपकी दोस्ती का माप नहीं। वही दो नाम हमेशा वही स्कोर देंगे।';
  result.hidden=false;
  if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});
 });
