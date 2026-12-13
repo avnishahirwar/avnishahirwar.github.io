@@ -796,16 +796,22 @@ test('Hindi Income Tax uses its reviewed localized model while other translated 
 test('the ten priority Hindi calculators expose canonical URLs, indexable language alternates, schemas, formula notes and visual results', () => {
   const slugs = ['loan-emi-calculator','home-loan-emi-calculator','car-loan-calculator','personal-loan-eligibility-calculator','sip-calculator','fd-calculator','rd-calculator','ppf-calculator','gst-calculator','income-tax-calculator'];
   const candidates = ['en','hi','es','fr','pt','ar','id','bn','ta','mr','te'];
+  const ppfCandidates = ['en', ...require('../config/language-catalogue.json').locales.map(item => item.code).filter(code => code !== 'en')];
   const isNoindex = html => /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(html.slice(0, html.toLowerCase().indexOf('</head>')));
   const sortPairs = pairs => pairs.slice().sort(([a],[b]) => a.localeCompare(b));
   for (const slug of slugs) {
     const html = fs.readFileSync(new URL('../hi/calculators/' + slug + '.html', 'file://' + __filename), 'utf8');
     assert.match(html, /<html[^>]+lang="hi"/, slug + ' is marked Hindi');
     assert.match(html, /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/friendlycalculator\.in\/hi\/calculators\/)[^>]*>/i, slug + ' has a Hindi canonical');
-    const indexable = candidates.filter(locale => {
+    const routeCandidates = slug === 'ppf-calculator' ? ppfCandidates : candidates;
+    const indexable = routeCandidates.filter(locale => {
       const page = locale === 'en' ? '../calculators/' + slug + '.html' : '../' + locale + '/calculators/' + slug + '.html';
       const localeHtml = fs.readFileSync(new URL(page, 'file://' + __filename), 'utf8');
-      return !isNoindex(localeHtml);
+      const expectedCanonical = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html';
+      const headEnd = localeHtml.toLowerCase().indexOf('</head>');
+      const head = headEnd < 0 ? localeHtml : localeHtml.slice(0, headEnd);
+      const canonicalTag = head.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
+      return !isNoindex(localeHtml) && !!canonicalTag && canonicalTag[1] === expectedCanonical;
     });
     const expectedAlternates = [
       ...indexable.map(locale => [locale, 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html']),
