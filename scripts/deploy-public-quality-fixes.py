@@ -39,7 +39,6 @@ for dirpath, _, filenames in os.walk(root):
             out,
             flags=re.I,
         )
-        )
 
         # Keep all public privacy links on one canonical policy route.
         out = out.replace('href="/privacy-policy.html"', 'href="/calculator/privacy.html"')
