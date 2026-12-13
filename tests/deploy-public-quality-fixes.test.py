@@ -71,6 +71,20 @@ class PublicQualityFixTests(unittest.TestCase):
                 self.assertNotIn('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', html)
             self.assertIn('/assets/adsense-domain-gate.js', eligible.read_text(encoding='utf-8'))
 
+    def test_raw_embed_snippet_is_removed_from_deployed_sitemaps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            sitemap = root/'sitemap.xml'
+            sitemap.write_text(
+                '<urlset><url><loc>https://friendlycalculator.in/embed/</loc></url>'
+                '<url><loc>https://friendlycalculator.in/embed/promotional-widget-snippet.html</loc></url></urlset>',
+                encoding='utf-8',
+            )
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+            result = sitemap.read_text(encoding='utf-8')
+            self.assertIn('https://friendlycalculator.in/embed/', result)
+            self.assertNotIn('https://friendlycalculator.in/embed/promotional-widget-snippet.html', result)
+
     def test_homepage_language_discovery_links_removed_without_hiding_selector(self):
         root = SCRIPT.resolve().parents[1]
         locales = (
