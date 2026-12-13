@@ -71,6 +71,7 @@ test('rejects invalid gross margin and reporting period', () => {
 
 test('rejects inconsistent customer counts', () => {
   assert.throws(() => calculateCustomerMetrics({ ...sample, newCustomersStillActive: 1000 }), /cannot exceed total customers/);
+  assert.throws(() => calculateCustomerMetrics({ ...sample, acquiredCustomers: 50 }), /cannot exceed new customers acquired/);
   assert.throws(() => calculateCustomerMetrics({ ...sample, customersAtStart: 100, customersAtEnd: 300, newCustomersStillActive: 10 }), /cannot exceed customers at the start/);
 });
 
