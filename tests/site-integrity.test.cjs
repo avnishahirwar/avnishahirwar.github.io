@@ -260,28 +260,27 @@ test('Prime theme improves responsive calculator composition without hiding the 
   assert.match(css,/#fc-ai-lazy-launch\{\s*position:static!important;/);
 });
 
-test('shared Header More menu includes all requested subject category destinations', () => {
+test('shared Header exposes subject categories in primary navigation or More menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  const categories=[
-    ["Economics","economic-calculators.html"],
-    ["Insurance","insurance-calculators.html"],
-    ["Agriculture","agriculture-calculators.html"],
-    ["International","/international/"],
-    ["Mathematics","math-calculators.html"],
-    ["Physics","physics-calculators.html"],
-    ["Chemistry","chemistry-calculators.html"],
-    ["Biology","biology-calculators.html"],
-    ["Science","science-calculators.html"]
-  ];
-  for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
+  const primaryStart=shell.indexOf('primaryLinks=');
+  const moreCategoriesStart=shell.indexOf('moreCategoryLinks=',primaryStart);
+  const moreLinksStart=shell.indexOf('moreLinks=',moreCategoriesStart);
+  assert.ok(primaryStart>=0&&moreCategoriesStart>primaryStart&&moreLinksStart>moreCategoriesStart,'Shared navigation lists primary and More categories.');
+  const primary=shell.slice(primaryStart,moreCategoriesStart);
+  const moreCategories=shell.slice(moreCategoriesStart,moreLinksStart);
+  assert.match(primary,/\["Economics",r\+"economic-calculators\.html"\]/);
+  assert.match(primary,/\["Insurance",r\+"insurance-calculators\.html"\]/);
+  assert.match(primary,/\[nav\.global,globalCalculatorsUrl\]/);
+  assert.match(shell,/globalCalculatorsUrl=.*?["']\/international\/["']/);
+  for(const slug of ['agriculture','math','physics','chemistry','biology','science']){
+    assert.ok(moreCategories.includes(slug+'-calculators.html'),slug+' category must remain reachable from More.');
   }
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
+  assert.match(shell,/primaryLinks=\[\[nav\.home,localeHome\[currentLocale\]\],links\[1\],\["Economics",r\+"economic-calculators\.html"\],\["Insurance",r\+"insurance-calculators\.html"\],\[nav\.all,r\+"site-directory\.html"\],links\[2\],links\[3\],\[nav\.global,globalCalculatorsUrl\]\]/);
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -290,7 +289,8 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(!header.includes('+currencyControl+'));
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
+  assert.ok(shell.includes('existingHeader.replaceWith(h)'), 'The shared header replaces the prior page header when present.');
+  assert.ok(shell.includes('document.body.prepend(h)'), 'The shared header can be added when no page header is present.');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
@@ -382,7 +382,7 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('getLocalCalculatorTarget'));
   assert.ok(shell.includes('scrollIntoView'));
-  assert.ok(shell.includes('Practical tools for everyday calculations.'));
+  assert.ok(shell.includes('Free tools. Clear calculations.'));
 });
 
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
@@ -441,8 +441,8 @@ test('income tax page reserves a stable mobile header before the shared navigati
   assert.ok(tax.includes('<header class="fc-header">'), 'The legacy header remains available when JavaScript is disabled');
   assert.ok(tax.includes('<button type="button" class="fc-favourite-toggle" aria-pressed="false">☆ Add to favourites</button>'), 'Render the favourite control in the initial HTML to avoid inserting it after first paint');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.ok(shell.includes("const existingFavourite=heading?.nextElementSibling?.classList.contains('fc-favourite-toggle')?heading.nextElementSibling:null;"));
-  assert.ok(shell.includes('const favouriteButton=existingFavourite||document.createElement(\'button\');'));
+  assert.ok(shell.includes("existingFavourite=heading?.nextElementSibling?.classList.contains('fc-favourite-toggle')?heading.nextElementSibling:null"));
+  assert.ok(shell.includes('favouriteButton=existingFavourite||document.createElement("button")'));
 });
 
 test('RD and salary calculator pages target their actual search intent and current catalogue', () => {
@@ -470,7 +470,7 @@ test('homepage uses the same navy brand color as the shared site shell', () => {
 
 test('language switch checks the selected locale calculator file before navigating', () => {
   const shell = fs.readFileSync(new URL('../assets/site-shell.js', 'file://' + __filename), 'utf8');
-  assert.match(shell, /fetch\(target,\{method:'GET',cache:'no-store',credentials:'same-origin'\}\)/);
+  assert.match(shell, /fetch\(target,\{method:["']GET["'],cache:["']no-store["'],credentials:["']same-origin["']\}\)/);
   assert.match(shell, /if\(response\.ok\)\{response\.body\?\.cancel\(\);location\.href=target/);
   assert.match(shell, /fc-language-notice/);
 });
@@ -517,7 +517,7 @@ test('Investment Calculator is present, linked, indexed in sitemap and backed by
 
 test('language switcher dynamically checks existing locale calculator pages without a stale slug allowlist', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.ok(shell.includes("fetch(target,{method:'GET',cache:'no-store',credentials:'same-origin'})"));
+  assert.match(shell, /fetch\(target,\{method:["']GET["'],cache:["']no-store["'],credentials:["']same-origin["']\}\)/);
   assert.ok(shell.includes("response.body?.cancel()"));
   assert.doesNotMatch(shell, /sharedTranslatedSlugs|hindiOnlySlugs|otherLocaleOnlySlugs/);
   for (const locale of ['hi','es','fr','pt','ar','id','bn','ta']) {
