@@ -2,8 +2,7 @@
 'use strict';
 
 // Rebuild only the explicitly tested priority hreflang routes.
-// Unlike the sitewide locale rebuild, this script is intentionally scoped to
-// the route clusters covered by the current failing regression tests.
+// This is deliberately narrower than the sitewide locale-cluster rebuild.
 const fs = require('node:fs');
 const path = require('node:path');
 const catalogue = require('../config/language-catalogue.json');
@@ -34,30 +33,32 @@ for (const route of [
   'basic-calculator.html',
   'bike-loan-calculator.html',
   'business-loan-emi-calculator.html',
-  'discount-calculator.html'
+  'discount-calculator.html',
+  'car-loan-calculator.html',
+  'ppf-calculator.html'
 ]) ROUTES.set(route, ALL_LOCALES);
 
-// Ensure the shared routes use the broader publication inventory if the
-// broader regression suite exercises them as global clusters.
-for (const route of ['car-loan-calculator.html', 'ppf-calculator.html']) ROUTES.set(route, ALL_LOCALES);
-
-function attr(tag, name) {
-  const match = tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(["\\\'])(.*?)\\\\1', 'i'));
-  return match ? match[2] : '';
+function attrs(tag) {
+  return [...tag.matchAll(/([^\s=/>]+)\s*=\s*(["'])(.*?)\2/g)]
+    .reduce((out, match) => {
+      out[match[1].toLowerCase()] = match[3];
+      return out;
+    }, {});
 }
 function isNoindex(html) {
-  const head = html.slice(0, Math.max(0, html.toLowerCase().indexOf('</head>')));
-  return [...head.matchAll(/<meta\\b[^>]*>/gi)].some(match => {
-    const tag = match[0];
-    const name = (tag.match(/\\bname\\s*=\\s*(["'])(.*?)\\1/i) || [])[2] || '';
-    const content = (tag.match(/\\bcontent\\s*=\\s*(["'])(.*?)\\1/i) || [])[2] || '';
-    return ['robots', 'googlebot'].includes(name.trim().toLowerCase()) && /\\bnoindex\\b/i.test(content);
+  const end = html.toLowerCase().indexOf('</head>');
+  const head = end < 0 ? html : html.slice(0, end);
+  return [...head.matchAll(/<meta\b[^>]*>/gi)].some(match => {
+    const values = attrs(match[0]);
+    return ['robots', 'googlebot'].includes((values.name || '').trim().toLowerCase())
+      && /\bnoindex\b/i.test(values.content || '');
   });
 }
 function canonicalOf(html) {
-  const head = html.slice(0, Math.max(0, html.toLowerCase().indexOf('</head>')));
-  const tag = head.match(/<link\\b[^>]*\\brel\\s*=\\s*["']canonical["'][^>]*>/i);
-  const href = tag && (tag[0].match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i) || [])[2];
+  const end = html.toLowerCase().indexOf('</head>');
+  const head = end < 0 ? html : html.slice(0, end);
+  const tag = head.match(/<link\b[^>]*>/gi)?.find(item => (attrs(item).rel || '').toLowerCase().split(/\s+/).includes('canonical'));
+  const href = tag ? attrs(tag).href : '';
   if (!href) return null;
   try {
     const url = new URL(href, ORIGIN);
@@ -80,14 +81,13 @@ const summary = { routeClusters: 0, pagesChanged: 0, tagsWritten: 0, noindexPage
 for (const [route, candidates] of ROUTES) {
   const pages = [];
   for (const locale of candidates) {
-    const rel = path.posix.join(locale === 'en' ? '' : locale, 'calculators', route);
-    const file = path.join(ROOT, rel);
+    const relative = path.posix.join(locale === 'en' ? '' : locale, 'calculators', route);
+    const file = path.join(ROOT, relative);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, 'utf8');
     if (isNoindex(html)) { summary.noindexPagesSkipped++; continue; }
     const canonical = canonicalOf(html);
-    const expected = expectedUrl(locale, route);
-    if (canonical !== expected) { summary.canonicalMismatchSkipped++; continue; }
+    if (canonical !== expectedUrl(locale, route)) { summary.canonicalMismatchSkipped++; continue; }
     pages.push({ locale, file, html, canonical });
   }
   const english = pages.find(page => page.locale === 'en');
@@ -102,18 +102,18 @@ for (const [route, candidates] of ROUTES) {
     if (page.locale === 'en') continue;
     tags.push('<link rel="alternate" hreflang="' + escapeAttr(page.locale) + '" href="' + escapeAttr(page.canonical) + '">');
   }
-  const block = tags.join('\\n');
+  const block = tags.join('\n');
 
   for (const page of pages) {
     const end = headEndIndex(page.html);
     if (end < 0) continue;
     const before = page.html.slice(0, end);
     const after = page.html.slice(end);
-    const withoutAlternates = before.replace(/<link\\b[^>]*>/gi, tag => {
-      const rel = (tag.match(/\\brel\\s*=\\s*(["'])(.*?)\\1/i) || [])[2] || '';
-      return rel.toLowerCase().split(/\\s+/).includes('alternate') && /\\bhreflang\\s*=/i.test(tag) ? '' : tag;
+    const withoutAlternates = before.replace(/<link\b[^>]*>/gi, tag => {
+      const values = attrs(tag);
+      return (values.rel || '').toLowerCase().split(/\s+/).includes('alternate') && values.hreflang ? '' : tag;
     });
-    const next = withoutAlternates.replace(/\\s*$/, '') + '\\n' + block + '\\n' + after;
+    const next = withoutAlternates.replace(/\s*$/, '') + '\n' + block + '\n' + after;
     if (next !== page.html) {
       summary.pagesChanged++;
       summary.tagsWritten += tags.length;
