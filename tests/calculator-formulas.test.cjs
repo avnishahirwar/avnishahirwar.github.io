@@ -614,7 +614,7 @@ function runExtraCalculator(slug, values) {
 }
 
 function extraResultNumber(html, label) {
-  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escaped = label.replace(/[.*+?^${}()|[\]\]/g, '\$&');
   const match = html.match(new RegExp('<span>' + escaped + '</span><strong>₹([0-9,]+(?:\.[0-9]+)?)</strong>'));
   assert.ok(match, 'Missing currency result row: ' + label);
   return Number(match[1].replace(/,/g, ''));
@@ -808,7 +808,7 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
       const expectedCanonical = 'https://friendlycalculator.in/' + (locale === 'en' ? '' : locale + '/') + 'calculators/' + slug + '.html';
       const headEnd = localeHtml.toLowerCase().indexOf('</head>');
       const head = headEnd < 0 ? localeHtml : localeHtml.slice(0, headEnd);
-      const canonicalTag = head.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])(?=[^>]*\\bhref=["']([^"']+)["'])[^>]*>/i);
+      const canonicalTag = head.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i);
       return !isNoindex(localeHtml) && !!canonicalTag && canonicalTag[1] === expectedCanonical;
     });
     const expectedAlternates = [
