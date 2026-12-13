@@ -71,6 +71,34 @@ class PublicQualityFixTests(unittest.TestCase):
                 self.assertNotIn('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', html)
             self.assertIn('/assets/adsense-domain-gate.js', eligible.read_text(encoding='utf-8'))
 
+    def test_missing_title_and_favicon_are_added_without_duplicate_existing_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root/'calculator').mkdir()
+            missing = root/'calculator/history-calculators.html'
+            missing.write_text(
+                '<!doctype html><html><head><meta property="og:title" content="History &amp; Era Calculators | Friendly Calculator"></head><body><h1>History</h1></body></html>',
+                encoding='utf-8',
+            )
+            existing = root/'calculator/existing.html'
+            existing.write_text(
+                '<!doctype html><html><head><title>Existing title</title><link rel="icon" href="/favicon-96.png" type="image/png"></head><body></body></html>',
+                encoding='utf-8',
+            )
+            snippet = root/'widget-snippet.html'
+            snippet.write_text('<div>Embed code only</div>', encoding='utf-8')
+
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+
+            missing_html = missing.read_text(encoding='utf-8')
+            self.assertIn('<title>History &amp; Era Calculators | Friendly Calculator</title>', missing_html)
+            self.assertIn('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', missing_html)
+            existing_html = existing.read_text(encoding='utf-8')
+            self.assertEqual(existing_html.count('<title>'), 1)
+            self.assertEqual(existing_html.count('rel="icon"'), 1)
+            self.assertIn('/favicon-96.png', existing_html)
+            self.assertEqual(snippet.read_text(encoding='utf-8'), '<div>Embed code only</div>')
+
     def test_raw_embed_snippet_is_removed_from_deployed_sitemaps(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
