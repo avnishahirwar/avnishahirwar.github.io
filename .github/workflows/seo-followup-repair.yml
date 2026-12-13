@@ -1,0 +1,60 @@
+name: Apply scoped hreflang and News sitemap follow-up repair
+on:
+  push:
+    branches:
+      - seo/repair-public-metadata-734-20261213
+    paths:
+      - .github/workflows/seo-followup-repair.yml
+permissions:
+  contents: write
+jobs:
+  scoped-repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check scoped repair script syntax
+        run: node --check scripts/repair-priority-hreflang.cjs
+      - name: Dry-run and enforce a bounded route-level change scope
+        run: |
+          node - <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const output = execFileSync(process.execPath, ['scripts/repair-priority-hreflang.cjs'], { encoding: 'utf8' });
+          process.stdout.write(output);
+          const match = output.match(/PRIORITY_HREFLANG_REPAIR: (\{.*\})/);
+          if (!match) throw new Error('Unable to parse priority hreflang dry-run summary.');
+          const result = JSON.parse(match[1]);
+          if (result.pagesChanged > 1500) throw new Error('Scoped hreflang repair exceeded 1,500 pages; stop for manual review.');
+          NODE
+      - name: Remove hreflang only from noindex sources or noindex targets
+        run: python3 scripts/prune-noindex-hreflang.py --write
+      - name: Rebuild tested priority hreflang clusters only
+        run: node scripts/repair-priority-hreflang.cjs --write
+      - name: Add only verified reciprocal links outside the route allowlist
+        run: node scripts/add-hreflang-reciprocals.cjs --write
+      - name: Regenerate the rolling News sitemap and its discovery references
+        run: node scripts/generate-news-sitemap.cjs
+      - name: Verify targeted hreflang, calculator, News and metadata regressions
+        run: |
+          node scripts/repair-priority-hreflang.cjs --check
+          node scripts/repair-public-social-metadata.cjs --check
+          node scripts/generate-news-sitemap.cjs --check
+          node --test tests/global-fx-hreflang.test.cjs tests/calculator-formulas.test.cjs tests/news-section.test.cjs tests/public-seo-quality.test.cjs
+      - name: Commit scoped HTML and News sitemap repairs to this branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' sitemap-news.xml sitemap-index.xml robots.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "seo: repair priority hreflang clusters and sync empty News sitemap"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          else
+            echo "No targeted repair changes were needed."
+          fi
