@@ -24,6 +24,8 @@ jobs:
         run: python3 scripts/prune-noindex-hreflang.py
       - name: Dry-run complete locale cluster reconstruction
         run: node scripts/repair-locale-hreflang.cjs
+      - name: Dry-run scoped priority hreflang repair
+        run: node scripts/repair-priority-hreflang.cjs
       - name: Dry-run only unambiguous reciprocal alternates
         run: node scripts/add-hreflang-reciprocals.cjs
       - name: Count current eligible NewsArticle URLs
