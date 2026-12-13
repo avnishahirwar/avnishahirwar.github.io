@@ -305,9 +305,12 @@ test('the Admin dashboard remains private from public navigation and indexing', 
   const dashboard = fs.readFileSync(path.join(root, 'calculator/admin.html'), 'utf8');
   assert.match(dashboard, /name="robots" content="noindex,nofollow"/);
   assert.match(dashboard, /app_metadata\?\.role!==['"]admin['"]/);
+  const localizedDashboard = fs.readFileSync(path.join(root, 'hi/calculator/admin.html'), 'utf8');
+  assert.match(localizedDashboard, /name="robots" content="noindex,nofollow"/);
+  const privateDashboardPages = new Set(['calculator/admin.html', 'hi/calculator/admin.html']);
   const publicAdminLinks=[];
   for (const file of fs.readdirSync(root, {recursive:true})) {
-    if (!String(file).endsWith('.html') || /(^|\/)admin\//.test(String(file))) continue;
+    if (!String(file).endsWith('.html') || privateDashboardPages.has(String(file)) || /(^|\/)admin\//.test(String(file))) continue;
     const html=fs.readFileSync(path.join(root,file),'utf8');
     const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
     if (/href=["'][^"']*\/calculator\/admin\.html/i.test(markup)) publicAdminLinks.push(file);
@@ -400,7 +403,11 @@ test('brand images are crawlable, descriptive and included in the image sitemap'
   assert.match(shell, /alt="Friendly Calculator logo"/);
   assert.equal(shell.split('src="/assets/friendly-calculator-logo.svg"').length - 1, 4);
   assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
-  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 4);
+  // sitemap.xml contains the three English brand-image pages. The Hindi homepage is
+  // published in its separate locale URL-set, not duplicated into the compact English sitemap.
+  assert.equal(sitemap.split('<image:loc>https://friendlycalculator.in/assets/friendly-calculator-brand-illustration.svg</image:loc>').length - 1, 3);
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  assert.match(hindiSitemap, /<loc>https:\/\/friendlycalculator\.in\/hi\/index\.html<\/loc>/);
 });
 
 test('shared shell removes repeated generic interactive-calculator prompts', () => {
@@ -1632,9 +1639,12 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   }
 });
 
-test('human sitemap contains every canonical search-index URL once and is reproducibly generated', () => {
+test('human sitemap contains every canonical published catalogue URL once and is reproducibly generated', () => {
   const humanSitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
-  const entries = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  // The search index also contains candidate, redirect and non-canonical entries.
+  // The human sitemap intentionally publishes only canonical pages that pass the
+  // shared catalogue policy, as defined by the generator itself.
+  const entries = require('../scripts/sync-calculator-counts.cjs').publishedCalculatorEntries();
   const urls = [...humanSitemap.matchAll(/<li class="sitemap-item" data-search="[^"]*"><a href="([^"]+)">/g)]
     .map(match => match[1]);
   assert.equal(urls.length, entries.length);
