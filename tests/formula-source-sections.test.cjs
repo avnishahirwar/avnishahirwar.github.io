@@ -9,7 +9,7 @@ const dir = path.join(__dirname, '..', 'calculators');
 const pages = fs.readdirSync(dir).filter(name => name.endsWith('.html'));
 
 test('every canonical calculator has explicit formula/method and source coverage', () => {
-  assert.equal(pages.length, 4076);
+  assert.equal(pages.length, 4190);
   for (const name of pages) {
     const html = fs.readFileSync(path.join(dir, name), 'utf8');
     if (/<meta\b[^>]*content=["'][^"']*\bnoindex\b/i.test(html) || /<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) continue;
