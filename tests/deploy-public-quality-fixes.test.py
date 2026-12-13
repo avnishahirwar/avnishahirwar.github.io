@@ -51,6 +51,68 @@ class PublicQualityFixTests(unittest.TestCase):
             sitemap_html = sitemap.read_text(encoding='utf-8')
             self.assertNotIn('/calculators/age-in-weeks-calculator.html', sitemap_html)
 
+    def test_legacy_sitewide_adsense_loader_is_removed_and_slot_gate_is_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root/'calculator').mkdir()
+            (root/'calculators').mkdir()
+            legacy = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script>'
+            gate = '<script src="/assets/adsense-domain-gate.js" defer></script>'
+            (root/'index.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            (root/'calculator/contact.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            (root/'calculators/loan-emi-calculator.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            eligible = root/'calculators/eligible.html'
+            eligible.write_text('<head>' + legacy + gate + '</head><body><div class="ad-slot"></div></body>', encoding='utf-8')
+
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+
+            for relative in ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html', 'calculators/eligible.html']:
+                html = (root/relative).read_text(encoding='utf-8')
+                self.assertNotIn('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', html)
+            self.assertIn('/assets/adsense-domain-gate.js', eligible.read_text(encoding='utf-8'))
+
+    def test_missing_title_and_favicon_are_added_without_duplicate_existing_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root/'calculator').mkdir()
+            missing = root/'calculator/history-calculators.html'
+            missing.write_text(
+                '<!doctype html><html><head><meta property="og:title" content="History &amp; Era Calculators | Friendly Calculator"></head><body><h1>History</h1></body></html>',
+                encoding='utf-8',
+            )
+            existing = root/'calculator/existing.html'
+            existing.write_text(
+                '<!doctype html><html><head><title>Existing title</title><link rel="icon" href="/favicon-96.png" type="image/png"></head><body></body></html>',
+                encoding='utf-8',
+            )
+            snippet = root/'widget-snippet.html'
+            snippet.write_text('<div>Embed code only</div>', encoding='utf-8')
+
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+
+            missing_html = missing.read_text(encoding='utf-8')
+            self.assertIn('<title>History &amp; Era Calculators | Friendly Calculator</title>', missing_html)
+            self.assertIn('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', missing_html)
+            existing_html = existing.read_text(encoding='utf-8')
+            self.assertEqual(existing_html.count('<title>'), 1)
+            self.assertEqual(existing_html.count('rel="icon"'), 1)
+            self.assertIn('/favicon-96.png', existing_html)
+            self.assertEqual(snippet.read_text(encoding='utf-8'), '<div>Embed code only</div>')
+
+    def test_raw_embed_snippet_is_removed_from_deployed_sitemaps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            sitemap = root/'sitemap.xml'
+            sitemap.write_text(
+                '<urlset><url><loc>https://friendlycalculator.in/embed/</loc></url>'
+                '<url><loc>https://friendlycalculator.in/embed/promotional-widget-snippet.html</loc></url></urlset>',
+                encoding='utf-8',
+            )
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+            result = sitemap.read_text(encoding='utf-8')
+            self.assertIn('https://friendlycalculator.in/embed/', result)
+            self.assertNotIn('https://friendlycalculator.in/embed/promotional-widget-snippet.html', result)
+
     def test_homepage_language_discovery_links_removed_without_hiding_selector(self):
         root = SCRIPT.resolve().parents[1]
         locales = (

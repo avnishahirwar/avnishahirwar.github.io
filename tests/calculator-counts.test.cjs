@@ -13,8 +13,9 @@ const qualityReviewRoutes = new Set(require('../config/site-directory-category-a
   .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
 
 function sitemapCalculatorUrls() {
-  const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
-  const sitemap = sitemapFiles.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+  // Reference and daily sitemaps may contain supplemental URLs; the public calculator directory
+  // must match the canonical, indexable sitemap used as its primary catalogue.
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   return [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)]
     .map(match => new URL(match[1]).pathname)
     .filter(url => url.startsWith('/calculators/') && url.endsWith('.html')))].sort();
@@ -56,6 +57,17 @@ test('all catalog-driven counts are synchronized and repeatable', () => {
     assert.equal(fs.readFileSync(path.join(root, relative), 'utf8'), expected, `${relative} has a stale catalog count`);
   }
   assert.equal(sync({check:true}).changed.length, 0);
+});
+
+test('public calculator counts exclude subject-hub and policy resource pages', () => {
+  const entries = publishedCalculatorEntries();
+  assert.ok(entries.every(entry => entry.url.startsWith('/calculators/') || entry.url.startsWith('/international/')));
+  for (const url of [
+    '/calculator/analysis-probability-finance-tools.html',
+    '/calculator/global-home-loan-investment-calculators.html',
+    '/calculator/knowledge-engine.html',
+    '/calculator/property-finance-calculators.html'
+  ]) assert.ok(!entries.some(entry => entry.url === url), url + ' is a subject hub, not a calculator tool');
 });
 
 test('About lists the same unified catalogue total, including international routes', () => {
