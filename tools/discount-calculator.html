@@ -83,5 +83,6 @@ document.getElementById("res").innerHTML='<span class="big">₹'+o.final.toLocal
 +'<table><tr><td>आपकी बचत</td><td>₹'+o.saved.toLocaleString('en-IN',{maximumFractionDigits:2})+'</td></tr>'
 +'<tr><td>कुल छूट</td><td>'+(parseFloat(document.getElementById("d1").value)||0+parseFloat(document.getElementById("d2").value)||0).toFixed(0)+'%</td></tr></table>'
 +'<p class="note">दो छूट जुड़ती नहीं हैं (30%+10% ≠ 40%) — यह कैलकुलेटर सही स्टैक्ड मूल्य दिखाता है।</p>';}</script>
-<script src="/assets/site-search.js?v=1" defer></script></body>
+<script src="/assets/site-search.js?v=1" defer></script><script src="/assets/site-shell.js" defer></script>
+</body>
 </html>
