@@ -95,7 +95,7 @@ for dirpath, _, filenames in os.walk(root):
         # This is copy/paste embed markup, not an indexable standalone document.
         embed_snippet_url = origin + '/embed/promotional-widget-snippet.html'
         out = re.sub(
-            r'[ \\t]*<url>.*?<loc>' + re.escape(embed_snippet_url) + r'</loc>.*?</url>\\n?',
+            r'[ \t]*<url>.*?<loc>' + re.escape(embed_snippet_url) + r'</loc>.*?</url>\n?',
             '',
             out,
             flags=re.I | re.S,
