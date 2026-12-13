@@ -274,3 +274,27 @@ test('guided starter calculations produce correct sample results',()=>{
  ];
  for(const [formula,values,expected] of cases) assert.equal(engine.parseFormula(formula,values),expected,formula);
 });
+
+
+
+test('Studio settings show only Basic details initially and use compact accordions',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const css=fs.readFileSync(path.join(__dirname,'../assets/custom-calculator-studio.css'),'utf8');
+ const editor=html.match(/<section class="studio-panel studio-editor"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(editor,'the Studio editor section should exist');
+ const groups=[...editor.matchAll(/<details class="studio-accordion" name="studio-settings"([^>]*)>/g)];
+ assert.equal(groups.length,5,'all five settings groups should be present');
+ assert.equal(groups.filter(x=>/\bopen\b/.test(x[1])).length,1,'only one settings group should be open initially');
+ assert.match(groups[0][0],/\bopen\b/,'Basic details should be the initial group');
+ assert.match(css,/\.studio-accordion>summary/,'accordion headings should have dedicated styling');
+ assert.match(css,/\.studio-accordion\[open\]>/,'open state should be visually indicated');
+ assert.match(html,/₹ INR — Indian Rupee/,'the initial currency option should show its symbol and name');
+});
+
+test('currency options include a readable currency symbol, code and display name',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/new Intl\.DisplayNames\(\['en'\],\{type:'currency'\}\)/);
+ assert.match(source,/currencyDisplay:'narrowSymbol'/);
+ assert.match(source,/\(symbol\?symbol\+'  ':''\)\+code\+' — '\+currencyNames\.of\(code\)/);
+});
