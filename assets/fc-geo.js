@@ -12,25 +12,18 @@
 
     if (!isKnown) {
       document.documentElement.classList.remove("fc-in", "fc-intl");
-      style.textContent = "#top-20-calculators,#world-top-20-calculators{display:block!important}";
+      // Unknown/slow geo must never blank a page. Both collections remain
+      // available until a visitor chooses a local preference.
+      style.textContent = "";
       return;
     }
 
     document.documentElement.classList.toggle("fc-in", isIndia);
     document.documentElement.classList.toggle("fc-intl", !isIndia);
 
-    const rules = isIndia
-      ? [
-          "#top-20-calculators{display:block!important}",
-          "#world-top-20-calculators{display:none!important}"
-        ]
-      : [
-          "#top-20-calculators{display:none!important}",
-          "#world-top-20-calculators{display:block!important}"
-        ];
-    // Never match <html>/<body> (they carry data-fc-country as state) and never hide auto-tagged navigation links.
-    rules.push('body [data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + code + '"]){display:none!important}');
-    style.textContent = rules.join("\n");
+    // Detection only prioritizes ordering. It must not hide public tools or
+    // country collections, because every visitor is allowed to use them.
+    style.textContent = "";
 
     if (!isIndia) {
       const world = document.getElementById("world-top-20-calculators");

@@ -119,14 +119,16 @@ test("privacy policy discloses Cloudflare country detection and local preference
 });
 
 test("regional content markers are scoped across shared pages", () => {
-  assert.ok(experience.includes('[data-region="in"]'));
-  assert.match(experience, /fc-india-only/);
+  assert.match(experience, /fc-country-content-scope/);
   assert.match(experience, /data-fc-country/);
+  assert.match(experience, /Country is a preference signal, never a content gate/);
+  assert.doesNotMatch(experience, /display:none!important/);
 });
 
 test("unknown locations use global content rather than defaulting every non-India visitor to the US", () => {
   assert.match(experience, /announce\(null, "global-fallback"\)/);
-  assert.match(geo, /#world-top-20-calculators\{display:block!important\}/);
+  assert.match(geo, /Detection only prioritizes ordering/);
+  assert.doesNotMatch(geo, /display:none!important/);
   assert.doesNotMatch(experience, /!\s*isIndia\s*\?\s*"US"/);
 });
 
@@ -212,7 +214,7 @@ test("India tax collection is clearly labelled and country-scoped as an India ed
 test("mixed finance directory tags country-specific links without hiding global calculators", () => {
   assert.match(experience, /function tagCountryLinks\(\)/);
   assert.match(experience, /link\.setAttribute\("data-fc-country", inferred\)/);
-  assert.match(experience, /body \[data-fc-country\]:not\(\[data-fc-country-auto\]\):not\(\[data-fc-country=/);
+  assert.doesNotMatch(experience, /body \[data-fc-country\]:not\(\[data-fc-country-auto\]\)/);
   assert.match(financeDirectory, /href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(financeDirectory, /href="\/international\/uk-student-loan-calculator\.html"/);
   assert.match(financeDirectory, /href="\/calculators\/percentage-calculator\.html"|Percentage Calculator/);

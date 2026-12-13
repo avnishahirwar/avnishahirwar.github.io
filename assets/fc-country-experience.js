@@ -68,13 +68,11 @@
       document.head.appendChild(contentScope);
     }
     tagCountryLinks();
-    const scopeCountry = activeCountry();
-    const scopeRules = [];
-    if (scopeCountry && scopeCountry !== "IN") scopeRules.push('[data-region="in"],.fc-india-only{display:none!important}');
-    // Only hand-tagged homepage recommendation blocks are swapped by country.
-    // Auto-tagged navigation links stay visible: every visitor may open every public page.
-    if (scopeCountry) scopeRules.push('body [data-fc-country]:not([data-fc-country-auto]):not([data-fc-country="' + scopeCountry + '"]){display:none!important}');
-    contentScope.textContent = scopeRules.join("\n");
+    // Country is a preference signal, never a content gate. Do not hide
+    // regional blocks after first paint: late CSS hiding caused layout shifts
+    // and made a healthy page look blank or stuck while detection completed.
+    // Pages can still use data-fc-country for local ordering/recommendations.
+    contentScope.textContent = "";
     renderBanner();
     window.dispatchEvent(new CustomEvent("fc:country-detected", {
       detail: { countryCode: code || null, source: source || "unknown" }
@@ -190,12 +188,15 @@
     return;
   }
 
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timeout = controller ? setTimeout(() => controller.abort(), 1500) : null;
   fetch(ENDPOINT, {
     method: "GET",
     mode: "cors",
     credentials: "omit",
     cache: "no-store",
-    headers: { "Accept": "application/json" }
+    headers: { "Accept": "application/json" },
+    signal: controller ? controller.signal : undefined
   }).then(response => {
     if (!response.ok) throw new Error("Country lookup unavailable");
     return response.json();
@@ -226,5 +227,7 @@
       set(SOURCE_KEY, "global");
     }
     announce(code, "browser-fallback");
+  }).finally(() => {
+    if (timeout) clearTimeout(timeout);
   });
 })();
