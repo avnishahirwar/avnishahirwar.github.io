@@ -1,24 +1,24 @@
 # Friendly Calculator AI site-operations audit
 
-Generated: 2026-12-09T23:10:24.863Z
+Generated: 2026-12-13T01:25:10.286Z
 
 This report is produced by a deterministic read-only check. It detects repository issues and queues actions; it does not publish content, send marketing messages or claim traffic results.
 
 ## Inventory
 
-- HTML files scanned: 61849
-- Workflow files scanned: 42
-- Pages without a non-empty title: 51
+- HTML files scanned: 61947
+- Workflow files scanned: 43
+- Pages without a non-empty title: 52
 - Pages without a meta description: 94
 - Pages without a text H1: 118
 - Findings: 4
 
 ## Prioritized queue
 
-### HIGH — 51 HTML pages have no non-empty title
+### HIGH — 52 HTML pages have no non-empty title
 - Code: `html-title-gaps`
 - Status: open
-- Evidence: `am/google09d3278d6d57b1a4.html`, `ar/google09d3278d6d57b1a4.html`, `arz/google09d3278d6d57b1a4.html`, `bho/google09d3278d6d57b1a4.html`, `bn/google09d3278d6d57b1a4.html`, `de/google09d3278d6d57b1a4.html`, `embed/promotional-widget-snippet.html`, `es/google09d3278d6d57b1a4.html`, `fa/google09d3278d6d57b1a4.html`, `fil/google09d3278d6d57b1a4.html`, `fr/google09d3278d6d57b1a4.html`, `google09d3278d6d57b1a4.html`, `gu/google09d3278d6d57b1a4.html`, `ha/google09d3278d6d57b1a4.html`, `he/google09d3278d6d57b1a4.html`, `hi/google09d3278d6d57b1a4.html`, `id/google09d3278d6d57b1a4.html`, `it/google09d3278d6d57b1a4.html`, `ja/google09d3278d6d57b1a4.html`, `jv/google09d3278d6d57b1a4.html`
+- Evidence: `am/google09d3278d6d57b1a4.html`, `ar/google09d3278d6d57b1a4.html`, `arz/google09d3278d6d57b1a4.html`, `bho/google09d3278d6d57b1a4.html`, `bn/google09d3278d6d57b1a4.html`, `calculator/history-calculators.html`, `de/google09d3278d6d57b1a4.html`, `embed/promotional-widget-snippet.html`, `es/google09d3278d6d57b1a4.html`, `fa/google09d3278d6d57b1a4.html`, `fil/google09d3278d6d57b1a4.html`, `fr/google09d3278d6d57b1a4.html`, `google09d3278d6d57b1a4.html`, `gu/google09d3278d6d57b1a4.html`, `ha/google09d3278d6d57b1a4.html`, `he/google09d3278d6d57b1a4.html`, `hi/google09d3278d6d57b1a4.html`, `id/google09d3278d6d57b1a4.html`, `it/google09d3278d6d57b1a4.html`, `ja/google09d3278d6d57b1a4.html`
 - Action: Repair templates or page metadata in small batches; do not mass-generate duplicate titles.
 
 ### MEDIUM — 94 HTML pages have no meta description

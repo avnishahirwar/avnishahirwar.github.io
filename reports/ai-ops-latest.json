@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T23:10:24.863Z",
+  "generatedAt": "2026-12-13T01:25:10.286Z",
   "agent": "friendly-calculator-site-ops",
   "mode": "deterministic-read-only",
   "scope": "repository static-site health, metadata and automation readiness",
   "counts": {
-    "html": 61849,
-    "workflows": 42,
-    "noTitle": 51,
+    "html": 61947,
+    "workflows": 43,
+    "noTitle": 52,
     "noDescription": 94,
     "noH1": 118,
     "findings": 4
@@ -15,13 +15,14 @@
     {
       "priority": "high",
       "code": "html-title-gaps",
-      "title": "51 HTML pages have no non-empty title",
+      "title": "52 HTML pages have no non-empty title",
       "evidence": [
         "am/google09d3278d6d57b1a4.html",
         "ar/google09d3278d6d57b1a4.html",
         "arz/google09d3278d6d57b1a4.html",
         "bho/google09d3278d6d57b1a4.html",
         "bn/google09d3278d6d57b1a4.html",
+        "calculator/history-calculators.html",
         "de/google09d3278d6d57b1a4.html",
         "embed/promotional-widget-snippet.html",
         "es/google09d3278d6d57b1a4.html",
@@ -35,8 +36,7 @@
         "hi/google09d3278d6d57b1a4.html",
         "id/google09d3278d6d57b1a4.html",
         "it/google09d3278d6d57b1a4.html",
-        "ja/google09d3278d6d57b1a4.html",
-        "jv/google09d3278d6d57b1a4.html"
+        "ja/google09d3278d6d57b1a4.html"
       ],
       "action": "Repair templates or page metadata in small batches; do not mass-generate duplicate titles.",
       "status": "open"
