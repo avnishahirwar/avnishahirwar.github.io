@@ -9,8 +9,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const ASSIGNMENTS = require('../config/site-directory-category-assignments.json');
-const SITEMAP_FILES = [path.join(ROOT, 'sitemap.xml'), path.join(ROOT, 'sitemap-architecture.xml'),
-  ...fs.readdirSync(ROOT).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file)).map(file => path.join(ROOT, file))];
+// The compact sitemap is the canonical indexable source for the public calculator directory.
+ // Architecture and daily reference sitemaps may contain non-indexable or supplemental URLs.
+const SITEMAP_FILES = [path.join(ROOT, 'sitemap.xml')];
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
 const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const TARGET = path.join(ROOT, 'calculator', 'site-directory.html');
