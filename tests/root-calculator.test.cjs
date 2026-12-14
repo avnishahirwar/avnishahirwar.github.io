@@ -10,19 +10,18 @@ const html = fs.readFileSync(path.join(root, 'calculators/root-calculator.html')
 const converter = fs.readFileSync(path.join(root, 'calculators/all-in-one-converter.html'), 'utf8');
 
 function calculate(value, degree) {
-  const listeners = {};
   const elements = {
     out: { textContent: '' },
     status: { textContent: '' },
-    go: { addEventListener: (name, callback) => { listeners['go:' + name] = callback; } },
-    v0: { type: 'number', value: String(value), addEventListener: (name, callback) => { listeners['v0:' + name] = callback; } },
-    v1: { type: 'number', value: String(degree), addEventListener: (name, callback) => { listeners['v1:' + name] = callback; } }
+    go: { addEventListener() {} },
+    v0: { type: 'number', value: String(value), addEventListener() {} },
+    v1: { type: 'number', value: String(degree), addEventListener() {} }
   };
   const document = {
     getElementById: id => elements[id],
     querySelectorAll: selector => selector === 'input' ? [elements.v0, elements.v1] : []
   };
-  const inline = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)]
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .map(match => match[1]).find(source => source.includes('Math.sign(a)*Math.abs(a)**(1/b)'));
   assert.ok(inline, 'root calculator inline calculation script must exist');
   vm.runInNewContext(inline, { document, Intl, Math, Number, Array, Error });
@@ -30,8 +29,8 @@ function calculate(value, degree) {
 }
 
 test('Root Calculator labels identify the radicand and root index', () => {
-  assert.match(html, /Radicand \\(value under the root, x\\)/);
-  assert.match(html, /Root index \\(non-zero integer, n\\)/);
+  assert.match(html, /Radicand \(value under the root, x\)/);
+  assert.match(html, /Root index \(non-zero integer, n\)/);
   assert.match(converter, /Amount or measurement to convert/);
 });
 
