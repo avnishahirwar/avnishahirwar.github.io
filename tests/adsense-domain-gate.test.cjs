@@ -25,10 +25,14 @@ assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEn
 assert.ok(shellSource.includes('if(isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate combines host, opt-in, and content checks');
 assert.ok(shellSource.includes('const main=document.querySelector(\"main\");return main?String(main.innerText||main.textContent||\"\").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
 
-function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
+function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow', cmpLoaded = true, fireCmpReady = false, readyState = 'complete' } = {}) {
   const inserted = [];
   const content = Array.from({ length: words }, (_, i) => 'word' + i).join(' ');
+  const listeners = {};
+  const window = { location: { hostname }, __fcCmpLoaded: cmpLoaded, addEventListener: (name, callback) => { listeners[name] = callback; } };
   const document = {
+    readyState,
+    addEventListener: (name, callback) => { if (name === 'DOMContentLoaded') listeners[name] = callback; },
     documentElement: { dataset: optIn ? { fcEnableAutoAds: 'true' } : {} },
     querySelector: selector => {
       if (selector === 'meta[name="robots"]') return robots == null ? null : { getAttribute: () => robots };
@@ -38,7 +42,9 @@ function injectedScripts(hostname, { optIn = true, main = true, words = 400, rob
     createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
     head: { appendChild: script => inserted.push(script) }
   };
-  vm.runInNewContext(source, { window: { location: { hostname } }, document });
+  vm.runInNewContext(source, { window, document });
+  if (readyState === 'loading' && listeners.DOMContentLoaded) listeners.DOMContentLoaded();
+  if (fireCmpReady) { window.__fcCmpLoaded = true; if (listeners['fc:consent-mode-ready']) listeners['fc:consent-mode-ready'](); }
   return inserted;
 }
 
@@ -49,6 +55,9 @@ assert.equal(production[0].crossOrigin, 'anonymous');
 assert.equal(production[0].attributes['data-overlays'], undefined);
 assert.equal(production[1].src, '/assets/ad-safety.js');
 assert.equal(injectedScripts('friendlycalculator.in', { optIn: false }).length, 0, 'production pages stay opt-in');
+assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: false }).length, 0, 'publisher script remains blocked while CMP data is pending');
+assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: false, fireCmpReady: true }).length, 2, 'publisher script loads after the CMP readiness event');
+assert.equal(injectedScripts('friendlycalculator.in', { readyState: 'loading' }).length, 2, 'deferred CMP readiness is checked after DOMContentLoaded');
 assert.equal(injectedScripts('friendlycalculator.in', { main: false }).length, 0, 'missing main content fails closed');
 assert.equal(injectedScripts('friendlycalculator.in', { robots: 'noindex,follow' }).length, 0, 'noindex pages never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { words: 399 }).length, 0, 'pages below 400 main-content words never load ads');
