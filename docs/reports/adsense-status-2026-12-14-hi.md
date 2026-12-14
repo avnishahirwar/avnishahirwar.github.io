@@ -18,6 +18,9 @@ Repository-controlled AdSense safeguards का बड़ा हिस्सा 
 - 22 India-focused finance sub-tools में अलग formula, assumptions और scenario guidance जोड़ी गई। इनमें GST, salary, pay-commission scenarios, PPF, FD, SIP और loan EMI pages शामिल हैं। इन pages पर direct ads नहीं जोड़े गए।
 - AdSense eligibility और page-quality tests इस remediation से पहले 33/33 पास हुए। नए policy exclusion test के साथ यह batch दोबारा चलाया जाना है।
 - 28 canonical English calculator pages में runtime-verified worked examples का batch मौजूद है। Live samples में `data-worked-example-batch="2026-12-14"` marker मिला।
+- Shared publisher gate अब `window.__fcCmpLoaded === true` के बिना ads नहीं जोड़ता और loading को `DOMContentLoaded` के बाद चलाता है।
+- `assets/site-shell.js` से dynamic publisher-script loader हटा दिया गया है, इसलिए shell अब shared CMP-safe gate को bypass नहीं कर सकता।
+- CMP gate regression tests अब pre-CMP blocking, DOM readiness, canonical host, explicit opt-in, noindex और 400-word threshold को verify करते हैं।
 
 ## वर्तमान repository inventory
 
@@ -46,6 +49,7 @@ Direct loader का होना अपने-आप ad unit या approval �
 - EEA, UK और Switzerland के representative visits में consent, refusal और later consent-change flow live test करना बाकी है।
 - Published CMP के बाद ad requests और consent signals का browser-level verification करना बाकी है। Repository में CMP loader मौजूद है, पर account-side publication को code से complete नहीं माना गया है।
 - इन checks से पहले दूसरा AdSense review submit नहीं करना है।
+- `window.__fcCmpLoaded` repository-side loader initialization signal है; इसे Google-certified CMP publication, user consent या Policy Center resolution का प्रमाण नहीं माना जा सकता।
 
 ## इस report की सीमा
 
