@@ -39,7 +39,7 @@ let duplicateEntries = 0;
 
 for (const entry of additions) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
-      typeof entry.url !== 'string' || !(/^\\/calculators\\/|^\\/india-tools\\/).test(entry.url) ||
+      typeof entry.url !== 'string' || !(entry.url.startsWith('/calculators/') || entry.url.startsWith('/india-tools/')) ||
       !entry.url.endsWith('.html') || entry.url.includes('?') ||
       entry.url.includes('#') || entry.url.split('/').includes('..')) {
     throw new Error('Addition must have a valid calculator name and local /calculators/*.html URL');
