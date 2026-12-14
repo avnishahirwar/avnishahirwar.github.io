@@ -1,12 +1,47 @@
 {
-  "lastVerified": "2026-12-13",
-  "repo": {"rate": "6.00%", "effective": "5 December 2026", "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116", "sourceName": "RBI press release"},
+  "lastVerified": "2026-12-14",
+  "repo": {
+    "rate": "6.00%",
+    "effective": "5 December 2026",
+    "source": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116",
+    "sourceName": "RBI press release"
+  },
   "banks": [
-    {"name": "Bank of Baroda", "rate": "7.40% – 9.15% p.a. (floating, depends on loan size and CIBIL score)", "note": "Rate as shown on the bank's retail loan rates page (BRLLR effective 5 December 2026).", "source": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates"},
-    {"name": "Canara Bank", "rate": null, "note": "Processing fee stated on the bank's home loan page: 0.50% (minimum ₹1,500 and maximum ₹10,000, plus GST). The page also mentions a retail loan festival with 100% processing fee waiver from 1 October to 31 December 2026.", "source": "https://www.canarabank.bank.in/pages/housing-loan"},
-    {"name": "State Bank of India", "rate": null, "note": "Check the current rate on the bank's page.", "source": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current"},
-    {"name": "HDFC Bank", "rate": null, "note": "Check the current rate on the bank's page.", "source": "https://www.hdfc.bank.in/home-loan/interest-rates-and-charges"},
-    {"name": "ICICI Bank", "rate": null, "note": "Check the current rate on the bank's page.", "source": "https://www.icici.bank.in/personal-banking/loans/home-loan/home-loan-interest-rates"},
-    {"name": "Punjab National Bank", "rate": null, "note": "Check the current rate on the bank's page.", "source": "https://pnb.bank.in/housingloanforpublic.html"}
+    {
+      "name": "Bank of Baroda",
+      "rate": "7.40% – 9.15% p.a. (floating, depends on loan size and CIBIL score)",
+      "note": "Rate as shown on the bank's retail loan rates page (BRLLR effective 5 December 2026).",
+      "source": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates"
+    },
+    {
+      "name": "Canara Bank",
+      "rate": null,
+      "note": "Processing fee stated on the bank's home loan page: 0.50% (minimum ₹1,500 and maximum ₹10,000, plus GST). The page also mentions a retail loan festival with 100% processing fee waiver from 1 October to 31 December 2026.",
+      "source": "https://www.canarabank.bank.in/pages/housing-loan"
+    },
+    {
+      "name": "State Bank of India",
+      "rate": null,
+      "note": "Check the current rate on the bank's page.",
+      "source": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/home-loans-interest-rates-current"
+    },
+    {
+      "name": "HDFC Bank",
+      "rate": null,
+      "note": "Check the current rate on the bank's page.",
+      "source": "https://www.hdfc.bank.in/home-loan/interest-rates-and-charges"
+    },
+    {
+      "name": "ICICI Bank",
+      "rate": "9.25% – 10.40% p.a. (salaried), 9.25% – 10.55% p.a. (self-employed), by loan slab",
+      "note": "Standard rates stated on the bank's page as valid till 31 December 2026. Processing fee stated as 0.5% of the loan amount plus applicable taxes. The page also advertises a pre-approved digital rate starting at 8.50%, subject to bureau score.",
+      "source": "https://www.icici.bank.in/personal-banking/loans/home-loan/home-loan-interest-rates"
+    },
+    {
+      "name": "Punjab National Bank",
+      "rate": null,
+      "note": "Check the current rate on the bank's page.",
+      "source": "https://pnb.bank.in/housingloanforpublic.html"
+    }
   ]
 }
