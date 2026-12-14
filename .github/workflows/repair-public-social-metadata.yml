@@ -1,9 +1,8 @@
 name: Repair public social metadata on SEO PR branch
 
 on:
-  push:
-    branches:
-      - seo/repair-public-social-metadata-20261214
+  pull_request:
+    types: [opened, synchronize]
     paths:
       - .github/workflows/repair-public-social-metadata.yml
 
@@ -16,13 +15,13 @@ concurrency:
 
 jobs:
   repair:
-    if: github.ref == 'refs/heads/seo/repair-public-social-metadata-20261214'
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'seo/repair-public-social-metadata-20261214'
     runs-on: ubuntu-latest
     steps:
       - name: Check out the dedicated SEO repair branch
         uses: actions/checkout@v4
         with:
-          ref: seo/repair-public-social-metadata-20261214
+          ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 1
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -35,13 +34,15 @@ jobs:
       - name: Verify all eligible public pages
         run: node scripts/repair-public-social-metadata.cjs --check && node --test tests/public-seo-quality.test.cjs
       - name: Commit additive HTML metadata repairs to this branch
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- '*.html'
           if ! git diff --cached --quiet; then
             git commit -m "seo: repair missing public social metadata across pages"
-            git push origin HEAD:seo/repair-public-social-metadata-20261214
+            git push origin "HEAD:${TARGET_BRANCH}"
           else
             echo "No additional HTML metadata repairs were needed."
           fi
