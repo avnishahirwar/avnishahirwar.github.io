@@ -1,9 +1,6 @@
 name: adsense-quality-fix
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'scripts/quality-fix.js'
 permissions:
   contents: write
 jobs:
