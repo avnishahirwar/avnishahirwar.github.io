@@ -11,30 +11,45 @@
   if (document.documentElement.dataset.localePublication === 'fallback' ||
       document.documentElement.dataset.qualityPass === 'thin') return;
 
-  var selector = 'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]';
-  if (document.querySelector(selector)) return;
+  // The Google CMP must finish its consent-mode data callback before the
+  // publisher script is requested. A ready signal is not consent to ads;
+  // Google's consent signals and the visitor's choice still govern serving.
+  function loadAdsAfterCmp() {
+    if (window.__fcCmpLoaded !== true) return;
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
 
-  // Never show ads on noindex pages or on pages with too little original text.
-  var MIN_WORDS = 400;
-  function contentEligible() {
+    // Never show ads on noindex pages or on pages with too little original text.
     var robots = document.querySelector('meta[name="robots"]');
-    if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
+    if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return;
     var main = document.querySelector('main');
-    // Fail closed: missing main content is not evidence of a substantial page.
-    if (!main) return false;
-    var words = String(main.innerText || main.textContent || '').trim().split(/\s+/).filter(Boolean).length;
-    return words >= MIN_WORDS;
-  }
-  if (!contentEligible()) return;
+    if (!main) return;
+    var words = String(main.innerText || main.textContent || '').trim().split(/\\s+/).filter(Boolean).length;
+    if (words < 400) return;
 
-  var script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404';
-  script.crossOrigin = 'anonymous';
-  document.head.appendChild(script);
-  // No bottom overlay/anchor ads; ad-safety.js also keeps ads away from controls.
-  var safety = document.createElement('script');
-  safety.src = '/assets/ad-safety.js';
-  safety.defer = true;
-  document.head.appendChild(safety);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+
+    // No bottom overlay/anchor ads; ad-safety.js also keeps ads away from controls.
+    var safety = document.createElement('script');
+    safety.src = '/assets/ad-safety.js';
+    safety.defer = true;
+    document.head.appendChild(safety);
+  }
+
+  function afterDomReady() {
+    if (window.__fcCmpLoaded === true) {
+      loadAdsAfterCmp();
+    } else {
+      window.addEventListener('fc:consent-mode-ready', loadAdsAfterCmp, { once: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', afterDomReady, { once: true });
+  } else {
+    afterDomReady();
+  }
 })();

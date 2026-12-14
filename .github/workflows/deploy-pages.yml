@@ -67,6 +67,9 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Remove direct AdSense loaders and enforce CMP-ready gate
+        run: node scripts/adsense-ad-eligibility-pass.cjs _site
+
       - name: Prune noindex URLs from sitemap
         run: python3 .github/scripts/prune-sitemap-noindex.py _site
 

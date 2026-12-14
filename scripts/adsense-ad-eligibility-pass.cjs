@@ -6,11 +6,11 @@
  * words retain data-fc-enable-auto-ads="true". All other pages are set to
  * false so a future template change cannot accidentally load ads.
  *
- * Usage: node scripts/adsense-ad-eligibility-pass.cjs [--dry-run]
+ * Usage: node scripts/adsense-ad-eligibility-pass.cjs [site-root] [--dry-run]
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(process.argv.slice(2).find(a => !a.startsWith('--')) || path.join(__dirname, '..'));
 const DRY = process.argv.includes('--dry-run');
 const SKIP = new Set(['.git','node_modules','tests','docs','docs','admin','config','_data','avnish-ai']);
 const attrRe = /data-fc-enable-auto-ads\s*=\s*(["'])true\1/i;
@@ -29,11 +29,23 @@ function isIneligible(html) {
   if (/<html\b[^>]*data-quality-pass=["']thin["']/i.test(html)) return true;
   return visibleMainWords(html) < 400;
 }
+function refreshScriptVersion(html, filename) {
+  const pattern = new RegExp("((?:src|href)\\s*=\\s*[\"'][^\"']*\\/?assets\\/" + filename + "\\.js)(?:\\?[^\"']*)?([\"'])", 'gi');
+  return html.replace(pattern, '$1?v=20261214-cmp-ready-v1$2');
+}
 function applyAdEligibility(html) {
-  if (!isIneligible(html)) return html;
-  // The data attribute controls dynamic automatic ads, but older templates also
-  // contain a hard-coded loader. Remove both paths on ineligible pages.
-  return html.replace(attrRe, 'data-fc-enable-auto-ads="false"').replace(directAdScriptRe, '');
+  // The shared site shell is the only allowed AdSense loader. It waits for the
+  // Google CMP readiness callback and then checks canonical host, explicit
+  // opt-in, indexability and substantive main content before loading ads.
+  // Remove hard-coded loaders from every page so async HTML tags cannot race
+  // the CMP bootstrap and bypass that central gate.
+  const eligibleHtml = isIneligible(html)
+    ? html.replace(attrRe, 'data-fc-enable-auto-ads="false"')
+    : html;
+  const freshCmp = refreshScriptVersion(eligibleHtml, 'fc-cmp');
+  const freshShell = refreshScriptVersion(freshCmp, 'site-shell');
+  const freshGate = refreshScriptVersion(freshShell, 'adsense-domain-gate');
+  return freshGate.replace(directAdScriptRe, '');
 }
 function walk(dir, out=[]) {
   for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
