@@ -13,9 +13,9 @@ test('ad loaders never request bottom overlay or anchor ads', () => {
 });
 
 test('ad loaders load the ad-safety guard alongside the ad script', () => {
-  for (const file of ['assets/site-shell.js', 'assets/adsense-domain-gate.js']) {
-    assert.ok(read(file).includes('/assets/ad-safety.js'), file + ' must load ad-safety.js');
-  }
+  // site-shell.js no longer loads ads; adsense-domain-gate.js is the only ad loader.
+  assert.ok(read('assets/adsense-domain-gate.js').includes('/assets/ad-safety.js'), 'adsense-domain-gate.js must load ad-safety.js');
+  assert.ok(!/pagead2\.googlesyndication|adsbygoogle\.js/.test(read('assets/site-shell.js')), 'site-shell.js must not load ads directly');
 });
 
 test('ad-safety guard removes fixed ads and ads near controls', () => {
