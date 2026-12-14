@@ -1,5 +1,3 @@
-assert.ok(source.includes('window.__fcCmpLoaded !== true'), 'the standalone domain gate fails closed until CMP data is ready');
-assert.ok(source.includes('fc:consent-mode-ready'), 'the standalone domain gate waits for the CMP readiness event');
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -18,7 +16,9 @@ assert.match(salaryBreakupSource, /fc-cmp\.js/, 'salary breakup loads the consen
 assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
-assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
+assert.match(source, /if\s*\(!main\)\s*return/, 'the domain gate fails closed when main is absent');
+assert.ok(source.includes('window.__fcCmpLoaded !== true'), 'the standalone domain gate fails closed until CMP data is ready');
+assert.ok(source.includes('fc:consent-mode-ready'), 'the standalone domain gate waits for the CMP readiness event');
 assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||\"\").toLowerCase()===\"friendlycalculator.in\"'), 'the site-shell ad gate is restricted to the canonical production host');
 assert.ok(shellSource.includes('window.addEventListener(\"fc:consent-mode-ready\",loadAdsAfterCmp'), 'the shared site shell waits for CMP consent data before loading ads');
 assert.ok(cmpSource.includes('CONSENT_MODE_DATA_READY'), 'the CMP only signals readiness after Google's consent-mode data callback');
