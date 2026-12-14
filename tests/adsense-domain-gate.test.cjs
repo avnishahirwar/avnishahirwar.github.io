@@ -6,6 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
+const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const salaryBreakupSource = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'salary-breakup-calculator.html'), 'utf8');
 assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
@@ -17,6 +18,9 @@ assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not 
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
 assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||\"\").toLowerCase()===\"friendlycalculator.in\"'), 'the site-shell ad gate is restricted to the canonical production host');
+assert.ok(shellSource.includes('window.addEventListener(\"fc:consent-mode-ready\",loadAdsAfterCmp'), 'the shared site shell waits for CMP consent data before loading ads');
+assert.ok(cmpSource.includes('CONSENT_MODE_DATA_READY'), 'the CMP only signals readiness after Google's consent-mode data callback');
+assert.ok(cmpSource.includes('window.__fcCmpLoaded = false'), 'the CMP fails closed while Google consent data is pending');
 assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds===\"true\"'), 'the site-shell ad gate requires explicit page opt-in');
 assert.ok(shellSource.includes('if(isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate combines host, opt-in, and content checks');
 assert.ok(shellSource.includes('const main=document.querySelector(\"main\");return main?String(main.innerText||main.textContent||\"\").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
