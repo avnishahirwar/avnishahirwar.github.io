@@ -44,18 +44,21 @@ test('sitemap is valid XML-shaped content with unique canonical URLs', () => {
 
 test('AdSense source pages use explicit opt-in gates; bulk loader migration is pending approval', () => {
   const failures = [];
+  let legacyDirectLoaderPages = 0;
   for (const url of urls) {
     const file = localFile(url);
     if (!file || !fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, 'utf8');
     const optedIn = /data-fc-enable-auto-ads=["']true["']/i.test(html);
+    if (/<script\\b[^>]*src=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/i.test(html)) legacyDirectLoaderPages++;
     const gateCount = html.split('/assets/adsense-domain-gate.js').length - 1;
     if (gateCount > 1 || (optedIn && gateCount !== 1)) {
       failures.push(url + ' (explicit opt-in: ' + optedIn + ', gate count: ' + gateCount + ')');
     }
   }
   // Direct-loader migration across the full sitemap is intentionally held for owner approval.
-  // This test only verifies the currently opted-in templates and their consent-aware gates.
+  // This read-only count supports that approval decision; it does not fail the test.
+  console.log('Legacy direct-loader pages remaining in source (pending owner approval): ' + legacyDirectLoaderPages);
   assert.deepEqual(failures, [], 'only explicitly opted-in pages may have one domain-gated loader: ' + failures.join(', '));
 });
 
