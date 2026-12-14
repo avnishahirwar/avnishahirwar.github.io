@@ -105,16 +105,20 @@ test('Friendship Calculator validates names and explains its entertainment-only 
   const page = read('calculators/friendship-calculator.html');
   assert.ok(page.includes('id="friendOne"') && page.includes('id="friendTwo"'));
   assert.ok(page.includes('maxlength="40"'));
-  assert.ok(page.includes('not scientific'));
+  assert.ok(page.includes('not a scientific measurement'));
   assert.ok(page.includes('does not assess your relationship'));
   assert.ok(page.includes('aria-live="polite"'));
 });
 
-test('Friendship Calculator computes locally and does not submit or persist entered names', () => {
+test('Friendship Calculator computes a transparent weighted score locally without submitting or persisting names', () => {
   const page = read('calculators/friendship-calculator.html');
-  assert.ok(page.includes('function scoreFor(a,b)'));
-  assert.ok(page.includes('.sort().join'));
-  assert.ok(page.includes('scoreFor(a,b)'));
+  assert.ok(page.includes('function scoreFor(values)'));
+  assert.ok(page.includes("['trust','Trust',25]"));
+  assert.ok(page.includes("['communication','Communication',20]"));
+  assert.ok(page.includes("['support','Support',20]"));
+  assert.ok(page.includes("['time','Meaningful time',15]"));
+  assert.ok(page.includes("['fun','Shared experiences & repair',20]"));
+  assert.ok(page.includes('const score=scoreFor(values)'));
   assert.ok(!page.includes('fetch('));
   assert.ok(!page.includes('XMLHttpRequest'));
   assert.ok(!page.includes('localStorage'));
