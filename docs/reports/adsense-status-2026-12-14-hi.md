@@ -14,6 +14,7 @@ Repository-controlled AdSense safeguards का बड़ा हिस्सा 
 - Explicit automatic-ad opt-ins की repository inventory में संख्या 0 है।
 - Manual `<ins class="adsbygoogle">` units की inventory में संख्या 0 है।
 - इस batch से privacy, terms, cookies, disclaimer, editorial-policy और legal-compliance pages से direct AdSense loader हटाया गया। ऐसे दस्तावेज़ों पर calculator controls नहीं होते और वहाँ ads की जरूरत नहीं है।
+- 13 कम-content pages में अलग उपयोग, assumptions और interpretation guidance जोड़ी गई। इन pages से direct AdSense loader भी हटाया गया, ताकि content review पूरा होने तक ads न दिखें।
 - AdSense eligibility और page-quality tests इस remediation से पहले 33/33 पास हुए। नए policy exclusion test के साथ यह batch दोबारा चलाया जाना है।
 - 28 canonical English calculator pages में runtime-verified worked examples का batch मौजूद है। Live samples में `data-worked-example-batch="2026-12-14"` marker मिला।
 
@@ -21,7 +22,7 @@ Repository-controlled AdSense safeguards का बड़ा हिस्सा 
 
 14 दिसंबर 2026 की working tree inventory में:
 
-- direct `adsbygoogle.js` loaders: 1,178
+- direct `adsbygoogle.js` loaders: 1,165
 - manual `<ins class="adsbygoogle">` units: 0
 - `data-fc-enable-auto-ads="true"`: 0
 - policy/consent pages पर direct loaders: 0
@@ -30,7 +31,7 @@ Direct loader का होना अपने-आप ad unit या approval �
 
 ## Repository में अभी बाकी काम
 
-1. लगभग 240 candidate pages में से deferred pages के लिए अलग, वास्तविक worked example, method और useful explanation पूरा करना बाकी है। Invalid default state या missing visible result वाले pages पर generic boilerplate नहीं डालना है।
+1. लगभग 240 candidate pages में से 13 कम-content pages को इस batch में page-specific guidance मिली। बाकी deferred pages के लिए अलग, वास्तविक worked example, method और useful explanation पूरा करना बाकी है। Invalid default state या missing visible result वाले pages पर generic boilerplate नहीं डालना है।
 2. 50 readable original blog articles पूरे करना बाकी है। Existing 53 English blog pages में overlapping topics पहले consolidate/deepen करने हैं, ताकि duplicate intent न बने।
 3. Loan, tax, health, insurance, EMI और investment जैसी 10 प्रमुख categories के deep guides और internal-link review बाकी हैं।
 4. सभी low-value, duplicate और historical pages की content-quality review बाकी है। Word count अकेला Google quality score नहीं है।
