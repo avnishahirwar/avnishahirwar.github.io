@@ -39,7 +39,7 @@ let duplicateEntries = 0;
 
 for (const entry of additions) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim() ||
-      typeof entry.url !== 'string' || !entry.url.startsWith('/calculators/') ||
+      typeof entry.url !== 'string' || !(/^\\/calculators\\/|^\\/india-tools\\/).test(entry.url) ||
       !entry.url.endsWith('.html') || entry.url.includes('?') ||
       entry.url.includes('#') || entry.url.split('/').includes('..')) {
     throw new Error('Addition must have a valid calculator name and local /calculators/*.html URL');
@@ -52,9 +52,10 @@ for (const entry of additions) {
     continue;
   }
 
+  const allowedRoot = entry.url.startsWith('/calculators/') ? 'calculators' : 'india-tools';
   const page = path.resolve(ROOT, entry.url.slice(1));
-  const calculatorRoot = path.join(ROOT, 'calculators') + path.sep;
-  if (!page.startsWith(calculatorRoot) || !fs.existsSync(page) || !fs.statSync(page).isFile()) {
+  const allowedDirectory = path.join(ROOT, allowedRoot) + path.sep;
+  if (!page.startsWith(allowedDirectory) || !fs.existsSync(page) || !fs.statSync(page).isFile()) {
     missingPages.push(entry.url);
     continue;
   }
