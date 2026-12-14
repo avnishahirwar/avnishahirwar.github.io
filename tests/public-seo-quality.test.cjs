@@ -41,3 +41,17 @@ test('source code license is MIT and does not claim editorial content or brand a
   assert.match(readme, /CC BY 4\.0/i);
   assert.match(readme, /Logos, trademarks, brand illustrations, third-party assets/i);
 });
+
+
+test('broken Loan Interest calculator pages are noindexed and excluded from canonical sitemaps', () => {
+  const english = fs.readFileSync(path.join(ROOT, 'calculators', 'loan-interest-calculator.html'), 'utf8');
+  const hindi = fs.readFileSync(path.join(ROOT, 'hi', 'calculators', 'loan-interest-calculator.html'), 'utf8');
+  assert.match(english, /<meta name="robots" content="noindex,follow">/i);
+  assert.match(hindi, /<meta name="robots" content="noindex,follow">/i);
+  for (const file of ['sitemap.xml', 'sitemap-en.xml']) {
+    const xml = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.doesNotMatch(xml, /https:\/\/friendlycalculator\.in\/calculators\/loan-interest-calculator\.html/);
+  }
+  const hindiSitemap = fs.readFileSync(path.join(ROOT, 'sitemap-hi.xml'), 'utf8');
+  assert.doesNotMatch(hindiSitemap, /https:\/\/friendlycalculator\.in\/hi\/calculators\/loan-interest-calculator\.html/);
+});
