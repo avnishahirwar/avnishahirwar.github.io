@@ -7,20 +7,25 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
-assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
+assert.ok(source.includes("String(window.location.hostname || '').toLowerCase() !== 'friendlycalculator.in'"), 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
+assert.ok(source.includes('window.__fcCmpLoaded !== true'), 'ads fail closed until CMP consent defaults have executed');
+assert.ok(source.includes('DOMContentLoaded'), 'ads wait until deferred head scripts have completed');
 assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
 assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||\"\").toLowerCase()===\"friendlycalculator.in\"'), 'the site-shell ad gate is restricted to the canonical production host');
 assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds===\"true\"'), 'the site-shell ad gate requires explicit page opt-in');
-assert.ok(shellSource.includes('if(isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate combines host, opt-in, and content checks');
+assert.ok(shellSource.includes('if(window.__fcCmpLoaded===true&&isProductionAdHost&&adsOptedIn&&(()=>{'), 'the site-shell ad gate also requires completed CMP consent defaults');
 assert.ok(shellSource.includes('const main=document.querySelector(\"main\");return main?String(main.innerText||main.textContent||\"\").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
 
-function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow' } = {}) {
+function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow', cmpLoaded = true, readyState = 'complete' } = {}) {
   const inserted = [];
   const content = Array.from({ length: words }, (_, i) => 'word' + i).join(' ');
+  let domReady;
+    readyState,
+    addEventListener: (name, callback) => { if (name === 'DOMContentLoaded') domReady = callback; },
   const document = {
     documentElement: { dataset: optIn ? { fcEnableAutoAds: 'true' } : {} },
     querySelector: selector => {
@@ -31,8 +36,8 @@ function injectedScripts(hostname, { optIn = true, main = true, words = 400, rob
     createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
     head: { appendChild: script => inserted.push(script) }
   };
-  vm.runInNewContext(source, { window: { location: { hostname } }, document });
-  return inserted;
+  vm.runInNewContext(source, { window: { location: { hostname }, __fcCmpLoaded: cmpLoaded }, document });
+  if (readyState !== 'complete' && domReady) domReady();
 }
 
 const production = injectedScripts('friendlycalculator.in');
@@ -42,6 +47,9 @@ assert.equal(production[0].crossOrigin, 'anonymous');
 assert.equal(production[0].attributes['data-overlays'], undefined);
 assert.equal(production[1].src, '/assets/ad-safety.js');
 assert.equal(injectedScripts('friendlycalculator.in', { optIn: false }).length, 0, 'production pages stay opt-in');
+assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: false }).length, 0, 'missing CMP consent defaults fail closed');
+assert.equal(injectedScripts('friendlycalculator.in', { readyState: 'loading' }).length, 2, 'deferred CMP defaults are checked after DOMContentLoaded');
+assert.equal(injectedScripts('friendlycalculator.in', { readyState: 'interactive' }).length, 2, 'late-loaded gate runs when DOMContentLoaded has already fired');
 assert.equal(injectedScripts('friendlycalculator.in', { main: false }).length, 0, 'missing main content fails closed');
 assert.equal(injectedScripts('friendlycalculator.in', { robots: 'noindex,follow' }).length, 0, 'noindex pages never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { words: 399 }).length, 0, 'pages below 400 main-content words never load ads');
