@@ -6,9 +6,7 @@ Disallow: /calculator/admin.html
 Disallow: /tests/
 Disallow: /avnish-ai/
 
-# AdSense quality: bulk template calculator pages are out of search (Dec 2026)
-Disallow: /calculators/
-Disallow: /*/calculators/
+# Calculator pages remain crawlable so Google can process page-level noindex directives.
 
 User-agent: Googlebot-News
 Allow: /
