@@ -30,7 +30,7 @@ function isIneligible(html) {
   return visibleMainWords(html) < 400;
 }
 function refreshScriptVersion(html, filename) {
-  const pattern = new RegExp('((?:src|href)\\s*=\\s*["\\'][^"\\']*\\/?assets\\/' + filename + '\\.js)(?:\\?[^"\\']*)?(["\\'])', 'gi');
+  const pattern = new RegExp(\`((?:src|href)\\s*=\\s*["'][^"']*\\/?assets\\/\${filename}\\.js)(?:\\?[^"']*)?(["'])\`, 'gi');
   return html.replace(pattern, '$1?v=20261214-cmp-ready-v1$2');
 }
 function applyAdEligibility(html) {
