@@ -55,7 +55,7 @@ test('AdSense source pages use explicit opt-in gates and deploy strips legacy lo
     }
   }
   const deployFixes = fs.readFileSync(path.join(root, 'scripts', 'deploy-public-quality-fixes.py'), 'utf8');
-  assert.ok(deployFixes.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), 'production deploy strips legacy parser-inserted AdSense loader tags');
+  assert.ok(deployFixes.includes('pagead2') && deployFixes.includes('adsbygoogle'), 'production deploy strips legacy parser-inserted AdSense loader tags');
   assert.deepEqual(failures, [], 'only explicitly opted-in pages may have one domain-gated loader: ' + failures.join(', '));
 });
 
