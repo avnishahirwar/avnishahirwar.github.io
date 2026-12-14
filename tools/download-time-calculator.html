@@ -83,5 +83,6 @@ var sec=MB/MBps,h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=Math.round(s
 document.getElementById("res").innerHTML='<span class="big">'+(h?h+" घं ":m?m+" मि ":ss+" से ")+ (h?m+" मि "+ss+" से":(!h&&!m?ss+" सेकंड":""))+'</span>'
 +'<table><tr><td>कुल सेकंड</td><td>'+sec.toFixed(0)+'</td></tr></table>'
 +'<p class="note">रियल वर्ल्ड में स्पीड 10-20% कम मिलती है — थोड़ा अधिक समय लग सकता है।</p>';}</script>
-<script src="/assets/site-search.js?v=1" defer></script></body>
+<script src="/assets/site-search.js?v=1" defer></script><script src="/assets/site-shell.js" defer></script>
+</body>
 </html>
