@@ -74,5 +74,15 @@ class PublicQualityFixTests(unittest.TestCase):
         self.assertIn('value="ar"', english_home)
 
 
+    def test_updated_cmp_and_shell_versions_are_cache_busted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            page = root/'index.html'
+            page.write_text('<head><script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></head>', encoding='utf-8')
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+            html = page.read_text(encoding='utf-8')
+            self.assertIn('/assets/fc-cmp.js?v=20261214-cmp-ready-v2', html)
+            self.assertIn('/assets/site-shell.js?v=20261214-cmp-ready-v2', html)
+
 if __name__ == '__main__':
     unittest.main()

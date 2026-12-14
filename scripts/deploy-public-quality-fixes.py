@@ -30,6 +30,10 @@ for dirpath, _, filenames in os.walk(root):
             continue
         out = html
 
+        # Cache-bust the updated CMP and shared shell in the staged site.
+        out = re.sub(r"""(/assets/fc-cmp\.js)(?:\?v=[^"'>\s]+)?""", r"\1?v=20261214-cmp-ready-v2", out, flags=re.I)
+        out = re.sub(r"""(/assets/site-shell\.js)(?:\?v=[^"'>\s]+)?""", r"\1?v=20261214-cmp-ready-v2", out, flags=re.I)
+
         # Keep all public privacy links on one canonical policy route.
         out = out.replace('href="/privacy-policy.html"', 'href="/calculator/privacy.html"')
         out = out.replace('href="https://friendlycalculator.in/privacy-policy.html"', 'href="https://friendlycalculator.in/calculator/privacy.html"')
