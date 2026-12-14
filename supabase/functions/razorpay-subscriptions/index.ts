@@ -23,11 +23,11 @@ async function provision(dbx:any, sub:any, status:string){const {data:row,error}
  const patch={status,current_start:start,current_end:end,charge_at:sub.charge_at?new Date(sub.charge_at*1000).toISOString():null,ended_at:sub.ended_at?new Date(sub.ended_at*1000).toISOString():null,cancel_at_cycle_end:Boolean(sub.has_scheduled_changes),updated_at:new Date().toISOString()};
  const {error:updateError}=await dbx.from("user_subscriptions").update(patch).eq("id",row.id);if(updateError)throw updateError;
  const {data:plan,error:planError}=await dbx.from("subscription_plans").select("features,api_credits_per_cycle").eq("code",row.plan_code).single();if(planError)throw planError;
- const enabled=["active","authenticated"].includes(status);
+ const enabled=status==="active";
  const features=plan.features||{};
  const entitlements=Object.entries(features).map(([feature_code,value])=>({user_id:row.user_id,feature_code,enabled:enabled&&Boolean(value),quota:feature_code==="api_access"&&enabled?Number(plan.api_credits_per_cycle||0):null,valid_until:end,source_subscription_id:row.id,updated_at:new Date().toISOString()}));
  if(entitlements.length){const {error:e}=await dbx.from("feature_entitlements").upsert(entitlements,{onConflict:"user_id,feature_code"});if(e)throw e}
- if(features.api_access){const {error:e}=await dbx.from("api_customer_access").upsert({user_id:row.user_id,plan_code:enabled?row.plan_code:"free",enabled:enabled,monthly_quota:enabled?Number(plan.api_credits_per_cycle||0):0,valid_until:end,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(e)throw e}
+ const {error:apiError}=await dbx.from("api_customer_access").upsert({user_id:row.user_id,plan_code:enabled&&features.api_access?row.plan_code:"free",enabled:enabled&&Boolean(features.api_access),monthly_quota:enabled&&features.api_access?Number(plan.api_credits_per_cycle||0):0,valid_until:end,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(apiError)throw apiError
 }
 async function handleWebhook(req:Request,raw:string){const secret=Deno.env.get("RAZORPAY_WEBHOOK_SECRET")||"",sig=req.headers.get("x-razorpay-signature")||"",eventId=req.headers.get("x-razorpay-event-id")||"";if(!secret||!sig||!eventId)return json(req,{error:"Webhook authentication unavailable"},401);if(!safeEqual(await hmac(secret,raw),sig))return json(req,{error:"Invalid webhook signature"},401);
  const event=JSON.parse(raw),dbx=db(),type=clean(event.event,100);
@@ -54,6 +54,7 @@ Deno.serve(async(req:Request)=>{
   const body=JSON.parse(raw),action=clean(body.action,40),dbx=db(),user=await userFrom(req);
   if(!user)return json(req,{error:"Sign in is required"},401);
   const {data:profile,error:profileError}=await dbx.auth.admin.getUserById(user.id);if(profileError||!profile?.user)return json(req,{error:"Account could not be verified"},401);
+  if(action==="list-plans"){const {data,error}=await dbx.from("subscription_plans").select("code,name,billing_interval,amount_paise,currency,features").eq("active",true).in("billing_interval",["monthly","yearly"]).gt("amount_paise",0).order("amount_paise");if(error)throw error;return json(req,{ok:true,plans:data||[]});}
   if(action==="create-subscription"){
    const code=clean(body.plan_code,50);const {data:plan,error}=await dbx.from("subscription_plans").select("code,name,billing_interval,amount_paise,currency,features,active").eq("code",code).eq("active",true).maybeSingle();if(error)throw error;
    if(!plan||!["monthly","yearly"].includes(plan.billing_interval)||Number(plan.amount_paise)<=0)return json(req,{error:"This paid plan is unavailable"},404);
@@ -75,6 +76,7 @@ Deno.serve(async(req:Request)=>{
    const {error:txError}=await dbx.from("payment_transactions").upsert({user_id:user.id,subscription_id:row.id,razorpay_payment_id:paymentId,amount_paise:Number(payment.amount||0),currency:payment.currency||"INR",status:payment.status,method:payment.method||null,captured_at:payment.captured_at?new Date(payment.captured_at*1000).toISOString():null,metadata:{source:"checkout_verification"}},{onConflict:"razorpay_payment_id"});if(txError)throw txError;
    return json(req,{ok:true,verified:true,status:sub.status,message:"Payment verified with Razorpay. Entitlements are synchronized."});
   }
+  if(action==="cancel-subscription"){const id=clean(body.subscription_id,80);if(!/^sub_[A-Za-z0-9]+$/.test(id))return json(req,{error:"Invalid subscription ID"},400);const {data:row,error}=await dbx.from("user_subscriptions").select("id,status").eq("razorpay_subscription_id",id).eq("user_id",user.id).maybeSingle();if(error)throw error;if(!row)return json(req,{error:"Subscription not found"},404);if(["cancelled","completed","expired"].includes(row.status))return json(req,{ok:true,status:row.status});const result=await api("/subscriptions/"+encodeURIComponent(id)+"/cancel",{method:"POST",body:JSON.stringify({cancel_at_cycle_end:1})});await dbx.from("user_subscriptions").update({cancel_at_cycle_end:true,updated_at:new Date().toISOString()}).eq("id",row.id);return json(req,{ok:true,status:result.status||"pending",cancel_at_cycle_end:true});}
   if(action==="my-subscriptions"){
    const {data,error}=await dbx.from("user_subscriptions").select("id,plan_code,status,current_start,current_end,charge_at,cancel_at_cycle_end,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20);if(error)throw error;return json(req,{ok:true,subscriptions:data||[]});
   }
