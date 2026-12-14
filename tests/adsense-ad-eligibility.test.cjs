@@ -24,7 +24,7 @@ test('ignores non-visible script and template text', () => {
   assert.ok(visibleMainWords(html) < 400);
 });
 
-test('removes hard-coded ad loaders and automatic-ad opt-in from ineligible pages', () => {
+test('removes hard-coded ad loaders from all pages and automatic-ad opt-in from ineligible pages', () => {
   const loader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-test" crossorigin="anonymous"></script>';
   const noindex = '<html data-fc-enable-auto-ads="true"><head><meta name="robots" content="noindex,follow">' + loader + '</head><body>' + substantive + '</body></html>';
   const result = applyAdEligibility(noindex);
@@ -42,8 +42,8 @@ test('removes automatic-ad opt-in from fallback and thin-review pages', () => {
   }
 });
 
-test('retains the ad loader on substantive indexable pages', () => {
+test('removes direct loaders from substantive pages while preserving the shared opt-in gate', () => {
   const loader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-test" crossorigin="anonymous"></script>';
   const indexable = '<html data-fc-enable-auto-ads="true"><head><meta name="robots" content="index,follow">' + loader + '</head><body>' + substantive + '</body></html>';
-  assert.equal(applyAdEligibility(indexable), indexable);
+  const result = applyAdEligibility(indexable);\n  assert.doesNotMatch(result, /adsbygoogle\\.js/);\n  assert.match(result, /data-fc-enable-auto-ads=\"true\"/, 'eligible pages retain explicit opt-in for the shared CMP-ready loader');
 });
