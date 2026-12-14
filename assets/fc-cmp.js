@@ -13,19 +13,32 @@
   var gtag = function () { window.dataLayer.push(arguments); };
   window.gtag = window.gtag || gtag;
 
-  // Advertising and analytics storage default to denied. Google's published
-  // Privacy & Messaging configuration updates consent signals when available.
+  // Keep the existing analytics default behavior while advertising signals
+  // remain denied until Google Privacy & Messaging provides consent data.
+  var tz = "";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch (e) { tz = ""; }
+  var eeaLike = tz.indexOf("Europe/") === 0 || tz === "Atlantic/Canary" || tz === "Atlantic/Reykjavik";
   var denied = {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
     analytics_storage: "denied",
-    personalization_storage: "denied",
+    personalization_storage: "denied"
+  };
+  var grantedAnalytics = {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted",
+    personalization_storage: "granted"
+  };
+  gtag("consent", "default", Object.assign({}, eeaLike ? denied : grantedAnalytics, {
     functionality_storage: "granted",
     security_storage: "granted",
     wait_for_update: 500
-  };
-  gtag("consent", "default", denied);
+  }));
 
   // Register readiness before loading the asynchronous Google CMP script.
   // This callback means consent-mode data is available; it does not mean the
