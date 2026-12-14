@@ -1,42 +1,204 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Estimate an India salary breakup from annual CTC with editable assumptions for basic pay, HRA, employer and employee PF, gratuity and deductions.">
-<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://friendlycalculator.in/calculators/salary-breakup-calculator.html">
-<link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Salary Breakup Calculator India | Friendly Calculator"><meta property="og:description" content="Estimate monthly salary components from annual CTC using editable payroll assumptions."><meta property="og:url" content="https://friendlycalculator.in/calculators/salary-breakup-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Salary Breakup Calculator India"><meta name="twitter:description" content="Estimate monthly salary components from annual CTC using editable payroll assumptions."><meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
-<title>Salary Breakup Calculator India: CTC to Monthly In-Hand | Friendly Calculator</title>
+<html lang="en">
+<head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
+<meta name="google-adsense-account" content="ca-pub-7201974268016404">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salary Breakup Calculator India – In-Hand Salary &amp; CTC | Friendly Calculator</title>
+<meta name="description" content="Calculate monthly salary breakup in India: basic pay, HRA, allowances, PF, gratuity, deductions, take-home salary and annual CTC with this free calculator.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/calculators/salary-breakup-calculator.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="Salary Breakup Calculator India – In-Hand Salary &amp; CTC">
+<meta property="og:description" content="Calculate monthly salary breakup in India: basic pay, HRA, allowances, PF, gratuity, deductions, take-home salary and annual CTC with this free calculator.">
+<meta property="og:url" content="https://friendlycalculator.in/calculators/salary-breakup-calculator.html">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Salary Breakup Calculator India – In-Hand Salary &amp; CTC">
+<meta name="twitter:description" content="Calculate monthly gross salary, employee deductions, estimated in-hand pay and annual CTC from your salary components.">
+<meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
 <style>
-:root{--ink:#172638;--muted:#607080;--line:#dfe5eb;--navy:#101c2c;--gold:#d8bd82;--paper:#f5f7f9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}.wrap{width:min(980px,92%);margin:auto}.hero{padding:34px 0 12px}.eyebrow{color:#92733d;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:.4rem 0}.muted,.small{color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.fields,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field span{display:block;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid #bdc8d2;border-radius:8px;font:inherit}.result-row{background:#edf3f7;padding:12px;border-radius:8px}.result-row span{display:block;color:var(--muted);font-size:.9rem}.result-row strong{font-size:1.15rem;overflow-wrap:anywhere}button{border:0;background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font:inherit;font-weight:750;cursor:pointer}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}.formula,.note{padding:14px;border-radius:9px;background:#edf3f7;overflow-wrap:anywhere}.note{border-left:4px solid var(--gold);background:#fff8e9}.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0}.faq summary{font-weight:750;cursor:pointer}@media(max-width:620px){.fields,.results{grid-template-columns:1fr}.panel{padding:16px}}
+:root{--ink:#172638;--muted:#607080;--line:#dfe5eb;--navy:#101c2c;--gold:#d8bd82;--paper:#f5f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+.wrap{width:min(980px,92%);margin:auto}.hero{padding:34px 0 12px}.eyebrow{color:#92733d;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:.4rem 0}.muted,.small{color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-weight:700;margin-bottom:5px}
+.field input{width:100%;padding:11px 12px;border:1px solid #bdc8d2;border-radius:7px;font:inherit}
+button{border:0;background:var(--navy);color:#fff;padding:12px 18px;border-radius:7px;font:inherit;font-weight:750;cursor:pointer}
+button:hover{background:#20364e}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.result-row{background:#edf3f7;padding:12px;border-radius:8px}
+.result-row span{display:block;color:var(--muted);font-size:.9rem}.result-row strong{font-size:1.15rem;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.9rem}
+@media(max-width:620px){.fields,.results{grid-template-columns:1fr}.panel{padding:16px}table{font-size:.9rem}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Salary Breakup Calculator India","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/salary-breakup-calculator.html","description":"Illustrative CTC breakup with editable payroll assumptions.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Friendly Calculator","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},{"@type":"ListItem","position":3,"name":"Salary Breakup Calculator","item":"https://friendlycalculator.in/calculators/salary-breakup-calculator.html"}]}</script>
-<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script></head>
-<body><main class="wrap">
-<section class="hero"><p class="eyebrow">India · Salary & Payroll</p><h1>Salary Breakup Calculator</h1><p class="muted">Convert annual CTC into an illustrative monthly salary structure. Adjust each assumption to match your offer letter or payroll policy; there is no single salary structure that applies to every employer.</p></section>
-<section class="panel"><h2>Enter CTC and salary assumptions</h2><div class="fields">
-<label class="field"><span>Annual CTC (₹)</span><input id="ctc" type="number" min="0" step="1000" value="1200000"></label>
-<label class="field"><span>Basic pay (% of monthly gross)</span><input id="basicRate" type="number" min="1" max="100" step=".5" value="40"></label>
-<label class="field"><span>HRA (% of basic pay)</span><input id="hraRate" type="number" min="0" max="300" step="1" value="50"></label>
-<label class="field"><span>Employer PF (% of basic pay)</span><input id="employerPfRate" type="number" min="0" max="100" step=".1" value="12"></label>
-<label class="field"><span>Employee PF (% of basic pay)</span><input id="employeePfRate" type="number" min="0" max="100" step=".1" value="12"></label>
-<label class="field"><span>Gratuity provision per month (₹)</span><input id="gratuity" type="number" min="0" step="100" value="0"></label>
-<label class="field"><span>Professional tax per month (₹)</span><input id="professionalTax" type="number" min="0" step="10" value="200"></label>
-<label class="field"><span>Other monthly deductions (₹)</span><input id="otherDeductions" type="number" min="0" step="50" value="0"></label>
-</div><p class="small">Rates and amounts are editable assumptions. PF wage definitions, contribution ceilings, exemptions, professional tax and employer policies can vary. Confirm actual values from payroll or official guidance.</p><button type="button" id="calculate">Calculate salary breakup</button><p id="validation" role="status" aria-live="polite" class="small"></p></section>
-<section class="panel"><h2>Estimated monthly breakup</h2><div class="results"><div class="result-row"><span>Monthly gross salary</span><strong id="gross">—</strong></div><div class="result-row"><span>Estimated in-hand before income tax</span><strong id="takehome">—</strong></div><div class="result-row"><span>Annual CTC entered</span><strong id="annualCtc">—</strong></div><div class="result-row"><span>Employer PF and gratuity / month</span><strong id="employerCost">—</strong></div></div><div class="table-wrap"><table><thead><tr><th>Salary component</th><th>Monthly estimate</th><th>Annual estimate</th></tr></thead><tbody id="breakupRows"><tr><td colspan="3">Enter values and calculate to see the breakup.</td></tr></tbody></table></div></section>
-<section class="panel"><h2>Formula and method</h2><p class="formula"><strong>Monthly gross</strong> = (Annual CTC ÷ 12 − monthly gratuity provision) ÷ (1 + employer PF rate × basic-pay share)</p><p class="formula"><strong>Basic</strong> = Monthly gross × basic percentage. <strong>HRA</strong> = Basic × HRA percentage. <strong>Special allowance</strong> = Gross − Basic − HRA.</p><p class="formula"><strong>Estimated in-hand before income tax</strong> = Gross − employee PF − professional tax − other deductions.</p><p>Employer PF and gratuity are treated as employer-side CTC components. The tool does not determine statutory eligibility or whether a particular component must be included in wages.</p></section>
-<section class="panel"><h2>Worked example</h2><p>For ₹12,00,000 annual CTC, basic pay at 40% of gross, HRA at 50% of basic and employer PF at 12% of basic, the calculator first allocates the employer PF component from CTC. It then splits gross pay into basic, HRA and residual special allowance, and lists employee deductions separately. Your actual salary structure may differ.</p><p class="note">This illustrates the calculation sequence; it is not a recommended structure or a statement of statutory payroll rules.</p></section>
-<section class="panel"><h2>Assumptions and limitations</h2><ul><li>This is an arithmetic estimate based on visitor-entered values, not an interpretation of an employment contract or employer payroll policy.</li><li>Income tax, tax-regime benefits, HRA exemption, bonus taxation, insurance benefits and statutory eligibility are not calculated.</li><li>PF rates, wage ceilings, contribution bases and exemptions depend on applicable rules and individual circumstances. Enter the rates confirmed by your employer.</li><li>Gratuity is an editable CTC provision. Actual eligibility and calculation depend on applicable law and employment conditions.</li><li>Professional tax varies by state and may not apply in every case.</li></ul><p>Check current guidance from <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer">EPFO</a>, the <a href="https://labour.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Labour & Employment</a> and the <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">Income Tax Department</a>.</p></section>
-<section class="panel faq"><h2>Frequently asked questions</h2><details><summary>What is the difference between CTC and in-hand salary?</summary><p>CTC can include employer-side contributions and benefits in addition to gross cash salary. In-hand pay is what remains after applicable employee deductions and withholding. This estimate excludes income tax.</p></details><details><summary>Does this calculator calculate income tax?</summary><p>No. It excludes income tax, tax-regime calculations and HRA exemption. Use a separate tax calculator and verify current official rules.</p></details><details><summary>Are PF percentages fixed?</summary><p>No. The correct contribution base, rate, wage ceiling and eligibility depend on applicable rules and employment circumstances. The fields are editable assumptions.</p></details><details><summary>Does the page save my salary information?</summary><p>No. The calculation runs in your browser. This page does not send entered salary values to a calculator server.</p></details></section>
-<section class="panel"><h2>Related calculators</h2><p><a href="/calculators/salary-calculator.html">Salary Calculator</a> · <a href="/calculators/salary-slip-calculator.html">Salary Slip Calculator</a> · <a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a> · <a href="/calculator/methodology.html">Calculation methodology</a></p></section>
-</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Salary Breakup Calculator India","url":"https://friendlycalculator.in/calculators/salary-breakup-calculator.html","description":"Free calculator to estimate monthly gross salary, employee deductions, take-home pay and annual CTC in India.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}},{"@type":"WebPage","name":"Salary Breakup Calculator India","url":"https://friendlycalculator.in/calculators/salary-breakup-calculator.html","inLanguage":"en-IN","dateModified":"2026-11-30","isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"All Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},{"@type":"ListItem","position":3,"name":"Salary Breakup Calculator","item":"https://friendlycalculator.in/calculators/salary-breakup-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is salary breakup the same as CTC?","acceptedAnswer":{"@type":"Answer","text":"No. Salary breakup lists individual earning and deduction components. CTC can also include employer-side PF, gratuity, insurance and other benefits that are not paid as monthly cash."}},{"@type":"Question","name":"Does HRA automatically become tax-free?","acceptedAnswer":{"@type":"Answer","text":"No. HRA tax treatment depends on the applicable tax regime, eligible salary, rent, location and current rules. This calculator includes HRA as an earnings component but does not calculate its tax exemption."}},{"@type":"Question","name":"Does this calculator calculate income tax?","acceptedAnswer":{"@type":"Answer","text":"No. Enter an estimated monthly TDS amount from your payroll or a separate tax estimate. The tool does not determine your final tax liability."}},{"@type":"Question","name":"Are PF and gratuity rates mandatory for everyone?","acceptedAnswer":{"@type":"Answer","text":"No. Eligibility, wage definitions, caps, employer policy and applicable rules can affect the amounts. The percentages are editable assumptions, not a determination of statutory liability."}},{"@type":"Question","name":"What is the difference between gross salary and in-hand salary?","acceptedAnswer":{"@type":"Answer","text":"Gross salary is the total of the salary earnings entered before employee deductions. In-hand or take-home salary is the estimated amount remaining after employee PF, professional tax, TDS and other entered deductions."}},{"@type":"Question","name":"Does employer PF reduce my monthly take-home salary?","acceptedAnswer":{"@type":"Answer","text":"This calculator treats employer PF as an employer-side CTC component. Employee PF is counted separately as a deduction from gross earnings; employer PF is not deducted from take-home a second time."}},{"@type":"Question","name":"How do I estimate annual CTC from monthly salary components?","acceptedAnswer":{"@type":"Answer","text":"Add monthly gross earnings, employer PF, gratuity provision and employer benefits to estimate monthly CTC, then multiply the result by 12. Actual employer CTC definitions can vary."}}]}]}</script>
+
+<meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools"><meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#101c2c">
+<link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/salary-breakup-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/calculators/salary-breakup-calculator.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+ <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script><link rel="stylesheet" href="/assets/site-search.css?v=1"><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/salary-breakup-calculator.html">
+
+
+
+
+
+
+
+</head>
+<body>
+<header class="fc-global-header"><div class="fc-global-nav"><a class="fc-global-brand" href="/" aria-label="Friendly Calculator home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo" decoding="async"> <span>FRIENDLY <b>CALCULATOR</b></span></a><nav id="fc-primary-navigation" class="fc-global-links" aria-label="Choose website language"><a href="/">Home</a><a href="/calculator/business-calculators.html">Business Tools</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/tax-calculators.html">Tax</a><a href="/calculator/everyday-calculators.html">Everyday</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/blog/">Blog</a><a href="/calculator/dashboard.html" class="fc-login-link">Login</a><label class="fc-language-control"><span class="fc-language-label">Language</span><select id="fc-language-select" aria-label="Choose website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option></select></label><div class="fc-site-search" id="fc-site-search" role="search"><svg class="fc-ss-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><label for="fc-site-search-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the whole website</label><input id="fc-site-search-input" type="search" autocomplete="off" placeholder="Search site… (EMI, GST, blog)" aria-describedby="fc-site-search-status" aria-controls="fc-site-search-results"><ul id="fc-site-search-results" hidden></ul><span id="fc-site-search-status" role="status" aria-live="polite"></span></div></nav></div></header>
+<main class="wrap" data-calc="salary-breakup-calculator">
+<p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Salary Breakup Calculator</p>
+<header class="hero"><div class="eyebrow">Free online calculator · India</div><h1>Salary Breakup Calculator</h1><p class="muted">Build a component-wise monthly salary estimate. See gross earnings, employee deductions, employer contributions, estimated take-home pay and annual CTC in one place.</p></header>
+<section class="panel"><h2>Enter monthly salary components</h2>
+<form id="salaryForm">
+<div class="fields">
+<div class="field"><label for="basic">Basic salary (₹ / month)</label><input id="basic" type="number" min="0" step="0.01" value="30000" required></div>
+<div class="field"><label for="hra">House Rent Allowance — HRA (₹ / month)</label><input id="hra" type="number" min="0" step="0.01" value="12000"></div>
+<div class="field"><label for="special">Special allowance (₹ / month)</label><input id="special" type="number" min="0" step="0.01" value="8000"></div>
+<div class="field"><label for="other">Other fixed allowances (₹ / month)</label><input id="other" type="number" min="0" step="0.01" value="2000"></div>
+<div class="field"><label for="variable">Monthly equivalent of variable pay / bonus (₹)</label><input id="variable" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="employeePf">Employee PF (% of basic)</label><input id="employeePf" type="number" min="0" max="100" step="0.01" value="12"></div>
+<div class="field"><label for="employerPf">Employer PF (% of basic)</label><input id="employerPf" type="number" min="0" max="100" step="0.01" value="12"></div>
+<div class="field"><label for="gratuity">Gratuity provision (% of basic)</label><input id="gratuity" type="number" min="0" max="100" step="0.01" value="4.81"></div>
+<div class="field"><label for="insurance">Employer insurance / benefits (₹ / month)</label><input id="insurance" type="number" min="0" step="0.01" value="500"></div>
+<div class="field"><label for="professionalTax">Professional tax (₹ / month)</label><input id="professionalTax" type="number" min="0" step="0.01" value="200"></div>
+<div class="field"><label for="tds">Estimated income-tax TDS (₹ / month)</label><input id="tds" type="number" min="0" step="0.01" value="1000"></div>
+<div class="field"><label for="otherDeductions">Other employee deductions (₹ / month)</label><input id="otherDeductions" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<div class="actions"><button type="submit">Calculate salary breakup</button><button class="secondary" type="reset">Reset example</button></div>
+</form>
+<p class="small">Enter monthly amounts. If a bonus is paid annually, divide the expected annual amount by 12 before entering it. Set any component to zero when it does not apply.</p>
+<div id="salaryResults" aria-live="polite" hidden>
+<h2>Estimated monthly summary</h2><div class="results" id="summaryCards"></div>
+<h3>Component-wise breakup</h3><div id="breakupTable"></div>
+</div>
+</section>
+<section class="panel"><h2>How the salary breakup is calculated</h2>
+<p><strong>Monthly gross earnings</strong> = Basic + HRA + Special allowance + Other fixed allowances + Monthly-equivalent variable pay.</p>
+<p><strong>Employee deductions</strong> = Employee PF + Professional tax + Estimated TDS + Other employee deductions.</p>
+<p><strong>Estimated take-home pay</strong> = Monthly gross earnings − Total employee deductions.</p>
+<p><strong>Estimated monthly CTC</strong> = Monthly gross earnings + Employer PF + Gratuity provision + Employer insurance / benefits. Annual CTC is monthly CTC × 12.</p>
+<p>Employer PF and gratuity are employer-side cost components in this model; they are not subtracted from the employee's monthly gross cash a second time. The employee PF deduction is calculated separately from the basic pay and is included only in employee deductions.</p>
+</section>
+<section class="panel"><h2>Salary breakup in India: what each component means</h2>
+<p>A salary breakup (also called a salary structure) shows how an employer's compensation is divided into earnings, deductions and employer-paid benefits. This <strong>salary breakup calculator for India</strong> converts the monthly amounts you enter into an estimated gross salary, in-hand salary and cost to company (CTC). It is useful when reviewing an offer letter, comparing two salary structures or checking a monthly payslip estimate.</p>
+<h3>Basic salary</h3><p>Basic pay is the fixed core component of a salary structure. Some payroll-linked components, such as PF and gratuity provisions, may be calculated with reference to basic wages under the applicable rules and employer policy. Use the basic amount shown in your offer letter or payroll statement.</p>
+<h3>House Rent Allowance (HRA)</h3><p>HRA is an allowance that may form part of monthly gross earnings. Its tax treatment is separate from this calculator's arithmetic and depends on the applicable tax regime and individual eligibility. For a separate estimate, use the <a href="/calculators/hra-calculator.html">HRA Exemption Calculator</a>.</p>
+<h3>Special allowance, other allowances and variable pay</h3><p>Special and other fixed allowances are included in gross earnings when entered. Variable pay or bonus should be converted to a monthly equivalent if you want it reflected in the monthly view. For example, divide an expected annual bonus by 12; this is an averaging method, not a promise that the bonus is paid monthly.</p>
+<h3>Employee deductions and employer contributions</h3><p>Employee PF, professional tax, estimated TDS and other employee deductions reduce the estimated take-home amount. Employer PF, gratuity provision and employer-paid insurance or benefits are shown separately as CTC components. Do not enter the same deduction twice. PF eligibility, wage definitions, caps and state-specific professional tax rules can vary.</p>
+</section>
+<section class="panel"><h2>Gross salary vs net salary vs CTC</h2>
+<table><thead><tr><th>Term</th><th>Meaning in this calculator</th></tr></thead><tbody>
+<tr><td>Gross salary</td><td>Basic + HRA + fixed allowances + monthly-equivalent variable pay, before employee deductions.</td></tr>
+<tr><td>Net / in-hand salary</td><td>Gross salary minus employee PF, professional tax, estimated TDS and other entered deductions.</td></tr>
+<tr><td>Monthly CTC estimate</td><td>Gross salary plus employer PF, gratuity provision and employer insurance / benefits.</td></tr>
+<tr><td>Annual CTC estimate</td><td>Monthly CTC estimate multiplied by 12.</td></tr>
+</tbody></table>
+<p>CTC is not the same as cash credited to your bank account. Employers may define CTC differently and may include annual, variable or conditional benefits that this simple monthly model does not capture.</p>
+</section>
+<section class="panel"><h2>How to use this salary breakup calculator</h2>
+<ol><li>Enter your monthly basic salary from your offer letter or payslip.</li><li>Add HRA, special allowance, other fixed allowances and any monthly-equivalent variable pay.</li><li>Enter employee PF, employer PF and gratuity percentages according to the figures applicable to your salary structure.</li><li>Add professional tax, estimated TDS and any other employee deductions.</li><li>Select <strong>Calculate salary breakup</strong> to view gross earnings, estimated in-hand salary and monthly and annual CTC.</li></ol>
+<p>For an annual bonus, enter one-twelfth of the expected annual amount if you want an averaged monthly estimate. Change the default sample values to match your own non-sensitive salary figures. You do not need to enter PAN, Aadhaar, bank details or employer login information.</p>
+</section>
+<section class="panel"><h2>Worked example</h2>
+<p>With basic pay ₹30,000, HRA ₹12,000, special allowance ₹8,000 and other fixed allowance ₹2,000, monthly gross earnings are ₹52,000. At 12% employee PF, ₹200 professional tax and ₹1,000 TDS, estimated take-home is <strong>₹47,200</strong>. With 12% employer PF, 4.81% gratuity provision and ₹500 monthly employer benefits, estimated monthly CTC is ₹57,543 and annual CTC is ₹6,90,516 (rounded to the nearest rupee).</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is salary breakup the same as CTC?</summary><p>No. Salary breakup lists the individual earning and deduction components. CTC can also include employer-side PF, gratuity, insurance and other benefits that are not paid as monthly cash.</p></details>
+<details><summary>Does HRA automatically become tax-free?</summary><p>No. HRA tax treatment depends on the applicable tax regime, eligible salary, rent, location and current rules. This calculator includes HRA as an earnings component but does not calculate its tax exemption.</p></details>
+<details><summary>Does this calculator calculate income tax?</summary><p>No. Enter an estimated monthly TDS amount from your payroll or a separate tax estimate. The tool does not determine your final tax liability.</p></details>
+<details><summary>Are PF and gratuity rates mandatory for everyone?</summary><p>No. Eligibility, wage definitions, caps, employer policy and applicable rules can affect the amounts. The percentages are editable assumptions, not a determination of statutory liability.</p></details>
+<details><summary>What is the difference between gross salary and in-hand salary?</summary><p>Gross salary is the total of the salary earnings entered before employee deductions. In-hand or take-home salary is the estimated amount remaining after employee PF, professional tax, TDS and other entered deductions.</p></details>
+<details><summary>Does employer PF reduce my monthly take-home salary?</summary><p>This calculator treats employer PF as an employer-side CTC component. Employee PF is counted separately as a deduction from gross earnings; employer PF is not deducted from take-home a second time.</p></details>
+<details><summary>How do I estimate annual CTC from monthly salary components?</summary><p>Add monthly gross earnings, employer PF, gratuity provision and employer benefits to estimate monthly CTC, then multiply the result by 12. Actual employer CTC definitions can vary.</p></details>
+</section>
+<section class="panel"><h2>Related tools</h2><p><a href="/calculators/salary-calculator.html">Salary Calculator: Monthly, Daily &amp; Hourly Pay</a> · <a href="/calculators/ctc-salary-calculator.html">CTC to In-Hand Salary Calculator</a> · <a href="/calculators/salary-slip-calculator.html">Salary Slip Calculator</a> · <a href="/calculators/hra-calculator.html">HRA Exemption Calculator</a> · <a href="/calculators/tds-calculator.html">TDS Calculator</a></p></section>
+<aside class="panel small"><h2>Sources, assumptions and limitations</h2><p><strong>Content review date:</strong> 30 November 2026. This tool performs arithmetic using user-entered monthly components and percentages. It does not determine employment terms, statutory eligibility, tax treatment or employer payroll policy. Confirm your salary structure and deductions with your employer and current official guidance, including the <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer">EPFO</a> and <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Income Tax Department</a>.</p><p>Do not enter PAN, Aadhaar, bank details, passwords or other sensitive personal information. Results are estimates, not an official payslip or professional tax advice.</p></aside>
+<section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="fc-formula-source-title"><h2 id="fc-formula-source-title">Formula and source</h2><p><strong>Formula or method used:</strong> This tool applies the operation described by its input and result labels in the calculator above. It is a conversion, lookup, or multi-step tool rather than one single algebraic formula; review the displayed method and assumptions before relying on the result.</p><p><strong>Source and verification:</strong> The calculation is implemented locally from the page-specific method and assumptions. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> for our implementation and rounding policy. This page does not imply a live rate, official eligibility decision, or professional advice; for rule-, tax-, health-, legal-, or finance-related results, use the official source links already shown on this page and confirm the current notice or provider terms.</p><p class="fc-source-page"><strong>Calculator:</strong> Salary Breakup Calculator. <strong>Review:</strong> Recheck inputs, units, dates and rounding before using the result.</p></section><section class="content fc-subtools" data-fc-subtools="v1" aria-labelledby="fc-subtools-title"><h2 id="fc-subtools-title">Related sub-calculators</h2><p>Continue with a focused calculator for a closely related scenario. These links use existing canonical pages; compare the formula, units and assumptions before relying on a result.</p><ul><li><a href="/calculators/seventh-pay-commission-salary-calculator.html">7th Pay Commission Salary Calculator (Basic, DA, HRA)</a></li><li><a href="/calculators/salary-hike-calculator.html">Salary Hike Calculator</a></li><li><a href="/calculators/tax-harvesting-calculator.html">Tax-Loss Harvesting Calculator India</a></li><li><a href="/calculators/deduction-optimizer-inr.html">80C Deduction Calculator India</a></li><li><a href="/calculators/ctc-salary-calculator.html">CTC to In-Hand Salary Calculator India</a></li><li><a href="/calculators/old-vs-new-tax-regime-calculator.html">Old vs New Tax Regime Calculator (80C, 80D, TDS)</a></li></ul><p><a href="/calculator/sub-tools.html">Browse the full calculator sub-tools directory</a></p></section></main><style>.fc-trust{max-width:960px;margin:28px auto;padding:16px 18px;border:1px solid #dfe5eb;border-radius:12px;background:#f7f9fb;color:#172638;font:14px/1.6 system-ui,sans-serif}.fc-trust h2{font-size:1rem;margin:0 0 6px}.fc-trust p{margin:4px 0}.fc-trust nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.fc-trust a{color:#0b5cab}</style><aside class="fc-trust" data-fc-trust="1" aria-label="About this calculator"><h2>About this calculator</h2><p>Maintained by the Friendly Calculator editorial team under founder Avnish Ahirwar. Page last changed: 3 December 2026. Results are estimates for planning and learning, not professional advice.</p><nav aria-label="Trust and reference links"><a href="/calculator/methodology.html">How we calculate</a><a href="/calculator/editorial-policy.html">Editorial policy</a><a href="/calculator/founder.html">Founder</a><a href="/calculator/contact.html">Report an error</a><a href="/embed/">Embed calculators</a><a href="/calculator/api.html">Calculator API</a></nav></aside>
+<footer class="fc-global-footer" aria-label="Website footer"></footer>
 <script>
-(()=>{'use strict';const ids=['ctc','basicRate','hraRate','employerPfRate','employeePfRate','gratuity','professionalTax','otherDeductions'];const val=id=>Number(document.getElementById(id).value);const money=n=>'₹'+new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
-function calculate(){const v=Object.fromEntries(ids.map(id=>[id,val(id)]));const msg=document.getElementById('validation');if(ids.some(id=>document.getElementById(id).value.trim()===''||!Number.isFinite(v[id])||v[id]<0)||v.basicRate<=0||v.basicRate>100||v.hraRate>300||v.employerPfRate>100||v.employeePfRate>100){msg.textContent='Enter valid non-negative values. Basic pay must be 1–100%; PF rates 0–100%; HRA 0–300%.';return;}
-const basicShare=v.basicRate/100,employerRate=v.employerPfRate/100;const gross=(v.ctc/12-v.gratuity)/(1+employerRate*basicShare);const basic=gross*basicShare,hra=basic*v.hraRate/100,special=gross-basic-hra,employeePf=basic*v.employeePfRate/100,employerPf=basic*employerRate,takehome=gross-employeePf-v.professionalTax-v.otherDeductions;
-if(![gross,basic,hra,special,employeePf,employerPf,takehome].every(Number.isFinite)||gross<0||special<0||takehome<0){msg.textContent='These assumptions produce a negative salary component or take-home amount. Adjust CTC, basic/HRA percentages or deductions.';return;}
-const rows=[['Basic pay',basic],['House Rent Allowance (HRA)',hra],['Special allowance',special],['Monthly gross salary',gross],['Employee PF deduction',-employeePf],['Professional tax',-v.professionalTax],['Other deductions',-v.otherDeductions],['Estimated in-hand before income tax',takehome],['Employer PF (CTC component)',employerPf],['Gratuity provision (CTC component)',v.gratuity]];
-document.getElementById('breakupRows').innerHTML=rows.map(([name,n])=>'<tr><td>'+name+'</td><td>'+money(n)+'</td><td>'+money(n*12)+'</td></tr>').join('');document.getElementById('gross').textContent=money(gross);document.getElementById('takehome').textContent=money(takehome);document.getElementById('annualCtc').textContent=money(v.ctc);document.getElementById('employerCost').textContent=money(employerPf+v.gratuity);msg.textContent='Calculated locally using the assumptions entered. Income tax is excluded.';}
-document.getElementById('calculate').addEventListener('click',calculate);ids.forEach(id=>document.getElementById(id).addEventListener('input',calculate));calculate();})();
-</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>
+(function(){
+ const form=document.getElementById('salaryForm');
+ const ids=['basic','hra','special','other','variable','employeePf','employerPf','gratuity','insurance','professionalTax','tds','otherDeductions'];
+ const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
+ function calculate(event){
+  if(event)event.preventDefault();
+  const v={}; for(const id of ids){v[id]=Number(document.getElementById(id).value);}
+  if(ids.some(id=>!Number.isFinite(v[id])||v[id]<0)||['employeePf','employerPf','gratuity'].some(id=>v[id]>100)){
+   document.getElementById('salaryResults').hidden=true;
+   alert('Enter non-negative amounts. PF and gratuity percentages must be between 0 and 100.');
+   return;
+  }
+  const gross=v.basic+v.hra+v.special+v.other+v.variable;
+  const employeePf=v.basic*v.employeePf/100;
+  const employerPf=v.basic*v.employerPf/100;
+  const gratuity=v.basic*v.gratuity/100;
+  const deductions=employeePf+v.professionalTax+v.tds+v.otherDeductions;
+  const takeHome=gross-deductions;
+  const monthlyCtc=gross+employerPf+gratuity+v.insurance;
+  const cards=[['Monthly gross earnings',gross],['Total employee deductions',deductions],['Estimated monthly take-home',takeHome],['Estimated monthly CTC',monthlyCtc],['Estimated annual CTC',monthlyCtc*12],['Annual take-home estimate',takeHome*12]];
+  document.getElementById('summaryCards').innerHTML=cards.map(([label,value])=>'<div class="result-row"><span>'+label+'</span><strong>'+money(value)+'</strong></div>').join('');
+  const rows=[['Basic salary',v.basic],['HRA',v.hra],['Special allowance',v.special],['Other fixed allowances',v.other],['Monthly-equivalent variable pay',v.variable],['Gross earnings',gross],['Employee PF deduction',-employeePf],['Professional tax',-v.professionalTax],['Estimated TDS',-v.tds],['Other employee deductions',-v.otherDeductions],['Estimated take-home pay',takeHome],['Employer PF (CTC component)',employerPf],['Gratuity provision (CTC component)',gratuity],['Employer insurance / benefits',v.insurance],['Estimated monthly CTC',monthlyCtc]];
+  document.getElementById('breakupTable').innerHTML='<table><thead><tr><th>Salary component</th><th>Monthly amount</th></tr></thead><tbody>'+rows.map(([label,value])=>'<tr><td>'+label+'</td><td>'+money(value)+'</td></tr>').join('')+'</tbody></table>';
+  document.getElementById('salaryResults').hidden=false;
+ }
+ form.addEventListener('submit',calculate);
+ form.addEventListener('reset',()=>setTimeout(()=>{document.getElementById('salaryResults').hidden=true;},0));
+ calculate();
+})();
+</script>
+<script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
+<script src="/assets/site-search.js?v=1" defer></script></body></html>
