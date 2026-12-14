@@ -812,7 +812,7 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
       ['x-default', 'https://friendlycalculator.in/calculators/' + slug + '.html']
     ];
     const head = html.slice(0, html.toLowerCase().indexOf('</head>'));
-    const actualAlternates = [...head.matchAll(/<link\\b(?=[^>]*\\brel="alternate")(?=[^>]*\\bhreflang="([^"]+)")(?=[^>]*\\bhref="([^"]+)")[^>]*>/gi)].map(match => [match[1], match[2]]);
+    const actualAlternates = [...head.matchAll(/<link\b(?=[^>]*\brel="alternate")(?=[^>]*\bhreflang="([^"]+)")(?=[^>]*\bhref="([^"]+)")[^>]*>/gi)].map(match => [match[1], match[2]]);
     if (isNoindex(html)) {
       assert.deepEqual(actualAlternates, [], slug + ' noindex Hindi page must not carry hreflang alternates');
     } else {
