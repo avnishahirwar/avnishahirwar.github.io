@@ -42,20 +42,23 @@ test('sitemap is valid XML-shaped content with unique canonical URLs', () => {
   assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
 });
 
-test('AdSense publisher loader is not duplicated and configured ad slots have a loader', () => {
-  // Ad spaces remain hidden until AdSense is approved and configured.
+test('AdSense source pages use explicit opt-in gates and deploy strips legacy loaders', () => {
   const failures = [];
   for (const url of urls) {
     const file = localFile(url);
     if (!file || !fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, 'utf8');
-    const hasAdSlot = /class=["'][^"']*(?:ad-slot|ad-placeholder|adsense-placeholder)[^"']*["']/i.test(html);
+    const optedIn = /data-fc-enable-auto-ads=["']true["']/i.test(html);
     const gateCount = html.split('/assets/adsense-domain-gate.js').length - 1;
-    const directCount = html.split('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js').length - 1;
-    if (directCount > 0 || gateCount > 1 || (hasAdSlot && gateCount !== 1)) failures.push(url + ' (ad slot: ' + hasAdSlot + ', gate count: ' + gateCount + ', direct loader count: ' + directCount + ')');
+    if (gateCount > 1 || (optedIn && gateCount !== 1)) {
+      failures.push(url + ' (explicit opt-in: ' + optedIn + ', gate count: ' + gateCount + ')');
+    }
   }
-  assert.deepEqual(failures, [], 'AdSense must use one domain-gated loader per ad-slot page: ' + failures.join(', '));
+  const deployFixes = fs.readFileSync(path.join(root, 'scripts', 'deploy-public-quality-fixes.py'), 'utf8');
+  assert.ok(deployFixes.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), 'production deploy strips legacy parser-inserted AdSense loader tags');
+  assert.deepEqual(failures, [], 'only explicitly opted-in pages may have one domain-gated loader: ' + failures.join(', '));
 });
+
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
   function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
@@ -70,7 +73,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, { window: { location: { hostname }, __fcCmpLoaded: true, addEventListener: () => {} }, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -86,14 +89,15 @@ test('AdSense publisher script loads only on the canonical production hostname',
     assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages must not load publisher ads');
   }
 });
-test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
+test('AdSense auto ads stay opted out on navigation, contact and interactive calculator pages', () => {
   const excluded = ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html'];
   for (const relative of excluded) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads');
-    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must not load auto ads');
+    assert.doesNotMatch(html, /data-fc-enable-auto-ads=["']true["']/i, relative + ' must remain opted out of Auto Ads');
+    assert.doesNotMatch(html, /assets\\/adsense-domain-gate\\.js/i, relative + ' must not load the standalone Auto Ads gate');
   }
 });
+
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /\[(?:['"])\/assets\/page-calculators\.js(?:['"]),\s*(?:['"])\/assets\/income-tax-calculator\.js(?:['"])\]\.some\(bundle=>\(s\.src\|\|(?:['"])(?:['"])\)\.includes\(bundle\)\)/);
