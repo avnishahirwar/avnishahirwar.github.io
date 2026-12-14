@@ -33,6 +33,15 @@ test('removes hard-coded ad loaders from all pages and automatic-ad opt-in from 
   assert.equal(applyAdEligibility(result), result, 'cleanup is idempotent');
 });
 
+test('refreshes cached CMP and AdSense gate script URLs on published pages', () => {
+  const html = '<html><head><script src="/assets/fc-cmp.js?v=20261208-cmp-v1"></script><script src="/assets/site-shell.js?v=20261212-share-bar-v1"></script><script src="/assets/adsense-domain-gate.js"></script></head><body>' + substantive + '</body></html>';
+  const result = applyAdEligibility(html);
+  assert.match(result, /fc-cmp\\.js\\?v=20261214-cmp-ready-v1/);
+  assert.match(result, /site-shell\\.js\\?v=20261214-cmp-ready-v1/);
+  assert.match(result, /adsense-domain-gate\\.js\\?v=20261214-cmp-ready-v1/);
+  assert.doesNotMatch(result, /20261208-cmp-v1|20261212-share-bar-v1/);
+});
+
 test('removes automatic-ad opt-in from fallback and thin-review pages', () => {
   for (const marker of ['data-locale-publication="fallback"', 'data-quality-pass="thin"']) {
     const html = `<html ${marker} data-fc-enable-auto-ads="true"><head></head><body>${substantive}</body></html>`;
