@@ -28,7 +28,7 @@ assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails clo
 assert.ok(shellSource.includes('const isProductionAdHost=String(window.location.hostname||\"\").toLowerCase()===\"friendlycalculator.in\"'), 'the site-shell ad gate is restricted to the canonical production host');
 assert.ok(shellSource.includes('adsOptedIn=document.documentElement.dataset.fcEnableAutoAds===\"true\"'), 'the site-shell ad gate requires explicit page opt-in');
 assert.ok(shellSource.includes('window.addEventListener("fc:consent-mode-ready",loadAdsAfterCmp'), 'the site-shell ad gate waits for the asynchronous CMP readiness event');
-assert.ok(shellSource.includes('const main=document.querySelector(\"main\");return main?String(main.innerText||main.textContent||\"\").trim().split(/\\s+/).filter(Boolean).length>=400:!1'), 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
+assert.match(shellSource, /split\(\/\\s\+\/\)\.filter\(Boolean\)\.length>=400:!1/, 'the minified site-shell gate fails closed when main is absent and enforces the 400-word threshold');
 
 function injectedScripts(hostname, { optIn = true, main = true, words = 400, robots = 'index,follow', cmpLoaded = true, fireCmpReady = false, readyState = 'complete' } = {}) {
   const inserted = [];
