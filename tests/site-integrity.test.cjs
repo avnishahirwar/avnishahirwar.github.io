@@ -50,7 +50,7 @@ test('AdSense source pages use explicit opt-in gates; bulk loader migration is p
     if (!file || !fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, 'utf8');
     const optedIn = /data-fc-enable-auto-ads=["']true["']/i.test(html);
-    if (/<script\\b[^>]*src=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/i.test(html)) legacyDirectLoaderPages++;
+    if (html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')) legacyDirectLoaderPages++;
     const gateCount = html.split('/assets/adsense-domain-gate.js').length - 1;
     if (gateCount > 1 || (optedIn && gateCount !== 1)) {
       failures.push(url + ' (explicit opt-in: ' + optedIn + ', gate count: ' + gateCount + ')');
