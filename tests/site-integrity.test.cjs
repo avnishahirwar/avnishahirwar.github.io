@@ -42,7 +42,7 @@ test('sitemap is valid XML-shaped content with unique canonical URLs', () => {
   assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
 });
 
-test('AdSense source pages use explicit opt-in gates and deploy strips legacy loaders', () => {
+test('AdSense source pages use explicit opt-in gates; bulk loader migration is pending approval', () => {
   const failures = [];
   for (const url of urls) {
     const file = localFile(url);
