@@ -18,7 +18,15 @@ function walkHtml(dir, out = []) {
 }
 
 // 1) noindex every /calculators/*.html (bulk template pages, kept live but out of search)
-if (fs.existsSync(CALC_DIR)) {
+const calcDirs = [];
+(function findCalcDirs(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name === 'calculators') calcDirs.push(p); else if (!e.name.startsWith('.')) findCalcDirs(p); }
+  }
+})(ROOT);
+for (const CALC_DIR of calcDirs) {
   for (const file of walkHtml(CALC_DIR)) {
     results.scanned++;
     let html = fs.readFileSync(file, 'utf8');
