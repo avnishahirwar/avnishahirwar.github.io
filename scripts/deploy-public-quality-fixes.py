@@ -30,6 +30,16 @@ for dirpath, _, filenames in os.walk(root):
             continue
         out = html
 
+        # Strip legacy parser-inserted Auto Ads tags from every staged HTML page.
+        # Production ads may load only through the existing canonical-host,
+        # explicit-opt-in, CMP-ready and page-quality gates.
+        out = re.sub(
+            r'<script\\b(?=[^>]*\\bsrc\\s*=\\s*["\\']https://pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*</script\\s*>',
+            '',
+            out,
+            flags=re.I,
+        )
+
         # Keep all public privacy links on one canonical policy route.
         out = out.replace('href="/privacy-policy.html"', 'href="/calculator/privacy.html"')
         out = out.replace('href="https://friendlycalculator.in/privacy-policy.html"', 'href="https://friendlycalculator.in/calculator/privacy.html"')
