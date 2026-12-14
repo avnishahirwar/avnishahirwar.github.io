@@ -1,3 +1,5 @@
+assert.ok(source.includes('window.__fcCmpLoaded !== true'), 'the standalone domain gate fails closed until CMP data is ready');
+assert.ok(source.includes('fc:consent-mode-ready'), 'the standalone domain gate waits for the CMP readiness event');
 'use strict';
 
 const assert = require('node:assert/strict');
