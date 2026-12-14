@@ -94,7 +94,7 @@ test('AdSense auto ads stay opted out on navigation, contact and interactive cal
   for (const relative of excluded) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
     assert.doesNotMatch(html, /data-fc-enable-auto-ads=["']true["']/i, relative + ' must remain opted out of Auto Ads');
-    assert.doesNotMatch(html, /assets\\/adsense-domain-gate\\.js/i, relative + ' must not load the standalone Auto Ads gate');
+    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must not load the standalone Auto Ads gate');
   }
 });
 
