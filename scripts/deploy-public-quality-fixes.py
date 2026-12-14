@@ -34,7 +34,7 @@ for dirpath, _, filenames in os.walk(root):
         # Production ads may load only through the existing canonical-host,
         # explicit-opt-in, CMP-ready and page-quality gates.
         out = re.sub(
-            r'<script\\b(?=[^>]*\\bsrc\\s*=\\s*["\\']https://pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*</script\\s*>',
+            r'<script\b(?=[^>]*\bsrc\s*=\s*["\']https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script\s*>',
             '',
             out,
             flags=re.I,
