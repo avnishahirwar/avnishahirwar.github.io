@@ -32,19 +32,6 @@
     wait_for_update: 500
   }));
 
-  // Provide the CMP presence frame Google's tag looks for.
-  var signal = function () {
-    if (!document.body && !document.documentElement) { setTimeout(signal, 0); return; }
-    if (document.getElementById("googlefcPresent")) return;
-    var frame = document.createElement("iframe");
-    frame.id = "googlefcPresent";
-    frame.name = "googlefcPresent";
-    frame.title = "Google Consent Management";
-    frame.setAttribute("aria-hidden", "true");
-    frame.style.cssText = "position:fixed;left:-1000px;top:-1000px;width:0;height:0;border:none;display:none;z-index:-2147483648;";
-    (document.body || document.documentElement).appendChild(frame);
-  };
-  signal();
 
   if (!document.querySelector('script[src*="fundingchoicesmessages.google.com"]')) {
     var script = document.createElement("script");
