@@ -2192,7 +2192,7 @@ test('homepage shows the curated popular calculator links without embedding the 
   const extra=page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
   assert.ok(extra);
   const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
+  assert.equal((nav[0].match(/<a\b[^>]*\bhref=/g)||[]).length,6);
   assert.equal(routes.length, 16);
   assert.equal(new Set(routes).size, 16);
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
@@ -2506,7 +2506,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
