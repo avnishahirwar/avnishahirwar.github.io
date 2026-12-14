@@ -20,16 +20,22 @@ test('Friendship Calculator validates two names and presents the entertainment-o
   assert.ok(html.includes('id="friendOne"'));
   assert.ok(html.includes('id="friendTwo"'));
   assert.ok(html.includes('maxlength="40"'));
-  assert.ok(html.includes('Just for fun'));
-  assert.ok(html.includes('not scientific'));
-  assert.ok(html.includes('does not assess your relationship'));
+  assert.ok(html.includes('Use thoughtfully'));
+  assert.ok(html.includes('not a scientific test'));
+  assert.ok(html.includes('generated from your five ratings'));
+  assert.doesNotMatch(html, /generated from the names/);
 });
 
-test('Friendship score is repeatable, symmetric and calculated locally without submitting names', () => {
-  assert.ok(html.includes('function scoreFor(a,b)'));
-  assert.ok(html.includes('.sort().join'));
-  assert.ok(html.includes('Math.imul(hash,16777619)'));
-  assert.ok(html.includes('scoreFor(a,b)'));
+test('Friendship score uses five transparent weighted inputs and calculates locally', () => {
+  for (const id of ['trust', 'communication', 'support', 'time', 'fun']) assert.ok(html.includes(`id="${id}"`));
+  assert.ok(html.includes("['trust','Trust',25]"));
+  assert.ok(html.includes("['communication','Communication',20]"));
+  assert.ok(html.includes("['support','Support',20]"));
+  assert.ok(html.includes("['time','Meaningful time',15]"));
+  assert.ok(html.includes("['fun','Shared experiences & repair',20]"));
+  assert.ok(html.includes('function scoreFor(values)'));
+  assert.ok(html.includes('Math.round'));
+  assert.ok(html.includes('id="factorBreakdown"'));
   assert.ok(!html.includes('fetch('));
   assert.ok(!html.includes('XMLHttpRequest'));
   assert.ok(!html.includes('localStorage'));
@@ -44,9 +50,11 @@ test('Friendship Calculator exposes accessible result and copy feedback', () => 
   assert.ok(html.includes('id="calculateFriendship"'));
 });
 
-test('Friendship Calculator documents the deterministic method used by its runtime', () => {
-  assert.ok(html.includes('Unicode compatibility normalization'));
-  assert.ok(html.includes('deterministic 32-bit hash'));
-  assert.ok(html.includes('normalized, alphabetically ordered pair'));
+test('Friendship Calculator documents the weighted formula used by its runtime', () => {
+  assert.ok(html.includes('trust × 25'));
+  assert.ok(html.includes('communication × 20'));
+  assert.ok(html.includes('support × 20'));
+  assert.ok(html.includes('meaningful time × 15'));
+  assert.ok(html.includes('shared experiences/repair × 20'));
   assert.ok(!html.includes('letter-counting routine'));
 });

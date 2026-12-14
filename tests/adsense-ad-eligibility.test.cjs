@@ -15,6 +15,8 @@ test('suppresses ads on thin, noindex, redirect-only, and missing-main pages', (
   assert.equal(isIneligible('<meta name="robots" content="noindex,follow">' + substantive), true);
   assert.equal(isIneligible('<meta http-equiv="refresh" content="0;url=/new.html">' + substantive), true);
   assert.equal(isIneligible('<p>Utility response without a main landmark.</p>'), true);
+  assert.equal(isIneligible('<html data-locale-publication="fallback"><main>' + substantive + '</main></html>'), true);
+  assert.equal(isIneligible('<html data-quality-pass="thin"><main>' + substantive + '</main></html>'), true);
 });
 
 test('ignores non-visible script and template text', () => {
@@ -29,6 +31,15 @@ test('removes hard-coded ad loaders and automatic-ad opt-in from ineligible page
   assert.doesNotMatch(result, /adsbygoogle\.js/);
   assert.match(result, /data-fc-enable-auto-ads="false"/);
   assert.equal(applyAdEligibility(result), result, 'cleanup is idempotent');
+});
+
+test('removes automatic-ad opt-in from fallback and thin-review pages', () => {
+  for (const marker of ['data-locale-publication="fallback"', 'data-quality-pass="thin"']) {
+    const html = `<html ${marker} data-fc-enable-auto-ads="true"><head></head><body>${substantive}</body></html>`;
+    const result = applyAdEligibility(html);
+    assert.match(result, /data-fc-enable-auto-ads="false"/);
+    assert.doesNotMatch(result, /data-fc-enable-auto-ads="true"/);
+  }
 });
 
 test('retains the ad loader on substantive indexable pages', () => {

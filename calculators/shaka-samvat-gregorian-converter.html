@@ -69,7 +69,7 @@ const els=["shaka-samvat-gregorian-converter-i0","shaka-samvat-gregorian-convert
 const result=document.getElementById('shaka-samvat-gregorian-converter-r'),error=document.getElementById('shaka-samvat-gregorian-converter-e');
 function num(el){const raw=el.value.trim(),n=Number(raw);return raw===''?NaN:n;}
 function str(el){return el.value;}
-function run(){error.textContent='';result.textContent='—';const v={};els.forEach((el,n)=>{v['v'+n]=el.tagName==='SELECT'||el.type==='date'?str(el):num(el);});try{result.textContent=String((const G2JD=(y,m,d)=>{const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;};
+function run(){error.textContent='';result.textContent='—';const v={};els.forEach((el,n)=>{v['v'+n]=el.tagName==='SELECT'||el.type==='date'?str(el):num(el);});try{result.textContent=String((function(){const G2JD=(y,m,d)=>{const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;};
 const JD2G=j=>{let a=j+32044;const b=Math.floor((4*a+3)/146097),c=a-Math.floor(146097*b/4);const d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return [100*b+d-4800+Math.floor(m/10),m+3-12*Math.floor(m/10),e-Math.floor((153*m+2)/5)+1];};
 const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
 const ymdDiff=(a,b)=>{let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate();}if(m<0){y--;m+=12;}return [y,m,d];};
@@ -94,7 +94,7 @@ const gy=sy+78,base=chaitraStart(gy),L=sakaLens(gy);
 if(sd>L[sm-1])throw new Error(NAMES[sm-1].split(' ')[0]+' has only '+L[sm-1]+' days in Saka year '+sy+'.');
 let off=0;for(let k=1;k<sm;k++)off+=L[k-1];
 const out=new Date(base.getTime()+ (off+sd-1)*86400000);
-return 'Gregorian date: '+out.toISOString().slice(0,10)+'\n(Saka year '+sy+' begins on Chaitra 1 = '+ (isLeap(gy)?'21':'22') +' March '+gy+'.)';)(v));}catch(e){error.textContent=e&&e.message?e.message:'Enter valid inputs.';}}
+return 'Gregorian date: '+out.toISOString().slice(0,10)+'\n(Saka year '+sy+' begins on Chaitra 1 = '+ (isLeap(gy)?'21':'22') +' March '+gy+'.)';})(v));}catch(e){error.textContent=e&&e.message?e.message:'Enter valid inputs.';}}
 document.getElementById('shaka-samvat-gregorian-converter-go').addEventListener('click',run);
 els.forEach(el=>el.addEventListener('input',run));els.forEach(el=>el.addEventListener('change',run));run();
 if(typeof gtag==='function')gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});

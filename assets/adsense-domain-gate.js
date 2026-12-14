@@ -6,6 +6,10 @@
   // Automatic ads are disabled by default; pages must explicitly opt in after
   // a manual placement review so ads cannot cover primary content or controls.
   if (document.documentElement.dataset.fcEnableAutoAds !== 'true') return;
+  // Fallback translations and thin-review pages must never receive ads, even
+  // if a future template accidentally adds an automatic-ads flag.
+  if (document.documentElement.dataset.localePublication === 'fallback' ||
+      document.documentElement.dataset.qualityPass === 'thin') return;
 
   var selector = 'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]';
   if (document.querySelector(selector)) return;

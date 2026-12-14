@@ -25,6 +25,8 @@ function isIneligible(html) {
   if (!/<main\b/i.test(html)) return true;
   if (/<meta\b[^>]*name=["'](?:robots|googlebot)["'][^>]*content=["'][^"']*noindex/i.test(html) || /<meta\b[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["'](?:robots|googlebot)["']/i.test(html)) return true;
   if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) return true;
+  if (/<html\b[^>]*data-locale-publication=["']fallback["']/i.test(html)) return true;
+  if (/<html\b[^>]*data-quality-pass=["']thin["']/i.test(html)) return true;
   return visibleMainWords(html) < 400;
 }
 function applyAdEligibility(html) {

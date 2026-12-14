@@ -95,7 +95,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  localStorage.setItem("fc_lang",en?"en":"hi");}
 (function(){(function(){if(localStorage.getItem("fc_lang")!=="hi"){document.querySelectorAll("[data-hi]").forEach(function(el){el.textContent=el.getAttribute("data-en");});document.documentElement.lang="en";var b=document.getElementById("langToggle");if(b)b.textContent="हिं";}})();})();
 </script>
-<script>function run(){var a={gv('d1')},b={gv('d2')};if(!a||!b){{document.getElementById("res").innerHTML="⚠ दोनों तारीखें चुनें";return;}}
+<script>function run(){var a=gv('d1'),b=gv('d2');if(!a||!b){document.getElementById("res").innerHTML="⚠ दोनों तारीखें चुनें";return;}
 var o=FC.dateDiff(a,b);
 document.getElementById("res").innerHTML='<span class="big">'+o.days+' दिन</span>'
 +'<table><tr><td>हफ़्ते</td><td>'+o.weeks+'</td></tr><tr><td>लगभग साल</td><td>'+o.years+' साल '+o.remDays+' दिन</td></tr>'
