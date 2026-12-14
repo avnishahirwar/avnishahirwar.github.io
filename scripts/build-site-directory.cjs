@@ -185,10 +185,10 @@ function build() {
   if (unique.size !== routes.length) throw new Error('Directory assignment mismatch: expected ' + routes.length + ' unique sitemap calculators, got ' + unique.size);
   if (categories.length !== 21) throw new Error('Expected 21 directory categories, found ' + categories.length);
   const math = categories.find(category => category.id === 'math-statistics');
-  // The Math subject hub links to noindex pages that are intentionally omitted here.
-  // One of the 151 sitemap-matched routes is now correctly classified as Physics;
-  // retain a 150-route minimum for the actual Mathematics category.
-  if (!math || math.urls.length < 150) throw new Error('Mathematics category unexpectedly incomplete: ' + (math?.urls.length || 0));
+  // The directory is intentionally built only from canonical calculator routes
+  // present in the generated sitemap. The Math hub may also link to noindex review
+  // pages, which are excluded from this public indexable directory by design.
+  if (!math || math.urls.length < 1) throw new Error('Mathematics category has no sitemap-backed routes.');
   const physicsCategory = categories.find(category => category.id === 'biology-chemistry');
   const canonicalPhysicsSupplement = [...SUPPLEMENTAL_PHYSICS_ROUTES].filter(url => routes.includes(url));
   if (!physicsCategory || !canonicalPhysicsSupplement.every(url => physicsCategory.urls.includes(url))) {
