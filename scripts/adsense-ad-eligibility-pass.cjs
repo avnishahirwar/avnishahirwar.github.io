@@ -6,7 +6,7 @@
  * words retain data-fc-enable-auto-ads="true". All other pages are set to
  * false so a future template change cannot accidentally load ads.
  *
- * Usage: node scripts/adsense-ad-eligibility-pass.cjs [--dry-run]
+ * Usage: node scripts/adsense-ad-eligibility-pass.cjs [site-root] [--dry-run]
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,6 +29,10 @@ function isIneligible(html) {
   if (/<html\b[^>]*data-quality-pass=["']thin["']/i.test(html)) return true;
   return visibleMainWords(html) < 400;
 }
+function refreshScriptVersion(html, filename) {
+  const pattern = new RegExp('((?:src|href)\\s*=\\s*["\\'][^"\\']*\\/?assets\\/' + filename + '\\.js)(?:\\?[^"\\']*)?(["\\'])', 'gi');
+  return html.replace(pattern, '$1?v=20261214-cmp-ready-v1$2');
+}
 function applyAdEligibility(html) {
   // The shared site shell is the only allowed AdSense loader. It waits for the
   // Google CMP readiness callback and then checks canonical host, explicit
@@ -38,7 +42,10 @@ function applyAdEligibility(html) {
   const eligibleHtml = isIneligible(html)
     ? html.replace(attrRe, 'data-fc-enable-auto-ads="false"')
     : html;
-  return eligibleHtml.replace(directAdScriptRe, '');
+  const freshCmp = refreshScriptVersion(eligibleHtml, 'fc-cmp');
+  const freshShell = refreshScriptVersion(freshCmp, 'site-shell');
+  const freshGate = refreshScriptVersion(freshShell, 'adsense-domain-gate');
+  return freshGate.replace(directAdScriptRe, '');
 }
 function walk(dir, out=[]) {
   for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
