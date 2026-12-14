@@ -7,6 +7,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
+const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
 assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\) !== ['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading is blocked until CMP initialization');
@@ -17,6 +18,9 @@ assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with 
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
 assert.doesNotMatch(shellSource, /adsbygoogle\.js/, 'site-shell cannot bypass the shared CMP-safe ad gate');
 assert.doesNotMatch(shellSource, /pagead2\.googlesyndication\.com/, 'site-shell does not dynamically load the publisher script');
+assert.match(cmpSource, /window\.__fcCmpLoaded\s*=\s*false/, 'CMP is not marked ready before Funding Choices loads');
+assert.match(cmpSource, /script\.onload\s*=\s*function/, 'CMP readiness is set from the Funding Choices load event');
+assert.match(cmpSource, /fc:cmp-ready/, 'CMP emits a readiness event for the shared ad gate');
 
 function injectedScripts(hostname, {
   optIn = true,
@@ -29,6 +33,7 @@ function injectedScripts(hostname, {
   const inserted = [];
   const content = Array.from({ length: words }, (_, i) => 'word' + i).join(' ');
   let domReadyHandler = null;
+  let cmpReadyHandler = null;
   const document = {
     readyState,
     documentElement: { dataset: optIn ? { fcEnableAutoAds: 'true' } : {} },
@@ -44,11 +49,19 @@ function injectedScripts(hostname, {
     head: { appendChild: script => inserted.push(script) }
   };
   const context = {
-    window: { location: { hostname }, __fcCmpLoaded: cmpLoaded },
+    window: {
+      location: { hostname },
+      __fcCmpLoaded: cmpLoaded,
+      addEventListener: (event, handler) => { if (event === 'fc:cmp-ready') cmpReadyHandler = handler; }
+    },
     document
   };
   vm.runInNewContext(source, context);
-  return { inserted, dispatchDomReady: () => domReadyHandler && domReadyHandler() };
+  return {
+    inserted,
+    dispatchDomReady: () => domReadyHandler && domReadyHandler(),
+    dispatchCmpReady: () => { context.window.__fcCmpLoaded = true; cmpReadyHandler && cmpReadyHandler(); }
+  };
 }
 
 let result = injectedScripts('friendlycalculator.in', { cmpLoaded: false });
@@ -65,6 +78,11 @@ result = injectedScripts('friendlycalculator.in', { cmpLoaded: true, readyState:
 assert.equal(result.inserted.length, 0, 'loading waits for DOMContentLoaded');
 result.dispatchDomReady();
 assert.equal(result.inserted.length, 2, 'ads load only after DOMContentLoaded and CMP readiness');
+
+result = injectedScripts('friendlycalculator.in', { cmpLoaded: false });
+assert.equal(result.inserted.length, 0, 'CMP-not-ready pages remain blocked after DOMContentLoaded');
+result.dispatchCmpReady();
+assert.equal(result.inserted.length, 2, 'ads may load only after the CMP-ready event');
 
 assert.equal(injectedScripts('friendlycalculator.in', { optIn: false, cmpLoaded: true }).inserted.length, 0, 'production pages stay opt-in');
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, main: false }).inserted.length, 0, 'missing main content fails closed');

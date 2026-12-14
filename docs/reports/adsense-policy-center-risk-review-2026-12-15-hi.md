@@ -4,6 +4,12 @@
 
 यह repository/live HTML review है, AdSense account का Policy Center export नहीं। इसलिए नीचे दिए गए items **संभावित implementation risks** हैं, confirmed Policy Center violations नहीं। Exact violation title और affected URL केवल AdSense Policy Center में logged-in account से ही confirm हो सकते हैं।
 
+User-provided AdSense screenshots में Friendly Calculator का European regulations message **Published** दिखता है। उसी screenshot में 3 active messages, 59 messages shown, 100% consent rate और 0 fallback messages दिखे। यह account screenshot evidence है; इसे Policy Center violation resolution या हर regional browser journey के पूर्ण test का प्रमाण नहीं माना गया है।
+
+## Remediation status after this review
+
+इस review के बाद सभी HTML files से direct `adsbygoogle.js` publisher tags हटाए गए हैं। Current repository inventory में direct HTML publisher loaders **0** हैं। Ads अब केवल explicit opt-in और CMP-aware shared gate से ही संभव होंगे। नीचे की 1,039-page inventory cleanup से पहले का affected snapshot है, ताकि पुराने live/account observations को URL से match किया जा सके।
+
 ## सबसे महत्वपूर्ण संभावित risk: direct publisher-script loading
 
 Repository inventory में 1,039 HTML files में यह direct publisher script मौजूद है:
@@ -113,6 +119,6 @@ Earlier content audit में overlapping topics मिले थे: Old/New 
 
 ## Current conclusion
 
-सबसे बड़ा संभावित remaining repository risk 1,039 HTML pages में direct publisher script का मौजूद रहना है। CMP-safe shared gate और shell fix लागू हैं, लेकिन वे direct HTML `<script>` tags को अपने-आप निष्क्रिय नहीं करते। इसलिए जब तक direct tags को हटाकर एक ही consent-aware loading path नहीं रखा जाता और live CDN पर verify नहीं किया जाता, AdSense Policy Center में consent/implementation-related issue की संभावना समाप्त नहीं मानी जा सकती।
+सबसे बड़ा repository risk — 1,039 HTML pages में direct publisher script — अब repository में remediate कर दिया गया है और current HTML inventory 0 है। अभी live CDN propagation, browser-level consent/ad-request testing और Policy Center के exact violation label का account-side मिलान बाकी है। इसलिए policy resolution या approval का दावा अभी नहीं किया जा सकता।
 
 यह review approval, policy clearance, traffic, ranking या revenue की guarantee नहीं देता।

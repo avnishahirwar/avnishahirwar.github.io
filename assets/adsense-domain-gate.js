@@ -35,4 +35,7 @@
   } else {
     loadAdsAfterCmp();
   }
+  // Funding Choices can finish after DOMContentLoaded. Keep listening so the
+  // gate never needs to load the publisher script before the CMP is ready.
+  window.addEventListener('fc:cmp-ready', loadAdsAfterCmp, { once: true });
 })();

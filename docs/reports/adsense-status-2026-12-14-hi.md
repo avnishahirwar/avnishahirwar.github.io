@@ -24,14 +24,14 @@ Repository-controlled AdSense safeguards का बड़ा हिस्सा 
 
 ## वर्तमान repository inventory
 
-14 दिसंबर 2026 की working tree inventory में:
+15 दिसंबर 2026 की working tree inventory में:
 
-- direct `adsbygoogle.js` loaders: 1,165
+- direct `adsbygoogle.js` loaders in HTML: 0
 - manual `<ins class="adsbygoogle">` units: 0
 - `data-fc-enable-auto-ads="true"`: 0
 - policy/consent pages पर direct loaders: 0
 
-Direct loader का होना अपने-आप ad unit या approval नहीं है। Ad behavior account configuration, page template और Google consent state पर भी निर्भर करता है। इसलिए inventory को approval का प्रमाण नहीं माना गया है।
+Direct HTML publisher loaders को इस remediation में हटाया गया है। अब कोई future ad request केवल CMP-aware shared gate और explicit page opt-in के माध्यम से ही आ सकती है। यह inventory approval या account-side policy resolution का प्रमाण नहीं है।
 
 ## Repository में अभी बाकी काम
 
@@ -44,12 +44,12 @@ Direct loader का होना अपने-आप ad unit या approval �
 
 ## Account-side और live verification में बाकी
 
-- AdSense Policy Center में **We found some policy violations** को expand करके exact violation title और affected URLs दर्ज करना बाकी है। Screenshot या generic status exact कारण नहीं बताता।
-- Google Privacy & Messaging का European regulations message AdSense account में publish हुआ है या नहीं, यह account में verify करना बाकी है।
+- User-provided AdSense Privacy & Messaging screenshots में Friendly Calculator का European regulations message **Published** दिखता है; account summary में 3 active messages, 59 messages shown, 100% consent rate और 0 fallback messages दिखे। यह screenshot evidence है, direct account API verification नहीं।
+- AdSense Policy Center में **We found some policy violations** को expand करके exact violation title और affected URLs दर्ज करना अभी बाकी है। CMP Published होना Policy Center violation resolution का प्रमाण नहीं है।
 - EEA, UK और Switzerland के representative visits में consent, refusal और later consent-change flow live test करना बाकी है।
-- Published CMP के बाद ad requests और consent signals का browser-level verification करना बाकी है। Repository में CMP loader मौजूद है, पर account-side publication को code से complete नहीं माना गया है।
+- Published CMP के बाद ad requests और consent signals का browser-level verification करना बाकी है। Repository-side CMP signal अब external Funding Choices script के successful load के बाद ही ready होता है।
 - इन checks से पहले दूसरा AdSense review submit नहीं करना है।
-- `window.__fcCmpLoaded` repository-side loader initialization signal है; इसे Google-certified CMP publication, user consent या Policy Center resolution का प्रमाण नहीं माना जा सकता।
+- `window.__fcCmpLoaded` अब Funding Choices script load के बाद का repository-side readiness signal है; इसे user consent या Policy Center resolution का प्रमाण नहीं माना जा सकता।
 
 ## इस report की सीमा
 

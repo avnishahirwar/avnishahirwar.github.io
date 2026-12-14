@@ -1,6 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const { visibleMainWords, isIneligible, applyAdEligibility } = require('../scripts/adsense-ad-eligibility-pass.cjs');
 
 const substantive = '<main><h1>Calculator</h1>' + '<p>Useful page-specific method example assumptions and limitations. '.repeat(70) + '</main>';
@@ -42,8 +44,25 @@ test('removes automatic-ad opt-in from fallback and thin-review pages', () => {
   }
 });
 
-test('retains the ad loader on substantive indexable pages', () => {
+test('removes the hard-coded ad loader even on substantive indexable pages', () => {
   const loader = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-test" crossorigin="anonymous"></script>';
   const indexable = '<html data-fc-enable-auto-ads="true"><head><meta name="robots" content="index,follow">' + loader + '</head><body>' + substantive + '</body></html>';
-  assert.equal(applyAdEligibility(indexable), indexable);
+  const result = applyAdEligibility(indexable);
+  assert.doesNotMatch(result, /adsbygoogle\.js/);
+  assert.match(result, /data-fc-enable-auto-ads="true"/);
+});
+
+test('repository HTML contains no direct publisher scripts', () => {
+  const root = path.join(__dirname, '..');
+  const offenders = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (['.git', 'node_modules', 'tests', 'docs'].includes(entry.name)) continue;
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else if (entry.name.endsWith('.html') && /adsbygoogle\.js/i.test(fs.readFileSync(file, 'utf8'))) offenders.push(path.relative(root, file));
+    }
+  }
+  walk(root);
+  assert.deepEqual(offenders, [], 'direct publisher scripts must use the shared CMP-aware gate');
 });

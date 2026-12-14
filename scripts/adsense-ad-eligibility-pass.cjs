@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Static ad eligibility guard. Ads remain opt-in, and this pass makes the
- * opt-in explicit: only substantive, indexable pages with >=400 visible main
- * words retain data-fc-enable-auto-ads="true". All other pages are set to
- * false so a future template change cannot accidentally load ads.
+ * Static ad eligibility guard. Hard-coded publisher scripts are never allowed
+ * in page HTML; any future ads must use the CMP-aware shared gate. Automatic
+ * ads remain opt-in, and only substantive, indexable pages with >=400 visible
+ * main words may retain data-fc-enable-auto-ads="true".
  *
  * Usage: node scripts/adsense-ad-eligibility-pass.cjs [--dry-run]
  */
@@ -30,10 +30,13 @@ function isIneligible(html) {
   return visibleMainWords(html) < 400;
 }
 function applyAdEligibility(html) {
-  if (!isIneligible(html)) return html;
-  // The data attribute controls dynamic automatic ads, but older templates also
-  // contain a hard-coded loader. Remove both paths on ineligible pages.
-  return html.replace(attrRe, 'data-fc-enable-auto-ads="false"').replace(directAdScriptRe, '');
+  // A direct publisher script can run before consent and bypass the shared gate,
+  // even on an otherwise substantive page. Remove it from every page.
+  let next = html.replace(directAdScriptRe, '');
+  if (isIneligible(html)) {
+    next = next.replace(attrRe, 'data-fc-enable-auto-ads="false"');
+  }
+  return next;
 }
 function walk(dir, out=[]) {
   for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
@@ -47,23 +50,26 @@ function walk(dir, out=[]) {
 let eligible=0, suppressed=0, alreadyFalse=0, candidates=0, directLoadersRemoved=0;
 const changed=[];
 function run() {
-for (const file of walk(ROOT)) {
-  const html = fs.readFileSync(file, 'utf8');
-  if (!/<html\b/i.test(html)) continue;
-  const ineligible = isIneligible(html);
-  if (ineligible) {
-    const hadOptIn = attrRe.test(html);
-    const hadDirectLoader = directAdScriptRe.test(html);
-    directAdScriptRe.lastIndex = 0;
-    const next = applyAdEligibility(html);
-    if (next !== html) {
-      if (hadOptIn) { candidates++; suppressed++; }
-      if (hadDirectLoader) directLoadersRemoved++;
-      if (!DRY) fs.writeFileSync(file, next);
-      changed.push(file);
-    } else if (/data-fc-enable-auto-ads\s*=\s*["']false["']/i.test(html)) alreadyFalse++;
-  } else if (/data-fc-enable-auto-ads\s*=\s*["']true["']/i.test(html)) eligible++;
-}
+	for (const file of walk(ROOT)) {
+	  const html = fs.readFileSync(file, 'utf8');
+	  if (!/<html\b/i.test(html)) continue;
+	  const ineligible = isIneligible(html);
+	  const hadDirectLoader = directAdScriptRe.test(html);
+	  directAdScriptRe.lastIndex = 0;
+	  const next = applyAdEligibility(html);
+	  if (next !== html) {
+	    if (ineligible && attrRe.test(html)) { candidates++; suppressed++; }
+	    if (hadDirectLoader) directLoadersRemoved++;
+	    if (!DRY) fs.writeFileSync(file, next);
+	    changed.push(file);
+	    continue;
+	  }
+	  if (ineligible) {
+	    const hadOptIn = attrRe.test(html);
+	    if (hadOptIn) { candidates++; suppressed++; }
+	    if (/data-fc-enable-auto-ads\s*=\s*["']false["']/i.test(html)) alreadyFalse++;
+	  } else if (/data-fc-enable-auto-ads\s*=\s*["']true["']/i.test(html)) eligible++;
+	}
 console.log(JSON.stringify({dryRun:DRY, eligible, suppressed, alreadyFalse, candidates, directLoadersRemoved, changed:changed.length}, null, 2));
 }
 if (require.main === module) run();

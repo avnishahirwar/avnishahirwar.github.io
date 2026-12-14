@@ -5,8 +5,11 @@
  */
 (function () {
   "use strict";
-  if (window.__fcCmpLoaded) return;
-  window.__fcCmpLoaded = true;
+  if (window.__fcCmpStarted) return;
+  window.__fcCmpStarted = true;
+  // This remains false until the published Funding Choices script has loaded.
+  // Ad code must not treat loader initialization as proof that the CMP is ready.
+  window.__fcCmpLoaded = false;
 
   window.dataLayer = window.dataLayer || [];
   var gtag = function () { window.dataLayer.push(arguments); };
@@ -47,6 +50,13 @@
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://fundingchoicesmessages.google.com/i/pub-7201974268016404?ers=1";
+    script.onload = function () {
+      window.__fcCmpLoaded = true;
+      window.dispatchEvent(new Event("fc:cmp-ready"));
+    };
+    script.onerror = function () {
+      window.__fcCmpLoaded = false;
+    };
     document.head.appendChild(script);
   }
 
