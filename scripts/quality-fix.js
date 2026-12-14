@@ -23,6 +23,8 @@ if (fs.existsSync(CALC_DIR)) {
     results.scanned++;
     let html = fs.readFileSync(file, 'utf8');
     if (/<meta name="robots" content="[^"]*noindex/i.test(html)) { results.alreadyNoindexed++; continue; }
+    // Pages that deliberately declare index (curated, reviewed pages) are never overridden.
+    if (/<meta name="robots" content="index/i.test(html)) { results.keptIndexable = (results.keptIndexable || 0) + 1; continue; }
     if (/<head[^>]*>/i.test(html)) {
       html = html.replace(/<head[^>]*>/i, (m) => m + '\n' + NOINDEX_TAG);
     } else {
@@ -37,7 +39,14 @@ if (fs.existsSync(CALC_DIR)) {
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
 if (fs.existsSync(SITEMAP)) {
   const xml = fs.readFileSync(SITEMAP, 'utf8');
-  const kept = xml.replace(/<url>\s*<loc>[^<]*\/calculators\/[^<]*<\/loc>[\s\S]*?<\/url>\s*/g, '');
+  // Drop only URLs whose page is noindex (or missing); keep curated indexable pages listed.
+  const kept = xml.replace(/<url>\s*<loc>([^<]*\/calculators\/[^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, loc) => {
+    const file = path.join(ROOT, decodeURIComponent(loc.replace(/^https?:\/\/[^/]+\//, '')));
+    try {
+      const h = fs.readFileSync(file, 'utf8');
+      return /<meta name="robots" content="[^"]*noindex/i.test(h) ? '' : block;
+    } catch (e) { return ''; }
+  });
   const newCount = (kept.match(/<loc>/g) || []).length;
   fs.writeFileSync(SITEMAP, kept);
   results.sitemapKept = newCount;
