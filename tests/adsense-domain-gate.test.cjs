@@ -22,7 +22,7 @@ assert.ok(source.includes('DOMContentLoaded'), 'ads wait until deferred head scr
 const allPages = [['homepage', homepage], ['loan EMI page', loanPage], ['salary page', salaryPage], ['emergency-fund news', newsPage1], ['home-loan news', newsPage2], ['index-funds news', newsPage3], ['old-vs-new tax news', newsPage4]];
 for (const [name, html] of allPages) {
   assert.ok(html.includes('assets/fc-cmp.js'), name + ' loads the CMP');
-  assert.doesNotMatch(html, /<script\\b[^>]*src=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/i, name + ' has no unconditional AdSense loader');
+  assert.doesNotMatch(html, /<script\b[^>]*src=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, name + ' has no unconditional AdSense loader');
 }
 for (const [name, html] of [['salary page', salaryPage], ['emergency-fund news', newsPage1], ['old-vs-new tax news', newsPage4]]) {
   assert.ok(html.includes('assets/adsense-domain-gate.js'), name + ' uses the consent-aware AdSense gate');
@@ -30,7 +30,7 @@ for (const [name, html] of [['salary page', salaryPage], ['emergency-fund news',
   assert.ok(html.indexOf('assets/fc-cmp.js') < html.indexOf('assets/adsense-domain-gate.js'), name + ' loads CMP before the AdSense gate');
 }
 for (const [name, html] of [['homepage', homepage], ['loan EMI page', loanPage]]) {
-  assert.doesNotMatch(html, /assets\\/adsense-domain-gate\\.js/i, name + ' remains opted out');
+  assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, name + ' remains opted out');
   assert.doesNotMatch(html, /data-fc-enable-auto-ads=["']true["']/i, name + ' must not opt in to Auto Ads');
 }
 for (const [name, html] of [['home-loan news', newsPage2], ['index-funds news', newsPage3]]) {
