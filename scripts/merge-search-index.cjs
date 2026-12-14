@@ -42,7 +42,7 @@ for (const entry of additions) {
       typeof entry.url !== 'string' || !(entry.url.startsWith('/calculators/') || entry.url.startsWith('/india-tools/')) ||
       !entry.url.endsWith('.html') || entry.url.includes('?') ||
       entry.url.includes('#') || entry.url.split('/').includes('..')) {
-    throw new Error('Addition must have a valid calculator name and local /calculators/*.html URL');
+    throw new Error('Addition must have a valid calculator name and local /calculators/*.html or /india-tools/*.html URL');
   }
 
   if (CONSOLIDATED_ALIASES.has(entry.url)) continue;
