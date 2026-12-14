@@ -26,10 +26,6 @@ BRAND = " | Friendly Calculator"
 SKIP_DIRS = {".git", ".github", "node_modules", "docs", "tests", "scripts",
              "admin", "avnish-ai", "extension", "functions", "workers",
              "supabase", "config", "data", "_data", "mcp-server"}
-EXCLUDE_LOCALES = set(
-    "am ar arz bho bn fa fil gu he id ja jv kn ko ml mr my ne nl or pa pcm pl "
-    "pt ro ru sd si so sw ta te th tr uk ur uz vi wuu yo yue zh".split()
-)
 # A title is treated as cut off when its last word is a connector that cannot
 # end a sentence.
 DANGLING = {
@@ -59,8 +55,6 @@ def clean(value: str) -> str:
 
 def is_published(rel: Path) -> bool:
     if any(part in SKIP_DIRS for part in rel.parts[:-1]):
-        return False
-    if len(rel.parts) > 1 and rel.parts[0] in EXCLUDE_LOCALES:
         return False
     if len(rel.parts) > 2 and rel.parts[1] == "calculators":
         return False

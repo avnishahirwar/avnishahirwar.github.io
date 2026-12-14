@@ -29,13 +29,8 @@ SKIP_DIRS = {".git", ".github", "node_modules", "docs", "tests", "scripts",
 
 LOCALE_RE = re.compile(r"^[a-z]{2,3}$")
 
-# Keep in sync with EXCLUDE_LOCALES in .github/workflows/deploy-pages.yml:
-# those locale folders never reach the published artifact, so repairing them
-# would only add noise to the diff.
-EXCLUDE_LOCALES = set(
-    "am ar arz bho bn fa fil gu he id ja jv kn ko ml mr my ne nl or pa pcm pl "
-    "pt ro ru sd si so sw ta te th tr uk ur uz vi wuu yo yue zh".split()
-)
+# deploy-pages.yml only removes "<locale>/calculators" before publishing, so a
+# locale folder itself is still live and its pages must be repaired too.
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 DESC_RE = re.compile(r"<meta[^>]+name=[\"']description[\"'][^>]*content=[\"']([^\"']*)[\"']", re.I)
 HEAD_OPEN_RE = re.compile(r"<head[^>]*>", re.I)
@@ -44,8 +39,6 @@ HEAD_OPEN_RE = re.compile(r"<head[^>]*>", re.I)
 def published(path: Path) -> bool:
     rel = path.relative_to(ROOT)
     if any(part in SKIP_DIRS for part in rel.parts[:-1]):
-        return False
-    if LOCALE_RE.match(rel.parts[0]) and rel.parts[0] in EXCLUDE_LOCALES:
         return False
     # locale calculators/ subtrees are dropped at deploy time
     if len(rel.parts) > 2 and LOCALE_RE.match(rel.parts[0]) and rel.parts[1] == "calculators":
