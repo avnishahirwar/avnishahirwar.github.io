@@ -24,9 +24,9 @@ function injectedScripts(hostname, { optIn = true, main = true, words = 400, rob
   const inserted = [];
   const content = Array.from({ length: words }, (_, i) => 'word' + i).join(' ');
   let domReady;
+  const document = {
     readyState,
     addEventListener: (name, callback) => { if (name === 'DOMContentLoaded') domReady = callback; },
-  const document = {
     documentElement: { dataset: optIn ? { fcEnableAutoAds: 'true' } : {} },
     querySelector: selector => {
       if (selector === 'meta[name="robots"]') return robots == null ? null : { getAttribute: () => robots };
@@ -38,6 +38,7 @@ function injectedScripts(hostname, { optIn = true, main = true, words = 400, rob
   };
   vm.runInNewContext(source, { window: { location: { hostname }, __fcCmpLoaded: cmpLoaded }, document });
   if (readyState !== 'complete' && domReady) domReady();
+  return inserted;
 }
 
 const production = injectedScripts('friendlycalculator.in');
