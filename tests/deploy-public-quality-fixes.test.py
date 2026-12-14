@@ -51,6 +51,35 @@ class PublicQualityFixTests(unittest.TestCase):
             sitemap_html = sitemap.read_text(encoding='utf-8')
             self.assertNotIn('/calculators/age-in-weeks-calculator.html', sitemap_html)
 
+    def test_legacy_sitewide_adsense_loader_is_removed_and_gate_is_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root/'calculator').mkdir()
+            (root/'calculators').mkdir()
+            legacy = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script>'
+            gate = '<script src="/assets/adsense-domain-gate.js" defer></script>'
+            (root/'index.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            (root/'calculator/contact.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            (root/'calculators/loan-emi-calculator.html').write_text('<head>' + legacy + '</head>', encoding='utf-8')
+            eligible = root/'calculators/eligible.html'
+            eligible.write_text('<head>' + legacy + gate + '</head><body><main>' + ('useful content ' * 250) + '</main></body>', encoding='utf-8')
+
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+
+            for relative in ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html', 'calculators/eligible.html']:
+                html = (root/relative).read_text(encoding='utf-8')
+                self.assertNotIn('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', html)
+            self.assertIn('/assets/adsense-domain-gate.js', eligible.read_text(encoding='utf-8'))
+
+            # The published artifact must not keep stale cached CMP/shell code.
+            versioned = root/'calculators/versioned.html'
+            versioned.write_text('<head><script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></head>', encoding='utf-8')
+            subprocess.run(['python3', str(SCRIPT), str(root)], check=True, capture_output=True, text=True)
+            versioned_html = versioned.read_text(encoding='utf-8')
+            self.assertIn('/assets/fc-cmp.js?v=20261214-cmp-ready-v2', versioned_html)
+            self.assertIn('/assets/site-shell.js?v=20261214-cmp-ready-v2', versioned_html)
+
+
     def test_homepage_language_discovery_links_removed_without_hiding_selector(self):
         root = SCRIPT.resolve().parents[1]
         locales = (
