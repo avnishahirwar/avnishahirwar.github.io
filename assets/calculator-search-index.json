@@ -29316,5 +29316,33 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "years since historical event calculator elapsed years months days Indian world history date duration",
     "description": "Count the years, months and days elapsed since key events of Indian and world history."
+  },
+  {
+    "name": "Land Record Calculator",
+    "url": "/india-tools/land-record-calculator.html",
+    "category": "Property & Land",
+    "keywords": "land record calculator land area calculator land measurement square feet square metres acres hectares square yards land unit conversion india",
+    "description": "Convert Indian land measurements between square feet, square metres, acres, hectares and square yards. This tool does not retrieve official land records."
+  },
+  {
+    "name": "RGPV CGPA Calculator",
+    "url": "/india-tools/rgpv-cgpa-calculator.html",
+    "category": "Education",
+    "keywords": "rgpv cgpa calculator semester sgpa credit weighted cgpa rajiv gandhi proudyogiki vishwavidyalaya cgpa calculation",
+    "description": "Calculate a credit-weighted RGPV CGPA from semester SGPA values and corresponding semester credits."
+  },
+  {
+    "name": "Solar Subsidy Calculator",
+    "url": "/india-tools/solar-subsidy-calculator.html",
+    "category": "Energy & Solar",
+    "keywords": "solar subsidy calculator india pm surya ghar central subsidy rooftop solar cfa residential solar subsidy per kw",
+    "description": "Estimate the central residential rooftop solar subsidy from system capacity and the applicable PM Surya Ghar assistance rates."
+  },
+  {
+    "name": "Rooftop Solar Calculator",
+    "url": "/india-tools/rooftop-solar-calculator.html",
+    "category": "Energy & Solar",
+    "keywords": "rooftop solar calculator solar system size peak sun hours performance ratio roof area solar capacity india",
+    "description": "Estimate rooftop solar capacity using monthly electricity consumption, peak-sun hours, system performance ratio and available roof area."
   }
 ]
