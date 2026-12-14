@@ -24,12 +24,17 @@
     script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404';
     script.crossOrigin = 'anonymous';
     document.head.appendChild(script);
-    var safety = document.createElement('script');
-    safety.src = '/assets/ad-safety.js';
-    safety.defer = true;
-    document.head.appendChild(safety);
+    if (!document.querySelector('script[src*="ad-safety.js"]')) {
+      var safety = document.createElement('script');
+      safety.src = '/assets/ad-safety.js';
+      safety.defer = true;
+      document.head.appendChild(safety);
+    }
   }
 
+  // The CMP may become ready after DOMContentLoaded. Listen for its explicit
+  // readiness event and also handle the already-ready case without a race.
+  window.addEventListener('fc:consent-mode-ready', loadAdsAfterCmp);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadAdsAfterCmp, { once: true });
   } else {
