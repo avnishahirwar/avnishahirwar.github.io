@@ -23,6 +23,7 @@ The word counts are an engineering screening signal, not a Google quality score.
 2. Hardened `assets/adsense-domain-gate.js` so fallback locale pages and pages marked `data-quality-pass="thin"` fail closed even if a future template accidentally adds an automatic-ad flag. Existing noindex and minimum-content checks remain active.
 3. Corrected the CMP wording in `calculator/privacy.html` so it no longer says the European regulations message has been activated while the main privacy statement says publication is not yet verified. Google’s consent requirements are documented in [3]. The site now makes no claim that a live certified CMP is already active.
 4. The earlier Friendship Calculator batch is also present locally with a transparent five-factor self-check rather than a name hash; it must be tested and deployed separately with this batch if the owner wants both changes released together.
+5. A follow-up static eligibility pass removed the two remaining hard-coded AdSense loaders from under-400-word pages. The tracked inventory now has 1,185 direct loaders, with zero direct loaders on an under-400-word page.
 
 ## What the screenshots prove — and do not prove
 
