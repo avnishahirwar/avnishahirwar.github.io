@@ -7,10 +7,19 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
+const homepage = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const loanPage = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'loan-emi-calculator.html'), 'utf8');
+const salaryPage = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'salary-calculator.html'), 'utf8');
 assert.ok(source.includes("String(window.location.hostname || '').toLowerCase() !== 'friendlycalculator.in'"), 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.ok(source.includes('window.__fcCmpLoaded !== true'), 'ads fail closed until CMP consent defaults have executed');
 assert.ok(source.includes('DOMContentLoaded'), 'ads wait until deferred head scripts have completed');
+for (const [name, html] of [['homepage', homepage], ['loan EMI page', loanPage], ['salary page', salaryPage]]) {
+  assert.ok(html.includes('assets/fc-cmp.js'), name + ' loads the CMP');
+  assert.ok(html.includes('assets/adsense-domain-gate.js'), name + ' uses the consent-aware AdSense gate');
+  assert.ok(html.indexOf('assets/fc-cmp.js') < html.indexOf('assets/adsense-domain-gate.js'), name + ' loads the CMP before the AdSense gate');
+  assert.doesNotMatch(html, /<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, name + ' has no unconditional AdSense loader');
+}
 assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
