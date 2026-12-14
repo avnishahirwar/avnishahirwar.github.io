@@ -10,7 +10,7 @@ const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-s
 const salaryBreakupSource = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'salary-breakup-calculator.html'), 'utf8');
 assert.match(source, /window\.location\.hostname\.toLowerCase\(\)\s*!==\s*['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
-assert.doesNotMatch(salaryBreakupSource, /<script[^>]+pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/i, 'salary breakup must not bypass the consent-aware, opt-in AdSense gate');
+assert.doesNotMatch(salaryBreakupSource, /<script[^>]+pagead2?\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js/i, 'salary breakup must not bypass the consent-aware, opt-in AdSense gate');
 assert.match(salaryBreakupSource, /fc-cmp\\.js/, 'salary breakup loads the consent-management bootstrap');
 assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, 'canonical publisher script URL is retained');
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
