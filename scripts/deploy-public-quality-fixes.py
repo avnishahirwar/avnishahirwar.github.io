@@ -30,19 +30,9 @@ for dirpath, _, filenames in os.walk(root):
             continue
         out = html
 
-        # Bust cached shared CMP and shell scripts on every published page.
+        # Cache-bust the updated CMP and shared shell in the staged site.
         out = re.sub(r"""(/assets/fc-cmp\.js)(?:\?v=[^"'>\s]+)?""", r"\1?v=20261214-cmp-ready-v2", out, flags=re.I)
         out = re.sub(r"""(/assets/site-shell\.js)(?:\?v=[^"'>\s]+)?""", r"\1?v=20261214-cmp-ready-v2", out, flags=re.I)
-
-        # Strip legacy parser-inserted Auto Ads tags from every staged HTML page.
-        # Production ads may load only through the existing canonical-host,
-        # explicit-opt-in, CMP-ready and page-quality gates.
-        out = re.sub(
-            r'<script\b(?=[^>]*\bsrc\s*=\s*["\']https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script\s*>',
-            '',
-            out,
-            flags=re.I,
-        )
 
         # Keep all public privacy links on one canonical policy route.
         out = out.replace('href="/privacy-policy.html"', 'href="/calculator/privacy.html"')
