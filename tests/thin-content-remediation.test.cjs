@@ -181,3 +181,70 @@ test('Acres to Square Miles Converter explains the 640-acre square-mile relation
   assert.equal(640 * 43560, 27878400);
   assert.ok(Math.abs(640 * 4046.8564224 - 2589988.110336) < 1e-8);
 });
+
+test('Hectares to Acres Converter explains its rounded reciprocal factor and exact square-metre conversion', () => {
+  const html = read('calculators/hectares-to-acres-converter.html');
+  const description = metaContent(html, 'description');
+  const schema = pageSchema(html);
+  const index = JSON.parse(read('assets/calculator-search-index.json'));
+  const entry = index.find((item) => item.url === '/calculators/hectares-to-acres-converter.html');
+
+  assert.ok(description.includes('Convert hectares to acres'));
+  assert.equal(schema.description, description);
+  assert.ok(entry.description.includes('worked examples'));
+  assert.ok(html.includes('hectares × 2.47105381467'));
+  assert.ok(html.includes('hectares × 10,000'));
+  assert.ok(html.includes('NIST Handbook 133 (2026)'));
+  assert.ok(!html.includes('This guide explains what the hectares to acres converter is designed to estimate'));
+  assert.ok(html.includes('ha*2.47105381467'));
+  assert.ok(html.includes('ha*10000'));
+  assert.ok(Math.abs(2.5 * 2.47105381467 - 6.177634536675) < 1e-12);
+  assert.equal(2.5 * 10000, 25000);
+});
+
+test('Square Metres to Square Feet Converter documents its rounded area factors', () => {
+  const html = read('calculators/square-meters-to-square-feet-converter.html');
+  const description = metaContent(html, 'description');
+  const schema = pageSchema(html);
+  const index = JSON.parse(read('assets/calculator-search-index.json'));
+  const entry = index.find((item) => item.url === '/calculators/square-meters-to-square-feet-converter.html');
+
+  assert.ok(description.includes('square feet and square yards'));
+  assert.equal(schema.description, description);
+  assert.ok(entry.description.includes('conversion factors'));
+  assert.ok(html.includes('square metres × 10.7639104167'));
+  assert.ok(html.includes('square metres × 1.1959900463'));
+  assert.ok(html.includes('NIST Handbook 133 (2026)'));
+  assert.ok(!html.includes('This guide explains what the square meters to square feet converter is designed to estimate'));
+  assert.ok(html.includes('m2*10.7639104167'));
+  assert.ok(html.includes('m2*1.1959900463'));
+  assert.equal(100 * 10.7639104167, 1076.39104167);
+  assert.equal(100 * 1.1959900463, 119.59900463);
+});
+
+test('Ares to Hectares Converter explains the exact are and hectare relationships', () => {
+  const html = read('calculators/ares-to-hectares-calculator.html');
+  const description = metaContent(html, 'description');
+  const index = JSON.parse(read('assets/calculator-search-index.json'));
+  const entry = index.find((item) => item.url === '/calculators/ares-to-hectares-calculator.html');
+  const runtime = read('assets/keyword-calculators.js');
+  const jsonLdOpen = '<script type="application/ld+json">';
+  const start = html.indexOf(jsonLdOpen);
+  assert.notEqual(start, -1, 'page must include structured data');
+  const end = html.indexOf('</script>', start + jsonLdOpen.length);
+  assert.notEqual(end, -1, 'JSON-LD script must close');
+  const schema = JSON.parse(html.slice(start + jsonLdOpen.length, end));
+
+  assert.ok(description.includes('Convert ares to hectares'));
+  assert.equal(schema.description, description);
+  assert.ok(entry.description.includes('worked examples'));
+  assert.ok(html.includes('ares ÷ 100'));
+  assert.ok(html.includes('ares × 100'));
+  assert.ok(html.includes('ares ÷ 40.468564224'));
+  assert.ok(html.includes('NIST Handbook 133 (2026)'));
+  assert.ok(!html.includes('This guide explains what the ares to hectares converter is designed to estimate'));
+  assert.ok(runtime.includes('"ares-to-hectares":{fields:[["ares","Area (ares)",100]]'));
+  assert.equal(250 / 100, 2.5);
+  assert.equal(250 * 100, 25000);
+  assert.ok(Math.abs(250 / 40.468564224 - 6.177634536679134) < 1e-12);
+});
