@@ -23,11 +23,14 @@ const EXCLUDED_PATHS = new Set([
   'schema/_homepage.html',
   'hi/schema/_homepage.html',
   'calculators/psi-converter.html',
-  'seo-meta-tags.html'
+  'seo-meta-tags.html',
+  'embed/promotional-widget-snippet.html'
 ]);
 // Manually maintained additive URL-set covering canonical pages that the
 // locale generator excludes by policy; the top-level index must always list it.
 const ADDITIONS_SITEMAP = 'sitemap-additions.xml';
+const BRAND_IMAGE_URL = ORIGIN + '/assets/friendly-calculator-brand-illustration.svg';
+const BRAND_IMAGE_PAGES = new Set([ORIGIN + '/hi/index.html']);
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -156,10 +159,13 @@ function build() {
     const body = entries.map(item =>
       '  <url><loc>' + xmlEscape(item.loc) + '</loc>' +
       (item.lastmod ? '<lastmod>' + item.lastmod + '</lastmod>' : '') +
+      (BRAND_IMAGE_PAGES.has(item.loc)
+        ? '<image:image><image:loc>' + xmlEscape(BRAND_IMAGE_URL) + '</image:loc></image:image>'
+        : '') +
       '</url>'
     ).join('\n');
     const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
       body + '\n</urlset>\n';
     if (Buffer.byteLength(xml, 'utf8') > MAX_BYTES) throw new Error(locale + ' sitemap exceeds 50 MB.');
     outputs.set('sitemap-' + locale + '.xml', xml);
