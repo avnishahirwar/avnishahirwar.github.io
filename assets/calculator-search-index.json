@@ -29407,5 +29407,33 @@
     "category": "Finance",
     "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
     "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
+  },
+  {
+    "name": "Day of the Week for a Historical Date",
+    "url": "/calculators/day-of-week-for-historical-date-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "day of week historical date weekday finder Julian Gregorian calendar 15 August 1947",
+    "description": "Find the weekday of a historical date in the Julian or Gregorian calendar, with a worked example and the corresponding date in the other calendar."
+  },
+  {
+    "name": "Indian Eras Year Converter",
+    "url": "/calculators/indian-eras-year-converter.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "Indian eras year converter Vikram Samvat Shaka Samvat Kali Yuga Buddhist Era Bengali San Gupta Kollam",
+    "description": "Compare a Gregorian year with Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist, Bengali, Gupta and Kollam era year numbers."
+  },
+  {
+    "name": "Julian to Gregorian Date Converter",
+    "url": "/calculators/julian-to-gregorian-date-converter.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "Julian to Gregorian date converter Old Style New Style calendar conversion Julian Day Number",
+    "description": "Convert a date between Julian and Gregorian calendars, including the weekday, Julian Day Number and day difference."
+  },
+  {
+    "name": "Reign Length Calculator",
+    "url": "/calculators/reign-length-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "reign length calculator ruler king queen accession date end date regnal year duration",
+    "description": "Calculate a ruler's reign in years, months and days and identify the regnal year from accession and end dates."
   }
 ]
