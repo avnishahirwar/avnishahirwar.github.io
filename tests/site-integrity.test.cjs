@@ -70,7 +70,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, { window: { location: { hostname }, __fcCmpLoaded: true, addEventListener() {} }, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -260,25 +260,30 @@ test('Prime theme improves responsive calculator composition without hiding the 
   assert.match(css,/#fc-ai-lazy-launch\{\s*position:static!important;/);
 });
 
-test('shared Header More menu includes all requested subject category destinations', () => {
+test('shared Header More menu keeps primary categories out of the More dropdown', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  const categories=[
-    ["Economics","economic-calculators.html"],
-    ["Insurance","insurance-calculators.html"],
-    ["Agriculture","agriculture-calculators.html"],
-    ["International","/international/"],
-    ["Mathematics","math-calculators.html"],
-    ["Physics","physics-calculators.html"],
-    ["Chemistry","chemistry-calculators.html"],
-    ["Biology","biology-calculators.html"],
-    ["Science","science-calculators.html"]
-  ];
-  for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
-  }
+  const primaryStart=shell.indexOf('primaryLinks=[');
+  const primaryEnd=shell.indexOf(',productLabels=',primaryStart);
+  assert.ok(primaryStart>=0&&primaryEnd>primaryStart,'Primary navigation must be defined.');
+  const primary=shell.slice(primaryStart,primaryEnd);
+  assert.ok(primary.includes('["Economics",r+"economic-calculators.html"]'));
+  assert.ok(primary.includes('["Insurance",r+"insurance-calculators.html"]'));
+  assert.ok(primary.includes('[nav.global,globalCalculatorsUrl]'),'Global Calculators must remain a primary link.');
+  const moreStart=shell.indexOf('moreCategoryLinks=[');
+  const moreEnd=shell.indexOf('],moreLinks=',moreStart);
+  assert.ok(moreStart>=0&&moreEnd>moreStart,'More category links must be defined.');
+  const more=shell.slice(moreStart,moreEnd);
+  for(const [label,href] of [
+    ['Agriculture','agriculture-calculators.html'],
+    ['Mathematics','math-calculators.html'],
+    ['Physics','physics-calculators.html'],
+    ['Chemistry','chemistry-calculators.html'],
+    ['Biology','biology-calculators.html'],
+    ['Science','science-calculators.html']
+  ]) assert.ok(more.includes('["'+label+'",r+"'+href+'"]'),label+' must be present in More.');
+  assert.doesNotMatch(more,/Economics|Insurance|International/,'Primary links must not be duplicated in More.');
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
-
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
@@ -290,7 +295,8 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(!header.includes('+currencyControl+'));
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
+  assert.ok(shell.includes('existingHeader.replaceWith(h)'));
+  assert.ok(shell.includes('document.body.prepend(h)'),'Header must have a safe fallback when no legacy header exists.');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
@@ -379,7 +385,8 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('getLocalCalculatorTarget'));
   assert.ok(shell.includes('scrollIntoView'));
-  assert.ok(shell.includes('Practical tools for everyday calculations.'));
+  const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.ok(homepage.includes('Practical tools for everyday calculations.'));
 });
 
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
@@ -2499,7 +2506,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
@@ -2514,7 +2521,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
     '  display: grid !important;'
   ].join('\n');
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
-  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
+  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\)\s*minmax\(0,\s*1\.15fr\)/);
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
@@ -2589,19 +2596,16 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared production-host-gated GTM bootstrap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /<script[^>]+src="\\/assets\\/site-shell\\.js[^"]*"[^>]*defer/);
+    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL/);
+    assert.doesNotMatch(html, /gtag\\(['"]config['"],['"]G-QVWQSEDRGL/);
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(shell, /isProductionAnalyticsHost=\\["friendlycalculator\\.in","www\\.friendlycalculator\\.in"\\]\\.includes/);
+  assert.match(shell, /googletagmanager\\.com\\/gtm\\.js\\?id=GTM-MGJQH4DB/);
+  assert.match(shell, /if\\(isProductionAnalyticsHost/);
 });
