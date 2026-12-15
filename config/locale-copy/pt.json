@@ -1,0 +1,99 @@
+{
+  "direction": "ltr",
+  "ui": {
+    "home": "Início",
+    "allCalculators": "Todas as calculadoras",
+    "useTool": "Use a calculadora",
+    "howTitle": "Como usar",
+    "formulaTitle": "Fórmula",
+    "exampleTitle": "Exemplo resolvido",
+    "faqTitle": "Perguntas frequentes",
+    "related": "Calculadoras relacionadas",
+    "englishVersion": "Abrir a versão em inglês",
+    "footerNav": "Navegação do rodapé",
+    "about": "Sobre",
+    "privacy": "Privacidade",
+    "contact": "Contato"
+  },
+  "calculatorTitles": {
+    "bmi-calculator": "Calculadora de IMC",
+    "percentage-calculator": "Calculadora de porcentagem",
+    "age-calculator": "Calculadora de idade"
+  },
+  "calculators": {
+    "bmi-calculator": {
+      "title": "Calculadora de IMC (índice de massa corporal) | Friendly Calculator",
+      "description": "Calcule o índice de massa corporal (IMC) a partir do peso e da altura. O IMC é uma medida de triagem e não um diagnóstico médico.",
+      "h1": "Calculadora de IMC",
+      "kicker": "Calculadora de saúde",
+      "lede": "Calcule seu índice de massa corporal com o peso em quilogramas e a altura em centímetros. O resultado é uma medida de triagem e não substitui uma avaliação médica.",
+      "labels": {
+        "weight": "Peso (kg)",
+        "height": "Altura (cm)"
+      },
+      "button": "Calcular IMC",
+      "how": "Digite o peso em quilogramas e a altura em centímetros. Ao clicar no botão, o IMC aparece com duas casas decimais. Não convertemos as unidades: se você tem libras ou pés, converta antes.",
+      "formula": "Primeiro a altura passa de centímetros para metros, dividindo por 100. Depois essa altura é elevada ao quadrado e o peso é dividido por esse valor: <code>IMC = peso (kg) / altura (m)²</code>. O resultado é expresso em kg/m².",
+      "example": "Com 65 kg e 170 cm: a altura em metros é 1,70. Ao quadrado, dá 2,89. Dividindo 65 por 2,89, o IMC é 22,49 kg/m².",
+      "faq": [
+        ["O IMC indica se estou saudável?", "Não sozinho. O IMC relaciona peso e altura, mas não separa gordura de músculo e não considera idade, sexo, gestação ou estrutura corporal. Qualquer interpretação de saúde deve ser feita por um profissional."],
+        ["Posso informar altura em pés ou peso em libras?", "Esta página aceita centímetros e quilogramas. Se você mede em pés e polegadas, converta para centímetros; se pesa em libras, converta para quilogramas e guarde o valor convertido junto do resultado."],
+        ["Por que 22,49 às vezes aparece como 22,5?", "Por causa do arredondamento no número de casas decimais. O valor sem arredondar é aproximado (22,4913 para 65 kg e 170 cm); com duas casas é 22,49 e com uma é 22,5. A fórmula e os dados são os mesmos."]
+      ],
+      "resultLabel": "Seu IMC",
+      "note": "O IMC é uma medida de triagem e não um diagnóstico. Não considera idade, sexo, gestação nem composição corporal.",
+      "errNumber": "Informe um peso e uma altura válidos, maiores que zero.",
+      "review": "Confira as unidades, os dados e o arredondamento antes de usar o resultado. Esta página não oferece orientação médica."
+    },
+    "percentage-calculator": {
+      "title": "Calculadora de porcentagem | Friendly Calculator",
+      "description": "Calcule a porcentagem de um valor e também o valor aumentado e reduzido nessa porcentagem, com o cálculo passo a passo.",
+      "h1": "Calculadora de porcentagem",
+      "kicker": "Calculadora de matemática",
+      "lede": "Obtenha a porcentagem de um valor e veja também esse valor aumentado e reduzido na mesma porcentagem, com os números visíveis.",
+      "labels": {
+        "a": "Porcentagem (%)",
+        "b": "Valor base"
+      },
+      "button": "Calcular",
+      "how": "Digite a porcentagem no primeiro campo e o valor base no segundo. A página mostra três resultados: a parte correspondente à porcentagem, o valor aumentado e o valor reduzido.",
+      "formula": "A parte é o valor base multiplicado pela porcentagem e dividido por 100: <code>parte = base × porcentagem / 100</code>. O valor aumentado é <code>base × (1 + porcentagem/100)</code> e o reduzido é <code>base × (1 − porcentagem/100)</code>.",
+      "example": "Com 15% e base 800: a parte é 800 × 15 / 100 = 120. O valor aumentado é 800 × 1,15 = 920 e o reduzido é 800 × 0,85 = 680.",
+      "faq": [
+        ["Qual é a diferença entre porcentagem e ponto percentual?", "A porcentagem expressa uma proporção sobre 100. O ponto percentual mede a diferença entre duas porcentagens: ir de 10% para 12% são 2 pontos percentuais, embora seja um aumento de 20% sobre o valor inicial."],
+        ["Por que aumentar e reduzir não voltam ao mesmo valor?", "Porque as duas contas partem de bases diferentes. Subir 15% e depois cair 15% não retorna ao início: 800 vira 920 e depois 782, pois a segunda conta é feita sobre 920."],
+        ["Posso usar decimais?", "Sim. Os dois campos aceitam decimais, por exemplo 7,5% sobre 1.250,50. O resultado é arredondado em duas casas apenas para exibição."]
+      ],
+      "resultOne": "Porcentagem do valor",
+      "resultTwo": "Valor aumentado",
+      "resultThree": "Valor reduzido",
+      "note": "Os resultados são arredondados em duas casas apenas para exibição; o cálculo usa os valores completos.",
+      "errNumber": "Informe uma porcentagem e um valor base válidos.",
+      "review": "Confira a porcentagem, a base e o arredondamento antes de usar o resultado."
+    },
+    "age-calculator": {
+      "title": "Calculadora de idade exata em anos, meses e dias | Friendly Calculator",
+      "description": "Calcule a idade exata em anos, meses e dias a partir da data de nascimento e de uma data de referência.",
+      "h1": "Calculadora de idade",
+      "kicker": "Calculadora de datas",
+      "lede": "Veja a idade completa em anos, meses e dias comparando a data de nascimento com a data que você escolher.",
+      "labels": {
+        "dob": "Data de nascimento",
+        "asof": "Calcular a idade em (opcional)"
+      },
+      "button": "Calcular idade",
+      "how": "Digite a data de nascimento. Se deixar a data de referência vazia, a página usa a data de hoje do seu dispositivo. O resultado mostra anos, meses e dias completos.",
+      "formula": "Ano, mês e dia são subtraídos separadamente. Se o dia ficar negativo, toma-se o último dia do mês anterior e subtrai-se um mês; se o mês ficar negativo, soma-se um ano. Assim chegamos à idade em anos, meses e dias completos.",
+      "example": "Para quem nasceu em 15 de junho de 1995, em 16 de dezembro de 2026 a idade é 31 anos, 6 meses e 1 dia.",
+      "faq": [
+        ["Por que o resultado não é só a diferença de anos?", "Porque a idade completa depende do dia e do mês. Entre duas datas pode haver um ano civil de diferença sem que o último ano tenha se completado, e a subtração simples de anos costuma somar um ano a mais."],
+        ["E os anos bissextos?", "Eles são considerados ao calcular os dias do mês anterior quando o dia fica negativo. Por isso o resultado pode variar em um dia dependendo das datas."],
+        ["A data de hoje vem do meu aparelho?", "Sim. Se o campo de referência ficar vazio, a página usa a data do sistema do seu navegador; por isso o resultado muda se a data do aparelho estiver errada."]
+      ],
+      "resultLabel": "Idade (anos / meses / dias)",
+      "note": "O cálculo usa a data do seu dispositivo quando você não informa uma data de referência.",
+      "errDate": "Informe uma data de nascimento válida e anterior à data de referência.",
+      "review": "Confira as datas e o fuso horário do seu dispositivo antes de usar o resultado."
+    }
+  }
+}

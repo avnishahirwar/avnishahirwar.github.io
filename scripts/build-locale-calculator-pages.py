@@ -53,6 +53,19 @@ def title_from_slug(slug: str) -> str:
     return " ".join(part.capitalize() for part in stem.split("-"))
 
 
+def native_page_names(source: Path) -> set[str]:
+    """Locale pages written in the target language by the translation builder."""
+    names = set()
+    for page in source.glob("*.html"):
+        try:
+            head = page.read_text(encoding="utf-8", errors="ignore")[:400]
+        except OSError:
+            continue
+        if 'data-fc-locale-content="native"' in head:
+            names.add(page.name)
+    return names
+
+
 def load_locale_meta() -> dict:
     catalogue = json.loads(CATALOGUE.read_text(encoding="utf-8"))
     return {
@@ -86,10 +99,11 @@ def build(target: Path, phase: str, dry_run: bool) -> int:
         dest = target / locale / "calculators"
         if not dry_run:
             dest.mkdir(parents=True, exist_ok=True)
+        native = native_page_names(source)
 
         for page in sorted(source.glob("*.html")):
             slug = page.name
-            if slug in keep:
+            if slug in native or slug in keep:
                 if phase in ("all", "full"):
                     copied_bytes += page.stat().st_size
                     if not dry_run:
