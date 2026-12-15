@@ -9,13 +9,14 @@
  * Whether an ad is actually requested is still decided in the browser by
  * assets/adsense-domain-gate.js after the consent platform reports ready.
  *
- * Usage: node scripts/adsense-enable-eligible.cjs [--dry-run]
+ * Usage: node scripts/adsense-enable-eligible.cjs [directory] [--dry-run]
  */
 const fs = require('node:fs');
 const path = require('node:path');
 const { isIneligible, visibleMainWords } = require('./adsense-ad-eligibility-pass.cjs');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT_ARG = process.argv.slice(2).filter(a => !a.startsWith('--'))[0];
+const ROOT = ROOT_ARG ? path.resolve(ROOT_ARG) : path.resolve(__dirname, '..');
 const DRY = process.argv.includes('--dry-run');
 const SKIP = new Set(['.git', 'node_modules', 'tests', 'docs', 'admin', 'config', '_data', 'avnish-ai']);
 const GATE = '/assets/adsense-domain-gate.js';

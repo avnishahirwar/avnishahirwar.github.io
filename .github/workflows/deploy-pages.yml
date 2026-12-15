@@ -64,6 +64,15 @@ jobs:
       - name: Apply staged public SEO and policy fixes
         run: python3 scripts/deploy-public-quality-fixes.py _site
 
+      # Runs on the staged copy, after every page rewrite, so a regeneration that
+      # drops the marker cannot silently switch ads off, and a page that should
+      # not carry ads cannot keep them. Publisher script loading stays inside
+      # assets/adsense-domain-gate.js, which waits for the consent platform.
+      - name: Enforce consent-gated ad eligibility on the staged site
+        run: |
+          node scripts/adsense-ad-eligibility-pass.cjs _site
+          node scripts/adsense-enable-eligible.cjs _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

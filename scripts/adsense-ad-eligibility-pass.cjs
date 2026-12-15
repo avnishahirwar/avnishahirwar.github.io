@@ -6,11 +6,12 @@
  * ads remain opt-in, and only substantive, indexable pages with >=400 visible
  * main words may retain data-fc-enable-auto-ads="true".
  *
- * Usage: node scripts/adsense-ad-eligibility-pass.cjs [--dry-run]
+ * Usage: node scripts/adsense-ad-eligibility-pass.cjs [directory] [--dry-run]
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT_ARG = process.argv.slice(2).filter(a => !a.startsWith('--'))[0];
+const ROOT = ROOT_ARG ? path.resolve(ROOT_ARG) : path.resolve(__dirname, '..');
 const DRY = process.argv.includes('--dry-run');
 const SKIP = new Set(['.git','node_modules','tests','docs','docs','admin','config','_data','avnish-ai']);
 const attrRe = /data-fc-enable-auto-ads\s*=\s*(["'])true\1/i;
