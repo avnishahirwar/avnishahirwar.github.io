@@ -90,3 +90,11 @@ for dirpath, _, filenames in os.walk(root):
             changed += 1
 
 print('Public quality fixes: changed %d staged files' % changed)
+
+# Every page has to expose the policy pages: AdSense requires the privacy policy
+# to be reachable from anywhere on the site, and only the calculator templates
+# carried the shared footer. Runs last so earlier rewrites are already applied.
+footer_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deploy-site-footer.py')
+if os.path.exists(footer_script):
+    import subprocess
+    subprocess.run([sys.executable, footer_script, root], check=True)
