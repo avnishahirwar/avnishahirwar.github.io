@@ -154,6 +154,7 @@
           : fallbackSources.filter(item => item.bank !== 'RBI');
         html += '<p class="fc-rate-note">Official sources: ' + fallback.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
       }
+      html += '<p class="fc-rate-note"><a href="/calculators/bank-interest-rates-directory.html">Official rate pages for more Indian banks &rarr;</a></p>';
       html += '<p class="fc-rate-note">' + esc(data.disclaimer || '') + '</p>';
       section.innerHTML = '<h2>' + title + '</h2>' + html;
     })

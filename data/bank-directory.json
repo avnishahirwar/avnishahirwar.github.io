@@ -1,0 +1,340 @@
+{
+ "generated_at": "2026-12-15T03:01:24Z",
+ "method": "Each bank's own homepage was fetched, an official interest-rate page was discovered from that homepage's links, and the page was then fetched and checked for published percentage rates. Banks whose pages could not be confirmed are listed as unverified and carry no rate figure.",
+ "verified_count": 18,
+ "total_count": 31,
+ "banks": [
+  {
+   "bank": "State Bank of India",
+   "group": "Public sector",
+   "homepage": "https://sbi.bank.in/",
+   "deposit_page": "https://sbi.bank.in/web/interest-rates/interest-rates/deposit-rates#domestic-term-deposits",
+   "home_loan_page": "https://sbi.bank.in/web/yono/home-loan",
+   "status": "verified",
+   "note": "",
+   "identity": "page body",
+   "bank_title": "SBI - Loans, Accounts, Cards, Investment, Deposits, Net Banking - Personal Banking",
+   "deposit_quality": 6,
+   "home_loan_quality": 3
+  },
+  {
+   "bank": "Punjab National Bank",
+   "group": "Public sector",
+   "homepage": "https://pnb.bank.in/",
+   "deposit_page": "https://pnb.bank.in/Interest-Rates-Deposit.html",
+   "home_loan_page": null,
+   "status": "verified",
+   "note": "",
+   "identity": "page body",
+   "bank_title": "Personal Banking | Corporate Banking | Netbanking Services| Bank | PNB",
+   "deposit_quality": 6
+  },
+  {
+   "bank": "Bank of Baroda",
+   "group": "Public sector",
+   "homepage": "https://bankofbaroda.bank.in/",
+   "deposit_page": "https://bankofbaroda.bank.in/accounts/term-deposit/fixed-deposit",
+   "home_loan_page": "https://bankofbaroda.bank.in/loans/home-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Bank of Baroda - Personal Banking, NetBanking, Corporate Banking, NRI Banking Services Online",
+   "deposit_quality": 5,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "Canara Bank",
+   "group": "Public sector",
+   "homepage": "https://www.canarabank.bank.in/",
+   "deposit_page": "https://www.canarabank.bank.in/fixed-deposit",
+   "home_loan_page": "https://www.canarabank.bank.in/canara-home-loan-plus",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Canara Bank - Personal & Corporate Banking Services",
+   "deposit_quality": 6,
+   "home_loan_quality": 5
+  },
+  {
+   "bank": "Union Bank of India",
+   "group": "Public sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: URLError"
+  },
+  {
+   "bank": "Bank of India",
+   "group": "Public sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: HTTPError"
+  },
+  {
+   "bank": "Bank of Maharashtra",
+   "group": "Public sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: URLError"
+  },
+  {
+   "bank": "Central Bank of India",
+   "group": "Public sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: URLError"
+  },
+  {
+   "bank": "Indian Bank",
+   "group": "Public sector",
+   "homepage": "https://indianbank.bank.in/en/",
+   "deposit_page": "https://indianbank.bank.in/en/deposit-rates",
+   "home_loan_page": "https://indianbank.bank.in/en/home-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Personal & Home Loan - Digital Banking Services - Indian Bank",
+   "deposit_quality": 6,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "Indian Overseas Bank",
+   "group": "Public sector",
+   "homepage": "https://www.iob.bank.in/en/",
+   "deposit_page": "https://www.iob.bank.in/en/unfixed-deposit",
+   "home_loan_page": "https://www.iob.bank.in/en/home-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Indian Overseas Bank: Personal Banking | One Stop Banking Solution - IOB",
+   "deposit_quality": 5,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "UCO Bank",
+   "group": "Public sector",
+   "homepage": "https://www.ucobank.com/en/",
+   "deposit_page": "https://uco.bank.in/en/web/guest/fixed-deposit",
+   "home_loan_page": null,
+   "status": "verified",
+   "note": "",
+   "bank_title": "Welcome to UCO Bank | Trusted Banking for Every Need",
+   "deposit_quality": 6
+  },
+  {
+   "bank": "Punjab and Sind Bank",
+   "group": "Public sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: URLError"
+  },
+  {
+   "bank": "HDFC Bank",
+   "group": "Private sector",
+   "homepage": "https://www.hdfc.bank.in/",
+   "deposit_page": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate",
+   "home_loan_page": "https://homeloans.hdfc.bank.in/housing-loans/home-loans",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Personal Banking & Netbanking Services | HDFC Bank",
+   "deposit_quality": 3,
+   "home_loan_quality": 3
+  },
+  {
+   "bank": "ICICI Bank",
+   "group": "Private sector",
+   "homepage": "https://www.icici.bank.in/",
+   "deposit_page": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates#interest-rates-table-all",
+   "home_loan_page": "https://www.icici.bank.in/personal-banking/loans/home-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "ICICI Bank - Personal, Business, Corporate and NRI Banking Online",
+   "deposit_quality": 6,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "Axis Bank",
+   "group": "Private sector",
+   "homepage": "https://www.axis.bank.in/",
+   "deposit_page": "https://www.axis.bank.in/deposits/fixed-deposits/fd-interest-rates",
+   "home_loan_page": "https://www.axis.bank.in/loans/home-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Personal Banking | Internet Banking | Corporate, NRI Banking Services Online - Axis Bank",
+   "deposit_quality": 5,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "Kotak Mahindra Bank",
+   "group": "Private sector",
+   "homepage": "https://www.kotak.bank.in/en/home.html",
+   "deposit_page": "https://www.kotak.bank.in/en/personal-banking/deposits/fixed-deposit.html",
+   "home_loan_page": "https://www.kotak.bank.in/en/personal-banking/loans/home-loan.html",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Personal Banking, Corporate Banking, NRI Banking | Kotak Mahindra Bank",
+   "deposit_quality": 6,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "IndusInd Bank",
+   "group": "Private sector",
+   "homepage": "https://www.indusind.bank.in/",
+   "deposit_page": "https://www.indusind.bank.in/in/en/personal/fixed-deposit-interest-rate.html?utm_source=website&utm_medium=header_nav&utm_campaign=interest_rates_and_offers-fixed_deposit",
+   "home_loan_page": "https://www.indusind.bank.in/in/en/personal/loans/home-loan.html",
+   "status": "verified",
+   "note": "",
+   "bank_title": "IndusInd Bank - Cards, Loans, Accounts, Personal & NRI Banking Online",
+   "deposit_quality": 6,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "Yes Bank",
+   "group": "Private sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: TimeoutError"
+  },
+  {
+   "bank": "Federal Bank",
+   "group": "Private sector",
+   "homepage": "https://www.federal.bank.in/",
+   "deposit_page": "https://www.federal.bank.in/deposit-rate",
+   "home_loan_page": "https://www.federal.bank.in/housing-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Personal Banking Services | NRI, Business, & Online Banking | Federal Bank",
+   "deposit_quality": 6,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "IDFC FIRST Bank",
+   "group": "Private sector",
+   "homepage": "https://www.idfcfirst.bank.in/",
+   "deposit_page": "https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-deposit?utm_source=website&utm_medium=L1PersonalDeposits&utm_campaign=FD",
+   "home_loan_page": "https://www.idfcfirst.bank.in/personal-banking/loans/home-loan?utm_source=website&utm_medium=L1PersonalLoans&utm_campaign=HL",
+   "status": "verified",
+   "note": "",
+   "bank_title": "IDFC FIRST Bank -  Personal Banking, Loans, Accounts, Cards, Investment | IDFC FIRST Bank",
+   "deposit_quality": 5,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "Bandhan Bank",
+   "group": "Private sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: TimeoutError"
+  },
+  {
+   "bank": "South Indian Bank",
+   "group": "Private sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: HTTPError"
+  },
+  {
+   "bank": "Karur Vysya Bank",
+   "group": "Private sector",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: URLError"
+  },
+  {
+   "bank": "City Union Bank",
+   "group": "Private sector",
+   "homepage": "https://www.cityunionbank.bank.in/",
+   "deposit_page": "https://www.cityunionbank.bank.in/cub-fd-fixed-deposit-at-best-interest-rates",
+   "home_loan_page": "https://www.cityunionbank.bank.in/cub-housing-loan-home-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "City Union Bank – Trusted Banking Solutions | Accounts, Loans & Digital Services",
+   "deposit_quality": 3,
+   "home_loan_quality": 2
+  },
+  {
+   "bank": "RBL Bank",
+   "group": "Private sector",
+   "homepage": "https://www.rbl.bank.in/",
+   "deposit_page": "https://www.rbl.bank.in/interest-rates?tab=fixed-deposit",
+   "home_loan_page": "https://www.rbl.bank.in/personal-banking/loans/housing-loan",
+   "status": "verified",
+   "note": "",
+   "bank_title": "Savings & Current Accounts, Loans, Credit Cards, NRI Services, Investments | RBL Bank",
+   "deposit_quality": 6,
+   "home_loan_quality": 3
+  },
+  {
+   "bank": "DBS Bank India",
+   "group": "Private sector",
+   "homepage": "https://www.dbs.bank.in/in/index/default.page",
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "no official rate page was discovered from the homepage",
+   "bank_title": "DBS Bank | India"
+  },
+  {
+   "bank": "CSB Bank",
+   "group": "Private sector",
+   "homepage": "https://www.csb.bank.in/",
+   "deposit_page": "https://www.csb.bank.in/interest-rates",
+   "home_loan_page": null,
+   "status": "verified",
+   "note": "",
+   "bank_title": "Experience Heritage, Trust & Innovation in Banking | CSB Bank",
+   "deposit_quality": 6
+  },
+  {
+   "bank": "AU Small Finance Bank",
+   "group": "Small finance",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: HTTPError"
+  },
+  {
+   "bank": "Equitas Small Finance Bank",
+   "group": "Small finance",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: HTTPError"
+  },
+  {
+   "bank": "Ujjivan Small Finance Bank",
+   "group": "Small finance",
+   "homepage": null,
+   "deposit_page": null,
+   "home_loan_page": null,
+   "status": "unverified",
+   "note": "homepage fetch failed: URLError"
+  },
+  {
+   "bank": "Jana Small Finance Bank",
+   "group": "Small finance",
+   "homepage": "https://www.jana.bank.in/",
+   "deposit_page": "https://www.jana.bank.in/deposits/regular-fixed-deposit/",
+   "home_loan_page": null,
+   "status": "verified",
+   "note": "",
+   "bank_title": "Jana Small Finance Bank | Online Banking and Financial Services",
+   "deposit_quality": 6
+  }
+ ]
+}
