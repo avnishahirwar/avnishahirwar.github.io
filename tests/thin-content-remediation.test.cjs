@@ -59,9 +59,9 @@ test('Coupon Rate Calculator explains its decimal-rate convention and payment me
   assert.ok(!html.includes('<meta name="robots" content="noindex'));
 
   const annual = config.equations.find((item) => item.lhs === 'coup_annual' && item.rhs.includes('faceValue') && item.rhs.includes('coup_rate'));
-  const perPayment = config.equations.find((item) => item.lhs === 'couponPerPeriod' && item.rhs.includes('coup_annual') && item.rhs.includes('couponFrequency'));
+  const perPayment = config.equations.find((item) => item.lhs === 'couponPerPeriod' && item.rhs.includes('coup_rate') && item.rhs.includes('faceValue') && item.rhs.includes('couponFrequency'));
   assert.equal(annual.formula, 'coup_rate*faceValue');
-  assert.equal(perPayment.formula, 'coup_annual/couponFrequency');
+  assert.equal(perPayment.formula, 'coup_rate*faceValue/couponFrequency');
 
   const annualExample = 10000 * 0.08;
   const perPaymentExample = annualExample / 2;
@@ -125,7 +125,7 @@ test('Acres to Hectares Converter explains the exact international-acre factors'
   assert.ok(html.includes('acres*4046.8564224'));
 
   const acres = 2.5;
-  assert.equal(acres * 0.40468564224, 1.0117141056);
+  assert.ok(Math.abs(acres * 0.40468564224 - 1.0117141056) < 1e-12);
   assert.equal(acres * 4046.8564224, 10117.141056);
 });
 
@@ -179,5 +179,5 @@ test('Acres to Square Miles Converter explains the 640-acre square-mile relation
   assert.equal(640 / 640, 1);
   assert.equal(1280 / 640, 2);
   assert.equal(640 * 43560, 27878400);
-  assert.equal(640 * 4046.8564224, 2589988.110336);
+  assert.ok(Math.abs(640 * 4046.8564224 - 2589988.110336) < 1e-8);
 });
