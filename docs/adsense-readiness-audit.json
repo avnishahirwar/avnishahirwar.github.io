@@ -100,9 +100,10 @@
  },
  "login_walls": [],
  "ads": {
-  "pages_with_ad_code": 17,
+  "pages_with_ad_code": 0,
   "hidden_ad_tags": [],
-  "click_here_labels": []
+  "click_here_labels": [],
+  "pages_opted_in_auto_ads": 728
  },
  "age": {
   "children_statement": true,

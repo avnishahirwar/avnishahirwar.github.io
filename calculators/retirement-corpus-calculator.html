@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
+<html lang="en" data-fc-enable-auto-ads="true"><head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Retirement Corpus Calculator India – How Much Do You Need | Friendly Calculator</title><meta name="description" content="Estimate the retirement corpus you need from monthly expenses, inflation and years to retirement, with the method and a worked example."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://friendlycalculator.in/calculators/retirement-corpus-calculator.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
 
@@ -80,4 +80,4 @@ const money=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})
 const pct=(n,t)=>t?((n/t)*100).toFixed(2)+'%':'0.00%';
 form.addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries([...new FormData(form)].map(([k,x])=>[k,Number(x)]));if(Object.values(v).some(x=>!Number.isFinite(x)||x<0)){out.textContent='Please enter valid non-negative numbers.';return;}try{const calculate=(v)=>{const r=Math.pow(1+Number(v.rate)/100,1/12)-1,n=Math.round(Number(v.years)*12),c=Number(v.monthly),fv0=Number(v.current)*Math.pow(1+r,n),fvs=r===0?c*n:c*(Math.pow(1+r,n)-1)/r;return `Estimated retirement corpus: ${money(fv0+fvs)} | Future value of current savings: ${money(fv0)} | Future value of contributions: ${money(fvs)}`;};out.textContent=calculate(v);}catch(err){out.textContent='Unable to calculate. Please review your inputs.';}});
 </script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script><script defer src="/assets/share-print.js?v=20261207"></script>
-</body></html>
+<script src="/assets/adsense-domain-gate.js?v=20261216-consent-gate" defer></script></body></html>

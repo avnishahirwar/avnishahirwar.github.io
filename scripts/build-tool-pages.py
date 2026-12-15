@@ -239,7 +239,7 @@ def build(page: dict) -> str:
     related = "".join(f'<li><a href="{href}">{esc(text)}</a></li>' for href, text in page["related"])
 
     return f"""<!doctype html>
-<html lang="en"><head><style id="fc-render-guard">html{{display:block!important}}html:not(.fc-embed-mode),body{{visibility:visible!important}}</style>
+<html lang="en" data-fc-enable-auto-ads="true"><head><style id="fc-render-guard">html{{display:block!important}}html:not(.fc-embed-mode),body{{visibility:visible!important}}</style>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(page['title'])}</title><meta name="description" content="{esc(page['description'])}">
 <link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -251,7 +251,7 @@ def build(page: dict) -> str:
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(faq_json, ensure_ascii=False)}</script>
 <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script>
+<script defer src="/assets/adsense-domain-gate.js"></script>
 </head>
 <body data-calculator="{page['slug']}"><main class="fc-wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / {esc(page['nav'])}</nav>
 <header class="fc-hero"><p class="fc-muted">{esc(page['kicker'])}</p><h1>{esc(page['h1'])}</h1><p class="fc-muted">{esc(page['lede'])}</p></header>

@@ -175,8 +175,11 @@ def main() -> None:
     ad_pages = 0
     hidden_ad = []
     clickbait = []
+    opted_in = 0
     for path in [ROOT / "index.html"] + calc_files:
         html = read(path)
+        if re.search(r'data-fc-enable-auto-ads\s*=\s*["\']true["\']', html, re.I):
+            opted_in += 1
         if not AD_SNIPPET.search(html):
             continue
         ad_pages += 1
@@ -187,7 +190,8 @@ def main() -> None:
         if len(clickbait) < 10 and re.search(r">\s*(?:click here|tap here)\s*<", strip_tags(html), re.I):
             clickbait.append(path.name)
     report["ads"] = {"pages_with_ad_code": ad_pages, "hidden_ad_tags": hidden_ad[:10],
-                     "click_here_labels": clickbait}
+                     "click_here_labels": clickbait,
+                     "pages_opted_in_auto_ads": opted_in}
 
     # age statement
     privacy = read(ROOT / "calculator/privacy.html")
