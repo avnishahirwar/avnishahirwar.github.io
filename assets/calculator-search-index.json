@@ -605,14 +605,14 @@
     "url": "/calculators/acres-to-hectares-converter.html",
     "category": "Converters, Data & Technology",
     "keywords": "acres hectares area conversion",
-    "description": "Convert acres into hectares and square metres."
+    "description": "Convert acres to hectares and square metres with exact NIST area factors. Review formula, worked examples and land-measurement limitations."
   },
   {
     "name": "Acres to Square Feet Calculator",
     "url": "/calculators/acres-to-square-feet-calculator.html",
     "category": "Converters, Data & Technology",
     "keywords": "acres square feet area conversion",
-    "description": "Convert acres into square feet."
+    "description": "Convert acres to square feet using the exact 43,560 square feet per acre factor. See worked examples and property-area limitations."
   },
   {
     "name": "Acres to Square Feet Converter",
