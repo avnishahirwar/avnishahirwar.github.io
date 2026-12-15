@@ -150,3 +150,31 @@ test('Acres to Square Feet Calculator explains the exact acre-to-square-feet fac
   assert.equal(1.5 * 43560, 65340);
   assert.equal(2.5 * 43560, 108900);
 });
+
+
+test('Acres to Square Miles Converter explains the 640-acre square-mile relationship', () => {
+  const html = read('calculators/acres-to-square-miles-calculator.html');
+  const description = metaContent(html, 'description');
+  const schemaMatch = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
+  assert.ok(schemaMatch, 'page must include structured data');
+  const schema = JSON.parse(schemaMatch[1]);
+  const index = JSON.parse(read('assets/calculator-search-index.json'));
+  const entry = index.find((item) => item.url === '/calculators/acres-to-square-miles-calculator.html');
+
+  assert.ok(description.includes('NIST area factors'));
+  assert.equal(schema.description, description);
+  assert.equal(entry.description, 'Convert acres to square miles, square feet and square metres with NIST area factors, clear formulas and worked land-area examples.');
+  assert.ok(html.includes('Square miles = acres ÷ 640'));
+  assert.ok(html.includes('Square feet = acres × 43,560'));
+  assert.ok(html.includes('Square metres = acres × 4,046.8564224'));
+  assert.ok(html.includes('160 ÷ 640 = 0.25'));
+  assert.ok(html.includes('NIST Handbook 44 (2026)'));
+  assert.ok(!html.includes('This guide explains what the acres to square miles converter is designed to estimate'));
+
+  assert.equal(160 / 640, 0.25);
+  assert.equal(320 / 640, 0.5);
+  assert.equal(640 / 640, 1);
+  assert.equal(1280 / 640, 2);
+  assert.equal(640 * 43560, 27878400);
+  assert.equal(640 * 4046.8564224, 2589988.110336);
+});
