@@ -118,7 +118,7 @@ test('Acres to Hectares Converter explains the exact international-acre factors'
   assert.ok(html.includes('4,046.8564224'));
   assert.ok(html.includes('2.5 acres'));
   assert.ok(html.includes('1.0117141056'));
-  assert.ok(html.includes('NIST Handbook 44 (2026)'));
+  assert.ok(html.includes('NIST Handbook 133 (2026)'));
   assert.ok(!html.includes('This guide explains what the acres to hectares converter is designed to estimate'));
   assert.ok(!html.includes('Mixing monthly, annual, daily or one-time values'));
   assert.ok(html.includes('acres*0.40468564224'));
@@ -141,7 +141,7 @@ test('Acres to Square Feet Calculator explains the exact acre-to-square-feet fac
   assert.equal(entry.description, 'Convert acres to square feet using the exact 43,560 square feet per acre factor. See worked examples and property-area limitations.');
   assert.ok(html.includes('one international acre equals exactly 43,560 square feet'));
   assert.ok(html.includes('108,900 ft²'));
-  assert.ok(html.includes('NIST Handbook 44 (2026)'));
+  assert.ok(html.includes('NIST Handbook 133 (2026)'));
   assert.ok(!html.includes('This guide explains what the acres to square feet calculator is designed to estimate'));
   assert.ok(!html.includes('Using a tax, interest or conversion rate from an old document'));
   assert.ok(html.includes('acres*43560'));
@@ -171,7 +171,7 @@ test('Acres to Square Miles Converter explains the 640-acre square-mile relation
   assert.ok(html.includes('Square feet = acres × 43,560'));
   assert.ok(html.includes('Square metres = acres × 4,046.8564224'));
   assert.ok(html.includes('160 ÷ 640 = 0.25'));
-  assert.ok(html.includes('NIST Handbook 44 (2026)'));
+  assert.ok(html.includes('NIST Handbook 133 (2026)'));
   assert.ok(!html.includes('This guide explains what the acres to square miles converter is designed to estimate'));
 
   assert.equal(160 / 640, 0.25);
