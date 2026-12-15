@@ -2163,10 +2163,10 @@
       "category": "fully unsupported runtime"
     },
     {
-      "path": "calculators/addiction-calculator.html",
+      "path": "calculators/daily-habit-cost-calculator.html",
       "key": null,
-      "title": "Addiction Calculator | Friendly Calculator",
-      "h1": "Addiction Calculator",
+      "title": "Daily Habit Cost Calculator | Friendly Calculator",
+      "h1": "Daily Habit Cost Calculator",
       "wordCount": 410,
       "noindex": true,
       "robots": "noindex,follow,max-image-preview:large",
@@ -11879,10 +11879,10 @@
       "category": "incomplete trust/content"
     },
     {
-      "path": "calculators/bullet-energy-calculator.html",
+      "path": "calculators/projectile-kinetic-energy-calculator.html",
       "key": null,
-      "title": "Bullet Energy Calculator | Friendly Calculator",
-      "h1": "Bullet Energy Calculator",
+      "title": "Projectile Kinetic Energy Calculator | Friendly Calculator",
+      "h1": "Projectile Kinetic Energy Calculator",
       "wordCount": 307,
       "noindex": true,
       "robots": "noindex,follow",
@@ -58514,10 +58514,10 @@
       "category": "missing calculator runtime"
     },
     {
-      "path": "calculators/matched-betting-calculator.html",
+      "path": "calculators/two-outcome-hedge-calculator.html",
       "key": null,
-      "title": "Matched Betting Calculator | Friendly Calculator",
-      "h1": "Matched Betting Calculator",
+      "title": "Two-Outcome Hedge Calculator | Friendly Calculator",
+      "h1": "Two-Outcome Hedge Calculator",
       "wordCount": 349,
       "noindex": true,
       "robots": "noindex,follow",

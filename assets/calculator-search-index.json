@@ -706,11 +706,11 @@
     "description": "Open the Adderall Dosage Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Addiction Calculator",
-    "url": "/calculators/addiction-calculator.html",
+    "name": "Daily Habit Cost Calculator",
+    "url": "/calculators/daily-habit-cost-calculator.html",
     "category": "HEALTH",
-    "keywords": "addiction calculator",
-    "description": "Open the Addiction Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "daily habit cost calculator",
+    "description": "Open the Daily Habit Cost Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Adding Fractions Calculator",
@@ -3301,11 +3301,11 @@
     "description": "Open the Bulk Modulus Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Bullet Energy Calculator",
-    "url": "/calculators/bullet-energy-calculator.html",
+    "name": "Projectile Kinetic Energy Calculator",
+    "url": "/calculators/projectile-kinetic-energy-calculator.html",
     "category": "PHYSICS",
-    "keywords": "bullet energy calculator",
-    "description": "Open the Bullet Energy Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "projectile kinetic energy calculator",
+    "description": "Open the Projectile Kinetic Energy Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "BUN Creatinine Ratio Calculator",
@@ -15880,11 +15880,11 @@
     "description": "Free Matchbox Strikes with formula, worked example and instant in-browser results."
   },
   {
-    "name": "Matched Betting Calculator",
-    "url": "/calculators/matched-betting-calculator.html",
+    "name": "Two-Outcome Hedge Calculator",
+    "url": "/calculators/two-outcome-hedge-calculator.html",
     "category": "OTHER",
-    "keywords": "matched betting calculator",
-    "description": "Open the Matched Betting Calculator page to enter values, review the method and understand its assumptions."
+    "keywords": "two-outcome hedge calculator",
+    "description": "Open the Two-Outcome Hedge Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Material Removal Rate Calculator",

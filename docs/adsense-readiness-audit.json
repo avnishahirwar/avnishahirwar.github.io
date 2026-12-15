@@ -12,7 +12,7 @@
    "label": "About Us",
    "path": "/calculator/about.html",
    "exists": true,
-   "words": 11192,
+   "words": 11202,
    "has_title": true,
    "indexable": true
   },
@@ -67,18 +67,17 @@
  },
  "content": {
   "calculator_pages": 4203,
-  "thin_but_noindex": 1972,
+  "thin_but_noindex": 1970,
   "thin_but_indexable": [],
   "thin_indexable_count": 0,
   "ad_on_thin_indexable": [],
   "placeholders": {
-   "undefined": 20
+   "undefined": 19
   },
   "placeholder_pages": [
    "area-of-a-circle-calculator.html:undefined",
    "area-of-a-rectangle-calculator.html:undefined",
    "basic-calculator.html:undefined",
-   "car-jump-distance-calculator.html:undefined",
    "cross-price-elasticity-calculator.html:undefined",
    "divisibility-test-calculator.html:undefined",
    "earned-run-average-calculator.html:undefined",
@@ -86,30 +85,14 @@
    "fraction-to-percent-calculator.html:undefined",
    "harmonic-mean-calculator.html:undefined",
    "lc-resonant-frequency-calculator.html:undefined",
-   "modulo-calculator.html:undefined"
+   "modulo-calculator.html:undefined",
+   "percentage-calculator.html:undefined"
   ],
-  "banned_topics": [
-   [
-    "addiction-calculator.html",
-    "cocaine"
-   ],
-   [
-    "bullet-energy-calculator.html",
-    "weapon"
-   ],
-   [
-    "coin-toss-streak-probability-calculator.html",
-    "gambling"
-   ],
-   [
-    "matched-betting-calculator.html",
-    "Betting"
-   ]
-  ]
+  "banned_topics": []
  },
  "offsite_images": {},
  "navigation": {
-  "links_checked": 2521,
+  "links_checked": 2523,
   "broken": [
    "//www.googletagmanager.com"
   ],
@@ -117,7 +100,7 @@
  },
  "login_walls": [],
  "ads": {
-  "pages_with_ad_code": 13,
+  "pages_with_ad_code": 17,
   "hidden_ad_tags": [],
   "click_here_labels": []
  },
