@@ -38,6 +38,8 @@ jobs:
         run: node scripts/generate-programmatic-seo.cjs
       - name: Validate programmatic SEO pages
         run: node --test tests/programmatic-seo.test.cjs
+      - name: Validate public-page scope for operations audit
+        run: node --test tests/ai-ops-audit.test.cjs
       - name: Validate original research reports and data extracts
         run: node --test tests/research-data-reports.test.cjs tests/research-agriculture-education.test.cjs tests/research-banking-insurance.test.cjs tests/research-construction-asuse.test.cjs tests/research-international-trade.test.cjs tests/research-nhb-residex.test.cjs tests/research-agriculture-final-2025-26.test.cjs tests/research-kharif-2026-27.test.cjs tests/research-household-consumption-2023-24.test.cjs
       - name: Validate curated calculator index policy

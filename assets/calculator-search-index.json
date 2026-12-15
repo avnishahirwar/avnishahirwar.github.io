@@ -605,14 +605,14 @@
     "url": "/calculators/acres-to-hectares-converter.html",
     "category": "Converters, Data & Technology",
     "keywords": "acres hectares area conversion",
-    "description": "Convert acres into hectares and square metres."
+    "description": "Convert acres to hectares and square metres with exact NIST area factors. Review formula, worked examples and land-measurement limitations."
   },
   {
     "name": "Acres to Square Feet Calculator",
     "url": "/calculators/acres-to-square-feet-calculator.html",
     "category": "Converters, Data & Technology",
     "keywords": "acres square feet area conversion",
-    "description": "Convert acres into square feet."
+    "description": "Convert acres to square feet using the exact 43,560 square feet per acre factor. See worked examples and property-area limitations."
   },
   {
     "name": "Acres to Square Feet Converter",
@@ -626,7 +626,7 @@
     "url": "/calculators/acres-to-square-miles-calculator.html",
     "category": "Converters, Data & Technology",
     "keywords": "acres to square miles converter unit conversion calculator",
-    "description": "Convert acres into square miles, square feet and square metres."
+    "description": "Convert acres to square miles, square feet and square metres with NIST area factors, clear formulas and worked land-area examples."
   },
   {
     "name": "ACT Score Calculator",
@@ -1599,7 +1599,7 @@
     "url": "/calculators/ares-to-hectares-calculator.html",
     "category": "Converters, Data & Technology",
     "keywords": "ares to hectares converter unit conversion calculator",
-    "description": "Convert ares into hectares, square metres and acres."
+    "description": "Convert ares to hectares, square metres and acres using standard area definitions, formulas and worked examples."
   },
   {
     "name": "Arithmetic Progression Calculator",
@@ -5712,7 +5712,7 @@
     "url": "/calculators/coupon-rate-calculator.html",
     "category": "FINANCE",
     "keywords": "coupon rate calculator",
-    "description": "Open the Coupon Rate Calculator page to enter values, review the method and understand its assumptions."
+    "description": "Estimate annual bond coupon payments and each payment amount from face value, decimal coupon rate and payment frequency."
   },
   {
     "name": "Courier Delivery Timeline Calculator",
@@ -12104,7 +12104,7 @@
     "url": "/calculators/hectares-to-acres-converter.html",
     "category": "Converters, Data & Technology",
     "keywords": "hectares acres area conversion",
-    "description": "Convert hectares into acres and square metres."
+    "description": "Convert hectares to acres and square metres. Includes the conversion factor, worked examples and land-measurement precision notes."
   },
   {
     "name": "Hedge Ratio Calculator",
@@ -25143,7 +25143,7 @@
     "url": "/calculators/square-meters-to-square-feet-converter.html",
     "category": "Converters, Data & Technology",
     "keywords": "square metres square feet area conversion",
-    "description": "Convert square metres into square feet and square yards."
+    "description": "Convert square metres to square feet and square yards with stated conversion factors, worked examples and property-area caveats."
   },
   {
     "name": "Square Miles to Square km Converter",
@@ -25822,7 +25822,7 @@
     "url": "/calculators/suvat-calculator.html",
     "category": "PHYSICS",
     "keywords": "suvat calculator",
-    "description": "Open the SUVAT Calculator page to enter values, review the method and understand its assumptions."
+    "description": "Solve one-dimensional constant-acceleration motion for displacement, time, acceleration, initial velocity or final velocity with formulas and a worked example."
   },
   {
     "name": "SVD Calculator",
