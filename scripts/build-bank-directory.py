@@ -134,6 +134,19 @@ def _fetch_once(url: str) -> tuple[int, str, str]:
 
 TENURE_ROW = re.compile(r"\b\d{1,3}\s*(?:day|days|month|months|year|years)\b", re.I)
 PERCENT = re.compile(r"\d{1,2}(?:\.\d{1,2})?\s*%")
+FEE_HINTS = ("charges", "service-charges", "fees", "tariff", "schedule-of-charges", "service_charges")
+
+FACILITY_PATTERNS = {
+    "senior_rate": re.compile(r"senior\s*citizen", re.I),
+    "effective_date": re.compile(r"effective\s*(?:from|date)|w\.?e\.?f\b|with effect from", re.I),
+    "premature": re.compile(r"premature", re.I),
+    "minimum_deposit": re.compile(r"minimum\s*(?:amount|deposit|balance)", re.I),
+    "deposit_insurance": re.compile(r"dicgc|deposit\s*insurance", re.I),
+    "tax_saving": re.compile(r"tax\s*sav(?:ing|ings)|80c", re.I),
+    "payout_option": re.compile(r"payout|monthly\s*interest|interest\s*pay", re.I),
+    "nomination": re.compile(r"nomination|nominee", re.I),
+}
+
 NRI_ONLY = re.compile(r"\b(?:nre|nro|nri|nris)\b|\bnri-", re.I)
 AGAINST = re.compile(r"\bagainst\b|loan-against|overdraft-against", re.I)
 
@@ -169,7 +182,10 @@ def looks_like_rate_page(text: str, kind: str = "deposit") -> bool:
         return False
     if not re.search(r"\d{1,2}(?:\.\d{1,2})?\s*%", text):
         return False
-    if kind == "deposit":
+    if kind == "fees":
+        if "charge" in haystack or "fee" in haystack or "tariff" in haystack:
+            score += 3
+    elif kind == "deposit":
         if not re.search(r"(fixed|term)\s*deposit|recurring\s*deposit|savings", lowered):
             return False
     else:
@@ -189,7 +205,10 @@ def score_link(href: str, label: str, hints: tuple[str, ...], kind: str = "depos
         score += 6
     if "deposit" in haystack:
         score += 3
-    if kind == "deposit":
+    if kind == "fees":
+        if "charge" in haystack or "fee" in haystack or "tariff" in haystack:
+            score += 3
+    elif kind == "deposit":
         score -= sum(6 for word in NEGATIVE_FOR_DEPOSIT if word in haystack)
     else:
         if "home-loan" in haystack or "housing-loan" in haystack:
@@ -219,6 +238,15 @@ def pick(page: Anchors, base: str, hints: tuple[str, ...], limit: int = 3,
         if len(result) >= limit:
             break
     return result
+
+
+def detect_facilities(text: str) -> dict:
+    """Report only what the bank's own page actually says.
+
+    These are presence flags, not values: each True means the phrase appears on
+    the fetched page, which tells a buyer where the bank documents the point.
+    """
+    return {key: bool(pattern.search(text)) for key, pattern in FACILITY_PATTERNS.items()}
 
 
 def probe(bank: str, group: str, homepages: list[str]) -> dict:
@@ -262,7 +290,9 @@ def probe(bank: str, group: str, homepages: list[str]) -> dict:
                 if not re.search(r"rate|interest", candidate) and quality < 5:
                     reject = True
                 if not reject and (entry.get("_dep") is None or quality > entry["_dep"]["quality"]):
-                    entry["_dep"] = {"url": cfinal, "quality": quality}
+                    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", chtml))
+                    entry["_dep"] = {"url": cfinal, "quality": quality,
+                                     "facilities": detect_facilities(text)}
                 if entry.get("_dep") and entry["_dep"]["quality"] >= 5:
                     break
 
@@ -282,6 +312,7 @@ def probe(bank: str, group: str, homepages: list[str]) -> dict:
         if entry.get("_dep"):
             entry["deposit_page"] = entry["_dep"]["url"]
             entry["deposit_quality"] = entry["_dep"]["quality"]
+            entry["facilities"] = entry["_dep"]["facilities"]
         if entry.get("_loan") and entry.get("_dep") and entry["_loan"]["url"] == entry["_dep"]["url"]:
             entry["_loan"] = None
         if entry.get("_loan"):
@@ -289,8 +320,21 @@ def probe(bank: str, group: str, homepages: list[str]) -> dict:
             entry["home_loan_quality"] = entry["_loan"]["quality"]
         entry.pop("_dep", None)
         entry.pop("_loan", None)
+        for candidate in pick(parser, final, FEE_HINTS, limit=3, kind="fees"):
+            if "loan" in candidate:
+                continue
+            try:
+                fstatus, ffinal, fhtml = fetch(candidate)
+            except Exception:
+                continue
+            ftext = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fhtml)).lower()
+            if fstatus == 200 and ("charge" in ftext or "fee" in ftext) and len(ftext) > 2000:
+                entry["charges_page"] = ffinal
+                break
+
         if entry["deposit_page"] or entry["home_loan_page"]:
             entry["status"] = "verified"
+            entry["verified_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         elif not entry["note"]:
             entry["note"] = "no official rate page was discovered from the homepage"
         break
@@ -298,8 +342,30 @@ def probe(bank: str, group: str, homepages: list[str]) -> dict:
 
 
 def main() -> int:
+    previous: dict[str, dict] = {}
+    if OUT.exists():
+        try:
+            for row in json.loads(OUT.read_text(encoding="utf-8")).get("banks", []):
+                if row.get("status") == "verified":
+                    previous[row["bank"]] = row
+        except Exception:
+            previous = {}
+
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(lambda row: probe(*row), BANKS))
+
+    # A bank that answered last time but timed out now keeps its verified links,
+    # stamped with the date they were actually confirmed. A failed fetch today is
+    # not evidence that the page stopped existing.
+    for index, row in enumerate(results):
+        if row["status"] == "verified":
+            continue
+        kept = previous.get(row["bank"])
+        if kept:
+            kept = dict(kept)
+            kept["carried_from"] = kept.get("verified_at")
+            kept["note"] = f"kept from the last successful check ({kept.get('verified_at')}); this run could not reach the bank"
+            results[index] = kept
 
     verified = [r for r in results if r["status"] == "verified"]
     payload = {

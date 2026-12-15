@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "bank-directory.json"
+RATES = ROOT / "data" / "bank-rates.json"
 OUT = ROOT / "calculators" / "bank-interest-rates-directory.html"
 URL = "https://friendlycalculator.in/calculators/bank-interest-rates-directory.html"
 
@@ -78,6 +79,75 @@ def rows_for(banks: list[dict]) -> str:
         name_cell = f'<a href="{esc(site)}" rel="nofollow noopener" target="_blank">{esc(bank["bank"])}</a>' if site else esc(bank["bank"])
         out.append(f"<tr><td>{name_cell}</td><td>{dep_cell}</td><td>{loan_cell}</td></tr>")
     return "".join(out)
+
+
+FACILITY_COLUMNS = [
+    ("senior_rate", "Senior-citizen rate"),
+    ("effective_date", "Effective date"),
+    ("premature", "Premature withdrawal"),
+    ("minimum_deposit", "Minimum deposit"),
+    ("deposit_insurance", "Deposit insurance"),
+    ("tax_saving", "Tax-saving option"),
+    ("payout_option", "Interest payout"),
+    ("nomination", "Nomination"),
+]
+
+
+def tick(flag: bool) -> str:
+    return '<span class="fc-yes" aria-label="documented">Yes</span>' if flag else '<span class="fc-no" aria-label="not found">—</span>'
+
+
+def facilities_table(verified: list[dict]) -> str:
+    head = "".join(f"<th>{esc(label)}</th>" for _, label in FACILITY_COLUMNS)
+    body = []
+    for bank in verified:
+        flags = bank.get("facilities") or {}
+        cells = "".join(f"<td>{tick(bool(flags.get(key)))}</td>" for key, _ in FACILITY_COLUMNS)
+        charges = bank.get("charges_page")
+        fee_cell = (f'<a href="{esc(charges)}" rel="nofollow noopener" target="_blank">Charges page</a>'
+                    if charges else "—")
+        body.append(f'<tr><td>{esc(bank["bank"])}</td>{cells}<td>{fee_cell}</td></tr>')
+    return (
+        '<div class="fc-rate-scroll"><table class="fc-facilities"><thead><tr><th>Bank</th>'
+        f"{head}<th>Fees &amp; charges</th></tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+    )
+
+
+def senior_spread_table() -> str:
+    """Highest published senior-citizen extra per bank, from the fetched rate rows."""
+    try:
+        rates = json.loads(RATES.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    best: dict[tuple[str, str], tuple[float, float]] = {}
+    for row in rates.get("bank_rates", []):
+        general = row.get("general_rate")
+        senior = row.get("senior_rate")
+        if not isinstance(general, (int, float)) or not isinstance(senior, (int, float)):
+            continue
+        extra = round(senior - general, 2)
+        key = (row["bank"], row["product"])
+        if key not in best or extra > best[key][0]:
+            best[key] = (extra, general, senior)  # type: ignore[assignment]
+    if not best:
+        return ""
+    rows = []
+    for (bank, product), value in sorted(best.items()):
+        extra, general, senior = value[0], value[1], value[2]
+        rows.append(
+            f"<tr><td>{esc(bank)}</td><td>{esc(product)}</td><td>{general:.2f}%</td>"
+            f"<td>{senior:.2f}%</td><td>+{extra:.2f} pp</td></tr>"
+        )
+    return (
+        "<h2>Senior-citizen extra, as published by the banks we read automatically</h2>"
+        '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th>'
+        "<th>General rate</th><th>Senior rate</th><th>Extra</th></tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table></div>"
+        "<p>These five banks publish their rate card in a form this site can read automatically, so the figures "
+        "above are copied straight from their own cards. For every other bank the direction table shows only "
+        "whether a senior-citizen column exists — the bank's page holds the number.</p>"
+    )
 
 
 def build() -> int:
@@ -192,6 +262,15 @@ def build() -> int:
 {INTRO}
 <p class="fc-muted"><strong>Links verified: {checked}</strong> — every page below was fetched from the bank's own site on that date.</p>
 {''.join(tables)}
+<h2>Bank-wise facilities, as documented by each bank</h2>
+<p>Every mark below means the phrase was found on that bank's own fetched rate page — nothing here is inferred. "
+         "A dash means the page we read did not cover that point, not that the facility is absent, so follow the "
+         "bank's own links before you decide.</p>
+{facilities_table(verified)}
+{senior_spread_table()}
+<p>Deposit insurance is shown only where the bank's own page mentions DICGC or deposit insurance. The cover limit "
+         "is set by the Deposit Insurance and Credit Guarantee Corporation and can change, so confirm the current "
+         "limit on the DICGC site rather than relying on any figure quoted second-hand.</p>
 {WHY}
 {FACILITIES}
 {METHOD}
@@ -207,7 +286,7 @@ def build() -> int:
 </ul>
 </section>
 <section class="fc-content fc-faq"><h2>Frequently asked questions</h2>{faq_html}</section>
-</main><style>.fc-trust{{max-width:960px;margin:28px auto;padding:16px 18px;border:1px solid #dfe5eb;border-radius:12px;background:#f7f9fb;color:#172638;font:14px/1.6 system-ui,sans-serif}}.fc-trust h2{{font-size:1rem;margin:0 0 6px}}.fc-trust p{{margin:4px 0}}.fc-trust nav{{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}}.fc-trust a{{color:#0b5cab}}</style><aside class="fc-trust" data-fc-trust="1" aria-label="About this directory"><h2>About this directory</h2><p>Maintained by the Friendly Calculator editorial team under founder Avnish Ahirwar. Links verified {checked}. No rate figure on this page is estimated; figures shown elsewhere on the site come from the banks' own published rate cards.</p><nav aria-label="Trust and reference links"><a href="/calculator/methodology.html">How we calculate</a><a href="/calculator/editorial-policy.html">Editorial policy</a><a href="/calculator/founder.html">Founder</a><a href="/calculator/contact.html">Report an error</a><a href="/embed/">Embed calculators</a></nav></aside>
+</main><style>.fc-trust{{max-width:960px;margin:28px auto;padding:16px 18px;border:1px solid #dfe5eb;border-radius:12px;background:#f7f9fb;color:#172638;font:14px/1.6 system-ui,sans-serif}}.fc-trust h2{{font-size:1rem;margin:0 0 6px}}.fc-trust p{{margin:4px 0}}.fc-trust nav{{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}}.fc-trust a{{color:#0b5cab}}.fc-facilities td,.fc-facilities th{{white-space:nowrap;text-align:center}}.fc-facilities td:first-child,.fc-facilities th:first-child{{text-align:left}}.fc-yes{{color:#0a7a37;font-weight:700}}.fc-no{{color:#9aa7b3}}</style><aside class="fc-trust" data-fc-trust="1" aria-label="About this directory"><h2>About this directory</h2><p>Maintained by the Friendly Calculator editorial team under founder Avnish Ahirwar. Links verified {checked}. No rate figure on this page is estimated; figures shown elsewhere on the site come from the banks' own published rate cards.</p><nav aria-label="Trust and reference links"><a href="/calculator/methodology.html">How we calculate</a><a href="/calculator/editorial-policy.html">Editorial policy</a><a href="/calculator/founder.html">Founder</a><a href="/calculator/contact.html">Report an error</a><a href="/embed/">Embed calculators</a></nav></aside>
 <script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script><script defer src="/assets/share-print.js?v=20261207"></script>
 </body></html>
 """

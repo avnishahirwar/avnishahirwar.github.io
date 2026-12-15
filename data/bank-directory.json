@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-15T03:01:24Z",
+ "generated_at": "2026-12-15T03:21:00Z",
  "method": "Each bank's own homepage was fetched, an official interest-rate page was discovered from that homepage's links, and the page was then fetched and checked for published percentage rates. Banks whose pages could not be confirmed are listed as unverified and carry no rate figure.",
- "verified_count": 18,
+ "verified_count": 17,
  "total_count": 31,
  "banks": [
   {
@@ -15,7 +15,19 @@
    "identity": "page body",
    "bank_title": "SBI - Loans, Accounts, Cards, Investment, Deposits, Net Banking - Personal Banking",
    "deposit_quality": 6,
-   "home_loan_quality": 3
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": false,
+    "deposit_insurance": true,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": true
+   },
+   "home_loan_quality": 3,
+   "charges_page": "https://sbi.bank.in/web/yono/fixed-deposit",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Punjab National Bank",
@@ -27,7 +39,19 @@
    "note": "",
    "identity": "page body",
    "bank_title": "Personal Banking | Corporate Banking | Netbanking Services| Bank | PNB",
-   "deposit_quality": 6
+   "deposit_quality": 6,
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": false,
+    "minimum_deposit": false,
+    "deposit_insurance": false,
+    "tax_saving": false,
+    "payout_option": false,
+    "nomination": true
+   },
+   "charges_page": "https://pnb.bank.in/Fees-and-Services.html",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Bank of Baroda",
@@ -39,7 +63,19 @@
    "note": "",
    "bank_title": "Bank of Baroda - Personal Banking, NetBanking, Corporate Banking, NRI Banking Services Online",
    "deposit_quality": 5,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": false,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": true,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": true
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://bankofbaroda.bank.in/accounts/term-deposit",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Canara Bank",
@@ -51,7 +87,19 @@
    "note": "",
    "bank_title": "Canara Bank - Personal & Corporate Banking Services",
    "deposit_quality": 6,
-   "home_loan_quality": 5
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": false,
+    "deposit_insurance": false,
+    "tax_saving": false,
+    "payout_option": true,
+    "nomination": true
+   },
+   "home_loan_quality": 5,
+   "charges_page": "https://www.canarabank.bank.in/fixed-deposit",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Union Bank of India",
@@ -99,7 +147,19 @@
    "note": "",
    "bank_title": "Personal & Home Loan - Digital Banking Services - Indian Bank",
    "deposit_quality": 6,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": false,
+    "deposit_insurance": true,
+    "tax_saving": false,
+    "payout_option": true,
+    "nomination": false
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://indianbank.bank.in/en/term-deposits",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Indian Overseas Bank",
@@ -111,18 +171,42 @@
    "note": "",
    "bank_title": "Indian Overseas Bank: Personal Banking | One Stop Banking Solution - IOB",
    "deposit_quality": 5,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": false,
+    "premature": false,
+    "minimum_deposit": true,
+    "deposit_insurance": false,
+    "tax_saving": false,
+    "payout_option": false,
+    "nomination": false
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.iob.bank.in/en/term-deposits",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "UCO Bank",
    "group": "Public sector",
    "homepage": "https://www.ucobank.com/en/",
-   "deposit_page": "https://uco.bank.in/en/web/guest/fixed-deposit",
+   "deposit_page": "https://www.uco.bank.in/en/web/guest/fixed-deposit",
    "home_loan_page": null,
    "status": "verified",
    "note": "",
    "bank_title": "Welcome to UCO Bank | Trusted Banking for Every Need",
-   "deposit_quality": 6
+   "deposit_quality": 6,
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": false,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": true
+   },
+   "charges_page": "https://www.uco.bank.in/en/web/guest/fixed-deposit",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Punjab and Sind Bank",
@@ -143,7 +227,19 @@
    "note": "",
    "bank_title": "Personal Banking & Netbanking Services | HDFC Bank",
    "deposit_quality": 3,
-   "home_loan_quality": 3
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": false,
+    "premature": false,
+    "minimum_deposit": false,
+    "deposit_insurance": false,
+    "tax_saving": true,
+    "payout_option": false,
+    "nomination": true
+   },
+   "home_loan_quality": 3,
+   "charges_page": "https://www.hdfc.bank.in/fixed-deposit",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "ICICI Bank",
@@ -155,7 +251,19 @@
    "note": "",
    "bank_title": "ICICI Bank - Personal, Business, Corporate and NRI Banking Online",
    "deposit_quality": 6,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": false,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": false
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.icici.bank.in/business-banking/fixed-deposit",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Axis Bank",
@@ -167,7 +275,19 @@
    "note": "",
    "bank_title": "Personal Banking | Internet Banking | Corporate, NRI Banking Services Online - Axis Bank",
    "deposit_quality": 5,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": false,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": true,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": true
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.axis.bank.in/deposits/fixed-deposits",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Kotak Mahindra Bank",
@@ -179,7 +299,19 @@
    "note": "",
    "bank_title": "Personal Banking, Corporate Banking, NRI Banking | Kotak Mahindra Bank",
    "deposit_quality": 6,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": true,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": true
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.kotak.bank.in/en/personal-banking/nri/accounts-deposits/deposits/nre-fixed-deposit/fees-charges.html",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "IndusInd Bank",
@@ -191,7 +323,19 @@
    "note": "",
    "bank_title": "IndusInd Bank - Cards, Loans, Accounts, Personal & NRI Banking Online",
    "deposit_quality": 6,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": false,
+    "deposit_insurance": true,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": false
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.indusind.bank.in/in/en/personal/calculators/fixed-deposit-calculator.html",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Yes Bank",
@@ -212,7 +356,19 @@
    "note": "",
    "bank_title": "Personal Banking Services | NRI, Business, & Online Banking | Federal Bank",
    "deposit_quality": 6,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": false,
+    "tax_saving": true,
+    "payout_option": false,
+    "nomination": false
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.federal.bank.in/fixed-deposits",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "IDFC FIRST Bank",
@@ -224,7 +380,18 @@
    "note": "",
    "bank_title": "IDFC FIRST Bank -  Personal Banking, Loans, Accounts, Cards, Investment | IDFC FIRST Bank",
    "deposit_quality": 5,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": false,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": false,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": true
+   },
+   "home_loan_quality": 2,
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "Bandhan Bank",
@@ -263,7 +430,19 @@
    "note": "",
    "bank_title": "City Union Bank – Trusted Banking Solutions | Accounts, Loans & Digital Services",
    "deposit_quality": 3,
-   "home_loan_quality": 2
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": false,
+    "premature": false,
+    "minimum_deposit": true,
+    "deposit_insurance": true,
+    "tax_saving": false,
+    "payout_option": true,
+    "nomination": false
+   },
+   "home_loan_quality": 2,
+   "charges_page": "https://www.cityunionbank.bank.in/cub-fixed-deposit-nre",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "RBL Bank",
@@ -275,7 +454,19 @@
    "note": "",
    "bank_title": "Savings & Current Accounts, Loans, Credit Cards, NRI Services, Investments | RBL Bank",
    "deposit_quality": 6,
-   "home_loan_quality": 3
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": true,
+    "deposit_insurance": true,
+    "tax_saving": true,
+    "payout_option": true,
+    "nomination": false
+   },
+   "home_loan_quality": 3,
+   "charges_page": "https://www.rbl.bank.in/personal-banking/term-deposits",
+   "verified_at": "2026-12-15"
   },
   {
    "bank": "DBS Bank India",
@@ -290,13 +481,13 @@
   {
    "bank": "CSB Bank",
    "group": "Private sector",
-   "homepage": "https://www.csb.bank.in/",
-   "deposit_page": "https://www.csb.bank.in/interest-rates",
+   "homepage": "https://validate.perfdrive.com/?ssa=d6a57843-b022-4d10-b4df-890c8fd3af99&ssb=84760217600&ssc=https%3A%2F%2Fwww.csb.bank.in%2F&ssi=bb945f16-cghf-465c-b85b-9ffdb452f951&ssk=botmanager_support@radware.com&ssm=15112424282915116106711555688981&ssn=dd2b0ffe4d88cf5cb9d3e8009929046915a72c0df83b-d875-4a99-8e52e7&sso=e65ac35e-9c55c3c076e39bd5b343130967284a6306cc330d0fa1c1c7&ssp=11181357441797397339179738360639572&ssq=32013760474867661370904748491466242999472&ssr=OC4yMTkuMTU0LjIwNA==&sst=Mozilla/5.0%20(compatible;%20FriendlyCalculatorRateBot/1.2;%20+https://friendlycalculator.in;%20public-rate-page-directory)&ssu=&ssv=&ssw=&ssx=eyJ1em14IjoiN2ZjMDAwMzkxODQwMmMtM2E5NC00ZDIxLTg3MDYtYmMyMTUxODcxZDViMS0xNzk3MzA0NzQ4MzAxMC0wMTIzN2ZlZjZkYjgwMmQzMGMyMTAiLCJfX3V6bWYiOiI3ZjkwMDAyYzBkZjgzYi1kODc1LTRhOTktODM1ZS05YzU1YzNjMDc2ZTMxLTE3OTczMDQ3NDgzMDEwLTAwNTk5MGY5MzJiNzhhNmM3YjkxMCIsInJkIjoiY3NiLmJhbmsuaW4ifQ==",
+   "deposit_page": null,
    "home_loan_page": null,
-   "status": "verified",
-   "note": "",
-   "bank_title": "Experience Heritage, Trust & Innovation in Banking | CSB Bank",
-   "deposit_quality": 6
+   "status": "unverified",
+   "note": "no official rate page was discovered from the homepage",
+   "identity": "page body",
+   "bank_title": "Radware Captcha Page"
   },
   {
    "bank": "AU Small Finance Bank",
@@ -334,7 +525,19 @@
    "status": "verified",
    "note": "",
    "bank_title": "Jana Small Finance Bank | Online Banking and Financial Services",
-   "deposit_quality": 6
+   "deposit_quality": 6,
+   "facilities": {
+    "senior_rate": true,
+    "effective_date": true,
+    "premature": true,
+    "minimum_deposit": false,
+    "deposit_insurance": true,
+    "tax_saving": false,
+    "payout_option": true,
+    "nomination": false
+   },
+   "charges_page": "https://www.jana.bank.in/nre-fixed-deposit/",
+   "verified_at": "2026-12-15"
   }
  ]
 }
