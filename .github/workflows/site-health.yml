@@ -44,6 +44,8 @@ jobs:
         run: node --test tests/adsense-curate.test.cjs
       - name: Validate AdSense priority-page content and FAQ data
         run: node --test tests/adsense-priority-content.test.cjs tests/personal-loan-eligibility-content.test.cjs
+      - name: Validate 5 Number Summary and 5K Pace calculator content
+        run: node --test tests/statistics-calculator-content.test.cjs
       - name: Validate Australia superannuation formula and ATO content
         run: node --test tests/superannuation-calculator.test.cjs
       - name: Validate global expansion landing pages
