@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { createPublicationScope, isIndexablePublicHtml } = require('./lib/published-html-scope.cjs');
 
 const root = path.resolve(__dirname, '..');
 const args = new Set(process.argv.slice(2));
@@ -27,7 +28,9 @@ function finding(priority, code, title, evidence, action, status = 'open') {
 }
 
 const htmlFiles = walk(root).filter(f => f.endsWith('.html'));
-const publishedHtml = htmlFiles.filter(f => !f.includes(`${path.sep}node_modules${path.sep}`));
+const deployWorkflow = read(path.join(root, '.github', 'workflows', 'deploy-pages.yml'));
+const publicationScope = createPublicationScope(deployWorkflow);
+const publishedHtml = htmlFiles.filter(file => isIndexablePublicHtml(rel(file), read(file), publicationScope));
 const sitemap = read(path.join(root, 'sitemap.xml'));
 const robots = read(path.join(root, 'robots.txt'));
 const packageJson = (() => { try { return JSON.parse(read(path.join(root, 'package.json')) || '{}'); } catch (_) { return {}; } })();
