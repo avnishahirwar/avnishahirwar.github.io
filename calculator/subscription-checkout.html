@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Manage optional Friendly Calculator premium subscription checkout.">
+<link rel="canonical" href="https://friendlycalculator.in/calculator/subscription-checkout.html">
+<title>Premium Plans & Secure Checkout | Friendly Calculator</title>
+<link rel="icon" href="/favicon-96.png"><link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<style>
+body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.65 system-ui,sans-serif}.wrap{width:min(1000px,92%);margin:auto}.top{background:#101c2c;color:#fff;padding:18px 0}.top a{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.08em}.top b{color:#d8bd82}main{padding:36px 0}.muted{color:#667587}.notice{padding:14px 16px;border:1px solid #ead8a9;background:#fff8e8;border-radius:10px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:20px}.card h2{margin:4px 0}.price{font-size:1.8rem;font-weight:900}.card button,button{border:0;border-radius:8px;background:#101c2c;color:#fff;padding:11px 15px;font-weight:800;cursor:pointer}.card button:disabled,button:disabled{opacity:.5;cursor:wait}.status{min-height:24px;margin:14px 0}.footer{padding:24px 0;color:#667587}.footer a{color:#172638}.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">FRIENDLY <b>CALCULATOR</b></a></div></header>
+<main class="wrap">
+<h1>Optional Premium Plans</h1>
+<p class="muted">Public calculators remain free. Premium plans are optional and apply only to the listed account features. All amounts are in INR.</p>
+<div class="notice"><strong>Secure checkout:</strong> Payment is created and verified on our server. Premium access is enabled only after Razorpay confirms the subscription. Do not share OTP, card details or API secrets with anyone.</div>
+<section id="signInNotice" class="card hidden"><h2>Sign in first</h2><p>Use your Friendly Calculator account to subscribe. Sign in or create an account in the secure customer dashboard, then return here.</p><a href="/calculator/dashboard.html">Open Customer Dashboard</a></section>
+<section id="plans" class="grid" aria-live="polite"><p>Loading available plans…</p></section>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<section class="card"><h2>Billing and cancellation</h2><p class="muted">Subscriptions are recurring and billed by Razorpay according to the plan cycle. You can request cancellation or account support through <a href="/calculator/contact.html">Customer Support</a>. Refunds are handled under the published terms and applicable law. Do not subscribe unless you understand the recurring billing schedule.</p><p><a href="/calculator/terms.html">Terms</a> · <a href="/calculator/privacy.html">Privacy</a> · <a href="/calculator/pricing.html">Pricing</a></p></section>
+</main>
+<footer class="wrap footer">© 2026 Friendly Calculator</footer>
+<script>
+'use strict';
+const API='https://gtuycqunlihegsbvvsol.supabase.co',KEY='sb_publishable_zFqzEsppitLusrbVtSakQQ_plPLsg-C';
+const $=id=>document.getElementById(id);let session=null;
+function status(s){$('status').textContent=s}
+function authHeaders(){return {'apikey':KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'}}
+async function call(action,payload={}){const r=await fetch(API+'/functions/v1/razorpay-subscriptions',{method:'POST',headers:authHeaders(),body:JSON.stringify({action,...payload})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Subscription request failed');return data}
+function money(paise){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(paise)/100)}
+async function load(){const saved=sessionStorage.getItem('fc_customer_session');if(!saved){$('plans').classList.add('hidden');$('signInNotice').classList.remove('hidden');return}try{session=JSON.parse(saved);const u=await fetch(API+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+session.access_token}});if(!u.ok)throw new Error('Sign-in session expired');session.user=await u.json();const data=await call('list-plans');render(data.plans||[])}catch(e){session=null;$('plans').classList.add('hidden');$('signInNotice').classList.remove('hidden');status(e.message)}}
+function render(plans){$('plans').replaceChildren();if(!plans.length){$('plans').textContent='No paid plans are currently available.';return}for(const p of plans){const card=document.createElement('article');card.className='card';const title=document.createElement('h2');title.textContent=p.name;const price=document.createElement('div');price.className='price';price.textContent=money(p.amount_paise);const cadence=document.createElement('p');cadence.className='muted';cadence.textContent=p.billing_interval==='monthly'?'per month':'per year';const features=document.createElement('p');features.className='muted';features.textContent=Object.entries(p.features||{}).filter(([,v])=>v===true).map(([k])=>k.replaceAll('_',' ')).join(' · ')||'Premium account features';const btn=document.createElement('button');btn.textContent='Continue to secure checkout';btn.addEventListener('click',()=>checkout(p,btn));card.append(title,price,cadence,features,btn);$('plans').append(card)}}
+async function checkout(plan,button){button.disabled=true;status('Creating a secure Razorpay subscription…');try{if(typeof Razorpay!=='function')throw new Error('Razorpay Checkout did not load. Refresh and retry.');const sub=await call('create-subscription',{plan_code:plan.code});const checkout=new Razorpay({key:sub.key_id,subscription_id:sub.subscription_id,name:'Friendly Calculator',description:plan.name+' subscription',prefill:{email:session.user.email||''},theme:{color:'#101c2c'},handler:async function(result){status('Verifying payment and subscription with Razorpay…');try{const verified=await call('verify-subscription',{razorpay_payment_id:result.razorpay_payment_id,razorpay_subscription_id:result.razorpay_subscription_id,razorpay_signature:result.razorpay_signature});status(verified.message||'Payment verified. Subscription status: '+verified.status)}catch(e){status(e.message)}} ,modal:{ondismiss:()=>status('Checkout closed. No premium access was activated.')}});checkout.on('payment.failed',()=>status('Payment was not completed. No premium access was activated.'));checkout.open();status('Razorpay secure checkout opened.')}catch(e){status(e.message)}finally{button.disabled=false}}
+load();
+</script>
+<script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script><script src="/assets/site-chrome.js?v=1" defer></script>
+</body></html>
