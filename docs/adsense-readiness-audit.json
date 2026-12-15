@@ -1,0 +1,128 @@
+{
+ "essential": [
+  {
+   "label": "Privacy Policy",
+   "path": "/calculator/privacy.html",
+   "exists": true,
+   "words": 2524,
+   "has_title": true,
+   "indexable": true
+  },
+  {
+   "label": "About Us",
+   "path": "/calculator/about.html",
+   "exists": true,
+   "words": 11192,
+   "has_title": true,
+   "indexable": true
+  },
+  {
+   "label": "Contact Us",
+   "path": "/calculator/contact.html",
+   "exists": true,
+   "words": 483,
+   "has_title": true,
+   "indexable": true
+  },
+  {
+   "label": "Cookie Policy",
+   "path": "/calculator/cookies.html",
+   "exists": true,
+   "words": 772,
+   "has_title": true,
+   "indexable": true
+  },
+  {
+   "label": "Disclaimer",
+   "path": "/calculator/disclaimer.html",
+   "exists": true,
+   "words": 572,
+   "has_title": true,
+   "indexable": true
+  },
+  {
+   "label": "Editorial policy",
+   "path": "/calculator/editorial-policy.html",
+   "exists": true,
+   "words": 832,
+   "has_title": true,
+   "indexable": true
+  },
+  {
+   "label": "Methodology",
+   "path": "/calculator/methodology.html",
+   "exists": true,
+   "words": 829,
+   "has_title": true,
+   "indexable": true
+  }
+ ],
+ "contact_form": {
+  "has_form": false,
+  "hubspot_portal": true,
+  "mailto": true,
+  "emails": [
+   "avnishahirwar415@gmail.com"
+  ]
+ },
+ "content": {
+  "calculator_pages": 4203,
+  "thin_but_noindex": 1972,
+  "thin_but_indexable": [],
+  "thin_indexable_count": 0,
+  "ad_on_thin_indexable": [],
+  "placeholders": {
+   "undefined": 20
+  },
+  "placeholder_pages": [
+   "area-of-a-circle-calculator.html:undefined",
+   "area-of-a-rectangle-calculator.html:undefined",
+   "basic-calculator.html:undefined",
+   "car-jump-distance-calculator.html:undefined",
+   "cross-price-elasticity-calculator.html:undefined",
+   "divisibility-test-calculator.html:undefined",
+   "earned-run-average-calculator.html:undefined",
+   "fraction-calculator.html:undefined",
+   "fraction-to-percent-calculator.html:undefined",
+   "harmonic-mean-calculator.html:undefined",
+   "lc-resonant-frequency-calculator.html:undefined",
+   "modulo-calculator.html:undefined"
+  ],
+  "banned_topics": [
+   [
+    "addiction-calculator.html",
+    "cocaine"
+   ],
+   [
+    "bullet-energy-calculator.html",
+    "weapon"
+   ],
+   [
+    "coin-toss-streak-probability-calculator.html",
+    "gambling"
+   ],
+   [
+    "matched-betting-calculator.html",
+    "Betting"
+   ]
+  ]
+ },
+ "offsite_images": {},
+ "navigation": {
+  "links_checked": 2521,
+  "broken": [
+   "//www.googletagmanager.com"
+  ],
+  "broken_count": 1
+ },
+ "login_walls": [],
+ "ads": {
+  "pages_with_ad_code": 13,
+  "hidden_ad_tags": [],
+  "click_here_labels": []
+ },
+ "age": {
+  "children_statement": true,
+  "adult_gate": false
+ }
+}
