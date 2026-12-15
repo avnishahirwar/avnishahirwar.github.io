@@ -88,5 +88,6 @@ var correct=0;typed.forEach((w,i)=>{if(w===SAMPLE[i])correct++;});
 var min=el/60000,wpm=Math.round(typed.length/min),acc=typed.length?Math.round(correct/typed.length*100):0;
 document.getElementById("res").innerHTML='<span class="big">'+wpm+' WPM</span><table><tr><td>सटीकता</td><td>'+acc+'%</td></tr><tr><td>समय</td><td>'+(el/1000).toFixed(0)+' सेकंड</td></tr></table>';
 clearInterval(timer);start=null;document.getElementById("typearea").value="";}</script>
-<script src="/assets/site-search.js?v=1" defer></script></body>
+<script src="/assets/site-search.js?v=1" defer></script><script src="/assets/site-shell.js?v=20261215-seo-shell" defer></script>
+</body>
 </html>

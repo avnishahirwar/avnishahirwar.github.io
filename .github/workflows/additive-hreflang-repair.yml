@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - seo/additive-hreflang-reciprocals-2026-11-16
+      - fix/property-education-seo-preserve-sitemap-20261215
 
 permissions:
   contents: write

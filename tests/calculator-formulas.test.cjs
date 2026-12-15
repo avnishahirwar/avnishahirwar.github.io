@@ -763,11 +763,13 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   assert.doesNotMatch(contact, /homepage enquiry form/);
 });
 
-test('Privacy policy does not claim Google CMP is live before account-side publication', () => {
+test('Privacy policy accurately records the published Google CMP and outstanding regional checks', () => {
   const privacy = fs.readFileSync(new URL('../calculator/privacy.html', 'file://' + __filename), 'utf8');
-  assert.match(privacy, /Google <strong>Privacy &amp; messaging<\/strong>/);
-  assert.match(privacy, /message has not yet been published/);
-  assert.match(privacy, /does not claim that a Google-certified CMP is already active/);
+  assert.ok(privacy.includes('Google <strong>Privacy &amp; messaging</strong>'));
+  assert.ok(privacy.includes('message is published in the AdSense account'));
+  assert.ok(privacy.includes('representative visits in those regions'));
+  assert.ok(privacy.includes('consent, refusal and later consent-change paths'));
+  assert.ok(!privacy.includes('message has not yet been published'));
 });
 
 
