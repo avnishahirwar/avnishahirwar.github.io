@@ -6,8 +6,21 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 require(path.join(root, 'assets/chemistry-calculators.js'));
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
+const rootSitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemapIndex = fs.existsSync(path.join(root, 'sitemap-index.xml'))
+  ? fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8') : '';
+const sitemapPaths = new Set(['sitemap.xml']);
+for (const match of sitemapIndex.matchAll(/<loc>(https:\/\/friendlycalculator\.in\/[^<]+\.xml)<\/loc>/g)) {
+  const relative = new URL(match[1]).pathname.replace(/^\\//, '');
+  if (fs.existsSync(path.join(root, relative))) sitemapPaths.add(relative);
+}
+for (const relative of ['sitemap-daily.xml','sitemap-news.xml','sitemap-uk-us.xml']) {
+  if (fs.existsSync(path.join(root, relative))) sitemapPaths.add(relative);
+}
+const sitemapDocuments = [...sitemapPaths].map(relative => fs.readFileSync(path.join(root, relative), 'utf8'));
+const sitemap = [...new Set(sitemapDocuments)].join('\\n');
+const urls = [...rootSitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]);
+const allSitemapUrls = [...new Set([...sitemap.matchAll(/<loc>(https:\/\/friendlycalculator\.in[^<]*)<\/loc>/g)].map(m => m[1]))];
 const catalogueCounts = require('./catalogue-counts.cjs')(root);
 const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength, coreCalculatorUrls, expectedCoreCalculatorCount, biologyChemistryCount, homepageCoreCalculatorCount } = catalogueCounts;
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
@@ -269,26 +282,30 @@ test('Prime theme improves responsive calculator composition without hiding the 
 
 test('shared Header More menu includes all requested subject category destinations', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  const categories=[
-    ["Economics","economic-calculators.html"],
-    ["Insurance","insurance-calculators.html"],
-    ["Agriculture","agriculture-calculators.html"],
-    ["International","/international/"],
-    ["Mathematics","math-calculators.html"],
-    ["Physics","physics-calculators.html"],
-    ["Chemistry","chemistry-calculators.html"],
-    ["Biology","biology-calculators.html"],
-    ["Science","science-calculators.html"]
-  ];
-  for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
-  }
+  const primaryStart=shell.indexOf('primaryLinks=[');
+  const primaryEnd=shell.indexOf(',productLabels=',primaryStart);
+  const primary=shell.slice(primaryStart,primaryEnd);
+  assert.ok(primary.includes('["Economics",r+"economic-calculators.html"]'), 'Economics remains a primary navigation destination.');
+  assert.ok(primary.includes('["Insurance",r+"insurance-calculators.html"]'), 'Insurance remains a primary navigation destination.');
+  const moreStart=shell.indexOf('moreCategoryLinks=[');
+  const moreEnd=shell.indexOf('],moreLinks=',moreStart);
+  const more=shell.slice(moreStart,moreEnd);
+  for(const [label,destination] of [
+    ["Agriculture","r+'agriculture-calculators.html'"],
+    ["International","'/international/'"],
+    ["Mathematics","r+'math-calculators.html'"],
+    ["Physics","r+'physics-calculators.html'"],
+    ["Chemistry","r+'chemistry-calculators.html'"],
+    ["Biology","r+'biology-calculators.html'"],
+    ["Science","r+'science-calculators.html'"]
+  ]) assert.ok(more.includes("['"+label+"',"+destination+"]"),label+" must be present in More navigation");
+  assert.ok(!more.includes('Economics') && !more.includes('Insurance'), 'Primary categories must not be duplicated in More.');
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('const primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -386,7 +403,7 @@ test('shared shell routes homepage calculator hash links to the current tool', (
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(shell.includes('getLocalCalculatorTarget'));
   assert.ok(shell.includes('scrollIntoView'));
-  assert.ok(shell.includes('Practical tools for everyday calculations.'));
+  assert.ok(shell.includes('destination.hash.startsWith("#calc-")'), 'Homepage calculator hash links are recognized.');
 });
 
 test('brand images are crawlable, descriptive and included in the image sitemap', () => {
@@ -441,7 +458,7 @@ test('income tax page reserves a stable mobile header before the shared navigati
   assert.ok(tax.includes('<header class="fc-header">'), 'The legacy header remains available when JavaScript is disabled');
   assert.ok(tax.includes('<button type="button" class="fc-favourite-toggle" aria-pressed="false">☆ Add to favourites</button>'), 'Render the favourite control in the initial HTML to avoid inserting it after first paint');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.ok(shell.includes("const existingFavourite=heading?.nextElementSibling?.classList.contains('fc-favourite-toggle')?heading.nextElementSibling:null;"));
+  assert.ok(shell.includes("existingFavourite=heading?.nextElementSibling?.classList.contains('fc-favourite-toggle')?heading.nextElementSibling:null"), 'Existing favourite button is reused before creating a new one.');
   assert.ok(shell.includes('const favouriteButton=existingFavourite||document.createElement(\'button\');'));
 });
 
@@ -493,7 +510,7 @@ test('home-loan prepayment page explains both lump-sum and recurring extra payme
   assert.match(page, /Home Loan &amp; Loan Prepayment Calculator/);
   assert.ok(page.includes('one-time lump-sum prepayment'));
   assert.ok(page.includes('extra monthly payments'));
-  assert.ok(directory.includes('Home Loan &amp; Loan Prepayment Calculator'));
+  assert.ok(directory.includes('Loan Prepayment Calculator for Home Loans and Other Loans'));
 });
 
 
@@ -532,9 +549,9 @@ test('language switcher dynamically checks existing locale calculator pages with
 test('every public sitemap page has a valid favicon reference and matching asset MIME type', () => {
   const failures = [];
   const shellJs = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const shellNormalizesFavicons = shellJs.includes('const ensureFavicon=()=>{') &&
-    shellJs.includes("ensure('icon','image/svg+xml','/favicon.svg','any')") &&
-    shellJs.includes("ensure('icon','image/png','/favicon-96.png','96x96')");
+  const shellNormalizesFavicons = shellJs.includes('const ensure=') &&
+    shellJs.includes('ensure("icon","image/svg+xml","/favicon.svg","any")') &&
+    shellJs.includes('ensure("icon","image/png","/favicon-96.png","96x96")');
   for (const url of urls) {
     const file = localFile(url);
     if (!file || !fs.existsSync(file)) continue;
@@ -865,7 +882,13 @@ test('agriculture, scheme and career calculator pages are linked, indexed and us
   for (const [slug, key] of pages) {
     const url = 'https://friendlycalculator.in/calculators/' + slug + '.html';
     const file = path.join(root, 'calculators', slug + '.html');
-    assert.ok(urls.includes(url), 'Missing sitemap URL: ' + url);
+    if (slug === 'crop-cost-profit-calculator') {
+      const html = fs.readFileSync(file, 'utf8');
+      assert.match(html, /name="robots" content="noindex,follow/i, 'Thin crop calculator remains held out of indexing until content review.');
+      assert.ok(!allSitemapUrls.includes(url), 'Noindex crop calculator must remain out of XML sitemaps.');
+    } else {
+      assert.ok(allSitemapUrls.includes(url), 'Missing sitemap URL: ' + url);
+    }
     assert.ok(fs.existsSync(file), 'Missing calculator file: ' + file);
     assert.ok(directory.includes('href="/calculators/' + slug + '.html"'), 'Missing directory link: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
@@ -983,7 +1006,7 @@ test('Cookie Policy is discoverable from Privacy, excluded from analytics and ke
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.ok(privacy.includes('href="/calculator/cookies.html"'));
   assert.ok(urls.includes('https://friendlycalculator.in/calculator/cookies.html'));
-  assert.ok(shell.includes('(?:privacy|cookies)'));
+  assert.ok(shell.includes('["Cookie Policy","/calculator/cookies.html"]'), 'Cookie Policy remains available in the shared footer.');
   assert.match(cookies, /Last updated: 14 November 2026/);
   assert.match(cookies, /does not currently operate a separate, custom cookie-preference centre/);
   assert.ok(shell.includes("en:['About','Methodology','Privacy','Terms','Disclaimer','Legal & Compliance','Embed','Sitemap','Contact','Advertising']"), 'The shared Footer must retain the approved policy links and Sitemap.');
