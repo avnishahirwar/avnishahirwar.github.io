@@ -1599,7 +1599,7 @@
     "url": "/calculators/ares-to-hectares-calculator.html",
     "category": "Converters, Data & Technology",
     "keywords": "ares to hectares converter unit conversion calculator",
-    "description": "Convert ares into hectares, square metres and acres."
+    "description": "Convert ares to hectares, square metres and acres using standard area definitions, formulas and worked examples."
   },
   {
     "name": "Arithmetic Progression Calculator",
@@ -12104,7 +12104,7 @@
     "url": "/calculators/hectares-to-acres-converter.html",
     "category": "Converters, Data & Technology",
     "keywords": "hectares acres area conversion",
-    "description": "Convert hectares into acres and square metres."
+    "description": "Convert hectares to acres and square metres. Includes the conversion factor, worked examples and land-measurement precision notes."
   },
   {
     "name": "Hedge Ratio Calculator",
@@ -25143,7 +25143,7 @@
     "url": "/calculators/square-meters-to-square-feet-converter.html",
     "category": "Converters, Data & Technology",
     "keywords": "square metres square feet area conversion",
-    "description": "Convert square metres into square feet and square yards."
+    "description": "Convert square metres to square feet and square yards with stated conversion factors, worked examples and property-area caveats."
   },
   {
     "name": "Square Miles to Square km Converter",
