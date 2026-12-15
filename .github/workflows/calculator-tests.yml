@@ -20,6 +20,9 @@ jobs:
           node-version: 22
       - name: Build the complete published calculator catalogue
         run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs && node scripts/build-bank-rates.cjs && python3 scripts/add-quality-batch-16.py && python3 scripts/add-quality-batch-17.py && python3 scripts/add-quality-batch-18.py && python3 scripts/add-quality-batch-19.py && node scripts/prerender-equation-forms.cjs && node scripts/generate-human-sitemap.cjs
+      - name: Run thin-content remediation regression tests
+        run: node --test tests/thin-content-remediation.test.cjs
+
       - name: Verify AdSense publisher script is production-host-only
         run: node --test tests/adsense-domain-gate.test.cjs
       - name: Run calculator search matcher regression tests
