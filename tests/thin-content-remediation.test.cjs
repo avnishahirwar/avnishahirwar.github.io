@@ -155,9 +155,12 @@ test('Acres to Square Feet Calculator explains the exact acre-to-square-feet fac
 test('Acres to Square Miles Converter explains the 640-acre square-mile relationship', () => {
   const html = read('calculators/acres-to-square-miles-calculator.html');
   const description = metaContent(html, 'description');
-  const schemaMatch = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
-  assert.ok(schemaMatch, 'page must include structured data');
-  const schema = JSON.parse(schemaMatch[1]);
+  const jsonLdOpen = '<script type="application/ld+json">';
+  const jsonLdStart = html.indexOf(jsonLdOpen);
+  assert.notEqual(jsonLdStart, -1, 'page must include structured data');
+  const jsonLdEnd = html.indexOf('</script>', jsonLdStart + jsonLdOpen.length);
+  assert.notEqual(jsonLdEnd, -1, 'JSON-LD script must close');
+  const schema = JSON.parse(html.slice(jsonLdStart + jsonLdOpen.length, jsonLdEnd));
   const index = JSON.parse(read('assets/calculator-search-index.json'));
   const entry = index.find((item) => item.url === '/calculators/acres-to-square-miles-calculator.html');
 
