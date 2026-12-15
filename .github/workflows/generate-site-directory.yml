@@ -7,6 +7,7 @@ on:
       - 'scripts/build-site-directory.cjs'
       - 'scripts/generate-physics-calculator-directory.cjs'
       - 'scripts/sync-calculator-counts.cjs'
+      - 'scripts/build-what-we-do.cjs'
       - 'config/site-directory-category-assignments.json'
       - 'assets/calculator-search-index-additions.json'
       - 'calculators/**'
@@ -14,6 +15,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/build-site-directory.cjs'
+      - 'scripts/build-what-we-do.cjs'
       - 'config/site-directory-category-assignments.json'
       - 'assets/calculator-search-index-additions.json'
       - 'calculators/**'
@@ -38,7 +40,7 @@ jobs:
         with:
           node-version: 20
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
@@ -65,13 +67,15 @@ jobs:
         run: node scripts/generate-physics-calculator-directory.cjs
       - name: Synchronize homepage and catalogue counters
         run: node scripts/sync-calculator-counts.cjs
+      - name: Regenerate the capabilities and business pathways page
+        run: node scripts/build-what-we-do.cjs
       - name: Commit the regenerated directory when changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "chore(seo): rebuild curated calculator directory and counts"
+            git commit -m "chore(seo): rebuild calculator directory and capabilities page"
             git push origin HEAD:${{ github.head_ref || github.ref_name }}
           else
             echo "site-directory.html is already up to date."

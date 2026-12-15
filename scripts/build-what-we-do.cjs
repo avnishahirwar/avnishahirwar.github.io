@@ -72,6 +72,13 @@ const whatBody =
   '<h2>For developers and AI assistants</h2><ul>' +
   '<li><a href="/calculator/api.html">Calculator API</a> and an MCP server listing on <a href="https://mcpfield.com/en/servers/avnishahirwar-friendly-calculator" rel="noopener">MCPField</a>.</li>' +
   '<li><a href="/llms.txt">llms.txt</a> describes the site for AI assistants.</li></ul>' +
+  '<h2>For businesses and partners</h2><p>Website owners can start with the <a href="/embed/">embed builder</a>, review the <a href="/calculator/api.html">API documentation</a>, or discuss a calculator, data or integration requirement through the <a href="/calculator/business.html">Business page</a>. Partnership enquiries are reviewed individually; this page does not promise approval, traffic, leads or revenue.</p>' +
+  '<p><a href="/calculator/business.html">Discuss a business use case</a> · <a href="/calculator/contact.html">Contact Friendly Calculator</a> · <a href="/calculator/pricing.html">Review planned services</a></p>' +
+  '<h2>How we improve in a crowded market</h2><ul>' +
+  '<li>Make formulas, examples, assumptions and sources easy to inspect instead of hiding the method behind a result.</li>' +
+  '<li>Keep tools lightweight, keyboard-friendly and usable without sign-up where the tool does not need an account.</li>' +
+  '<li>Use Search Console and quality tests to improve intent matching; never claim a guaranteed Google position or automatic sales.</li>' +
+  '</ul>' +
   '<h2>Browse everything</h2><p><a href="/calculator/site-directory.html">All calculator pages</a> · <a href="/calculator/why-friendly-calculator.html">Why Friendly Calculator</a> · <a href="/calculator/our-commitments.html">Our commitments</a> · <a href="/calculator/methodology.html">Methodology</a> · <a href="/calculator/contact.html">Suggest a calculator</a></p>';
 
 // ---- Why Friendly Calculator (statements about us only) ----
@@ -97,5 +104,8 @@ const out = [
     desc: 'What Friendly Calculator commits to: free tools, visible formulas, private browser calculation, India-first coverage and honest estimates.',
     eyebrow: 'OUR COMMITMENTS', h1: 'Our commitments', lead: 'What we commit to, in plain words.', body: whyBody }
 ];
-for (const p of out) fs.writeFileSync(path.join(ROOT, 'calculator', p.slug), page(p));
+for (const p of out) {
+  const html = page(p).replace(/[ \t]+$/gm, '');
+  fs.writeFileSync(path.join(ROOT, 'calculator', p.slug), html);
+}
 console.log('what-we-do: ' + total + ' tools, ' + cats.length + ' categories');
