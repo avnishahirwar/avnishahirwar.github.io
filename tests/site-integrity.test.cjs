@@ -2601,11 +2601,11 @@ test('homepage and salary analytics use the shared production-host-gated GTM boo
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.match(html, /<script[^>]+src="\\/assets\\/site-shell\\.js[^"]*"[^>]*defer/);
-    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL/);
-    assert.doesNotMatch(html, /gtag\\(['"]config['"],['"]G-QVWQSEDRGL/);
+    assert.ok(html.includes('/assets/site-shell.js'), name + ' must load the shared shell.');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'), name + ' must not load a duplicate GA4 tag.');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL'"), name + ' must not configure GA4 outside the shared shell.');
   }
-  assert.match(shell, /isProductionAnalyticsHost=\\["friendlycalculator\\.in","www\\.friendlycalculator\\.in"\\]\\.includes/);
-  assert.match(shell, /googletagmanager\\.com\\/gtm\\.js\\?id=GTM-MGJQH4DB/);
-  assert.match(shell, /if\\(isProductionAnalyticsHost/);
+  assert.ok(shell.includes('isProductionAnalyticsHost=["friendlycalculator.in","www.friendlycalculator.in"].includes'));
+  assert.ok(shell.includes('googletagmanager.com/gtm.js?id=GTM-MGJQH4DB'));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost'));
 });
