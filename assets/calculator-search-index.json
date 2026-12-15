@@ -5712,7 +5712,7 @@
     "url": "/calculators/coupon-rate-calculator.html",
     "category": "FINANCE",
     "keywords": "coupon rate calculator",
-    "description": "Open the Coupon Rate Calculator page to enter values, review the method and understand its assumptions."
+    "description": "Estimate annual bond coupon payments and each payment amount from face value, decimal coupon rate and payment frequency."
   },
   {
     "name": "Courier Delivery Timeline Calculator",
@@ -25822,7 +25822,7 @@
     "url": "/calculators/suvat-calculator.html",
     "category": "PHYSICS",
     "keywords": "suvat calculator",
-    "description": "Open the SUVAT Calculator page to enter values, review the method and understand its assumptions."
+    "description": "Solve one-dimensional constant-acceleration motion for displacement, time, acceleration, initial velocity or final velocity with formulas and a worked example."
   },
   {
     "name": "SVD Calculator",
