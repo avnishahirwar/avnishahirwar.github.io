@@ -102,3 +102,51 @@ test('SUVAT Calculator documents verified constant-acceleration equations and a 
   assert.equal(s, 36);
   assert.equal(v * v, u * u + 2 * a * s);
 });
+
+
+test('Acres to Hectares Converter explains the exact international-acre factors', () => {
+  const html = read('calculators/acres-to-hectares-converter.html');
+  const description = metaContent(html, 'description');
+  const schema = pageSchema(html);
+  const index = JSON.parse(read('assets/calculator-search-index.json'));
+  const entry = index.find((item) => item.url === '/calculators/acres-to-hectares-converter.html');
+
+  assert.ok(description.includes('exact NIST area factors'));
+  assert.equal(schema.description, description);
+  assert.equal(entry.description, 'Convert acres to hectares and square metres with exact NIST area factors. Review formula, worked examples and land-measurement limitations.');
+  assert.ok(html.includes('0.40468564224'));
+  assert.ok(html.includes('4,046.8564224'));
+  assert.ok(html.includes('2.5 acres'));
+  assert.ok(html.includes('1.0117141056'));
+  assert.ok(html.includes('NIST Handbook 44 (2026)'));
+  assert.ok(!html.includes('This guide explains what the acres to hectares converter is designed to estimate'));
+  assert.ok(!html.includes('Mixing monthly, annual, daily or one-time values'));
+  assert.ok(html.includes('acres*0.40468564224'));
+  assert.ok(html.includes('acres*4046.8564224'));
+
+  const acres = 2.5;
+  assert.equal(acres * 0.40468564224, 1.0117141056);
+  assert.equal(acres * 4046.8564224, 10117.141056);
+});
+
+test('Acres to Square Feet Calculator explains the exact acre-to-square-feet factor', () => {
+  const html = read('calculators/acres-to-square-feet-calculator.html');
+  const description = metaContent(html, 'description');
+  const schema = pageSchema(html);
+  const index = JSON.parse(read('assets/calculator-search-index.json'));
+  const entry = index.find((item) => item.url === '/calculators/acres-to-square-feet-calculator.html');
+
+  assert.ok(description.includes('exact 43,560 sq ft per acre factor'));
+  assert.equal(schema.description, description);
+  assert.equal(entry.description, 'Convert acres to square feet using the exact 43,560 square feet per acre factor. See worked examples and property-area limitations.');
+  assert.ok(html.includes('one international acre equals exactly 43,560 square feet'));
+  assert.ok(html.includes('108,900 ft²'));
+  assert.ok(html.includes('NIST Handbook 44 (2026)'));
+  assert.ok(!html.includes('This guide explains what the acres to square feet calculator is designed to estimate'));
+  assert.ok(!html.includes('Using a tax, interest or conversion rate from an old document'));
+  assert.ok(html.includes('acres*43560'));
+
+  assert.equal(0.25 * 43560, 10890);
+  assert.equal(1.5 * 43560, 65340);
+  assert.equal(2.5 * 43560, 108900);
+});
