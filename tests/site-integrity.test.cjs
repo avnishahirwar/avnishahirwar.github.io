@@ -58,9 +58,10 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
 });
 test('AdSense publisher script loads only on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
+  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true, cmpLoaded = true } = {}) {
     const inserted = [];
     const document = {
+      readyState: 'complete',
       documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
       querySelector: selector => {
         if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
@@ -70,11 +71,17 @@ test('AdSense publisher script loads only on the canonical production hostname',
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    const window = {
+      location: { hostname },
+      __fcCmpLoaded: cmpLoaded,
+      addEventListener() {}
+    };
+    vm.runInNewContext(gate, { window, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
-  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard');
+  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard after CMP readiness');
+  assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: false }).length, 0, 'publisher script must wait for CMP readiness');
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
   assert.equal(production[0].attributes['data-overlays'], undefined, 'no bottom overlay or anchor ads');
