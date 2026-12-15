@@ -12,22 +12,33 @@ function read(relative) {
 }
 
 function pageSchema(html) {
-  const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i);
-  assert.ok(match, 'page must include structured data');
-  const schema = JSON.parse(match[1]);
+  const open = '<script type="application/ld+json">';
+  const start = html.indexOf(open);
+  assert.notEqual(start, -1, 'page must include structured data');
+  const end = html.indexOf('</script>', start + open.length);
+  assert.notEqual(end, -1, 'JSON-LD script must close');
+  const schema = JSON.parse(html.slice(start + open.length, end));
   return (schema['@graph'] || []).find((item) => item['@type'] === 'WebPage');
 }
 
 function equationConfig(html) {
-  const match = html.match(/window\\.FC_EQUATION_CONFIG=("(?:\\\\.|[^"\\\\])*");/);
-  assert.ok(match, 'equation configuration must remain present');
-  return JSON.parse(JSON.parse(match[1]));
+  const marker = 'window.FC_EQUATION_CONFIG=';
+  const start = html.indexOf(marker);
+  assert.notEqual(start, -1, 'equation configuration must remain present');
+  const expressionStart = start + marker.length;
+  const end = html.indexOf(';', expressionStart);
+  assert.notEqual(end, -1, 'equation configuration must terminate');
+  return JSON.parse(JSON.parse(html.slice(expressionStart, end)));
 }
 
 function metaContent(html, key) {
-  const match = html.match(new RegExp('<meta[^>]+name=["\\']' + key + '["\\'][^>]+content=["\\']([^"\\']*)["\\']', 'i'));
-  assert.ok(match, 'missing meta ' + key);
-  return match[1];
+  const prefix = '<meta name="' + key + '" content="';
+  const start = html.indexOf(prefix);
+  assert.notEqual(start, -1, 'missing meta ' + key);
+  const valueStart = start + prefix.length;
+  const end = html.indexOf('"', valueStart);
+  assert.notEqual(end, -1, 'meta ' + key + ' must have a closing quote');
+  return html.slice(valueStart, end);
 }
 
 test('Coupon Rate Calculator explains its decimal-rate convention and payment method', () => {
@@ -38,14 +49,14 @@ test('Coupon Rate Calculator explains its decimal-rate convention and payment me
   const index = JSON.parse(read('assets/calculator-search-index.json'));
   const entry = index.find((item) => item.url === '/calculators/coupon-rate-calculator.html');
 
-  assert.match(description, /annual bond coupon payments/i);
+  assert.ok(description.includes('annual bond coupon payments'));
   assert.equal(schema.description, description);
   assert.equal(entry.description, 'Estimate annual bond coupon payments and each payment amount from face value, decimal coupon rate and payment frequency.');
-  assert.match(html, /Coupon rate \(decimal\)/);
-  assert.match(html, /Enter 0\.08 for 8%, not 8\./);
-  assert.match(html, /yield to maturity/i);
-  assert.match(html, /coupon-rate-guide/);
-  assert.doesNotMatch(html, /<meta name="robots" content="noindex/i);
+  assert.ok(html.includes('Coupon rate (decimal)'));
+  assert.ok(html.includes('Enter 0.08 for 8%, not 8.'));
+  assert.ok(html.toLowerCase().includes('yield to maturity'));
+  assert.ok(html.includes('coupon-rate-guide'));
+  assert.ok(!html.includes('<meta name="robots" content="noindex'));
 
   const annual = config.equations.find((item) => item.lhs === 'coup_annual' && item.rhs.includes('faceValue') && item.rhs.includes('coup_rate'));
   const perPayment = config.equations.find((item) => item.lhs === 'couponPerPeriod' && item.rhs.includes('coup_annual') && item.rhs.includes('couponFrequency'));
@@ -66,16 +77,16 @@ test('SUVAT Calculator documents verified constant-acceleration equations and a 
   const index = JSON.parse(read('assets/calculator-search-index.json'));
   const entry = index.find((item) => item.url === '/calculators/suvat-calculator.html');
 
-  assert.match(description, /constant acceleration/i);
+  assert.ok(description.includes('constant acceleration'));
   assert.equal(schema.description, description);
   assert.equal(entry.description, 'Solve one-dimensional constant-acceleration motion for displacement, time, acceleration, initial velocity or final velocity with formulas and a worked example.');
-  assert.match(html, /id="how-suvat-works"/);
-  assert.match(html, /id="formula-reference"/);
-  assert.match(html, /13 m\/s/);
-  assert.match(html, /36 m/);
-  assert.match(html, /openstax\.org\/books\/university-physics-volume-1/);
-  assert.doesNotMatch(html, /This calculator evaluates the displayed equation variants locally in your browser/);
-  assert.doesNotMatch(html, /<meta name="robots" content="noindex/i);
+  assert.ok(html.includes('id="how-suvat-works"'));
+  assert.ok(html.includes('id="formula-reference"'));
+  assert.ok(html.includes('13 m/s'));
+  assert.ok(html.includes('36 m'));
+  assert.ok(html.includes('openstax.org/books/university-physics-volume-1'));
+  assert.ok(!html.includes('This calculator evaluates the displayed equation variants locally in your browser'));
+  assert.ok(!html.includes('<meta name="robots" content="noindex'));
 
   const velocity = config.equations.find((item) => item.lhs === 'v_uat' && item.rhs.includes('u') && item.rhs.includes('a') && item.rhs.includes('t'));
   const displacement = config.equations.find((item) => item.lhs === 's_uvt' && item.rhs.includes('u') && item.rhs.includes('v') && item.rhs.includes('t'));
