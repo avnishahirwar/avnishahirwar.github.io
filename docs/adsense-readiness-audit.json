@@ -12,7 +12,7 @@
    "label": "About Us",
    "path": "/calculator/about.html",
    "exists": true,
-   "words": 11202,
+   "words": 11209,
    "has_title": true,
    "indexable": true
   },
@@ -66,8 +66,8 @@
   ]
  },
  "content": {
-  "calculator_pages": 4203,
-  "thin_but_noindex": 1970,
+  "calculator_pages": 4207,
+  "thin_but_noindex": 1969,
   "thin_but_indexable": [],
   "thin_indexable_count": 0,
   "ad_on_thin_indexable": [],
@@ -92,7 +92,7 @@
  },
  "offsite_images": {},
  "navigation": {
-  "links_checked": 2523,
+  "links_checked": 2531,
   "broken": [
    "//www.googletagmanager.com"
   ],
@@ -103,7 +103,7 @@
   "pages_with_ad_code": 0,
   "hidden_ad_tags": [],
   "click_here_labels": [],
-  "pages_opted_in_auto_ads": 728
+  "pages_opted_in_auto_ads": 738
  },
  "age": {
   "children_statement": true,
