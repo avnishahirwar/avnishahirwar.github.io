@@ -3,22 +3,22 @@
 <head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tip Calculator – Split the Bill &amp; Tip Amount</title>
-<meta name="description" content="Calculate the tip and total bill for any percentage and split it between people. Shows tip per person, with a worked example and common tipping percentages."><meta name="robots" content="index,follow,max-image-preview:large">
+<title>Tip Calculator – Tip, Total &amp; Split Bill | Friendly Calculator</title>
+<meta name="description" content="Enter a bill, tip percentage and group size to calculate the tip, total and amount per person. Choose a currency and check service charges before adding a tip."><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://friendlycalculator.in/calculators/tip-calculator.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Tip Calculator – Split the Bill &amp; Tip Amount"><meta property="og:description" content="Calculate the tip and total bill for any percentage and split it between people. Shows tip per person, with a worked example and common tipping percentages."><meta property="og:url" content="https://friendlycalculator.in/calculators/tip-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Tip Calculator – Tip, Total &amp; Split Bill | Friendly Calculator"><meta property="og:description" content="Enter a bill, tip percentage and group size to calculate the tip, total and amount per person. Choose a currency and check service charges before adding a tip."><meta property="og:url" content="https://friendlycalculator.in/calculators/tip-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
 <style>
 body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}.fc-wrap{width:min(900px,92%);margin:0 auto;padding:22px 0 44px}.fc-wrap nav{font-size:.9rem;color:#596b7c}.fc-hero{padding:28px 0 8px}.fc-hero h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.35rem 0}.fc-muted{color:#596b7c}.fc-content,.panel{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:18px 0}.panel h2{margin-top:0}.btn{background:#174f82;color:#fff;padding:12px 18px;border-radius:8px;font-weight:700}.fc-content h2{font-size:1.25rem}@media(max-width:600px){.fc-content,.panel{padding:16px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tip Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/tip-calculator.html","description":"Calculate a tip, total bill and split amount per person."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tip Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://friendlycalculator.in/calculators/tip-calculator.html","description":"Enter a bill, tip percentage and group size to calculate the tip, total and amount per person."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"All Calculators","item":"https://friendlycalculator.in/calculator/site-directory.html"},{"@type":"ListItem","position":3,"name":"Tip Calculator","item":"https://friendlycalculator.in/calculators/tip-calculator.html"}]}</script>
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <meta name="theme-color" content="#101c2c">
 
-<meta name="twitter:title" content="Tip Calculator – Split the Bill &amp; Tip Amount">
-<meta name="twitter:description" content="Calculate a tip, total bill and split amount per person.">
+<meta name="twitter:title" content="Tip Calculator – Tip, Total &amp; Split Bill | Friendly Calculator">
+<meta name="twitter:description" content="Enter a bill, tip percentage and group size to calculate the tip, total and amount per person. Choose a currency and check service charges before adding a tip.">
 <meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
 
@@ -83,13 +83,49 @@ body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-sy
 
 
 
+
+<style id="tip-calculator-ui">
+.tip-tool .tip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
+.tip-tool label{display:grid;gap:6px;font-weight:700}
+.tip-tool input,.tip-tool select{width:100%;padding:11px;border:1px solid #aebbc7;border-radius:8px;background:#fff;color:#172638;font:inherit}
+.tip-tool .tip-presets,.tip-tool .tip-actions{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 16px}
+.tip-tool .tip-preset{border:1px solid #aebbc7;border-radius:999px;background:#fff;padding:8px 14px;color:#172638;font:inherit;cursor:pointer}
+.tip-tool .tip-results{margin-top:18px;padding:16px;border:1px solid #c8d8e5;border-radius:12px;background:#f1f6fa}
+.tip-tool .tip-results dl{display:grid;grid-template-columns:1fr auto;gap:9px;margin:0}
+.tip-tool .tip-results dd{margin:0;text-align:right;font-weight:800}
+.tip-tool .tip-error{color:#a21d24;font-weight:700}
+.tip-tool button:focus-visible,.tip-tool input:focus-visible,.tip-tool select:focus-visible{outline:3px solid #e0ad46;outline-offset:2px}
+</style>
 </head>
 <body><main class="fc-wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Tip Calculator</nav>
 <header class="fc-hero"><p class="fc-muted">FRIENDLY CALCULATOR · FREE ONLINE TOOL</p><h1>Tip Calculator</h1><p class="fc-muted">Calculate a tip, total bill and split amount per person. Enter your own values to see an estimate and review the calculation assumptions.</p></header>
-<section class="fc-content"><h2>How to use this calculator</h2><p>Enter the requested values and select Calculate. Results are computed in your browser from the values you provide. Check the assumptions and verify important financial decisions with the relevant official source or qualified professional.</p><p><strong>Important:</strong> This tool provides an estimate for educational and planning purposes. It does not guarantee a lender's offer, tax treatment, market return or professional assessment.</p></section>
-<section class="fc-content"><h2>Formula and methodology</h2><p>The calculator displays the formula-based result using the inputs shown above. Values are rounded for display; intermediate calculations retain decimal precision where practical.</p></section>
-<section class="fc-content"><h2>Frequently asked questions</h2><details><summary>Are the results guaranteed?</summary><p>No. Results are estimates based on the values and assumptions entered. Actual terms, charges and outcomes may differ.</p></details><details><summary>Are my values sent to a server?</summary><p>The calculation runs in your browser. Do not enter personal account numbers, passwords or other sensitive information.</p></details></section>
-<section class="content" id="related-calculators"><h2>Related calculators</h2><p>More free tools from the Home, Travel &amp; Everyday Costs collection:</p><ul><li><a href="/calculators/toilet-paper-tariff-calculator.html">Toilet Paper Tariff Calculator</a></li><li><a href="/calculators/toothpaste-calculator.html">Toothpaste Calculator</a></li><li><a href="/calculators/traffic-density-calculator.html">Traffic Density Calculator</a></li><li><a href="/calculators/tv-alternatives-calculator.html">TV Alternatives Calculator</a></li><li><a href="/calculators/wallpaper-rolls-calculator.html">Wallpaper Rolls Calculator</a></li><li><a href="/calculators/well-volume-calculator.html">Well Volume Calculator</a></li></ul><p><a href="/calculator/site-directory.html">Browse all calculators</a></p></section>
+<section class="panel tip-tool" id="tip-calculator" aria-labelledby="tip-calculator-title">
+<h2 id="tip-calculator-title">Calculate a tip and split the bill</h2>
+<p>Enter the bill amount, the tip percentage you choose and the number of people. Results update in your browser. Check the receipt for any service charge before adding an optional tip.</p>
+<form id="tip-calculator-form" novalidate aria-label="Tip calculator">
+<div class="tip-grid">
+<label for="tip-bill">Bill amount<input id="tip-bill" name="bill" type="number" inputmode="decimal" min="0.01" step="0.01" value="2400" required></label>
+<label for="tip-percent">Tip percentage (%)<input id="tip-percent" name="tipPercent" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10" required></label>
+<label for="tip-people">Number of people<input id="tip-people" name="people" type="number" inputmode="numeric" min="1" max="1000" step="1" value="4" required></label>
+<label for="tip-currency">Currency<select id="tip-currency" name="currency"><option value="INR" selected>INR – Indian rupee</option><option value="USD">USD – US dollar</option><option value="GBP">GBP – pound sterling</option><option value="EUR">EUR – euro</option><option value="CAD">CAD – Canadian dollar</option><option value="AUD">AUD – Australian dollar</option><option value="AED">AED – UAE dirham</option></select></label>
+</div>
+<p><strong>Quick tip rates:</strong></p>
+<div class="tip-presets" aria-label="Choose a common tip percentage">
+<button class="tip-preset" type="button" data-tip="5">5%</button><button class="tip-preset" type="button" data-tip="10">10%</button><button class="tip-preset" type="button" data-tip="15">15%</button><button class="tip-preset" type="button" data-tip="18">18%</button><button class="tip-preset" type="button" data-tip="20">20%</button>
+</div>
+<div class="tip-actions"><button class="btn" type="submit">Calculate tip</button><button class="btn alt" type="reset">Reset</button></div>
+<p id="tip-error" class="tip-error" role="alert" hidden></p>
+<section id="tip-results" class="tip-results" aria-live="polite" aria-atomic="true" hidden>
+<h3>Your bill breakdown</h3>
+<dl><dt>Tip amount</dt><dd id="tip-result-amount"></dd><dt>Total including tip</dt><dd id="tip-result-total"></dd><dt>Each person pays</dt><dd id="tip-result-person"></dd></dl>
+</section>
+</form>
+<p class="fc-muted">The bill is split equally. This calculator does not add a service charge automatically or determine local tipping customs.</p>
+</section>
+<section class="fc-content"><h2>How to use the tip calculator</h2><ol><li>Enter the bill amount you want to use as the tip basis.</li><li>Choose a tip percentage or select one of the quick rates.</li><li>Enter the number of people and select the currency to see the tip, total and equal share.</li></ol></section>
+<section class="fc-content"><h2>Tip formula and worked example</h2><p><strong>Tip = Bill × Tip percentage ÷ 100.</strong> Total = Bill + Tip. Amount per person = Total ÷ Number of people.</p><p>For a ₹2,400 bill with a 10% tip, the tip is ₹240 and the total is ₹2,640. Split between four people, each share is ₹660.</p></section>
+<section class="fc-content"><h2>Frequently asked questions</h2><details><summary>How much is a 10% tip on ₹2,400?</summary><p>₹240. The total including the tip is ₹2,640.</p></details><details><summary>How do I split a bill including a tip?</summary><p>Add the tip to the bill, then divide the total by the number of people sharing it.</p></details><details><summary>Is a service charge the same as a tip?</summary><p>Not necessarily. Check the receipt and local rules. A separately listed service charge may be different from an optional tip.</p></details></section>
+<section class="content" id="related-calculators"><h2>Related calculators</h2><p>Continue with tools for percentages and bill amounts:</p><ul><li><a href="/calculators/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/calculators/discount-calculator.html">Discount Calculator</a></li><li><a href="/calculators/currency-converter-calculator.html">Currency Converter</a></li></ul><p><a href="/calculator/site-directory.html">Browse all calculators</a></p></section>
 
 
 
@@ -123,4 +159,79 @@ body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-sy
 <p>Should I tip on discounted bills? Custom says tip on the pre-discount value of service received. Delivery and taxi rides? Lower percentages, 5–10%, are the norm where tipping applies at all. Round generously for late-night or small orders — but let the calculator, not guilt, set the base number.</p>
 </section>
 </main><style>.fc-trust{max-width:960px;margin:28px auto;padding:16px 18px;border:1px solid #dfe5eb;border-radius:12px;background:#f7f9fb;color:#172638;font:14px/1.6 system-ui,sans-serif}.fc-trust h2{font-size:1rem;margin:0 0 6px}.fc-trust p{margin:4px 0}.fc-trust nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.fc-trust a{color:#0b5cab}</style><aside class="fc-trust" data-fc-trust="1" aria-label="About this calculator"><h2>About this calculator</h2><p>Maintained by the Friendly Calculator editorial team under founder Avnish Ahirwar. Page last changed: 4 December 2026. Results are estimates for planning and learning, not professional advice.</p><nav aria-label="Trust and reference links"><a href="/calculator/methodology.html">How we calculate</a><a href="/calculator/editorial-policy.html">Editorial policy</a><a href="/calculator/founder.html">Founder</a><a href="/calculator/contact.html">Report an error</a><a href="/embed/">Embed calculators</a><a href="/calculator/api.html">Calculator API</a></nav></aside><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script><script defer src="/assets/share-print.js?v=20261207"></script>
+<script>
+(() => {
+  const form = document.getElementById("tip-calculator-form");
+  if (!form) return;
+  const billInput = document.getElementById("tip-bill");
+  const percentInput = document.getElementById("tip-percent");
+  const peopleInput = document.getElementById("tip-people");
+  const currencyInput = document.getElementById("tip-currency");
+  const results = document.getElementById("tip-results");
+  const error = document.getElementById("tip-error");
+  const amountOutput = document.getElementById("tip-result-amount");
+  const totalOutput = document.getElementById("tip-result-total");
+  const personOutput = document.getElementById("tip-result-person");
+
+  function money(value, currency) {
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    } catch {
+      return currency + " " + value.toFixed(2);
+    }
+  }
+
+  function calculate() {
+    const bill = Number(billInput.value);
+    const percent = Number(percentInput.value);
+    const people = Number(peopleInput.value);
+    const currency = currencyInput.value;
+    let message = "";
+    if (!Number.isFinite(bill) || bill <= 0) message = "Enter a bill amount greater than zero.";
+    else if (!Number.isFinite(percent) || percent < 0 || percent > 100) message = "Enter a tip percentage from 0 to 100.";
+    else if (!Number.isInteger(people) || people < 1 || people > 1000) message = "Enter a whole number of people between 1 and 1,000.";
+
+    if (message) {
+      error.textContent = message;
+      error.hidden = false;
+      results.hidden = true;
+      return false;
+    }
+
+    const tip = Math.round((bill * percent / 100) * 100) / 100;
+    const total = Math.round((bill + tip) * 100) / 100;
+    const perPerson = total / people;
+    amountOutput.textContent = money(tip, currency);
+    totalOutput.textContent = money(total, currency);
+    personOutput.textContent = money(perPerson, currency);
+    error.hidden = true;
+    results.hidden = false;
+    return true;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    calculate();
+  });
+  form.addEventListener("input", calculate);
+  form.addEventListener("change", calculate);
+  form.querySelectorAll("[data-tip]").forEach(button => {
+    button.addEventListener("click", () => {
+      percentInput.value = button.getAttribute("data-tip");
+      calculate();
+    });
+  });
+  form.addEventListener("reset", () => {
+    results.hidden = true;
+    error.hidden = true;
+  });
+  calculate();
+})();
+</script>
+
 </body></html>
