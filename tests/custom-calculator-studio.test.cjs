@@ -46,7 +46,7 @@ test('builder page publishes canonical metadata and editor assets',()=>{
  assert.match(html,/<meta name="description"/);
  assert.match(html,/<meta property="og:locale" content="en_IN">/);
  assert.match(html,/<meta name="twitter:url" content="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
- assert.match(html,/custom-calculator-studio\.js\?v=20261216-studio-v5/);
+ assert.match(html,/custom-calculator-studio\.js\?v=20261216-studio-v6/);
  assert.match(html,/Create, test and share a calculator/);
  assert.match(html,/<h1>Build a calculator that works your way\.<\/h1>/);
  assert.match(html,/custom-calculator-studio\.css/);
@@ -246,8 +246,9 @@ test('visual builder UI offers blank creation, field types and calculation opera
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  for(const id of ['add-builder-field','builder-fields','add-builder-step','builder-steps','builder-result-label','builder-currency','create-from-template'])assert.match(html,new RegExp('id="'+id+'"'));
  for(const type of ['number','currency','percentage','select','checkbox'])assert.match(source,new RegExp("value:'"+type+"'"));
- assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);assert.match(source,/Minimum \(optional\)/);assert.match(source,/Maximum \(optional\)/);assert.match(source,/Move input up/);
- assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
+	 assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);assert.match(source,/Minimum \(optional\)/);assert.match(source,/Maximum \(optional\)/);assert.match(source,/Move input up/);
+	 assert.match(source,/appendMethodPanel/);assert.match(source,/How this calculator works/);assert.match(source,/Calculation steps/);
+	 assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
 });
 
 test('visual builder supports text and date inputs for IF/ELSE decisions',()=>{
