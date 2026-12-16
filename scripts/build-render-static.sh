@@ -63,6 +63,11 @@ find . -mindepth 1 -maxdepth 1 \
 find "$output_dir" -type f \( -name "*.md" -o -name ".env" -o -name ".env.*" -o -name "*.log" -o -name "*.zip" \) -delete
 find "$output_dir" -type d \( -name ".git" -o -name ".github" -o -name "node_modules" \) -prune -exec rm -rf {} +
 
+# Honor existing 301 aliases only when the source page's canonical URL confirms
+# the exact destination. This prunes from the generated artifact only; Git files
+# remain untouched. Conflicting or same-file routes are retained for review.
+node scripts/prune-render-redirect-aliases.cjs "$output_dir"
+
 # Fail closed if key public entry points or AI discovery documents are missing.
 for required_file in index.html robots.txt sitemap.xml ads.txt .well-known/ai-integration.json .well-known/mcp/server-card.json; do
   if [ ! -f "$output_dir/$required_file" ]; then
