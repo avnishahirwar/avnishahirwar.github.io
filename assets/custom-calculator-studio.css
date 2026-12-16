@@ -12,6 +12,7 @@
 .studio-cloud-panel label{display:block;font-size:.82rem;font-weight:750;margin:10px 0 5px}
 .studio-cloud-panel input,.studio-cloud-panel select{width:100%;min-width:0;padding:10px 11px;border:1px solid #cbd5df;border-radius:8px;background:#fff;color:var(--studio-ink);font:inherit}
 .studio-cloud-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.studio-cloud-panel .studio-status{padding:8px 10px;border-radius:8px;background:#eef5fb;color:#36516b;line-height:1.45}.studio-cloud-panel .studio-status:empty{display:none}.studio-cloud-panel .studio-status.error{background:#fff1f1;color:#9c2f2f}
 .studio-cloud-account-label{font-size:.84rem;color:#465c70;margin:4px 0 10px;overflow-wrap:anywhere}
 .studio-cloud-signout{margin-top:10px}
 .studio-cloud-panel [hidden]{display:none!important}
