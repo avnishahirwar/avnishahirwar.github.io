@@ -80,9 +80,6 @@ services:
         source: /api/
         destination: /calculator/api.html
       - type: redirect
-        source: /calculators/
-        destination: /
-      - type: redirect
         source: /portal
         destination: /calculator/portal.html
       - type: redirect
@@ -106,9 +103,6 @@ services:
       - type: redirect
         source: /calculator/partner.html
         destination: /business/partnerships.html
-      - type: redirect
-        source: /firefox-extension
-        destination: /firefox-extension/
       - type: redirect
         source: /calculators/coffee-cold-brew-ratio-calculator.html
         destination: /calculators/cold-brew-ratio-calculator.html
