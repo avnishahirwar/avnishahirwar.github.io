@@ -128,7 +128,7 @@ jobs:
                   source_file = route_file(source)
                   if source_file is not None:
                       source_text = source_file.read_text(encoding="utf-8", errors="ignore") if source_file.suffix.lower() in {".html", ".htm"} else ""
-                      canonical = re.search(r'<link[^>]+rel=["\\']canonical["\\'][^>]+href=["\\']([^"\\']+)', source_text, re.I)
+                      canonical = re.search(r"""<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)""", source_text, re.I)
                       expected_path = urlsplit(destination).path
                       expected_url = "https://friendlycalculator.in" + expected_path
                       canonical_matches = bool(canonical and canonical.group(1).rstrip("/") == expected_url.rstrip("/"))
