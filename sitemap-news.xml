@@ -1,20 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-  <url>
-    <loc>https://friendlycalculator.in/news/home-loan-balance-transfer-when-it-actually-saves-money.html</loc>
-    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-14T11:00:00+05:30</news:publication_date><news:title>Home Loan Balance Transfer: When It Actually Saves Money</news:title></news:news>
-  </url>
-  <url>
-    <loc>https://friendlycalculator.in/news/index-funds-vs-active-funds-what-the-fee-gap-compounds-to.html</loc>
-    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-14T11:00:00+05:30</news:publication_date><news:title>Index Funds vs Active Funds: What the Fee Gap Compounds To</news:title></news:news>
-  </url>
-  <url>
-    <loc>https://friendlycalculator.in/news/emergency-fund-how-many-months-of-expenses-is-right.html</loc>
-    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-14T10:00:00+05:30</news:publication_date><news:title>Emergency Fund: How Many Months of Expenses Is Right?</news:title></news:news>
-  </url>
-  <url>
-    <loc>https://friendlycalculator.in/news/old-vs-new-tax-regime-india-real-numbers.html</loc>
-    <news:news><news:publication><news:name>Friendly Calculator</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-14T10:00:00+05:30</news:publication_date><news:title>Old vs New Tax Regime in India: Worked Numbers, Not Slogans</news:title></news:news>
-  </url>
 </urlset>
