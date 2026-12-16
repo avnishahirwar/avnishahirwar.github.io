@@ -126,6 +126,40 @@ def build(target: Path, phase: str, dry_run: bool) -> int:
                 (dest / slug).write_text(html, encoding="utf-8")
             stubbed += 1
 
+    # Locales that must resolve the whole catalogue get a redirect page for every
+    # English calculator they do not carry natively. Only the English calculator
+    # directory defines the slug list, so coverage cannot drift when a locale
+    # folder is a partial translation.
+    completed = 0
+    if phase in ("all", "stubs"):
+        english = sorted(p.name for p in (ROOT / "calculators").glob("*.html"))
+        for locale in config.get("completeRoutesFor", []):
+            dest = target / locale / "calculators"
+            native = native_page_names(ROOT / locale / "calculators")
+            keep_locale = set(config["priorityOrder"][: int(config.get("fullPagesPerLocale", 0))])
+            if not dry_run:
+                dest.mkdir(parents=True, exist_ok=True)
+            info = meta.get(locale, {})
+            for slug in english:
+                if (dest / slug).exists():
+                    continue
+                if phase == "stubs" and (slug in native or slug in keep_locale):
+                    source_page = ROOT / locale / "calculators" / slug
+                    if source_page.is_file():
+                        continue
+                html = STUB_TEMPLATE.format(
+                    locale=locale,
+                    dir_attr=' dir="rtl"' if info.get("direction") == "rtl" else "",
+                    native_name=info.get("nativeName", locale),
+                    title=title_from_slug(slug),
+                    canonical=f"{SITE}/calculators/{slug}",
+                    slug=slug,
+                )
+                stub_bytes += len(html.encode("utf-8"))
+                if not dry_run:
+                    (dest / slug).write_text(html, encoding="utf-8")
+                completed += 1
+
     print(json.dumps({
         "phase": phase,
         "dryRun": dry_run,
@@ -134,6 +168,7 @@ def build(target: Path, phase: str, dry_run: bool) -> int:
         "fullPagesCopied": copied,
         "fullPageMiB": round(copied_bytes / 1048576, 1),
         "redirectPagesWritten": stubbed,
+        "catalogueRoutesCompleted": completed,
         "redirectMiB": round(stub_bytes / 1048576, 1),
     }, indent=2))
     return 0

@@ -1,5 +1,5 @@
 {
-  "description": "Per locale, the first N calculators in priorityOrder are published as full locale pages. Every other calculator route in these locales is served as a small redirect page to the English calculator, so no locale calculator URL returns 404.",
+  "description": "Per locale, the first N calculators in priorityOrder are published as full locale pages. Every other calculator route in these locales is served as a small redirect page to the English calculator, so no locale calculator URL returns 404. Locales listed in completeRoutesFor additionally get a route for every English calculator, so the whole catalogue resolves in those languages.",
   "fullPagesPerLocale": 120,
   "priorityOrder": [
     "loan-emi-calculator.html",
@@ -861,5 +861,22 @@
     "yo",
     "yue",
     "zh"
+  ],
+  "completeRoutesFor": [
+    "hi",
+    "es",
+    "de",
+    "fr",
+    "pt",
+    "ru",
+    "id",
+    "ar",
+    "ja",
+    "ko",
+    "zh",
+    "bn",
+    "ta",
+    "te",
+    "mr"
   ]
 }
