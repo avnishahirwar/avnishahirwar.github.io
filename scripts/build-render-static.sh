@@ -31,6 +31,7 @@ find . -mindepth 1 -maxdepth 1 \
   ! -name ".gitmodules" \
   ! -name ".assetsignore" \
   ! -name ".plugandship" \
+  ! -name ".render-redirect-pruning-report.json" \
   ! -name ".env" \
   ! -name ".env.*" \
   ! -name "docs" \
