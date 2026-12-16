@@ -51,6 +51,10 @@ jobs:
               ".well-known/ai-integration.json",
               ".well-known/mcp/server-card.json",
               "admin/index.html", "calculator/api.html", "api/openapi.json",
+              "integrations/antigravity/friendly-calculator/plugin.json",
+              "integrations/antigravity/friendly-calculator/mcp_config.json",
+              "plugins/friendly-calculator/.cursor-plugin/plugin.json",
+              "plugins/friendly-calculator/mcp.json",
           ]
           missing_required = [p for p in required if not (root / p).is_file()]
           if missing_required:
