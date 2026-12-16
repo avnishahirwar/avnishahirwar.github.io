@@ -31,17 +31,19 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,syste
 <section class="hero"><div class="eyebrow">SIMPLE, TRANSPARENT PRICING</div><h1>Choose a plan for your work</h1><p class="muted">All public calculators remain free. Paid plans are optional and unlock subscription features and API access.</p></section>
 
 <section class="billing" aria-label="Choose billing period"><span class="billing-label">Billing period</span><div class="billing-switch"><button id="monthly" type="button" aria-pressed="true">Monthly</button><button id="yearly" class="light" type="button" aria-pressed="false">Yearly</button></div><span class="billing-note">Choose the cycle that suits you</span></section>
-<section class="panel" id="account-panel">
-<h2 id="account-title">Sign in or create your free account</h2><p class="muted account-intro">Sign in or create a free account after choosing a plan. Use the same account as your Customer API Dashboard.</p>
-<div class="auth-grid" id="credentials"><div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div></div>
-<div class="actions"><button id="signin" type="button">Sign in</button><button id="signup" class="light" type="button">Create free account</button><button id="logout" class="light" type="button" hidden>Log out</button></div><p id="auth-status" class="status" role="status" aria-live="polite">Sign in to continue to checkout.</p>
-</section>
+
 
 <section class="plans" aria-label="Subscription plans">
 <article class="plan"><span class="tag">STARTER</span><h2>Starter</h2><div class="price" data-month="₹1" data-year="₹30">₹1 <small>/ month</small></div><ul><li>Starter subscription access</li><li>API access according to plan allowance</li><li>Secure account-based access</li></ul><button class="subscribe" data-plan-base="starter" type="button">Subscribe to Starter</button></article>
 <article class="plan featured"><span class="tag">POPULAR</span><h2>Professional</h2><div class="price" data-month="₹2" data-year="₹60">₹2 <small>/ month</small></div><ul><li>Professional subscription access</li><li>Higher plan allowance than Starter</li><li>Secure account-based access</li></ul><button class="subscribe" data-plan-base="professional" type="button">Subscribe to Professional</button></article>
 <article class="plan"><span class="tag">BUSINESS</span><h2>Business</h2><div class="price" data-month="₹4" data-year="₹120">₹4 <small>/ month</small></div><ul><li>Business subscription access</li><li>Business API allowance and features</li><li>Secure account-based access</li></ul><button class="subscribe" data-plan-base="business" type="button">Subscribe to Business</button></article>
 </section>
+<section class="panel" id="account-panel">
+<h2 id="account-title">Sign in or create your free account</h2><p class="muted account-intro">Sign in or create a free account after choosing a plan. Use the same account as your Customer API Dashboard.</p>
+<div class="auth-grid" id="credentials"><div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div></div>
+<div class="actions"><button id="signin" type="button">Sign in</button><button id="signup" class="light" type="button">Create free account</button><button id="logout" class="light" type="button" hidden>Log out</button></div><p id="auth-status" class="status" role="status" aria-live="polite">Sign in to continue to checkout.</p>
+</section>
+
 
 <div class="notice">All public calculators remain free. Subscriptions are optional. Your selected plan, billing period and payable amount will be shown again in Razorpay before you approve payment.</div>
 <section class="free"><h2>Public calculators are always free</h2><p class="muted">You can use public calculators without an account or payment. Subscription plans are optional. For custom calculator development or tailored business services, <a href="/calculator/contact.html#business-enquiry">contact our team</a>.</p><div class="free-actions"><a class="btn light" href="/calculator/site-directory.html">Browse free calculators</a><a class="btn light" href="/calculator/api.html">Read API documentation</a></div></section>
