@@ -34,6 +34,8 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlsplit, unquote
           import fnmatch
+          import hashlib
+          import os
           import re
           import xml.etree.ElementTree as ET
 
@@ -89,38 +91,54 @@ jobs:
                       if not loc.lower().endswith(".xml"):
                           sitemap_locs.append(loc)
 
-          def has_route(url):
-              path = unquote(urlsplit(url).path).lstrip("/")
+          def route_file(url_or_path):
+              path = unquote(urlsplit(url_or_path).path).lstrip("/")
               if not path:
-                  return (root / "index.html").is_file()
+                  candidate = root / "index.html"
+                  return candidate if candidate.is_file() else None
               candidate = root / path
               if candidate.is_file():
-                  return True
+                  return candidate
               if candidate.is_dir() and (candidate / "index.html").is_file():
-                  return True
-              if not Path(path).suffix and (root / (path + ".html")).is_file():
-                  return True
-              return False
+                  return candidate / "index.html"
+              if not Path(path).suffix:
+                  html_candidate = root / (path + ".html")
+                  if html_candidate.is_file():
+                      return html_candidate
+              return None
 
-          missing_routes = [u for u in sitemap_locs if not has_route(u)]
+          missing_routes = [u for u in sitemap_locs if route_file(u) is None]
           unique_locs = len(set(sitemap_locs))
           duplicate_locs = len(sitemap_locs) - unique_locs
 
-          # Render skips a redirect rule when a file already exists at its source.
-          redirect_sources = []
+          redirect_collisions = []
+          redirect_target_missing = []
           redirects_file = Path("_redirects")
           if redirects_file.exists():
               for line in redirects_file.read_text(encoding="utf-8").splitlines():
-                  line = line.strip()
-                  if not line or line.startswith("#"):
+                  parts = line.split()
+                  if len(parts) < 2 or parts[0].startswith("#"):
                       continue
-                  source = line.split()[0]
-                  if ":" in source or "*" in source:
+                  source, destination = parts[0], parts[1]
+                  if "*" in source or ":splat" in source or "*" in destination or ":splat" in destination:
                       continue
-                  source_path = source.lstrip("/")
-                  candidate = root / source_path
-                  if candidate.is_file() or (candidate.is_dir() and (candidate / "index.html").is_file()):
-                      redirect_sources.append(source)
+                  target_file = route_file(destination)
+                  if not destination.startswith("http") and target_file is None:
+                      redirect_target_missing.append(f"{source} -> {destination}")
+                  source_file = route_file(source)
+                  if source_file is not None:
+                      source_text = source_file.read_text(encoding="utf-8", errors="ignore") if source_file.suffix.lower() in {".html", ".htm"} else ""
+                      canonical = re.search(r'<link[^>]+rel=["\\']canonical["\\'][^>]+href=["\\']([^"\\']+)', source_text, re.I)
+                      expected_path = urlsplit(destination).path
+                      expected_url = "https://friendlycalculator.in" + expected_path
+                      canonical_matches = bool(canonical and canonical.group(1).rstrip("/") == expected_url.rstrip("/"))
+                      same_content = bool(target_file and hashlib.sha256(source_file.read_bytes()).digest() == hashlib.sha256(target_file.read_bytes()).digest())
+                      redirect_collisions.append({
+                          "source": source,
+                          "destination": destination,
+                          "canonical_matches": canonical_matches,
+                          "same_content": same_content,
+                      })
 
           print(f"ARTIFACT_FILES={len(files)}")
           print(f"ARTIFACT_HTML={len(html)}")
@@ -131,23 +149,28 @@ jobs:
           print(f"SITEMAP_DUPLICATE_LOCATIONS={duplicate_locs}")
           print(f"SITEMAP_MISSING_LOCAL_ROUTES={len(missing_routes)}")
           print("SITEMAP_MISSING_SAMPLE=" + repr(missing_routes[:20]))
-          print(f"RENDER_REDIRECT_SOURCE_COLLISIONS={len(redirect_sources)}")
-          print("RENDER_REDIRECT_COLLISION_SAMPLE=" + repr(redirect_sources[:30]))
+          print(f"RENDER_REDIRECT_SOURCE_COLLISIONS={len(redirect_collisions)}")
+          print(f"RENDER_REDIRECT_TARGETS_MISSING={len(redirect_target_missing)}")
+          print("RENDER_REDIRECT_TARGET_MISSING_SAMPLE=" + repr(redirect_target_missing[:20]))
+          print("RENDER_REDIRECT_COLLISION_DETAILS=" + repr(redirect_collisions))
 
-          summary = Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
           summary.write_text(
               "# Render static artifact audit\n\n"
               f"- Files: **{len(files):,}**\n"
               f"- HTML pages: **{len(html):,}**\n"
               f"- Total bytes: **{total_bytes:,}**\n"
               f"- Valid sitemap XML files: **{len(xml_files):,}**\n"
-              f"- Sitemap URL entries: **{len(sitemap_locs):,}** ({unique_locs:,} unique; {duplicate_locs:,} duplicate)\n"
-              f"- Sitemap URLs without a local file: **{len(missing_routes):,}**\n"
-              f"- Render redirect rules blocked by an existing source file: **{len(redirect_sources):,}**\n\n"
-              "## Missing sitemap route sample\n\n"
+              f"- Sitemap URL entries: **{len(sitemap_locs):,}** ({unique_locs:,} unique; {duplicate_locs:,} repeated entries)\n"
+              f"- Sitemap URLs without a local artifact route: **{len(missing_routes):,}**\n"
+              f"- Render redirect source collisions: **{len(redirect_collisions):,}**\n"
+              f"- Redirect destinations missing from artifact: **{len(redirect_target_missing):,}**\n\n"
+              "## Redirect collision details\n\n"
+              + "\n".join(f"- {x['source']} → {x['destination']} | canonical match: {x['canonical_matches']} | identical file: {x['same_content']}" for x in redirect_collisions)
+              + "\n\n## Missing sitemap route sample\n\n"
               + "\n".join(f"- {u}" for u in missing_routes[:30])
-              + "\n\n## Redirect collision sample\n\n"
-              + "\n".join(f"- {u}" for u in redirect_sources[:30])
+              + "\n\n## Missing redirect destination sample\n\n"
+              + "\n".join(f"- {u}" for u in redirect_target_missing[:30])
               + "\n",
               encoding="utf-8"
           )
