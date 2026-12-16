@@ -1,0 +1,192 @@
+services:
+  - type: web
+    runtime: static
+    name: friendlycalculator-render-staging
+    buildCommand: sh scripts/build-render-static.sh
+    staticPublishPath: render-publish
+    autoDeploy: false
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: "noindex, nofollow, noarchive"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"
+      - path: /assets/*
+        name: Cache-Control
+        value: "public, max-age=31536000, immutable, stale-while-revalidate=604800"
+      - path: /manifest.webmanifest
+        name: Cache-Control
+        value: "public, max-age=3600, stale-while-revalidate=86400"
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /favicon-48.png
+        name: Cache-Control
+        value: "public, max-age=604800, stale-while-revalidate=2592000"
+      - path: /favicon-96.png
+        name: Cache-Control
+        value: "public, max-age=604800, stale-while-revalidate=2592000"
+      - path: /favicon.svg
+        name: Cache-Control
+        value: "public, max-age=604800, stale-while-revalidate=2592000"
+      - path: /apple-touch-icon.png
+        name: Cache-Control
+        value: "public, max-age=604800, stale-while-revalidate=2592000"
+    routes:
+      - type: redirect
+        source: /calculator/
+        destination: /
+      - type: redirect
+        source: /emi-calculator.html
+        destination: /calculators/loan-emi-calculator.html
+      - type: redirect
+        source: /calculators/emi-calculator.html
+        destination: /calculators/loan-emi-calculator.html
+      - type: redirect
+        source: /schema/_homepage.html
+        destination: /schema/homepage.html
+      - type: redirect
+        source: /hi/schema/_homepage.html
+        destination: /hi/schema/homepage.html
+      - type: redirect
+        source: /calculators/psi-converter.html
+        destination: /calculators/psi-calculator.html
+      - type: redirect
+        source: /about.html
+        destination: /calculator/about.html
+      - type: redirect
+        source: /about/
+        destination: /calculator/about.html
+      - type: redirect
+        source: /contact.html
+        destination: /calculator/contact.html
+      - type: redirect
+        source: /contact/
+        destination: /calculator/contact.html
+      - type: redirect
+        source: /api/
+        destination: /calculator/api.html
+      - type: redirect
+        source: /calculators/
+        destination: /
+      - type: redirect
+        source: /portal
+        destination: /calculator/portal.html
+      - type: redirect
+        source: /portal/
+        destination: /calculator/portal.html
+      - type: redirect
+        source: /calculator/emi-calculator.html
+        destination: /calculators/loan-emi-calculator.html
+      - type: redirect
+        source: /calculator/sip-calculator.html
+        destination: /calculators/sip-calculator.html
+      - type: redirect
+        source: /calculator/calculators/*
+        destination: /calculators/*
+      - type: redirect
+        source: /partner
+        destination: /business/partnerships.html
+      - type: redirect
+        source: /partner/
+        destination: /business/partnerships.html
+      - type: redirect
+        source: /calculator/partner.html
+        destination: /business/partnerships.html
+      - type: redirect
+        source: /firefox-extension
+        destination: /firefox-extension/
+      - type: redirect
+        source: /calculators/coffee-cold-brew-ratio-calculator.html
+        destination: /calculators/cold-brew-ratio-calculator.html
+      - type: redirect
+        source: /calculators/cost-per-thousand-impressions-calculator.html
+        destination: /calculators/cpm-calculator.html
+      - type: redirect
+        source: /calculators/debt-to-income.html
+        destination: /calculators/debt-to-income-ratio-calculator.html
+      - type: redirect
+        source: /calculators/dog-food-portion.html
+        destination: /calculators/dog-food-portion-calculator.html
+      - type: redirect
+        source: /calculators/early-loan-payoff.html
+        destination: /calculators/early-loan-payoff-calculator.html
+      - type: redirect
+        source: /calculators/exercise-calorie-burn.html
+        destination: /calculators/exercise-calorie-burn-calculator.html
+      - type: redirect
+        source: /calculators/freelance-hourly-rate.html
+        destination: /calculators/freelance-hourly-rate-calculator.html
+      - type: redirect
+        source: /calculators/frequency-converter.html
+        destination: /calculators/frequency-calculator.html
+      - type: redirect
+        source: /calculators/gear-ratio-speed.html
+        destination: /calculators/gear-ratio-speed-calculator.html
+      - type: redirect
+        source: /calculators/glucose-average-estimated.html
+        destination: /calculators/estimated-average-glucose-calculator.html
+      - type: redirect
+        source: /calculators/gross-rent-multiplier.html
+        destination: /calculators/gross-rent-multiplier-calculator.html
+      - type: redirect
+        source: /calculators/guitar-string-tension.html
+        destination: /calculators/guitar-string-tension-calculator.html
+      - type: redirect
+        source: /calculators/insomnia-sleep-debt.html
+        destination: /calculators/sleep-debt-calculator.html
+      - type: redirect
+        source: /calculators/internal-rate-of-return-irr-calculator.html
+        destination: /calculators/internal-rate-of-return-calculator.html
+      - type: redirect
+        source: /calculators/keystroke-writing-speed.html
+        destination: /calculators/typing-speed-words-calculator.html
+      - type: redirect
+        source: /calculators/light-year-conversion.html
+        destination: /calculators/light-year-calculator.html
+      - type: redirect
+        source: /calculators/literacy-reading-speed.html
+        destination: /calculators/reading-speed-calculator.html
+      - type: redirect
+        source: /calculators/long-addition-calculator.html
+        destination: /calculators/addition-calculator.html
+      - type: redirect
+        source: /calculators/meat-cooking-resting-calculator.html
+        destination: /calculators/meat-resting-time.html
+      - type: redirect
+        source: /calculators/oscar-marathon-calculator.html
+        destination: /calculators/star-wars-marathon-calculator.html
+      - type: redirect
+        source: /calculators/overtime-pay-hourly.html
+        destination: /calculators/overtime-pay-calculator.html
+      - type: redirect
+        source: /calculators/photo-frame-wall-spacing.html
+        destination: /calculators/gallery-wall-spacing.html
+      - type: redirect
+        source: /calculators/playlist-length-minutes.html
+        destination: /calculators/playlist-length-calculator.html
+      - type: redirect
+        source: /calculators/spring-rate-converter.html
+        destination: /calculators/spring-rate-calculator.html
+      - type: redirect
+        source: /calculators/square-kilometers-to-acres-conversion.html
+        destination: /calculators/square-kilometers-to-acres-calculator.html
+      - type: redirect
+        source: /calculators/square-yard-converter.html
+        destination: /calculators/square-yard-calculator.html
+      - type: redirect
+        source: /calculators/torr-to-atm-conversion.html
+        destination: /calculators/torr-to-atm-conversion-calculator.html
+      - type: redirect
+        source: /calculators/watt-converter.html
+        destination: /calculators/watt-calculator.html
