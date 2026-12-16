@@ -5,6 +5,9 @@ services:
     buildCommand: sh scripts/build-render-static.sh
     staticPublishPath: render-publish
     autoDeploy: false
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
     headers:
       - path: /*
         name: X-Robots-Tag
