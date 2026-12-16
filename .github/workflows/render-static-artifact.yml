@@ -111,7 +111,7 @@ jobs:
           duplicate_locs = len(sitemap_locs) - unique_locs
 
           render_yaml = Path("render.yaml").read_text(encoding="utf-8")
-          render_route_sources = set(re.findall(r"^\\s+source:\\s*(\\S+)", render_yaml, re.M))
+          render_route_sources = set(re.findall(r"^\s+source:\s*(\S+)", render_yaml, re.M))
           redirect_map = {}
           redirect_collisions = []
           redirect_target_missing = []
@@ -170,10 +170,14 @@ jobs:
               f"- Valid sitemap XML files: **{len(xml_files):,}**\n"
               f"- Sitemap URL entries: **{len(sitemap_locs):,}** ({unique_locs:,} unique; {duplicate_locs:,} repeated entries)\n"
               f"- Sitemap URLs without a local artifact route: **{len(missing_routes):,}**\n"
-              f"- Render redirect source collisions: **{len(redirect_collisions):,}**\n"
+              f"- Canonical alias pages omitted from the Render artifact (Git source files preserved): **{len(prune_report.get('pruned', [])):,}**\n"
+              f"- Legacy paths retained for review: **{len(prune_report.get('skipped', [])):,}**\n"
+              f"- Render redirect source collisions remaining: **{len(redirect_collisions):,}**\n"
               f"- Redirect destinations missing from artifact: **{len(redirect_target_missing):,}**\n\n"
-              "## Redirect collision details\n\n"
-              + "\n".join(f"- {x['source']} → {x['destination']} | canonical match: {x['canonical_matches']} | identical file: {x['same_content']}" for x in redirect_collisions)
+              "## Redirect source collisions\n\n"
+              + "\n".join(f"- {x}" for x in redirect_collisions)
+              + "\n\n## Legacy paths retained for review\n\n"
+              + "\n".join(f"- {x['source']} → {x['destination']}: {x['reason']}" for x in prune_report.get('skipped', []))
               + "\n\n## Missing sitemap route sample\n\n"
               + "\n".join(f"- {u}" for u in missing_routes[:30])
               + "\n\n## Missing redirect destination sample\n\n"
@@ -184,4 +188,4 @@ jobs:
           PY
 
       - name: Validate Render Blueprint YAML
-        run: ruby -e 'require "yaml"; d=YAML.load_file("render.yaml"); s=d.fetch("services").first; abort "wrong static publish path" unless s["staticPublishPath"] == "render-publish"; abort "staging noindex header missing" unless s.fetch("headers").any? { |h| h["name"] == "X-Robots-Tag" && h["value"].include?("noindex") }; abort "SKIP_INSTALL_DEPS must be true" unless s.fetch("envVars").any? { |v| v["key"] == "SKIP_INSTALL_DEPS" && v["value"].to_s == "true" }; puts "Render Blueprint YAML valid; staging is noindex; automatic dependency install is disabled."'
+        run: ruby -e 'require "yaml"; d=YAML.load_file("render.yaml"); s=d.fetch("services").first; abort "wrong static publish path" unless s["staticPublishPath"] == "render-publish"; abort "staging noindex header missing" unless s.fetch("headers").any? { |h| h["name"] == "X-Robots-Tag" && h["value"].include?("noindex") }; abort "SKIP_INSTALL_DEPS must be true" unless s.fetch("envVars").any? { |v| v["key"] == "SKIP_INSTALL_DEPS" && v["value"].to_s == "true" }; abort "autoDeploy must remain disabled" unless s["autoDeploy"] == false; abort "non-canonical /calculators redirect must be omitted" if s.fetch("routes").any? { |r| r["source"] == "/calculators/" }; abort "same-file firefox redirect must be omitted" if s.fetch("routes").any? { |r| r["source"] == "/firefox-extension" }; puts "Render Blueprint YAML valid; staging noindex and auto-deploy disabled; dependency installation skipped."'
