@@ -259,3 +259,48 @@ html,body{display:block!important;visibility:visible!important;opacity:1!importa
 .fc-share-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 1rem;font-size:.9rem}
 .fc-share-link{display:inline-block;padding:.25rem .7rem;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.85}
 .fc-share-link:hover{opacity:1}
+
+
+/* Site-wide visual polish: one predictable layer after legacy/additive rules. */
+:root{--fc-content-max:1160px;--fc-page-bg:#f5f7fa;--fc-surface:#fff;--fc-line:#dfe5eb;--fc-text:#172638;--fc-muted:#5f6b76;--fc-accent:#0f557d;--fc-accent-dark:#0b3e5b;--fc-gold:#d8bd82}
+html,body{background:var(--fc-page-bg);color:var(--fc-text)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+main{isolation:isolate}
+main :where(.wrap,.container,.page-wrap,.content-wrap,.main-container){max-width:var(--fc-content-max);margin-inline:auto}
+main :where(h1,h2,h3){text-wrap:balance}
+main :where(h1){line-height:1.18;margin-top:.25em}
+main :where(h2){line-height:1.25}
+main :where(.panel,.card,.calculator-card,.content-card,.section,.tool,.result,.faq,.faq-item,.formula,.example,.note){border-radius:12px}
+main :where(input,select,textarea){min-height:44px;border-radius:8px}
+main :where(button,.btn,.cta,input[type=submit]){min-height:44px;border-radius:8px}
+main :where(.actions,.button-row,.form-actions){display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+main :where(.muted,.help,.hint,.small-note){color:var(--fc-muted)}
+main :where(.content,.panel,.card,.calculator-card,.content-card,.section,.tool){box-shadow:0 1px 2px rgba(16,28,44,.04)}
+main :where(.result,.result-card){border-left:4px solid var(--fc-gold)}
+main :where(table){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+main :where(th){white-space:nowrap}
+main :where(a):focus-visible,main :where(button):focus-visible{outline:3px solid #b58b3d;outline-offset:3px}
+.fc-global-header{box-shadow:0 2px 12px rgba(7,19,33,.2)}
+.fc-global-header .fc-top-row{min-height:68px}
+.fc-global-header .fc-global-brand{min-width:0}
+.fc-global-header .fc-header-search{z-index:20}
+.fc-global-header .fc-header-search-field{border-radius:10px}
+.fc-global-header .fc-global-links{align-items:center}
+.fc-global-header .fc-global-links>a,.fc-global-header .fc-all-dropdown>summary{white-space:nowrap}
+.fc-global-header .fc-all-dropdown-menu{max-height:min(70vh,560px);overflow:auto}
+.fc-global-footer{box-shadow:0 -1px 0 rgba(7,19,33,.08)}
+.fc-global-footer .fc-global-footer-links{max-width:100%;line-height:1.45}
+#fc-ai-lazy-launch{right:16px!important;bottom:16px!important;min-height:42px!important;padding:9px 13px!important;font-size:13px!important;box-shadow:0 4px 16px rgba(7,19,33,.24)!important}
+@media(max-width:760px){
+  main :where(.panel,.card,.calculator-card,.content-card,.content,.section,.tool){box-shadow:none}
+  main :where(.panel,.card,.calculator-card,.content-card,.content,.section,.tool){border-radius:10px}
+  .fc-global-header .fc-top-row{min-height:0}
+  .fc-global-header .fc-global-brand .fc-brand-copy{min-width:0}
+  .fc-global-header .fc-global-brand .fc-brand-copy>span{white-space:nowrap}
+  #fc-ai-lazy-launch{right:12px!important;bottom:12px!important;max-width:calc(100vw - 24px)!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* Keep optional guidance out of calculator controls on wide screens. */
+@media (min-width:601px){
+  #fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
+}
