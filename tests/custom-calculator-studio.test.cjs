@@ -54,11 +54,19 @@ test('share viewer is noindex and retains Friendly Calculator attribution',()=>{
  assert.match(html,/<meta name="robots" content="noindex,nofollow">/);
  assert.match(html,/Powered by <a href="https:\/\/friendlycalculator\.in\//);
  assert.match(html,/custom-calculator-studio\.js/);
+ assert.match(html,/aria-live="polite"/);
 });
 test('calculator studio never uses dynamic JavaScript evaluation',()=>{
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  assert.doesNotMatch(source,/(^|[^\w.])eval\s*\(/);
  assert.doesNotMatch(source,/new\s+Function\s*\(/);
+});
+test('source previews avoid null DOM attributes and provide a recovery link',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/value!==null&&value!==undefined&&value!==false/);
+ assert.match(source,/loading:'eager'/);
+ assert.match(source,/preview-source-fallback/);
+ assert.match(source,/open the original calculator in a new tab/);
 });
 test('business portal and sitemap discover the builder',()=>{
  const portal=require('node:fs').readFileSync(require('node:path').join(__dirname,'../calculator/portal.html'),'utf8');
