@@ -44,6 +44,9 @@ test('builder page publishes canonical metadata and editor assets',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
  assert.match(html,/<link rel="canonical" href="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
  assert.match(html,/<meta name="description"/);
+ assert.match(html,/<meta property="og:locale" content="en_IN">/);
+ assert.match(html,/<meta name="twitter:url" content="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
+ assert.match(html,/custom-calculator-studio\.js\?v=20261216-studio-v4/);
  assert.match(html,/<h1>Build a calculator that works your way\.<\/h1>/);
  assert.match(html,/custom-calculator-studio\.css/);
  assert.match(html,/custom-calculator-studio\.js/);
