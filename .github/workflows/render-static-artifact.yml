@@ -50,7 +50,7 @@ jobs:
               "index.html", "robots.txt", "sitemap.xml", "ads.txt",
               ".well-known/ai-integration.json",
               ".well-known/mcp/server-card.json",
-              "admin/index.html", "api/index.html", "api/openapi.json",
+              "admin/index.html", "calculator/api.html", "api/openapi.json",
           ]
           missing_required = [p for p in required if not (root / p).is_file()]
           if missing_required:
