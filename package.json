@@ -2,7 +2,8 @@
   "scripts": {
     "ai:ops:audit": "node scripts/ai-ops-audit.cjs",
     "ai:ops:audit:json": "node scripts/ai-ops-audit.cjs --json",
-    "quality:html": "node scripts/audit-html-structure.cjs"
+    "quality:html": "node scripts/audit-html-structure.cjs",
+    "quality:sitemap": "python3 scripts/verify-sitemap-coverage.py"
   },
   "dependencies": {
     "v0-cms": "^0.1.2",
