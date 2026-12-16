@@ -16,7 +16,6 @@ Allow: /
 Disallow: /calculator/admin.html
 Disallow: /calculator/payment-test.html
 
-
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
