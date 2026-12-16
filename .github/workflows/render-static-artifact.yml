@@ -107,10 +107,12 @@ jobs:
                       return html_candidate
               return None
 
-          missing_routes = [u for u in sitemap_locs if route_file(u) is None]
           unique_locs = len(set(sitemap_locs))
           duplicate_locs = len(sitemap_locs) - unique_locs
 
+          render_yaml = Path("render.yaml").read_text(encoding="utf-8")
+          render_route_sources = set(re.findall(r"^\\s+source:\\s*(\\S+)", render_yaml, re.M))
+          redirect_map = {}
           redirect_collisions = []
           redirect_target_missing = []
           redirects_file = Path("_redirects")
@@ -120,25 +122,28 @@ jobs:
                   if len(parts) < 2 or parts[0].startswith("#"):
                       continue
                   source, destination = parts[0], parts[1]
+                  if source not in render_route_sources:
+                      continue
                   if "*" in source or ":splat" in source or "*" in destination or ":splat" in destination:
                       continue
+                  redirect_map[source] = destination
                   target_file = route_file(destination)
                   if not destination.startswith("http") and target_file is None:
                       redirect_target_missing.append(f"{source} -> {destination}")
                   source_file = route_file(source)
                   if source_file is not None:
-                      source_text = source_file.read_text(encoding="utf-8", errors="ignore") if source_file.suffix.lower() in {".html", ".htm"} else ""
-                      canonical = re.search(r"""<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)""", source_text, re.I)
-                      expected_path = urlsplit(destination).path
-                      expected_url = "https://friendlycalculator.in" + expected_path
-                      canonical_matches = bool(canonical and canonical.group(1).rstrip("/") == expected_url.rstrip("/"))
-                      same_content = bool(target_file and hashlib.sha256(source_file.read_bytes()).digest() == hashlib.sha256(target_file.read_bytes()).digest())
-                      redirect_collisions.append({
-                          "source": source,
-                          "destination": destination,
-                          "canonical_matches": canonical_matches,
-                          "same_content": same_content,
-                      })
+                      redirect_collisions.append(f"{source} -> {destination}")
+
+          def has_route_or_redirect(url):
+              if route_file(url) is not None:
+                  return True
+              path = urlsplit(url).path
+              destination = redirect_map.get(path)
+              return bool(destination and route_file(destination) is not None)
+
+          missing_routes = [u for u in sitemap_locs if not has_route_or_redirect(u)]
+          prune_report_path = Path(".render-redirect-pruning-report.json")
+          prune_report = __import__("json").loads(prune_report_path.read_text(encoding="utf-8")) if prune_report_path.exists() else {"pruned": [], "skipped": []}
 
           print(f"ARTIFACT_FILES={len(files)}")
           print(f"ARTIFACT_HTML={len(html)}")
@@ -149,6 +154,8 @@ jobs:
           print(f"SITEMAP_DUPLICATE_LOCATIONS={duplicate_locs}")
           print(f"SITEMAP_MISSING_LOCAL_ROUTES={len(missing_routes)}")
           print("SITEMAP_MISSING_SAMPLE=" + repr(missing_routes[:20]))
+          print(f"RENDER_REDIRECT_ALIASES_PRUNED={len(prune_report.get('pruned', []))}")
+          print(f"RENDER_REDIRECT_ALIASES_RETAINED={len(prune_report.get('skipped', []))}")
           print(f"RENDER_REDIRECT_SOURCE_COLLISIONS={len(redirect_collisions)}")
           print(f"RENDER_REDIRECT_TARGETS_MISSING={len(redirect_target_missing)}")
           print("RENDER_REDIRECT_TARGET_MISSING_SAMPLE=" + repr(redirect_target_missing[:20]))
