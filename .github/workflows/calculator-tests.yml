@@ -53,6 +53,8 @@ jobs:
           node-version: 22
       - name: Audit all English and localized calculator routes
         run: node scripts/audit-calculator-catalogue.cjs
+      - name: Audit HTML structure and inline scripts
+        run: node scripts/audit-html-structure.cjs
       - name: Upload catalogue audit report
         uses: actions/upload-artifact@v4
         with:
