@@ -1,0 +1,157 @@
+name: Render static artifact compatibility
+
+on:
+  push:
+    branches:
+      - render/free-static-build-20261216
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-static-artifact-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate builder syntax
+        run: sh -n scripts/build-render-static.sh
+
+      - name: Build isolated static artifact
+        run: sh scripts/build-render-static.sh
+
+      - name: Audit artifact, sitemaps, redirects and security
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import fnmatch
+          import re
+          import xml.etree.ElementTree as ET
+
+          root = Path("render-publish")
+          assert root.is_dir(), "render-publish was not created"
+
+          files = [p for p in root.rglob("*") if p.is_file()]
+          html = [p for p in files if p.suffix.lower() in {".html", ".htm"}]
+          total_bytes = sum(p.stat().st_size for p in files)
+
+          required = [
+              "index.html", "robots.txt", "sitemap.xml", "ads.txt",
+              ".well-known/ai-integration.json",
+              ".well-known/mcp/server-card.json",
+              "admin/index.html", "api/index.html", "api/openapi.json",
+          ]
+          missing_required = [p for p in required if not (root / p).is_file()]
+          if missing_required:
+              raise SystemExit("Missing required public paths: " + ", ".join(missing_required))
+
+          forbidden_dirs = {"docs", "functions", "mcp-server", "scripts", "supabase", "tests", "workers", "node_modules"}
+          leaked = sorted({p.parts[0] for p in files if p.parts and p.parts[0] in forbidden_dirs})
+          if leaked:
+              raise SystemExit("Non-public source directories leaked: " + ", ".join(leaked))
+
+          sensitive_patterns = [
+              ".env", ".env.*", "*.pem", "*.key", "id_rsa", "id_ed25519",
+              "*service-account*.json", "*credentials*.json", "*secret*",
+          ]
+          sensitive = []
+          for p in files:
+              if any(fnmatch.fnmatch(p.name.lower(), pattern.lower()) for pattern in sensitive_patterns):
+                  sensitive.append(str(p))
+          if sensitive:
+              raise SystemExit("Potential secret/config files in artifact: " + ", ".join(sensitive[:25]))
+
+          xml_files = sorted(root.glob("sitemap*.xml"))
+          invalid_xml = []
+          for p in xml_files:
+              try:
+                  ET.parse(p)
+              except ET.ParseError as exc:
+                  invalid_xml.append(f"{p}: {exc}")
+          if invalid_xml:
+              raise SystemExit("Invalid sitemap XML:\n" + "\n".join(invalid_xml[:20]))
+
+          sitemap_locs = []
+          for p in xml_files:
+              tree = ET.parse(p)
+              for node in tree.iter():
+                  if node.tag.rsplit("}", 1)[-1] == "loc" and node.text:
+                      loc = node.text.strip()
+                      if not loc.lower().endswith(".xml"):
+                          sitemap_locs.append(loc)
+
+          def has_route(url):
+              path = unquote(urlsplit(url).path).lstrip("/")
+              if not path:
+                  return (root / "index.html").is_file()
+              candidate = root / path
+              if candidate.is_file():
+                  return True
+              if candidate.is_dir() and (candidate / "index.html").is_file():
+                  return True
+              if not Path(path).suffix and (root / (path + ".html")).is_file():
+                  return True
+              return False
+
+          missing_routes = [u for u in sitemap_locs if not has_route(u)]
+          unique_locs = len(set(sitemap_locs))
+          duplicate_locs = len(sitemap_locs) - unique_locs
+
+          # Render skips a redirect rule when a file already exists at its source.
+          redirect_sources = []
+          redirects_file = Path("_redirects")
+          if redirects_file.exists():
+              for line in redirects_file.read_text(encoding="utf-8").splitlines():
+                  line = line.strip()
+                  if not line or line.startswith("#"):
+                      continue
+                  source = line.split()[0]
+                  if ":" in source or "*" in source:
+                      continue
+                  source_path = source.lstrip("/")
+                  candidate = root / source_path
+                  if candidate.is_file() or (candidate.is_dir() and (candidate / "index.html").is_file()):
+                      redirect_sources.append(source)
+
+          print(f"ARTIFACT_FILES={len(files)}")
+          print(f"ARTIFACT_HTML={len(html)}")
+          print(f"ARTIFACT_BYTES={total_bytes}")
+          print(f"SITEMAP_XML_FILES={len(xml_files)}")
+          print(f"SITEMAP_LOCATIONS={len(sitemap_locs)}")
+          print(f"SITEMAP_UNIQUE_LOCATIONS={unique_locs}")
+          print(f"SITEMAP_DUPLICATE_LOCATIONS={duplicate_locs}")
+          print(f"SITEMAP_MISSING_LOCAL_ROUTES={len(missing_routes)}")
+          print("SITEMAP_MISSING_SAMPLE=" + repr(missing_routes[:20]))
+          print(f"RENDER_REDIRECT_SOURCE_COLLISIONS={len(redirect_sources)}")
+          print("RENDER_REDIRECT_COLLISION_SAMPLE=" + repr(redirect_sources[:30]))
+
+          summary = Path(__import__("os").environ["GITHUB_STEP_SUMMARY"])
+          summary.write_text(
+              "# Render static artifact audit\n\n"
+              f"- Files: **{len(files):,}**\n"
+              f"- HTML pages: **{len(html):,}**\n"
+              f"- Total bytes: **{total_bytes:,}**\n"
+              f"- Valid sitemap XML files: **{len(xml_files):,}**\n"
+              f"- Sitemap URL entries: **{len(sitemap_locs):,}** ({unique_locs:,} unique; {duplicate_locs:,} duplicate)\n"
+              f"- Sitemap URLs without a local file: **{len(missing_routes):,}**\n"
+              f"- Render redirect rules blocked by an existing source file: **{len(redirect_sources):,}**\n\n"
+              "## Missing sitemap route sample\n\n"
+              + "\n".join(f"- {u}" for u in missing_routes[:30])
+              + "\n\n## Redirect collision sample\n\n"
+              + "\n".join(f"- {u}" for u in redirect_sources[:30])
+              + "\n",
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Validate Render Blueprint YAML
+        run: ruby -e 'require "yaml"; d=YAML.load_file("render.yaml"); s=d.fetch("services").first; abort "wrong static publish path" unless s["staticPublishPath"] == "render-publish"; abort "staging noindex header missing" unless s.fetch("headers").any? { |h| h["name"] == "X-Robots-Tag" && h["value"].include?("noindex") }; puts "Render Blueprint YAML valid; staging is noindex."'
