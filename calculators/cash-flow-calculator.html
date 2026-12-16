@@ -25,7 +25,95 @@ body{margin:0;background:#f5f6f8;color:#172638;font:16px/1.7 system-ui,-apple-sy
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
-<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style></head>
+<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What counts as a cash inflow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Examples include customer receipts, loan proceeds, asset-sale proceeds and owner contributions. Classify them consistently for the period being reviewed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What counts as a cash outflow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Examples include supplier payments, payroll, rent, taxes, debt repayments and equipment purchases. Avoid double-counting transfers between your own accounts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is net cash flow the same as profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Profit uses accrual accounting and may include non-cash items or credit sales. Cash flow tracks cash received and paid."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does this separate operating, investing and financing cash flows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. This simplified tool totals the amounts entered and does not prepare a formal cash-flow statement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my closing cash different from my profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because profit includes sales not yet collected and expenses not yet paid. Cash flow counts only movement in the account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should GST collected from customers appear here?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The cash is real and does move through the account, but it is not the business's money. Track it as a liability so it is available when the return is filed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many months should I project?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At least a full seasonal cycle for the business, so a strong month does not mask a weak one."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much cash reserve should a business hold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enough to cover fixed obligations for the collection period plus a margin. The right figure depends on how long customers actually take to pay, not on how long they are supposed to."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should loan principal be in the cash flow?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Both interest and principal leave the account, even though only interest appears in the profit statement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does profit look healthy when the account is empty?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because sales on credit count as revenue before the cash arrives, and stock purchases often leave the account before the goods are sold."
+   }
+  }
+ ]
+}
+</script>
+</head>
 <body><main class="fc-wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Cash Flow Calculator</nav>
 <header class="fc-hero"><p class="fc-muted">FRIENDLY CALCULATOR · FREE ONLINE TOOL</p><h1>Cash Flow Calculator</h1><p class="fc-muted">Calculate net cash flow and closing cash balance from cash inflows, outflows and opening balance. Enter your own values to see an estimate and review the calculation assumptions.</p></header>
 <section class="panel" aria-labelledby="cash-flow-inputs"><h2 id="cash-flow-inputs">Enter your values</h2><form id="cashFlowForm" class="calc-grid"><label>Opening cash balance (₹)<input name="opening" type="number" min="0" step="0.01" value="50000" required></label><label>Total cash inflows (₹)<input name="inflows" type="number" min="0" step="0.01" value="120000" required></label><label>Total cash outflows (₹)<input name="outflows" type="number" min="0" step="0.01" value="95000" required></label><button class="btn" type="submit">Calculate cash flow</button></form><div id="cashFlowResult" class="panel" aria-live="polite" hidden></div></section><style>.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.calc-grid label{display:grid;gap:6px;font-weight:650}.calc-grid input{width:100%;padding:12px;border:1px solid #bdc8d2;border-radius:8px;font:inherit}.calc-grid button{grid-column:1/-1;border:0;cursor:pointer}@media(max-width:600px){.calc-grid{grid-template-columns:1fr}}</style><script>(()=>{const f=document.getElementById('cashFlowForm'),r=document.getElementById('cashFlowResult');const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),v=['opening','inflows','outflows'].map(k=>Number(d.get(k)));if(v.some(n=>!Number.isFinite(n)||n<0)){r.hidden=false;r.textContent='Enter valid non-negative amounts.';return;}const [opening,inflows,outflows]=v,net=inflows-outflows,closing=opening+net;r.hidden=false;r.innerHTML='<h3>Cash flow results</h3><p>Net cash flow: <strong>'+money(net)+'</strong></p><p>Closing cash balance: <strong>'+money(closing)+'</strong></p><p>Formula: Inflows − Outflows; Opening balance + Net cash flow.</p>';});})();</script><section class="fc-content"><h2>How to use this calculator</h2><p>Enter the requested values and select Calculate. Results are computed in your browser from the values you provide. Check the assumptions and verify important financial decisions with the relevant official source or qualified professional.</p><p><strong>Important:</strong> This tool provides an estimate for educational and planning purposes. It does not guarantee a lender's offer, tax treatment, market return or professional assessment.</p></section>

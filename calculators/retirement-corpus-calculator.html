@@ -55,7 +55,95 @@
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retirement Corpus Calculator", "url": "https://friendlycalculator.in/calculators/retirement-corpus-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "Friendly Calculator", "url": "https://friendlycalculator.in/"}}</script>
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
-<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style></head><body>
+<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is the corpus guaranteed to last?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Returns, inflation and longevity are uncertain, so keep a margin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it include pension income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Subtract expected pension or other income."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I include my provident fund in the corpus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, as a separate accumulation at its own assumed rate. Combining everything into one rate hides which pot is underperforming."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What withdrawal rate is safe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is a separate decision from building the corpus, and it depends on horizon and asset mix. This page estimates accumulation only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a five-year delay matter so much?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the missing years are the final ones, when compounding contributes the largest absolute amounts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the corpus include a pension or annuity?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, as a separate stream. This page estimates the accumulated pot, not the income it can produce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert a corpus into monthly income?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Divide by the number of months you expect to draw on it, adjusted for the return earned during retirement; a separate drawdown calculation is needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it better to increase the contribution or extend the horizon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Extending the horizon is usually more powerful, but it is not always available. Increasing the contribution is the controllable lever."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many years should I plan for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Longer than the average life expectancy, because the risk of outliving the money is the risk that matters."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should the corpus keep growing after retirement?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A portion usually stays invested to outpace inflation; a fully withdrawn corpus loses purchasing power every year."
+   }
+  }
+ ]
+}
+</script>
+</head><body>
 <header class="head"><div class="wrap"><a class="brand" href="/">FRIENDLY <b>CALCULATOR</b></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/site-directory.html">All Calculators</a><a href="/calculator/finance-calculators.html">Finance</a><a href="/calculator/contact.html">Contact</a></nav></div></header>
 <main class="wrap"><div class="hero"><div class="eyebrow">Free online calculator · India</div><h1>Retirement Corpus Calculator</h1><p class="muted">Estimate a future retirement corpus from current savings, monthly contributions and assumed growth.</p></div><section class="panel"><h2>Enter your values</h2><form id="calcForm" class="fields"><div class="field"><label for="current">Current retirement savings (₹)</label><input id="current" name="current" type="number" min="0" step="any" value="500000" required></div><div class="field"><label for="monthly">Monthly contribution (₹)</label><input id="monthly" name="monthly" type="number" min="0" step="any" value="10000" required></div><div class="field"><label for="rate">Assumed annual return (%)</label><input id="rate" name="rate" type="number" min="0" step="any" value="8" required></div><div class="field"><label for="years">Years until retirement</label><input id="years" name="years" type="number" min="0" step="any" value="25" required></div><div><button class="btn" type="submit">Calculate</button></div></form><div id="result" class="result" role="status" aria-live="polite">Enter values and select Calculate.</div><p class="note">This tool provides an illustration from the inputs and assumptions entered. It is not financial, tax or investment advice. Actual rates, scheme rules, fees, taxes and outcomes may differ. Verify current terms with the relevant official provider.</p></section>
 <section class="panel"><h2>How to use this calculator</h2><ol><li>Enter each requested value.</li><li>Review the assumptions and units.</li><li>Select Calculate to see the estimate.</li><li>Try alternate values to compare scenarios.</li></ol><h2>Important limitations</h2><p class="note">Results are mathematical estimates, not promises or guarantees. This page does not connect to banks, brokers, government databases or investment accounts. Check official product documents and applicable rules before making a financial decision.</p></section>

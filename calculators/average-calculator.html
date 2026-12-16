@@ -19,7 +19,95 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
-<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style></head>
+<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I calculate an average?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Add all values together, then divide the sum by the number of values."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I enter decimal numbers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Decimal and negative values are supported."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is average the same as median?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The mean uses every value; the median is the middle value after sorting. This tool calculates the mean."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I use the median instead of the mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the data has extreme values or is skewed. The median is unaffected by how large the extreme values are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the mean be a value that does not appear in the data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. With 12, 15 and 16 the mean is 14.33, which is not one of the entries."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I average percentages correctly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weight each percentage by its base. Averaging percentages with different denominators gives a figure that matches neither the total nor any group."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does one big value change the mean so much?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the mean divides the total by the count. A large value increases the total without increasing the count proportionally."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which average is used in official statistics?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both, and the choice matters. Income and wealth statistics often report medians because the distribution is skewed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can an average be misleading even when it is correct?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A correct mean of a two-peaked distribution describes a value that may not occur at all in the data."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do mean and median differ so much in income data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because a small number of very high values pull the mean upward while leaving the median unchanged."
+   }
+  }
+ ]
+}
+</script>
+</head>
 <body data-calculator="average"><main class="fc-wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Average Calculator</nav>
 <header class="fc-hero"><p class="fc-muted">MATH & CONVERSION CALCULATOR</p><h1>Average Calculator</h1><p class="fc-muted">Find the arithmetic mean of a list of numbers. The calculator also displays the total sum and number of valid values so you can check the calculation.</p></header>
 <section class="fc-panel"><h2>Use the Average Calculator</h2><form id="fcNewCalc" novalidate><div id="fcNewFields" class="fc-fields"></div><button class="fc-btn" type="submit">Calculate</button></form><div id="fcNewOutput" class="fc-output" aria-live="polite"></div></section>

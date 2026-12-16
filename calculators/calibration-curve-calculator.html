@@ -21,6 +21,46 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the result calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator applies the formula shown above to the values entered. Keep the units consistent with the field labels."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculation runs in your browser; the entered values are not sent to Friendly Calculator by this page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why use more than two standards?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "More standards let you check linearity and detect a bad point."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use readings outside the standards?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treat them with care. Extrapolation beyond the standards is less reliable."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Calibration Curve Calculator</p><h1>Calibration Curve Calculator</h1><p>Fit a straight-line calibration from two standards and estimate an unknown concentration from its measured response.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="c1">Standard 1 concentration<input id="c1" name="c1" type="number" step="any" value="1" required></label>

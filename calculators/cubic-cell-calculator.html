@@ -21,6 +21,46 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the result calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator applies the formula shown above to the values entered. Keep the units consistent with the field labels."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculation runs in your browser; the entered values are not sent to Friendly Calculator by this page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is Z = 4 for face-centred cubic?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "8 corners × 1/8 plus 6 faces × 1/2 gives 4 atoms per cell."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What unit is the cell edge in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Convert it to centimetres before use. 361 pm is 3.61 × 10⁻⁸ cm."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Cubic Cell Calculator</p><h1>Cubic Cell Calculator</h1><p>Estimate crystal density from unit-cell edge length, atoms or formula units per cell and molar mass.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="edge">Cubic unit-cell edge length (pm)<input id="edge" name="edge" type="number" step="any" value="400" required></label>

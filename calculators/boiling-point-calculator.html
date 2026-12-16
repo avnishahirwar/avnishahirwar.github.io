@@ -73,6 +73,62 @@
 
 
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does the calculated boiling temperature represent?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is the temperature where the modelled saturation vapour pressure of the pure liquid equals the absolute pressure entered in the calculator."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is water about 100 °C at 760 mmHg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The default water coefficients give approximately 100.0 °C when the absolute pressure is 760 mmHg, as shown in the worked example."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use the default coefficients for another liquid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The pre-filled A, B and C values describe a particular water data fit. Use one complete coefficient set for the substance and conditions you are modelling."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I enter pressure in kPa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not with the default coefficient set. It expects pressure in mmHg (torr). Convert absolute pressure to mmHg, or use coefficients published for the pressure unit you intend to enter."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the valid range of the default water coefficients?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The cited set is reported for 1 °C to 100 °C. Use a different published fit when your conditions fall outside that range."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculation runs in your browser; the entered values are not sent to Friendly Calculator by this page."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Boiling Point Calculator</p><h1>Boiling Point Calculator</h1><p>Estimate a pure liquid's boiling temperature at a specified absolute pressure with a matching Antoine coefficient set.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="a">Antoine coefficient A (log₁₀ pressure basis)<input id="a" name="a" type="number" step="any" value="8.07131" required></label>

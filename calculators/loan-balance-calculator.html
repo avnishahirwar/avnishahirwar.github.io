@@ -20,6 +20,30 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why does the balance fall slowly early on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Interest is charged on the larger early balance, so a bigger part of each EMI goes to interest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this the foreclosure amount?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not exactly. Foreclosure charges and accrued interest may apply."
+   }
+  }
+ ]
+}
+</script>
 </head><body><main class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Loan Balance Calculator</nav><header class="hero"><p class="muted">FINANCE · LOCAL CALCULATOR</p><h1>Loan Balance Calculator</h1><p class="muted">The loan balance calculator is a simple tool that is designed to calculate the remaining balance of your loan.</p></header><section class="panel"><h2>Enter values</h2><p class="muted">Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.</p><form id="calc" class="fields" role="group" aria-label="Calculator inputs" data-prerendered="1"><label><span>Loan</span><input name="loan" id="eq-0" type="number" step="any" inputmode="decimal" placeholder="Enter value"></label><label><span>Period</span><input name="period" id="eq-1" type="number" step="any" inputmode="decimal" placeholder="Enter value"></label><label><span>Loan term</span><input name="loan_term" id="eq-2" type="number" step="any" inputmode="decimal" placeholder="Enter value"></label><label><span>Interest rate</span><input name="interest_rate" id="eq-3" type="number" step="any" inputmode="decimal" placeholder="Enter value"></label><label><span>Loan remaining</span><input name="loan_remaining" id="eq-4" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label></form><button id="go" type="button">Calculate</button><button type="button" id="eq-sample" style="margin-left:8px">Fill sample values</button><button type="button" id="eq-reset" style="margin-left:8px">Clear</button><div id="out" class="out" aria-live="polite"></div></section><section class="content"><h2>How it works</h2><p>This calculator evaluates the displayed equation variants locally in your browser. Enter the known values; results are shown for equations whose required inputs are available.</p><p>Check units, assumptions and professional guidance before using results for medical, financial, legal, engineering or safety-critical decisions.</p></section>
 <section class="content" id="formula-reference">
 <h2>Formulas used by this calculator</h2>

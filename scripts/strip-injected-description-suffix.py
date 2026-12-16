@@ -64,14 +64,37 @@ def pages():
         yield from sorted(ROOT.glob(pattern))
 
 
+def sweep_remaining(html: str) -> tuple[str, int]:
+    """Remove leftover copies of the suffix outside the meta description.
+
+    The same padding pass also reached JSON-LD ``description`` values and a few
+    body paragraphs, so the meta tag alone is not enough. The pattern only ever
+    matches the injected fragment, never the page's own wording.
+    """
+    if "on Friendly Calculator." not in html:
+        return html, 0
+    cleaned, hits = INJECTED_RE.subn("", html)
+    if not hits:
+        return html, 0
+    cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned)
+    return cleaned, hits
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv
     stripped = 0
     refilled = 0
+    swept = 0
     skipped: list[str] = []
 
     for path in pages():
         html = path.read_text(encoding="utf-8", errors="ignore")
+        original = html
+        html, hits = sweep_remaining(html)
+        if hits:
+            swept += 1
+            if not dry:
+                path.write_text(html, encoding="utf-8")
         match = DESC_RE.search(html)
         if not match:
             continue
@@ -100,6 +123,7 @@ def main() -> int:
 
     verb = "would fix" if dry else "fixed"
     print(f"{verb} {stripped} descriptions ({refilled} refilled from the page's own paragraph)")
+    print(f"{verb} leftover suffix in {swept} other documents (JSON-LD / body text)")
     if skipped:
         print(f"needs review: {len(skipped)}")
         for rel in skipped[:10]:

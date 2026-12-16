@@ -74,6 +74,54 @@
 
 
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why must temperature be entered in kelvin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Arrhenius equation uses absolute temperature. Celsius and Fahrenheit have offset zero points and cannot be substituted directly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the result use the same units as A?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The exponential term is dimensionless, so multiplying it by A leaves the rate constant in A's units. Choose A in units appropriate to the reaction order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens when activation energy increases?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "At fixed A and temperature, a larger positive activation energy makes the exponential factor smaller and therefore lowers the calculated rate constant."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a higher temperature always follow this exact model?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only while the reaction remains reasonably described by the same Arrhenius parameters. Mechanism changes and non-Arrhenius behaviour require other models or measured data."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculation runs in your browser; the entered values are not sent to Friendly Calculator by this page."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Arrhenius Equation Calculator</p><h1>Arrhenius Equation Calculator</h1><p>Estimate a reaction rate constant from the pre-exponential factor, activation energy and absolute temperature.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="factor">Pre-exponential factor A (same units as rate constant)<input id="factor" name="factor" type="number" step="any" value="1000000" required></label>

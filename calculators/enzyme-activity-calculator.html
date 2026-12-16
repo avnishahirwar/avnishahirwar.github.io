@@ -21,6 +21,46 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How is the result calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculator applies the formula shown above to the values entered. Keep the units consistent with the field labels."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculation runs in your browser; the entered values are not sent to Friendly Calculator by this page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is one unit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One unit converts one micromole of substrate per minute under defined conditions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does path length matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absorbance is proportional to the path length, so use your cuvette's value."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Enzyme Activity Calculator</p><h1>Enzyme Activity Calculator</h1><p>Estimate enzyme activity per millilitre of sample from absorbance change, extinction coefficient, path length and reaction volumes.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="rate">Absorbance change per minute (ΔA/min)<input id="rate" name="rate" type="number" step="any" value="0.05" required></label>

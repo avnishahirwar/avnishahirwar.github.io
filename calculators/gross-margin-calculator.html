@@ -20,7 +20,95 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
-<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style></head><body><main class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Gross Margin Calculator</nav><header class="hero"><p class="muted">FINANCE · LOCAL CALCULATOR</p><h1>Gross Margin Calculator</h1><p class="muted">Our gross margin calculator helps you compute the top-line margin for your company.</p></header><section class="panel"><h2>Enter values</h2><p class="muted">Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.</p><form id="calc" class="fields" role="group" aria-label="Calculator inputs" data-prerendered="1"><label><span>Cogs</span><input name="cogs" id="eq-0" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label><label><span>Revenue</span><input name="revenue" id="eq-1" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label><label><span>Gross margin</span><input name="gross_margin" id="eq-2" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label><label><span>Gross profit</span><input name="gross_profit" id="eq-3" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label></form><button id="go" type="button">Calculate</button><button type="button" id="eq-sample" style="margin-left:8px">Fill sample values</button><button type="button" id="eq-reset" style="margin-left:8px">Clear</button><div id="out" class="out" aria-live="polite"></div></section><section class="content"><h2>How it works</h2><p>This calculator evaluates the displayed equation variants locally in your browser. Enter the known values; results are shown for equations whose required inputs are available.</p><p>Check units, assumptions and professional guidance before using results for medical, financial, legal, engineering or safety-critical decisions.</p></section>
+<style id="fc-depth-style">.fc-depth{background:#fff;border:1px solid #e0e5ea;border-radius:14px;padding:22px;margin:22px 0;color:#172638}.fc-depth h2{margin-top:0}.fc-depth h3{margin:20px 0 6px}.fc-depth p,.fc-depth li{color:#536477}.fc-depth li{margin:6px 0}.fc-depth-table{overflow-x:auto;margin:14px 0}.fc-depth table{width:100%;border-collapse:collapse;font-size:.94rem}.fc-depth caption{text-align:left;font-weight:700;color:#172638;padding:4px 0 8px}.fc-depth th,.fc-depth td{border-bottom:1px solid #e6ebf0;padding:8px 10px;text-align:left}.fc-depth th{background:#f2f5f8;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#4a5a6b}.fc-depth details{border-top:1px solid #e6ebf0;padding:10px 0}.fc-depth summary{cursor:pointer;font-weight:700}@media(max-width:620px){.fc-depth{padding:17px}}</style><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is gross margin the same as mark-up?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Margin divides profit by revenue; mark-up divides profit by cost. The mark-up percentage is always higher for the same profit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What belongs in cost of goods sold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Directly attributable costs: materials, bought-in components, inbound shipping and direct production labour. Rent and salaries are overheads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my gross margin differ from my accountant's?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually because of how freight, wastage or returns are classified. Fix the definition before comparing periods."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "If I want a 50% margin, what do I multiply cost by?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Two. At 50% margin the cost is half the price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why did my margin fall after a 10% discount?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the discount comes out of revenue while cost is unchanged, so the profit falls by the full discount amount."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which figure should I use when quoting?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Margin, because it compares directly with other businesses and with your own overhead ratio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much can I discount before losing money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Until the price equals the variable cost plus any cost that moves with the sale. Below that, every unit sold adds to the loss."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a 90% cost ratio ever workable?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if fixed costs are negligible and volume is very high, which is rare outside a few distribution models."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my blended margin stable when every product's margin fell?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the sales mix moved towards the higher-margin products, which lifts the average even as each component declines."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I include inbound freight in cost of goods sold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Include it if it is necessary to get the goods to the point of sale. Consistency between periods matters more than the specific choice."
+   }
+  }
+ ]
+}
+</script>
+</head><body><main class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Gross Margin Calculator</nav><header class="hero"><p class="muted">FINANCE · LOCAL CALCULATOR</p><h1>Gross Margin Calculator</h1><p class="muted">Our gross margin calculator helps you compute the top-line margin for your company.</p></header><section class="panel"><h2>Enter values</h2><p class="muted">Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.</p><form id="calc" class="fields" role="group" aria-label="Calculator inputs" data-prerendered="1"><label><span>Cogs</span><input name="cogs" id="eq-0" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label><label><span>Revenue</span><input name="revenue" id="eq-1" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label><label><span>Gross margin</span><input name="gross_margin" id="eq-2" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label><label><span>Gross profit</span><input name="gross_profit" id="eq-3" type="number" step="any" inputmode="decimal" placeholder="Leave blank to solve"></label></form><button id="go" type="button">Calculate</button><button type="button" id="eq-sample" style="margin-left:8px">Fill sample values</button><button type="button" id="eq-reset" style="margin-left:8px">Clear</button><div id="out" class="out" aria-live="polite"></div></section><section class="content"><h2>How it works</h2><p>This calculator evaluates the displayed equation variants locally in your browser. Enter the known values; results are shown for equations whose required inputs are available.</p><p>Check units, assumptions and professional guidance before using results for medical, financial, legal, engineering or safety-critical decisions.</p></section>
 <section class="content" id="formula-reference">
 <h2>Formulas used by this calculator</h2>
 <p>The Gross Margin Calculator works with 4 quantities and 6 relations between them. Enter the values you know, leave the one you want to find blank, and press Calculate. Blank fields are never treated as zero. Each formula below is solved for one quantity.</p>

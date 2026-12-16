@@ -74,6 +74,54 @@
 
 
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Why must temperature be entered in kelvin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The thermodynamic relation uses absolute temperature. Celsius and Fahrenheit are offset scales and cannot be substituted directly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does a positive entropy change mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With heat into the system defined as positive, a positive result means the system's entropy increases for the stated reversible step."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use this formula for an irreversible process?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not by dividing the actual irreversible heat transfer by one temperature. Entropy is a state function, so an appropriate reversible path or a more complete thermodynamic model is needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the result include the surroundings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The result is the molar entropy change of the system only. The surroundings must be evaluated separately to determine the total entropy change."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The calculation runs in your browser; the entered values are not sent to Friendly Calculator by this page."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Entropy Calculator</p><h1>Entropy Calculator</h1><p>Calculate the entropy change per mole from reversible heat transfer and absolute temperature.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="heat">Reversible heat transfer (kJ/mol)<input id="heat" name="heat" type="number" step="any" value="2.5" required></label>

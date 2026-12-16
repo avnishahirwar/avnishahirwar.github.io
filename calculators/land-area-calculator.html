@@ -67,6 +67,39 @@
 
 
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the area formula?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a rectangle, area equals length multiplied by width. Enter both dimensions in the same unit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many square feet are in one square yard?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "One square yard equals 9 square feet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Bigha the same size everywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Bigha varies by locality. Verify the applicable definition with an official local source."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://friendlycalculator.in/"}, {"@type": "ListItem", "position": 2, "name": "All calculators", "item": "https://friendlycalculator.in/calculator/site-directory.html"}, {"@type": "ListItem", "position": 3, "name": "Land Area Calculator", "item": "https://friendlycalculator.in/calculators/land-area-calculator.html"}]}</script>
 </head>
 <body><main class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Land area</nav><header class="hero"><p>Everyday calculator · India</p><h1>Land Area Calculator</h1><p>Enter a rectangular plot's length and width to see its area in square feet, square yards, square metres, acres and hectares.</p></header>
 <section class="panel"><h2>Enter plot measurements</h2><form id="areaForm"><div class="fields"><label class="field" for="length">Length<input id="length" type="number" min="0.000001" step="any" value="30" required></label><label class="field" for="width">Width<input id="width" type="number" min="0.000001" step="any" value="40" required></label><label class="field" for="unit">Measurement unit<select id="unit"><option value="ft">Feet</option><option value="m">Metres</option><option value="yd">Yards</option></select></label></div><button class="btn" type="submit">Calculate area</button></form><p id="error" class="error" role="alert"></p><div id="output" aria-live="polite"></div></section>
