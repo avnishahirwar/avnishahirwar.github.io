@@ -44,6 +44,16 @@ function applyNoindex(html) {
   return html.replace(/<\/head>/i, TAG + '</head>');
 }
 
+// The counterpart of applyNoindex. A page that was flagged by an older pass but now
+// carries enough content has to be released again, otherwise the flag is permanent and
+// the page can never come back into the index even after it has been rewritten.
+const INDEX_TAG = '<meta name="robots" content="index,follow,max-image-preview:large">';
+function applyIndex(html) {
+  const robotsRe = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i;
+  if (robotsRe.test(html)) return html.replace(robotsRe, INDEX_TAG);
+  return html.replace(/<\/head>/i, INDEX_TAG + '</head>');
+}
+
 // Pages the repository deliberately treats as indexable priority pages stay indexable:
 // any calculator slug named anywhere in the tests, and any English page in a real multi-language hreflang cluster.
 const protectedSlugs = new Set();
@@ -70,12 +80,18 @@ const inHreflangCluster = html => {
   return langs.size > 0;
 };
 const canonicalOf = html => (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) || [])[1] || '';
-const stats = {english: 0, locale: 0, restored: 0, kept: 0};
+const stats = {english: 0, locale: 0, restored: 0, released: 0, kept: 0};
 const touched = [];
 
 function setNoindex(file, html) {
   if (DRY) { touched.push(file); return; }
   fs.writeFileSync(file, applyNoindex(html));
+  touched.push(file);
+}
+
+function setIndex(file, html) {
+  if (DRY) { touched.push(file); return; }
+  fs.writeFileSync(file, applyIndex(html));
   touched.push(file);
 }
 
@@ -102,13 +118,24 @@ for (const name of fs.readdirSync(enDir)) {
   if (!name.endsWith('.html')) continue;
   const file = path.join(enDir, name);
   const html = read(file);
-  if (hasNoindex(html) && !html.includes(MARK)) { noindexEn.add(name); continue; }
   const slug = name.replace(/\.html$/, '');
-  if (protectedSlugs.has(slug) || inHreflangCluster(html)) { protectedSlugs.add(slug); stats.kept++; continue; }
+  if (protectedSlugs.has(slug) || inHreflangCluster(html)) {
+    protectedSlugs.add(slug);
+    // These pages are meant to be indexable, but the branch used to skip them outright,
+    // so one left behind by an older pass could never be released either.
+    if (hasNoindex(html) && mainWords(html) >= THRESHOLD) { setIndex(file, html); stats.released++; }
+    stats.kept++;
+    continue;
+  }
+  // Judge the page on the content it has now, not on a flag an older pass left behind.
+  // Short pages stay out of the index; pages that were enriched after being flagged are
+  // released again, which is what keeps this pass honest in both directions.
   if (mainWords(html) < THRESHOLD) {
     noindexEn.add(name);
     if (!html.includes(MARK)) { setNoindex(file, html); stats.english++; }
+    else stats.kept++;
   } else {
+    if (hasNoindex(html)) { setIndex(file, html); stats.released++; }
     stats.kept++;
   }
 }
@@ -133,4 +160,5 @@ for (const entry of fs.readdirSync(ROOT, {withFileTypes: true})) {
 }
 
 console.log((DRY ? '[dry run] ' : '') + 'Threshold ' + THRESHOLD + ' words. English noindexed: ' + stats.english +
+  '; English released back to the index: ' + stats.released +
   ' (indexable kept: ' + stats.kept + '); localized noindexed: ' + stats.locale + '.');
