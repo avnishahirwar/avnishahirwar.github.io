@@ -132,9 +132,19 @@ function auditTags(html, problems) {
   }
 }
 
+function auditHeadTags(html, problems) {
+  // Two <title> or two description tags send conflicting signals to search
+  // engines and to the browser tab; each page must carry exactly one.
+  const titleCount = (html.match(/<title\b/gi) || []).length;
+  if (titleCount > 1) problems.push(`${titleCount} <title> elements`);
+  const descCount = (html.match(/<meta[^>]+name=["']description["']/gi) || []).length;
+  if (descCount > 1) problems.push(`${descCount} meta description tags`);
+}
+
 function auditFile(file) {
   const html = fs.readFileSync(file, "utf8");
   const problems = [];
+  auditHeadTags(html, problems);
   auditTags(html, problems);
   auditScripts(html, problems);
   // A script body that lost its IIFE opener shows up as code after a section.
