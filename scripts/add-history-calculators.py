@@ -28,7 +28,7 @@ def page(slug,title,h1,desc,intro,form,js,body,faqs,sources,related):
     ld=json.dumps({"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":h1,"url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}]},ensure_ascii=False)
     fq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(html.escape(q),html.escape(a)) for q,a in faqs)
     rel=' · '.join('<a href="/calculators/%s.html">%s</a>'%(s,html.escape(n)) for s,n in related)
-    d=html.escape(desc,quote=True);t=html.escape(title+' | Friendly Calculator',quote=True)
+    d=html.escape(desc,quote=True);t=html.escape(title+(' | Friendly Calculator' if len(title+' | Friendly Calculator')<=65 else ''),quote=True)
     return ('<!doctype html><html lang="en"><head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>'
     '<meta name="google-adsense-account" content="ca-pub-7201974268016404"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     '<title>%s</title><meta name="description" content="%s"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="%s">'
