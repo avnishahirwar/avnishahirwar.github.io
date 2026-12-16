@@ -304,3 +304,4 @@ main :where(a):focus-visible,main :where(button):focus-visible{outline:3px solid
 @media (min-width:601px){
   #fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
 }
+body>#fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
