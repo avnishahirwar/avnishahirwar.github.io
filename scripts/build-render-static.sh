@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
-# Build a public-only static artifact for Render Static Sites.
-# This script is intentionally restricted to a dedicated output directory.
+# Prepare a public-only Render Static Site artifact.
+# Run from the repository root. Output is isolated from source content.
 output_dir="${1:-render-publish}"
 
 if [ "$output_dir" != "render-publish" ]; then
@@ -16,12 +16,11 @@ if [ ! -f index.html ]; then
   exit 1
 fi
 
-# The output directory is generated and must never overlap source content.
 rm -rf -- "$output_dir"
 mkdir -p "$output_dir"
 
-# Copy the static website while excluding repository metadata, local tooling,
-# server runtimes, private/admin surfaces, and non-public build/report files.
+# Keep public website routes and assets, including the CMS admin route and
+# .well-known AI discovery files. Exclude build tooling and server runtimes.
 find . -mindepth 1 -maxdepth 1 \
   ! -name "$output_dir" \
   ! -name ".git" \
@@ -34,14 +33,10 @@ find . -mindepth 1 -maxdepth 1 \
   ! -name ".plugandship" \
   ! -name ".env" \
   ! -name ".env.*" \
-  ! -name "admin" \
-  ! -name "agents" \
   ! -name "docs" \
   ! -name "functions" \
   ! -name "mcp-server" \
-  ! -name "netlify" \
   ! -name "node_modules" \
-  ! -name "reports" \
   ! -name "scripts" \
   ! -name "supabase" \
   ! -name "tests" \
@@ -64,25 +59,27 @@ find . -mindepth 1 -maxdepth 1 \
   ! -name "*.log" \
   -exec cp -a {} "$output_dir"/ \;
 
-# Remove any nested credential/log files defensively after copying.
-find "$output_dir" -type f \( -name ".env" -o -name ".env.*" -o -name "*.log" \) -delete
+# Match the repository's static-hosting policy for non-public source files.
+find "$output_dir" -type f \( -name "*.md" -o -name ".env" -o -name ".env.*" -o -name "*.log" -o -name "*.zip" \) -delete
 find "$output_dir" -type d \( -name ".git" -o -name ".github" -o -name "node_modules" \) -prune -exec rm -rf {} +
 
-# Fail closed if core public entry points are missing.
-for required_file in index.html robots.txt sitemap.xml ads.txt; do
+# Fail closed if key public entry points or AI discovery documents are missing.
+for required_file in index.html robots.txt sitemap.xml ads.txt .well-known/ai-integration.json .well-known/mcp/server-card.json; do
   if [ ! -f "$output_dir/$required_file" ]; then
     echo "Required public file missing from artifact: $required_file" >&2
     exit 1
   fi
 done
 
-# Guard against accidental inclusion of known server-only directories.
-for forbidden_path in admin functions mcp-server netlify supabase workers; do
+# Server-only source trees must never be published.
+for forbidden_path in docs functions mcp-server scripts supabase tests workers node_modules; do
   if [ -e "$output_dir/$forbidden_path" ]; then
-    echo "Server-only path leaked into static artifact: $forbidden_path" >&2
+    echo "Non-public source path leaked into static artifact: $forbidden_path" >&2
     exit 1
   fi
 done
 
 echo "Render static artifact prepared at $output_dir"
 echo "Files: $(find "$output_dir" -type f | wc -l | tr -d ' ')"
+echo "HTML pages: $(find "$output_dir" -type f -name '*.html' | wc -l | tr -d ' ')"
+du -sh "$output_dir"
