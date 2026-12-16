@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T22:02:49Z",
+  "checked_at": "2026-12-16T13:42:19Z",
   "disclaimer": "Indicative rates transcribed from official public pages. Bank rates depend on amount, tenure, customer type, withdrawal option and booking date. RBI benchmarks are not personal loan offers. Confirm the applicable product terms directly with the institution. SIP returns are market-linked assumptions, not bank deposit rates.",
   "bank_rates": [
     {
@@ -82,7 +82,7 @@
       "general_rate": 3.5,
       "senior_rate": 3.5,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -91,7 +91,7 @@
       "general_rate": 4.25,
       "senior_rate": 4.25,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -100,7 +100,7 @@
       "general_rate": 4.5,
       "senior_rate": 4.5,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -109,7 +109,7 @@
       "general_rate": 4.75,
       "senior_rate": 4.75,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -118,7 +118,7 @@
       "general_rate": 5.25,
       "senior_rate": 5.25,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -127,7 +127,7 @@
       "general_rate": 5.5,
       "senior_rate": 6.0,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -136,7 +136,7 @@
       "general_rate": 5.5,
       "senior_rate": 6.0,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -145,7 +145,7 @@
       "general_rate": 6.25,
       "senior_rate": 6.75,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -154,7 +154,7 @@
       "general_rate": 6.25,
       "senior_rate": 6.75,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -163,7 +163,7 @@
       "general_rate": 6.3,
       "senior_rate": 6.8,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -172,7 +172,7 @@
       "general_rate": 6.45,
       "senior_rate": 6.95,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -181,7 +181,7 @@
       "general_rate": 6.5,
       "senior_rate": 7.1,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "ICICI Bank",
@@ -190,7 +190,7 @@
       "general_rate": 6.5,
       "senior_rate": 7.0,
       "source": "https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates",
-      "effective_date": "15 December 2026"
+      "effective_date": "16 December 2026"
     },
     {
       "bank": "Axis Bank",
@@ -789,7 +789,7 @@
       "product": "FD",
       "status": "stale",
       "rows": 8,
-      "checked_at": "2026-12-15T22:02:49Z",
+      "checked_at": "2026-12-16T13:42:19Z",
       "error": "No unambiguous tenure/general/senior rate columns were found"
     },
     {
@@ -798,8 +798,8 @@
       "product": "FD",
       "status": "updated",
       "rows": 13,
-      "effective_date": "15 December 2026",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "effective_date": "16 December 2026",
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
@@ -808,7 +808,7 @@
       "status": "updated",
       "rows": 12,
       "effective_date": "22nd december’2025",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate",
@@ -817,7 +817,7 @@
       "status": "updated",
       "rows": 19,
       "effective_date": "July 22nd, 2023",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://pnb.bank.in/Interest-Rates-Deposit.html",
@@ -826,16 +826,16 @@
       "status": "updated",
       "rows": 19,
       "effective_date": "05.11.2026",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://sbi.bank.in/web/interest-rates/savings-bank-deposits",
       "bank": "State Bank of India",
       "product": "Savings",
-      "status": "updated",
+      "status": "stale",
       "rows": 1,
-      "effective_date": "15.06.2025",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z",
+      "error": "No unambiguous tenure/general/senior rate columns were found"
     },
     {
       "url": "https://www.icici.bank.in/personal-banking/accounts/savings-account/interest-rates",
@@ -844,7 +844,7 @@
       "status": "updated",
       "rows": 1,
       "effective_date": "26 June 2025",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://www.hdfc.bank.in/savings-account/savings-interest-rate",
@@ -853,7 +853,7 @@
       "status": "updated",
       "rows": 1,
       "effective_date": null,
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate",
@@ -862,16 +862,16 @@
       "status": "updated",
       "rows": 1,
       "effective_date": "3 April 2026",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z"
     },
     {
       "url": "https://www.rbi.org.in/?id=12656",
       "bank": "Reserve Bank of India",
       "product": "benchmark",
-      "status": "updated",
+      "status": "stale",
       "rows": 9,
-      "effective_date": "December 15, 2026",
-      "checked_at": "2026-12-15T22:02:49Z"
+      "checked_at": "2026-12-16T13:42:19Z",
+      "error": "HTTP Error 418: Unknown Code"
     }
   ]
 }
