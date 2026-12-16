@@ -34,10 +34,10 @@ main{padding:34px 0}.panel{background:#fff;border:1px solid var(--line);border-r
 <header class="site-header"><div class="site-nav-wrap site-nav"><a class="site-brand" href="/">FRIENDLY <b>CALCULATOR</b></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/portal.html">Customer Portal</a><a href="/calculator/saas.html">SaaS</a><a href="/calculator/api.html">API Documentation</a><a href="/calculator/contact.html">Contact</a><a id="adminDashboardLink" href="#" hidden>Admin</a></nav></div></header>
 <main class="wrap">
 <section id="authPanel" class="panel" style="max-width:520px;margin:24px auto">
-<h1>Customer API Dashboard</h2><p class="muted">Create and manage your Friendly Calculator API keys. Your key is shown only once when it is created.</p>
+<h1>Customer API Dashboard<p class="muted">Create and manage your Friendly Calculator API keys. Your key is shown only once when it is created.</p>
 <div class="tabs"><button id="signInTab" class="active" type="button">Sign in</button><button id="signUpTab" class="secondary" type="button">Create account</button></div>
 <form id="authForm"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required><button id="authButton" type="submit" style="margin-top:14px">Sign in</button><p id="authStatus" class="status" role="status" aria-live="polite"></p></form>
-</section>
+</h1></section>
 <section id="dashboard" class="hidden">
 <div class="topline"><div><h2>API Dashboard</h2><p id="accountLabel" class="muted"></p></div><div class="row"><a class="button secondary" href="/calculator/api.html">Read API docs</a><button id="logoutButton" class="secondary" type="button">Log out</button></div></div>
 <p class="notice"><strong>Free plan:</strong> 50 API requests per calendar month, shared across all API keys on your account and reset at the start of each month. Onboarding: <strong>Create API Key → Read Documentation → Send First Request</strong>. Use your API key only from a trusted server. Never embed it in public browser code, a mobile app package or a public repository.</p><p id="accessStatus" class="notice" role="status" aria-live="polite">Checking API plan access…</p>

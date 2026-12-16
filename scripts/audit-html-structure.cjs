@@ -152,6 +152,7 @@ function main() {
     : [
         ...fs.readdirSync(ROOT).filter((name) => name.endsWith(".html")).map((name) => path.join(ROOT, name)),
         ...collectHtmlFiles(path.join(ROOT, "calculators"), []),
+        ...collectHtmlFiles(path.join(ROOT, "calculator"), []),
       ]
   ).sort();
   const failures = [];
