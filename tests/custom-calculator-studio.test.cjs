@@ -46,7 +46,8 @@ test('builder page publishes canonical metadata and editor assets',()=>{
  assert.match(html,/<meta name="description"/);
  assert.match(html,/<meta property="og:locale" content="en_IN">/);
  assert.match(html,/<meta name="twitter:url" content="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
- assert.match(html,/custom-calculator-studio\.js\?v=20261216-studio-v4/);
+ assert.match(html,/custom-calculator-studio\.js\?v=20261216-studio-v5/);
+ assert.match(html,/Create, test and share a calculator/);
  assert.match(html,/<h1>Build a calculator that works your way\.<\/h1>/);
  assert.match(html,/custom-calculator-studio\.css/);
  assert.match(html,/custom-calculator-studio\.js/);
@@ -284,4 +285,11 @@ test('guided starter calculations produce correct sample results',()=>{
   ['length * width',{length:8,width:5},40]
  ];
  for(const [formula,values,expected] of cases) assert.equal(engine.parseFormula(formula,values),expected,formula);
+});
+test('guided financial and measurement starters enforce sensible bounds',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/costPrice.*min:'0'/);
+ assert.match(source,/rate.*min:'0',max:'100'/);
+ assert.match(source,/discount.*min:'0',max:'100'/);
+ assert.match(source,/length.*min:'0'/);
 });
