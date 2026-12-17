@@ -29407,5 +29407,40 @@
     "category": "Finance",
     "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
     "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "advanced math calculator graphing functions numerical derivatives definite integrals quadratic roots matrix calculations",
+    "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "Day of the Week for a Historical Date",
+    "url": "/calculators/day-of-week-for-historical-date-calculator.html",
+    "category": "Dates & Time",
+    "keywords": "day of week historical date weekday Julian Gregorian calendar",
+    "description": "Find the weekday of any historical date in the Julian or Gregorian calendar, with the corresponding date in the other calendar."
+  },
+  {
+    "name": "Indian Eras Year Converter",
+    "url": "/calculators/indian-eras-year-converter.html",
+    "category": "Dates & Time",
+    "keywords": "Indian eras year converter Vikram Samvat Shaka Samvat Kali Yuga Buddhist Era Bengali San Gupta Kollam",
+    "description": "Compare a Gregorian year with Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist Era, Bengali San, Gupta and Kollam eras."
+  },
+  {
+    "name": "Julian to Gregorian Date Converter",
+    "url": "/calculators/julian-to-gregorian-date-converter.html",
+    "category": "Dates & Time",
+    "keywords": "Julian to Gregorian date converter old style new style date weekday Julian Day Number",
+    "description": "Convert dates between Julian and Gregorian calendars, including weekday, Julian Day Number and the calendar-day gap."
+  },
+  {
+    "name": "Reign Length Calculator",
+    "url": "/calculators/reign-length-calculator.html",
+    "category": "History & Dates",
+    "keywords": "reign length calculator how long king queen ruled accession end dates years months days regnal year",
+    "description": "Calculate a reign's length in years, months and days from accession and end dates, with regnal-year context."
   }
 ]
