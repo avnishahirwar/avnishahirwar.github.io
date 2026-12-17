@@ -2283,7 +2283,7 @@ test('shared header and footer fail-safe normalizes legacy navigation and nested
   assert.ok(script.includes('legacyFooters.forEach(oldFooter=>{collectLinks(oldFooter),oldFooter.remove()})'));
   assert.ok(script.includes('footer.replaceChildren(inner)'));
   assert.ok(script.includes('document.querySelectorAll("footer.fc-global-footer").forEach((duplicate,index)=>'));
-  assert.ok(script.includes('aria-label="Footer navigation"'));
+  assert.ok(script.includes('nav2.setAttribute("aria-label","Footer navigation")'));
   assert.ok(script.includes('requiredLinks=[["All Calculators","/calculator/site-directory.html"]'));
   assert.ok(script.includes('["Sitemap","/sitemap.html"]'));
   assert.ok(script.includes('footerNavigation.appendChild(trigger)'));
