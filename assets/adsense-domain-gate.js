@@ -7,6 +7,12 @@
 
   function loadAdsAfterCmp() {
     if (window.__fcCmpLoaded !== true) return;
+    // Keep ads away from account, consent, policy, contact, embed and software
+    // surfaces. These routes are navigation/utility experiences, not ad content
+    // pages, and should remain unambiguous for users and crawlers.
+    var pathname = String(window.location.pathname || '');
+    if (/^\/(?:calculator\/(?:admin|dashboard|contact|cookies|disclaimer|editorial-policy|legal-compliance|methodology|privacy|terms)|custom-calculator(?:\/|$)|embed(?:\/|$)|extension(?:\/|$)|api(?:\/|$)|developers(?:\/|$)|partners(?:\/|$))/i.test(pathname)) return;
+    if (document.documentElement.dataset.fcAdPolicy === 'no-ads') return;
     var selector = 'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]';
     if (document.querySelector(selector)) return;
     var MIN_WORDS = 400;

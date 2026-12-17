@@ -28,6 +28,7 @@ function injectedScripts(hostname, {
   main = true,
   words = 400,
   robots = 'index,follow',
+  pathname = '/calculators/example.html',
   readyState = 'complete'
 } = {}) {
   const inserted = [];
@@ -50,7 +51,7 @@ function injectedScripts(hostname, {
   };
   const context = {
     window: {
-      location: { hostname },
+      location: { hostname, pathname },
       __fcCmpLoaded: cmpLoaded,
       addEventListener: (event, handler) => { if (event === 'fc:cmp-ready') cmpReadyHandler = handler; }
     },
@@ -89,6 +90,16 @@ assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, main: f
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, robots: 'noindex,follow' }).inserted.length, 0, 'noindex pages never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, words: 399 }).inserted.length, 0, 'pages below 400 main-content words never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, words: 400 }).inserted.length, 2, 'pages at the minimum content threshold may load ads');
+for (const pathname of [
+  '/calculator/privacy.html',
+  '/calculator/contact.html',
+  '/calculator/dashboard.html',
+  '/custom-calculator/',
+  '/embed/',
+  '/extension/'
+]) {
+  assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, pathname }).inserted.length, 0, pathname + ' must remain ad-free');
+}
 for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
   assert.equal(injectedScripts(hostname, { cmpLoaded: true }).inserted.length, 0, hostname + ' must not load publisher ads');
 }
