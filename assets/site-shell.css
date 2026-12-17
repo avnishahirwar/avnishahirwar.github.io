@@ -358,3 +358,8 @@ html[lang="ro"] .fc-language-control select{background-image:url(/assets/flags/f
 html[lang="sd"] .fc-language-control select{background-image:url(/assets/flags/flag-pk.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
 html[lang="uk"] .fc-language-control select{background-image:url(/assets/flags/flag-ua.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
 article.card h2{font-family:Inter,system-ui,-apple-system,"Segoe UI","Myanmar Text","Noto Sans Myanmar",Padauk,"Nirmala UI","Noto Sans Kannada","Noto Sans Oriya","Noto Sans Ethiopic","Noto Sans Bengali",sans-serif}
+/* Keep the shared brand mark and wordmark inside narrow mobile headers. */
+@media (max-width:420px){.fc-global-header .fc-global-brand{gap:7px!important;font-size:.82rem!important;letter-spacing:.02em!important}}
+@media (max-width:360px){.fc-global-header .fc-global-brand{font-size:.78rem!important;letter-spacing:.01em!important}}
+/* Allow the two-word wordmark to wrap instead of overflowing beside the mobile menu button. */
+@media (max-width:360px){header.fc-global-header .fc-global-brand>span{white-space:normal!important;line-height:1.15!important;max-width:100%;overflow-wrap:normal}}
