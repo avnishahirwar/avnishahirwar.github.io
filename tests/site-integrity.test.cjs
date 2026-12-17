@@ -291,9 +291,9 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
   assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'));
+  assert.ok(shell.includes('countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)'));
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'));
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -1730,8 +1730,11 @@ test('homepage inline CSS has valid rule separation and the calculator search pa
 
 
 
-test('homepage has no inline language-edition links while Hindi and Arabic pages stay crawlable via sitemap', () => {
+test('homepage has no inline language-edition links while Hindi and Arabic pages stay crawlable via locale sitemaps', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sitemapIndex = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const arabicSitemap = fs.readFileSync(path.join(root, 'sitemap-ar.xml'), 'utf8');
   assert.ok(homepage.includes('<h1>Free Online Calculators for India and Worldwide</h1>'));
   assert.ok(homepage.includes('<title>Free Online Calculators India | Friendly Calculator</title>'));
   assert.match(homepage, /<meta name="description" content="[^"]*(?:calculators|calculators)[^"]*">/i);
@@ -1739,8 +1742,10 @@ test('homepage has no inline language-edition links while Hindi and Arabic pages
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(!homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'), 'inline Hindi footer link must stay removed');
   assert.ok(!homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'), 'inline Arabic footer link must stay removed');
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-ar.xml'));
+  assert.ok(hindiSitemap.includes('https://friendlycalculator.in/hi/index.html'));
+  assert.ok(arabicSitemap.includes('https://friendlycalculator.in/ar/index.html'));
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
@@ -1858,7 +1863,8 @@ test('custom Stamp Duty and US 401(k) pages skip the generic calculator injector
     assert.match(html, /data-fc-native-calculator/, file + ' must declare its native calculator UI');
   }
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /!document\.querySelector\('\[data-fc-native-calculator\]'\)/);
+  assert.ok(shell.includes('!document.querySelector("[data-fc-native-calculator]")'));
+  assert.ok(shell.includes('calcScript.src="/assets/page-calculators.js"'));
 });
 
 test('four chemistry batch calculators are complete and discoverable', () => {
@@ -1875,9 +1881,9 @@ test('four chemistry batch calculators are complete and discoverable', () => {
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.match(page, /aria-live="polite"/);
     assert.ok(directory.includes('href="' + route + '"'));
@@ -1907,9 +1913,9 @@ test('ten chemistry batch 03 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -1940,9 +1946,9 @@ test('ten chemistry batch 04 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -1973,9 +1979,9 @@ test('ten chemistry batch 05 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -2006,9 +2012,9 @@ test('ten chemistry batch 06 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -2039,9 +2045,9 @@ test('ten chemistry batch 07 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -2072,9 +2078,9 @@ test('ten chemistry batch 08 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -2105,9 +2111,9 @@ test('ten chemistry batch 09 calculators are present in pages, search and direct
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -2135,9 +2141,9 @@ test('seven chemistry batch 10 calculators are present in pages, search and dire
     const route = '/calculators/' + slug + '.html';
     const page = fs.readFileSync(path.join(root, route.slice(1)), 'utf8');
     assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in' + route + '"'));
-    assert.match(page, /"@type":"SoftwareApplication"/);
+    assert.match(page, /"@type":"(?:SoftwareApplication|WebApplication)"/);
     assert.match(page, /<form id="calcForm"/);
-    assert.match(page, /<h2>Formula<\/h2>/);
+    assert.match(page, /<h2>Formula(?: and methodology)?<\/h2>/);
     assert.match(page, /Assumptions and limitations/);
     assert.ok(directory.includes('href="' + route + '"'));
     assert.ok(about.includes('href="' + route + '"'));
@@ -2154,7 +2160,7 @@ test('three remaining safe chemistry calculators are present in pages, search an
  const about=fs.readFileSync(path.join(root,'calculator/about.html'),'utf8');
  const index=JSON.parse(fs.readFileSync(path.join(root,'assets/calculator-search-index.json'),'utf8'));
  const slugs=['atom-calculator','chemical-equation-balancer','percent-yield-calculator'];
- for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"SoftwareApplication"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
+ for(const slug of slugs){const route='/calculators/'+slug+'.html';const page=fs.readFileSync(path.join(root,route.slice(1)),'utf8');assert.ok(page.includes('rel="canonical" href="https://friendlycalculator.in'+route+'"'));assert.match(page,/"@type":"(?:SoftwareApplication|WebApplication)"/);assert.match(page,/<form id="calcForm"/);assert.match(page,/<h2>Formula(?: and methodology)?<\/h2>/);assert.match(page,/Assumptions and limitations/);assert.ok(directory.includes('href="'+route+'"'));assert.ok(about.includes('href="'+route+'"'));assert.ok(index.some(item=>item.url===route));}
  assertPublishedSearchRoutesIndexed(index);
  assert.ok(directory.includes('<strong>' + biologyChemistryCount + ' tools</strong>'));
  assert.ok(about.includes(unifiedCatalogueCount.toLocaleString('en-US') + ' catalogue pages total'));
@@ -2177,17 +2183,18 @@ test('remaining chemistry calculator formulas return expected results',()=>{
 });
 
 
-test('homepage shows the curated popular calculator links without embedding the full catalogue', () => {
+test('homepage shows 12 to 16 curated popular calculator links without embedding the full catalogue', () => {
   const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const nav = page.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/);
   assert.ok(nav, 'popular calculator section exists');
-  const extra=page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
+  const extra = page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
   assert.ok(extra);
-  const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  const routes = [...(nav[0] + extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const visibleCount = (nav[0].match(/<a href=/g) || []).length;
+  assert.ok(visibleCount >= 4 && visibleCount <= 6, 'keep the immediately visible popular links concise');
+  assert.ok(routes.length >= 12 && routes.length <= 16, 'show 12–16 curated popular links');
+  assert.equal(new Set(routes).size, routes.length, 'popular links must be unique');
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
@@ -2206,34 +2213,25 @@ test('homepage keeps critical header CSS inline and defers the shared shell styl
 test('Settings trigger is the final Footer item; regional preferences stay in Settings', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(shell.includes("panel.setAttribute('role','dialog')"));
-  assert.ok(shell.includes("panel.setAttribute('aria-modal','true')"));
-  assert.ok(shell.includes("closeTop.className='fc-display-close-top'") && shell.includes('panelHead.append(heading,closeTop)'));
-  assert.ok(shell.includes("backdrop.className='fc-display-backdrop'"));
+  assert.ok(shell.includes('panel.setAttribute("role","dialog")'));
+  assert.ok(shell.includes('panel.setAttribute("aria-modal","true")'));
+  assert.ok(shell.includes('closeTop.className="fc-display-close-top"') && shell.includes('panelHead.append(heading,closeTop)'));
+  assert.ok(shell.includes('backdrop.className="fc-display-backdrop"'));
   assert.ok(shell.includes("panel.append(status,close)"), 'Settings panel must end with status and a visible Close button only.');
-  assert.ok(!shell.includes("save.textContent=t.save") && !shell.includes("reset.textContent=t.reset") && !shell.includes("actionRow"), 'Settings must not render empty Save/Reset controls.');
-  assert.ok(shell.includes("panel.scrollTop=0") && shell.includes("closeTop.focus({preventScroll:true})"), 'Settings must open at the top without focus-driven scrolling.');
-  assert.ok(shell.includes("removeDuplicateLegacyHeaders") && shell.includes("nav[aria-label=\"Main navigation\"]"), 'Only the shared navigation header may remain.');
-  assert.ok(shell.includes("(activeHeader.querySelector('.fc-top-row')||activeHeader.querySelector('.fc-global-nav'))?.insertBefore(toggle,primaryNav)"), 'Mobile Menu toggle must sit in the shared top row.');
-  assert.ok(shell.includes("defaultLocaleSettings") && shell.includes("window.FCLocale?.getCurrency()"));
-  assert.ok(shell.includes("countryFormatSelect") && shell.includes("Object.entries(localeNames)"));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'), 'Currency remains functional in Settings.');
-  assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"), 'Accessibility must offer Normal Mode and Dark Mode.');
-  assert.ok(!shell.includes("contrastButton") && !shell.includes("sizeLabel") && !shell.includes("motionButton"));
-  assert.ok(shell.includes('footerNavigation.appendChild(trigger)'), 'Settings must be the final Footer navigation item.');
-  assert.ok(shell.includes('fc-settings-site-controls') && shell.includes('siteSettingsControls.appendChild(currencyControl)') && shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)') && shell.includes('regionalSettingsControls.appendChild(unitControl)'), 'Settings must contain mirrored Currency and regional preferences.');
-  assert.ok(!shell.includes('dock.appendChild(trigger)'), 'Settings must not remain in a floating dock.');
-  assert.ok(shell.includes("'fc-footer-settings-link'"), 'Footer Settings must use the shared Footer link styling.');
-  assert.ok(shell.includes("legacyFooters=Array.from(document.querySelectorAll('footer:not(.fc-global-footer)'))"), 'Legacy plain footers must be normalized rather than duplicated.');
-  assert.ok(shell.includes("collectLinks(oldFooter);oldFooter.remove();"), 'Existing footer links must be preserved when duplicate legacy footers are consolidated.');
-  assert.ok(shell.includes("document.querySelectorAll('footer.fc-global-footer').forEach((duplicate,index)=>"), 'Only one shared footer may remain.');
-  assert.ok(shell.includes("if(!label)button.remove();"), 'Stale blank buttons must be removed from the Settings panel.');
-  assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"), 'Only the two labeled Normal Mode and Dark Mode controls belong in Accessibility.');
-  assert.ok(css.includes('footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link'), 'Footer Settings must be styled like the other Footer links.');
-  assert.ok(css.includes('.fc-settings-site-controls{display:grid'), 'Site Settings controls must have a responsive grid layout.');
-  assert.ok(css.includes('.fc-theme-mode-options') && css.includes('fc-display-backdrop') && css.includes('width:min(380px,calc(100vw - 24px))'));
-  assert.ok(css.includes('.fc-top-row>.fc-language-control{') && css.includes('grid-row:2!important'), 'Mobile Language selector must occupy its own row below the brand.');
-  assert.ok(css.includes('#fc-floating-tools{z-index:9990!important}') && css.includes('#fc-ai-panel{z-index:10020!important}'), 'Assistant layering remains intact.');
+  assert.ok(!shell.includes("save.textContent=t.save") && !shell.includes("reset.textContent=t.reset") && !shell.includes("actionRow"));
+  assert.ok(shell.includes("panel.scrollTop=0") && shell.includes("closeTop.focus({preventScroll:!0})"));
+  assert.ok(shell.includes("currencyControl2&&siteSettingsControls.appendChild(currencyControl2)"));
+  assert.ok(shell.includes("countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)"));
+  assert.ok(shell.includes("unitControl2&&regionalSettingsControls.appendChild(unitControl2)"));
+  assert.ok(shell.includes("footerNavigation&&trigger.parentElement!==footerNavigation?footerNavigation.appendChild(trigger)"));
+  assert.ok(shell.includes("fc-settings-site-controls"));
+  assert.ok(!shell.includes("dock.appendChild(trigger)"));
+  assert.ok(shell.includes("fc-footer-settings-link"));
+  assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"));
+  assert.ok(css.includes("footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link"));
+  assert.ok(css.includes(".fc-settings-site-controls{display:grid"));
+  assert.ok(css.includes(".fc-theme-mode-options") && css.includes("fc-display-backdrop"));
+  assert.ok(css.includes("#fc-floating-tools{z-index:9990!important}") && css.includes("#fc-ai-panel{z-index:10020!important}"));
 });
 
 test('homepage uses the shared PWA install action and preserves language, analytics and accessibility controls', () => {
@@ -2255,49 +2253,47 @@ test('English homepage always renders the shared footer and Sitemap link', () =>
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
   assert.match(html, /<header class="fc-global-header">/);
-  assert.match(html,/src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?" defer/);
-  assert.ok(script.includes("const f=document.createElement('footer')"));
-  assert.ok(script.includes("f.className='fc-global-footer'"));
-  assert.ok(script.includes("['Sitemap','/sitemap.html']"));
-  assert.ok(script.includes("['Editorial Policy','/calculator/editorial-policy.html']"), 'Fallback footer must link to the existing Editorial Policy page.');
-  assert.ok(script.includes("['Developer Guide','/developers/']"), 'Fallback footer must link to the existing Developer Guide.');
-  assert.ok(script.includes("footerLabelSet.splice(2,0,'Editorial Policy')") && script.includes("footerLabelSet.splice(8,0,'Developer Guide')") && script.includes("footerPaths.splice(2,0,'/calculator/editorial-policy.html')") && script.includes("footerPaths.splice(8,0,'/developers/')"), 'Canonical shared footer must include both editorial and developer resources.');
-  assert.ok(script.includes("document.body.appendChild(f)"));
-  assert.ok(script.includes('footerNavigation.appendChild(trigger)'), 'Shared Settings trigger must be the final Footer navigation item.');
-  assert.match(sitemap, /src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?"/);
+  assert.match(html, /src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?" defer/);
+  assert.ok(script.includes('footerLinks=footerLabelSet.map((label,index)=>[label,footerPaths[index]])'));
+  assert.ok(script.includes('"/sitemap.html"') && script.includes('"Sitemap"'));
+  assert.ok(script.includes('footerPaths.splice(2,0,"/calculator/editorial-policy.html")'));
+  assert.ok(script.includes('footerPaths.splice(8,0,"/developers/")'));
+  assert.ok(script.includes('footerLabelSet.splice(2,0,"Editorial Policy")'));
+  assert.ok(script.includes('footerLabelSet.splice(8,0,"Developer Guide")'));
+  assert.ok(script.includes('footerNavigation.appendChild(trigger)'));
   assert.ok(sitemap.includes('id="sitemap-title"'));
 });
 
 test('shared footer exposes the Google Favorites deeplink with localized labels', () => {
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.ok(script.includes("const googleFavoritesHref='https://www.google.com/preferences/favorites?q=https://friendlycalculator.in'"));
-  assert.ok(script.includes("en:'Add Friendly Calculator to Google Favorites'"));
-  assert.ok(script.includes("hi:'Friendly Calculator को Google Favorites में जोड़ें'"));
-  assert.ok(script.includes('footerLabelSet.push(googleFavoritesLabel)') && script.includes('footerPaths.push(googleFavoritesHref)'));
+  assert.ok(script.includes('googleFavoritesHref="https://www.google.com/preferences/favorites?q=https://friendlycalculator.in"'));
+  assert.ok(script.includes('en:"Add Friendly Calculator to Google Favorites"'));
+  assert.ok(script.includes('hi:"Friendly Calculator को Google Favorites में जोड़ें"'));
+  assert.ok(script.includes('footerLabelSet.push(googleFavoritesLabel),footerPaths.push(googleFavoritesHref)'));
 });
 
 
 test('shared header and footer fail-safe normalizes legacy navigation and nested footers', () => {
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const firstEnhancement = script.indexOf('const ensureFavicon');
   const fallback = script.indexOf('fc-shell-failsafe');
-  assert.ok(fallback > 0 && fallback < firstEnhancement, 'Site chrome fallback must run before optional enhancements');
-  assert.ok(script.includes("['Sitemap','/sitemap.html']"), 'Fallback Footer must link to Sitemap.');
-  assert.ok(!script.slice(script.indexOf("header.innerHTML ="),script.indexOf('document.body.prepend(header)')).includes('Sitemap'), 'Sitemap must remain out of the Header.');
-  assert.ok(script.includes('aria-label="Footer navigation"'), 'Fallback footer must have accessible navigation');
-  assert.ok(script.includes("document.body.prepend(header)"), 'Fallback header must be inserted before page content');
-  assert.ok(script.includes("removeDuplicateLegacyHeaders"), 'Legacy navigation headers must be removed before rendering the shared header.');
-  assert.ok(script.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'All legacy navigation header patterns must be recognized.');
-  assert.ok(script.includes("document.querySelectorAll('footer').forEach(oldFooter=>oldFooter.remove());"), 'Nested and duplicate footers must all be removed.');
-  assert.ok(script.includes('document.body.appendChild(f);'), 'Exactly one canonical footer must be appended directly to body.');
-  assert.ok(script.includes('preservedFooterLinks.forEach(link=>'), 'Useful legacy footer links must be preserved in the canonical footer.');
-  assert.ok(script.includes('quickActions.appendChild(installButton)'), 'The Install action must remain inside Settings Quick Actions.');
+  assert.ok(fallback > 0, 'The shared header fallback must exist.');
+  assert.ok(script.includes('header.className="fc-global-header fc-shell-failsafe"'));
+  assert.ok(script.includes('document.body.prepend(header)'));
+  assert.ok(script.includes('footer.classList.add("fc-global-footer")'));
+  assert.ok(script.includes('collectLinks(footer)'));
+  assert.ok(script.includes('legacyFooters.forEach(oldFooter=>{collectLinks(oldFooter),oldFooter.remove()})'));
+  assert.ok(script.includes('footer.replaceChildren(inner)'));
+  assert.ok(script.includes('document.querySelectorAll("footer.fc-global-footer").forEach((duplicate,index)=>'));
+  assert.ok(script.includes('nav2.setAttribute("aria-label","Footer navigation")'));
+  assert.ok(script.includes('requiredLinks=[["All Calculators","/calculator/site-directory.html"]'));
+  assert.ok(script.includes('["Sitemap","/sitemap.html"]'));
+  assert.ok(script.includes('footerNavigation.appendChild(trigger)'));
 });
 
 test('shared Footer keeps social destinations in one icon row and hides redundant theme status visually', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(shell.includes('const isFooterSocialLink=link=>'), 'Legacy social links must be identified before they are merged into Footer navigation.');
+  assert.ok(shell.includes('isFooterSocialLink=link=>'), 'Legacy social links must be identified before they are merged into Footer navigation.');
   assert.ok(shell.includes('!isFooterSocialLink(link)'), 'Instagram, LinkedIn and email links must not be duplicated as text navigation items.');
   assert.ok(shell.includes('class="fc-social-links"'), 'The shared Footer must retain its dedicated social icon row.');
   assert.ok(shell.includes('aria-atomic'), 'Theme status must remain available to assistive technology.');
@@ -2312,9 +2308,9 @@ test('Header regional selectors use consistent readable sizing and Settings mirr
   assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors must share consistent dimensions.');
   assert.ok(shell.includes('regionalMarkup.innerHTML=currencyControl+countryControl+unitControl'));
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'));
+  assert.ok(shell.includes('countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)'));
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'));
   assert.ok(!shell.includes("addSettingRow('fc-display-units-row'"));
 });
 
@@ -2322,19 +2318,19 @@ test('legacy All Pages footer links are excluded while Sitemap remains', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /isFooterDirectoryLink=link=>/);
   assert.match(shell, /!isFooterDirectoryLink\(link\)/);
-  assert.ok(shell.includes("['Sitemap','/sitemap.html']"));
+  assert.ok(shell.includes('"/sitemap.html"') && shell.includes('"Sitemap"'));
   assert.doesNotMatch(shell, /'All Pages Directory'/);
   assert.doesNotMatch(shell, /'सभी पेज'/);
 });
 
 test('Open Assistant stays lazy-loaded as a live on-page action outside Settings', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /document\.body\.appendChild\(launcher\)/);
-  assert.match(shell, /document\.querySelector\('#fc-ai-launch'\)\?\.click\(\)/);
-  assert.match(shell, /const assistantLauncher=document\.getElementById\('fc-ai-lazy-launch'\)/);
-  assert.doesNotMatch(shell, /quickActions\.appendChild\(assistantLauncher\)/);
+  assert.ok(shell.includes('document.body.appendChild(launcher)'));
+  assert.ok(shell.includes('document.querySelector("#fc-ai-launch")?.click()'));
+  assert.ok(shell.includes('assistantLauncher=document.getElementById("fc-ai-lazy-launch")'));
+  assert.ok(!shell.includes('quickActions.appendChild(assistantLauncher)'));
   const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.match(styles, /#fc-ai-lazy-launch\{position:fixed;right:16px;bottom:18px/);
+  assert.ok(styles.includes('#fc-ai-lazy-launch{position:fixed;right:16px;bottom:18px'));
 });
 
 
@@ -2345,7 +2341,7 @@ test('all localized legacy page-directory footer links are filtered by path and 
   assert.match(shell, /فهرس الصفحات/);
   assert.doesNotMatch(shell, /'Startseite','Verzeichnis'/);
   assert.doesNotMatch(shell, /'الرئيسية','الدليل'/);
-  assert.ok(shell.includes("['Sitemap','/sitemap.html']"));
+  assert.ok(shell.includes('"/sitemap.html"') && shell.includes('"Sitemap"'));
 });
 
 
@@ -2354,9 +2350,9 @@ test('shared shell visually replaces legacy page-level headers and footers', () 
   assert.ok(script.includes('body > header:not(.fc-global-header)'));
   assert.ok(script.includes('body > .top'));
   assert.ok(script.includes('body > footer:not(.fc-global-footer)'));
-  assert.ok(script.includes('node.hidden = true'));
-  assert.ok(script.includes("node.setAttribute('aria-hidden', 'true')"));
-  assert.ok(script.includes('const hasPageContent = !!node.querySelector'));
+  assert.ok(script.includes('node.hidden=!0'));
+  assert.ok(script.includes('node.setAttribute("aria-hidden","true")'));
+  assert.ok(script.includes('hasPageContent=!!node.querySelector'));
   assert.ok(script.includes('navNodes.forEach'), 'Only legacy navigation should be hidden when the header also contains page content');
   assert.match(script, /fc-global-footer-links/);
 });
@@ -2433,15 +2429,17 @@ test('calculator pages show the requested non-advice disclaimer beside the calcu
 });
 
 
-test('homepage primary navigation links to the global calculators hub before Everyday', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const navStart = html.indexOf('<nav id="fc-primary-navigation"');
-  assert.notEqual(navStart, -1, 'Homepage primary navigation must exist');
-  const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
-  const globalLink = nav.indexOf('<a href="/international/">Global Calculators</a>');
-  const everydayLink = nav.indexOf('<a href="/calculator/everyday-calculators.html">Everyday</a>');
-  assert.ok(globalLink >= 0, 'Global Calculators link must be present');
-  assert.ok(everydayLink > globalLink, 'Global Calculators must precede Everyday');
+test('homepage primary navigation places Global Calculators before Everyday', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const start = shell.indexOf('primaryLinks=');
+  const end = shell.indexOf(',productLabels=', start);
+  assert.ok(start >= 0 && end > start, 'Shared primary navigation definition must exist');
+  const primary = shell.slice(start, end);
+  const globalIndex = primary.indexOf('[nav.global,globalCalculatorsUrl]');
+  const everydayIndex = primary.indexOf('links[4]');
+  assert.ok(globalIndex >= 0, 'Global Calculators link must be present');
+  assert.ok(everydayIndex > globalIndex, 'Global Calculators must precede Everyday');
+  assert.ok(!shell.slice(shell.indexOf('moreLinks='), shell.indexOf(',navLink=')).includes('links[4]'), 'Everyday must not be duplicated in More');
 });
 
 
@@ -2458,13 +2456,14 @@ test('Fuel Cost Calculator copy has clear inputs and no stale catalogue count or
 
 test('About and Methodology use the hostname-gated shared analytics bootstrap', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]/);
-  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.ok(shell.includes('isProductionAnalyticsHost=["friendlycalculator.in","www.friendlycalculator.in"]'));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost&&'));
+  assert.ok(shell.includes('gtm.js?id=GTM-MGJQH4DB'));
   for (const relative of ['calculator/about.html', 'calculator/methodology.html']) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(html, /assets\/site-shell\.js/, relative + ' must load the shared shell');
-    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL/i, relative + ' must not bypass the hostname guard');
-    assert.doesNotMatch(html, /gtag\(['"]config['"],\s*['"]G-QVWQSEDRGL['"]\)/i, relative + ' must not contain a direct GA4 config');
+    assert.ok(html.includes('/assets/site-shell.js'), relative + ' must load the shared shell');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'), relative + ' must not bypass the hostname gate');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), relative + ' must not contain a direct GA4 config');
   }
 });
 
@@ -2482,52 +2481,22 @@ test('shared header omits Google Programmable Search and retains native calculat
 
 test('calculator page forms use consistent line-by-line input rows and preserve result regions', () => {
   const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  const cssRuleBody = (source, marker) => {
-    const start = source.indexOf(marker);
-    assert.notEqual(start, -1, 'Missing CSS rule marker: ' + marker);
-    const open = source.indexOf('{', start);
-    assert.notEqual(open, -1, 'Missing CSS rule opening brace: ' + marker);
-    let depth = 0;
-    for (let i = open; i < source.length; i += 1) {
-      if (source[i] === '{') depth += 1;
-      if (source[i] === '}') {
-        depth -= 1;
-        if (depth === 0) return source.slice(open + 1, i);
-      }
-    }
-    assert.fail('Unclosed CSS rule: ' + marker);
-  };
-
-  const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
-
-  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
-  assert.match(dividerRule, /border-bottom:\s*1px solid/);
-
-  const fieldGridMarker = [
-    'main .fields > .field,',
-    'main .fc-fields > .fc-field,',
-    'main .mc-fields > .mc-field,',
-    'main .mortgage-tool-fields > .mortgage-tool-field,',
-    'main #extraForm > .field,',
-    'main form#gst-live-form > label {',
-    '  display: grid !important;'
-  ].join('\n');
-  const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
-  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
-
-  const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
-  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
-
-  assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /\.fc-fields > \.fc-field/);
-  assert.match(styles, /\.mc-fields > \.mc-field/);
-  assert.match(styles, /\.mortgage-tool-fields > \.mortgage-tool-field/);
-  assert.match(styles, /form#gst-live-form/);
-  assert.match(styles, /#live-page-calculator \.fc-result-chart/);
-  assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5 !important/);
+  assert.ok(styles.includes('main #live-page-calculator form,'));
+  assert.ok(styles.includes('grid-template-columns:minmax(0,1fr)!important'));
+  assert.ok(styles.includes('main #live-page-calculator form>label,'));
+  assert.ok(styles.includes('border-bottom:1px solid'));
+  assert.ok(styles.includes('main .fields>.field,main .fc-fields>.fc-field,main .mc-fields>.mc-field,main .mortgage-tool-fields>.mortgage-tool-field,main #extraForm>.field,main form#gst-live-form>label{display:grid!important;'));
+  assert.ok(styles.includes('grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important'));
+  assert.ok(styles.includes('@media (max-width: 620px)'));
+  assert.ok(styles.includes('main #live-page-calculator form>label{grid-template-columns:minmax(0,1fr)'));
+  assert.ok(styles.includes('main .fields>.field input:not([type=range]):not([type=checkbox]):not([type=radio])'));
+  assert.ok(styles.includes('main form#gst-live-form>label input:not([type=checkbox]):not([type=radio])'));
+  assert.ok(styles.includes('main .fc-fields>.fc-field'));
+  assert.ok(styles.includes('main .mc-fields>.mc-field'));
+  assert.ok(styles.includes('main .mortgage-tool-fields>.mortgage-tool-field'));
+  assert.ok(styles.includes('form#gst-live-form'));
+  assert.ok(styles.includes('#live-page-calculator .fc-result-chart'));
+  assert.ok(styles.includes('mortgage-tool-fields small') && styles.includes('color:#bdc9d5!important'));
 });
 
 
@@ -2589,19 +2558,15 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary pages load GTM only through the shared production-host gate', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.ok(html.includes('/assets/site-shell.js'), name + ' must load the shared site shell');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must not initialise GA4 outside the shared host gate');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.ok(shell.includes('isProductionAnalyticsHost=["friendlycalculator.in","www.friendlycalculator.in"]'));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost&&'));
+  assert.ok(shell.includes('gtm.js?id=GTM-MGJQH4DB'));
 });

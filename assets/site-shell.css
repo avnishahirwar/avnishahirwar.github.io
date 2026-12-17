@@ -305,3 +305,26 @@ main :where(a):focus-visible,main :where(button):focus-visible{outline:3px solid
   #fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
 }
 body>#fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
+
+
+/* Mobile header fit: prevent the Friendly Calculator wordmark from clipping on narrow screens. */
+@media (max-width: 420px) {
+  .fc-global-header .fc-global-brand .fc-brand-copy > span {
+    font-size: 12.5px !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Compact wordmark for narrow 320px handsets; preserve the accessible brand mark and name. */
+@media (max-width: 360px) {
+  .fc-global-header .fc-global-brand { gap: 6px !important; }
+  .fc-global-header .fc-global-brand .fc-brand-copy > span {
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    line-height: 1.1 !important;
+  }
+  .fc-global-header .fc-global-brand .fc-brand-copy > small {
+    display: none !important;
+  }
+}
