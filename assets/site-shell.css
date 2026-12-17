@@ -305,3 +305,5 @@ main :where(a):focus-visible,main :where(button):focus-visible{outline:3px solid
   #fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
 }
 body>#fc-ai-lazy-launch{position:static!important;display:flex!important;width:max-content;margin:12px 18px 18px auto!important}
+.fc-flag{display:inline-block;margin-right:7px;font-size:1.12em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.fc-country-name{color:#4a5a6b}
