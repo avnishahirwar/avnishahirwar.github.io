@@ -207,13 +207,13 @@ test('homepage hreflang clusters stay reciprocal for every published language ho
 
 
 
-test('Vietnamese and Telugu homepages declare localized, canonical, indexable documents', () => {
+test('Vietnamese and Telugu staged homepages stay canonical and noindex until localization QA', () => {
   for (const [locale, phrases] of Object.entries({vi:['Máy tính trực tuyến miễn phí','Phạm vi ngôn ngữ'],te:['ఉచిత ఆన్‌లైన్ కాలిక్యులేటర్లు','భాషా పరిధి']})) {
     const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
     assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
     assert.match(html, new RegExp('hreflang="' + locale + '"'));
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow"/);
     for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized homepage phrase: ' + phrase);
     assert.match(html, /assets\/site-shell\.js/);
   }
@@ -319,7 +319,7 @@ test('five configured language editions retain localized homepages and working b
     const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'basic-calculator.html'), 'utf8');
     assert.match(home, new RegExp('<html lang="' + locale + '"'));
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.match(home, /name="robots" content="noindex,follow"/);
     assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
     assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
     assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
