@@ -78,6 +78,13 @@ jobs:
       - name: Publish locale calculator redirect pages
         run: python3 scripts/build-locale-calculator-pages.py _site --phase stubs
 
+      # Build the full hreflang graph across every language edition that is
+      # actually published and indexable, and normalise <html lang>/dir. Runs on
+      # the staged copy so an alternate can never point at a noindex stub or at
+      # a page that the deploy did not ship.
+      - name: Build reciprocal hreflang clusters for language editions
+        run: python3 scripts/deploy-hreflang-clusters.py _site
+
       # Runs on the staged copy, after every page rewrite, so a regeneration that
       # drops the marker cannot silently switch ads off, and a page that should
       # not carry ads cannot keep them. Publisher script loading stays inside
