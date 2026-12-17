@@ -162,6 +162,10 @@ def page_script(cfg: dict) -> str:
 def build(cfg: dict, shell: str) -> str:
     url = f"{SITE}/hi/calculators/{cfg['slug']}.html"
     doc = shell
+    # Mark the page as written in the locale language so the deploy-time locale
+    # builder copies it instead of replacing it with an English redirect stub.
+    if "data-fc-locale-content" not in doc[:400]:
+        doc = doc.replace('<html lang="hi"', '<html lang="hi" data-fc-locale-content="native"', 1)
     doc = doc.replace(SHELL_TITLE, cfg["title"], 1)
     doc = doc.replace(SHELL_DESC, cfg["desc"])
     doc = doc.replace(SHELL_OG_TITLE, f"{cfg['h1']} | Friendly Calculator")
@@ -547,6 +551,8 @@ calculate();""",
             "कुछ बोर्ड प्रत्येक विषय में न्यूनतम अंक भी अनिवार्य रखते हैं।",
             "प्रतिशत में दशमलव दो जगह तक दिखाया जाता है।",
             "यदि अंक भारित हैं तो पहले भार के अनुसार जोड़ें, फिर प्रतिशत निकालें।",
+            "प्रतिशत निकालते समय देखें कि सभी विषयों के पूर्णांक एक जैसे हैं या नहीं। अगर किसी विषय में 100 में से और किसी में 50 में से अंक हैं, तो सीधे जोड़कर प्रतिशत निकालने से परिणाम गलत आएगा; पहले सभी को एक ही आधार पर लाएँ।",
+            "प्रैक्टिकल और प्रोजेक्ट के अंक अलग भारांक पर हो सकते हैं, इसलिए अंतिम प्रतिशत के लिए भारांक के अनुसार गणना करें, साधारण औसत से नहीं।",
         ],
         "faq": [
             ("प्रतिशत कैसे निकालते हैं?",
