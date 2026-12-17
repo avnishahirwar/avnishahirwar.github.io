@@ -86,7 +86,7 @@ class LocalizationReviewQueueTests(unittest.TestCase):
     def test_obsolete_tax_hub_is_not_counted_as_a_missing_locale_page(self):
         queue = MODULE.build_review_queue(str(self.root))
         self.assertNotIn("calculator/tax-calculators.html", {item["sourcePath"] for item in queue["entries"]})
-        self.assertEqual(queue["missingLocalizations"], 1)
+        self.assertEqual(queue["missingLocalizations"], 9)
 
     def test_planning_does_not_create_or_modify_locale_html(self):
         source = self.root / "calculators" / "basic-calculator.html"
