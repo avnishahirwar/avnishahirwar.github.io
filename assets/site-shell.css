@@ -357,3 +357,4 @@ html[lang="my"] .fc-language-control select{background-image:url(/assets/flags/f
 html[lang="ro"] .fc-language-control select{background-image:url(/assets/flags/flag-ro.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
 html[lang="sd"] .fc-language-control select{background-image:url(/assets/flags/flag-pk.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
 html[lang="uk"] .fc-language-control select{background-image:url(/assets/flags/flag-ua.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
+article.card h2{font-family:Inter,system-ui,-apple-system,"Segoe UI","Myanmar Text","Noto Sans Myanmar",Padauk,"Nirmala UI","Noto Sans Kannada","Noto Sans Oriya","Noto Sans Ethiopic","Noto Sans Bengali",sans-serif}
