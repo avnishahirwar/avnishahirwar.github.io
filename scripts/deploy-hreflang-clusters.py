@@ -197,6 +197,11 @@ def main() -> int:
     parser.add_argument("site", help="staged site directory (for example _site)")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument(
+        "--indexable-only",
+        action="store_true",
+        help="leave noindex pages untouched (used when running on the repo source)",
+    )
     args = parser.parse_args()
 
     root = os.path.abspath(args.site)
@@ -236,6 +241,8 @@ def main() -> int:
                 # A noindex page must not canonicalise to a different URL: the
                 # two signals contradict each other. Redirect stubs are the only
                 # exception, because their canonical names the redirect target.
+                if args.indexable_only:
+                    continue
                 fixed, changed = write_canonical(html, f"{ORIGIN}/" + edition["rel"], args.dry_run)
                 if changed:
                     stats["canonical_fixed"] += 1
