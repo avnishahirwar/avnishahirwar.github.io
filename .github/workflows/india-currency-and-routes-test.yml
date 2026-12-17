@@ -1,0 +1,42 @@
+name: India EMI currency and legacy route regression
+
+on:
+  pull_request:
+    paths:
+      - "assets/global-locale.js"
+      - "assets/loan-emi-calculator.js"
+      - "partner.html"
+      - "extension.html"
+      - "extension/index.html"
+      - "_redirects"
+      - "hi/index.html"
+      - "calculators/loan-emi-calculator.html"
+      - "tests/india-currency-and-legacy-routes.test.cjs"
+      - ".github/workflows/india-currency-and-routes-test.yml"
+  push:
+    branches: [main]
+    paths:
+      - "assets/global-locale.js"
+      - "assets/loan-emi-calculator.js"
+      - "partner.html"
+      - "extension.html"
+      - "extension/index.html"
+      - "_redirects"
+      - "hi/index.html"
+      - "calculators/loan-emi-calculator.html"
+      - "tests/india-currency-and-legacy-routes.test.cjs"
+      - ".github/workflows/india-currency-and-routes-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run India currency and legacy route tests
+        run: node --test tests/india-currency-and-legacy-routes.test.cjs
