@@ -550,7 +550,8 @@
         "/calculators/price-to-earnings-ratio-calculator.html",
         "/calculators/market-capitalization-calculator.html",
         "/calculators/enterprise-value-calculator.html",
-        "/calculators/return-on-equity-calculator.html"
+        "/calculators/return-on-equity-calculator.html",
+        "/calculators/apy-eligibility-pension-planner.html"
       ]
     },
     {
@@ -585,7 +586,9 @@
         "/calculators/loan-against-property-calculator.html",
         "/calculators/debt-snowball-calculator.html",
         "/calculators/emi-vs-lump-sum-calculator.html",
-        "/calculators/interest-rate-calculator.html"
+        "/calculators/interest-rate-calculator.html",
+        "/calculators/mudra-loan-category-emi-calculator.html",
+        "/calculators/pmay-eligibility-checker.html"
       ]
     },
     {
@@ -1646,9 +1649,7 @@
         "/calculators/life-path-number-calculator.html",
         "/calculators/personal-year-number-calculator.html",
         "/calculators/name-numerology-calculator.html",
-        "/calculators/chinese-zodiac-calculator.html",
-        "/calculators/love-compatibility-calculator.html",
-        "/calculators/friendship-compatibility-calculator.html"
+        "/calculators/chinese-zodiac-calculator.html"
       ]
     },
     {
@@ -2346,7 +2347,14 @@
         "/calculators/pounds-to-ounces-converter.html",
         "/calculators/radians-to-degrees-converter.html",
         "/calculators/square-meters-to-square-feet-converter.html",
-        "/calculators/yards-to-meters-conversion.html"
+        "/calculators/yards-to-meters-conversion.html",
+        "/calculators/ai-inference-cost-calculator.html",
+        "/calculators/api-rate-limit-calculator.html",
+        "/calculators/cidr-subnet-calculator.html",
+        "/calculators/cpu-performance-calculator.html",
+        "/calculators/ip-address-calculator.html",
+        "/calculators/robot-battery-runtime-calculator.html",
+        "/calculators/uptime-sla-calculator.html"
       ]
     },
     {
@@ -3100,7 +3108,9 @@
         "/calculators/weight-watchers-points-calculator.html",
         "/calculators/wilks-calculator.html",
         "/calculators/windsurfing-calculator.html",
-        "/calculators/winters-formula-calculator.html"
+        "/calculators/winters-formula-calculator.html",
+        "/calculators/friendship-compatibility-calculator.html",
+        "/calculators/love-compatibility-calculator.html"
       ]
     },
     {
@@ -3122,9 +3132,6 @@
       "urls": [
         "/calculators/pm-kisan-eligibility-checker.html",
         "/calculators/ayushman-bharat-eligibility-checker.html",
-        "/calculators/apy-eligibility-pension-planner.html",
-        "/calculators/pmay-eligibility-checker.html",
-        "/calculators/mudra-loan-category-emi-calculator.html",
         "/calculators/mp-ladli-behna-eligibility-checker.html"
       ]
     },
@@ -3276,16 +3283,9 @@
       "title": "Technology, Computing &amp; AI",
       "description": "Information technology, networks, internet services, computers, robotics and artificial intelligence.",
       "urls": [
-        "/calculators/cpu-performance-calculator.html",
-        "/calculators/uptime-sla-calculator.html",
-        "/calculators/ai-inference-cost-calculator.html",
         "/calculators/neural-network-parameter-calculator.html",
-        "/calculators/robot-battery-runtime-calculator.html",
         "/calculators/robot-gear-ratio-calculator.html",
-        "/calculators/ip-address-calculator.html",
-        "/calculators/cidr-subnet-calculator.html",
-        "/calculators/latency-bandwidth-product-calculator.html",
-        "/calculators/api-rate-limit-calculator.html"
+        "/calculators/latency-bandwidth-product-calculator.html"
       ]
     }
   ]
