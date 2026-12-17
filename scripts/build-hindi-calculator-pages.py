@@ -631,6 +631,276 @@ document.getElementById('reset').addEventListener('click',()=>{const d={c1:'4',g
 for(let k=1;k<=6;k++){document.getElementById('c'+k).addEventListener('input',calculate);document.getElementById('g'+k).addEventListener('change',calculate);}
 calculate();""",
     },
+    {
+        "slug": "tax-harvesting-calculator",
+        "title": "टैक्स हार्वेस्टिंग कैलकुलेटर | Tax Harvesting Calculator | Friendly Calculator",
+        "desc": "शेयर या म्यूचुअल फंड में लाभ पर लगने वाला टैक्स और छूट सीमा का उपयोग देखें, ताकि टैक्स हार्वेस्टिंग की योजना बन सके।",
+        "tweet": "पूँजीगत लाभ पर टैक्स और बची छूट सीमा एक साथ देखें।",
+        "eyebrow": "कर कैलकुलेटर · हिंदी",
+        "h1": "टैक्स हार्वेस्टिंग कैलकुलेटर",
+        "lede": "खरीद मूल्य, मौजूदा मूल्य और अब तक इस्तेमाल छूट भरकर देखें कि बिक्री पर कितना टैक्स बनेगा।",
+        "form_title": "निवेश की जानकारी भरें",
+        "button": "टैक्स निकालें",
+        "fields": [
+            field("buy", "खरीद मूल्य (₹)", "500000", minv="0"),
+            field("now", "आज का मूल्य (₹)", "650000", minv="0"),
+            field("limit", "छूट सीमा (₹)", "125000", minv="0", hint="इक्विटी LTCG की वार्षिक छूट सीमा डालें।"),
+            field("used", "अब तक इस्तेमाल छूट (₹)", "0", minv="0"),
+            field("ltcg", "LTCG दर (%)", "12.5", minv="0", step="0.01"),
+            field("stcg", "STCG दर (%)", "20", minv="0", step="0.01"),
+            select("hold", "होल्डिंग अवधि", [("long", "12 महीने से अधिक"), ("short", "12 महीने या कम")]),
+        ],
+        "results": [result("gain", "पूँजीगत लाभ"), result("left", "बची छूट सीमा"), result("taxable", "कर योग्य लाभ"),
+                    result("tax", "अनुमानित टैक्स"), result("net", "टैक्स के बाद लाभ")],
+        "formula_short": "लाभ = आज का मूल्य − खरीद मूल्य; LTCG में बची छूट घटाकर बाकी पर दर लगती है; STCG में पूरे लाभ पर दर लगती है।",
+        "formula_heading": "गणना का तरीका",
+        "formula_html": "लाभ = मौजूदा मूल्य − लागत &nbsp;·&nbsp; कर योग्य = लाभ − बची छूट &nbsp;·&nbsp; टैक्स = कर योग्य × दर",
+        "formula_note": "यह कैलकुलेटर दरें आपसे लेता है, क्योंकि दरें और छूट सीमा समय-समय पर बदलती हैं। डिफ़ॉल्ट मान केवल उदाहरण हैं — अपनी स्थिति के अनुसार दर भरें और CA से पुष्टि करें।",
+        "example_heading": "उदाहरण",
+        "example": "₹5,00,000 की लागत, आज का मूल्य ₹6,50,000, छूट सीमा ₹1,25,000 और कोई छूट इस्तेमाल नहीं: लाभ ₹1,50,000, छूट ₹1,25,000 घटने पर कर योग्य ₹25,000, जिस पर 12.5% = ₹3,125 टैक्स।",
+        "limits_heading": "सीमाएँ",
+        "limits": "टैक्स हार्वेस्टिंग का मतलब है घाटे वाली पोज़िशन बेचकर लाभ को संतुलित करना — पर इसमें दोबारा खरीदने की लागत, ब्रोकरेज और बाज़ार जोखिम जुड़ते हैं। यह कैलकुलेटर केवल टैक्स का अनुमान देता है, निवेश सलाह नहीं।",
+        "notes": [
+            "छूट सीमा सालाना होती है; साल बदलने पर वह फिर पूरी मिलती है।",
+            "STCG पर छूट सीमा लागू नहीं होती, इसलिए वहाँ पूरा लाभ कर योग्य दिखाया जाता है।",
+            "सेस और सरचार्ज यहाँ शामिल नहीं हैं।",
+        ],
+        "faq": [
+            ("टैक्स हार्वेस्टिंग क्या है?",
+             "घाटे वाली प्रतिभूति बेचकर उस घाटे को लाभ से समायोजित करना, ताकि कुल कर योग्य लाभ कम हो जाए। यह केवल तभी उपयोगी है जब नियम घाटे के समायोजन की अनुमति दें।"),
+            ("क्या छूट सीमा हर साल मिलती है?",
+             "इक्विटी पूँजीगत लाभ की छूट सीमा हर वित्त वर्ष में उपलब्ध होती है, पर उसका उपयोग हो चुका हिस्सा अगले साल नहीं ले जाया जाता।"),
+            ("क्या सभी निवेश पर एक जैसा नियम है?",
+             "नहीं। इक्विटी, डेट फंड, संपत्ति और अन्य परिसंपत्तियों की होल्डिंग अवधि और दरें अलग होती हैं — अपनी श्रेणी के नियम देखें।"),
+            ("बेचकर दोबारा खरीदना क्यों जोखिम भरा है?",
+             "बिक्री और पुनर्खरीद के बीच कीमत बदल सकती है, ब्रोकरेज लगता है और कुछ मामलों में लागत का पुनर्निर्धारण भी प्रभावित होता है।"),
+        ],
+        "script": """const fmt=(v)=>new Intl.NumberFormat('hi-IN',{maximumFractionDigits:0}).format(Math.round(v));
+const calculate=()=>{const err=document.getElementById('error');
+ const buy=Number(document.getElementById('buy').value),now=Number(document.getElementById('now').value);
+ const limit=Number(document.getElementById('limit').value),used=Number(document.getElementById('used').value);
+ const lt=Number(document.getElementById('ltcg').value),st=Number(document.getElementById('stcg').value);
+ const hold=document.getElementById('hold').value;
+ err.textContent='';
+ if([buy,now,limit,used,lt,st].some(v=>!Number.isFinite(v)||v<0)){err.textContent='सभी राशियाँ 0 या उससे अधिक संख्या में भरें।';return;}
+ if(limit>0&&used>limit){err.textContent='इस्तेमाल छूट सीमा से अधिक नहीं हो सकती।';return;}
+ const gain=now-buy;
+ const left=Math.max(0,limit-used);
+ let taxable,tax;
+ if(hold==='long'){taxable=Math.max(0,gain-left);tax=taxable*lt/100;}
+ else{taxable=Math.max(0,gain);tax=taxable*st/100;}
+ document.getElementById('gain').textContent='₹'+fmt(gain);
+ document.getElementById('left').textContent='₹'+fmt(left);
+ document.getElementById('taxable').textContent='₹'+fmt(taxable);
+ document.getElementById('tax').textContent='₹'+fmt(tax);
+ document.getElementById('net').textContent='₹'+fmt(gain-tax);
+ document.getElementById('explain').textContent=hold==='long'
+   ?'लंबी अवधि मानी गई: बची छूट '+ '₹'+fmt(left) +' घटाकर बाकी लाभ पर दर लगाई गई।'
+   :'छोटी अवधि मानी गई: छूट सीमा लागू नहीं होती, इसलिए पूरे लाभ पर दर लगाई गई।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{const d={buy:'500000',now:'650000',limit:'125000',used:'0',ltcg:'12.5',stcg:'20'};for(const k in d){document.getElementById(k).value=d[k];}document.getElementById('hold').value='long';calculate();});
+['buy','now','limit','used','ltcg','stcg'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+document.getElementById('hold').addEventListener('change',calculate);
+calculate();""",
+    },
+    {
+        "slug": "floating-loan-reset-calculator",
+        "title": "फ्लोटिंग लोन रीसेट कैलकुलेटर | Floating Rate EMI Reset | Friendly Calculator",
+        "desc": "ब्याज दर बदलने पर फ्लोटिंग लोन की नई ईएमआई या बढ़ी हुई अवधि का अनुमान देखें। होम लोन और पर्सनल लोन के लिए।",
+        "tweet": "दर बदली तो ईएमआई कितनी बढ़ेगी या अवधि कितनी लंबी होगी — तुरंत देखें।",
+        "eyebrow": "लोन कैलकुलेटर · हिंदी",
+        "h1": "फ्लोटिंग लोन रीसेट कैलकुलेटर",
+        "lede": "बकाया राशि, पुरानी दर, नई दर और बची अवधि भरकर देखें कि रीसेट के बाद ईएमआई कितनी बनेगी।",
+        "form_title": "लोन की जानकारी भरें",
+        "button": "नई ईएमआई निकालें",
+        "fields": [
+            field("principal", "बकाया राशि (₹)", "3000000", minv="1"),
+            field("old", "पुरानी ब्याज दर (% वार्षिक)", "8.5", minv="0", step="0.01"),
+            field("new", "नई ब्याज दर (% वार्षिक)", "9.25", minv="0", step="0.01"),
+            field("months", "बची अवधि (महीने)", "180", minv="1", step="1"),
+        ],
+        "results": [result("oldemi", "पुरानी ईएमआई"), result("newemi", "नई ईएमआई"), result("diff", "ईएमआई में बदलाव"),
+                    result("addint", "पूरी अवधि का अतिरिक्त ब्याज")],
+        "formula_short": "ईएमआई = P × r × (1+r)^n ÷ ((1+r)^n − 1), जहाँ r = वार्षिक दर ÷ 1200 और n = महीने।",
+        "formula_heading": "ईएमआई का सूत्र",
+        "formula_html": "EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)",
+        "formula_note": "यह मानक घटती-ब्याज विधि है, जिसमें हर महीने ब्याज पहले लगता है और बाकी राशि मूलधन घटाने में जाती है। बैंक कुछ अतिरिक्त शुल्क या दिन-आधारित ब्याज जोड़ सकते हैं।",
+        "example_heading": "उदाहरण",
+        "example": "₹30,00,000 बकाया, 8.5% से 9.25% दर, 180 महीने बाकी: पुरानी ईएमआई लगभग ₹29,542 और नई लगभग ₹30,876 — यानी महीने में करीब ₹1,334 अधिक और पूरी अवधि में करीब ₹2.4 लाख अतिरिक्त ब्याज।",
+        "limits_heading": "सीमाएँ",
+        "limits": "असली रीसेट में बैंक या तो ईएमआई बढ़ाता है या अवधि लंबी करता है, और दोनों का असर ब्याज पर अलग होता है। यहाँ दिखाई गई राशि अनुमान है; अंतिम संख्या बैंक के पुनर्गणना पत्र से मिलाएँ।",
+        "notes": [
+            "अवधि बढ़ाने पर मासिक बोझ कम रहता है, पर कुल ब्याज अधिक लगता है।",
+            "ईएमआई बढ़ाने पर लोन तय समय पर खत्म होता है।",
+            "दर घटने पर भी ईएमआई वही रखकर अवधि घटाना अक्सर फायदेमंद होता है।",
+        ],
+        "faq": [
+            ("फ्लोटिंग लोन रीसेट क्या होता है?",
+             "जब ब्याज दर बदलती है, बैंक बकाया राशि पर नई दर लगाकर ईएमआई या शेष अवधि की पुनर्गणना करता है। इसे ही रीसेट कहते हैं।"),
+            ("क्या ईएमआई हर महीने बदलती है?",
+             "नहीं। दर बदलने पर रीसेट होती है और फिर उस स्तर पर स्थिर रहती है, जब तक दर फिर न बदले।"),
+            ("दर बढ़ने पर अवधि बढ़ाना ठीक है?",
+             "यह मासिक भुगतान कम रखता है, पर कुल ब्याज बढ़ाता है। यदि बजट अनुमति दे तो ईएमआई बढ़ाकर अवधि न बढ़ाना सस्ता पड़ता है।"),
+            ("क्या पार्ट-प्रीपेमेंट मदद करता है?",
+             "हाँ, मूलधन घटने से ब्याज भी घटता है। पहले कुछ वर्षों में प्रीपेमेंट का असर सबसे अधिक होता है।"),
+        ],
+        "script": """const fmt=(v)=>new Intl.NumberFormat('hi-IN',{maximumFractionDigits:0}).format(Math.round(v));
+const emi=(P,rate,n)=>{const r=rate/1200;if(r<=0)return P/n;return P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);};
+const calculate=()=>{const err=document.getElementById('error');
+ const P=Number(document.getElementById('principal').value);
+ const o=Number(document.getElementById('old').value);
+ const nw=Number(document.getElementById('new').value);
+ const n=Math.floor(Number(document.getElementById('months').value));
+ err.textContent='';
+ if(!Number.isFinite(P)||P<=0){err.textContent='बकाया राशि 0 से बड़ी होनी चाहिए।';return;}
+ if(!Number.isFinite(o)||!Number.isFinite(nw)||o<0||nw<0){err.textContent='दोनों ब्याज दरें 0 या उससे अधिक भरें।';return;}
+ if(!Number.isFinite(n)||n<1||n>600){err.textContent='बची अवधि 1 से 600 महीनों के बीच रखें।';return;}
+ const e1=emi(P,o,n),e2=emi(P,nw,n);
+ const i1=e1*n-P,i2=e2*n-P;
+ document.getElementById('oldemi').textContent='₹'+fmt(e1);
+ document.getElementById('newemi').textContent='₹'+fmt(e2);
+ document.getElementById('diff').textContent=(e2>=e1?'+':'-')+'₹'+fmt(Math.abs(e2-e1));
+ document.getElementById('addint').textContent='₹'+fmt(Math.max(0,i2-i1));
+ document.getElementById('explain').textContent='नई दर पर पूरी अवधि का ब्याज ₹'+fmt(i2)+' बैठता है, जबकि पुरानी दर पर ₹'+fmt(i1)+' था।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('principal').value='3000000';document.getElementById('old').value='8.5';document.getElementById('new').value='9.25';document.getElementById('months').value='180';calculate();});
+['principal','old','new','months'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+calculate();""",
+    },
+    {
+        "slug": "coin-toss-streak-probability-calculator",
+        "title": "सिक्का उछाल लगातार श्रेणी कैलकुलेटर | Coin Toss Streak Probability | Friendly Calculator",
+        "desc": "n बार सिक्का उछालने पर कम से कम एक बार लगातार k चित आने की प्रायिकता निकालें। सटीक गणना, अनुमान नहीं।",
+        "tweet": "10 उछाल में लगातार 3 चित आने की प्रायिकता तुरंत देखें।",
+        "eyebrow": "प्रायिकता कैलकुलेटर · हिंदी",
+        "h1": "सिक्का उछाल: लगातार श्रेणी की प्रायिकता",
+        "lede": "कुल उछाल और श्रेणी की लंबाई भरें — कम से कम एक बार लगातार उतने चित आने की प्रायिकता देखें।",
+        "form_title": "उछाल की जानकारी भरें",
+        "button": "प्रायिकता निकालें",
+        "fields": [
+            field("tosses", "कुल उछाल (n)", "20", minv="1", step="1"),
+            field("run", "लगातार चित की लंबाई (k)", "3", minv="1", step="1"),
+            field("phead", "एक उछाल में चित की प्रायिकता (%)", "50", minv="0.01", step="0.01", hint="निष्पक्ष सिक्के के लिए 50।"),
+        ],
+        "results": [result("atleast", "कम से कम एक बार श्रेणी"), result("none", "श्रेणी न बनने की प्रायिकता"),
+                    result("one", "एक तय जगह पर श्रेणी बनने की प्रायिकता"), result("exp", "अपेक्षित प्रयास (उछाल)")],
+        "formula_short": "पहले श्रेणी न बनने की प्रायिकता जोड़ते हैं (हर उछाल पर चित/पट के दो रास्ते), फिर 1 में से घटाते हैं।",
+        "formula_heading": "गणना कैसे होती है",
+        "formula_html": "P(कम से कम एक श्रेणी) = 1 − P(कोई श्रेणी नहीं)",
+        "formula_note": "यह गणना हर संभावित क्रम को गिनकर की जाती है, इसलिए यह अनुमान नहीं बल्कि सटीक परिणाम है। लगातार श्रेणी का मतलब है कि बीच में कोई पट न आए।",
+        "example_heading": "उदाहरण",
+        "example": "20 उछाल में लगातार 3 चित: कोई श्रेणी न बनने की प्रायिकता लगभग 0.213 है, इसलिए कम से कम एक बार श्रेणी बनने की प्रायिकता करीब 78.7%। 100 उछाल पर यही प्रायिकता 99.9% से ऊपर पहुँच जाती है।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह मॉडल मानता है कि हर उछाल स्वतंत्र है और चित की प्रायिकता हर बार वही रहती है। असली सिक्के में थोड़ा पूर्वाग्रह हो सकता है, और यहाँ 'कम से कम एक बार' की बात है — कितनी बार श्रेणी बनेगी, यह अलग सवाल है।",
+        "notes": [
+            "k, n से बड़ा हो तो श्रेणी बनना असंभव है और प्रायिकता 0 दिखेगी।",
+            "चित की प्रायिकता 50% से अलग रखकर पूर्वाग्रह वाला सिक्का भी जाँच सकते हैं।",
+            "अपेक्षित प्रयास का मतलब है औसतन कितने उछाल में एक श्रेणी मिलती है।",
+        ],
+        "faq": [
+            ("क्या लगातार 5 चित आने के बाद पट की संभावना बढ़ जाती है?",
+             "नहीं। स्वतंत्र उछाल में पिछले परिणाम अगले को प्रभावित नहीं करते; अगली बार भी प्रायिकता वही रहती है।"),
+            ("प्रायिकता 100% क्यों नहीं होती?",
+             "क्योंकि हर संभव क्रम बचा रहता है — बहुत अधिक उछाल पर प्रायिकता 100% के बहुत करीब पहुँचती है, पर गणितीय रूप से उससे कम रहती है।"),
+            ("अपेक्षित प्रयास कैसे निकाला जाता है?",
+             "यहाँ दिखाया मान एक तय जगह पर श्रेणी बनने की प्रायिकता (चित की प्रायिकता^k) का व्युत्क्रम है, यानी औसतन कितने प्रयास चाहिए।"),
+            ("क्या यह जुआ खेलने में मदद करता है?",
+             "नहीं। यह केवल संभावना समझाता है; किसी भी जुआ में घर का पक्ष लंबे समय में लाभ में रहता है और हानि का जोखिम बना रहता है।"),
+        ],
+        "script": """const fmt=(v)=>new Intl.NumberFormat('hi-IN',{maximumFractionDigits:2}).format(v);
+const calculate=()=>{const err=document.getElementById('error');
+ const n=Math.floor(Number(document.getElementById('tosses').value));
+ const k=Math.floor(Number(document.getElementById('run').value));
+ const ph=Number(document.getElementById('phead').value)/100;
+ err.textContent='';
+ if(!Number.isFinite(n)||n<1||n>5000){err.textContent='कुल उछाल 1 से 5000 के बीच रखें।';return;}
+ if(!Number.isFinite(k)||k<1||k>200){err.textContent='श्रेणी की लंबाई 1 से 200 के बीच रखें।';return;}
+ if(!Number.isFinite(ph)||ph<=0||ph>=1){err.textContent='चित की प्रायिकता 0 से 100 के बीच रखें।';return;}
+ if(k>n){document.getElementById('atleast').textContent='0%';document.getElementById('none').textContent='100%';
+   document.getElementById('one').textContent=fmt(Math.pow(ph,k)*100)+'%';
+   document.getElementById('exp').textContent=fmt(1/Math.pow(ph,k))+' उछाल';
+   document.getElementById('explain').textContent='श्रेणी की लंबाई कुल उछाल से बड़ी है, इसलिए ऐसी श्रेणी बन ही नहीं सकती।';return;}
+ // dp[j] = probability of being at i tosses with j consecutive heads and no streak yet
+ let dp=new Array(k).fill(0);dp[0]=1;
+ for(let i=0;i<n;i++){
+   const nd=new Array(k).fill(0);
+   let total=0;for(let j=0;j<k;j++)total+=dp[j];
+   nd[0]=total*(1-ph);
+   for(let j=1;j<k;j++)nd[j]=dp[j-1]*ph;
+   dp=nd;
+ }
+ let none=0;for(let j=0;j<k;j++)none+=dp[j];
+ const atLeast=1-none;
+ document.getElementById('atleast').textContent=fmt(atLeast*100)+'%';
+ document.getElementById('none').textContent=fmt(none*100)+'%';
+ document.getElementById('one').textContent=fmt(Math.pow(ph,k)*100)+'%';
+ document.getElementById('exp').textContent=fmt(1/Math.pow(ph,k))+' उछाल';
+ document.getElementById('explain').textContent=n+' उछाल में लगातार '+k+' चित की श्रेणी कम से कम एक बार बनने की प्रायिकता '+fmt(atLeast*100)+'% है।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('tosses').value='20';document.getElementById('run').value='3';document.getElementById('phead').value='50';calculate();});
+['tosses','run','phead'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+calculate();""",
+    },
+    {
+        "slug": "missed-fasting-days-calculator",
+        "title": "छूटे रोज़ों का फ़िदया कैलकुलेटर | Missed Fasting Days | Friendly Calculator",
+        "desc": "रमज़ान के छूटे रोज़ों की संख्या और प्रति रोज़ खर्च भरकर फ़िदया की कुल राशि निकालें। साथ में क़ज़ा की याददाश्त भी।",
+        "tweet": "छूटे रोज़ों का फ़िदया और बचे रोज़ों की संख्या तुरंत देखें।",
+        "eyebrow": "धार्मिक कैलकुलेटर · हिंदी",
+        "h1": "छूटे रोज़ों का फ़िदया कैलकुलेटर",
+        "lede": "छूटे रोज़ों की संख्या और एक व्यक्ति के भोजन का अनुमानित खर्च भरें — कुल फ़िदया और बाकी रोज़ों की गिनती देखें।",
+        "form_title": "जानकारी भरें",
+        "button": "फ़िदया निकालें",
+        "fields": [
+            field("days", "छूटे रोज़ों की संख्या", "6", minv="0", step="1"),
+            field("done", "अब तक रखे गए रोज़े", "0", minv="0", step="1"),
+            field("cost", "प्रति रोज़ फ़िदया (₹)", "150", minv="0", hint="एक ज़रूरतमंद को एक वक़्त का भोजन जितने में पड़े।"),
+        ],
+        "results": [result("remain", "बाकी रोज़े"), result("fidya", "कुल फ़िदया"), result("perday", "प्रति रोज़"), result("months", "लगभग महीने (30 रोज़ पर)")],
+        "formula_short": "बाकी रोज़े = छूटे रोज़ − अब तक रखे रोज़े; कुल फ़िदया = बाकी रोज़े × प्रति रोज़ खर्च।",
+        "formula_heading": "गणना",
+        "formula_html": "फ़िदया = (छूटे रोज़ − रखे गए रोज़) × प्रति रोज़ खर्च",
+        "formula_note": "फ़िदया हर छूटे रोज़ के बदले एक ज़रूरतमंद को भोजन देने के बराबर है। यह क़ज़ा (बाद में रोज़ा रखना) का विकल्प नहीं, बल्कि उन लोगों के लिए है जो स्थायी कारण से रोज़ा नहीं रख सकते — अपने मामले में विद्वान से पूछें।",
+        "example_heading": "उदाहरण",
+        "example": "6 रोज़ छूटे, 2 रोज़ बाद में रख लिए और प्रति रोज़ ₹150: बाकी 4 रोज़, कुल फ़िदया ₹600।",
+        "limits_heading": "सीमाएँ",
+        "limits": "प्रति रोज़ राशि इलाके और साल के हिसाब से बदलती है, इसलिए यहाँ कोई तय दर नहीं दी गई — आप अपने स्थानीय अनुमान से भरें। जान-बूझकर रोज़ा तोड़ने पर कफ़्फ़ारा का अलग नियम है, जो इस गणना में शामिल नहीं।",
+        "notes": [
+            "बीमारी या सफ़र की वजह से छूटे रोज़ बाद में रखे जाते हैं।",
+            "स्थायी कारण होने पर फ़िदया दिया जाता है।",
+            "गर्भवती या दूध पिलाने वाली महिलाओं के नियम अलग होते हैं — विद्वान से पूछें।",
+        ],
+        "faq": [
+            ("फ़िदया और कफ़्फ़ारा में क्या अंतर है?",
+             "फ़िदया हर छूटे रोज़ के बदले एक ज़रूरतमंद को भोजन है, जबकि कफ़्फ़ारा जान-बूझकर रोज़ा तोड़ने पर लगने वाली अलग भरपाई है, जिसका नियम कठोर है।"),
+            ("क्या फ़िदया रोज़े का विकल्प है?",
+             "नहीं। जो व्यक्ति बाद में रोज़े रख सकता है, उसके लिए क़ज़ा ज़रूरी है; फ़िदया उनके लिए है जो स्थायी रूप से रोज़ा नहीं रख सकते।"),
+            ("प्रति रोज़ कितनी राशि दें?",
+             "यह आपके इलाके में एक व्यक्ति के एक वक़्त के भोजन के खर्च पर निर्भर है। स्थानीय मस्जिद या भरोसेमंद संस्था का अनुमान लें।"),
+            ("क्या फ़िदया एक साथ देना ज़रूरी है?",
+             "रमज़ान खत्म होने पर ईद की नमाज़ से पहले देना बेहतर माना जाता है, पर देर से देना भी स्वीकार्य माना गया है — अपने मामले में मार्गदर्शन लें।"),
+        ],
+        "script": """const fmt=(v)=>new Intl.NumberFormat('hi-IN',{maximumFractionDigits:0}).format(Math.round(v));
+const calculate=()=>{const err=document.getElementById('error');
+ const d=Math.floor(Number(document.getElementById('days').value));
+ const done=Math.floor(Number(document.getElementById('done').value));
+ const c=Number(document.getElementById('cost').value);
+ err.textContent='';
+ if(!Number.isFinite(d)||d<0){err.textContent='छूटे रोज़ों की संख्या 0 या उससे अधिक भरें।';return;}
+ if(!Number.isFinite(done)||done<0){err.textContent='रखे गए रोज़े 0 या उससे अधिक भरें।';return;}
+ if(done>d){err.textContent='रखे गए रोज़े छूटे रोज़ों से अधिक नहीं हो सकते।';return;}
+ if(!Number.isFinite(c)||c<0){err.textContent='प्रति रोज़ राशि 0 या उससे अधिक भरें।';return;}
+ const remain=d-done;
+ document.getElementById('remain').textContent=fmt(remain);
+ document.getElementById('fidya').textContent='₹'+fmt(remain*c);
+ document.getElementById('perday').textContent='₹'+fmt(c);
+ document.getElementById('months').textContent=fmt(remain/30);
+ document.getElementById('explain').textContent=remain===0?'कोई रोज़ा बाकी नहीं — फ़िदया शून्य है।':'बाकी '+remain+' रोज़ों के लिए कुल ₹'+fmt(remain*c)+' फ़िदया बनता है।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('days').value='6';document.getElementById('done').value='0';document.getElementById('cost').value='150';calculate();});
+['days','done','cost'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+calculate();""",
+    },
 ]
 
 
