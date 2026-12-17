@@ -47,7 +47,7 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl],links[4]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
   for(const category of ["Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
@@ -57,7 +57,7 @@ test('primary navigation follows category order and exposes the international hu
   const moreCategoryEnd=shell.indexOf("],moreLinks=",moreCategoryStart);
   const moreCategoryMarkup=shell.slice(moreCategoryStart,moreCategoryEnd);
   assert.ok(!moreCategoryMarkup.includes("Economics") && !moreCategoryMarkup.includes("Insurance"), "Economics and Insurance must not remain in More.");
-  assert.ok(shell.includes('moreLinks=[...productLinks,...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the remaining subject categories.');
+  assert.ok(shell.includes('moreLinks=[...productLinks,...moreCategoryLinks,links[5]'), 'Existing More menu links must remain after the remaining subject categories.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
   assert.match(shell,/moreLinks\.map\(navLink\)/);
