@@ -86,7 +86,7 @@ test('Hindi Bigha and Stamp Duty calculator routes have localized documents', ()
 
 test('German locale is available in the global selector and routing', () => {
   assert.match(shell, /de:'Deutsch'/);
-  assert.match(shell, /de:'\/de\/index.html'/);
+  assert.match(shell, /de:'\/de\/'/);
   assert.match(shell, /de:'Zum Hauptinhalt springen'/);
   assert.match(shell, /(de|es|fr|pt|ar|id|bn|ta|ja|ru)/);
 });
@@ -172,48 +172,61 @@ test('language selector lists 50 high-reach languages and only enables configure
 test('Marathi homepage is configured with a self-canonical route and reciprocal home hreflang', () => {
   const page = fs.readFileSync(path.join(__dirname, '..', 'mr', 'index.html'), 'utf8');
   assert.match(page, /<html lang="mr"/);
-  assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/mr\/index\.html"/);
-  assert.match(page, /hreflang="mr" href="https:\/\/friendlycalculator\.in\/mr\/index\.html"/);
+  assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/mr\/"/);
+  assert.match(page, /hreflang="mr" href="https:\/\/friendlycalculator\.in\/mr\/"/);
   assert.match(shell, /mr:{home:'मुख्यपृष्ठ'/);
   assert.match(shell, /mr:'\/mr\/index\.html'/);
 });
 
 
-test('homepage hreflang clusters stay reciprocal for every published language homepage', () => {
-  const catalogue = require('../config/language-catalogue.json');
-  const locales = catalogue.locales.map(locale => locale.code).filter(code => code !== 'en' && code !== 'uk');
-  for (const locale of locales) {
-    const file = path.join(__dirname, '..', locale, 'index.html');
-    if (!fs.existsSync(file)) continue;
-    const html = fs.readFileSync(file, 'utf8');
-    // Only pages that already publish a language cluster are held to reciprocity; the rest are
-    // still being staged and must not be reported as broken.
-    if (!/hreflang=/i.test(html)) continue;
-    assert.match(html, /hreflang="x-default"/, locale + '/index.html needs an x-default alternate');
+test('published homepage hreflang clusters are reciprocal and exclude noindex locale pages', () => {
+  const published = ['en','hi','es','ar','fr','bn','pt','id','mr','ta','ml'];
+  const expectedCodes = [...published, 'x-default'].sort();
+  const origin = 'https://friendlycalculator.in';
+  const canonicalFor = locale => origin + (locale === 'en' ? '/' : '/' + locale + '/');
+  const readHome = locale => fs.readFileSync(path.join(__dirname, '..', locale === 'en' ? 'index.html' : locale + '/index.html'), 'utf8');
+  const getTags = html => [...html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/gi)].map(match => ({
+    lang: match[0].match(/hreflang="([^"]+)"/i)?.[1],
+    href: match[0].match(/href="([^"]+)"/i)?.[1]
+  })).filter(tag => tag.lang);
+  for (const locale of published) {
+    const html = readHome(locale);
+    assert.match(html, /name="robots" content="index,follow/i, locale + ' homepage must be indexable');
+    const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/i)?.[0] || '';
+    assert.equal(canonicalTag.match(/href="([^"]+)"/i)?.[1], canonicalFor(locale));
+    const tags = getTags(html);
+    assert.deepEqual(tags.map(tag => tag.lang).sort(), expectedCodes, locale + ' must publish the same complete hreflang cluster');
+    for (const tag of tags) {
+      const targetLocale = tag.lang === 'x-default' ? 'en' : tag.lang;
+      assert.equal(tag.href, canonicalFor(targetLocale), locale + ' alternate ' + tag.lang + ' must target its canonical URL');
+    }
+    for (const targetLocale of published) {
+      const targetTags = getTags(readHome(targetLocale));
+      assert.ok(targetTags.some(tag => tag.lang === locale && tag.href === canonicalFor(locale)),
+        targetLocale + ' must reciprocate ' + locale);
+    }
   }
-  const index = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(index, /hreflang="en"/);
-  assert.match(index, /hreflang="x-default"/);
-  for (const alternate of index.matchAll(/hreflang="[a-zA-Z-]+"\s+href="([^"]+)"/g)) {
-    const target = alternate[1].replace('https://friendlycalculator.in/', '');
-    assert.ok(fs.existsSync(path.join(__dirname, '..', target)), 'Homepage alternate points at a missing page: ' + alternate[1]);
+  const staged = ['zh','ur','ru','de','ja','vi','te','tr','ko','it','gu','kn','nl','pa'];
+  for (const locale of staged) {
+    const html = readHome(locale);
+    assert.match(html, /name="robots" content="noindex,follow/i, locale + ' remains staged until localization QA');
+    assert.doesNotMatch(html, /hreflang=/i, locale + ' noindex homepage must not claim an indexable language cluster');
+    const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/i)?.[0] || '';
+    assert.equal(canonicalTag.match(/href="([^"]+)"/i)?.[1], canonicalFor(locale));
   }
-  const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
-  assert.match(ukHub, /<html lang="en-GB">/);
-  for (const alternate of ukHub.matchAll(/rel="alternate"\s+hreflang="[a-zA-Z-]+"\s+href="([^"]+)"/g)) {
-    assert.ok(alternate[1].startsWith('https://friendlycalculator.in/'), 'UK hub alternate must stay on the main domain: ' + alternate[1]);
-  }
+  assert.match(readHome('hi'), /href="\/"[^>]*>English version/);
+  assert.match(readHome('ar'), /href="\/"[^>]*>English/);
+  assert.match(readHome('uk'), /<html lang="en-GB">/);
 });
 
 
-
-test('Vietnamese and Telugu homepages declare localized, canonical, indexable documents', () => {
+test('Vietnamese and Telugu homepages retain localized content while staged from hreflang', () => {
   for (const [locale, phrases] of Object.entries({vi:['Máy tính trực tuyến miễn phí','Phạm vi ngôn ngữ'],te:['ఉచిత ఆన్‌లైన్ కాలిక్యులేటర్లు','భాషా పరిధి']})) {
     const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
-    assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
-    assert.match(html, new RegExp('hreflang="' + locale + '"'));
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/"'));
+    assert.doesNotMatch(html, /hreflang=/i, locale + ' is staged and must not publish hreflang');
+    assert.match(html, /name="robots" content="noindex,follow/);
     for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized homepage phrase: ' + phrase);
     assert.match(html, /assets\/site-shell\.js/);
   }
@@ -227,11 +240,11 @@ test('language directory reflects the 50-language catalogue without claiming 33 
   assert.equal((page.match(/class="status-live"/g) || []).length, 49);
   assert.equal((page.match(/class="status-configured"/g) || []).length, 1);
   assert.equal((page.match(/class="status-soon"/g) || []).length, 0);
-  assert.equal(page.split('href="/mr/index.html"').length - 1, 1, 'Marathi edition link must appear once only');
-  assert.equal(page.split('href="/vi/index.html"').length - 1, 1, 'Vietnamese edition link must appear once only');
-  assert.equal(page.split('href="/te/index.html"').length - 1, 1, 'Telugu edition link must appear once only');
-  assert.equal(page.split('href="/gu/index.html"').length - 1, 1, 'Gujarati edition link must appear once only');
-  assert.equal(page.split('href="/kn/index.html"').length - 1, 1, 'Kannada edition link must appear once only');
+  assert.equal(page.split('href="/mr/"').length - 1, 1, 'Marathi edition link must appear once only');
+  assert.equal(page.split('href="/vi/"').length - 1, 1, 'Vietnamese edition link must appear once only');
+  assert.equal(page.split('href="/te/"').length - 1, 1, 'Telugu edition link must appear once only');
+  assert.equal(page.split('href="/gu/"').length - 1, 1, 'Gujarati edition link must appear once only');
+  assert.equal(page.split('href="/kn/"').length - 1, 1, 'Kannada edition link must appear once only');
   assert.match(page, /English-GB UK market hub/);
   assert.doesNotMatch(page, /href="\/uk\/index\.html"/);
 });
@@ -239,7 +252,7 @@ test('language directory reflects the 50-language catalogue without claiming 33 
 
 test('Gujarati and Kannada locale routes are enabled in the shared shell',()=>{
  assert.match(shell,/gu:'ગુજરાતી'/);assert.match(shell,/kn:'ಕನ್ನಡ'/);
- assert.match(shell,/gu:1,kn:1/);assert.match(shell,/gu:'\/gu\/index.html',kn:'\/kn\/index.html'/);
+ assert.match(shell,/gu:1,kn:1/);assert.match(shell,/gu:'\/gu\/',kn:'\/kn\/'/);
  assert.match(shell,/gu:'મુખ્ય સામગ્રી પર જાઓ'/);assert.match(shell,/kn:'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ'/);
 });
 
@@ -319,9 +332,10 @@ test('five configured language editions retain localized homepages and working b
     const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'basic-calculator.html'), 'utf8');
     assert.match(home, new RegExp('<html lang="' + locale + '"'));
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.match(home, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(home, /hreflang=/i);
     assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
-    assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
+    assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/"'));
     assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
     for (const phrase of phrases) {
       assert.ok(home.includes(phrase) || calculator.includes(phrase), 'Missing localized phrase for ' + locale + ': ' + phrase);
@@ -333,7 +347,7 @@ test('five configured language editions retain localized homepages and working b
       assert.match(calculator, /dir="rtl"/);
     }
   }
-  assert.ok(['zh','ur','tr','it','ko'].every(locale => shell.includes(locale + ":'/" + locale + "/index.html'")), 'Missing staged locale home route');
+  assert.ok(['zh','ur','tr','it','ko'].every(locale => shell.includes(locale + ":'/" + locale + "/'")), 'Missing staged locale home route');
   assert.match(shell, /ur\|fa\|ps\|he\|sd/);
   const footerBlock = shell.slice(shell.indexOf('const footerLabels={'), shell.indexOf('const footerPaths='));
   for (const locale of ['zh','ur','tr','it','ko']) {
