@@ -82,6 +82,12 @@ def page_main(cfg: dict) -> str:
     fields = "".join(cfg["fields"])
     results = "".join(cfg["results"])
     notes = "".join(f"<li>{n}</li>" for n in cfg.get("notes", []))
+    extra = cfg.get("extra", [])
+    extra_html = (
+        "<section class=\"panel\"><h2>" + cfg.get("extra_heading", "आगे की बातें") + "</h2>"
+        + "".join(f"<p>{par}</p>" for par in extra) + "</section>"
+        if extra else ""
+    )
     notes_html = (
         f'<section class="panel"><h2>ध्यान रखने योग्य बातें</h2><ul>{notes}</ul></section>'
         if notes else ""
@@ -99,6 +105,7 @@ def page_main(cfg: dict) -> str:
 </div><p class="muted" id="explain"></p></section>
 <section class="panel"><h2>{cfg['formula_heading']}</h2><div class="formula"><strong>{cfg['formula_html']}</strong><p>{cfg['formula_note']}</p></div>
 <h2>{cfg['example_heading']}</h2><p>{cfg['example']}</p></section>
+{extra_html}
 {notes_html}
 <section class="panel"><h2>{cfg['limits_heading']}</h2><p>{cfg['limits']}</p><p><a href="{SITE}/hi/index.html">हिंदी होमपेज</a> · <a href="{SITE}/calculators/{cfg['slug']}.html">इस कैलकुलेटर का अंग्रेज़ी संस्करण</a></p></section>
 <section class="panel faq"><h2>अक्सर पूछे जाने वाले सवाल</h2>{faq_block(cfg['faq'])}</section>
@@ -899,6 +906,389 @@ const calculate=()=>{const err=document.getElementById('error');
 document.getElementById('calculate').addEventListener('click',calculate);
 document.getElementById('reset').addEventListener('click',()=>{document.getElementById('days').value='6';document.getElementById('done').value='0';document.getElementById('cost').value='150';calculate();});
 ['days','done','cost'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+calculate();""",
+    },
+    {
+        "slug": "ash-wednesday-date-calculator",
+        "title": "ऐश वेडनसडे तिथि कैलकुलेटर (Ash Wednesday) | Friendly Calculator",
+        "desc": "किसी भी वर्ष की ऐश वेडनसडे तिथि निकालें। ईस्टर से 46 दिन पहले पड़ने वाला यह दिन लेंट के शुरू होने का संकेत है।",
+        "tweet": "किसी भी साल की ऐश वेडनसडे तिथि तुरंत निकालें।",
+        "eyebrow": "चर्च कैलेंडर · हिंदी",
+        "h1": "ऐश वेडनसडे तिथि कैलकुलेटर",
+        "lede": "वर्ष भरें और ऐश वेडनसडे, ईस्टर व गुड फ्राइडे की तिथियाँ एक साथ देखें।",
+        "form_title": "वर्ष चुनें",
+        "button": "तिथि निकालें",
+        "fields": [
+            field("year", "वर्ष", "2027", minv="1583", step="1", hint="ग्रेगोरियन कैलेंडर, 1583 से 4099 तक।"),
+        ],
+        "results": [result("ash", "ऐश वेडनसडे"), result("easter", "ईस्टर"), result("goodfri", "गुड फ्राइडे"),
+                    result("lent", "लेंट के दिन"), result("days", "आज से कितने दिन बाकी")],
+        "formula_short": "ऐश वेडनसडे = ईस्टर − 46 दिन।",
+        "formula_heading": "गणना का नियम",
+        "formula_html": "ऐश वेडनसडे = ईस्टर संडे − 46 दिन",
+        "formula_note": "लेंट 40 दिन का माना जाता है, पर रविवार उसमें नहीं गिने जाते — इसलिए ईस्टर से 46 दिन पहले बुधवार पड़ता है, जो कुल 40 उपवास दिवस बनाता है।",
+        "example_heading": "उदाहरण",
+        "example": "2027 में ईस्टर 28 मार्च है, इसलिए ऐश वेडनसडे 10 फरवरी 2027 (बुधवार) पड़ेगा और गुड फ्राइडे 26 मार्च 2027।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह ग्रेगोरियन (पश्चिमी) गणना है। ऑर्थोडॉक्स परंपरा में ईस्टर की तिथि अलग हो सकती है, इसलिए उस समुदाय के कैलेंडर से मिलाएँ।",
+        "extra": [
+            "ऐश वेडनसडे से लेकर होली सैटरडे तक का समय लेंट कहलाता है। इस दौरान कई समुदायों में मांस छोड़ना, उपवास रखना और प्रार्थना बढ़ाना प्रचलित है, पर नियम हर चर्च में एक जैसे नहीं होते।",
+            "यदि आपको किसी खास साल की तारीख चाहिए — जैसे किसी कार्यक्रम योजना के लिए — वर्ष बदलकर तुरंत देख सकते हैं। तिथि हर साल बदलती है क्योंकि वह ईस्टर पर निर्भर है, जो चाँद के चक्र से तय होता है।",
+        ],
+        "notes": [
+            "ऐश वेडनसडे हमेशा बुधवार को पड़ता है।",
+            "ईस्टर चाँद-आधारित गणना से तय होता है, इसलिए तिथि हर साल बदलती है।",
+            "तिथि स्थानीय समय क्षेत्र से प्रभावित नहीं होती।",
+        ],
+        "faq": [
+            ("ऐश वेडनसडे क्या है?",
+             "लेंट का पहला दिन, जिसमें पश्चाताप के संकेत के रूप में राख लगाई जाती है। यह ईस्टर से 46 दिन पहले पड़ता है।"),
+            ("लेंट 40 दिन का है तो 46 क्यों?",
+             "क्योंकि रविवार को शोक का दिन नहीं माना जाता — वे लेंट के उपवास में नहीं गिने जाते, इसलिए कुल अवधि 46 दिन होती है।"),
+            ("क्या तिथि हर साल एक जैसी रहती है?",
+             "नहीं। ईस्टर की तिथि बदलती है, इसलिए ऐश वेडनसडे 4 फरवरी से 10 मार्च के बीच कभी भी पड़ सकता है।"),
+            ("क्या ऑर्थोडॉक्स तिथि अलग होती है?",
+             "हाँ, कई बार अलग होती है, क्योंकि वहाँ ईस्टर जूलियन गणना से तय होता है। अपने चर्च कैलेंडर से पुष्टि करें।"),
+        ],
+        "script": """const easter=(y)=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,day));};
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const hi=(d)=>d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dow=(d)=>d.toLocaleDateString('hi-IN',{weekday:'long',timeZone:'UTC'});
+const calculate=()=>{const err=document.getElementById('error');
+ const y=Math.floor(Number(document.getElementById('year').value));
+ err.textContent='';
+ if(!Number.isFinite(y)||y<1583||y>4099){err.textContent='वर्ष 1583 से 4099 के बीच भरें।';return;}
+ const e=easter(y),ash=add(e,-46),gf=add(e,-2);
+ const today=new Date();const t0=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const diff=Math.round((ash.getTime()-t0)/86400000);
+ document.getElementById('ash').textContent=hi(ash)+' ('+dow(ash)+')';
+ document.getElementById('easter').textContent=hi(e)+' ('+dow(e)+')';
+ document.getElementById('goodfri').textContent=hi(gf)+' ('+dow(gf)+')';
+ document.getElementById('lent').textContent='46 दिन';
+ document.getElementById('days').textContent=diff>=0?diff+' दिन बाद':Math.abs(diff)+' दिन पहले';
+ document.getElementById('explain').textContent='लेंट '+hi(ash)+' से शुरू होकर '+hi(add(e,-1))+' तक चलता है, और ईस्टर '+hi(e)+' को मनाया जाता है।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('year').value='2027';calculate();});
+document.getElementById('year').addEventListener('input',calculate);
+calculate();""",
+    },
+    {
+        "slug": "good-friday-date-calculator",
+        "title": "गुड फ्राइडे तिथि कैलकुलेटर (Good Friday) | Friendly Calculator",
+        "desc": "किसी भी वर्ष की गुड फ्राइडे तिथि निकालें — ईस्टर से दो दिन पहले पड़ने वाला शुक्रवार, साथ में पूरा होली वीक।",
+        "tweet": "किसी भी साल का गुड फ्राइडे और पूरा होली वीक देखें।",
+        "eyebrow": "चर्च कैलेंडर · हिंदी",
+        "h1": "गुड फ्राइडे तिथि कैलकुलेटर",
+        "lede": "वर्ष भरें और गुड फ्राइडे, मॉन्डी थर्सडे, ईस्टर तथा होली सैटरडे की तिथियाँ देखें।",
+        "form_title": "वर्ष चुनें",
+        "button": "तिथि निकालें",
+        "fields": [
+            field("year", "वर्ष", "2027", minv="1583", step="1"),
+        ],
+        "results": [result("gf", "गुड फ्राइडे"), result("maundy", "मॉन्डी थर्सडे"), result("holy", "होली सैटरडे"),
+                    result("easter", "ईस्टर"), result("days", "आज से कितने दिन बाकी")],
+        "formula_short": "गुड फ्राइडे = ईस्टर − 2 दिन; मॉन्डी थर्सडे = ईस्टर − 3; होली सैटरडे = ईस्टर − 1।",
+        "formula_heading": "गणना का नियम",
+        "formula_html": "गुड फ्राइडे = ईस्टर संडे − 2 दिन",
+        "formula_note": "होली वीक ईस्टर से ठीक पहले का सप्ताह है। इन तिथियों को ईस्टर से दिन घटाकर निकाला जाता है, इसलिए सभी तिथियाँ हर साल ईस्टर के साथ खिसकती हैं।",
+        "example_heading": "उदाहरण",
+        "example": "2027 में ईस्टर 28 मार्च है: मॉन्डी थर्सडे 25 मार्च, गुड फ्राइडे 26 मार्च और होली सैटरडे 27 मार्च 2027।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह पश्चिमी (ग्रेगोरियन) गणना है। ऑर्थोडॉक्स परंपरा में तिथि अक्सर एक या अधिक सप्ताह बाद पड़ती है। सार्वजनिक अवकाश की जानकारी के लिए अपने देश की सरकारी सूची देखें।",
+        "extra": [
+            "गुड फ्राइडे से पहले का पूरा सप्ताह होली वीक कहलाता है और उसकी शुरुआत पाम संडे से होती है। इसलिए केवल एक तारीख जानने से पूरे सप्ताह की योजना नहीं बनती — ऊपर दी गई सभी तिथियाँ एक साथ देखें।",
+            "कई देशों में इस दिन बैंक, स्कूल और दुकानें बंद रहती हैं, पर भारत में यह केंद्रीय अवकाश नहीं है। यात्रा या भुगतान की योजना बनाते समय अपने राज्य और बैंक की अवकाश सूची अलग से देख लें।",
+        ],
+        "notes": [
+            "गुड फ्राइडे हमेशा शुक्रवार को पड़ता है।",
+            "कुछ देशों में यह सार्वजनिक अवकाश है, कुछ में नहीं।",
+            "ईस्टर की तिथि 22 मार्च से 25 अप्रैल के बीच होती है।",
+        ],
+        "faq": [
+            ("गुड फ्राइडे क्यों मनाया जाता है?",
+             "ईसाई परंपरा में यह वह दिन है जब यीशु को सूली पर चढ़ाया गया था; यह शोक और उपवास का दिन माना जाता है।"),
+            ("तिथि हर साल क्यों बदलती है?",
+             "क्योंकि यह ईस्टर पर निर्भर है और ईस्टर चाँद के चक्र से तय होता है, न कि तय तारीख से।"),
+            ("क्या भारत में यह अवकाश है?",
+             "भारत में यह केंद्रीय सार्वजनिक अवकाश नहीं है, पर कुछ राज्यों और संस्थानों में अवकाश रहता है — अपने राज्य की सूची देखें।"),
+            ("होली वीक में कौन से दिन आते हैं?",
+             "पाम संडे से ईस्टर तक का सप्ताह, जिसमें मॉन्डी थर्सडे, गुड फ्राइडे और होली सैटरडे प्रमुख हैं।"),
+        ],
+        "script": """const easter=(y)=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,day));};
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const hi=(d)=>d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dow=(d)=>d.toLocaleDateString('hi-IN',{weekday:'long',timeZone:'UTC'});
+const calculate=()=>{const err=document.getElementById('error');
+ const y=Math.floor(Number(document.getElementById('year').value));
+ err.textContent='';
+ if(!Number.isFinite(y)||y<1583||y>4099){err.textContent='वर्ष 1583 से 4099 के बीच भरें।';return;}
+ const e=easter(y),gf=add(e,-2);
+ const today=new Date();const t0=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const diff=Math.round((gf.getTime()-t0)/86400000);
+ document.getElementById('gf').textContent=hi(gf)+' ('+dow(gf)+')';
+ document.getElementById('maundy').textContent=hi(add(e,-3));
+ document.getElementById('holy').textContent=hi(add(e,-1));
+ document.getElementById('easter').textContent=hi(e)+' ('+dow(e)+')';
+ document.getElementById('days').textContent=diff>=0?diff+' दिन बाद':Math.abs(diff)+' दिन पहले';
+ document.getElementById('explain').textContent='होली वीक '+hi(add(e,-7))+' (पाम संडे) से शुरू होकर गुड फ्राइडे '+hi(gf)+' तक चलता है।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('year').value='2027';calculate();});
+document.getElementById('year').addEventListener('input',calculate);
+calculate();""",
+    },
+    {
+        "slug": "pentecost-date-calculator",
+        "title": "पेंटेकोस्ट तिथि कैलकुलेटर (Pentecost) | Friendly Calculator",
+        "desc": "किसी भी वर्ष पेंटेकोस्ट की तिथि निकालें — ईस्टर के 49 दिन बाद पड़ने वाला रविवार, साथ में असेंशन डे।",
+        "tweet": "पेंटेकोस्ट और असेंशन डे की तिथि तुरंत निकालें।",
+        "eyebrow": "चर्च कैलेंडर · हिंदी",
+        "h1": "पेंटेकोस्ट तिथि कैलकुलेटर",
+        "lede": "वर्ष भरें और पेंटेकोस्ट, असेंशन डे तथा ईस्टर की तिथियाँ देखें।",
+        "form_title": "वर्ष चुनें",
+        "button": "तिथि निकालें",
+        "fields": [
+            field("year", "वर्ष", "2027", minv="1583", step="1"),
+        ],
+        "results": [result("pent", "पेंटेकोस्ट"), result("asc", "असेंशन डे"), result("easter", "ईस्टर"),
+                    result("season", "ईस्टर से अंतर (दिन)"), result("days", "आज से कितने दिन बाकी")],
+        "formula_short": "पेंटेकोस्ट = ईस्टर + 49 दिन; असेंशन डे = ईस्टर + 39 दिन।",
+        "formula_heading": "गणना का नियम",
+        "formula_html": "पेंटेकोस्ट = ईस्टर + 49 दिन (सात सप्ताह)",
+        "formula_note": "ईस्टर के बाद 50वाँ दिन पेंटेकोस्ट है, और 40वाँ दिन असेंशन डे। दोनों गिनती ईस्टर संडे से शुरू होती है, इसलिए ईस्टर के साथ ही तिथि बदलती है।",
+        "example_heading": "उदाहरण",
+        "example": "2027 में ईस्टर 28 मार्च है: असेंशन डे 6 मई और पेंटेकोस्ट 16 मई 2027 (रविवार)।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह पश्चिमी गणना है। ऑर्थोडॉक्स परंपरा में पेंटेकोस्ट की तिथि अलग हो सकती है। यह कैलकुलेटर केवल तिथि बताता है, धार्मिक निर्णय नहीं देता।",
+        "extra": [
+            "ईस्टर से पेंटेकोस्ट तक का पचास दिन का समय कई परंपराओं में ईस्टर सीज़न माना जाता है, और उसका अंतिम दिन पेंटेकोस्ट होता है। इस दौरान पढ़ने के लिए चुने गए पाठ भी अलग होते हैं।",
+            "अगर आपको ईस्टर के बाद की अन्य तिथियाँ भी चाहिए — असेंशन डे, ट्रिनिटी संडे या कॉर्पस क्रिस्टी — तो वे सब ईस्टर से दिन जोड़कर निकाली जाती हैं, इसलिए किसी भी साल के लिए एक ही तरीका काम करता है।",
+        ],
+        "notes": [
+            "पेंटेकोस्ट हमेशा रविवार को पड़ता है।",
+            "इसे 'व्हिट संडे' या 'फ़ीस्ट ऑफ़ वीक्स' भी कहा जाता है।",
+            "ईस्टर सीज़न पेंटेकोस्ट के साथ समाप्त माना जाता है।",
+        ],
+        "faq": [
+            ("पेंटेकोस्ट का क्या अर्थ है?",
+             "ईसाई परंपरा में यह वह दिन है जब पवित्र आत्मा शिष्यों पर उतरी; नाम ग्रीक शब्द 'पचासवाँ' से आया है।"),
+            ("असेंशन डे कब पड़ता है?",
+             "ईस्टर के 39 दिन बाद गुरुवार को, यानी पेंटेकोस्ट से दस दिन पहले।"),
+            ("तिथि हर साल क्यों बदलती है?",
+             "क्योंकि यह ईस्टर पर आधारित है और ईस्टर चाँद के चक्र से तय होता है।"),
+            ("क्या पेंटेकोस्ट सार्वजनिक अवकाश है?",
+             "कुछ देशों में हाँ, भारत में सामान्यतः नहीं। अपने राज्य या संस्था की अवकाश सूची देखें।"),
+        ],
+        "script": """const easter=(y)=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,day));};
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const hi=(d)=>d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dow=(d)=>d.toLocaleDateString('hi-IN',{weekday:'long',timeZone:'UTC'});
+const calculate=()=>{const err=document.getElementById('error');
+ const y=Math.floor(Number(document.getElementById('year').value));
+ err.textContent='';
+ if(!Number.isFinite(y)||y<1583||y>4099){err.textContent='वर्ष 1583 से 4099 के बीच भरें।';return;}
+ const e=easter(y),p=add(e,49),a=add(e,39);
+ const today=new Date();const t0=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const diff=Math.round((p.getTime()-t0)/86400000);
+ document.getElementById('pent').textContent=hi(p)+' ('+dow(p)+')';
+ document.getElementById('asc').textContent=hi(a)+' ('+dow(a)+')';
+ document.getElementById('easter').textContent=hi(e);
+ document.getElementById('season').textContent='49 दिन';
+ document.getElementById('days').textContent=diff>=0?diff+' दिन बाद':Math.abs(diff)+' दिन पहले';
+ document.getElementById('explain').textContent='ईस्टर '+hi(e)+' से गिनती करने पर पेंटेकोस्ट '+hi(p)+' पड़ता है, यानी ठीक सात सप्ताह बाद।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('year').value='2027';calculate();});
+document.getElementById('year').addEventListener('input',calculate);
+calculate();""",
+    },
+    {
+        "slug": "maundy-thursday-date-calculator",
+        "title": "मॉन्डी थर्सडे तिथि कैलकुलेटर (Maundy Thursday) | Friendly Calculator",
+        "desc": "किसी भी वर्ष मॉन्डी थर्सडे की तिथि निकालें — ईस्टर से तीन दिन पहले पड़ने वाला गुरुवार।",
+        "tweet": "मॉन्डी थर्सडे और होली वीक की तिथियाँ तुरंत देखें।",
+        "eyebrow": "चर्च कैलेंडर · हिंदी",
+        "h1": "मॉन्डी थर्सडे तिथि कैलकुलेटर",
+        "lede": "वर्ष भरें और मॉन्डी थर्सडे, गुड फ्राइडे व ईस्टर की तिथियाँ एक साथ देखें।",
+        "form_title": "वर्ष चुनें",
+        "button": "तिथि निकालें",
+        "fields": [
+            field("year", "वर्ष", "2027", minv="1583", step="1"),
+        ],
+        "results": [result("maundy", "मॉन्डी थर्सडे"), result("gf", "गुड फ्राइडे"), result("easter", "ईस्टर"),
+                    result("holyweek", "होली वीक शुरू"), result("days", "आज से कितने दिन बाकी")],
+        "formula_short": "मॉन्डी थर्सडे = ईस्टर − 3 दिन।",
+        "formula_heading": "गणना का नियम",
+        "formula_html": "मॉन्डी थर्सडे = ईस्टर संडे − 3 दिन",
+        "formula_note": "इस दिन को 'होली थर्सडे' भी कहा जाता है और यह होली वीक के अंतिम दिनों में आता है। तिथि ईस्टर से घटाकर निकाली जाती है, इसलिए हर साल बदलती है।",
+        "example_heading": "उदाहरण",
+        "example": "2027 में ईस्टर 28 मार्च है, इसलिए मॉन्डी थर्सडे 25 मार्च 2027 (गुरुवार) और गुड फ्राइडे 26 मार्च 2027।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह पश्चिमी गणना है; ऑर्थोडॉक्स परंपरा की तिथि अलग हो सकती है। कुछ देशों में यह दिन सार्वजनिक अवकाश होता है, कुछ में नहीं।",
+        "extra": [
+            "कुछ चर्चों में इस दिन शाम की विशेष सभा होती है, जिसमें अंतिम भोज का स्मरण किया जाता है। इसलिए तारीख जानने के बाद उसी शाम का समय अपने स्थानीय चर्च से पुष्टि कर लें।",
+            "यह तिथि ईस्टर से केवल तीन दिन पहले पड़ती है, इसलिए होली वीक की बाकी तिथियाँ भी उसी हिसाब से तय होती हैं — गुड फ्राइडे अगले दिन और होली सैटरडे उसके बाद।",
+        ],
+        "notes": [
+            "यह हमेशा गुरुवार को पड़ता है।",
+            "होली वीक पाम संडे से शुरू होता है, यानी ईस्टर से सात दिन पहले।",
+            "कुछ परंपराओं में इस दिन पैर धुलाई की रस्म होती है।",
+        ],
+        "faq": [
+            ("मॉन्डी थर्सडे क्या है?",
+             "ईसाई परंपरा में यह वह दिन माना जाता है जब यीशु ने अपने शिष्यों के साथ अंतिम भोज किया और उनके पैर धोए।"),
+            ("नाम 'मॉन्डी' कहाँ से आया?",
+             "पुरानी अंग्रेज़ी और लैटिन के 'मैंडेटम' से, जिसका अर्थ है आदेश — उस दिन दिए गए प्रेम के आदेश के संदर्भ में।"),
+            ("क्या यह अवकाश होता है?",
+             "भारत में सामान्यतः नहीं; कुछ देशों में यह सार्वजनिक अवकाश या आधा दिन रहता है।"),
+            ("गुड फ्राइडे से कितने दिन पहले?",
+             "ठीक एक दिन पहले — मॉन्डी थर्सडे के अगले दिन गुड फ्राइडे पड़ता है।"),
+        ],
+        "script": """const easter=(y)=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,day));};
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const hi=(d)=>d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const dow=(d)=>d.toLocaleDateString('hi-IN',{weekday:'long',timeZone:'UTC'});
+const calculate=()=>{const err=document.getElementById('error');
+ const y=Math.floor(Number(document.getElementById('year').value));
+ err.textContent='';
+ if(!Number.isFinite(y)||y<1583||y>4099){err.textContent='वर्ष 1583 से 4099 के बीच भरें।';return;}
+ const e=easter(y),m=add(e,-3);
+ const today=new Date();const t0=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const diff=Math.round((m.getTime()-t0)/86400000);
+ document.getElementById('maundy').textContent=hi(m)+' ('+dow(m)+')';
+ document.getElementById('gf').textContent=hi(add(e,-2));
+ document.getElementById('easter').textContent=hi(e);
+ document.getElementById('holyweek').textContent=hi(add(e,-7));
+ document.getElementById('days').textContent=diff>=0?diff+' दिन बाद':Math.abs(diff)+' दिन पहले';
+ document.getElementById('explain').textContent='होली वीक '+hi(add(e,-7))+' से शुरू होकर ईस्टर '+hi(e)+' पर समाप्त होता है।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('year').value='2027';calculate();});
+document.getElementById('year').addEventListener('input',calculate);
+calculate();""",
+    },
+    {
+        "slug": "advent-date-calculator",
+        "title": "एडवेंट तिथि कैलकुलेटर (Advent) | Friendly Calculator",
+        "desc": "किसी भी वर्ष एडवेंट का पहला और चौथा रविवार निकालें — क्रिसमस से पहले के चार रविवार।",
+        "tweet": "एडवेंट के चारों रविवार की तिथि तुरंत देखें।",
+        "eyebrow": "चर्च कैलेंडर · हिंदी",
+        "h1": "एडवेंट तिथि कैलकुलेटर",
+        "lede": "वर्ष भरें और एडवेंट के चारों रविवार, क्रिसमस और क्राइस्ट द किंग की तिथि देखें।",
+        "form_title": "वर्ष चुनें",
+        "button": "तिथियाँ निकालें",
+        "fields": [
+            field("year", "वर्ष", "2026", minv="1583", step="1"),
+        ],
+        "results": [result("a1", "एडवेंट 1"), result("a2", "एडवेंट 2"), result("a3", "एडवेंट 3"),
+                    result("a4", "एडवेंट 4"), result("xmas", "क्रिसमस"), result("king", "क्राइस्ट द किंग")],
+        "formula_short": "एडवेंट 4 = क्रिसमस से ठीक पहले वाला रविवार; एडवेंट 1 = उससे 21 दिन पहले।",
+        "formula_heading": "गणना का नियम",
+        "formula_html": "एडवेंट 4 = 25 दिसंबर से पहले का रविवार &nbsp;·&nbsp; एडवेंट 1 = एडवेंट 4 − 21 दिन",
+        "formula_note": "एडवेंट में क्रिसमस से पहले के चार रविवार आते हैं, इसलिए पहला रविवार 27 नवंबर से 3 दिसंबर के बीच पड़ता है। चौथा रविवार 18 से 24 दिसंबर के बीच होता है।",
+        "example_heading": "उदाहरण",
+        "example": "2026 में क्रिसमस शुक्रवार को है: एडवेंट 1 = 29 नवंबर, एडवेंट 2 = 6 दिसंबर, एडवेंट 3 = 13 दिसंबर, एडवेंट 4 = 20 दिसंबर 2026, और क्राइस्ट द किंग 22 नवंबर 2026।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह पश्चिमी ग्रेगोरियन कैलेंडर की गणना है। पूर्वी परंपराओं में एडवेंट की अवधि और प्रारंभ अलग हो सकता है, इसलिए अपने चर्च का कैलेंडर देखें।",
+        "extra": [
+            "चौथा रविवार क्रिसमस से पहले का अंतिम रविवार होता है, इसलिए वह 18 से 24 दिसंबर के बीच कभी भी पड़ सकता है। जिस साल 24 दिसंबर रविवार हो, उस साल चौथा रविवार 24 दिसंबर ही होता है।",
+            "एडवेंट की अवधि 22 से 28 दिन के बीच बदलती है, इसलिए चारों रविवार की तिथियाँ एक साथ देखना ज़रूरी है — केवल पहला रविवार जानने से बाकी तीन तय नहीं होते।",
+        ],
+        "notes": [
+            "एडवेंट हमेशा रविवार से शुरू होता है।",
+            "यह चार रविवार का होता है, इसलिए 22 से 28 दिन लंबा।",
+            "क्राइस्ट द किंग एडवेंट 1 से ठीक एक सप्ताह पहले पड़ता है।",
+        ],
+        "faq": [
+            ("एडवेंट क्या है?",
+             "क्रिसमस की तैयारी का समय, जिसमें क्रिसमस से पहले के चार रविवार आते हैं। यह ईसाई वर्ष का पहला मौसम माना जाता है।"),
+            ("क्या एडवेंट हमेशा चार रविवार का होता है?",
+             "पश्चिमी परंपरा में हाँ — चौथा रविवार क्रिसमस से पहले का अंतिम रविवार होता है, भले ही वह 24 दिसंबर ही क्यों न हो।"),
+            ("एडवेंट के रंग क्या हैं?",
+             "अधिकांश परंपराओं में बैंगनी या नीला; तीसरे रविवार (गॉडेट) में गुलाबी रंग का उपयोग भी होता है।"),
+            ("क्या एडवेंट अवकाश है?",
+             "यह अवकाश नहीं, मौसम है। क्रिसमस ही सार्वजनिक अवकाश होता है, और वह भी हर देश में नहीं।"),
+        ],
+        "script": """const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const hi=(d)=>d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const sundayBefore=(d)=>{const dow=d.getUTCDay();const back=(dow===0)?7:dow;return add(d,-back);};
+const calculate=()=>{const err=document.getElementById('error');
+ const y=Math.floor(Number(document.getElementById('year').value));
+ err.textContent='';
+ if(!Number.isFinite(y)||y<1583||y>4099){err.textContent='वर्ष 1583 से 4099 के बीच भरें।';return;}
+ const xmas=new Date(Date.UTC(y,11,25));
+ const a4=sundayBefore(xmas),a1=add(a4,-21);
+ document.getElementById('a1').textContent=hi(a1);
+ document.getElementById('a2').textContent=hi(add(a1,7));
+ document.getElementById('a3').textContent=hi(add(a1,14));
+ document.getElementById('a4').textContent=hi(a4);
+ document.getElementById('xmas').textContent=hi(xmas)+' ('+xmas.toLocaleDateString('hi-IN',{weekday:'long',timeZone:'UTC'})+')';
+ document.getElementById('king').textContent=hi(add(a1,-7));
+ document.getElementById('explain').textContent='एडवेंट '+hi(a1)+' से शुरू होकर क्रिसमस '+hi(xmas)+' पर समाप्त होता है — कुल '+((xmas-a1)/86400000)+' दिन।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('year').value='2026';calculate();});
+document.getElementById('year').addEventListener('input',calculate);
+calculate();""",
+    },
+    {
+        "slug": "christ-the-king-sunday-calculator",
+        "title": "क्राइस्ट द किंग संडे कैलकुलेटर | Christ the King | Friendly Calculator",
+        "desc": "किसी भी वर्ष क्राइस्ट द किंग संडे की तिथि निकालें — एडवेंट से ठीक पहले वाला रविवार।",
+        "tweet": "क्राइस्ट द किंग संडे और एडवेंट की तिथि तुरंत देखें।",
+        "eyebrow": "चर्च कैलेंडर · हिंदी",
+        "h1": "क्राइस्ट द किंग संडे कैलकुलेटर",
+        "lede": "वर्ष भरें और क्राइस्ट द किंग संडे, एडवेंट 1 तथा क्रिसमस की तिथियाँ देखें।",
+        "form_title": "वर्ष चुनें",
+        "button": "तिथि निकालें",
+        "fields": [
+            field("year", "वर्ष", "2026", minv="1583", step="1"),
+        ],
+        "results": [result("king", "क्राइस्ट द किंग"), result("advent", "एडवेंट 1"), result("xmas", "क्रिसमस"),
+                    result("until", "एडवेंट से कितने दिन पहले"), result("days", "आज से कितने दिन बाकी")],
+        "formula_short": "क्राइस्ट द किंग = एडवेंट 1 − 7 दिन; एडवेंट 1 = क्रिसमस से पहले के चौथे रविवार से 21 दिन पहले।",
+        "formula_heading": "गणना का नियम",
+        "formula_html": "क्राइस्ट द किंग = एडवेंट का पहला रविवार − 7 दिन",
+        "formula_note": "यह ईसाई वर्ष का अंतिम रविवार है और एडवेंट से ठीक एक सप्ताह पहले पड़ता है, इसलिए इसकी तिथि 20 से 26 नवंबर के बीच आती है।",
+        "example_heading": "उदाहरण",
+        "example": "2026 में एडवेंट 1 = 29 नवंबर है, इसलिए क्राइस्ट द किंग संडे 22 नवंबर 2026 पड़ेगा — एडवेंट से ठीक सात दिन पहले।",
+        "limits_heading": "सीमाएँ",
+        "limits": "यह पश्चिमी ग्रेगोरियन कैलेंडर के अनुसार है। कुछ देशों में यह दिन सार्वजनिक अवकाश है, भारत में सामान्यतः नहीं।",
+        "extra": [
+            "यह तिथि 20 से 26 नवंबर के बीच कभी भी पड़ सकती है, इसलिए हर साल उसे अलग से देखना पड़ता है। क्रिसमस के सप्ताह का दिन बदलने पर यह तारीख भी उसी हिसाब से खिसकती है।",
+            "चर्च कैलेंडर में इसके बाद एडवेंट शुरू होता है और ईसाई वर्ष समाप्त हो जाता है। इसलिए वार्षिक योजना बनाते समय इस दिन को साल का अंतिम रविवार मानकर चलें।",
+        ],
+        "notes": [
+            "यह हमेशा रविवार को पड़ता है।",
+            "इसे 'सोलेम्निटी ऑफ़ क्राइस्ट द किंग' भी कहा जाता है।",
+            "यह ईसाई वर्ष का अंतिम रविवार माना जाता है।",
+        ],
+        "faq": [
+            ("क्राइस्ट द किंग संडे क्या है?",
+             "ईसाई कैलेंडर का अंतिम रविवार, जो यीशु के राजत्व को समर्पित है और एडवेंट से एक सप्ताह पहले मनाया जाता है।"),
+            ("यह तिथि क्यों बदलती है?",
+             "क्योंकि यह एडवेंट पर निर्भर है, और एडवेंट क्रिसमस के सप्ताह के दिन पर निर्भर करता है।"),
+            ("क्या यह अवकाश होता है?",
+             "कुछ देशों में हाँ, भारत में सामान्यतः नहीं।"),
+            ("एडवेंट से कितने दिन पहले?",
+             "ठीक सात दिन पहले, यानी एक सप्ताह पहले के रविवार को।"),
+        ],
+        "script": """const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x;};
+const hi=(d)=>d.toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const sundayBefore=(d)=>{const dow=d.getUTCDay();const back=(dow===0)?7:dow;return add(d,-back);};
+const calculate=()=>{const err=document.getElementById('error');
+ const y=Math.floor(Number(document.getElementById('year').value));
+ err.textContent='';
+ if(!Number.isFinite(y)||y<1583||y>4099){err.textContent='वर्ष 1583 से 4099 के बीच भरें।';return;}
+ const xmas=new Date(Date.UTC(y,11,25));
+ const a1=add(sundayBefore(xmas),-21),king=add(a1,-7);
+ const today=new Date();const t0=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const diff=Math.round((king.getTime()-t0)/86400000);
+ document.getElementById('king').textContent=hi(king)+' ('+king.toLocaleDateString('hi-IN',{weekday:'long',timeZone:'UTC'})+')';
+ document.getElementById('advent').textContent=hi(a1);
+ document.getElementById('xmas').textContent=hi(xmas);
+ document.getElementById('until').textContent='7 दिन';
+ document.getElementById('days').textContent=diff>=0?diff+' दिन बाद':Math.abs(diff)+' दिन पहले';
+ document.getElementById('explain').textContent='क्राइस्ट द किंग '+hi(king)+' को है, और उसके अगले रविवार '+hi(a1)+' से एडवेंट शुरू होता है।';};
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('year').value='2026';calculate();});
+document.getElementById('year').addEventListener('input',calculate);
 calculate();""",
     },
 ]
