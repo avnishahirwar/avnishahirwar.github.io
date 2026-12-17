@@ -2329,12 +2329,12 @@ test('legacy All Pages footer links are excluded while Sitemap remains', () => {
 
 test('Open Assistant stays lazy-loaded as a live on-page action outside Settings', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /document\.body\.appendChild\(launcher\)/);
-  assert.match(shell, /document\.querySelector\('#fc-ai-launch'\)\?\.click\(\)/);
-  assert.match(shell, /const assistantLauncher=document\.getElementById\('fc-ai-lazy-launch'\)/);
-  assert.doesNotMatch(shell, /quickActions\.appendChild\(assistantLauncher\)/);
+  assert.ok(shell.includes('document.body.appendChild(launcher)'));
+  assert.ok(shell.includes('document.querySelector("#fc-ai-launch")?.click()'));
+  assert.ok(shell.includes('assistantLauncher=document.getElementById("fc-ai-lazy-launch")'));
+  assert.ok(!shell.includes('quickActions.appendChild(assistantLauncher)'));
   const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.match(styles, /#fc-ai-lazy-launch\{position:fixed;right:16px;bottom:18px/);
+  assert.ok(styles.includes('#fc-ai-lazy-launch{position:fixed;right:16px;bottom:18px'));
 });
 
 
