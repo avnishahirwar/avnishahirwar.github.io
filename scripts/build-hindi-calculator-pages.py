@@ -169,10 +169,19 @@ def build(cfg: dict, shell: str) -> str:
     doc = doc.replace(SHELL_TW_DESC, cfg["tweet"])
     doc = doc.replace(SHELL_CANON, url)
     # the shell's hreflang alternates point at the shell page; move them to this page
-    doc = doc.replace(
-        f"{SITE}/calculators/loan-emi-calculator.html",
-        f"{SITE}/calculators/{cfg['slug']}.html",
-    )
+    en_slug = cfg.get("en_slug", cfg["slug"])
+    if en_slug:
+        doc = doc.replace(
+            f"{SITE}/calculators/loan-emi-calculator.html",
+            f"{SITE}/calculators/{en_slug}.html",
+        )
+    else:
+        # no English twin: drop the English alternates rather than point them at a missing page
+        doc = re.sub(r'<link[^>]*hreflang="(?:en|x-default)"[^>]*>\s*', "", doc)
+        doc = doc.replace(
+            f"{SITE}/calculators/loan-emi-calculator.html",
+            f"{SITE}/hi/calculators/{cfg['slug']}.html",
+        )
     doc = doc.replace(SHELL_EYEBROW, cfg["eyebrow"], 1)
     doc = doc.replace(f"<h1>{SHELL_H1}</h1>", f"<h1>{cfg['h1']}</h1>", 1)
     doc = doc.replace(SHELL_LEDE, cfg["lede"], 1)
@@ -187,6 +196,14 @@ def build(cfg: dict, shell: str) -> str:
     doc = doc.replace("\n</body>", "\n" + page_main(cfg) + "\n" + page_script(cfg) + "</body>", 1)
     doc = doc.replace("</head>", ld_blocks(cfg) + "</head>", 1)
     doc = doc.replace("</body>", f"<!-- hi-page:{cfg['slug']} | reviewed {UPDATED} -->\n</body>", 1)
+    if en_slug != cfg["slug"]:
+        if en_slug:
+            doc = doc.replace(f"{SITE}/calculators/{cfg['slug']}.html", f"{SITE}/calculators/{en_slug}.html")
+        else:
+            doc = doc.replace(
+                f'<a href="{SITE}/calculators/{cfg["slug"]}.html">इस कैलकुलेटर का अंग्रेज़ी संस्करण</a>',
+                f'<a href="{SITE}/hi/">सभी हिंदी कैलकुलेटर</a>',
+            )
     return doc
 
 
@@ -1292,6 +1309,14 @@ document.getElementById('year').addEventListener('input',calculate);
 calculate();""",
     },
 ]
+
+
+try:  # church-calendar batch: 12 native Hindi date pages
+    import hindi_church_pages as _church
+
+    PAGES.extend(_church.pages(field, result))
+except Exception as _exc:  # keep the base pages buildable
+    print(f"  church page batch unavailable: {_exc}", file=sys.stderr)
 
 
 REQUIRED = ("title", "desc", "h1", "lede", "formula_short", "formula_html", "example", "faq", "script")
