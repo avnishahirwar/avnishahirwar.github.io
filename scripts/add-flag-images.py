@@ -33,7 +33,7 @@ def iso2(emoji: str) -> str:
 
 
 def fetch(code: str, dry: bool) -> str:
-    target = FLAG_DIR / f"{code}.png"
+    target = FLAG_DIR / f"flag-{code}.png"
     if target.exists() and target.stat().st_size > 0:
         return "cached"
     if dry:
@@ -81,7 +81,7 @@ def main() -> int:
             return m.group(0)  # keep emoji when no image is available
         replaced += 1
         return (
-            f'<img class="fc-flag" src="/assets/flags/{code}.png" alt="" '
+            f'<img class="fc-flag" src="/assets/flags/flag-{code}.png" alt="" '
             f'width="20" height="14" loading="lazy" decoding="async">'
         )
 
