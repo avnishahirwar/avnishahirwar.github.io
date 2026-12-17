@@ -34,6 +34,8 @@ module.exports = function getCatalogueCounts(root) {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const start = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(start, homepage.indexOf('</nav>', start));
+  // Only subtract quality-review routes that are actually absent from the generated sitemap.
+  // Some routes in those categories remain published/indexable; subtracting the whole category set undercounts the homepage.
   const excludedQualityReviewRoutes = [...qualityReviewRoutes].filter(url => !sitemapCalculatorUrls.includes(url));
   const homepageCoreCalculatorCount = [...nav.matchAll(/<span>(\d+) calculator(?:s)?<\/span>/g)].reduce((sum, m) => sum + Number(m[1]), 0) - excludedQualityReviewRoutes.length;
   return { sitemapCalculatorUrls, qualityPassUrls, canonicalCalculatorUrls, expectedSearchIndexUrls, expectedSearchIndexLength: expectedSearchIndexUrls.length, coreCalculatorUrls, expectedCoreCalculatorCount: sitemapCalculatorUrls.length, biologyChemistryCount, homepageCoreCalculatorCount };
