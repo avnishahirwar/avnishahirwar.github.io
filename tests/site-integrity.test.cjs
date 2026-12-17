@@ -2213,13 +2213,13 @@ test('homepage keeps critical header CSS inline and defers the shared shell styl
 test('Settings trigger is the final Footer item; regional preferences stay in Settings', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(shell.includes("panel.setAttribute('role','dialog')"));
-  assert.ok(shell.includes("panel.setAttribute('aria-modal','true')"));
-  assert.ok(shell.includes("closeTop.className='fc-display-close-top'") && shell.includes('panelHead.append(heading,closeTop)'));
-  assert.ok(shell.includes("backdrop.className='fc-display-backdrop'"));
+  assert.ok(shell.includes("panel.setAttribute("role","dialog")"));
+  assert.ok(shell.includes("panel.setAttribute("aria-modal","true")"));
+  assert.ok(shell.includes("closeTop.className="fc-display-close-top"") && shell.includes('panelHead.append(heading,closeTop)'));
+  assert.ok(shell.includes("backdrop.className="fc-display-backdrop""));
   assert.ok(shell.includes("panel.append(status,close)"), 'Settings panel must end with status and a visible Close button only.');
   assert.ok(!shell.includes("save.textContent=t.save") && !shell.includes("reset.textContent=t.reset") && !shell.includes("actionRow"));
-  assert.ok(shell.includes("panel.scrollTop=0") && shell.includes("closeTop.focus({preventScroll:true})"));
+  assert.ok(shell.includes("panel.scrollTop=0") && shell.includes("closeTop.focus({preventScroll:!0})"));
   assert.ok(shell.includes("currencyControl2&&siteSettingsControls.appendChild(currencyControl2)"));
   assert.ok(shell.includes("countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)"));
   assert.ok(shell.includes("unitControl2&&regionalSettingsControls.appendChild(unitControl2)"));
