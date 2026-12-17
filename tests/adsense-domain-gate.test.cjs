@@ -28,6 +28,10 @@ function injectedScripts(hostname, {
   main = true,
   words = 400,
   robots = 'index,follow',
+  title = true,
+  description = true,
+  canonical = true,
+  h1 = true,
   pathname = '/calculators/example.html',
   readyState = 'complete'
 } = {}) {
@@ -41,8 +45,12 @@ function injectedScripts(hostname, {
     querySelector: selector => {
       if (selector === 'meta[name="robots"]') return robots == null ? null : { getAttribute: () => robots };
       if (selector === 'main') return main ? { innerText: content, textContent: content } : null;
+      if (selector === 'title') return title ? { textContent: 'Example calculator' } : null;
+      if (selector === 'meta[name="description"]') return description ? { getAttribute: () => 'A clear calculator description with inputs, method, example and assumptions for visitors.' } : null;
+      if (selector === 'link[rel="canonical"]') return canonical ? { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' } : null;
       return null;
     },
+    querySelectorAll: selector => selector === 'main h1' ? (h1 ? [{}] : []) : [],
     addEventListener: (event, handler) => {
       if (event === 'DOMContentLoaded') domReadyHandler = handler;
     },
@@ -90,6 +98,9 @@ assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, main: f
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, robots: 'noindex,follow' }).inserted.length, 0, 'noindex pages never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, words: 399 }).inserted.length, 0, 'pages below 400 main-content words never load ads');
 assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, words: 400 }).inserted.length, 2, 'pages at the minimum content threshold may load ads');
+for (const option of ['title', 'description', 'canonical', 'h1']) {
+  assert.equal(injectedScripts('friendlycalculator.in', { cmpLoaded: true, [option]: false }).inserted.length, 0, 'pages without a valid ' + option + ' must remain ad-free');
+}
 for (const pathname of [
   '/calculator/privacy.html',
   '/calculator/contact.html',
