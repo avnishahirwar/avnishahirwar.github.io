@@ -1311,12 +1311,12 @@ calculate();""",
 ]
 
 
-try:  # church-calendar batch: 12 native Hindi date pages
-    import hindi_church_pages as _church
-
-    PAGES.extend(_church.pages(field, result))
-except Exception as _exc:  # keep the base pages buildable
-    print(f"  church page batch unavailable: {_exc}", file=sys.stderr)
+for _mod_name in ("hindi_church_pages", "hindi_community_pages", "hindi_calendar_pages", "hindi_bible_pages", "hindi_liturgy_pages", "hindi_giving_pages", "hindi_dharma_pages", "hindi_church_ops_pages", "hindi_history_pages"):
+    try:  # native Hindi batches kept in their own modules
+        _mod = __import__(_mod_name)
+        PAGES.extend(_mod.pages(field, result))
+    except Exception as _exc:  # keep the base pages buildable
+        print(f"  {_mod_name} unavailable: {_exc}", file=sys.stderr)
 
 
 REQUIRED = ("title", "desc", "h1", "lede", "formula_short", "formula_html", "example", "faq", "script")
