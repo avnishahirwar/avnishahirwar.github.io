@@ -1,6 +1,6 @@
 # Friendly Calculator — AdSense page-quality audit
 
-Generated: 2026-12-17T23:07:34.937Z
+Generated: 2026-12-17T23:12:33.872Z
 
 ## Scope
 
@@ -13,10 +13,10 @@ Generated: 2026-12-17T23:07:34.937Z
 
 - Root English calculator pages: 4207
 - Candidate pages selected: 250
-- Strong candidates before duplicate metadata checks: 654
+- Strong candidates before duplicate metadata checks: 656
 - Suggested noindex review: 0
-- Manual review queue: 3206
-- Already noindex: 747
+- Manual review queue: 3209
+- Already noindex: 744
 - Redirect-only pages: 38
 - Excluded topic pages: 4
 
@@ -25,7 +25,7 @@ Generated: 2026-12-17T23:07:34.937Z
 - Repeated paragraph templates detected across 5 or more pages: 318
 - Placeholder input label pages: 20
 - Raw variable label pages: 82
-- Generic boilerplate phrase pages: 1406
+- Generic boilerplate phrase pages: 1407
 - Duplicate title pages: 0
 - Duplicate description pages: 0
 - Non-self-canonical pages: 0
@@ -47,15 +47,15 @@ Generated: 2026-12-17T23:07:34.937Z
 | 1 | [RD Calculator India \| Monthly Deposit \| Friendly Calculator](https://friendlycalculator.in/calculators/rd-calculator.html) | 100 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 2 | [GST Calculator India – Add or Remove GST](https://friendlycalculator.in/calculators/gst-calculator.html) | 99 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 3 | [PPF Calculator India \| Maturity Interest](https://friendlycalculator.in/calculators/ppf-calculator.html) | 99 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 4 | [UK Stamp Duty Calculator: SDLT Rates Examples \| Friendly Calculator](https://friendlycalculator.in/calculators/uk-stamp-duty-calculator.html) | 97 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 4 | [UK Stamp Duty Calculator: SDLT Rates Examples](https://friendlycalculator.in/calculators/uk-stamp-duty-calculator.html) | 97 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 5 | [Compound Interest Calculator – Growth with Compounding](https://friendlycalculator.in/calculators/compound-interest-calculator.html) | 96 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 6 | [Home Loan EMI Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/home-loan-emi-calculator.html) | 95 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 7 | [Superannuation Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/superannuation-calculator.html) | 95 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 8 | [Income Tax Calculator India 2026–27 \| Friendly Calculator](https://friendlycalculator.in/calculators/income-tax-calculator.html) | 93 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 9 | [Mortgage Calculator – Monthly Payment \| Friendly Calculator](https://friendlycalculator.in/calculators/mortgage-calculator.html) | 93 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 9 | [Mortgage Calculator – Repayment Examples at Different Rates](https://friendlycalculator.in/calculators/mortgage-calculator.html) | 93 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 10 | [CTC to In-Hand Salary Calculator India \| Friendly Calculator](https://friendlycalculator.in/calculators/ctc-salary-calculator.html) | 91 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 11 | [Gratuity Calculator India – Formula Eligibility \| Friendly Calculator](https://friendlycalculator.in/calculators/gratuity-calculator.html) | 91 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 12 | [Salary Breakup Calculator India – In-Hand](https://friendlycalculator.in/calculators/salary-breakup-calculator.html) | 91 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 11 | [Gratuity Calculator – Formula and Years of Service Examples](https://friendlycalculator.in/calculators/gratuity-calculator.html) | 91 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 12 | [Salary Breakup Calculator India – In-Hand Salary CTC](https://friendlycalculator.in/calculators/salary-breakup-calculator.html) | 91 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 13 | [80C Deduction Calculator India \| Section](https://friendlycalculator.in/calculators/deduction-optimizer-inr.html) | 90 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 14 | [Lumpsum Investment Calculator: Future \| Friendly Calculator](https://friendlycalculator.in/calculators/lumpsum-investment-calculator.html) | 90 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 15 | [Floor Area Ratio (FAR / FSI) Calculator](https://friendlycalculator.in/calculators/floor-area-ratio-calculator.html) | 89 | ✓ | ✓ | — | ✓ | ✓ |
@@ -64,7 +64,7 @@ Generated: 2026-12-17T23:07:34.937Z
 | 18 | [SIP Calculator – Monthly Investment Return](https://friendlycalculator.in/calculators/sip-calculator.html) | 89 | ✓ | ✓ | ✓ | ✓ | — |
 | 19 | [Tax-Loss Harvesting Calculator India \| Friendly Calculator](https://friendlycalculator.in/calculators/tax-harvesting-calculator.html) | 89 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 20 | [KVP Calculator India – Kisan Vikas Patra Maturity Calculator](https://friendlycalculator.in/calculators/kvp-calculator.html) | 88 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 21 | [EMI Calculator – Loan EMI, Interest Amortization \| Friendly Calculator](https://friendlycalculator.in/calculators/loan-emi-calculator.html) | 88 | ✓ | ✓ | ✓ | ✓ | — |
+| 21 | [EMI Calculator – Loan EMI, Interest Amortization](https://friendlycalculator.in/calculators/loan-emi-calculator.html) | 88 | ✓ | ✓ | ✓ | ✓ | — |
 | 22 | [RMD Calculator — Required Minimum Distributions](https://friendlycalculator.in/calculators/rmd-calculator-required-minimum-distributions.html) | 88 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | 23 | [Actual Yield Calculator for Industry \| Friendly Calculator](https://friendlycalculator.in/calculators/actual-yield-calculator.html) | 87 | ✓ | ✓ | ✓ | ✓ | — |
 | 24 | [Charity Donation Goal Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/charity-donation-goal-calculator.html) | 87 | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -112,51 +112,51 @@ Generated: 2026-12-17T23:07:34.937Z
 | 66 | [Statistics Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/statistics-calculator.html) | 83 | ✓ | ✓ | ✓ | ✓ | — |
 | 67 | [VAT Calculator – Add or Remove VAT from a Price](https://friendlycalculator.in/calculators/vat-calculator.html) | 83 | ✓ | ✓ | ✓ | ✓ | — |
 | 68 | [Chronological Age Calculator (Years, Months, Days)](https://friendlycalculator.in/calculators/chronological-age-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 69 | [Daan Tax Deduction Calculator (Section \| Friendly Calculator](https://friendlycalculator.in/calculators/daan-deduction-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 70 | [Home Loan Amortization Schedule Calculator](https://friendlycalculator.in/calculators/home-loan-amortization-schedule-calculator.html) | 82 | ✓ | — | ✓ | ✓ | ✓ |
-| 71 | [Kali Yuga Year Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/kali-yuga-year-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 72 | [Length Converter – mm, cm, m, km, inch, feet, mile](https://friendlycalculator.in/calculators/length-converter.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 73 | [Net Worth Calculator – Simple Assets & \| Friendly Calculator](https://friendlycalculator.in/calculators/net-worth-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 74 | [Options Profit Calculator – Call and Put](https://friendlycalculator.in/calculators/options-profit-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 75 | [Projectile Kinetic Energy Calculator - Mass and Speed to](https://friendlycalculator.in/calculators/projectile-kinetic-energy-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 76 | [Salary Calculator: Monthly, Daily Hourly Pay \| Friendly Calculator](https://friendlycalculator.in/calculators/salary-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 77 | [SWP Calculator – Systematic Withdrawal Plan](https://friendlycalculator.in/calculators/swp-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 78 | [Two-Outcome Hedge Calculator - Equal Result in Both Outcomes](https://friendlycalculator.in/calculators/two-outcome-hedge-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
-| 79 | [Baby Age Calculator: Weeks, Months Corrected Age](https://friendlycalculator.in/calculators/baby-age-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 80 | [Calendar Countdown Calculator](https://friendlycalculator.in/calculators/calendar-countdown-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 81 | [Car Loan Eligibility Calculator (Maximum](https://friendlycalculator.in/calculators/car-loan-eligibility-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 82 | [Date Calculator: Add or Subtract Days, Weeks, Months](https://friendlycalculator.in/calculators/date-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 83 | [Days Between Dates Calculator: Count Days, Weeks and Years](https://friendlycalculator.in/calculators/days-between-dates-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 84 | [Hardy-Weinberg Equilibrium Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/hardy-weinberg-equilibrium-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 85 | [Mutual Fund Overlap Calculator India \| Friendly Calculator](https://friendlycalculator.in/calculators/mutual-fund-overlap-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 86 | [Unified Pension Scheme (UPS) Assured \| Friendly Calculator](https://friendlycalculator.in/calculators/ups-pension-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
-| 87 | [BC to AD Calculator: Years Between BC and AD Dates (No Year](https://friendlycalculator.in/calculators/bc-to-ad-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 88 | [Birth From Death Date Calculator](https://friendlycalculator.in/calculators/birth-from-death-date-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 89 | [CAGR Calculator – Compound Annual Growth Rate](https://friendlycalculator.in/calculators/cagr-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 90 | [California Golden State Stimulus II Calculator](https://friendlycalculator.in/calculators/california-stimulus-check-ii-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 91 | [Credit Card Eligibility Checker \| Friendly Calculator](https://friendlycalculator.in/calculators/credit-card-eligibility-checker.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 92 | [Deadline Calculator: Due Date From Calendar or Working Days](https://friendlycalculator.in/calculators/deadline-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 93 | [Dress Size Calculator: US, UK and EU Sizes From Bust, Waist](https://friendlycalculator.in/calculators/dress-size-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 94 | [Expiration Date Calculator: Expiry Date From Shelf Life](https://friendlycalculator.in/calculators/expiration-date-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 95 | [Faith Giving and Tithe Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/faith-giving-tithe-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 96 | [Generator Wattage Calculator](https://friendlycalculator.in/calculators/generator-wattage-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 97 | [Hindu Daan and Charity Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/hindu-daan-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 98 | [Missed Fasting Days and Fidya Planning \| Friendly Calculator](https://friendlycalculator.in/calculators/missed-fasting-days-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 99 | [Month Calculator and Month Counter](https://friendlycalculator.in/calculators/month-calculator-month-counter.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 100 | [Profit Loss Calculator \| Margin \| Friendly Calculator](https://friendlycalculator.in/calculators/profit-loss-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 101 | [Section 80C Deduction Calculator (Tax \| Friendly Calculator](https://friendlycalculator.in/calculators/section-80c-deduction-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 102 | [Seed Rate Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/seed-rate-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 103 | [Shoe Size Conversion: US, UK, EU cm Converter](https://friendlycalculator.in/calculators/shoe-size-conversion.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 104 | [Stamp Duty Calculator India \| Friendly Calculator](https://friendlycalculator.in/calculators/stamp-duty-calculator.html) | 80 | ✓ | — | ✓ | ✓ | ✓ |
-| 105 | [The Witcher Saga Reading Time Calculator](https://friendlycalculator.in/calculators/the-witcher-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 106 | [Time Calculator: Add Subtract Hours, Minutes, Seconds](https://friendlycalculator.in/calculators/time-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 107 | [Years Between Two Dates Calculator](https://friendlycalculator.in/calculators/years-between-two-dates-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
-| 108 | [Absence Percentage Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/absence-percentage-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
-| 109 | [Bed Size Calculator: Will a Mattress Fit Your Room?](https://friendlycalculator.in/calculators/bed-size-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
-| 110 | [Bond Yield Calculator: Current Yield and YTM](https://friendlycalculator.in/calculators/bond-yield-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
-| 111 | [Christian Church Offering Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/christian-offering-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 112 | [Claims Triangle Chain-Ladder Reserve Estimator](https://friendlycalculator.in/calculators/claims-triangle-chain-ladder-reserve-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
-| 113 | [Credit Card Interest Calculator India – Monthly Interest on](https://friendlycalculator.in/calculators/credit-card-interest-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
+| 69 | [Credit Card Interest Calculator – Monthly Interest Examples](https://friendlycalculator.in/calculators/credit-card-interest-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 70 | [Daan Tax Deduction Calculator (Section \| Friendly Calculator](https://friendlycalculator.in/calculators/daan-deduction-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 71 | [Home Loan Amortization Schedule Calculator](https://friendlycalculator.in/calculators/home-loan-amortization-schedule-calculator.html) | 82 | ✓ | — | ✓ | ✓ | ✓ |
+| 72 | [Kali Yuga Year Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/kali-yuga-year-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 73 | [Length Converter – mm, cm, m, km, inch, feet, mile](https://friendlycalculator.in/calculators/length-converter.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 74 | [Net Worth Calculator – Simple Assets & \| Friendly Calculator](https://friendlycalculator.in/calculators/net-worth-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 75 | [Options Profit Calculator – Call and Put](https://friendlycalculator.in/calculators/options-profit-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 76 | [Projectile Kinetic Energy Calculator - Mass and Speed to](https://friendlycalculator.in/calculators/projectile-kinetic-energy-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 77 | [Salary Calculator – CTC to Monthly Breakup Example](https://friendlycalculator.in/calculators/salary-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 78 | [SWP Calculator – Systematic Withdrawal Plan](https://friendlycalculator.in/calculators/swp-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 79 | [Two-Outcome Hedge Calculator - Equal Result in Both Outcomes](https://friendlycalculator.in/calculators/two-outcome-hedge-calculator.html) | 82 | ✓ | ✓ | ✓ | ✓ | — |
+| 80 | [Baby Age Calculator: Weeks, Months Corrected Age](https://friendlycalculator.in/calculators/baby-age-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 81 | [Calendar Countdown Calculator](https://friendlycalculator.in/calculators/calendar-countdown-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 82 | [Car Loan Eligibility Calculator (Maximum](https://friendlycalculator.in/calculators/car-loan-eligibility-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 83 | [Date Calculator: Add or Subtract Days, Weeks, Months](https://friendlycalculator.in/calculators/date-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 84 | [Days Between Dates Calculator: Count Days, Weeks and Years](https://friendlycalculator.in/calculators/days-between-dates-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 85 | [Hardy-Weinberg Equilibrium Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/hardy-weinberg-equilibrium-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 86 | [Mutual Fund Overlap Calculator India \| Friendly Calculator](https://friendlycalculator.in/calculators/mutual-fund-overlap-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 87 | [Unified Pension Scheme (UPS) Assured \| Friendly Calculator](https://friendlycalculator.in/calculators/ups-pension-calculator.html) | 81 | ✓ | ✓ | ✓ | ✓ | — |
+| 88 | [BC to AD Calculator: Years Between BC and AD Dates (No Year](https://friendlycalculator.in/calculators/bc-to-ad-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 89 | [Birth From Death Date Calculator](https://friendlycalculator.in/calculators/birth-from-death-date-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 90 | [CAGR Calculator – Compound Annual Growth Rate](https://friendlycalculator.in/calculators/cagr-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 91 | [California Golden State Stimulus II Calculator](https://friendlycalculator.in/calculators/california-stimulus-check-ii-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 92 | [Credit Card Eligibility Checker \| Friendly Calculator](https://friendlycalculator.in/calculators/credit-card-eligibility-checker.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 93 | [Deadline Calculator: Due Date From Calendar or Working Days](https://friendlycalculator.in/calculators/deadline-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 94 | [Dress Size Calculator: US, UK and EU Sizes From Bust, Waist](https://friendlycalculator.in/calculators/dress-size-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 95 | [Expiration Date Calculator: Expiry Date From Shelf Life](https://friendlycalculator.in/calculators/expiration-date-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 96 | [Faith Giving and Tithe Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/faith-giving-tithe-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 97 | [Generator Wattage Calculator](https://friendlycalculator.in/calculators/generator-wattage-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 98 | [Hindu Daan and Charity Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/hindu-daan-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 99 | [Missed Fasting Days and Fidya Planning \| Friendly Calculator](https://friendlycalculator.in/calculators/missed-fasting-days-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 100 | [Month Calculator and Month Counter](https://friendlycalculator.in/calculators/month-calculator-month-counter.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 101 | [Profit Loss Calculator \| Margin \| Friendly Calculator](https://friendlycalculator.in/calculators/profit-loss-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 102 | [Section 80C Deduction Calculator (Tax \| Friendly Calculator](https://friendlycalculator.in/calculators/section-80c-deduction-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 103 | [Seed Rate Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/seed-rate-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 104 | [Shoe Size Conversion: US, UK, EU cm Converter](https://friendlycalculator.in/calculators/shoe-size-conversion.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 105 | [Stamp Duty Calculator India \| Friendly Calculator](https://friendlycalculator.in/calculators/stamp-duty-calculator.html) | 80 | ✓ | — | ✓ | ✓ | ✓ |
+| 106 | [The Witcher Saga Reading Time Calculator](https://friendlycalculator.in/calculators/the-witcher-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 107 | [Time Calculator: Add Subtract Hours, Minutes, Seconds](https://friendlycalculator.in/calculators/time-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 108 | [Years Between Two Dates Calculator](https://friendlycalculator.in/calculators/years-between-two-dates-calculator.html) | 80 | ✓ | ✓ | ✓ | ✓ | — |
+| 109 | [Absence Percentage Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/absence-percentage-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
+| 110 | [Bed Size Calculator: Will a Mattress Fit Your Room?](https://friendlycalculator.in/calculators/bed-size-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
+| 111 | [Bond Yield Calculator: Current Yield and YTM](https://friendlycalculator.in/calculators/bond-yield-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
+| 112 | [Christian Church Offering Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/christian-offering-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 113 | [Claims Triangle Chain-Ladder Reserve Estimator](https://friendlycalculator.in/calculators/claims-triangle-chain-ladder-reserve-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
 | 114 | [Crop Irrigation Interval Scheduler \| Friendly Calculator](https://friendlycalculator.in/calculators/crop-irrigation-interval-scheduler.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
 | 115 | [Curtain Size Calculator: Width, Drop and Number of Panels](https://friendlycalculator.in/calculators/curtain-size-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
 | 116 | [Days Until Calculator: How Many Days Until a Date or Holiday](https://friendlycalculator.in/calculators/days-until-calculator.html) | 79 | ✓ | ✓ | ✓ | ✓ | — |
@@ -180,7 +180,7 @@ Generated: 2026-12-17T23:07:34.937Z
 | 134 | [Area of a Rectangle Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/area-of-a-rectangle-calculator.html) | 78 | ✓ | ✓ | — | ✓ | — |
 | 135 | [Average Calculator – Mean of a List of Numbers](https://friendlycalculator.in/calculators/average-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
 | 136 | [Basel Leverage Ratio Calculator \| Friendly Calculator](https://friendlycalculator.in/calculators/basel-leverage-ratio-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
-| 137 | [Free Online Calculator for Basic Maths \| Friendly Calculator](https://friendlycalculator.in/calculators/basic-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
+| 137 | [Basic Calculator – Order of Operations and Percent Examples](https://friendlycalculator.in/calculators/basic-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
 | 138 | [Birth Year Calculator: Find the Year Someone Was Born](https://friendlycalculator.in/calculators/birth-year-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
 | 139 | [Birthday Calculator: Next Birthday, Days Until and Day You](https://friendlycalculator.in/calculators/birthday-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
 | 140 | [Date Countdown Calculator](https://friendlycalculator.in/calculators/date-countdown-calculator.html) | 78 | ✓ | ✓ | ✓ | ✓ | — |
