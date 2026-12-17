@@ -64,6 +64,5 @@ No. Compounding, payout timing, lock-in, liquidity, eligibility, tax treatment a
 
 1. Government of India, Ministry of Finance, Department of Economic Affairs, Office Memorandum **F.No. 1/4/2019-NS**, dated 30 September 2026, [Revision of interest rates for Small Savings Schemes](https://www.dea.gov.in/files/budget_division_documents/R.pdf).
 2. India Post, [Saving Schemes](https://www.indiapost.gov.in/banking-services/savings), official scheme-rate listings, checked 18 December 2026.
-3. National Savings Institute, [Public Provident Fund Account](https://www.nsiindia.gov.in/(S(cke45n45e1qftdibw1t0rr45))/InternalPage.aspx?Id_Pk=55), for scheme features and account rules.
 
 **Editorial note:** Rates are reproduced for a clearly stated period and source. This is general information, not investment, tax or legal advice. Verify the latest official notification before acting.
