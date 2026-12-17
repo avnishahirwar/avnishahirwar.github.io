@@ -9,7 +9,8 @@
     "sitemap": "https://friendlycalculator.in/sitemap.xml",
     "mcp_registry": "https://registry.modelcontextprotocol.io/",
     "glama": "https://glama.ai/mcp/connectors",
-    "official_registry_search": "https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest"
+    "official_registry_search": "https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest",
+    "official_registry_record": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.avnishahirwar%2Ffriendly-calculator/versions/latest"
   },
   "integrations": {
     "rest_api": {
@@ -75,7 +76,10 @@
       "registry": {
         "server_name": "io.github.avnishahirwar/friendly-calculator",
         "latest_version": "1.0.1",
-        "status": "active"
+        "status": "active",
+        "status_snapshot_date": "2026-11-30",
+        "verification_source": "https://protocolprobe.com/mcp/servers/io.github.avnishahirwar/friendly-calculator",
+        "live_status_may_change": true
       }
     },
     "embeds": {
@@ -92,7 +96,7 @@
     "official_vendor_partnerships": "Not claimed",
     "universal_model_recommendation": "Not guaranteed"
   },
-  "last_reviewed": "2026-11-30",
+  "last_reviewed": "2026-12-05",
   "client_compatibility": {
     "chatgpt": {
       "status": "custom_remote_mcp_supported",
@@ -175,5 +179,6 @@
       "source": "https://antigravity.google/docs/plugins",
       "friendly_calculator_tested": "cli_strict_validation_and_ci_runner_install_passed;owner_device_test_pending"
     }
-  }
+  },
+  "security_policy": "https://friendlycalculator.in/SECURITY.md"
 }

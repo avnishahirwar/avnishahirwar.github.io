@@ -117,6 +117,8 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 - [About Friendly Calculator](https://friendlycalculator.in/calculator/about.html): Publisher information.
 - [Contact Friendly Calculator](https://friendlycalculator.in/calculator/contact.html): Contact and correction requests.
 
+- [Security policy](https://friendlycalculator.in/SECURITY.md): responsible vulnerability disclosure and reporting guidance.
+
 ## AI and developer integrations
 
 - [AI integration hub](https://friendlycalculator.in/calculator/ai-integration.html): Current guidance for AI assistants, LLM search systems, API consumers, and developers.
@@ -153,7 +155,7 @@ The site publishes selected calculator translations in Hindi (hi), Spanish (es),
 
 - Remote MCP Streamable HTTP server endpoint: `https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/mcp` — exposes `list_supported_calculators` and `calculate`.
 - [Glama connector listing](https://glama.ai/mcp/connectors/io.github.avnishahirwar/friendly-calculator): public directory listing; publisher ownership is verified.
-- [Official MCP Registry search](https://registry.modelcontextprotocol.io/v0.1/servers?search=friendly-calculator&version=latest): searches for the intended server identity `io.github.avnishahirwar/friendly-calculator`. This query URL is not a verified record URL; exact listing status and version were not independently confirmed in the latest audit.
+- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.avnishahirwar%2Ffriendly-calculator/versions/latest): server identity `io.github.avnishahirwar/friendly-calculator`; an independent registry snapshot dated 2026-11-30 reports active status and version `1.0.1`. Check the live record for current status/version.
 - [MCP health endpoint](https://gtuycqunlihegsbvvsol.supabase.co/functions/v1/friendly-calculator-mcp/health): live service status, available tools, and anonymous-access readiness.
 - [AI integration manifest](https://friendlycalculator.in/.well-known/ai-integration.json): machine-readable integration routes, per-IP quota, client compatibility and support boundaries.
 - [AI integration and compatibility guide](https://friendlycalculator.in/calculator/ai-integration.html): setup guidance, directory discovery routes, platform limitations and security notes.
