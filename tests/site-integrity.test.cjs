@@ -13,7 +13,8 @@ const { sitemapCalculatorUrls, canonicalCalculatorUrls, expectedSearchIndexUrls,
 const unifiedCatalogueCount = require('../scripts/sync-calculator-counts.cjs').catalogueCount();
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
 const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls)
+  .filter(url => !sitemapCalculatorUrls.includes(url)));
 function assertPublishedSearchRoutesIndexed(searchIndex) {
   const routes = searchIndex.map(item => item.url);
   assert.equal(new Set(routes).size, routes.length, 'Search index routes must be unique');
