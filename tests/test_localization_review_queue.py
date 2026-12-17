@@ -37,6 +37,12 @@ class LocalizationReviewQueueTests(unittest.TestCase):
             "<html lang='en'><head><title>Finance</title></head><body>Finance category</body></html>",
             encoding="utf-8",
         )
+        # This legacy URL is consolidated to /calculator/tax.html and must not
+        # create 49 false missing-localization tasks in the review queue.
+        (self.root / "calculator" / "tax-calculators.html").write_text(
+            "<html lang='en'><head><link rel='canonical' href='https://friendlycalculator.in/calculator/tax.html'></head><body>Legacy tax hub</body></html>",
+            encoding="utf-8",
+        )
         (self.root / "calculators" / "basic-calculator.html").write_text(
             "<html lang='en'><head><title>Basic Calculator</title></head><body>English calculator copy</body></html>",
             encoding="utf-8",
@@ -76,6 +82,11 @@ class LocalizationReviewQueueTests(unittest.TestCase):
         self.assertEqual(entries[("ar", "international/index.html")]["pageType"], "international-hub")
         self.assertEqual(entries[("ar", "calculators/basic-calculator.html")]["direction"], "rtl")
         self.assertTrue(all(item["humanReviewRequired"] for item in queue["entries"]))
+
+    def test_obsolete_tax_hub_is_not_counted_as_a_missing_locale_page(self):
+        queue = MODULE.build_review_queue(str(self.root))
+        self.assertNotIn("calculator/tax-calculators.html", {item["sourcePath"] for item in queue["entries"]})
+        self.assertEqual(queue["missingLocalizations"], 1)
 
     def test_planning_does_not_create_or_modify_locale_html(self):
         source = self.root / "calculators" / "basic-calculator.html"
