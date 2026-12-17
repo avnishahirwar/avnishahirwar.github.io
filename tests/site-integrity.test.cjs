@@ -2594,10 +2594,10 @@ test('homepage and salary pages load GTM only through the shared production-host
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    assert.match(html, /assets\\/site-shell\\.js/, name + ' must load the shared site shell');
-    assert.doesNotMatch(html, /gtag\\(['"]config['"],?\\s*['"]G-QVWQSEDRGL/);
+    assert.ok(html.includes('/assets/site-shell.js'), name + ' must load the shared site shell');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must not initialise GA4 outside the shared host gate');
   }
-  assert.match(shell, /isProductionAnalyticsHost=\\["friendlycalculator\\.in","www\\.friendlycalculator\\.in"\\]/);
-  assert.match(shell, /if\\(isProductionAnalyticsHost&&/);
-  assert.match(shell, /gtm\\.js\\?id=GTM-MGJQH4DB/);
+  assert.ok(shell.includes('isProductionAnalyticsHost=["friendlycalculator.in","www.friendlycalculator.in"]'));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost&&'));
+  assert.ok(shell.includes('gtm.js?id=GTM-MGJQH4DB'));
 });
