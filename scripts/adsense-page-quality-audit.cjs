@@ -297,8 +297,12 @@ function audit(root=ROOT){
  for(const p of sourcePages)for(const paragraph of new Set(extractParagraphs(p.html)))paragraphFrequency.set(paragraph,(paragraphFrequency.get(paragraph)||0)+1);
  const repeatedParagraphs=new Set([...paragraphFrequency].filter(([,count])=>count>=REPEATED_PARAGRAPH_MIN_PAGES).map(([paragraph])=>paragraph));
  const pages=sourcePages.map(p=>auditPage(p.file,p.html,repeatedParagraphs));
- const titleFrequency=countBy(pages,'title'),descriptionFrequency=countBy(pages,'description');
- const canonicalFrequency=countBy(pages,'canonical');
+ // Duplicate metadata matters for pages competing in the index. A noindex alias
+ // intentionally sharing a title/description/canonical must not make its retained
+ // canonical page fail the indexability gate.
+ const metadataPages=pages.filter(p=>!p.features.noindex&&!p.features.redirectOnly);
+ const titleFrequency=countBy(metadataPages,'title'),descriptionFrequency=countBy(metadataPages,'description');
+ const canonicalFrequency=countBy(metadataPages,'canonical');
  for(const page of pages){
   const f=page.features;
   f.duplicateTitle=(titleFrequency.get(normalizeFrequencyValue(page.title))||0)>1;
@@ -312,6 +316,7 @@ function audit(root=ROOT){
  const candidates=byScore.slice(0,TARGET),candidateSet=new Set(candidates.map(p=>p.file));
  const existingNoindex=visiblePages.filter(p=>p.features.noindex).length;
  const redirectOnly=visiblePages.filter(p=>p.features.redirectOnly).length;
+ const indexablePages=visiblePages.filter(p=>!p.features.noindex&&!p.features.redirectOnly);
  const noindexRecommended=visiblePages.filter(p=>!candidateSet.has(p.file)&&p.features.hardThin);
  const noindexSet=new Set(noindexRecommended.map(p=>p.file));
  const manualReview=visiblePages.filter(p=>!candidateSet.has(p.file)&&!noindexSet.has(p.file)&&!p.features.noindex&&!p.features.redirectOnly);
@@ -339,7 +344,16 @@ function audit(root=ROOT){
   scoreMethod:'Source-code triage heuristic, not a Google quality score or guaranteed index-worthiness. The shortlist requires page-by-page formula/runtime validation.',
   signalCounts:Object.fromEntries(['formula','workedExample','faq','assumptions','source','updated','meaningfulLabels','hasCalculator','selfCanonical','hasTitle','hasDescription','meaningfulH1','headingHierarchy','rateSensitive'].map(k=>[k,visiblePages.filter(p=>p.features[k]).length])),
   highRiskSignals:{
-   repeatedParagraphTemplates:repeatedParagraphs.size,
+   repeatedParagraphTemplates:[...repeatedParagraphs].length,
+   placeholderLabelPages:indexablePages.filter(p=>p.features.placeholderLabels>0).length,
+   rawVariableLabelPages:indexablePages.filter(p=>p.features.rawIdentifiers>0).length,
+   genericTemplatePhrasePages:indexablePages.filter(p=>p.features.generic>0).length,
+   duplicateTitlePages:indexablePages.filter(p=>p.features.duplicateTitle).length,
+   duplicateDescriptionPages:indexablePages.filter(p=>p.features.duplicateDescription).length,
+   nonSelfCanonicalPages:indexablePages.filter(p=>!p.features.selfCanonical).length,
+   staleYearPrimaryPages:indexablePages.filter(p=>p.features.historicalYear).length
+  },
+  allVisibleHighRiskSignals:{
    placeholderLabelPages:visiblePages.filter(p=>p.features.placeholderLabels>0).length,
    rawVariableLabelPages:visiblePages.filter(p=>p.features.rawIdentifiers>0).length,
    genericTemplatePhrasePages:visiblePages.filter(p=>p.features.generic>0).length,

@@ -25,10 +25,13 @@ const DRY = process.argv.includes('--dry-run');
 const RESTORE = process.argv.includes('--restore');
 const MARK = 'data-quality-pass="thin"';
 const TAG = '<meta name="robots" content="noindex,follow" ' + MARK + '>';
+const REVIEW_MARK = 'data-fc-quality-review="hard-thin"';
+const ALIAS_MARK = 'data-fc-seo-consolidation="canonical-alias"';
 
 const read = f => fs.readFileSync(f, 'utf8');
 const hasNoindex = html => /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
   /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
+const hasManagedNoindex = html => html.includes(REVIEW_MARK) || html.includes(ALIAS_MARK);
 
 function mainWords(html) {
   let s = html.replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
@@ -129,7 +132,7 @@ for (const name of fs.readdirSync(enDir)) {
     protectedSlugs.add(slug);
     // These pages are meant to be indexable, but the branch used to skip them outright,
     // so one left behind by an older pass could never be released either.
-    if (hasNoindex(html) && mainWords(html) >= THRESHOLD) { setIndex(file, html); stats.released++; }
+    if (hasNoindex(html) && !hasManagedNoindex(html) && mainWords(html) >= THRESHOLD) { setIndex(file, html); stats.released++; }
     stats.kept++;
     continue;
   }
@@ -141,7 +144,10 @@ for (const name of fs.readdirSync(enDir)) {
     if (!html.includes(MARK)) { setNoindex(file, html); stats.english++; }
     else stats.kept++;
   } else {
-    if (hasNoindex(html)) { setIndex(file, html); stats.released++; }
+    if (hasManagedNoindex(html)) noindexEn.add(name);
+    // Keep intentional audit/consolidation noindex decisions. They are reviewed
+    // policies, not stale threshold markers, and must survive future automation.
+    if (hasNoindex(html) && !hasManagedNoindex(html)) { setIndex(file, html); stats.released++; }
     stats.kept++;
   }
 }
