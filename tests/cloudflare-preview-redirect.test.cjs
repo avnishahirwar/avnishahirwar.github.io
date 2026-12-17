@@ -99,3 +99,18 @@ test('does not redirect lookalike domains outside the exact pages.dev suffix', a
   assert.equal(response.status, 200);
   assert.equal(nextCalls, 1);
 });
+
+test('legacy singular calculator and partner URLs redirect to existing canonical pages', () => {
+  const redirects = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8');
+  const rules = [
+    '/calculator/emi-calculator.html /calculators/loan-emi-calculator.html 301',
+    '/calculator/partner.html /business/partnerships.html 301',
+    '/partner/ /business/partnerships.html 301',
+  ];
+  const broadCalculatorFallback = redirects.indexOf('/calculator/ / 301');
+  for (const rule of rules) {
+    const position = redirects.indexOf(rule);
+    assert.ok(position >= 0, 'Missing legacy route redirect: ' + rule);
+    assert.ok(position < broadCalculatorFallback, 'Specific route redirect must precede broad calculator fallback');
+  }
+});
