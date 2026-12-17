@@ -70,7 +70,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, { window: { location: { hostname }, addEventListener() {} }, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -260,13 +260,18 @@ test('Prime theme improves responsive calculator composition without hiding the 
   assert.match(css,/#fc-ai-lazy-launch\{\s*position:static!important;/);
 });
 
-test('shared Header More menu includes all requested subject category destinations', () => {
+test('shared Header keeps priority subjects in primary navigation and the remaining subjects in More', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
+  const primaryStart=shell.indexOf('primaryLinks=');
+  const primaryEnd=shell.indexOf('productLabels=',primaryStart);
+  const primary=shell.slice(primaryStart,primaryEnd);
+  assert.ok(primary.includes('["Economics",r+"economic-calculators.html"]'));
+  assert.ok(primary.includes('["Insurance",r+"insurance-calculators.html"]'));
+  const moreStart=shell.indexOf('moreCategoryLinks=');
+  const moreEnd=shell.indexOf('moreLinks=',moreStart);
+  const more=shell.slice(moreStart,moreEnd);
   const categories=[
-    ["Economics","economic-calculators.html"],
-    ["Insurance","insurance-calculators.html"],
     ["Agriculture","agriculture-calculators.html"],
-    ["International","/international/"],
     ["Mathematics","math-calculators.html"],
     ["Physics","physics-calculators.html"],
     ["Chemistry","chemistry-calculators.html"],
@@ -274,7 +279,7 @@ test('shared Header More menu includes all requested subject category destinatio
     ["Science","science-calculators.html"]
   ];
   for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
+    assert.ok(more.includes("['"+label+"',r+'"+destination+"']"),label+" must be present in the shared More menu");
   }
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
