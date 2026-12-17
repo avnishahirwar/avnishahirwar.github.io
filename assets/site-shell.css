@@ -310,7 +310,7 @@ body>#fc-ai-lazy-launch{position:static!important;display:flex!important;width:m
 /* Mobile header fit: prevent the Friendly Calculator wordmark from clipping on narrow screens. */
 @media (max-width: 420px) {
   .fc-global-header .fc-global-brand .fc-brand-copy > span {
-    font-size: 13.5px !important;
+    font-size: 12.5px !important;
     letter-spacing: 0 !important;
   }
 }
