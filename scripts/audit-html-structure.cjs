@@ -163,6 +163,9 @@ function main() {
         ...fs.readdirSync(ROOT).filter((name) => name.endsWith(".html")).map((name) => path.join(ROOT, name)),
         ...collectHtmlFiles(path.join(ROOT, "calculators"), []),
         ...collectHtmlFiles(path.join(ROOT, "calculator"), []),
+        // The Hindi catalogue is hand-authored and not part of the English tree,
+        // so it needs the same structural audit.
+        ...collectHtmlFiles(path.join(ROOT, "hi"), []),
       ]
   ).sort();
   const failures = [];
