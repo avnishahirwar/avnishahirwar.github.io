@@ -5,7 +5,11 @@
   const LOAN_PATH = /(?:loan|emi|mortgage|credit-card|debt)/i;
   const INVESTMENT_PATH = /(?:sip|mutual|lump|fd-|fixed-deposit|rd-|recurring-deposit|ppf|epf|pf-|interest|investment|deposit|savings|cagr|bond|retirement|inflation)/i;
   const TAX_PATH = /(?:tax|gst|salary|paycheck)/i;
-  const num = value => Number.isFinite(Number(value)) ? Number(value) : null;
+  const num = value => {
+    if (value === null || value === undefined || String(value).trim() === '') return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
   const money = value => window.FCLocale?.formatCurrency
     ? window.FCLocale.formatCurrency(value, window.FCLocale.getCurrency(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     : '₹' + Number(value).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
