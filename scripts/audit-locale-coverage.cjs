@@ -91,6 +91,47 @@ function hasHreflang(html, locale, urlPath) {
   });
 }
 
+function linkAttribute(tag, name) {
+  return tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*["\\']([^"\\']+)["\\']', 'i'))?.[1] || null;
+}
+
+function alternateLinks(html) {
+  return (html.match(/<link\\b[^>]*>/gi) || []).flatMap(tag => {
+    if ((linkAttribute(tag, 'rel') || '').toLowerCase() !== 'alternate') return [];
+    const hreflang = linkAttribute(tag, 'hreflang');
+    const href = linkAttribute(tag, 'href');
+    return hreflang && href ? [{ hreflang: hreflang.toLowerCase(), href }] : [];
+  });
+}
+
+function normalizePublicPath(value) {
+  try {
+    const url = new URL(value, 'https://friendlycalculator.in');
+    if (url.origin !== 'https://friendlycalculator.in' || url.search || url.hash) return null;
+    let pathname = url.pathname;
+    if (pathname.endsWith('/index.html')) pathname = pathname.slice(0, -'index.html'.length);
+    return pathname || '/';
+  } catch {
+    return null;
+  }
+}
+
+function publicPathForFile(file) {
+  if (file === 'index.html') return '/';
+  if (file.endsWith('/index.html')) return '/' + file.slice(0, -'index.html'.length);
+  return '/' + file;
+}
+
+function canonicalHref(html) {
+  const tag = (html.match(/<link\\b[^>]*>/gi) || [])
+    .find(item => (linkAttribute(item, 'rel') || '').toLowerCase() === 'canonical');
+  return tag ? linkAttribute(tag, 'href') : null;
+}
+
+function canonicalPathForPage(page) {
+  return normalizePublicPath(canonicalHref(page.html) || publicPathForFile(page.file));
+}
+
 function mainText(html) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main\s*>/i)?.[1];
   if (!main) return null;
@@ -114,6 +155,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
   });
   const byLocale = {};
   const englishMainByPath = new Map(englishPages.map(page => [page.file, mainText(page.html)]));
+  const pagesByPublicPath = new Map(pages.map(page => [canonicalPathForPage(page), page]).filter(([urlPath]) => urlPath));
 
   for (const locale of locales) {
     const present = pages.filter(page => {
@@ -126,6 +168,9 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
     let missingLangCount = 0;
     let missingSiteShellCount = 0;
     let missingHreflangCount = 0;
+    let missingCanonicalCount = 0;
+    let missingSelfHreflangCount = 0;
+    let missingReciprocalHreflangCount = 0;
     const identicalMainTextPages = [];
 
     for (const page of present) {
@@ -149,6 +194,9 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       missingLangCount,
       missingSiteShellCount,
       missingHreflangCount,
+      missingCanonicalCount,
+      missingSelfHreflangCount,
+      missingReciprocalHreflangCount,
       identicalMainTextCount: identicalMainTextPages.length,
       identicalMainTextPages: identicalMainTextPages.sort()
     };
@@ -167,7 +215,7 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
 
 function renderMarkdown(report) {
   const rows = Object.entries(report.locales).map(([locale, data]) =>
-    `| ${locale} | ${data.translatedPageCount} | ${data.englishPageCount} | ${data.coveragePercent}% | ${data.missingCount} | ${data.missingLangCount} | ${data.missingSiteShellCount} | ${data.missingHreflangCount} | ${data.identicalMainTextCount} |`
+    `| ${locale} | ${data.translatedPageCount} | ${data.englishPageCount} | ${data.coveragePercent}% | ${data.missingCount} | ${data.missingLangCount} | ${data.missingSiteShellCount} | ${data.missingHreflangCount} | ${data.missingCanonicalCount} | ${data.missingSelfHreflangCount} | ${data.missingReciprocalHreflangCount} | ${data.identicalMainTextCount} |`
   );
   return [
     '# Locale page coverage audit',
@@ -176,11 +224,11 @@ function renderMarkdown(report) {
     '',
     `Public indexable English/root HTML pages: **${report.publicIndexableEnglishPageCount}**. Total HTML files: **${report.htmlPageCount}**. Excluded noindex pages: **${report.excludedNoindexPageCount}**. Excluded canonical aliases: **${report.excludedCanonicalAliasPageCount}**.`,
     '',
-    '| Locale | Existing locale pages | English pages | Path coverage | Missing paths | Missing lang | Missing site shell | Missing English hreflang | Identical English main text |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|---:|',
+    '| Locale | Existing locale pages | English pages | Path coverage | Missing paths | Missing lang | Missing site shell | Missing English hreflang | Missing canonical | Missing self hreflang | Missing reciprocal hreflang | Identical English main text |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ...rows,
     '',
-    'This audit measures route coverage and technical locale signals only. It does not certify that visible copy is translated accurately or that jurisdiction-specific content is correct.',
+    'This audit measures route coverage and technical locale signals, including canonical presence and reciprocal hreflang links between indexable pages. It does not certify that visible copy is translated accurately or that jurisdiction-specific content is correct.',
     'Identical English main text counts exact normalized text matches of at least 200 characters between indexable locale and English pages with main elements. It misses partial copies, pages without main and noindex pages; a zero count does not establish originality or language quality.',
     'A matching HTML path may still contain untranslated text. Review page language, metadata, labels, FAQs, structured data and jurisdiction-specific assumptions before marking a locale complete.',
     ''
