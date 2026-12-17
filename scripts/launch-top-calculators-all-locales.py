@@ -41,7 +41,6 @@ CORE_ENTRY_PAGES = {
     "calculator/business-calculators.html": "category-hub",
     "calculator/everyday-calculators.html": "category-hub",
     "calculator/finance-calculators.html": "category-hub",
-    "calculator/tax-calculators.html": "category-hub",
     "calculator/tax.html": "category-hub",
     "calculator/about.html": "trust-and-legal",
     "calculator/contact.html": "trust-and-legal",
