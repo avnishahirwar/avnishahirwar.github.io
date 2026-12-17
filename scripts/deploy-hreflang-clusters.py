@@ -53,7 +53,14 @@ HREFLANG_ALIAS = {
 
 CALC_RE = re.compile(r"^(?:(?P<locale>[a-z]{2,3}(?:-[a-z0-9]{2,8})?)/)?calculators/(?P<slug>[^/]+\.html)$")
 ROBOTS_RE = re.compile(r"<meta\b[^>]*\bname\s*=\s*[\"'](?:robots|googlebot)[\"'][^>]*>", re.I)
-ALT_RE = re.compile(r"[ \t]*<link\b(?=[^>]*\brel\s*=\s*[\"']alternate[\"'][^>]*\bhreflang\s*=)[^>]*>\s*\r?\n?", re.I)
+ALT_RE = re.compile(r"[ \t]*<link\b(?=[^>]*\brel\s*=\s*[\"']alternate[\"'][^>]*\bhreflang\s*=)[^>]*>[ \t]*\r?\n?", re.I)
+# The area directly after the canonical link: any alternates and blank lines in
+# it are collapsed to one deterministic block, which keeps the rewrite idempotent.
+ALT_REGION = re.compile(
+    r"(<link\b[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>)[ \t]*(?:\r?\n[ \t]*)*"
+    r"(?:<link\b(?=[^>]*\bhreflang\s*=)[^>]*>[ \t]*(?:\r?\n[ \t]*)*)*",
+    re.I,
+)
 CANON_RE = re.compile(r"<link\b[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>", re.I)
 HTML_RE = re.compile(r"<html\b([^>]*)>", re.I)
 REFRESH_RE = re.compile(r"<meta\b[^>]*http-equiv\s*=\s*[\"']refresh[\"']", re.I)
@@ -125,14 +132,30 @@ def normalize_html_tag(html: str, lang: str, rtl: bool, dry: bool):
     return html[: tag.start(1)] + new_attrs + html[tag.end(1):], True
 
 
+def write_canonical(html: str, url: str, dry: bool):
+    """Point the canonical at this page. Returns (html, changed)."""
+    canon = CANON_RE.search(html)
+    if not canon:
+        return html, False
+    if canonical_of(html) == url:
+        return html, False
+    tag = canon.group(0)
+    href = re.search(r"href\s*=\s*[\"']([^\"']+)[\"']", tag, re.I)
+    if not href:
+        return html, False
+    new_tag = tag[: href.start(1)] + url + tag[href.end(1):]
+    if dry:
+        return html, True
+    return html[: canon.start()] + new_tag + html[canon.end():], True
+
+
 def write_alternates(html: str, block: str, dry: bool):
     """Replace the alternate block. Returns (html, changed)."""
     stripped = ALT_RE.sub("", html)
     if block:
-        canon = CANON_RE.search(stripped)
-        if canon:
-            pos = canon.end()
-            new = stripped[:pos] + "\n" + block + stripped[pos:]
+        region = ALT_REGION.search(stripped)
+        if region:
+            new = stripped[: region.start()] + region.group(1) + "\n" + block + "\n" + stripped[region.end():]
         else:
             head = re.search(r"<head\b[^>]*>", stripped, re.I)
             if not head:
@@ -142,7 +165,11 @@ def write_alternates(html: str, block: str, dry: bool):
             pos = head.end()
             new = stripped[:pos] + "\n" + block + stripped[pos:]
     else:
-        new = stripped
+        region = ALT_REGION.search(stripped)
+        if region:
+            new = stripped[: region.start()] + region.group(1) + stripped[region.end():]
+        else:
+            new = stripped
     return new, new != html
 
 
@@ -185,6 +212,7 @@ def main() -> int:
         "rewritten": 0,
         "rtl": 0,
         "skipped_noindex": 0,
+        "canonical_fixed": 0,
         "skipped_stub": 0,
         "skipped_canonical": 0,
         "stripped": 0,
@@ -205,6 +233,15 @@ def main() -> int:
             if is_noindex(html):
                 stats["skipped_noindex"] += 1
                 edition["skip"] = "noindex"
+                # A noindex page must not canonicalise to a different URL: the
+                # two signals contradict each other. Redirect stubs are the only
+                # exception, because their canonical names the redirect target.
+                fixed, changed = write_canonical(html, f"{ORIGIN}/" + edition["rel"], args.dry_run)
+                if changed:
+                    stats["canonical_fixed"] += 1
+                    if not args.dry_run:
+                        with open(edition["full"], "w", encoding="utf-8") as handle:
+                            handle.write(fixed)
                 continue
             expected = f"{ORIGIN}/" + edition["rel"]
             if canonical_of(html) != expected:
@@ -259,7 +296,8 @@ def main() -> int:
 
     print(
         "hreflang clusters: {clusters} slugs, {multi} with 2+ editions, {members} published editions, "
-        "{rewritten} pages rewritten, {stripped} stripped, rtl fixed {rtl}".format(**stats)
+        "{rewritten} pages rewritten, {stripped} stripped, {canonical_fixed} canonicals "
+        "repointed, rtl fixed {rtl}".format(**stats)
     )
     print(
         "  skipped: {skipped_noindex} noindex, {skipped_stub} redirect stubs, "
