@@ -174,3 +174,10 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   var n=0,iv=setInterval(function(){force();if(++n>40)clearInterval(iv);},120);
   setTimeout(function(){try{clearInterval(iv);}catch(e){}},5200);
 }catch(e){}})();
+
+/* fc-rtl: right-to-left direction for Arabic, Urdu, Hebrew, Farsi */
+(function(){try{
+  var lang=(document.documentElement.getAttribute('lang')||navigator.language||'').toLowerCase();
+  if(/^(ar|ur|he|iw|fa|ps|sd)/.test(lang)){document.documentElement.setAttribute('dir','rtl');document.documentElement.classList.add('fc-rtl');}
+  document.documentElement.setAttribute('data-fc-rtl-applied','1');
+}catch(e){}})();
