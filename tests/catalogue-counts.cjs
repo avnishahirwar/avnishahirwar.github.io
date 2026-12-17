@@ -14,7 +14,8 @@ module.exports = function getCatalogueCounts(root) {
   const canonicalCalculatorUrls = [...new Set([...sitemapCalculatorUrls, ...qualityPassUrls])].sort();
   const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
   const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-    .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+    .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls)
+    .filter(url => !sitemapCalculatorUrls.includes(url)));
   const searchableInternationalPaths = [
     '/international/vat-calculator.html',
     '/international/uk-student-loan-calculator.html',
