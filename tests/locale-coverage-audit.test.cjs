@@ -78,6 +78,28 @@ test('audit report distinguishes route coverage from translation quality', () =>
 });
 
 
+test('audit checks self-canonical and reciprocal hreflang links for indexable locale pages', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-locales-hreflang-'));
+  try {
+    write(root, 'calculators/emi.html', '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/calculators/emi.html"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/emi.html"></head></html>');
+    write(root, 'hi/calculators/emi.html', '<html lang="hi"><head><link rel="canonical" href="https://friendlycalculator.in/hi/calculators/emi.html"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/emi.html"><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/emi.html"></head><script src="/assets/site-shell.js"></script></html>');
+
+    const report = auditLocaleCoverage(root, ['hi']);
+    assert.equal(report.locales.hi.missingCanonicalCount, 0);
+    assert.equal(report.locales.hi.missingSelfHreflangCount, 0);
+    assert.equal(report.locales.hi.missingReciprocalHreflangCount, 1, 'English page must link back to the Hindi edition');
+    assert.match(renderMarkdown(report), /Missing reciprocal hreflang/);
+
+    write(root, 'calculators/emi.html', '<html lang="en"><head><link rel="canonical" href="https://friendlycalculator.in/calculators/emi.html"><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/emi.html"><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/emi.html"></head></html>');
+    write(root, 'hi/calculators/emi.html', '<html lang="hi"><head><link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculators/emi.html"><link rel="alternate" hreflang="hi" href="https://friendlycalculator.in/hi/calculators/emi.html"></head><script src="/assets/site-shell.js"></script></html>');
+    const missingCanonical = auditLocaleCoverage(root, ['hi']);
+    assert.equal(missingCanonical.locales.hi.missingCanonicalCount, 1);
+    assert.equal(missingCanonical.locales.hi.missingSelfHreflangCount, 0);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('canonical language catalogue defines 50 unique available locales and correct writing directions', () => {
   const { DEFAULT_LOCALES } = require('../scripts/audit-locale-coverage.cjs');
   const locales = languageCatalogue.locales;
