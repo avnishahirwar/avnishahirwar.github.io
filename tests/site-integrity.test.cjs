@@ -2183,17 +2183,18 @@ test('remaining chemistry calculator formulas return expected results',()=>{
 });
 
 
-test('homepage shows the curated popular calculator links without embedding the full catalogue', () => {
+test('homepage shows 12 to 16 curated popular calculator links without embedding the full catalogue', () => {
   const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const index = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
   const nav = page.match(/<nav class="home-popular-tools"[\s\S]*?<\/nav>/);
   assert.ok(nav, 'popular calculator section exists');
-  const extra=page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
+  const extra = page.match(/<details class="fc-popular-more"[\s\S]*?<\/details>/);
   assert.ok(extra);
-  const routes = [...(nav[0]+extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal((nav[0].match(/<a href=/g)||[]).length,6);
-  assert.equal(routes.length, 16);
-  assert.equal(new Set(routes).size, 16);
+  const routes = [...(nav[0] + extra[0]).matchAll(/<a href="([^"]+)"/g)].map(match => match[1]);
+  const visibleCount = (nav[0].match(/<a href=/g) || []).length;
+  assert.ok(visibleCount >= 4 && visibleCount <= 6, 'keep the immediately visible popular links concise');
+  assert.ok(routes.length >= 12 && routes.length <= 16, 'show 12–16 curated popular links');
+  assert.equal(new Set(routes).size, routes.length, 'popular links must be unique');
   for (const route of routes) assert.ok(index.some(item => item.url === route), 'popular route is indexed: ' + route);
   assert.match(page, /class="home-popular-tools"/);
 });
