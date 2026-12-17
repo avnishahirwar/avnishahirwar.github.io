@@ -54,3 +54,13 @@ test('the hub makes the lender decision caveat explicit', () => {
   assert.match(hub, /Lenders make the final decision/i);
   assert.match(hub, /do not confirm lender approval|final decision/i);
 });
+
+test('credit utilization results include an accessible used-versus-available limit chart', () => {
+  const script = fs.readFileSync(path.join(root, 'assets/extra-calculators.js'), 'utf8');
+  const page = fs.readFileSync(path.join(root, 'calculators/credit-utilization-calculator.html'), 'utf8');
+  assert.match(page, /extra-calculators\.js/);
+  assert.match(script, /case'utilization':[\s\S]*?'Used credit':v\.balance/);
+  assert.match(script, /kind==='utilization'[\s\S]*?Credit limit breakdown/);
+  assert.match(script, /setAttribute\('role','img'\)/);
+  assert.match(script, /not a credit score or a lender decision/);
+});
