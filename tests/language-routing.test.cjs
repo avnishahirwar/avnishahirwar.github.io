@@ -175,7 +175,7 @@ test('Marathi homepage is configured with a self-canonical route and reciprocal 
   assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/mr\/"/);
   assert.match(page, /hreflang="mr" href="https:\/\/friendlycalculator\.in\/mr\/"/);
   assert.match(shell, /mr:{home:'मुख्यपृष्ठ'/);
-  assert.match(shell, /mr:'\/mr\/index\.html'/);
+  assert.match(shell, /mr:'\/mr\/'/);
 });
 
 
