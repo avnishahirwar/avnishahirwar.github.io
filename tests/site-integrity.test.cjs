@@ -2312,9 +2312,9 @@ test('Header regional selectors use consistent readable sizing and Settings mirr
   assert.ok(css.includes('.fc-global-links>.fc-country-format-control') && css.includes('height:44px!important'), 'Header regional selectors must share consistent dimensions.');
   assert.ok(shell.includes('regionalMarkup.innerHTML=currencyControl+countryControl+unitControl'));
   assert.ok(!shell.includes('primaryNav.append(currencyControl,countryFormatLabel,unitControl)'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'));
+  assert.ok(shell.includes('countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)'));
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'));
   assert.ok(!shell.includes("addSettingRow('fc-display-units-row'"));
 });
 
@@ -2354,9 +2354,9 @@ test('shared shell visually replaces legacy page-level headers and footers', () 
   assert.ok(script.includes('body > header:not(.fc-global-header)'));
   assert.ok(script.includes('body > .top'));
   assert.ok(script.includes('body > footer:not(.fc-global-footer)'));
-  assert.match(script, /node\\.hidden\\s*=\\s*(?:true|!0)/);
-  assert.match(script, /node\\.setAttribute\\(["']aria-hidden["'],["']true["']\\)/);
-  assert.match(script, /hasPageContent=!!node\\.querySelector/);
+  assert.ok(script.includes('node.hidden=!0'));
+  assert.ok(script.includes('node.setAttribute("aria-hidden","true")'));
+  assert.ok(script.includes('hasPageContent=!!node.querySelector'));
   assert.ok(script.includes('navNodes.forEach'), 'Only legacy navigation should be hidden when the header also contains page content');
   assert.match(script, /fc-global-footer-links/);
 });
@@ -2465,9 +2465,9 @@ test('About and Methodology use the hostname-gated shared analytics bootstrap', 
   assert.ok(shell.includes('gtm.js?id=GTM-MGJQH4DB'));
   for (const relative of ['calculator/about.html', 'calculator/methodology.html']) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(html, /assets\\/site-shell\\.js/, relative + ' must load the shared shell');
-    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL/i, relative + ' must not bypass the hostname guard');
-    assert.doesNotMatch(html, /gtag\\(['"]config['"],\\s*['"]G-QVWQSEDRGL['"]\\)/i, relative + ' must not contain a direct GA4 config');
+    assert.ok(html.includes('/assets/site-shell.js'), relative + ' must load the shared shell');
+    assert.ok(!html.includes('googletagmanager.com/gtag/js?id=G-QVWQSEDRGL'), relative + ' must not bypass the hostname gate');
+    assert.ok(!html.includes("gtag('config','G-QVWQSEDRGL')"), relative + ' must not contain a direct GA4 config');
   }
 });
 
