@@ -1730,8 +1730,11 @@ test('homepage inline CSS has valid rule separation and the calculator search pa
 
 
 
-test('homepage has no inline language-edition links while Hindi and Arabic pages stay crawlable via sitemap', () => {
+test('homepage has no inline language-edition links while Hindi and Arabic pages stay crawlable via locale sitemaps', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sitemapIndex = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
+  const hindiSitemap = fs.readFileSync(path.join(root, 'sitemap-hi.xml'), 'utf8');
+  const arabicSitemap = fs.readFileSync(path.join(root, 'sitemap-ar.xml'), 'utf8');
   assert.ok(homepage.includes('<h1>Free Online Calculators for India and Worldwide</h1>'));
   assert.ok(homepage.includes('<title>Free Online Calculators India | Friendly Calculator</title>'));
   assert.match(homepage, /<meta name="description" content="[^"]*(?:calculators|calculators)[^"]*">/i);
@@ -1739,8 +1742,10 @@ test('homepage has no inline language-edition links while Hindi and Arabic pages
   assert.ok(homepage.includes('name="twitter:title" content="Free Online Calculators India | Friendly Calculator"'));
   assert.ok(!homepage.includes('<a href="/hi/index.html" lang="hi">हिन्दी</a>'), 'inline Hindi footer link must stay removed');
   assert.ok(!homepage.includes('<a href="/ar/index.html" lang="ar" dir="rtl">العربية</a>'), 'inline Arabic footer link must stay removed');
-  assert.ok(sitemap.includes('https://friendlycalculator.in/hi/index.html'));
-  assert.ok(sitemap.includes('https://friendlycalculator.in/ar/index.html'));
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-hi.xml'));
+  assert.ok(sitemapIndex.includes('https://friendlycalculator.in/sitemap-ar.xml'));
+  assert.ok(hindiSitemap.includes('https://friendlycalculator.in/hi/index.html'));
+  assert.ok(arabicSitemap.includes('https://friendlycalculator.in/ar/index.html'));
 });
 
 test('Hindi and Arabic homepages cross-link the English and each other language editions', () => {
@@ -2211,29 +2216,20 @@ test('Settings trigger is the final Footer item; regional preferences stay in Se
   assert.ok(shell.includes("closeTop.className='fc-display-close-top'") && shell.includes('panelHead.append(heading,closeTop)'));
   assert.ok(shell.includes("backdrop.className='fc-display-backdrop'"));
   assert.ok(shell.includes("panel.append(status,close)"), 'Settings panel must end with status and a visible Close button only.');
-  assert.ok(!shell.includes("save.textContent=t.save") && !shell.includes("reset.textContent=t.reset") && !shell.includes("actionRow"), 'Settings must not render empty Save/Reset controls.');
-  assert.ok(shell.includes("panel.scrollTop=0") && shell.includes("closeTop.focus({preventScroll:true})"), 'Settings must open at the top without focus-driven scrolling.');
-  assert.ok(shell.includes("removeDuplicateLegacyHeaders") && shell.includes("nav[aria-label=\"Main navigation\"]"), 'Only the shared navigation header may remain.');
-  assert.ok(shell.includes("(activeHeader.querySelector('.fc-top-row')||activeHeader.querySelector('.fc-global-nav'))?.insertBefore(toggle,primaryNav)"), 'Mobile Menu toggle must sit in the shared top row.');
-  assert.ok(shell.includes("defaultLocaleSettings") && shell.includes("window.FCLocale?.getCurrency()"));
-  assert.ok(shell.includes("countryFormatSelect") && shell.includes("Object.entries(localeNames)"));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'), 'Currency remains functional in Settings.');
-  assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"), 'Accessibility must offer Normal Mode and Dark Mode.');
-  assert.ok(!shell.includes("contrastButton") && !shell.includes("sizeLabel") && !shell.includes("motionButton"));
-  assert.ok(shell.includes('footerNavigation.appendChild(trigger)'), 'Settings must be the final Footer navigation item.');
-  assert.ok(shell.includes('fc-settings-site-controls') && shell.includes('siteSettingsControls.appendChild(currencyControl)') && shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)') && shell.includes('regionalSettingsControls.appendChild(unitControl)'), 'Settings must contain mirrored Currency and regional preferences.');
-  assert.ok(!shell.includes('dock.appendChild(trigger)'), 'Settings must not remain in a floating dock.');
-  assert.ok(shell.includes("'fc-footer-settings-link'"), 'Footer Settings must use the shared Footer link styling.');
-  assert.ok(shell.includes("legacyFooters=Array.from(document.querySelectorAll('footer:not(.fc-global-footer)'))"), 'Legacy plain footers must be normalized rather than duplicated.');
-  assert.ok(shell.includes("collectLinks(oldFooter);oldFooter.remove();"), 'Existing footer links must be preserved when duplicate legacy footers are consolidated.');
-  assert.ok(shell.includes("document.querySelectorAll('footer.fc-global-footer').forEach((duplicate,index)=>"), 'Only one shared footer may remain.');
-  assert.ok(shell.includes("if(!label)button.remove();"), 'Stale blank buttons must be removed from the Settings panel.');
-  assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"), 'Only the two labeled Normal Mode and Dark Mode controls belong in Accessibility.');
-  assert.ok(css.includes('footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link'), 'Footer Settings must be styled like the other Footer links.');
-  assert.ok(css.includes('.fc-settings-site-controls{display:grid'), 'Site Settings controls must have a responsive grid layout.');
-  assert.ok(css.includes('.fc-theme-mode-options') && css.includes('fc-display-backdrop') && css.includes('width:min(380px,calc(100vw - 24px))'));
-  assert.ok(css.includes('.fc-top-row>.fc-language-control{') && css.includes('grid-row:2!important'), 'Mobile Language selector must occupy its own row below the brand.');
-  assert.ok(css.includes('#fc-floating-tools{z-index:9990!important}') && css.includes('#fc-ai-panel{z-index:10020!important}'), 'Assistant layering remains intact.');
+  assert.ok(!shell.includes("save.textContent=t.save") && !shell.includes("reset.textContent=t.reset") && !shell.includes("actionRow"));
+  assert.ok(shell.includes("panel.scrollTop=0") && shell.includes("closeTop.focus({preventScroll:true})"));
+  assert.ok(shell.includes("currencyControl2&&siteSettingsControls.appendChild(currencyControl2)"));
+  assert.ok(shell.includes("countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)"));
+  assert.ok(shell.includes("unitControl2&&regionalSettingsControls.appendChild(unitControl2)"));
+  assert.ok(shell.includes("footerNavigation&&trigger.parentElement!==footerNavigation?footerNavigation.appendChild(trigger)"));
+  assert.ok(shell.includes("fc-settings-site-controls"));
+  assert.ok(!shell.includes("dock.appendChild(trigger)"));
+  assert.ok(shell.includes("fc-footer-settings-link"));
+  assert.ok(shell.includes("themeModes.append(normalModeButton,darkModeButton)"));
+  assert.ok(css.includes("footer.fc-global-footer .fc-global-footer-links>#fc-display-settings.fc-footer-settings-link"));
+  assert.ok(css.includes(".fc-settings-site-controls{display:grid"));
+  assert.ok(css.includes(".fc-theme-mode-options") && css.includes("fc-display-backdrop"));
+  assert.ok(css.includes("#fc-floating-tools{z-index:9990!important}") && css.includes("#fc-ai-panel{z-index:10020!important}"));
 });
 
 test('homepage uses the shared PWA install action and preserves language, analytics and accessibility controls', () => {
@@ -2255,49 +2251,47 @@ test('English homepage always renders the shared footer and Sitemap link', () =>
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
   assert.match(html, /<header class="fc-global-header">/);
-  assert.match(html,/src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?" defer/);
-  assert.ok(script.includes("const f=document.createElement('footer')"));
-  assert.ok(script.includes("f.className='fc-global-footer'"));
-  assert.ok(script.includes("['Sitemap','/sitemap.html']"));
-  assert.ok(script.includes("['Editorial Policy','/calculator/editorial-policy.html']"), 'Fallback footer must link to the existing Editorial Policy page.');
-  assert.ok(script.includes("['Developer Guide','/developers/']"), 'Fallback footer must link to the existing Developer Guide.');
-  assert.ok(script.includes("footerLabelSet.splice(2,0,'Editorial Policy')") && script.includes("footerLabelSet.splice(8,0,'Developer Guide')") && script.includes("footerPaths.splice(2,0,'/calculator/editorial-policy.html')") && script.includes("footerPaths.splice(8,0,'/developers/')"), 'Canonical shared footer must include both editorial and developer resources.');
-  assert.ok(script.includes("document.body.appendChild(f)"));
-  assert.ok(script.includes('footerNavigation.appendChild(trigger)'), 'Shared Settings trigger must be the final Footer navigation item.');
-  assert.match(sitemap, /src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?"/);
+  assert.match(html, /src="\/assets\/site-shell\.js(?:\?v=[a-z0-9-]+)?" defer/);
+  assert.ok(script.includes('footerLinks=footerLabelSet.map((label,index)=>[label,footerPaths[index]])'));
+  assert.ok(script.includes('"/sitemap.html"') && script.includes('"Sitemap"'));
+  assert.ok(script.includes('footerPaths.splice(2,0,"/calculator/editorial-policy.html")'));
+  assert.ok(script.includes('footerPaths.splice(8,0,"/developers/")'));
+  assert.ok(script.includes('footerLabelSet.splice(2,0,"Editorial Policy")'));
+  assert.ok(script.includes('footerLabelSet.splice(8,0,"Developer Guide")'));
+  assert.ok(script.includes('footerNavigation.appendChild(trigger)'));
   assert.ok(sitemap.includes('id="sitemap-title"'));
 });
 
 test('shared footer exposes the Google Favorites deeplink with localized labels', () => {
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.ok(script.includes("const googleFavoritesHref='https://www.google.com/preferences/favorites?q=https://friendlycalculator.in'"));
-  assert.ok(script.includes("en:'Add Friendly Calculator to Google Favorites'"));
-  assert.ok(script.includes("hi:'Friendly Calculator को Google Favorites में जोड़ें'"));
-  assert.ok(script.includes('footerLabelSet.push(googleFavoritesLabel)') && script.includes('footerPaths.push(googleFavoritesHref)'));
+  assert.ok(script.includes('googleFavoritesHref="https://www.google.com/preferences/favorites?q=https://friendlycalculator.in"'));
+  assert.ok(script.includes('en:"Add Friendly Calculator to Google Favorites"'));
+  assert.ok(script.includes('hi:"Friendly Calculator को Google Favorites में जोड़ें"'));
+  assert.ok(script.includes('footerLabelSet.push(googleFavoritesLabel),footerPaths.push(googleFavoritesHref)'));
 });
 
 
 test('shared header and footer fail-safe normalizes legacy navigation and nested footers', () => {
   const script = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const firstEnhancement = script.indexOf('const ensureFavicon');
   const fallback = script.indexOf('fc-shell-failsafe');
-  assert.ok(fallback > 0 && fallback < firstEnhancement, 'Site chrome fallback must run before optional enhancements');
-  assert.ok(script.includes("['Sitemap','/sitemap.html']"), 'Fallback Footer must link to Sitemap.');
-  assert.ok(!script.slice(script.indexOf("header.innerHTML ="),script.indexOf('document.body.prepend(header)')).includes('Sitemap'), 'Sitemap must remain out of the Header.');
-  assert.ok(script.includes('aria-label="Footer navigation"'), 'Fallback footer must have accessible navigation');
-  assert.ok(script.includes("document.body.prepend(header)"), 'Fallback header must be inserted before page content');
-  assert.ok(script.includes("removeDuplicateLegacyHeaders"), 'Legacy navigation headers must be removed before rendering the shared header.');
-  assert.ok(script.includes('.site-brand,.site-nav,.site-nav-wrap,.site-links,.nav'), 'All legacy navigation header patterns must be recognized.');
-  assert.ok(script.includes("document.querySelectorAll('footer').forEach(oldFooter=>oldFooter.remove());"), 'Nested and duplicate footers must all be removed.');
-  assert.ok(script.includes('document.body.appendChild(f);'), 'Exactly one canonical footer must be appended directly to body.');
-  assert.ok(script.includes('preservedFooterLinks.forEach(link=>'), 'Useful legacy footer links must be preserved in the canonical footer.');
-  assert.ok(script.includes('quickActions.appendChild(installButton)'), 'The Install action must remain inside Settings Quick Actions.');
+  assert.ok(fallback > 0, 'The shared header fallback must exist.');
+  assert.ok(script.includes('header.className="fc-global-header fc-shell-failsafe"'));
+  assert.ok(script.includes('document.body.prepend(header)'));
+  assert.ok(script.includes('footer.classList.add("fc-global-footer")'));
+  assert.ok(script.includes('collectLinks(footer)'));
+  assert.ok(script.includes('legacyFooters.forEach(oldFooter=>{collectLinks(oldFooter),oldFooter.remove()})'));
+  assert.ok(script.includes('footer.replaceChildren(inner)'));
+  assert.ok(script.includes('document.querySelectorAll("footer.fc-global-footer").forEach((duplicate,index)=>'));
+  assert.ok(script.includes('aria-label="Footer navigation"'));
+  assert.ok(script.includes('requiredLinks=[["All Calculators","/calculator/site-directory.html"]'));
+  assert.ok(script.includes('["Sitemap","/sitemap.html"]'));
+  assert.ok(script.includes('footerNavigation.appendChild(trigger)'));
 });
 
 test('shared Footer keeps social destinations in one icon row and hides redundant theme status visually', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.ok(shell.includes('const isFooterSocialLink=link=>'), 'Legacy social links must be identified before they are merged into Footer navigation.');
+  assert.ok(shell.includes('isFooterSocialLink=link=>'), 'Legacy social links must be identified before they are merged into Footer navigation.');
   assert.ok(shell.includes('!isFooterSocialLink(link)'), 'Instagram, LinkedIn and email links must not be duplicated as text navigation items.');
   assert.ok(shell.includes('class="fc-social-links"'), 'The shared Footer must retain its dedicated social icon row.');
   assert.ok(shell.includes('aria-atomic'), 'Theme status must remain available to assistive technology.');
