@@ -10,7 +10,19 @@ const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedF
 const root = path.join(__dirname, '..');
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
 const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+  .filter(category => qualityReviewCategoryIds.has(category.id))
+  .flatMap(category => category.urls)
+  .filter(url => {
+    const file = path.join(root, url.slice(1));
+    if (!fs.existsSync(file)) return false;
+    const html = fs.readFileSync(file, 'utf8');
+    const canonicalTag = html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i);
+    const canonical = canonicalTag && canonicalTag[0].match(/\\bhref=["']([^"']+)["']/i);
+    const robotsTag = html.match(/<meta\\b[^>]*\\bname=["']robots["'][^>]*>/i);
+    const robots = robotsTag && robotsTag[0].match(/\\bcontent=["']([^"']+)["']/i);
+    return !!canonical && canonical[1] === 'https://friendlycalculator.in' + url &&
+      !!robots && /\\bnoindex\\b/i.test(robots[1]);
+  }));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
