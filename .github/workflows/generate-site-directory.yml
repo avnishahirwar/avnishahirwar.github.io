@@ -7,7 +7,11 @@ on:
       - 'scripts/build-site-directory.cjs'
       - 'scripts/generate-physics-calculator-directory.cjs'
       - 'scripts/sync-calculator-counts.cjs'
+      - 'scripts/generate-llms-full.py'
+      - 'llms-full.txt'
       - 'scripts/build-what-we-do.cjs'
+      - 'scripts/generate-llms-full.py'
+      - 'llms-full.txt'
       - 'config/site-directory-category-assignments.json'
       - 'assets/calculator-search-index-additions.json'
       - 'calculators/**'
@@ -40,7 +44,7 @@ jobs:
         with:
           node-version: 20
       - name: Rebuild generated catalogue outputs in dependency order
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs
+        run: node scripts/merge-search-index.cjs && python3 scripts/generate-llms-full.py && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs
       - name: Verify generated catalogue outputs are committed
         run: git diff --exit-code
 
@@ -57,6 +61,8 @@ jobs:
           node-version: 20
       - name: Merge current search-index additions
         run: node scripts/merge-search-index.cjs
+      - name: Regenerate the full AI-readable calculator index
+        run: python3 scripts/generate-llms-full.py
       - name: Generate the current canonical XML sitemap before building the directory
         run: node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs
       - name: Regenerate the human-readable sitemap from the merged index
