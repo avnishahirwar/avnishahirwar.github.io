@@ -23,7 +23,8 @@ const EXCLUDED_PATHS = new Set([
   'schema/_homepage.html',
   'hi/schema/_homepage.html',
   'calculators/psi-converter.html',
-  'seo-meta-tags.html'
+  'seo-meta-tags.html',
+  'embed/promotional-widget-snippet.html'
 ]);
 // Manually maintained additive URL-set covering canonical pages that the
 // locale generator excludes by policy; the top-level index must always list it.
