@@ -16,12 +16,12 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
   assert.match(index, /<sitemapindex\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const urls = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   const expectedBase = [
-    `https://friendlycalculator.in/sitemap.xml`,
-    `https://friendlycalculator.in/sitemap-uk-us.xml`,
-    `https://friendlycalculator.in/sitemap-architecture.xml`,
-    `https://friendlycalculator.in/sitemap-news.xml`,
-    ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
-    `https://friendlycalculator.in/sitemap-newsroom.xml`
+    `${origin}/sitemap.xml`,
+    `${origin}/sitemap-uk-us.xml`,
+    `${origin}/sitemap-architecture.xml`,
+    ...(hasRecentNews ? [`${origin}/sitemap-news.xml`] : []),
+    `${origin}/sitemap-newsroom.xml`,
+    `${origin}/sitemap-additions.xml`
   ];
   assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');

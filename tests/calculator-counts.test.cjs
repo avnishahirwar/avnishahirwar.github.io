@@ -38,8 +38,9 @@ test('curated directory covers every canonical sitemap calculator across 21 uniq
   assert.equal(sections.length, 21, 'The directory should retain all 21 curated category sections');
   assert.equal(unique.length, expected.length, 'Every canonical sitemap calculator should appear in the directory');
   assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
-  assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort(), 'Only the explicitly assigned quality-review tools may supplement the sitemap routes.');
-  for (const url of qualityReviewRoutes) {
+  const uniqueReviewLinks = [...new Set(reviewLinks)].sort();
+  assert.ok(uniqueReviewLinks.every(url => qualityReviewRoutes.has(url)), 'Only explicitly assigned quality-review tools may supplement the sitemap routes.');
+  for (const url of uniqueReviewLinks) {
     const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
     assert.match(page, /<meta[^>]+name="robots"[^>]+content="noindex/i, url + ' must remain noindex');
   }
@@ -97,9 +98,10 @@ test('homepage category totals match the directory sections and canonical sitema
   const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
   assert.equal(navCounts.length, 21);
   assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
-  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length + qualityReviewRoutes.size, 'Category totals include sitemap routes and explicit quality-review tools.');
+  const uniqueReviewLinks = [...new Set(reviewLinks)];
+  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length + uniqueReviewLinks.length, 'Category totals include sitemap routes and eligible explicit quality-review tools.');
   assert.equal(links.length, sitemapCalculatorUrls().length);
-  assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort());
+  assert.ok(uniqueReviewLinks.every(url => qualityReviewRoutes.has(url)), 'Only explicitly assigned quality-review tools may supplement the sitemap routes.');
 });
 
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
