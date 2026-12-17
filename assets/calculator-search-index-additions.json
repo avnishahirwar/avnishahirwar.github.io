@@ -2205,6 +2205,13 @@
     "description": "Free freezer storage life calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Frequency Converter",
+    "url": "/calculators/frequency-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "frequency converter, frequency, cps, hertz, hz, kilohertz, khz, megahertz, mhz, gigahertz, ghz",
+    "description": "Convert frequency values between common units using clearly stated unit factors."
+  },
+  {
     "name": "Fridge Storage Space Calculator",
     "url": "/calculators/fridge-storage-space.html",
     "category": "Home & Garden",
@@ -3045,6 +3052,13 @@
     "description": "Doors and hardware count by floor plan."
   },
   {
+    "name": "Internal Rate of Return Calculator",
+    "url": "/calculators/internal-rate-of-return-irr-calculator.html",
+    "category": "Finance",
+    "keywords": "internal rate of return, irr, investment return, cash flow, discount rate, net present value, npv",
+    "description": "Estimate an investment's internal rate of return from dated or periodic cash flows; review timing assumptions."
+  },
+  {
     "name": "Intraday Trade Net Profit Calculator",
     "url": "/calculators/intraday-trade-net-profit-calculator.html",
     "category": "Finance",
@@ -3701,6 +3715,13 @@
     "category": "Construction & DIY",
     "keywords": "log cabin logs count calculator",
     "description": "Free Log Cabin Logs Count with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Long Addition Calculator",
+    "url": "/calculators/long-addition-calculator.html",
+    "category": "Mathematics",
+    "keywords": "long addition, column addition, multi digit addition, addition calculator, add numbers",
+    "description": "Add multi-digit numbers with a clear column-addition layout."
   },
   {
     "name": "Long Jump Run Up Calculator",
@@ -4576,6 +4597,13 @@
     "category": "Religious & Community",
     "keywords": "orthodox pascha date calculator",
     "description": "Calculate an educational Julian-calendar Pascha date and its Gregorian display date for a chosen year."
+  },
+  {
+    "name": "Oscar Marathon Calculator",
+    "url": "/calculators/oscar-marathon-calculator.html",
+    "category": "Entertainment",
+    "keywords": "oscar marathon, movie marathon, film runtime, watch schedule, movie duration",
+    "description": "Plan a movie marathon from film runtimes and available viewing time."
   },
   {
     "name": "Outdoor Movie Screen Size Calculator",
@@ -6335,11 +6363,32 @@
     "description": "Free spice conversion calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Spring Rate Converter",
+    "url": "/calculators/spring-rate-converter.html",
+    "category": "Engineering",
+    "keywords": "spring rate, spring stiffness, n/mm, lb/in, coil spring, force per distance",
+    "description": "Convert spring stiffness between common force-per-distance units."
+  },
+  {
+    "name": "Square Kilometers to Acres Conversion",
+    "url": "/calculators/square-kilometers-to-acres-conversion.html",
+    "category": "Unit Conversion",
+    "keywords": "square kilometers to acres, km2 to acres, area conversion, land area",
+    "description": "Convert square kilometres to acres using the exact area conversion factor."
+  },
+  {
     "name": "Square Metre to Square Feet Calculator – Both Directions",
     "url": "/calculators/square-metre-to-square-feet-calculator.html",
     "category": "Conversion",
     "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
     "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
+  },
+  {
+    "name": "Square Yard Converter",
+    "url": "/calculators/square-yard-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "square yard, square yards, sq yd, area conversion, square feet, square metres",
+    "description": "Convert square yards to other common area units."
   },
   {
     "name": "Squat One Rep Max Calculator",
@@ -6580,6 +6629,13 @@
     "description": "Compare user-entered TOP500 HPL Rmax and theoretical Rpeak values, convert PFLOP/s to TFLOP/s, and understand the limits of a dated benchmark result."
   },
   {
+    "name": "Torr to atm Conversion",
+    "url": "/calculators/torr-to-atm-conversion.html",
+    "category": "Unit Conversion",
+    "keywords": "torr to atm, torr, atmosphere, pressure conversion, pascal, mmhg",
+    "description": "Convert pressure values between torr and standard atmospheres."
+  },
+  {
     "name": "Trade Balance Calculator",
     "url": "/calculators/trade-balance-calculator.html",
     "category": "Finance",
@@ -6781,6 +6837,13 @@
     "category": "Everyday Life",
     "keywords": "water tank capacity calculator",
     "description": "Free water tank capacity calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Watt Converter",
+    "url": "/calculators/watt-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "watt converter, watts, kilowatt, kw, milliwatt, mw, power conversion",
+    "description": "Convert electrical power values between watts and common multiples."
   },
   {
     "name": "Webinar Capacity Calculator",
