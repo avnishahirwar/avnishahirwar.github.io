@@ -178,10 +178,10 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       if (lang !== locale.toLowerCase()) missingLangCount++;
       if (!/\/assets\/site-shell\.js(?:[?#"'])/i.test(page.html)) missingSiteShellCount++;
       const ownCanonical = canonicalHref(page.html);
-      if (!ownCanonical) missingCanonicalCount++;
+      if (!ownCanonical || normalizePublicPath(ownCanonical) !== normalizePublicPath(publicPathForFile(page.file))) missingCanonicalCount++;
       const sourceLang = lang || locale.toLowerCase();
       const sourcePath = canonicalPathForPage(page);
-      if (!hasHreflang(page.html, sourceLang, sourcePath || publicPathForFile(page.file))) missingSelfHreflangCount++;
+      if (!hasHreflang(page.html, sourceLang, page.file)) missingSelfHreflangCount++;
       for (const alternate of alternateLinks(page.html)) {
         if (alternate.hreflang === 'x-default') continue;
         const targetPath = normalizePublicPath(alternate.href);
