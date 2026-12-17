@@ -1863,7 +1863,8 @@ test('custom Stamp Duty and US 401(k) pages skip the generic calculator injector
     assert.match(html, /data-fc-native-calculator/, file + ' must declare its native calculator UI');
   }
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /!document\.querySelector\('\[data-fc-native-calculator\]'\)/);
+  assert.ok(shell.includes('!document.querySelector("[data-fc-native-calculator]")'));
+  assert.ok(shell.includes('calcScript.src="/assets/page-calculators.js"'));
 });
 
 test('four chemistry batch calculators are complete and discoverable', () => {
