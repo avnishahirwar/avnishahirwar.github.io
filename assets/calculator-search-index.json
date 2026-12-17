@@ -29456,5 +29456,40 @@
     "category": "Technology, Computing & AI",
     "keywords": "uptime SLA downtime calculator service level agreement availability percentage allowable downtime day month year",
     "description": "Convert a service uptime percentage into allowable downtime for a day, month or year."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "advanced math calculator graphing functions numerical derivatives definite integrals quadratic roots 2x2 matrix calculations",
+    "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "Day of the Week for a Historical Date Calculator",
+    "url": "/calculators/day-of-week-for-historical-date-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "day of week historical date calculator Julian Gregorian calendar weekday historical date",
+    "description": "Find the weekday of any historical date in the Julian or Gregorian calendar, for example 15 August 1947 was a Friday, with the same day in the other calendar."
+  },
+  {
+    "name": "Indian Eras Year Converter",
+    "url": "/calculators/indian-eras-year-converter.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "Indian eras year converter Vikram Samvat Shaka Samvat Kali Yuga Buddhist Era Bengali San Gupta Kollam era Gregorian year",
+    "description": "See any Gregorian year in Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist Era, Bengali San, Gupta and Kollam eras at a glance, with the before- and after-new-year values."
+  },
+  {
+    "name": "Julian to Gregorian Date Converter",
+    "url": "/calculators/julian-to-gregorian-date-converter.html",
+    "category": "Converters, Data & Technology",
+    "keywords": "Julian Gregorian date converter Old Style New Style dates Julian Day Number weekday date gap",
+    "description": "Convert dates between the Julian and Gregorian calendars, with the weekday, Julian Day Number and the day gap, plus worked examples for 1582, 1752 and 1917."
+  },
+  {
+    "name": "Reign Length Calculator",
+    "url": "/calculators/reign-length-calculator.html",
+    "category": "Date, Time & Work",
+    "keywords": "reign length calculator king queen accession end date regnal years months days historical reign duration",
+    "description": "Calculate the length of a reign in years, months and days from the accession and end dates, with the regnal year and well-documented worked examples."
   }
 ]
