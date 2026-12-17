@@ -19,6 +19,7 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
     `https://friendlycalculator.in/sitemap.xml`,
     `https://friendlycalculator.in/sitemap-uk-us.xml`,
     `https://friendlycalculator.in/sitemap-architecture.xml`,
+    `https://friendlycalculator.in/sitemap-news.xml`,
     ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
     `https://friendlycalculator.in/sitemap-newsroom.xml`
   ];
