@@ -71,6 +71,14 @@ html[data-fc-theme="dark"] .fc-header-search-option:hover,html[data-fc-theme="da
   width:auto!important;min-width:0!important;max-width:100%!important;
   white-space:normal!important;overflow-wrap:anywhere;
  }
+ html body header.fc-global-header .fc-top-row>.fc-global-brand .fc-brand-copy{
+  flex:1 1 80px!important;min-width:0!important;max-width:calc(100% - 55px)!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+ html body header.fc-global-header .fc-top-row>.fc-global-brand .fc-brand-copy>span,
+ html body header.fc-global-header .fc-top-row>.fc-global-brand .fc-brand-copy>small{
+  display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;
+ }
  html body header.fc-global-header .fc-top-row>.fc-nav-toggle{
   grid-column:2!important;grid-row:1!important;
   justify-self:end!important;min-width:76px!important;
