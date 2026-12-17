@@ -3,6 +3,9 @@
   if (window.__fcBankRatesWidget) return;
   window.__fcBankRatesWidget = true;
   const path = location.pathname.toLowerCase();
+  const locale = (document.documentElement.lang || (path.match(/^\/([a-z]{2,3})\//) || [])[1] || 'en').toLowerCase().split('-')[0];
+  const isHindi = locale === 'hi';
+  const tx = (english, hindi) => isHindi ? hindi : english;
   // Match whole slug segments. A naive /rd-/ test also matches "bird-seed",
   // "benford-s-law" and "lord-date", which would place a deposit table on
   // pages that have nothing to do with bank rates.
@@ -42,8 +45,8 @@
   section.className = 'fc-bank-rates';
   section.setAttribute('data-fc-bank-rates', '1');
   section.setAttribute('aria-live', 'polite');
-  const title = isSimpleInterest ? 'Savings account rates (reference)' : isSavings ? 'Savings account interest rates' : isSip ? 'Investment return assumptions' : isLoan ? 'Official lending benchmarks & rate sources' : 'Bank deposit interest rates';
-  section.innerHTML = '<h2>' + title + '</h2><p>Loading the latest verified public rate data…</p>';
+  const title = isSimpleInterest ? tx('Savings account rates (reference)', 'बचत खाते की ब्याज दरें (संदर्भ)') : isSavings ? tx('Savings account interest rates', 'बचत खाते की ब्याज दरें') : isSip ? tx('Investment return assumptions', 'निवेश रिटर्न की मान्यताएँ') : isLoan ? tx('Official lending benchmarks & rate sources', 'आधिकारिक ऋण मानक और ब्याज दर स्रोत') : tx('Bank deposit interest rates', 'बैंक जमा ब्याज दरें');
+  section.innerHTML = '<h2>' + title + '</h2><p>' + tx('Loading the latest verified public rate data…', 'नवीनतम सत्यापित सार्वजनिक दरों का डेटा लोड हो रहा है…') + '</p>';
   const heading = main.querySelector('h1');
   const intro = heading && heading.parentElement;
   if (intro && intro.parentNode) intro.parentNode.insertBefore(section, intro.nextSibling);
@@ -51,7 +54,7 @@
 
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const date = value => {
-    if (!value) return 'date not supplied by source';
+    if (!value) return tx('date not supplied by source', 'स्रोत ने तारीख नहीं दी');
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? esc(value) : d.toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'});
   };
@@ -104,28 +107,28 @@
       ];
       let html = '';
       if (isSimpleInterest) {
-        html += '<p>These are published savings-account rates for reference only. This calculator continues to apply the simple-interest formula to the rate and time entered by the visitor. A bank may calculate savings interest on daily balances and credit it periodically, so the bank product terms are not identical to this calculator model.</p>';
+        html += '<p>' + tx('These are published savings-account rates for reference only. This calculator continues to apply the simple-interest formula to the rate and time entered by the visitor. A bank may calculate savings interest on daily balances and credit it periodically, so the bank product terms are not identical to this calculator model.', 'ये प्रकाशित बचत-खाता दरें केवल संदर्भ के लिए हैं। यह कैलकुलेटर आगंतुक द्वारा दर्ज दर और अवधि पर साधारण ब्याज का सूत्र लागू करता है। बैंक दैनिक शेष राशि पर ब्याज की गणना करके उसे समय-समय पर जमा कर सकता है, इसलिए बैंक की उत्पाद-शर्तें इस कैलकुलेटर की गणना से अलग हो सकती हैं।') + '</p>';
       }
       if (isSip) {
-        html += '<p><strong>SIP is not a bank deposit.</strong> The return entered in this calculator is a hypothetical market-linked assumption, not a bank interest rate or guaranteed return. Bank FD/RD rates are not used in the SIP formula.</p>';
-        html += '<p>Compare published FD rates as a separate deposit alternative when available. These rates are not applied to the SIP projection.</p>';
+        html += '<p><strong>' + tx('SIP is not a bank deposit.', 'SIP बैंक जमा नहीं है।') + '</strong> ' + tx('The return entered in this calculator is a hypothetical market-linked assumption, not a bank interest rate or guaranteed return. Bank FD/RD rates are not used in the SIP formula.', 'इस कैलकुलेटर में दर्ज रिटर्न एक काल्पनिक बाजार-संबंधित मान्यता है, बैंक की ब्याज दर या गारंटीकृत रिटर्न नहीं। SIP के सूत्र में बैंक की सावधि जमा या आवर्ती जमा दरों का उपयोग नहीं होता।') + '</p>';
+        html += '<p>' + tx('Compare published FD rates as a separate deposit alternative when available. These rates are not applied to the SIP projection.', 'जहाँ उपलब्ध हो, प्रकाशित सावधि जमा दरों की अलग जमा विकल्प के रूप में तुलना करें। इन दरों को SIP अनुमान में लागू नहीं किया जाता।') + '</p>';
       } else if (isLoan) {
-        html += '<p>RBI policy benchmarks are not the same as a bank\'s customer loan APR. Actual loan offers depend on credit profile, product, fees and lender terms.</p>';
+        html += '<p>' + tx('RBI policy benchmarks are not the same as a bank\'s customer loan APR. Actual loan offers depend on credit profile, product, fees and lender terms.', 'RBI के नीतिगत मानक बैंक की ग्राहक ऋण वार्षिक दर के समान नहीं होते। वास्तविक ऋण प्रस्ताव आपकी क्रेडिट प्रोफ़ाइल, उत्पाद, शुल्क और ऋणदाता की शर्तों पर निर्भर करते हैं।') + '</p>';
       }
       if (showBankRates && active.length) {
-        html += '<div class="fc-rate-scroll"><table><thead><tr><th>Bank</th><th>Product</th><th>Tenure</th><th>General</th><th>Senior citizen</th><th>Effective from</th><th>Official source</th></tr></thead><tbody>';
+        html += '<div class="fc-rate-scroll"><table><thead><tr><th>' + tx('Bank', 'बैंक') + '</th><th>' + tx('Product', 'उत्पाद') + '</th><th>' + tx('Tenure', 'अवधि') + '</th><th>' + tx('General', 'सामान्य') + '</th><th>' + tx('Senior citizen', 'वरिष्ठ नागरिक') + '</th><th>' + tx('Effective from', 'लागू होने की तारीख') + '</th><th>' + tx('Official source', 'आधिकारिक स्रोत') + '</th></tr></thead><tbody>';
         active.forEach(row => {
-          html += '<tr><td>' + esc(row.bank) + '</td><td>' + esc(row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(effectiveDateIsCredible(row.effective_date, data.checked_at) ? row.effective_date : 'Not stated by source') + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">View bank</a></td></tr>';
+          html += '<tr><td>' + esc(row.bank) + '</td><td>' + esc(isHindi && row.product === 'FD' ? 'सावधि जमा' : isHindi && row.product === 'RD' ? 'आवर्ती जमा' : row.product) + '</td><td>' + esc(row.tenure) + '</td><td>' + esc(row.general_rate) + '%</td><td>' + (row.senior_rate == null ? '—' : esc(row.senior_rate) + '%') + '</td><td>' + esc(effectiveDateIsCredible(row.effective_date, data.checked_at) ? row.effective_date : tx('Not stated by source', 'स्रोत ने नहीं बताया')) + '</td><td><a href="' + esc(row.source) + '" target="_blank" rel="noopener noreferrer">' + tx('View bank', 'बैंक पेज देखें') + '</a></td></tr>';
         });
         html += '</tbody></table></div>';
       } else if (showBankRates) {
-        html += '<p>No recently verified bank deposit rows are available for this view. Unverified rates are withheld; check the official source links below for current terms.</p>';
+        html += '<p>' + tx('No recently verified bank deposit rows are available for this view. Unverified rates are withheld; check the official source links below for current terms.', 'इस दृश्य के लिए हाल में सत्यापित बैंक जमा दरें उपलब्ध नहीं हैं। असत्यापित दरें नहीं दिखाई जातीं; वर्तमान शर्तों के लिए नीचे दिए आधिकारिक स्रोत लिंक देखें।') + '</p>';
       }
       if (isLoan && rbi.length) {
         const visibleRbi = rbi.filter(row => /Policy Repo Rate|Bank Rate|Base Rate|MCLR|Standing Deposit Facility Rate/i.test(row.label));
         if (visibleRbi.length) {
-        html += '<p><strong>' + (isLoan ? 'RBI lending / policy benchmarks' : 'RBI reference rates') + '</strong></p><div class="fc-rate-scroll"><table><thead><tr><th>Benchmark</th><th>Rate</th><th>Effective / as at</th></tr></thead><tbody>';
-        visibleRbi.forEach(row => { html += '<tr><td>' + esc(row.label) + '</td><td>' + esc(row.rate) + '</td><td>' + esc(effectiveDateIsCredible(row.effective_date, data.checked_at) ? row.effective_date : 'Not stated by source') + '</td></tr>'; });
+        html += '<p><strong>' + (isLoan ? tx('RBI lending / policy benchmarks', 'RBI ऋण / नीतिगत मानक') : tx('RBI reference rates', 'RBI संदर्भ दरें')) + '</strong></p><div class="fc-rate-scroll"><table><thead><tr><th>' + tx('Benchmark', 'मानक') + '</th><th>' + tx('Rate', 'दर') + '</th><th>' + tx('Effective / as at', 'लागू / तारीख') + '</th></tr></thead><tbody>';
+        visibleRbi.forEach(row => { html += '<tr><td>' + esc(isHindi && row.label === 'Policy Repo Rate' ? 'नीति रेपो दर' : isHindi && row.label === 'Bank Rate' ? 'बैंक दर' : isHindi && row.label === 'Base Rate' ? 'बेस दर' : isHindi && row.label === 'MCLR' ? 'MCLR' : isHindi && row.label === 'Standing Deposit Facility Rate' ? 'स्थायी जमा सुविधा दर' : row.label) + '</td><td>' + esc(row.rate) + '</td><td>' + esc(effectiveDateIsCredible(row.effective_date, data.checked_at) ? row.effective_date : tx('Not stated by source', 'स्रोत ने नहीं बताया')) + '</td></tr>'; });
         html += '</tbody></table></div>';
         }
       }
@@ -133,32 +136,35 @@
         const loanProduct = /education/.test(path) ? 'Education Loan'
           : /car|vehicle/.test(path) ? 'Car Loan'
           : /personal/.test(path) ? 'Personal Loan'
+          : /gold/.test(path) ? 'Gold Loan'
           : 'Home Loan';
         const loanSources = (Array.isArray(data.loan_rate_sources) ? data.loan_rate_sources : [])
           .filter(item => item.product === loanProduct);
         if (loanSources.length) {
-          html += '<p><strong>Official bank ' + esc(loanProduct.toLowerCase()) + ' rate pages</strong></p><p>' +
+          const localizedLoanProduct = isHindi ? ({'Education Loan':'शिक्षा ऋण','Car Loan':'कार ऋण','Personal Loan':'व्यक्तिगत ऋण','Gold Loan':'गोल्ड लोन','Home Loan':'गृह ऋण'}[loanProduct] || loanProduct) : loanProduct.toLowerCase();
+          html += '<p><strong>' + tx('Official bank ' + loanProduct.toLowerCase() + ' rate pages', 'बैंक के आधिकारिक ' + localizedLoanProduct + ' दर पेज') + '</strong></p><p>' +
             loanSources.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') +
-            '</p><p class="fc-rate-note">Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; RBI benchmarks are not individual loan quotes.</p>';
+            '</p><p class="fc-rate-note">' + tx('Customer rates depend on credit score, income, loan type, amount and fees. Check the lender page for the offer applicable to you; RBI benchmarks are not individual loan quotes.', 'ग्राहक दरें क्रेडिट स्कोर, आय, ऋण के प्रकार, राशि और शुल्क पर निर्भर करती हैं। अपने लिए लागू प्रस्ताव के लिए ऋणदाता का पेज देखें; RBI मानक किसी व्यक्ति के ऋण प्रस्ताव नहीं हैं।') + '</p>';
         }
       }
       if (showBankRates && active.length) {
-        html += '<p class="fc-rate-note">Each figure is copied from the bank\'s own published rate card. Where the column says "Not stated by source", the bank published the rate without a machine-readable effective date, so confirm it on the bank page before acting on it.</p>';
+        html += '<p class="fc-rate-note">' + tx('Each figure is copied from the bank\'s own published rate card. Where the column says "Not stated by source", the bank published the rate without a machine-readable effective date, so confirm it on the bank page before acting on it.', 'हर आँकड़ा बैंक की अपनी प्रकाशित दर-सूची से लिया गया है। जहाँ "स्रोत ने नहीं बताया" लिखा है, वहाँ बैंक ने मशीन-पठनीय लागू तारीख के बिना दर प्रकाशित की है; इसलिए कोई निर्णय लेने से पहले बैंक पेज पर इसकी पुष्टि करें।') + '</p>';
       }
-      html += '<p class="fc-rate-meta">Data checked: ' + (data.checked_at ? date(data.checked_at) : 'No automated rate refresh has completed yet') + '. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.</p>';
+      html += '<p class="fc-rate-meta">' + tx('Data checked: ', 'डेटा जाँच: ') + (data.checked_at ? date(data.checked_at) : tx('No automated rate refresh has completed yet', 'अभी तक कोई स्वचालित दर-संशोधन पूरा नहीं हुआ है')) + tx('. Rates may change without notice. Verify the exact amount, tenure, payout option, eligibility and booking-date rate directly with the bank.', '। दरें बिना सूचना बदल सकती हैं। सही राशि, अवधि, भुगतान विकल्प, पात्रता और बुकिंग-तारीख की दर की सीधे बैंक से पुष्टि करें।') + '</p>';
       if (visibleStatuses.length) {
-        html += '<p class="fc-rate-note">Official source pages: ' + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
+        html += '<p class="fc-rate-note">' + tx('Official source pages: ', 'आधिकारिक स्रोत पेज: ') + visibleStatuses.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
       } else if (!status.length) {
         const fallback = isLoan ? fallbackSources.filter(item => /RBI/.test(item.bank))
           : (isSavings || isSimpleInterest) ? fallbackSources.filter(item => item.product === 'Savings')
           : fallbackSources.filter(item => item.bank !== 'RBI');
-        html += '<p class="fc-rate-note">Official sources: ' + fallback.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
+        html += '<p class="fc-rate-note">' + tx('Official sources: ', 'आधिकारिक स्रोत: ') + fallback.map(item => '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.bank) + '</a>').join(' · ') + '</p>';
       }
-      html += '<p class="fc-rate-note"><a href="/calculators/bank-interest-rates-directory.html">Official rate pages for more Indian banks &rarr;</a></p>';
-      html += '<p class="fc-rate-note">' + esc(data.disclaimer || '') + '</p>';
+      html += '<p class="fc-rate-note"><a href="' + (isHindi ? '/hi/calculators/bank-interest-rates-directory.html' : '/calculators/bank-interest-rates-directory.html') + '">' + tx('Official rate pages for more Indian banks &rarr;', 'भारत के अधिक बैंकों के आधिकारिक दर पेज &rarr;') + '</a></p>';
+      const disclaimer = isHindi ? 'ये संकेतात्मक दरें आधिकारिक सार्वजनिक पेजों से ली गई हैं। बैंक की दरें राशि, अवधि, ग्राहक के प्रकार, निकासी विकल्प और बुकिंग की तारीख पर निर्भर करती हैं। RBI मानक व्यक्तिगत ऋण प्रस्ताव नहीं हैं। लागू उत्पाद की शर्तों की सीधे संबंधित संस्था से पुष्टि करें। SIP रिटर्न बाजार से जुड़े अनुमान हैं, बैंक जमा दरें नहीं।' : (data.disclaimer || '');
+      html += '<p class="fc-rate-note">' + esc(disclaimer) + '</p>';
       section.innerHTML = '<h2>' + title + '</h2>' + html;
     })
     .catch(() => {
-      section.innerHTML = '<h2>' + title + '</h2><p>Live rate data is temporarily unavailable. No rate is being estimated. Please check the linked bank or RBI source directly.</p><p><a href="https://www.rbi.org.in/?id=12656" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a> · <a href="https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" target="_blank" rel="noopener noreferrer">SBI deposit rates</a> · <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates" target="_blank" rel="noopener noreferrer">ICICI FD rates</a></p>';
+      section.innerHTML = '<h2>' + title + '</h2><p>' + tx('Live rate data is temporarily unavailable. No rate is being estimated. Please check the linked bank or RBI source directly.', 'लाइव दरों का डेटा अस्थायी रूप से उपलब्ध नहीं है। कोई दर अनुमानित नहीं की जा रही है। कृपया जुड़े हुए बैंक या RBI स्रोत को सीधे देखें।') + '</p><p><a href="https://www.rbi.org.in/?id=12656" target="_blank" rel="noopener noreferrer">' + tx('Reserve Bank of India', 'भारतीय रिज़र्व बैंक') + '</a> · <a href="https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" target="_blank" rel="noopener noreferrer">' + tx('SBI deposit rates', 'SBI जमा दरें') + '</a> · <a href="https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates" target="_blank" rel="noopener noreferrer">' + tx('ICICI FD rates', 'ICICI सावधि जमा दरें') + '</a></p>';
     });
 })();
