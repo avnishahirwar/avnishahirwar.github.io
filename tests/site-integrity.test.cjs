@@ -291,9 +291,9 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
   assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'));
+  assert.ok(shell.includes('countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)'));
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'));
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -2322,7 +2322,7 @@ test('legacy All Pages footer links are excluded while Sitemap remains', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /isFooterDirectoryLink=link=>/);
   assert.match(shell, /!isFooterDirectoryLink\(link\)/);
-  assert.ok(shell.includes("['Sitemap','/sitemap.html']"));
+  assert.ok(shell.includes('"/sitemap.html"') && shell.includes('"Sitemap"'));
   assert.doesNotMatch(shell, /'All Pages Directory'/);
   assert.doesNotMatch(shell, /'सभी पेज'/);
 });
@@ -2345,7 +2345,7 @@ test('all localized legacy page-directory footer links are filtered by path and 
   assert.match(shell, /فهرس الصفحات/);
   assert.doesNotMatch(shell, /'Startseite','Verzeichnis'/);
   assert.doesNotMatch(shell, /'الرئيسية','الدليل'/);
-  assert.ok(shell.includes("['Sitemap','/sitemap.html']"));
+  assert.ok(shell.includes('"/sitemap.html"') && shell.includes('"Sitemap"'));
 });
 
 
@@ -2354,9 +2354,9 @@ test('shared shell visually replaces legacy page-level headers and footers', () 
   assert.ok(script.includes('body > header:not(.fc-global-header)'));
   assert.ok(script.includes('body > .top'));
   assert.ok(script.includes('body > footer:not(.fc-global-footer)'));
-  assert.ok(script.includes('node.hidden = true'));
-  assert.ok(script.includes("node.setAttribute('aria-hidden', 'true')"));
-  assert.ok(script.includes('const hasPageContent = !!node.querySelector'));
+  assert.match(script, /node\\.hidden\\s*=\\s*(?:true|!0)/);
+  assert.match(script, /node\\.setAttribute\\(["']aria-hidden["'],["']true["']\\)/);
+  assert.match(script, /hasPageContent=!!node\\.querySelector/);
   assert.ok(script.includes('navNodes.forEach'), 'Only legacy navigation should be hidden when the header also contains page content');
   assert.match(script, /fc-global-footer-links/);
 });
@@ -2433,15 +2433,17 @@ test('calculator pages show the requested non-advice disclaimer beside the calcu
 });
 
 
-test('homepage primary navigation links to the global calculators hub before Everyday', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const navStart = html.indexOf('<nav id="fc-primary-navigation"');
-  assert.notEqual(navStart, -1, 'Homepage primary navigation must exist');
-  const nav = html.slice(navStart, html.indexOf('</nav>', navStart));
-  const globalLink = nav.indexOf('<a href="/international/">Global Calculators</a>');
-  const everydayLink = nav.indexOf('<a href="/calculator/everyday-calculators.html">Everyday</a>');
-  assert.ok(globalLink >= 0, 'Global Calculators link must be present');
-  assert.ok(everydayLink > globalLink, 'Global Calculators must precede Everyday');
+test('homepage primary navigation places Global Calculators before Everyday', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const start = shell.indexOf('primaryLinks=');
+  const end = shell.indexOf(',productLabels=', start);
+  assert.ok(start >= 0 && end > start, 'Shared primary navigation definition must exist');
+  const primary = shell.slice(start, end);
+  const globalIndex = primary.indexOf('[nav.global,globalCalculatorsUrl]');
+  const everydayIndex = primary.indexOf('links[4]');
+  assert.ok(globalIndex >= 0, 'Global Calculators link must be present');
+  assert.ok(everydayIndex > globalIndex, 'Global Calculators must precede Everyday');
+  assert.ok(!shell.slice(shell.indexOf('moreLinks='), shell.indexOf(',navLink=')).includes('links[4]'), 'Everyday must not be duplicated in More');
 });
 
 
@@ -2458,13 +2460,14 @@ test('Fuel Cost Calculator copy has clear inputs and no stale catalogue count or
 
 test('About and Methodology use the hostname-gated shared analytics bootstrap', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /const isProductionAnalyticsHost=\['friendlycalculator\.in','www\.friendlycalculator\.in'\]/);
-  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.ok(shell.includes('isProductionAnalyticsHost=["friendlycalculator.in","www.friendlycalculator.in"]'));
+  assert.ok(shell.includes('if(isProductionAnalyticsHost&&'));
+  assert.ok(shell.includes('gtm.js?id=GTM-MGJQH4DB'));
   for (const relative of ['calculator/about.html', 'calculator/methodology.html']) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(html, /assets\/site-shell\.js/, relative + ' must load the shared shell');
-    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL/i, relative + ' must not bypass the hostname guard');
-    assert.doesNotMatch(html, /gtag\(['"]config['"],\s*['"]G-QVWQSEDRGL['"]\)/i, relative + ' must not contain a direct GA4 config');
+    assert.match(html, /assets\\/site-shell\\.js/, relative + ' must load the shared shell');
+    assert.doesNotMatch(html, /googletagmanager\\.com\\/gtag\\/js\\?id=G-QVWQSEDRGL/i, relative + ' must not bypass the hostname guard');
+    assert.doesNotMatch(html, /gtag\\(['"]config['"],\\s*['"]G-QVWQSEDRGL['"]\\)/i, relative + ' must not contain a direct GA4 config');
   }
 });
 
@@ -2501,23 +2504,17 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
   assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
+  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form>label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
 
   const fieldGridMarker = [
-    'main .fields > .field,',
-    'main .fc-fields > .fc-field,',
-    'main .mc-fields > .mc-field,',
-    'main .mortgage-tool-fields > .mortgage-tool-field,',
-    'main #extraForm > .field,',
-    'main form#gst-live-form > label {',
-    '  display: grid !important;'
+    'main .fields>.field,main .fc-fields>.fc-field,main .mc-fields>.mc-field,main .mortgage-tool-fields>.mortgage-tool-field,main #extraForm>.field,main form#gst-live-form>label{display:grid!important;'
   ].join('\n');
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
   assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\) minmax\(0,\s*1\.15fr\)/);
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
-  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
+  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields>.field,');
   assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
