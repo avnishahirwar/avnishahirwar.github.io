@@ -314,3 +314,17 @@ body>#fc-ai-lazy-launch{position:static!important;display:flex!important;width:m
     letter-spacing: 0 !important;
   }
 }
+
+/* Compact wordmark for narrow 320px handsets; preserve the accessible brand mark and name. */
+@media (max-width: 360px) {
+  .fc-global-header .fc-global-brand { gap: 6px !important; }
+  .fc-global-header .fc-global-brand .fc-brand-copy > span {
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    line-height: 1.1 !important;
+  }
+  .fc-global-header .fc-global-brand .fc-brand-copy > small {
+    display: none !important;
+  }
+}
