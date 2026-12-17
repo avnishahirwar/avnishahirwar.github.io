@@ -34,7 +34,13 @@ function mainWords(html) {
   let s = html.replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
   const m = s.match(/<main[\s\S]*?<\/main>/i);
   if (m) s = m[0];
-  return s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const text = s.replace(/<[^>]+>/g, ' ');
+  // Whitespace tokenisation is invalid for space-free scripts: a 400-character
+  // Chinese paragraph counts as one "word". Count CJK ideographs and kana
+  // individually so real prose is measured instead of undercounted.
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/g) || []).length;
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return words + cjk;
 }
 
 function applyNoindex(html) {
