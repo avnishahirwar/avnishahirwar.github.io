@@ -1160,3 +1160,6 @@ body header.fc-global-header .fc-global-brand b{color:#f3c329!important}
   body header.fc-global-header .fc-nav-toggle { display:none!important; }
   body header.fc-global-header .fc-global-links { display:flex!important; }
 }
+
+/* Keep the shared brand marks visually aligned on compact screens. */
+@media(max-width:640px){.fc-global-footer .fc-footer-intro .fc-footer-mark{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;flex-basis:38px!important}}
