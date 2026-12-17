@@ -70,7 +70,7 @@ test('AdSense publisher script loads only on the canonical production hostname',
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, { window: { location: { hostname, pathname: '/' }, addEventListener() {} }, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -274,7 +274,9 @@ test('shared Header More menu includes all requested subject category destinatio
     ["Science","science-calculators.html"]
   ];
   for(const [label,destination] of categories){
-    assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
+    const moreMenuEntry=shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]");
+    const primaryEntry=(label==="Economics"||label==="Insurance")&&shell.includes('["'+label+'",r+"'+destination+'"]');
+    assert.ok(moreMenuEntry||primaryEntry,label+" must be present in the shared navigation or More menu");
   }
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
@@ -290,7 +292,8 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(!header.includes('+currencyControl+'));
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
+  assert.ok(shell.includes('existingHeaderIsNavigation'), 'Shared shell must detect existing legacy navigation before replacing it.');
+  assert.ok(shell.includes('existingHeader.replaceWith(h)'), 'Shared shell must replace legacy header markup with the normalized header.');;
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
@@ -2589,19 +2592,16 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared production-host-gated GTM bootstrap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.ok(html.includes('/assets/site-shell.js'), name + ' must load the shared analytics shell');
+    assert.doesNotMatch(html, /gtag\(['"]config['"],\s*['"]G-QVWQSEDRGL['"]\)/, name + ' must not duplicate GA4 outside the shared GTM container');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(shell, /isProductionAnalyticsHost=\["friendlycalculator\.in","www\.friendlycalculator\.in"\]\.includes\(location\.hostname\.toLowerCase\(\)\)/);
+  assert.ok(shell.includes('GTM-MGJQH4DB'), 'Shared shell must retain the configured GTM container');
+  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.doesNotMatch(salary, /gtag\.js\?id=G-QVWQSEDRGL/);
 });

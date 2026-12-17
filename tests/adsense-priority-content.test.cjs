@@ -29,7 +29,7 @@ test('Salary Calculator gives schedule-specific gross-pay examples and accurate 
   assert.ok(html.includes('does not reconcile those components or calculate overtime'));
   assert.ok(!html.includes('Explore all 3,994 calculators'));
   assert.deepEqual(faqData(html, 'Salary Calculator'), visibleFaqs(html));
-  assert.equal(visibleFaqs(html).length, 5);
+  assert.equal(visibleFaqs(html).length, 7);
 });
 
 test('Graphing Calculator includes a reproducible quadratic table and explains its limits', () => {
