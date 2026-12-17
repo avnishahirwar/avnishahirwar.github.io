@@ -32,7 +32,7 @@ test('international directory links only to existing country-oriented and genera
 });
 
 test('international directory has self-canonical, English language metadata and a clear estimate disclaimer', () => {
-  assert.match(globalPage, /<html\\b[^>]*\\blang="en"[^>]*>/);
+  assert.match(globalPage, /<html\b[^>]*\blang="en"[^>]*>/);
   assert.match(globalPage, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\//);
   assert.match(globalPage, /hreflang="x-default"/);
   assert.match(globalPage, /not tax, legal, financial or investment advice/i);
@@ -51,7 +51,7 @@ test('primary navigation follows category order and exposes the international hu
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
   for(const category of ["Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
-    assert.ok(new RegExp("['\\\"]"+category+"['\\\"]").test(shell),category+" must remain included in More navigation");
+    assert.ok(shell.includes("['"+category+"'") || shell.includes('["'+category+'"'),category+" must remain included in More navigation");
   }
   const moreCategoryStart=shell.indexOf("moreCategoryLinks=[");
   const moreCategoryEnd=shell.indexOf("],moreLinks=",moreCategoryStart);
