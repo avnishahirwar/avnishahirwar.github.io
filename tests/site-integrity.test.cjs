@@ -1632,9 +1632,9 @@ test('homepage stays lightweight while the full canonical calculator catalogue r
   }
 });
 
-test('human sitemap contains every canonical search-index URL once and is reproducibly generated', () => {
+test('human sitemap contains every sitemap-eligible canonical calculator URL once and is reproducibly generated', () => {
   const humanSitemap = fs.readFileSync(path.join(root, 'sitemap.html'), 'utf8');
-  const entries = JSON.parse(fs.readFileSync(path.join(root, 'assets/calculator-search-index.json'), 'utf8'));
+  const entries = require('../scripts/sync-calculator-counts.cjs').publishedCalculatorEntries();
   const urls = [...humanSitemap.matchAll(/<li class="sitemap-item" data-search="[^"]*"><a href="([^"]+)">/g)]
     .map(match => match[1]);
   assert.equal(urls.length, entries.length);
