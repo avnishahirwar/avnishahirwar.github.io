@@ -92,11 +92,11 @@ function hasHreflang(html, locale, urlPath) {
 }
 
 function linkAttribute(tag, name) {
-  return tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*["\\']([^"\\']+)["\\']', 'i'))?.[1] || null;
+  return tag.match(new RegExp('\\b' + name + '\\s*=\\s*["\']([^"\']+)["\']', 'i'))?.[1] || null;
 }
 
 function alternateLinks(html) {
-  return (html.match(/<link\\b[^>]*>/gi) || []).flatMap(tag => {
+  return (html.match(/<link\b[^>]*>/gi) || []).flatMap(tag => {
     if ((linkAttribute(tag, 'rel') || '').toLowerCase() !== 'alternate') return [];
     const hreflang = linkAttribute(tag, 'hreflang');
     const href = linkAttribute(tag, 'href');
@@ -123,7 +123,7 @@ function publicPathForFile(file) {
 }
 
 function canonicalHref(html) {
-  const tag = (html.match(/<link\\b[^>]*>/gi) || [])
+  const tag = (html.match(/<link\b[^>]*>/gi) || [])
     .find(item => (linkAttribute(item, 'rel') || '').toLowerCase() === 'canonical');
   return tag ? linkAttribute(tag, 'href') : null;
 }
@@ -177,6 +177,21 @@ function auditLocaleCoverage(root, locales = DEFAULT_LOCALES) {
       const lang = page.html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
       if (lang !== locale.toLowerCase()) missingLangCount++;
       if (!/\/assets\/site-shell\.js(?:[?#"'])/i.test(page.html)) missingSiteShellCount++;
+      const ownCanonical = canonicalHref(page.html);
+      if (!ownCanonical) missingCanonicalCount++;
+      const sourceLang = lang || locale.toLowerCase();
+      const sourcePath = canonicalPathForPage(page);
+      if (!hasHreflang(page.html, sourceLang, sourcePath || publicPathForFile(page.file))) missingSelfHreflangCount++;
+      for (const alternate of alternateLinks(page.html)) {
+        if (alternate.hreflang === 'x-default') continue;
+        const targetPath = normalizePublicPath(alternate.href);
+        const targetPage = targetPath ? pagesByPublicPath.get(targetPath) : null;
+        if (!targetPage) continue;
+        const targetHasReciprocal = alternateLinks(targetPage.html).some(candidate =>
+          candidate.hreflang === sourceLang && normalizePublicPath(candidate.href) === sourcePath
+        );
+        if (!targetHasReciprocal) missingReciprocalHreflangCount++;
+      }
       const englishPath = page.file.slice(locale.length + 1);
       if (!hasHreflang(page.html, 'en', englishPath)) missingHreflangCount++;
       const englishMain = englishMainByPath.get(englishPath);
