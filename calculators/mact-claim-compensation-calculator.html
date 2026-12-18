@@ -216,9 +216,10 @@ $('claimForm').addEventListener('submit',function(e){
    ['Annual established income',annual],['Future prospects addition',withFuture-annual],['Annual income after personal deduction',dependency],['Loss of dependency (multiplier '+m+')',loss],['Loss of estate',estate],['Loss of consortium',consortium],['Funeral expenses',funeral],['Tentative total',total]
   ]);
  }else{
-  var incomeI=num('iIncome'),disability=num('iDisability');
+  var incomeI=num('iIncome'),disability=num('iDisability'),medicalDisability=num('iMedicalDisability');
   if(incomeI<=0){showError('Enter a monthly established income greater than zero.');return;}
   if(disability<0||disability>100){showError('Enter a functional loss of earning capacity from 0% to 100%.');return;}
+  if(medicalDisability<0||medicalDisability>100){showError('Enter the medical disability percentage from 0% to 100%.');return;}
   if(disability>0&&!m){showError('The age entered is outside the supported permanent-injury multiplier table. Seek legal review or enter 0 only when no permanent earning-capacity loss is claimed.');return;}
   var futureI=disability>0?selectedFuture('iFuture',age,$('iEmployment').value):0;
   var annualI=incomeI*12,enhanced=annualI*(1+futureI),lossI=disability>0?enhanced*(disability/100)*m:0;
@@ -227,7 +228,7 @@ $('claimForm').addEventListener('submit',function(e){
   var lossLabel=disability>0?'Loss of future earning capacity ('+disability+'% × multiplier '+m+')':'Loss of future earning capacity (no permanent loss entered)';
   var rowsI=[['Annual established income',annualI],['Future prospects addition',enhanced-annualI],['Annual income after future prospects',enhanced],[lossLabel,lossI]].concat(heads).concat([['Tentative total',totalI]]);
   var multiplierSummary=disability>0?'Multiplier '+m:'No multiplier applied because no permanent earning-capacity loss was entered';
-  showResult(totalI,'Injury claim · Age '+age+' · '+multiplierSummary+' · Functional earning-capacity loss '+disability+'% · Future prospects '+(futureI*100).toFixed(0)+'%',rowsI);
+  showResult(totalI,'Injury claim · Age '+age+' · '+multiplierSummary+' · Medical disability recorded '+medicalDisability+'% (context only) · Functional earning-capacity loss '+disability+'% · Future prospects '+(futureI*100).toFixed(0)+'%',rowsI);
  }
 });
 $('claimForm').addEventListener('reset',function(){setTimeout(function(){syncCaseMode();$('result').style.display='none';$('errorBox').classList.add('mact-hidden');updateAges();},0);});
