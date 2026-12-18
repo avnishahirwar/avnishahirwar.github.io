@@ -85,6 +85,20 @@ let lastmodByFile;
 function loadLastmodMap() {
   if (lastmodByFile) return lastmodByFile;
   lastmodByFile = new Map();
+  let shallowRepository = false;
+  try {
+    shallowRepository = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim() === 'true';
+  } catch {
+    // Non-Git working copies may omit lastmod; they must not be mistaken for shallow clones.
+  }
+  if (shallowRepository) {
+    throw new Error('Cannot generate sitemap from a shallow Git checkout. Configure actions/checkout with fetch-depth: 0 so lastmod values reflect actual file changes.');
+  }
+
   try {
     // Read file dates in one Git history walk instead of spawning a process
     // for every HTML page in the repository.
