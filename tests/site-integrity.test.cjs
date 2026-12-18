@@ -60,17 +60,26 @@ test('AdSense publisher script loads only on the canonical production hostname',
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
   function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
     const inserted = [];
+    const content = Array(words).fill('content').join(' ');
     const document = {
+      readyState: 'complete',
       documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
       querySelector: selector => {
-        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
+        if (selector === 'main') return hasMain ? { innerText: content, textContent: content } : null;
         if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        if (selector === 'title') return { textContent: 'Example calculator' };
+        if (selector === 'meta[name="description"]') return { getAttribute: () => 'A clear calculator description with inputs, method, example and assumptions for visitors.' };
+        if (selector === 'link[rel="canonical"]') return { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' };
         return null;
       },
+      querySelectorAll: selector => selector === 'main h1' ? [{}] : [],
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, {
+      window: { location: { hostname, pathname: '/calculators/example.html' }, __fcCmpLoaded: true, addEventListener() {} },
+      document
+    });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
