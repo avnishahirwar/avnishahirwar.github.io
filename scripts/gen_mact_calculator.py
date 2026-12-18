@@ -4,7 +4,7 @@
 Rules verified via web search in this session:
 - Multiplier (Sarla Verma v. DTC, 2009): age 15-20 & 21-25 -> 18, 26-30 -> 17,
   31-35 -> 16, 36-40 -> 15, 41-45 -> 14, 46-50 -> 13, 51-55 -> 11,
-  56-60 -> 10, 61-65 -> 8, above 65 -> 5.
+  56-60 -> 9, 61-65 -> 7, above 65 -> 5.
 - Future prospects (Pranay Sethi, 2017): salaried permanent: <40 +50%,
   40-50 +30%, 50-60 +15%; self-employed/fixed salary: <40 +40%,
   40-50 +25%, 50-60 +10%; 60+ -> none.
@@ -30,7 +30,7 @@ DESC = ("Estimate motor-accident death or disability compensation under the Moto
 SHARED_JS = """const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;"""
 
 FIELDS = """
-<label class="fc-field" for="{s}-i0">Deceased's / injured's age (years)<input id="{s}-i0" type="number" step="1" value="35" min="1" max="120" required><span class="fc-muted">Multiplier depends on this age (Sarla Verma table).</span></label>
+<label class="fc-field" for="{s}-i0">Deceased's / injured's age (years)<input id="{s}-i0" type="number" step="1" value="35" min="15" max="120" required><span class="fc-muted">Multiplier depends on this age (Sarla Verma table).</span></label>
 <label class="fc-field" for="{s}-i1">Monthly income (₹)<input id="{s}-i1" type="number" step="any" value="30000" min="0" required></label>
 <label class="fc-field" for="{s}-i2">Employment type<select id="{s}-i2"><option value="salaried" selected>Salaried (permanent job)</option><option value="self">Self-employed / fixed salary</option></select></label>
 <label class="fc-field" for="{s}-i3">Number of dependent family members<input id="{s}-i3" type="number" step="1" value="3" min="0" max="30" required><span class="fc-muted">Dependants who lived off the deceased's income.</span></label>
@@ -46,8 +46,8 @@ function multiplier(age){
   if(age<=45) return 14;
   if(age<=50) return 13;
   if(age<=55) return 11;
-  if(age<=60) return 10;
-  if(age<=65) return 8;
+  if(age<=60) return 9;
+  if(age<=65) return 7;
   return 5;
 }
 function prospects(age,emp){
@@ -65,7 +65,7 @@ function deduction(dep,married){
   return 1/5;
 }
 const age=Math.round(v.v0),mi=v.v1,emp=v.v2,dep=Math.round(v.v3),married=v.v4==='yes',heads=v.v5;
-if(!(age>=1&&age<=120))throw new Error('Enter an age between 1 and 120.');
+if(!(age>=15&&age<=120))throw new Error('Enter an age from 15 to 120; child and unusual-age claims need separate legal review.');
 if(!(mi>=0&&mi<=100000000))throw new Error('Enter a valid monthly income.');
 if(!(dep>=0&&dep<=30))throw new Error('Enter 0-30 dependants.');
 const annual=mi*12;
@@ -75,14 +75,14 @@ const ded=deduction(dep,married);
 const yearlyDep=incomeWithFP*(1-ded);
 const mult=multiplier(age);
 const dependency=Math.round(yearlyDep*mult);
-let conv=[];
+let conv=[],conventionalTotal=0;
 if(Array.isArray(heads)){
-  if(heads.includes('estate'))conv.push('Loss of estate: ₹15,000');
-  if(heads.includes('consortium'))conv.push('Loss of spousal consortium: ₹40,000');
-  if(heads.includes('funeral'))conv.push('Funeral expenses: ₹15,000');
-  if(heads.includes('parental'))conv.push('Parental/filial consortium: ₹40,000 × number of parents');
+  if(heads.includes('estate')){conv.push('Loss of estate: ₹15,000');conventionalTotal+=15000;}
+  if(heads.includes('consortium')){conv.push('Loss of spousal consortium: ₹40,000');conventionalTotal+=40000;}
+  if(heads.includes('funeral')){conv.push('Funeral expenses: ₹15,000');conventionalTotal+=15000;}
+  if(heads.includes('parental'))conv.push('Parental/filial consortium: ₹40,000 per eligible parent (not included in the total; confirm the eligible parent count separately)');
 }
-const convText=conv.length?conv.join('\\n'):'(none selected)';
+const convText=(conv.length?conv.join('\\n'):'(none selected)';
 return 'Step 1 – Annual income: ₹'+annual.toLocaleString('en-IN')+
 '\\nStep 2 – Future prospects ('+fp+'% per Pranay Sethi, age '+age+', '+ (emp==='salaried'?'salaried':'self-employed/fixed') +'): ₹'+Math.round(incomeWithFP).toLocaleString('en-IN')+
 '\\nStep 3 – Personal expenses deducted: '+Math.round(ded*100)+'% ('+ (married?'married':'bachelor') +', '+dep+' dependant'+(dep===1?'':'s')+')'+
@@ -90,7 +90,7 @@ return 'Step 1 – Annual income: ₹'+annual.toLocaleString('en-IN')+
 '\\nStep 4 – Multiplier (Sarla Verma, age '+age+'): ×'+mult+
 '\\nLoss of dependency: ₹'+dependency.toLocaleString('en-IN')+
 '\\nStep 5 – Conventional heads (base, Pranay Sethi 2017):\\n'+convText+
-'\\nEstimated total (before 10% era escalation): ₹'+dependency.toLocaleString('en-IN')+' + conventional heads'+
+'\\nEstimated total (before 10% era escalation; parental/filial consortium excluded unless separately quantified): ₹'+(dependency+conventionalTotal).toLocaleString('en-IN')+
 '\\nNote: tribunals also add amounts for pain & suffering, medical bills and disability in injury cases; the 10% escalation every 3 years since Pranay Sethi can raise the conventional heads.';"""
 
 EXAMPLE = ("A 35-year-old salaried employee earning ₹30,000/month with 3 dependants: annual income ₹3,60,000; "
@@ -110,7 +110,7 @@ def ld():
             {"@type": "Question", "name": "Which cases does this calculator cover?",
              "acceptedAnswer": {"@type": "Answer", "text": "Motor-accident death and injury claims computed under the Motor Vehicles Act using the Sarla Verma multiplier method and the Pranay Sethi future-prospects additions, as followed by MACTs across India."}},
             {"@type": "Question", "name": "How is the multiplier chosen?",
-             "acceptedAnswer": {"@type": "Answer", "text": "By the age of the deceased: 18 for ages up to 25, then reducing stepwise (17, 16, 15, 14, 13, 11, 10, 8) and 5 above 65, per the Sarla Verma table."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "By the age of the deceased: 18 for ages up to 25, then reducing stepwise (17, 16, 15, 14, 13, 11, 9, 7) and 5 above 65, per the Sarla Verma table."}},
             {"@type": "Question", "name": "What are the conventional heads?",
              "acceptedAnswer": {"@type": "Answer", "text": "Pranay Sethi fixed loss of estate at Rs 15,000, loss of spousal consortium at Rs 40,000 and funeral expenses at Rs 15,000, with 10% escalation every three years; parental consortium is Rs 40,000 for each parent."}},
             {"@type": "Question", "name": "Is this a legal advice tool?",
@@ -127,7 +127,7 @@ def page():
     faq = [("Which cases does this calculator cover?",
             "Motor-accident death and injury claims computed under the Motor Vehicles Act using the Sarla Verma multiplier method and the Pranay Sethi future-prospects additions, as followed by MACTs across India."),
            ("How is the multiplier chosen?",
-            "By the age of the deceased: 18 up to age 25, then reducing stepwise — 17, 16, 15, 14, 13, 11, 10, 8 — and 5 above 65, per the Sarla Verma table."),
+            "By the age of the deceased: 18 up to age 25, then reducing stepwise — 17, 16, 15, 14, 13, 11, 9, 7 — and 5 above 65, per the Sarla Verma table."),
            ("What are the conventional heads?",
             "Pranay Sethi (2017 Constitution Bench) fixed loss of estate at ₹15,000, loss of spousal consortium at ₹40,000 and funeral expenses at ₹15,000, to be escalated 10% every three years; parental/filial consortium is ₹40,000 for each parent."),
            ("What about injury (disablement) cases?",
@@ -179,7 +179,7 @@ def page():
 <p><strong>Step 1 — Annual income:</strong> monthly income × 12.</p>
 <p><strong>Step 2 — Future prospects (Pranay Sethi, 2017):</strong> salaried permanent job: +50% (below 40), +30% (40–50), +15% (50–60). Self-employed or fixed salary: +40% (below 40), +25% (40–50), +10% (50–60). None above 60.</p>
 <p><strong>Step 3 — Personal expenses (Sarla Verma):</strong> deduct ½ (single dependant / bachelor), ⅓ (2–3 dependants), ¼ (4–6 dependants) or ⅕ (more than 6) of the income computed in step 2.</p>
-<p><strong>Step 4 — Multiplier (Sarla Verma table, by age):</strong> 18 up to 25 years; 17 (26–30); 16 (31–35); 15 (36–40); 14 (41–45); 13 (46–50); 11 (51–55); 10 (56–60); 8 (61–65); 5 above 65.</p>
+<p><strong>Step 4 — Multiplier (Sarla Verma table, by age):</strong> 18 up to 25 years; 17 (26–30); 16 (31–35); 15 (36–40); 14 (41–45); 13 (46–50); 11 (51–55); 10 (56–60); 7 (61–65); 5 above 65.</p>
 <p><strong>Step 5 — Conventional heads (Pranay Sethi base):</strong> loss of estate ₹15,000; loss of spousal consortium ₹40,000; funeral expenses ₹15,000; parental/filial consortium ₹40,000 per parent — escalated 10% every three years in practice.</p>
 <h2>Worked example</h2><p>{EXAMPLE}</p>
 <h2>Important limitations</h2>
@@ -200,7 +200,7 @@ const result=document.getElementById('{SLUG}-r'),error=document.getElementById('
 function num(el){{const raw=el.value.trim(),n=Number(raw);return raw===''?NaN:n;}}
 function run(){{error.textContent='';result.textContent='—';const v={{}};
 els.forEach((el,n)=>{{v['v'+n]=(el.tagName==='SELECT'&&el.multiple)?Array.from(el.selectedOptions).map(o=>o.value):el.value;}});v.v0=Number(v.v0);v.v1=Number(v.v1);v.v3=Number(v.v3);
-try{{result.textContent=String(({JS})(v));}}catch(e){{error.textContent=e&&e.message?e.message:'Enter valid inputs.';}}}}
+try{{result.textContent=String((function(v){{{JS}}})(v));}}catch(e){{error.textContent=e&&e.message?e.message:'Enter valid inputs.';}}}}
 document.getElementById('{SLUG}-go').addEventListener('click',run);
 els.forEach(el=>{{el.addEventListener('input',run);el.addEventListener('change',run);}});run();
 if(typeof gtag==='function')gtag('event','calculator_used',{{calculator_page:location.pathname,calculator_action:'calculate'}});
