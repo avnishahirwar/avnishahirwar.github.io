@@ -1636,3 +1636,17 @@ test('MACT death claim uses a 50% starting deduction for a sole dependant', () =
   assert.equal(numericCurrency(dom.get('totalValue').textContent), 4_032_000);
   assert.match(dom.get('resultSummary').textContent, /Personal deduction 50%/);
 });
+
+
+test('MACT calculator preserves worked example, limitations, FAQ, sources, breadcrumb and related links', () => {
+  const html = fs.readFileSync(new URL('../calculators/mact-claim-compensation-calculator.html', 'file://' + __filename), 'utf8');
+  assert.match(html, /aria-label="Breadcrumb"/);
+  assert.match(html, /data-fc-native-calculator/);
+  assert.match(html, /data-fc-formula-source="v1"/);
+  assert.match(html, /Worked example/);
+  assert.match(html, /Important limitations/);
+  assert.match(html, /Frequently asked questions/);
+  assert.match(html, /Related calculators/);
+  assert.match(html, /methodology\.html/);
+  assert.match(html, /"@type":"FAQPage"/);
+});
