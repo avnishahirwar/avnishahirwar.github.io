@@ -18,6 +18,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check MACT calculator generator Python syntax
+        run: python3 -m py_compile scripts/gen_mact_calculator.py
+      - name: Run MACT claim calculator runtime regression tests
+        run: node --test tests/mact-claim-compensation.test.cjs
       - name: Build the complete published calculator catalogue
         run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs && node scripts/build-bank-rates.cjs && python3 scripts/add-quality-batch-16.py && python3 scripts/add-quality-batch-17.py && python3 scripts/add-quality-batch-18.py && python3 scripts/add-quality-batch-19.py && node scripts/prerender-equation-forms.cjs && node scripts/generate-human-sitemap.cjs && python3 scripts/add-quality-batch-23.py && python3 scripts/add-quality-batch-24.py && python3 scripts/add-quality-batch-25.py && python3 scripts/add-home-finance-links.py && python3 scripts/add-quality-batch-26.py && python3 scripts/medical-dose-safety.py && python3 scripts/seo-sweep-fix.py
       - name: Verify AdSense publisher script is production-host-only
