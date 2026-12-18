@@ -1532,7 +1532,7 @@ function makeMactDom(values = {}) {
 
 function runMactCalculator(values) {
   const html = fs.readFileSync(new URL('../calculators/mact-claim-compensation-calculator.html', 'file://' + __filename), 'utf8');
-  const script = inlineScripts(html).find(item => item.includes('function syncCaseMode') && item.includes('MACT') === false);
+  const script = inlineScripts(html).find(item => item.includes('function syncCaseMode'));
   assert.ok(script, 'MACT calculator inline script exists');
   const dom = makeMactDom(values);
   vm.runInNewContext(script, { document: dom.document, Number, Math, Date, Intl, Array, navigator: {}, window: { print() {} }, setTimeout: fn => fn() });
