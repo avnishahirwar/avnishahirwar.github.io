@@ -141,6 +141,7 @@ def page():
 <html lang="en"><head>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MACT Claim Compensation Calculator | Friendly Calculator</title>
 <meta name="description" content="{DESC}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{URL}">
