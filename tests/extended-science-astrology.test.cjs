@@ -48,7 +48,7 @@ function runTool(tool, values) {
 test('all 14 scientific, astronomy, astrology and numerology pages have indexable metadata and the shared runtime', () => {
   for (const [slug, tool] of pages) {
     const html = fs.readFileSync(path.join(root, 'calculators', slug + '.html'), 'utf8');
-    assert.match(html, /<html lang="en"(?:\\s|>)/i, slug + ' must declare its page language');
+    assert.match(html, /<html lang="en"(?:\s|>)/i, slug + ' must declare its page language');
     assert.ok(html.includes('data-tool="' + tool + '"'), slug + ' must use its expected calculation mode');
     assert.ok(html.includes('https://friendlycalculator.in/calculators/' + slug + '.html'), slug + ' must declare its canonical URL');
     assert.match(html, /name="robots" content="(?:index|noindex),follow/, slug + ' must declare crawl directives');
