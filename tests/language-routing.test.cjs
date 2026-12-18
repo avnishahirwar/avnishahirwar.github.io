@@ -79,17 +79,17 @@ test('Hindi Bigha and Stamp Duty calculator routes have localized documents', ()
     const target = path.join(__dirname, '..', 'hi', 'calculators', file);
     assert.ok(fs.existsSync(target), `Missing Hindi calculator page: ${file}`);
     const html = fs.readFileSync(target, 'utf8');
-    assert.match(html, /<html lang="hi"(?:\\s|>)/);
+    assert.match(html, /<html lang="hi"(?:\s|>)/);
     assert.ok(html.includes('https://friendlycalculator.in/hi/calculators/' + file));
   }
 });
 
 test('German locale is available in the global selector, routing and localized UI', () => {
-  assert.match(shell, /<option value='de'>[^<]*Deutsch<\\/option>/);
-  assert.match(shell, /de:'\\/de\\/index.html'/);
-  assert.match(shell, /de:\\{install:'Friendly Calculator installieren'/);
+  assert.match(shell, /<option value='de'>[^<]*Deutsch<\/option>/);
+  assert.match(shell, /de:'\/de\/index.html'/);
+  assert.match(shell, /de:\{install:'Friendly Calculator installieren'/);
   assert.match(shell, /(de|es|fr|pt|ar|id|bn|ta|ja|ru)/);
-});;
+});
 
 test('Japanese and Russian translated routes use hreflang only when their robots policy allows indexing',()=>{
  for(const locale of ['ja','ru']){
