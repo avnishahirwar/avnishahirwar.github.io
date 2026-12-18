@@ -344,7 +344,8 @@ function runCli(argv) {
       ' of ' + report.targetLanguageCount + ' locales are ready.' +
       ((report.unknownReleaseLocales || []).length ? ' Unknown release locales: ' + report.unknownReleaseLocales.join(', ') + '.' : '') + '\n');
     process.exitCode = 1;
-  }}
+  }
+}
 
 if (require.main === module) runCli(process.argv.slice(2));
 
