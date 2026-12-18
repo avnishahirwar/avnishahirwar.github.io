@@ -1,40 +1,50 @@
-name: Launch held locales (remove noindex)
+name: Launch reviewed locale pages
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/launch-locales.yml"
+    inputs:
+      confirm_release:
+        description: "Confirm that every held page in the selected locales has passed human review."
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: launch-locales
+  group: launch-reviewed-locales
   cancel-in-progress: false
 
 jobs:
   launch:
+    if: inputs.confirm_release == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Remove untranslated-locale hold
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enforce the selected locale release gate
+        run: node scripts/audit-localization-readiness.cjs --strict
+
+      - name: Remove only approved locale holds
         run: python3 .github/scripts/launch_locales.py
 
-      - name: Commit and push with rebase retry
+      - name: Commit and push reviewed locale pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "Nothing to commit"
+            echo "No approved held pages to release"
             exit 0
           fi
-          git commit -m "Launch all locale pages: remove untranslated-locale noindex hold [skip ci]"
+          git commit -m "Launch reviewed locale pages [skip ci]"
           for i in 1 2 3; do
             if git push origin HEAD:main; then
               echo "Pushed on attempt $i"
