@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the MACT claim compensation calculator page.
+"""Generate the MACT fatal-claim dependency calculator page.
 
-Rules verified via web search in this session:
-- Multiplier (Sarla Verma v. DTC, 2009): age up to and including 15 -> 15 with a Second Schedule-based assessment (not calculated here); ages 16-20 & 21-25 -> 18, 26-30 -> 17,
-  31-35 -> 16, 36-40 -> 15, 41-45 -> 14, 46-50 -> 13, 51-55 -> 11,
-  56-60 -> 9, 61-65 -> 7, above 65 -> 5.
-- Future prospects (Pranay Sethi, 2017): salaried permanent: <40 +50%,
-  40-50 +30%, 50-60 +15%; self-employed/fixed salary: <40 +40%,
-  40-50 +25%, 50-60 +10%; 60+ -> none.
-- Personal expenses (Sarla Verma): 1 dependent -> 1/2 deducted; 2-3 -> 1/3;
-  4-6 -> 1/4; >6 -> 1/5.
-- Conventional heads (Pranay Sethi base): loss of estate Rs 15,000;
-  spousal/parental consortium Rs 40,000; funeral Rs 15,000; with 10%
-  escalation every 3 years since 2017.
+Legal-method boundaries and assumptions:
+- Scope: fatal motor-accident loss of dependency only. Injury and disability awards are outside this tool.
+- Multiplier: age up to and including 15 -> 15 with a separate Second Schedule-based assessment (not calculated here); ages 16-25 -> 18, 26-30 -> 17, 31-35 -> 16, 36-40 -> 15, 41-45 -> 14, 46-50 -> 13, 51-55 -> 11, 56-60 -> 9, 61-65 -> 7, above 65 -> 5.
+- Future prospects (Pranay Sethi, 2017): salaried permanent: <40 +50%, 40-50 +30%, 50-60 +15%; self-employed/fixed salary: <40 +40%, 40-50 +25%, 50-60 +10%; 60+ -> none.
+- Personal expenses (Sarla Verma): 1 dependent -> 1/2; 2-3 -> 1/3; 4-6 -> 1/4; more than 6 -> 1/5.
+- Conventional heads: 2017 base is ₹15,000 loss of estate, ₹40,000 spousal consortium and ₹15,000 funeral expenses. Hasina Yasmin (2026 INSC 1344) provides a ₹93,170 total for qualifying pending cases disposed of from 31 October 2026 to 30 October 2029. Parents/siblings are not auto-counted as consortium recipients; separate discretionary loss-of-love-and-affection is excluded here.
 """
 import json
 import os
@@ -28,7 +22,7 @@ DESC = ("Estimate fatal motor-accident dependency compensation in India using ac
 SHARED_JS = """const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;"""
 
 FIELDS = """
-<label class="fc-field" for="{s}-i0">Age of deceased (years)<input id="{s}-i0" type="number" step="1" value="35" min="0" max="120" required><span class="fc-muted">For ages below 15, this simplified dependency calculator stops and explains the separate legal method.</span></label>
+<label class="fc-field" for="{s}-i0">Age of deceased (years)<input id="{s}-i0" type="number" step="1" value="35" min="0" max="120" required><span class="fc-muted">For ages 15 or younger, this simplified dependency calculator stops and explains the separate legal method.</span></label>
 <label class="fc-field" for="{s}-i1">Monthly income or legally accepted notional income (₹)<input id="{s}-i1" type="number" step="any" value="30000" min="0" required></label>
 <label class="fc-field" for="{s}-i2">Employment type<select id="{s}-i2"><option value="salaried" selected>Salaried (permanent job)</option><option value="self">Self-employed / fixed salary</option></select></label>
 <label class="fc-field" for="{s}-i3">Number of dependent family members<input id="{s}-i3" type="number" step="1" value="3" min="0" max="30" required><span class="fc-muted">Dependants who lived off the deceased's income.</span></label>
@@ -127,7 +121,7 @@ def ld():
             {"@type": "Question", "name": "Which cases does this calculator cover?",
              "acceptedAnswer": {"@type": "Answer", "text": "Fatal motor-accident dependency claims only. The tool does not calculate injury or disability awards."}},
             {"@type": "Question", "name": "How is the multiplier chosen?",
-             "acceptedAnswer": {"@type": "Answer", "text": "By the age of the deceased: 18 for ages up to 25, then reducing stepwise (17, 16, 15, 14, 13, 11, 9, 7) and 5 above 65, per the Sarla Verma table."}},
+             "acceptedAnswer": {"@type": "Answer", "text": "For ages up to and including 15, multiplier 15 with a Second Schedule-based assessment applies; ages 16-25 use multiplier 18, then the Sarla Verma table: 17, 16, 15, 14, 13, 11, 9, 7 and 5 above 65."}},
             {"@type": "Question", "name": "What are the conventional heads?",
              "acceptedAnswer": {"@type": "Answer", "text": "Pranay Sethi fixed 2017 base amounts of Rs 15,000 for loss of estate, Rs 40,000 for spousal consortium and Rs 15,000 for funeral expenses. Hasina Yasmin (2026 INSC 1344) clarifies escalation bands by disposal date and restricts the Rs 40,000 amount to spousal consortium."}},
             {"@type": "Question", "name": "Is this a legal advice tool?",
@@ -150,7 +144,7 @@ def page():
            ("What about injury (disablement) cases?",
             "This calculator does not calculate injury or disability awards. Those claims require separate heads such as medical expenses, pain and suffering, loss of amenities and disability-based loss of earning capacity."),
            ("What happens for a deceased aged below 15?",
-            "The Supreme Court has directed multiplier 15 with a Second Schedule-based assessment. This simplified adult dependency formula does not calculate that separate assessment; notional income and statutory adjustments require legal review."),
+            "The Supreme Court has directed multiplier 15 for a deceased aged up to and including 15, with a Second Schedule-based assessment. This simplified adult dependency formula does not calculate that separate assessment; notional income and statutory adjustments require legal review."),
            ("Which conventional-head schedule should I select?",
             "The 2026 schedule is only for eligible pending matters disposed of from 31 October 2026 to 30 October 2029. Disposed cases may seek recomputation only under the conditions in Hasina Yasmin (2026 INSC 1344), including where the earlier 10% enhancement was not applied and no excluded settlement applies."),
            ("Is this a legal advice tool?",
@@ -210,7 +204,7 @@ def page():
 <section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="{SLUG}-fs">
 <h2 id="{SLUG}-fs">Sources and verification</h2>
 <p><strong>Formula or method used:</strong> loss of dependency = (annual income + future prospects) − personal expenses, × multiplier; plus Pranay Sethi conventional heads.</p>
-<p><strong>Primary judgments:</strong> <a href="https://api.sci.gov.in/supremecourt/2013/38980/38980_2013_Judgement_31-Oct-2017.pdf" target="_blank" rel="noopener noreferrer"><em>National Insurance Co. v. Pranay Sethi</em> (Supreme Court, 31 October 2017)</a>; <a href="https://api.sci.gov.in/supremecourt/2019/34916/34916_2019_6_1502_39151_Judgement_18-Oct-2022.pdf" target="_blank" rel="noopener noreferrer"><em>Reshma Kumari</em> multiplier clarification (Supreme Court, 18 October 2022)</a>; <a href="https://www.livelaw.in/pdf_upload/2026/12/11/507212025310176479judgement25-nov-2026-717103.pdf" target="_blank" rel="noopener noreferrer"><em>Hasina Yasmin v. National Insurance Co. Ltd.</em> (2026 INSC 1344, 25 November 2026)</a>. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a>. This calculator is informational and not legal advice.</p>
+<p><strong>Primary judgments:</strong> <a href="https://api.sci.gov.in/supremecourt/2013/38980/38980_2013_Judgement_31-Oct-2017.pdf" target="_blank" rel="noopener noreferrer"><em>National Insurance Co. v. Pranay Sethi</em> (Supreme Court, 31 October 2017)</a>; <a href="https://api.sci.gov.in/supremecourt/2019/34916/34916_2019_6_1502_39151_Judgement_18-Oct-2022.pdf" target="_blank" rel="noopener noreferrer"><em>Divya v. National Insurance Co. Ltd.</em> (Supreme Court, 18 October 2022; applying the age-15 multiplier rule affirmed in Reshma Kumari)</a>; <a href="https://www.livelaw.in/pdf_upload/2026/12/11/507212025310176479judgement25-nov-2026-717103.pdf" target="_blank" rel="noopener noreferrer"><em>Hasina Yasmin v. National Insurance Co. Ltd.</em> (2026 INSC 1344, 25 November 2026)</a>. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a>. This calculator is informational and not legal advice.</p>
 <p class="fc-source-page"><strong>Calculator:</strong> MACT Claim Compensation Calculator. <strong>Updated:</strong> {TODAY}.</p>
 </section>
 <section class="fc-content"><h2>Related calculators</h2><p><a href="/calculators/years-since-historical-event-calculator.html">Years Since a Historical Event Calculator</a> · <a href="/calculator/finance-calculators.html">Finance Calculators</a> · <a href="/calculator/site-directory.html">Browse all calculators</a></p></section>
