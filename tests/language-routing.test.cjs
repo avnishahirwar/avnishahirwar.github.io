@@ -79,7 +79,7 @@ test('Hindi Bigha and Stamp Duty calculator routes have localized documents', ()
     const target = path.join(__dirname, '..', 'hi', 'calculators', file);
     assert.ok(fs.existsSync(target), `Missing Hindi calculator page: ${file}`);
     const html = fs.readFileSync(target, 'utf8');
-    assert.match(html, /<html lang="hi">/);
+    assert.match(html, /<html lang="hi"(?:\s|>)/i);
     assert.ok(html.includes('https://friendlycalculator.in/hi/calculators/' + file));
   }
 });
