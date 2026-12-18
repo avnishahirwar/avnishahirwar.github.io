@@ -2,7 +2,7 @@
 """Generate the MACT claim compensation calculator page.
 
 Rules verified via web search in this session:
-- Multiplier (Sarla Verma v. DTC, 2009): age 15-20 & 21-25 -> 18, 26-30 -> 17,
+- Multiplier (Sarla Verma v. DTC, 2009): age up to and including 15 -> 15 with a Second Schedule-based assessment (not calculated here); ages 16-20 & 21-25 -> 18, 26-30 -> 17,
   31-35 -> 16, 36-40 -> 15, 41-45 -> 14, 46-50 -> 13, 51-55 -> 11,
   56-60 -> 9, 61-65 -> 7, above 65 -> 5.
 - Future prospects (Pranay Sethi, 2017): salaried permanent: <40 +50%,
@@ -40,7 +40,7 @@ FIELDS = """
 JS = SHARED_JS + """
 const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
 function multiplier(age){
-  if(age<15) return 15;
+  if(age<=15) return 15;
   if(age<=25) return 18;
   if(age<=30) return 17;
   if(age<=35) return 16;
@@ -53,7 +53,7 @@ function multiplier(age){
   return 5;
 }
 function prospects(age,emp){
-  if(age<15||age>=60) return 0;
+  if(age<=15||age>=60) return 0;
   const sal=emp==='salaried';
   if(age<40) return sal?50:40;
   if(age<50) return sal?30:25;
@@ -68,7 +68,7 @@ function deduction(dep,married){
 }
 const age=Math.round(v.v0),mi=v.v1,emp=v.v2,dep=Math.round(v.v3),married=v.v4==='yes',heads=v.v5,schedule=v.v6;
 if(!(age>=0&&age<=120))throw new Error('Enter a valid age from 0 to 120.');
-if(age<15)throw new Error('For a deceased aged below 15, the Supreme Court directs multiplier 15 with a Second Schedule-based assessment (Reshma Kumari). Notional income and statutory adjustments require case-specific legal review; this simplified adult dependency formula does not calculate that assessment.');
+if(age<=15)throw new Error('For a deceased aged 15 or younger, the Supreme Court directs multiplier 15 with a Second Schedule-based assessment (Reshma Kumari). Notional income and statutory adjustments require case-specific legal review; this simplified adult dependency formula does not calculate that assessment.');
 if(!(mi>=0&&mi<=100000000))throw new Error('Enter a valid monthly or legally accepted notional income.');
 if(!(dep>=0&&dep<=30))throw new Error('Enter 0-30 dependants.');
 const annual=mi*12;
@@ -144,7 +144,7 @@ def page():
     faq = [("Which cases does this calculator cover?",
             "Fatal motor-accident dependency claims only. The tool does not calculate injury or disability awards."),
            ("How is the multiplier chosen?",
-            "For ages below 15, multiplier 15 and a Second Schedule-based assessment apply; ages 15–25 use multiplier 18, then reducing stepwise — 17, 16, 15, 14, 13, 11, 9, 7 — and 5 above 65."),
+            "For ages up to and including 15, multiplier 15 and a Second Schedule-based assessment apply; ages 16–25 use multiplier 18, then reducing stepwise — 17, 16, 15, 14, 13, 11, 9, 7 — and 5 above 65."),
            ("What are the conventional heads?",
             "The 2017 base is ₹15,000 loss of estate, ₹40,000 spousal consortium and ₹15,000 funeral expenses. Hasina Yasmin (2026 INSC 1344) clarifies the escalation bands and that the ₹40,000 Pranay Sethi amount is spousal consortium only."),
            ("What about injury (disablement) cases?",
@@ -201,7 +201,7 @@ def page():
 <p><strong>Step 1 — Annual income:</strong> monthly income × 12.</p>
 <p><strong>Step 2 — Future prospects (Pranay Sethi, 2017):</strong> salaried permanent job: +50% (below 40), +30% (40–50), +15% (50–60). Self-employed or fixed salary: +40% (below 40), +25% (40–50), +10% (50–60). None above 60.</p>
 <p><strong>Step 3 — Personal expenses (Sarla Verma):</strong> deduct ½ (single dependant / bachelor), ⅓ (2–3 dependants), ¼ (4–6 dependants) or ⅕ (more than 6) of the income computed in step 2.</p>
-<p><strong>Step 4 — Multiplier (Sarla Verma table, by age):</strong> 18 up to 25 years; 17 (26–30); 16 (31–35); 15 (36–40); 14 (41–45); 13 (46–50); 11 (51–55); 9 (56–60); 7 (61–65); 5 above 65.</p>
+<p><strong>Step 4 — Multiplier:</strong> ages 15 or younger require multiplier 15 with the separate Second Schedule-based assessment (not calculated here). For this calculator's adult dependency method, age 16–25 uses 18; then 17 (26–30), 16 (31–35), 15 (36–40), 14 (41–45), 13 (46–50), 11 (51–55), 9 (56–60), 7 (61–65) and 5 above 65.</p>
 <p><strong>Step 5 — Conventional heads:</strong> the 2017 base is ₹15,000 for loss of estate, ₹40,000 for spousal consortium and ₹15,000 for funeral expenses. A separate schedule is available for qualifying pending cases disposed of from 31 October 2026 to 30 October 2029: ₹19,965, ₹53,240 and ₹19,965 respectively (₹93,170 in total). The ₹40,000 Pranay Sethi consortium amount is for a spouse; parents/siblings are not auto-counted as consortium recipients in this calculator.</p>
 <h2>Worked example</h2><p>{EXAMPLE}</p>
 <h2>Important limitations</h2>
