@@ -13,12 +13,12 @@ test('MACT calculator parses, calculates death compensation, and includes select
   assert.ok(script, 'MACT calculator inline calculation script must exist');
   assert.doesNotThrow(() => new vm.Script(script), 'MACT calculator script must parse');
 
-  function runAtAge(age) {
-    const ids = Array.from({ length: 6 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
-    const values = [String(age), '30000', 'salaried', '3', 'yes', ''];
+  function runAtAge(age, basis = 'base2017') {
+    const ids = Array.from({ length: 7 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
+    const values = [String(age), '30000', 'salaried', '3', 'yes', '', basis];
     const elements = new Map();
     ids.forEach((id, index) => {
-      const isSelect = index === 2 || index === 4 || index === 5;
+      const isSelect = index === 2 || index === 4 || index === 5 || index === 6;
       elements.set(id, {
         tagName: isSelect ? 'SELECT' : 'INPUT',
         multiple: index === 5,
@@ -40,21 +40,21 @@ test('MACT calculator parses, calculates death compensation, and includes select
   const standard = runAtAge(35);
   assert.equal(standard.error, '');
   assert.match(standard.result, /Loss of dependency: ₹5,760,000/);
-  assert.match(standard.result, /Conventional heads subtotal .*₹70,000/);
-  assert.match(standard.result, /Estimated total .*₹5,830,000/);
+  assert.match(standard.result, /Conventional heads subtotal: ₹70,000/);
+  assert.match(standard.result, /Estimated total: ₹5,830,000/);
 });
 
-test('MACT calculator uses older-age multiplier bands and rejects unsupported child ages', () => {
+test('MACT calculator applies under-15 legal caution, adult multiplier bands and the eligible 2026 pending schedule', () => {
   const html = fs.readFileSync(path.join(root, 'calculators/mact-claim-compensation-calculator.html'), 'utf8');
   const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1])
     .find(code => code.includes('mact-claim-compensation-calculator-go'));
-  function runAtAge(age) {
-    const ids = Array.from({ length: 6 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
-    const values = [String(age), '30000', 'salaried', '3', 'yes', ''];
+  function runAtAge(age, basis = 'base2017') {
+    const ids = Array.from({ length: 7 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
+    const values = [String(age), '30000', 'salaried', '3', 'yes', '', basis];
     const elements = new Map();
     ids.forEach((id, index) => {
-      const isSelect = index === 2 || index === 4 || index === 5;
+      const isSelect = index === 2 || index === 4 || index === 5 || index === 6;
       elements.set(id, {
         tagName: isSelect ? 'SELECT' : 'INPUT',
         multiple: index === 5,
@@ -73,7 +73,7 @@ test('MACT calculator uses older-age multiplier bands and rejects unsupported ch
   }
   assert.match(runAtAge(57).result, /Multiplier \(Sarla Verma, age 57\): ×9/);
   assert.match(runAtAge(62).result, /Multiplier \(Sarla Verma, age 62\): ×7/);
-  assert.match(runAtAge(14).error, /age from 15 to 120/i);
+  const child = runAtAge(14);\n  assert.match(child.error, /multiplier 15 with a Second Schedule-based assessment/i);\n  assert.match(runAtAge(15).result, /Multiplier \\(Sarla Verma, age 15\\): ×18/);\n  const pending = runAtAge(35, 'pending2026');\n  assert.match(pending.result, /Conventional heads subtotal: ₹93,170/);\n  assert.match(pending.result, /Estimated total: ₹5,853,170/);
 });
 
 test('shared site shell does not inject the generic calculator financial/tax/investment advice disclaimer', () => {
