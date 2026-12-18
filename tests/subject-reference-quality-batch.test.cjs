@@ -70,7 +70,7 @@ test('Price Elasticity of Demand uses midpoint arc formula and corrects the old 
  assert.ok(!app.html.includes('result=x+y'));
 });
 
-test('quadratic solver handles distinct, repeated and complex roots while retaining its noindex guard',()=>{
+test('quadratic solver handles distinct, repeated and complex roots with indexable quality metadata',()=>{
  const app=loadHelper('calculators/quadratic-equation-calculator.html','FC_QUADRATIC_EQUATION_CALCULATOR',['f','o']);
  const solve=app.helper.FC_QUADRATIC_EQUATION_CALCULATOR.solve;
  const real=solve({a:1,b:-5,c:6});
