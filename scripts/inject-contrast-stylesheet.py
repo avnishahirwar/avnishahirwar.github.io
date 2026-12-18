@@ -12,11 +12,11 @@ CONTRAST_LINK = '<link rel="stylesheet" href="/assets/contrast-fixes.css?v=20261
 CONTRAST_MARKER = 'href="/assets/contrast-fixes.css?v=20261218-contrast"'
 
 PRIME_HREF = re.compile(
-    r'<link\\b(?=[^>]*\\bhref=["\\']/assets/prime-theme\\.css(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*',
+    r'<link\b(?=[^>]*\bhref=["\']/assets/prime-theme\.css(?:\?[^"\']*)?["\'])[^>]*>\s*',
     re.IGNORECASE,
 )
 CONTRAST_HREF = re.compile(
-    r'<link\\b(?=[^>]*\\bhref=["\\']/assets/contrast-fixes\\.css(?:\\?[^"\\']*)?["\\'])[^>]*>\\s*',
+    r'<link\b(?=[^>]*\bhref=["\']/assets/contrast-fixes\.css(?:\?[^"\']*)?["\'])[^>]*>\s*',
     re.IGNORECASE,
 )
 
@@ -43,7 +43,7 @@ def normalize_head(document: str) -> tuple[str, bool]:
     # Normalize only these two stylesheet links. All other head content remains untouched.
     head = PRIME_HREF.sub("", head)
     head = CONTRAST_HREF.sub("", head)
-    head = head.rstrip() + "\\n" + PRIME_LINK + "\\n" + CONTRAST_LINK + "\\n"
+    head = head.rstrip() + "\n" + PRIME_LINK + "\n" + CONTRAST_LINK + "\n"
     return head + tail, True
 
 
