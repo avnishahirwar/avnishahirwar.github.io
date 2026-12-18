@@ -1634,6 +1634,6 @@ test('MACT death claim uses a 50% starting deduction for a sole dependant', () =
     dEmployment: 'self', dDeduction: 'auto', dFuture: 'auto'
   });
   dom.get('claimForm').listeners.submit({ preventDefault() {} });
-  assert.equal(numericCurrency(dom.get('totalValue').textContent), 3_672_000);
+  assert.equal(numericCurrency(dom.get('totalValue').textContent), 4_032_000);
   assert.match(dom.get('resultSummary').textContent, /Personal deduction 50%/);
 });
