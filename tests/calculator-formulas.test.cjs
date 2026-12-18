@@ -1625,3 +1625,15 @@ test('MACT injury mode supports non-permanent injuries without applying an age m
   assert.match(dom.get('resultSummary').textContent, /No multiplier applied/);
   assert.match(dom.get('resultSummary').textContent, /Functional earning-capacity loss 0%/);
 });
+
+
+test('MACT death claim uses a 50% starting deduction for a sole dependant', () => {
+  const dom = runMactCalculator({
+    caseType: 'death', dAccident: '2020-04-01', dDob: '1985-04-01',
+    dMarital: 'married', dDependents: '1', dIncome: '30000',
+    dEmployment: 'self', dDeduction: 'auto', dFuture: 'auto'
+  });
+  dom.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.equal(numericCurrency(dom.get('totalValue').textContent), 3_672_000);
+  assert.match(dom.get('resultSummary').textContent, /Personal deduction 50%/);
+});
