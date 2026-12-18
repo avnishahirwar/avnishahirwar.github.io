@@ -2435,12 +2435,12 @@ test('money and biology directories provide complete social preview image metada
 test('calculator pages show category-aware, machine-readable use notices beside the calculator', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.match(shell, /fc-contextual-use-note/);
-  assert.match(shell, /data-fc-disclaimer-category/);
-  assert.match(shell, /data-fc-machine-readable/);
-  assert.match(shell, /Read the full Disclaimer/);
-  assert.doesNotMatch(shell, /Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice\\./);
-  assert.match(css, /\\.fc-contextual-use-note\\s*\\{/);
+  assert.ok(shell.includes('fc-contextual-use-note'));
+  assert.ok(shell.includes('data-fc-disclaimer-category'));
+  assert.ok(shell.includes('data-fc-machine-readable'));
+  assert.ok(shell.includes('Read the full Disclaimer'));
+  assert.ok(!shell.includes('Calculators on the site provide illustrations'));
+  assert.ok(css.includes('.fc-calculator-disclaimer,.fc-contextual-use-note{'));
 });
 
 
