@@ -1523,7 +1523,7 @@ function makeMactDom(values = {}) {
     return elements.get(id);
   };
   const deathIds = ['dName','dFather','dPlace','dAccident','dDob','dAge','dMarital','dDependents','dIncome','dEmployment','dDeduction','dFuture','dEstate','dConsortium','dFuneral'];
-  const injuryIds = ['iName','iFather','iPlace','iAccident','iDob','iAge','iIncome','iEmployment','iFuture','iDisability','iMedical','iPain','iDiet','iTravel','iAttendant','iLossIncome','iFutureMedical','iProsthesis','iAmenities','iRehab','iOther'];
+  const injuryIds = ['iName','iFather','iPlace','iAccident','iDob','iAge','iIncome','iEmployment','iInjuryType','iMedicalDisability','iFuture','iDisability','iMedical','iPain','iDiet','iTravel','iAttendant','iLossIncome','iFutureMedical','iProsthesis','iAmenities','iRehab','iOther'];
   get('deathFields').fields = deathIds.map(get);
   get('injuryFields').fields = injuryIds.map(get);
   const document = { getElementById: get, createElement: tag => new Node(tag) };
@@ -1565,7 +1565,7 @@ test('MACT death claim applies age multiplier, future prospects, deduction and c
 test('MACT injury claim uses functional earning-capacity loss and accepts additional injury heads', () => {
   const dom = runMactCalculator({
     caseType: 'injury', iAccident: '2020-04-01', iDob: '1990-04-01',
-    iIncome: '20000', iEmployment: 'self', iFuture: 'auto',
+    iIncome: '20000', iEmployment: 'self', iInjuryType: 'amputation', iMedicalDisability: '74', iFuture: 'auto',
     iDisability: '70', iMedical: '25000', iPain: '10000',
     iProsthesis: '50000'
   });
@@ -1574,6 +1574,7 @@ test('MACT injury claim uses functional earning-capacity loss and accepts additi
   assert.equal(dom.get('iIncome').disabled, false);
   dom.get('claimForm').listeners.submit({ preventDefault() {} });
   assert.equal(numericCurrency(dom.get('totalValue').textContent), 4083400);
+  assert.match(dom.get('resultSummary').textContent, /Medical disability recorded 74% \(context only\)/);
   assert.match(dom.get('resultSummary').textContent, /Functional earning-capacity loss 70%/);
   assert.ok(resultRows(dom.get('breakdownRows')).some(row => row[0] === 'Prosthesis, assistive devices and replacement'));
 });
@@ -1616,7 +1617,7 @@ test('MACT injury mode supports non-permanent injuries without applying an age m
   const dom = runMactCalculator({
     caseType: 'injury', iAccident: '2020-04-01', iDob: '1945-04-01',
     iIncome: '20000', iEmployment: 'self', iFuture: 'auto',
-    iDisability: '0', iMedical: '20000', iLossIncome: '15000'
+    iDisability: '0', iMedicalDisability: '0', iMedical: '20000', iLossIncome: '15000'
   });
   dom.get('caseType').listeners.change();
   dom.get('claimForm').listeners.submit({ preventDefault() {} });
