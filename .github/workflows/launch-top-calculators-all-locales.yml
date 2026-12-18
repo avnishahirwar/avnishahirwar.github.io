@@ -1,57 +1,55 @@
-name: Launch top calculators across all 50 languages
+name: Build 50-language localization review queue
 
 on:
-  push:
-    branches: [main]
+  pull_request:
     paths:
+      - "config/language-catalogue.json"
+      - "**/*.html"
       - "scripts/launch-top-calculators-all-locales.py"
+      - "tests/test_localization_review_queue.py"
       - ".github/workflows/launch-top-calculators-all-locales.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  launch-locales:
+  localization-review-queue:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate top 14 calculators across all 50 languages
-        run: python3 scripts/launch-top-calculators-all-locales.py --write
+      - name: Run localization queue tests
+        run: python3 -m unittest discover -s tests -p "test_localization_review_queue.py" -v
 
-      - name: Ensure public social metadata is complete
-        run: node scripts/repair-public-social-metadata.cjs --write
+      - name: Build read-only localization review queue
+        run: python3 scripts/launch-top-calculators-all-locales.py --plan > localization-review-queue.json
 
-      - name: Regenerate sitemaps for all locales
+      - name: Add queue summary
         run: |
-          if [ -f scripts/generate-sitemaps.cjs ]; then node scripts/generate-sitemaps.cjs; fi
-          if [ -f scripts/generate-locale-sitemaps.cjs ]; then node scripts/generate-locale-sitemaps.cjs; fi
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open("localization-review-queue.json", encoding="utf-8") as stream:
+              queue = json.load(stream)
+          print("## 50-language localization review queue")
+          print(f"- Languages: {queue['languageCount']} total ({queue['nonDefaultLocaleCount']} non-English)")
+          print(f"- Source pages: {queue['sourcePageCount']} ({queue['sourceCalculatorCount']} calculators)")
+          print(f"- Planned locale page reviews: {queue['plannedLocalePageCount']}")
+          print(f"- Existing pages requiring review: {queue['existingPagesNeedingReview']}")
+          print(f"- Missing localizations: {queue['missingLocalizations']}")
+          print("- Automatic publication: disabled")
+          PY
 
-      - name: Verify public SEO quality tests
-        run: node --test tests/public-seo-quality.test.cjs
-
-      - name: Commit and push localized calculators and sitemaps to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- '*.html' 'sitemap*.xml'
-          if ! git diff --cached --quiet; then
-            git commit -m "i18n: launch top 14 calculators across all 50 languages and update sitemaps"
-            git push
-          else
-            echo "All 50 languages already have the top 14 calculators."
-          fi
+      - name: Upload review queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-localization-review-queue
+          path: localization-review-queue.json
+          if-no-files-found: error
+          retention-days: 30
