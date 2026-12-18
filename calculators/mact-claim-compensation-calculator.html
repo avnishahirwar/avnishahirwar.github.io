@@ -78,7 +78,7 @@
 <div class="mact-field"><label for="iIncome">Monthly established income (₹)</label><input id="iIncome" type="number" min="0" step="0.01" required></div>
 <div class="mact-field"><label for="iEmployment">Employment type</label><select id="iEmployment"><option value="self">Self-employed / fixed salary</option><option value="permanent">Permanent salaried employment</option></select></div>
 <div class="mact-field"><label for="iFuture">Future prospects</label><select id="iFuture"><option value="auto">Auto suggestion by age and employment</option><option value="0">0%</option><option value="0.1">10%</option><option value="0.15">15%</option><option value="0.25">25%</option><option value="0.3">30%</option><option value="0.4">40%</option><option value="0.5">50%</option></select></div>
-<div class="mact-field"><label for="iDisability">Functional loss of earning capacity (%)</label><input id="iDisability" type="number" min="0" max="100" step="0.01" required><small>Enter the assessed functional disability affecting earning capacity, not automatically the medical limb-disability percentage.</small></div>
+<div class="mact-field"><label for="iDisability">Functional loss of earning capacity (%)</label><input id="iDisability" type="number" min="0" max="100" step="0.01" required><small>Enter the assessed functional loss affecting earning capacity, not automatically the medical limb-disability percentage. Enter 0 when no permanent earning-capacity loss is being claimed; then include supported medical costs and temporary income loss below.</small></div>
 <div class="mact-field"><label for="iMedical">Medical expenses (₹)</label><input id="iMedical" type="number" min="0" step="1" value="0"></div>
 <div class="mact-field"><label for="iPain">Pain and suffering (₹)</label><input id="iPain" type="number" min="0" step="1" value="0"></div>
 <div class="mact-field"><label for="iDiet">Special diet (₹)</label><input id="iDiet" type="number" min="0" step="1" value="0"></div>
@@ -196,10 +196,11 @@ function showResult(total,summary,rows){
 $('claimForm').addEventListener('submit',function(e){
  e.preventDefault();updateAges();
  var isDeath=$('caseType').value==='death';
- var age=Number(isDeath?$('dAge').value:$('iAge').value);
- if(!Number.isFinite(age)||age<0||age>120){showError('Enter a valid date of birth and accident date.');return;}
+ var ageValue=isDeath?$('dAge').value:$('iAge').value;
+ var age=Number(ageValue);
+ if(ageValue===''||!Number.isFinite(age)||age<0||age>120){showError('Enter a valid date of birth and accident date.');return;}
  var m=multiplier(age);
- if(!m){showError('The age entered is outside the supported multiplier table. Please seek legal review.');return;}
+ if(isDeath&&!m){showError('The age entered is outside the supported death-claim multiplier table. Please seek legal review.');return;}
  if(isDeath){
   var income=num('dIncome'),deduction=deductionRate(),future=selectedFuture('dFuture',age,$('dEmployment').value);
   var dependents=Number($('dDependents').value);
@@ -212,10 +213,12 @@ $('claimForm').addEventListener('submit',function(e){
    ['Annual established income',annual],['Future prospects addition',withFuture-annual],['Annual income after personal deduction',dependency],['Loss of dependency (multiplier '+m+')',loss],['Loss of estate',estate],['Loss of consortium',consortium],['Funeral expenses',funeral],['Tentative total',total]
   ]);
  }else{
-  var incomeI=num('iIncome'),disability=num('iDisability'),futureI=selectedFuture('iFuture',age,$('iEmployment').value);
+  var incomeI=num('iIncome'),disability=num('iDisability');
   if(incomeI<=0){showError('Enter a monthly established income greater than zero.');return;}
-  if(disability<=0||disability>100){showError('Enter a functional loss of earning capacity between 0.01% and 100%.');return;}
-  var annualI=incomeI*12,enhanced=annualI*(1+futureI),lossI=enhanced*(disability/100)*m;
+  if(disability<0||disability>100){showError('Enter a functional loss of earning capacity from 0% to 100%.');return;}
+  if(disability>0&&!m){showError('The age entered is outside the supported permanent-injury multiplier table. Seek legal review or enter 0 only when no permanent earning-capacity loss is claimed.');return;}
+  var futureI=disability>0?selectedFuture('iFuture',age,$('iEmployment').value):0;
+  var annualI=incomeI*12,enhanced=annualI*(1+futureI),lossI=disability>0?enhanced*(disability/100)*m:0;
   var heads=[['Medical expenses',num('iMedical')],['Pain and suffering',num('iPain')],['Special diet',num('iDiet')],['Transportation',num('iTravel')],['Attendant charges',num('iAttendant')],['Past loss of income',num('iLossIncome')],['Future medical expenses',num('iFutureMedical')],['Prosthesis, assistive devices and replacement',num('iProsthesis')],['Loss of amenities',num('iAmenities')],['Rehabilitation and future care',num('iRehab')],['Other evidence-supported losses',num('iOther')]];
   var totalI=lossI+heads.reduce(function(s,x){return s+x[1];},0);
   var rowsI=[['Annual established income',annualI],['Future prospects addition',enhanced-annualI],['Annual income after future prospects',enhanced],['Loss of future earning capacity ('+disability+'% × multiplier '+m+')',lossI]].concat(heads).concat([['Tentative total',totalI]]);
