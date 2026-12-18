@@ -221,8 +221,10 @@ $('claimForm').addEventListener('submit',function(e){
   var annualI=incomeI*12,enhanced=annualI*(1+futureI),lossI=disability>0?enhanced*(disability/100)*m:0;
   var heads=[['Medical expenses',num('iMedical')],['Pain and suffering',num('iPain')],['Special diet',num('iDiet')],['Transportation',num('iTravel')],['Attendant charges',num('iAttendant')],['Past loss of income',num('iLossIncome')],['Future medical expenses',num('iFutureMedical')],['Prosthesis, assistive devices and replacement',num('iProsthesis')],['Loss of amenities',num('iAmenities')],['Rehabilitation and future care',num('iRehab')],['Other evidence-supported losses',num('iOther')]];
   var totalI=lossI+heads.reduce(function(s,x){return s+x[1];},0);
-  var rowsI=[['Annual established income',annualI],['Future prospects addition',enhanced-annualI],['Annual income after future prospects',enhanced],['Loss of future earning capacity ('+disability+'% × multiplier '+m+')',lossI]].concat(heads).concat([['Tentative total',totalI]]);
-  showResult(totalI,'Permanent injury · Age '+age+' · Multiplier '+m+' · Functional earning-capacity loss '+disability+'% · Future prospects '+(futureI*100).toFixed(0)+'%',rowsI);
+  var lossLabel=disability>0?'Loss of future earning capacity ('+disability+'% × multiplier '+m+')':'Loss of future earning capacity (no permanent loss entered)';
+  var rowsI=[['Annual established income',annualI],['Future prospects addition',enhanced-annualI],['Annual income after future prospects',enhanced],[lossLabel,lossI]].concat(heads).concat([['Tentative total',totalI]]);
+  var multiplierSummary=disability>0?'Multiplier '+m:'No multiplier applied because no permanent earning-capacity loss was entered';
+  showResult(totalI,'Injury claim · Age '+age+' · '+multiplierSummary+' · Functional earning-capacity loss '+disability+'% · Future prospects '+(futureI*100).toFixed(0)+'%',rowsI);
  }
 });
 $('claimForm').addEventListener('reset',function(){setTimeout(function(){syncCaseMode();$('result').style.display='none';$('errorBox').classList.add('mact-hidden');updateAges();},0);});
