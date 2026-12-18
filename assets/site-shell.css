@@ -373,3 +373,6 @@ nav[aria-label="Breadcrumb"]{color:#34495b!important}nav[aria-label="Breadcrumb"
 
 /* Keep the shared two-line brand inside compact phone headers (including 390px layouts). */
 @media (max-width: 420px){html body header.fc-global-header .fc-top-row>.fc-global-brand{gap:7px!important;letter-spacing:0!important;font-size:.98rem!important;min-width:0!important;max-width:100%!important}html body header.fc-global-header .fc-top-row>.fc-global-brand .fc-brand-mark{width:42px!important;height:42px!important;flex-basis:42px!important}html body header.fc-global-header .fc-top-row>.fc-global-brand .fc-brand-copy{min-width:0!important;letter-spacing:0!important}html body header.fc-global-header .fc-top-row>.fc-global-brand .fc-brand-copy>span{letter-spacing:0!important;font-size:.94em!important}}
+
+/* Keep the shared footer brand mark visually aligned with the 42px header mark. */
+footer.fc-global-footer .fc-footer-mark{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain;flex:0 0 42px!important}
