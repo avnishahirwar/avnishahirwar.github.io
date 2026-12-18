@@ -27,7 +27,7 @@ DESC = ("Estimate motor-accident death or disability compensation under the Moto
         "Sarla Verma multiplier by age, Pranay Sethi future prospects, personal-expense deduction "
         "and conventional heads — with a worked example and limitations.")
 
-SHARED_JS = """const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;"""
+SHARED_JS = """function(v){"""
 
 FIELDS = """
 <label class="fc-field" for="{s}-i0">Deceased's / injured's age (years)<input id="{s}-i0" type="number" step="1" value="35" min="1" max="120" required><span class="fc-muted">Multiplier depends on this age (Sarla Verma table).</span></label>
@@ -35,7 +35,8 @@ FIELDS = """
 <label class="fc-field" for="{s}-i2">Employment type<select id="{s}-i2"><option value="salaried" selected>Salaried (permanent job)</option><option value="self">Self-employed / fixed salary</option></select></label>
 <label class="fc-field" for="{s}-i3">Number of dependent family members<input id="{s}-i3" type="number" step="1" value="3" min="0" max="30" required><span class="fc-muted">Dependants who lived off the deceased's income.</span></label>
 <label class="fc-field" for="{s}-i4">Deceased was married<select id="{s}-i4"><option value="yes" selected>Yes</option><option value="no">No (bachelor)</option></select><span class="fc-muted">Affects the personal-expense deduction rule.</span></label>
-<label class="fc-field" for="{s}-i5">Conventional heads to include<select id="{s}-i5" multiple size="5"><option value="estate" selected>Loss of estate (₹15,000 base)</option><option value="consortium" selected>Loss of spousal consortium (₹40,000 base)</option><option value="funeral" selected>Funeral expenses (₹15,000 base)</option><option value="parental">Parental/filial consortium — ₹40,000 each (parents if unmarried)</option></select><span class="fc-muted">Base amounts per Pranay Sethi; escalate 10% every 3 years in practice.</span></label>"""
+<label class="fc-field" for="{s}-i5">Conventional heads to include<select id="{s}-i5" multiple size="5"><option value="estate" selected>Loss of estate (₹15,000 base)</option><option value="consortium" selected>Loss of spousal consortium (₹40,000 base)</option><option value="funeral" selected>Funeral expenses (₹15,000 base)</option><option value="parental">Parental/filial consortium — ₹40,000 each</option></select><span class="fc-muted">Base amounts per Pranay Sethi; escalate 10% every 3 years in practice.</span></label>
+<label class="fc-field" for="{s}-i6">Eligible parents for parental/filial consortium<input id="{s}-i6" type="number" step="1" value="0" min="0" max="2"><span class="fc-muted">Enter the number supported by the case facts (0–2); otherwise leave the parental head unselected.</span></label>"""
 
 JS = SHARED_JS + """
 function multiplier(age){
@@ -64,10 +65,11 @@ function deduction(dep,married){
   if(dep<=6) return 1/4;
   return 1/5;
 }
-const age=Math.round(v.v0),mi=v.v1,emp=v.v2,dep=Math.round(v.v3),married=v.v4==='yes',heads=v.v5;
+const age=Math.round(v.v0),mi=v.v1,emp=v.v2,dep=Math.round(v.v3),married=v.v4==='yes',heads=v.v5,parentCount=Math.round(v.v6);
 if(!(age>=1&&age<=120))throw new Error('Enter an age between 1 and 120.');
 if(!(mi>=0&&mi<=100000000))throw new Error('Enter a valid monthly income.');
 if(!(dep>=0&&dep<=30))throw new Error('Enter 0-30 dependants.');
+if(!(Number.isInteger(parentCount)&&parentCount>=0&&parentCount<=2))throw new Error('Enter 0-2 eligible parents.');
 const annual=mi*12;
 const fp=prospects(age,emp);
 const incomeWithFP=annual*(1+fp/100);
@@ -75,12 +77,17 @@ const ded=deduction(dep,married);
 const yearlyDep=incomeWithFP*(1-ded);
 const mult=multiplier(age);
 const dependency=Math.round(yearlyDep*mult);
-let conv=[];
+let conv=[],conventionalTotal=0;
 if(Array.isArray(heads)){
-  if(heads.includes('estate'))conv.push('Loss of estate: ₹15,000');
-  if(heads.includes('consortium'))conv.push('Loss of spousal consortium: ₹40,000');
-  if(heads.includes('funeral'))conv.push('Funeral expenses: ₹15,000');
-  if(heads.includes('parental'))conv.push('Parental/filial consortium: ₹40,000 × number of parents');
+  if(heads.includes('estate')){conv.push('Loss of estate: ₹15,000');conventionalTotal+=15000;}
+  if(heads.includes('consortium')){conv.push('Loss of spousal consortium: ₹40,000');conventionalTotal+=40000;}
+  if(heads.includes('funeral')){conv.push('Funeral expenses: ₹15,000');conventionalTotal+=15000;}
+  if(heads.includes('parental')){
+    if(parentCount<1)throw new Error('Enter at least 1 eligible parent or deselect parental consortium.');
+    const parentalAmount=40000*parentCount;
+    conv.push('Parental/filial consortium: ₹40,000 × '+parentCount+' = ₹'+parentalAmount.toLocaleString('en-IN'));
+    conventionalTotal+=parentalAmount;
+  }
 }
 const convText=conv.length?conv.join('\\n'):'(none selected)';
 return 'Step 1 – Annual income: ₹'+annual.toLocaleString('en-IN')+
@@ -90,13 +97,15 @@ return 'Step 1 – Annual income: ₹'+annual.toLocaleString('en-IN')+
 '\\nStep 4 – Multiplier (Sarla Verma, age '+age+'): ×'+mult+
 '\\nLoss of dependency: ₹'+dependency.toLocaleString('en-IN')+
 '\\nStep 5 – Conventional heads (base, Pranay Sethi 2017):\\n'+convText+
-'\\nEstimated total (before 10% era escalation): ₹'+dependency.toLocaleString('en-IN')+' + conventional heads'+
+'\\nEstimated total (dependency plus selected base conventional heads, before 10% era escalation): ₹'+(dependency+conventionalTotal).toLocaleString('en-IN')+
 '\\nNote: tribunals also add amounts for pain & suffering, medical bills and disability in injury cases; the 10% escalation every 3 years since Pranay Sethi can raise the conventional heads.';"""
 
+JS += "}"
+
 EXAMPLE = ("A 35-year-old salaried employee earning ₹30,000/month with 3 dependants: annual income ₹3,60,000; "
-           "future prospects +30% → ₹4,68,000; personal deduction 1/3 → yearly dependency ₹3,12,000; "
-           "multiplier ×15 → <strong>loss of dependency ₹46,80,000</strong>, plus conventional heads (₹15,000 estate + "
-           "₹40,000 consortium + ₹15,000 funeral at 2017 base, before era escalation).")
+           "future prospects +50% → ₹5,40,000; personal deduction 1/3 → yearly dependency ₹3,60,000; "
+           "multiplier ×16 → <strong>loss of dependency ₹57,60,000</strong>. The three default conventional heads add "
+           "₹70,000 at the 2017 base, giving ₹58,30,000 before era escalation.")
 
 
 def ld():
@@ -195,11 +204,11 @@ def page():
 </main>
 <footer class="fc-footer" style="background:#0b1928;color:#bdc9d4;padding:26px 0;margin-top:34px"><div style="width:min(1120px,92%);margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff">FRIENDLY CALCULATOR</strong><br><small>Practical tools for everyday calculations.</small></div><nav style="display:flex;gap:16px;flex-wrap:wrap" aria-label="Footer navigation"><a href="/calculator/about.html">About</a><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/site-directory.html">All Pages</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
 <script>(()=>{{'use strict';
-const els=["{SLUG}-i0","{SLUG}-i1","{SLUG}-i2","{SLUG}-i3","{SLUG}-i4","{SLUG}-i5"].map(i=>document.getElementById(i));
+const els=["{SLUG}-i0","{SLUG}-i1","{SLUG}-i2","{SLUG}-i3","{SLUG}-i4","{SLUG}-i5","{SLUG}-i6"].map(i=>document.getElementById(i));
 const result=document.getElementById('{SLUG}-r'),error=document.getElementById('{SLUG}-e');
 function num(el){{const raw=el.value.trim(),n=Number(raw);return raw===''?NaN:n;}}
 function run(){{error.textContent='';result.textContent='—';const v={{}};
-els.forEach((el,n)=>{{v['v'+n]=(el.tagName==='SELECT'&&el.multiple)?Array.from(el.selectedOptions).map(o=>o.value):el.value;}});v.v0=Number(v.v0);v.v1=Number(v.v1);v.v3=Number(v.v3);
+els.forEach((el,n)=>{{v['v'+n]=(el.tagName==='SELECT'&&el.multiple)?Array.from(el.selectedOptions).map(o=>o.value):el.value;}});v.v0=Number(v.v0);v.v1=Number(v.v1);v.v3=Number(v.v3);v.v6=Number(v.v6);
 try{{result.textContent=String(({JS})(v));}}catch(e){{error.textContent=e&&e.message?e.message:'Enter valid inputs.';}}}}
 document.getElementById('{SLUG}-go').addEventListener('click',run);
 els.forEach(el=>{{el.addEventListener('input',run);el.addEventListener('change',run);}});run();
