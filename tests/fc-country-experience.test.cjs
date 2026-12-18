@@ -148,8 +148,12 @@ test("China has an indexable English hub and a staged noindex Simplified Chinese
   assert.match(chinaZh, /<html lang="zh-CN">/);
   assert.match(chinaZh, /CNY 人民币/);
   assert.match(chinaZh, /尚未将中国个人所得税、社保、公积金/);
-  assert.match(chinaZh, /meta name="robots" content="noindex,follow/);\n  assert.doesNotMatch(chinaZh, /hreflang=/i);
-  assert.match(chinaEn, /<html lang="en">/);\n  assert.match(chinaEn, /hreflang="en"/);\n  assert.match(chinaEn, /hreflang="x-default"/);\n  assert.doesNotMatch(chinaEn, /hreflang="zh-CN"/i);
+  assert.match(chinaZh, /meta name="robots" content="noindex,follow/);
+  assert.doesNotMatch(chinaZh, /hreflang=/i);
+  assert.match(chinaEn, /<html lang="en">/);
+  assert.match(chinaEn, /hreflang="en"/);
+  assert.match(chinaEn, /hreflang="x-default"/);
+  assert.doesNotMatch(chinaEn, /hreflang="zh-CN"/i);
   assert.match(chinaEn, /CNY/);
   assert.match(chinaEn, /does not yet publish verified China-specific personal-income-tax/);
   assert.ok(countries.includes('data-name="china"><strong>China</strong><span>Country hub available</span><a href="/international/china/">Open China hub</a>'));
