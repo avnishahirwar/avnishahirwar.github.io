@@ -24,12 +24,14 @@
 <link rel="stylesheet" href="/assets/site-chrome.css">
 <style>
 :root{--mact-ink:#17283b;--mact-muted:#647386;--mact-line:#dce3eb;--mact-blue:#174f78;--mact-gold:#d9bd79;--mact-bg:#f4f7fa}
-*{box-sizing:border-box}.mact-wrap{max-width:980px;margin:28px auto;padding:0 16px;color:var(--mact-ink)}.mact-hero{background:linear-gradient(135deg,#101c2c,#24496b);color:#fff;padding:28px;border-radius:18px}.mact-hero h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.15;margin:0 0 10px}.mact-hero p{margin:0;color:#e2eaf2}.mact-panel{background:#fff;border:1px solid var(--mact-line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 24px #10243a0a}.mact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mact-field label{display:block;font-weight:650;font-size:.93rem;margin:0 0 6px}.mact-field input,.mact-field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cbd5df;border-radius:9px;background:#fff;color:#17283b;font:inherit}.mact-field small{display:block;color:var(--mact-muted);font-size:.78rem;margin-top:4px}.mact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mact-btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.mact-primary{background:var(--mact-blue);color:#fff}.mact-secondary{background:#eef2f6;color:var(--mact-ink)}.mact-result{display:none;background:#f0f7fc;border:1px solid #b9d3e5;border-radius:14px;padding:20px;margin-top:18px}.mact-result h2{margin-top:0}.mact-total{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;color:#123e61}.mact-breakdown{width:100%;border-collapse:collapse;margin-top:14px}.mact-breakdown td{padding:9px 4px;border-bottom:1px solid #d9e5ee}.mact-breakdown td:last-child{text-align:right;font-variant-numeric:tabular-nums}.mact-note{background:#fff8e8;border:1px solid #ead7a7;padding:14px;border-radius:12px;color:#56451f;font-size:.9rem}.mact-hidden{display:none}.mact-links a{overflow-wrap:anywhere}.mact-wrap h2{font-size:1.35rem}.mact-wrap h3{font-size:1.05rem}.mact-wrap p{line-height:1.65}.mact-wrap .muted{color:var(--mact-muted)}@media(max-width:640px){.mact-grid{grid-template-columns:1fr}.mact-hero{padding:22px}.mact-panel{padding:16px}}
+*{box-sizing:border-box}.mact-wrap{max-width:980px;margin:28px auto;padding:0 16px;color:var(--mact-ink)}.mact-hero{background:linear-gradient(135deg,#101c2c,#24496b);color:#fff;padding:28px;border-radius:18px}.mact-hero h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.15;margin:0 0 10px}.mact-hero p{margin:0;color:#e2eaf2}.mact-panel{background:#fff;border:1px solid var(--mact-line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 24px #10243a0a}.mact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mact-field label{display:block;font-weight:650;font-size:.93rem;margin:0 0 6px}.mact-field input,.mact-field select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cbd5df;border-radius:9px;background:#fff;color:#17283b;font:inherit}.mact-field small{display:block;color:var(--mact-muted);font-size:.78rem;margin-top:4px}.mact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.mact-btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.mact-primary{background:var(--mact-blue);color:#fff}.mact-secondary{background:#eef2f6;color:var(--mact-ink)}.mact-result{display:none;background:#f0f7fc;border:1px solid #b9d3e5;border-radius:14px;padding:20px;margin-top:18px}.mact-result h2{margin-top:0}.mact-total{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;color:#123e61}.mact-breakdown{width:100%;border-collapse:collapse;margin-top:14px}.mact-breakdown td{padding:9px 4px;border-bottom:1px solid #d9e5ee}.mact-breakdown td:last-child{text-align:right;font-variant-numeric:tabular-nums}.mact-note{background:#fff8e8;border:1px solid #ead7a7;padding:14px;border-radius:12px;color:#56451f;font-size:.9rem}.mact-hidden{display:none}.mact-links a{overflow-wrap:anywhere}.mact-breadcrumb{font-size:.9rem;margin:0 0 14px;color:var(--mact-muted)}.mact-breadcrumb a{color:var(--mact-blue);text-underline-offset:2px}.mact-wrap h2{font-size:1.35rem}.mact-wrap h3{font-size:1.05rem}.mact-wrap p{line-height:1.65}.mact-wrap .muted{color:var(--mact-muted)}@media(max-width:640px){.mact-grid{grid-template-columns:1fr}.mact-hero{padding:22px}.mact-panel{padding:16px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MACT Claim Compensation Calculator","url":"https://friendlycalculator.in/calculators/mact-claim-compensation-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Tentative motor accident claim compensation estimator for death and permanent injury scenarios."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which cases does this calculator cover?","acceptedAnswer":{"@type":"Answer","text":"It has separate modes for motor-accident death claims and injury claims. The injury mode separates medical disability from functional loss of earning capacity and lets you itemize supported expenses and losses."}},{"@type":"Question","name":"How is the multiplier chosen?","acceptedAnswer":{"@type":"Answer","text":"The multiplier is based on the deceased or injured person's age on the accident date. The table and its limitations are explained on the page and linked to the relevant judgments; the tribunal may apply the law to the specific facts."}},{"@type":"Question","name":"What is functional loss of earning capacity?","acceptedAnswer":{"@type":"Answer","text":"It is the impact of the injury on the person's ability to earn in their actual occupation. It may be different from the medical disability percentage shown on a certificate."}},{"@type":"Question","name":"Are conventional heads included automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Enter the case-supported amounts for loss of estate, consortium and funeral expenses. Applicable amounts and escalation depend on current legal authorities and the facts of the case."}},{"@type":"Question","name":"Is this a legal advice tool?","acceptedAnswer":{"@type":"Answer","text":"No. It is an educational estimator. An advocate should verify income evidence, age, deductions, functional disability, legal heads and the applicable tribunal practice before relying on a claim estimate."}}]}</script>
 </head>
 <body>
 <main class="mact-wrap">
+<nav class="mact-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / <span aria-current="page">MACT Claim Compensation Calculator</span></nav>
 <section class="mact-hero">
 <p style="font-weight:700;letter-spacing:.04em">FRIENDLY CALCULATOR · INDIA</p>
 <h1>MACT Claim Compensation Calculator</h1>
@@ -44,7 +46,7 @@
 <p class="muted">Choose the relevant scenario. The calculator runs in your browser; the information you enter is not sent to Friendly Calculator.</p>
 </section>
 
-<form id="claimForm" class="mact-panel">
+<form id="claimForm" class="mact-panel" data-fc-native-calculator>
 <section id="deathFields">
 <h2>Death claim details</h2>
 <div class="mact-grid">
@@ -122,8 +124,11 @@
 <p>This is an independent educational estimator, not an official High Court of Madhya Pradesh tool, legal opinion, claim valuation, or guarantee of compensation. It is not affiliated with or endorsed by any court. It does not determine negligence, liability, admissibility, tax treatment, interest, contributory negligence, or every possible head of damages. Amounts and assumptions must be checked with a qualified advocate and the relevant Motor Accident Claims Tribunal. Do not rely on this estimate to file, settle or reject a claim.</p>
 </section>
 
-<section class="mact-panel mact-links">
-<h2>Legal references and further reading</h2>
+<section class="mact-panel mact-links" data-fc-formula-source="v1" aria-labelledby="mact-source-title">
+<h2 id="mact-source-title">Sources and verification</h2>
+<p><strong>Formula or method used:</strong> For death claims, annual dependency is annual income adjusted for future prospects and personal expenses, multiplied by the age-based multiplier, plus the conventional heads entered. For injury claims, estimated loss of future earning capacity uses annual income adjusted for future prospects, functional earning-capacity loss and the age-based multiplier, plus the evidence-supported injury heads entered.</p>
+<p><strong>Source and verification:</strong> The assumptions and method are informed by the cited Supreme Court judgments and the case-specific inputs you enter. This calculator runs in your browser. Read the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> and verify the applicable law and evidence with your advocate.</p>
+<h3>Legal references and further reading</h3>
 <ul>
 <li><a href="https://mphc.gov.in/claim-calculator" target="_blank" rel="noopener">High Court of Madhya Pradesh — official Claim Calculator</a></li>
 <li><a href="https://api.sci.gov.in/supremecourt/2019/43280/43280_2019_8_1501_59227_Judgement_07-Feb-2025.pdf" target="_blank" rel="noopener">Supreme Court — Maya Singh v. Oriental Insurance Co. Ltd. (2025 INSC 161): Sarla Verma multiplier guidance</a></li>
@@ -133,6 +138,33 @@
 <li><a href="https://www.allahabadhighcourt.in/ILR/ilr-2023/Oct2023.pdf#page=743" target="_blank" rel="noopener">Allahabad High Court — National Insurance Co. Ltd. v. Sri Bhoora Kha (2023): illustrative discussion of 50% personal-expense deduction where there is a sole dependant; not an MP-specific ruling</a></li>
 <li><a href="https://delhihighcourt.nic.in/app/showFileJudgment/59712102026MACA2242024_175653.pdf#page=27" target="_blank" rel="noopener">Delhi High Court — Ganga Devi v. Rajesh Kumar (2026:DHC:9013): age above 70 and terminal multiplier 5 (illustrative, not an MP-specific ruling)</a></li>
 </ul>
+<p class="muted"><strong>Calculator:</strong> MACT Claim Compensation Calculator. <strong>Updated:</strong> 18 December 2026. This date identifies this page update; it does not mean every legal assumption has been independently reviewed for every claim.</p>
+</section>
+
+<section class="mact-panel" aria-labelledby="mact-example-title">
+<h2 id="mact-example-title">Worked example</h2>
+<p>Illustration only: a 35-year-old person in permanent salaried employment with monthly established income of ₹30,000, married, with three dependants. Using 50% future prospects, a one-third personal-expense deduction and multiplier 16: annual income is ₹3,60,000; after future prospects it is ₹5,40,000; annual dependency after deduction is ₹3,60,000; estimated loss of dependency is <strong>₹57,60,000</strong>. This example excludes conventional heads because their applicable amounts must be entered from the case facts and current legal guidance.</p>
+</section>
+
+<section class="mact-panel" aria-labelledby="mact-limitations-title">
+<h2 id="mact-limitations-title">Important limitations</h2>
+<p>Tribunals assess income evidence, notional income where relevant, actual dependency, personal-expense deductions, future prospects, age on the accident date, the applicable multiplier, conventional heads, medical evidence and other case-specific facts. This calculator does not decide negligence, liability, contributory negligence, insurer defences, interest, admissibility, tax treatment, structured settlement or the tribunal's final award.</p>
+<p>For injury claims, medical disability percentage is not automatically the same as functional loss of earning capacity. Functional disability depends on how the injury affects the person's actual occupation and ability to earn; it requires case-specific evidence and is not determined by this calculator. Temporary income loss, medical expenses, pain and suffering, loss of amenities, rehabilitation and other heads should be supported by records.</p>
+<p>This is an educational estimate, not legal advice or a substitute for an advocate's review. Confirm all inputs, applicable judgments, conventional heads and tribunal practice with a qualified lawyer before filing, settling or rejecting a claim.</p>
+</section>
+
+<section class="mact-panel" aria-labelledby="mact-faq-title">
+<h2 id="mact-faq-title">Frequently asked questions</h2>
+<details><summary>Which cases does this calculator cover?</summary><p>It has separate modes for motor-accident death claims and injury claims. The injury mode separates medical disability from functional loss of earning capacity and lets you itemize supported expenses and losses.</p></details>
+<details><summary>How is the multiplier chosen?</summary><p>The multiplier is based on the deceased or injured person's age on the accident date. The table and its limitations are explained above and linked to the relevant judgments; the tribunal may apply the law to the specific facts.</p></details>
+<details><summary>What is functional loss of earning capacity?</summary><p>It is the impact of the injury on the person's ability to earn in their actual occupation. It may be different from the medical disability percentage shown on a certificate.</p></details>
+<details><summary>Are conventional heads included automatically?</summary><p>No. Enter the case-supported amounts for loss of estate, consortium and funeral expenses. Applicable amounts and escalation depend on the current legal authorities and the facts of the case.</p></details>
+<details><summary>Is this a legal advice tool?</summary><p>No. It is an educational estimator. An advocate should verify income evidence, age, deductions, functional disability, legal heads and the applicable tribunal practice before relying on a claim estimate.</p></details>
+</section>
+
+<section class="mact-panel mact-links" aria-labelledby="mact-related-title">
+<h2 id="mact-related-title">Related calculators</h2>
+<p><a href="/calculators/years-since-historical-event-calculator.html">Years Since a Historical Event Calculator</a> · <a href="/calculators/salary-calculator.html">Salary Calculator</a> · <a href="/calculators/income-tax-calculator.html">Income Tax Calculator</a> · <a href="/calculator/finance-calculators.html">Finance Calculators</a> · <a href="/calculator/site-directory.html">Browse all calculators</a></p>
 </section>
 </main>
 <script src="/assets/site-shell.js" defer></script>
