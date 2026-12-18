@@ -29407,5 +29407,12 @@
     "category": "Finance",
     "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
     "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
+  },
+  {
+    "name": "MACT Claim Compensation Calculator",
+    "url": "/calculators/mact-claim-compensation-calculator.html",
+    "category": "Legal & Government",
+    "keywords": "MACT claim calculator, motor accident claim compensation calculator, death claim compensation, injury claim compensation, motor accident tribunal, India",
+    "description": "Estimate tentative motor accident claim compensation for death and permanent injury scenarios using age, income, dependants, future prospects, multiplier and entered expenses."
   }
 ]
