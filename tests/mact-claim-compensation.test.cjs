@@ -13,9 +13,9 @@ test('MACT calculator parses, calculates death compensation, and includes select
   assert.ok(script, 'MACT calculator inline calculation script must exist');
   assert.doesNotThrow(() => new vm.Script(script), 'MACT calculator script must parse');
 
-  function runAtAge(age, basis = 'base2017') {
+  function runAtAge(age, basis = 'base2017', dependants = 3, maritalStatus = 'yes') {
     const ids = Array.from({ length: 7 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
-    const values = [String(age), '30000', 'salaried', '3', 'yes', '', basis];
+    const values = [String(age), '30000', 'salaried', String(dependants), maritalStatus, '', basis];
     const elements = new Map();
     ids.forEach((id, index) => {
       const isSelect = index === 2 || index === 4 || index === 5 || index === 6;
@@ -49,9 +49,9 @@ test('MACT calculator applies under-15 legal caution, adult multiplier bands and
   const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1])
     .find(code => code.includes('mact-claim-compensation-calculator-go'));
-  function runAtAge(age, basis = 'base2017') {
+  function runAtAge(age, basis = 'base2017', dependants = 3, maritalStatus = 'yes') {
     const ids = Array.from({ length: 7 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
-    const values = [String(age), '30000', 'salaried', '3', 'yes', '', basis];
+    const values = [String(age), '30000', 'salaried', String(dependants), maritalStatus, '', basis];
     const elements = new Map();
     ids.forEach((id, index) => {
       const isSelect = index === 2 || index === 4 || index === 5 || index === 6;
@@ -76,6 +76,11 @@ test('MACT calculator applies under-15 legal caution, adult multiplier bands and
   const child = runAtAge(15);
   assert.match(child.error, /multiplier 15 with a Second Schedule-based assessment/i);
   assert.match(runAtAge(16).result, /Multiplier \(Sarla Verma, age 16\): ×18/);
+  const oneDependent = runAtAge(35, 'base2017', 1, 'yes');
+  assert.match(oneDependent.result, /Personal expenses deducted: 50%/);
+  assert.match(oneDependent.result, /Loss of dependency: ₹43,20,000/);
+  const noDependants = runAtAge(35, 'base2017', 0, 'yes');
+  assert.match(noDependants.error, /at least 1 dependent/i);
   const disposed2020 = runAtAge(35, 'disposed2020');
   assert.match(disposed2020.result, /Conventional heads subtotal: ₹77,000/);
   assert.match(disposed2020.result, /Estimated total: ₹58,37,000/);
