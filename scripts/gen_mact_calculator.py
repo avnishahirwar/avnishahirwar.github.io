@@ -179,7 +179,7 @@ def page():
 <p><strong>Step 1 — Annual income:</strong> monthly income × 12.</p>
 <p><strong>Step 2 — Future prospects (Pranay Sethi, 2017):</strong> salaried permanent job: +50% (below 40), +30% (40–50), +15% (50–60). Self-employed or fixed salary: +40% (below 40), +25% (40–50), +10% (50–60). None above 60.</p>
 <p><strong>Step 3 — Personal expenses (Sarla Verma):</strong> deduct ½ (single dependant / bachelor), ⅓ (2–3 dependants), ¼ (4–6 dependants) or ⅕ (more than 6) of the income computed in step 2.</p>
-<p><strong>Step 4 — Multiplier (Sarla Verma table, by age):</strong> 18 up to 25 years; 17 (26–30); 16 (31–35); 15 (36–40); 14 (41–45); 13 (46–50); 11 (51–55); 10 (56–60); 7 (61–65); 5 above 65.</p>
+<p><strong>Step 4 — Multiplier (Sarla Verma table, by age):</strong> 18 up to 25 years; 17 (26–30); 16 (31–35); 15 (36–40); 14 (41–45); 13 (46–50); 11 (51–55); 9 (56–60); 7 (61–65); 5 above 65.</p>
 <p><strong>Step 5 — Conventional heads (Pranay Sethi base):</strong> loss of estate ₹15,000; loss of spousal consortium ₹40,000; funeral expenses ₹15,000; parental/filial consortium ₹40,000 per parent — escalated 10% every three years in practice.</p>
 <h2>Worked example</h2><p>{EXAMPLE}</p>
 <h2>Important limitations</h2>
