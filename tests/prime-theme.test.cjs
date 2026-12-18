@@ -2,6 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
+const { spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
@@ -9,17 +11,50 @@ const theme = fs.readFileSync(path.join(root, 'assets/prime-theme.css'), 'utf8')
 const directoryBuilder = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
 const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
 
-test('shared shell preserves the original page styling and does not force-load the Prime theme', () => {
-  const shellCss = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const hindiHomepage = fs.readFileSync(path.join(root, 'hi/index.html'), 'utf8');
-  assert.doesNotMatch(shell, /data-fc-prime-theme|prime-theme\.css/);
-  assert.doesNotMatch(shellCss, /@import[^;]*prime-theme\.css/);
-  assert.doesNotMatch(homepage, /prime-theme\.css|data-fc-prime-theme/);
-  assert.match(shellCss, /--fc-navy:#101c2c/);
-  assert.match(shellCss, /--fc-shell-blue:#d8bd82/);
-  assert.ok(hindiHomepage.includes('background:linear-gradient(135deg,#101c2c,#174f82)'));
-  assert.match(hindiHomepage, /color:#fff;padding:48px 0/);
+test('deployment injects Prime theme on every staged HTML page before contrast fixes and is idempotent', () => {
+  const injector = path.join(root, 'scripts/inject-contrast-stylesheet.py');
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/deploy-pages.yml'), 'utf8');
+  assert.match(workflow, /Inject Prime theme and universal contrast stylesheets/);
+  assert.ok(workflow.includes('scripts/inject-contrast-stylesheet.py'));
+
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-prime-theme-'));
+  try {
+    const fixtures = [
+      ['index.html', '<!doctype html><html><head><title>Home</title><link rel="stylesheet" href="/assets/page.css"></head><body></body></html>'],
+      ['calculators/demo.html', '<!doctype html><html><head><title>Demo</title><link rel="stylesheet" href="/assets/contrast-fixes.css?v=old"></head><body></body></html>'],
+      ['hi/index.html', '<!doctype html><html><head><title>Hindi</title><link rel="stylesheet" href="/assets/prime-theme.css?v=old"></head><body></body></html>']
+    ];
+    for (const [relative, content] of fixtures) {
+      const target = path.join(tempRoot, relative);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, content);
+    }
+
+    const firstRun = spawnSync('python3', [injector, tempRoot], { encoding: 'utf8' });
+    assert.equal(firstRun.status, 0, firstRun.stderr);
+    for (const [relative] of fixtures) {
+      const output = fs.readFileSync(path.join(tempRoot, relative), 'utf8');
+      const prime = 'href="/assets/prime-theme.css?v=20261218-prime-v1"';
+      const contrast = 'href="/assets/contrast-fixes.css?v=20261218-contrast"';
+      assert.equal((output.match(new RegExp(prime, 'g')) || []).length, 1);
+      assert.equal((output.match(new RegExp(contrast, 'g')) || []).length, 1);
+      assert.ok(output.indexOf(prime) < output.indexOf(contrast));
+    }
+
+    const secondRun = spawnSync('python3', [injector, tempRoot], { encoding: 'utf8' });
+    assert.equal(secondRun.status, 0, secondRun.stderr);
+    assert.match(secondRun.stdout, /normalized 0/);
+  } finally {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('Prime soft-blue theme preserves approved dark navigation, footer and floating Assistant', () => {
+  assert.match(theme, /body header\.fc-global-header\{[^}]*background:#101c2c!important/s);
+  assert.match(theme, /body footer\.fc-global-footer\{[^}]*background:#0b1928!important/s);
+  assert.match(theme, /#fc-ai-lazy-launch\{[^}]*position:fixed!important/s);
+  assert.match(theme, /@media\(max-width:600px\)\{\s*#fc-ai-lazy-launch/);
+  assert.match(theme, /html\[data-fc-theme=/);
 });
 
 test('Prime theme keeps main hero copy readable and nested light cards intact', () => {
