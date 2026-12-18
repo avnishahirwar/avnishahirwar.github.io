@@ -1481,3 +1481,123 @@ test('EPF projection rejects invalid wage inputs', () => {
   const result = defs['epf / pf calculator'].calc({ wage:0, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0, years:20 });
   assert.deepEqual(Array.from(result), []);
 });
+
+
+// MACT claim compensation calculator regression coverage.
+function makeMactDom(values = {}) {
+  class Node {
+    constructor(tag = 'div', id = '') {
+      this.tagName = tag.toUpperCase();
+      this.id = id;
+      this.children = [];
+      this.style = {};
+      this.value = values[id] ?? '';
+      this.disabled = false;
+      this.textContent = '';
+      this._innerHTML = '';
+      this.listeners = {};
+      const classes = new Set();
+      this.classList = {
+        toggle(name, force) {
+          const shouldAdd = force === undefined ? !classes.has(name) : Boolean(force);
+          if (shouldAdd) classes.add(name); else classes.delete(name);
+          return shouldAdd;
+        },
+        add(name) { classes.add(name); },
+        remove(name) { classes.delete(name); },
+        contains(name) { return classes.has(name); }
+      };
+    }
+    set innerHTML(value) { this._innerHTML = String(value); if (!value) this.children = []; }
+    get innerHTML() { return this._innerHTML; }
+    set textContent(value) { this._textContent = String(value); this.children = []; }
+    get textContent() { return (this._textContent || '') + this.children.map(child => child.textContent).join(''); }
+    addEventListener(name, fn) { this.listeners[name] = fn; }
+    appendChild(node) { this.children.push(node); return node; }
+    querySelectorAll() { return this.fields || []; }
+    scrollIntoView() {}
+  }
+  const elements = new Map();
+  const get = id => {
+    if (!elements.has(id)) elements.set(id, new Node('div', id));
+    return elements.get(id);
+  };
+  const deathIds = ['dName','dAccident','dDob','dAge','dMarital','dDependents','dIncome','dEmployment','dDeduction','dFuture','dEstate','dConsortium','dFuneral'];
+  const injuryIds = ['iName','iAccident','iDob','iAge','iIncome','iEmployment','iFuture','iDisability','iMedical','iPain','iDiet','iTravel','iAttendant','iLossIncome','iFutureMedical','iProsthesis','iAmenities','iRehab','iOther'];
+  get('deathFields').fields = deathIds.map(get);
+  get('injuryFields').fields = injuryIds.map(get);
+  const document = { getElementById: get, createElement: tag => new Node(tag) };
+  return { document, get, elements };
+}
+
+function runMactCalculator(values) {
+  const html = fs.readFileSync(new URL('../calculators/mact-claim-compensation-calculator.html', 'file://' + __filename), 'utf8');
+  const script = inlineScripts(html).find(item => item.includes('function syncCaseMode') && item.includes('MACT') === false);
+  assert.ok(script, 'MACT calculator inline script exists');
+  const dom = makeMactDom(values);
+  vm.runInNewContext(script, { document: dom.document, Number, Math, Date, Intl, Array, navigator: {}, window: { print() {} }, setTimeout: fn => fn() });
+  return dom;
+}
+
+test('MACT calculator social metadata and current legal references are present', () => {
+  const html = fs.readFileSync(new URL('../calculators/mact-claim-compensation-calculator.html', 'file://' + __filename), 'utf8');
+  assert.match(html, /property="og:image"/);
+  assert.match(html, /name="twitter:image"/);
+  assert.match(html, /2026 INSC 655/);
+  assert.match(html, /2026 INSC 1145/);
+  assert.match(html, /functional loss of earning capacity/i);
+});
+
+test('MACT death claim applies age multiplier, future prospects, deduction and compensation heads', () => {
+  const dom = runMactCalculator({
+    caseType: 'death', dAccident: '2020-04-01', dDob: '1985-04-01',
+    dMarital: 'married', dDependents: '2', dIncome: '30000',
+    dEmployment: 'permanent', dDeduction: 'auto', dFuture: 'auto',
+    dEstate: '25000', dConsortium: '50000', dFuneral: '15000'
+  });
+  assert.equal(dom.get('iIncome').disabled, true, 'inactive injury fields must be disabled for native form validation');
+  dom.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.equal(numericCurrency(dom.get('totalValue').textContent), 5850000);
+  assert.match(dom.get('resultSummary').textContent, /Multiplier 16/);
+  assert.match(dom.get('resultSummary').textContent, /Future prospects 50%/);
+});
+
+test('MACT injury claim uses functional earning-capacity loss and accepts additional injury heads', () => {
+  const dom = runMactCalculator({
+    caseType: 'injury', iAccident: '2020-04-01', iDob: '1990-04-01',
+    iIncome: '20000', iEmployment: 'self', iFuture: 'auto',
+    iDisability: '70', iMedical: '25000', iPain: '10000',
+    iProsthesis: '50000'
+  });
+  dom.get('caseType').listeners.change();
+  assert.equal(dom.get('dIncome').disabled, true, 'inactive death fields must be disabled for native form validation');
+  assert.equal(dom.get('iIncome').disabled, false);
+  dom.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.equal(numericCurrency(dom.get('totalValue').textContent), 4083400);
+  assert.match(dom.get('resultSummary').textContent, /Functional earning-capacity loss 70%/);
+  assert.ok(resultRows(dom.get('breakdownRows')).some(row => row[0] === 'Prosthesis, assistive devices and replacement'));
+});
+
+test('MACT multiplier range stops outside the documented 15–70 age bands', () => {
+  const dom = runMactCalculator({
+    caseType: 'death', dAccident: '2020-04-01', dDob: '1949-04-01',
+    dMarital: 'unmarried', dDependents: '1', dIncome: '10000',
+    dEmployment: 'self', dDeduction: 'auto', dFuture: 'auto'
+  });
+  dom.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.match(dom.get('errorBox').textContent, /outside the supported multiplier table/i);
+});
+
+test('MACT mode switching and reset restore the active form section', () => {
+  const dom = runMactCalculator({ caseType: 'death' });
+  assert.equal(dom.get('deathFields').classList.contains('mact-hidden'), false);
+  assert.equal(dom.get('injuryFields').classList.contains('mact-hidden'), true);
+  dom.get('caseType').value = 'injury';
+  dom.get('caseType').listeners.change();
+  assert.equal(dom.get('deathFields').classList.contains('mact-hidden'), true);
+  assert.equal(dom.get('injuryFields').classList.contains('mact-hidden'), false);
+  dom.get('caseType').value = 'death';
+  dom.get('claimForm').listeners.reset();
+  assert.equal(dom.get('deathFields').classList.contains('mact-hidden'), false);
+  assert.equal(dom.get('injuryFields').classList.contains('mact-hidden'), true);
+});
