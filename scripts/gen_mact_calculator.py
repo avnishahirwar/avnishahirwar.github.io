@@ -82,7 +82,7 @@ if(Array.isArray(heads)){
   if(heads.includes('funeral')){conv.push('Funeral expenses: ₹15,000');conventionalTotal+=15000;}
   if(heads.includes('parental'))conv.push('Parental/filial consortium: ₹40,000 per eligible parent (not included in the total; confirm the eligible parent count separately)');
 }
-const convText=(conv.length?conv.join('\\n'):'(none selected)';
+const convText=conv.length?conv.join('\\n'):'(none selected)';
 return 'Step 1 – Annual income: ₹'+annual.toLocaleString('en-IN')+
 '\\nStep 2 – Future prospects ('+fp+'% per Pranay Sethi, age '+age+', '+ (emp==='salaried'?'salaried':'self-employed/fixed') +'): ₹'+Math.round(incomeWithFP).toLocaleString('en-IN')+
 '\\nStep 3 – Personal expenses deducted: '+Math.round(ded*100)+'% ('+ (married?'married':'bachelor') +', '+dep+' dependant'+(dep===1?'':'s')+')'+
