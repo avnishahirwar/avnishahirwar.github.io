@@ -1530,7 +1530,7 @@ function makeMactDom(values = {}) {
 }
 
 function runMactCalculator(values) {
-  const html = fs.readFileSync(new URL('../calculators/mact-claim-compensation-calculator.html', 'file://' + __filename), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'mact-claim-compensation-calculator.html'), 'utf8');
   const script = inlineScripts(html).find(item => item.includes('function syncCaseMode'));
   assert.ok(script, 'MACT calculator inline script exists');
   const dom = makeMactDom(values);
@@ -1649,4 +1649,14 @@ test('MACT calculator preserves worked example, limitations, FAQ, sources, bread
   assert.match(html, /Related calculators/);
   assert.match(html, /methodology\.html/);
   assert.match(html, /"@type":"FAQPage"/);
+});
+
+test('MACT generator uses the reviewed template and central sitemap generator', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'mact-claim-compensation-calculator.html'), 'utf8');
+  const template = fs.readFileSync(path.join(__dirname, '..', 'templates', 'mact-claim-compensation-calculator.html'), 'utf8');
+  const generator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'gen_mact_calculator.py'), 'utf8');
+  assert.equal(page, template);
+  assert.match(generator, /templates.*mact-claim-compensation-calculator\.html/s);
+  assert.match(generator, /generate-sitemaps\.cjs/);
+  assert.doesNotMatch(generator, /56-60[^\n]*10/);
 });
