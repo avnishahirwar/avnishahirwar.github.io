@@ -18,8 +18,8 @@ const qualityReviewRoutes = new Set(qualityReviewCandidates.filter(url => {
   const pagePath = path.join(root, url.slice(1));
   if (!fs.existsSync(pagePath)) return false;
   const html = fs.readFileSync(pagePath, 'utf8');
-  return /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(html) ||
-    /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(html);
+  return /<meta\b[^>]*\bname=["'](?:robots|googlebot)["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html) ||
+    /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^>]*\bname=["'](?:robots|googlebot)["']/i.test(html);
 }));
 
 function sitemapCalculatorUrls() {
