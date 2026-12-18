@@ -11,7 +11,7 @@ test('rectangle area page teaches the formula with reproducible examples and a p
   for (const text of ['A = L × W', '40 m²', '10 m²', 'How to use this calculator', 'Assumptions and limitations', 'OpenStax — Contemporary Mathematics']) assert.ok(html.includes(text), text);
   assert.ok(html.includes('const result=a*b;'));
   assert.ok(html.includes('Length and width must be greater than zero.'));
-  assert.ok(html.includes('name="robots" content="noindex,follow"'));
+  assert.doesNotMatch(html,/name="robots"\s+content="noindex/i,'Reviewed reference calculator is released for indexing.');
   assert.ok(html.includes('https://friendlycalculator.in/calculators/area-of-a-rectangle-calculator.html'));
 });
 
