@@ -107,5 +107,32 @@ for sm in ('sitemap-en.xml','sitemap.xml'):
         t=re.sub(r'[ \t]*<url><loc>https://friendlycalculator\.in/calculators/%s\.html</loc>.*?</url>\n?'%re.escape(slug),'',t)
     write(sm,t,o)
 
+# ---- clinical decision / dosing / prognosis tools: notice + sources + noindex until professionally reviewed ----
+CLIN='aa-gradient absolute-eosinophil-count absolute-lymphocyte-count acid-base adrenal-washout ahi-calculator-apnea-hypopnea-index albumin-globulin-ratio aldrete-score anc-calculator-absolute-neutrophil-count anc-calculator-without-bands anion-gap aortic-valve-area apache-ii apgar-score apri bicarbonate-deficit blood-volume bode-index braden-score bun-creatinine-ratio cage-questionnaire cardiac-index cardiac-output cerebral-perfusion-pressure child-pugh ciwa corrected-calcium dapt dead-space diabetic-ketoacidosis diffuse-large-b-cell-lymphoma-prognosis doppler-echo-cardiac-output drip-rate drops-per-minute dudit easi-score ejection-fraction epds epworth-sleepiness-scale etg fagerstrom-test-for-nicotine-dependence fatigue-severity-scale fev1-fvc-ratio fib-4 fresh-frozen-plasma-dose framingham-risk gorlin-formula has-bled hematocrit-to-hemoglobin-ratio ich-volume iron-deficiency iv-flow-rate kidney-failure-risk lille-score local-anesthetic lrinec-score lung-nodule-growth-rate map-calculator-mean-arterial-pressure mca mean-airway-pressure medical-radiation medicine-3-times-a-day metabolic-syndrome metastatic-prostate-cancer-prognosis mews-score mitral-valve-area mme nafld-fibrosis-score nedocs newborn-hyperbilirubinemia-assessment nlr nnt opioid-conversion padua-score parkland-formula pediatric-epworth-sleepiness-scale pisa plasma-osmolality plasma-volume prostate-volume protein-creatinine-ratio psa-density psa-doubling-time qtc rcri revised-trauma-score saag-calculator-serum-ascites-albumin-gradient serum-osmolality shock-index snap-score sodium-correction sodium-deficit sofa-score sperm-analysis stillbirth-risk stop-bang steroid-conversion stroke-volume tidal-volume tinetti urine-anion-gap urine-output vaccine-efficacy winters-formula egg-freezing'.split()
+import os
+CLIN=[c+'-calculator' if not os.path.exists('calculators/%s.html'%c) else c for c in CLIN]
+CLIN=[c for c in CLIN if os.path.exists('calculators/%s.html'%c)]
+CNOTE='This is a clinical reference tool for qualified professionals, not for self-diagnosis or treatment decisions. '
+for slug in CLIN:
+    f='calculators/%s.html'%slug
+    o=t=open(f,encoding='utf-8').read()
+    if NOTE_MARK not in t:
+        done=False
+        for anchor in ('<section class="panel"><h2>Enter values</h2>','<section class="fc-content" data-fc-native-calculator'):
+            if anchor in t:t=t.replace(anchor,notice(CNOTE)+anchor,1);done=True;break
+        if not done:
+            m=re.search(r'</h1>',t)
+            if m:t=t[:m.end()]+notice(CNOTE)+t[m.end():]
+    if SRC_MARK not in t:t=re.sub(r'(</main>)',lambda m:sources(False)+m.group(1),t,count=1)
+    t=re.sub(r'<meta name="robots" content="[^"]*"','<meta name="robots" content="noindex,follow"',t,count=1)
+    write(f,t,o)
+for sm in ('sitemap-en.xml','sitemap.xml'):
+    try:o=t=open(sm,encoding='utf-8').read()
+    except FileNotFoundError:continue
+    for slug in CLIN:
+        t=re.sub(r'[ \t]*<url><loc>https://friendlycalculator\.in/calculators/%s\.html</loc>.*?</url>\n?'%re.escape(slug),'',t)
+    write(sm,t,o)
+print('clinical pages handled:',len(CLIN))
+
 print('files changed/needing change:',changed)
 sys.exit(1 if (check and changed) else 0)
