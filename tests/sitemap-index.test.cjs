@@ -65,3 +65,9 @@ test('locale sitemap generator flattens locale URL sets into the root index', ()
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
   assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
 });
+
+test('directory-generation workflow fetches full Git history for accurate sitemap lastmod dates', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'generate-site-directory.yml'), 'utf8');
+  assert.equal((workflow.match(/uses:\s*actions\/checkout@v4/g) || []).length, 2);
+  assert.equal((workflow.match(/fetch-depth:\s*0/g) || []).length, 2);
+});
