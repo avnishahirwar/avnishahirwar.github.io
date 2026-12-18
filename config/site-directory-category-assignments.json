@@ -591,9 +591,10 @@
     {
       "id": "insurance-protection",
       "title": "Insurance &amp; Protection",
-      "description": "Explore insurance premium calculations and read the scope and limitations before comparing a quote. 1 tool + guide · Open Insurance &amp; Protection Hub",
+      "description": "Explore insurance premiums and motor accident claim estimates. Review the scope and limitations before comparing an estimate. Open Insurance & Protection Hub",
       "urls": [
-        "/calculators/insurance-premium-calculator.html"
+        "/calculators/insurance-premium-calculator.html",
+        "/calculators/mact-claim-compensation-calculator.html"
       ]
     },
     {
