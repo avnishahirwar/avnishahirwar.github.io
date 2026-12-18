@@ -65,3 +65,9 @@ test('locale sitemap generator flattens locale URL sets into the root index', ()
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
   assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
 });
+
+test('sitemap generator refuses shallow Git history instead of fabricating lastmod dates', () => {
+  const generator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  assert.match(generator, /--is-shallow-repository/);
+  assert.match(generator, /Cannot generate sitemap from a shallow Git checkout/);
+});
