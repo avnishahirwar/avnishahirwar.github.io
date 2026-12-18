@@ -31,7 +31,6 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'pull_request'
-    needs: generate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +45,7 @@ jobs:
         run: git diff --exit-code
 
   generate:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
