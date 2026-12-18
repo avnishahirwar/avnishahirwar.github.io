@@ -1578,14 +1578,23 @@ test('MACT injury claim uses functional earning-capacity loss and accepts additi
   assert.ok(resultRows(dom.get('breakdownRows')).some(row => row[0] === 'Prosthesis, assistive devices and replacement'));
 });
 
-test('MACT multiplier range stops outside the documented 15–70 age bands', () => {
-  const dom = runMactCalculator({
+test('MACT multiplier uses terminal factor five above 65 and excludes ages below 15', () => {
+  const older = runMactCalculator({
     caseType: 'death', dAccident: '2020-04-01', dDob: '1949-04-01',
     dMarital: 'unmarried', dDependents: '1', dIncome: '10000',
     dEmployment: 'self', dDeduction: 'auto', dFuture: 'auto'
   });
-  dom.get('claimForm').listeners.submit({ preventDefault() {} });
-  assert.match(dom.get('errorBox').textContent, /outside the supported multiplier table/i);
+  older.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.equal(numericCurrency(older.get('totalValue').textContent), 300000);
+  assert.match(older.get('resultSummary').textContent, /Multiplier 5/);
+
+  const child = runMactCalculator({
+    caseType: 'death', dAccident: '2020-04-01', dDob: '2006-04-01',
+    dMarital: 'unmarried', dDependents: '1', dIncome: '10000',
+    dEmployment: 'self', dDeduction: 'auto', dFuture: 'auto'
+  });
+  child.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.match(child.get('errorBox').textContent, /outside the supported death-claim multiplier table/i);
 });
 
 test('MACT mode switching and reset restore the active form section', () => {
