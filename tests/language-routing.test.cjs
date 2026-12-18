@@ -199,7 +199,7 @@ test('homepage hreflang clusters stay reciprocal for every published language ho
     assert.ok(fs.existsSync(path.join(__dirname, '..', target)), 'Homepage alternate points at a missing page: ' + alternate[1]);
   }
   const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
-  assert.match(ukHub, /<html lang="en-GB">/);
+  assert.match(ukHub, /<html lang="en-gb"(?:\\s|>)/i);
   for (const alternate of ukHub.matchAll(/rel="alternate"\s+hreflang="[a-zA-Z-]+"\s+href="([^"]+)"/g)) {
     assert.ok(alternate[1].startsWith('https://friendlycalculator.in/'), 'UK hub alternate must stay on the main domain: ' + alternate[1]);
   }
@@ -207,25 +207,25 @@ test('homepage hreflang clusters stay reciprocal for every published language ho
 
 
 
-test('Vietnamese and Telugu homepages declare localized, canonical, indexable documents', () => {
+test('Vietnamese and Telugu homepages remain localized and noindex while broader translation coverage is staged', () => {
   for (const [locale, phrases] of Object.entries({vi:['Máy tính trực tuyến miễn phí','Phạm vi ngôn ngữ'],te:['ఉచిత ఆన్‌లైన్ కాలిక్యులేటర్లు','భాషా పరిధి']})) {
     const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
     assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
-    assert.match(html, new RegExp('hreflang="' + locale + '"'));
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow/);
+    assert.doesNotMatch(html, /hreflang=/i, 'staged homepage must not enter an indexable hreflang cluster');
     for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized homepage phrase: ' + phrase);
     assert.match(html, /assets\/site-shell\.js/);
   }
 });
 
-test('language directory reflects the 50-language catalogue without claiming 33 are planned', () => {
+test('language directory distinguishes the live root edition from configured locale options', () => {
   const page = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
   assert.match(page, /Configured language options \(50\)/);
   assert.doesNotMatch(page, /Planned language editions|33\s+(?:planned|coming soon)/i);
   assert.equal((page.match(/class="card"/g) || []).length, 50);
-  assert.equal((page.match(/class="status-live"/g) || []).length, 49);
-  assert.equal((page.match(/class="status-configured"/g) || []).length, 1);
+  assert.equal((page.match(/class="status-live"/g) || []).length, 1);
+  assert.equal((page.match(/class="status-configured"/g) || []).length, 49);
   assert.equal((page.match(/class="status-soon"/g) || []).length, 0);
   assert.equal(page.split('href="/mr/index.html"').length - 1, 1, 'Marathi edition link must appear once only');
   assert.equal(page.split('href="/vi/index.html"').length - 1, 1, 'Vietnamese edition link must appear once only');
@@ -238,7 +238,7 @@ test('language directory reflects the 50-language catalogue without claiming 33 
 
 
 test('Gujarati and Kannada locale routes are enabled in the shared shell',()=>{
- assert.match(shell,/gu:'ગુજરાતી'/);assert.match(shell,/kn:'ಕನ್ನಡ'/);
+ assert.match(shell,/gu:"[^"]*ગુજરાતી"/);assert.match(shell,/kn:"[^"]*ಕನ್ನಡ"/);
  assert.match(shell,/gu:1,kn:1/);assert.match(shell,/gu:'\/gu\/index.html',kn:'\/kn\/index.html'/);
  assert.match(shell,/gu:'મુખ્ય સામગ્રી પર જાઓ'/);assert.match(shell,/kn:'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ'/);
 });
@@ -277,8 +277,8 @@ test('language selector is synchronized with the canonical 50-language catalogue
   assert.match(shell, /option\.disabled=\w+\.status!=='available'/);
   assert.match(shell, /option\.textContent=\w+\.nativeName/);
   const directory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
-  assert.equal((directory.match(/class="status-live"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'available').length - 1);
-  assert.equal((directory.match(/class="status-configured"/g) || []).length, 1);
+  assert.equal((directory.match(/class="status-live"/g) || []).length, 1);
+  assert.equal((directory.match(/class="status-configured"/g) || []).length, catalogue.locales.length - 1);
   assert.equal((directory.match(/class="status-soon"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'planned').length);
   for (const locale of catalogue.locales) assert.ok(directory.includes(locale.nativeName), 'Language directory is missing ' + locale.code);
 });
@@ -304,7 +304,7 @@ test('configured language editions have complete shared navigation and footer di
 });
 
 
-test('five configured language editions retain localized homepages and working basic calculators', () => {
+test('five configured language editions retain localized homepages and indexable basic calculators without prematurely indexing staged homepages', () => {
   const catalogue = require('../config/language-catalogue.json');
   const expected = {
     zh: ['让计算更简单、更清晰。', '基础计算器', '计算方法'],
@@ -319,7 +319,7 @@ test('five configured language editions retain localized homepages and working b
     const calculator = fs.readFileSync(path.join(__dirname, '..', locale, 'calculators', 'basic-calculator.html'), 'utf8');
     assert.match(home, new RegExp('<html lang="' + locale + '"'));
     assert.match(calculator, new RegExp('<html lang="' + locale + '"'));
-    assert.match(home, /name="robots" content="index,follow,max-image-preview:large"/);
+    assert.match(home, /name="robots" content="noindex,follow"/);
     assert.match(calculator, /name="robots" content="index,follow,max-image-preview:large"/);
     assert.match(home, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
     assert.match(calculator, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/calculators/basic-calculator\\.html"'));
