@@ -275,3 +275,38 @@ test('a held noindex locale page can be approved without publishing it before re
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('release manifest scopes the readiness audit to its explicit locale allowlist', () => {
+  const f = fixture();
+  try {
+    const report = auditLocalizationReadiness(f.root, {
+      catalogue: {
+        defaultLocale: 'en',
+        locales: [
+          { code: 'en', name: 'English', nativeName: 'English', direction: 'ltr' },
+          { code: 'fr', name: 'French', nativeName: 'Français', direction: 'ltr' },
+          { code: 'ar', name: 'Arabic', nativeName: 'العربية', direction: 'rtl' }
+        ]
+      },
+      manifest: { releaseLocales: ['fr'], requiredChecks, approvals: [] }
+    });
+    assert.equal(report.targetLanguageCount, 1);
+    assert.deepEqual(Object.keys(report.locales), ['fr']);
+    assert.deepEqual(report.releaseLocales, ['fr']);
+    assert.deepEqual(report.unknownReleaseLocales, []);
+  } finally {
+    fs.rmSync(f.root, { recursive: true, force: true });
+  }
+});
+
+test('locale release workflow is manual and runs the strict audit before changing pages', () => {
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/launch-locales.yml'), 'utf8');
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /confirm_release/);
+  assert.doesNotMatch(workflow, /^\\s*push:/m);
+  assert.ok(
+    workflow.indexOf('audit-localization-readiness.cjs --strict') <
+      workflow.indexOf('.github/scripts/launch_locales.py'),
+    'strict review gate must run before any noindex hold is removed'
+  );
+});
