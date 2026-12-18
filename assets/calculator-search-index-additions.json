@@ -6860,25 +6860,11 @@
     "description": "Find the weekday of a historical date in the Julian or Gregorian calendar and compare the equivalent date in the other calendar."
   },
   {
-    "name": "Frequency Converter",
-    "url": "/calculators/frequency-converter.html",
-    "category": "Science & Engineering",
-    "keywords": "frequency converter hertz kilohertz megahertz",
-    "description": "Convert frequency values between common units such as hertz, kilohertz, megahertz and gigahertz."
-  },
-  {
     "name": "Indian Eras Year Converter",
     "url": "/calculators/indian-eras-year-converter.html",
     "category": "Date & Time",
     "keywords": "Indian eras year converter Vikram Shaka Kali Yuga Buddhist Bengali Gupta Kollam",
     "description": "Compare a Gregorian year with Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist Era, Bengali San, Gupta and Kollam year systems."
-  },
-  {
-    "name": "Internal Rate of Return (IRR) Calculator",
-    "url": "/calculators/internal-rate-of-return-irr-calculator.html",
-    "category": "Finance",
-    "keywords": "internal rate of return IRR cash flow investment",
-    "description": "Estimate the internal rate of return for a series of dated or periodic investment cash flows."
   },
   {
     "name": "Julian to Gregorian Date Converter",
@@ -6888,13 +6874,6 @@
     "description": "Convert dates between the Julian and Gregorian calendars and review the weekday, Julian Day Number and day difference."
   },
   {
-    "name": "Long Addition Calculator",
-    "url": "/calculators/long-addition-calculator.html",
-    "category": "Mathematics",
-    "keywords": "long addition calculator column addition",
-    "description": "Add multiple numbers using a clear long-addition layout and inspect the calculation steps."
-  },
-  {
     "name": "MACT Claim Compensation Calculator",
     "url": "/calculators/mact-claim-compensation-calculator.html",
     "category": "Legal & Insurance",
@@ -6902,52 +6881,10 @@
     "description": "Estimate fatal motor-accident dependency compensation in India using accepted income, future prospects and the Sarla Verma multiplier, with case-status-aware conventional heads and legal limitations."
   },
   {
-    "name": "Oscar Marathon Calculator",
-    "url": "/calculators/oscar-marathon-calculator.html",
-    "category": "Entertainment",
-    "keywords": "Oscar marathon calculator Academy Awards film watch time",
-    "description": "Plan an Academy Awards film marathon by estimating total viewing time from selected films and runtime inputs."
-  },
-  {
     "name": "Reign Length Calculator",
     "url": "/calculators/reign-length-calculator.html",
     "category": "Date & Time",
     "keywords": "reign length calculator monarch king queen accession end date",
     "description": "Calculate a monarch's reign in years, months and days from accession and end dates, with worked examples."
-  },
-  {
-    "name": "Spring Rate Converter",
-    "url": "/calculators/spring-rate-converter.html",
-    "category": "Science & Engineering",
-    "keywords": "spring rate converter stiffness N per mm lb per inch",
-    "description": "Convert spring stiffness between common engineering units, including newtons per millimetre and pounds per inch."
-  },
-  {
-    "name": "Square Kilometers to Acres Converter",
-    "url": "/calculators/square-kilometers-to-acres-conversion.html",
-    "category": "Unit Conversion",
-    "keywords": "square kilometers to acres area conversion",
-    "description": "Convert an area measured in square kilometres to acres using the standard area conversion factor."
-  },
-  {
-    "name": "Square Yard Converter",
-    "url": "/calculators/square-yard-converter.html",
-    "category": "Unit Conversion",
-    "keywords": "square yard converter square yards square feet square meters",
-    "description": "Convert square yards to other common area units, including square feet and square metres."
-  },
-  {
-    "name": "Torr to atm Converter",
-    "url": "/calculators/torr-to-atm-conversion.html",
-    "category": "Unit Conversion",
-    "keywords": "Torr to atm pressure conversion atmosphere",
-    "description": "Convert pressure values between torr and standard atmospheres using the defined pressure relationship."
-  },
-  {
-    "name": "Watt Converter",
-    "url": "/calculators/watt-converter.html",
-    "category": "Unit Conversion",
-    "keywords": "watt converter watts kilowatts horsepower power",
-    "description": "Convert power values from watts to common units such as kilowatts and horsepower."
   }
 ]
