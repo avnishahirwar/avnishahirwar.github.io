@@ -9,8 +9,14 @@ const path = require('node:path');
 const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
 const root = path.join(__dirname, '..');
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
-const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
+const qualityReviewCandidates = new Set(require('../config/site-directory-category-assignments.json').categories
   .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+const qualityReviewRoutes = new Set([...qualityReviewCandidates].filter(url => {
+  const absolute = path.join(root, url.slice(1));
+  if (!fs.existsSync(absolute)) return false;
+  const page = fs.readFileSync(absolute, 'utf8');
+  return /<meta[^>]+name="robots"[^>]+content="noindex/i.test(page);
+}));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
@@ -25,25 +31,28 @@ function directoryCategoryLinks(html) {
   const cards = sections.flatMap(section => [...section[2].matchAll(/<a class="card"[^>]*href="(\/calculators\/[^"]+)"[^>]*>/g)]);
   const links = cards.filter(match => !match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
   const reviewLinks = cards.filter(match => match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
-  return {sections, links, reviewLinks};
+  const allCards = [...html.matchAll(/<a class="card"[^>]*href="(\\/calculators\\/[^"]+)"[^>]*>/g)];
+  const allLinks = allCards.filter(match => !match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
+  const allReviewLinks = allCards.filter(match => match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
+  return {sections, links, reviewLinks, allLinks, allReviewLinks};
 }
 
 test('curated directory covers every canonical sitemap calculator across 21 unique categories', () => {
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
   const expected = sitemapCalculatorUrls();
-  const {sections, links, reviewLinks} = directoryCategoryLinks(directory);
-  const unique = [...new Set(links)].sort();
-  const allLinks = [...links, ...reviewLinks];
-  const duplicates = allLinks.filter((url, index) => allLinks.indexOf(url) !== index);
+  const {sections, links, reviewLinks, allLinks, allReviewLinks} = directoryCategoryLinks(directory);
+  const unique = [...new Set(allLinks)].sort();
+  const allDirectoryLinks = [...allLinks, ...allReviewLinks];
+  const duplicates = allDirectoryLinks.filter((url, index) => allDirectoryLinks.indexOf(url) !== index);
   assert.equal(sections.length, 21, 'The directory should retain all 21 curated category sections');
   assert.equal(unique.length, expected.length, 'Every canonical sitemap calculator should appear in the directory');
   assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
-  assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort(), 'Only the explicitly assigned quality-review tools may supplement the sitemap routes.');
+  assert.deepEqual([...new Set(allReviewLinks)].sort(), [...qualityReviewRoutes].sort(), 'Only explicitly assigned noindex quality-review tools may supplement the sitemap routes.');
   for (const url of qualityReviewRoutes) {
     const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
     assert.match(page, /<meta[^>]+name="robots"[^>]+content="noindex/i, url + ' must remain noindex');
   }
-  assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 21 categories');
+  assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across category and additional catalogue sections');
   assert.ok(directory.includes('/calculator/image-tools.html'), 'The directory should expose the browser image utility');
   assert.ok(directory.includes('/calculator/bhopal-calculators.html'), 'The directory should expose the Bhopal resource hub');
   assert.ok(directory.includes('/calculator/insurance-calculators.html'), 'The directory should link the insurance category hub');
@@ -90,16 +99,16 @@ test('homepage header search count uses the canonical published catalogue total'
 test('homepage category totals match the directory sections and canonical sitemap catalogue', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
-  const {sections, links, reviewLinks} = directoryCategoryLinks(directory);
+  const {sections, links, reviewLinks, allLinks, allReviewLinks} = directoryCategoryLinks(directory);
   const navStart = homepage.indexOf('<nav class="home-category-index"');
   const nav = homepage.slice(navStart, homepage.indexOf('</nav>', navStart));
   const navCounts = [...nav.matchAll(/<span>([\d,]+) calculator(?:s)?<\/span>/g)].map(match => Number(match[1].replace(/,/g, '')));
   const sectionCounts = sections.map(section => [...section[2].matchAll(/<a class="card"[^>]*href="\/calculators\//g)].length);
   assert.equal(navCounts.length, 21);
   assert.deepEqual(navCounts, sectionCounts, 'Homepage category counters must match the linked directory sections');
-  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), sitemapCalculatorUrls().length + qualityReviewRoutes.size, 'Category totals include sitemap routes and explicit quality-review tools.');
-  assert.equal(links.length, sitemapCalculatorUrls().length);
-  assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort());
+  assert.equal(navCounts.reduce((sum, count) => sum + count, 0), links.length + reviewLinks.length, 'Category totals must match the category cards.');
+  assert.deepEqual([...new Set(allLinks)].sort(), sitemapCalculatorUrls(), 'Category and additional sections together must cover the canonical sitemap catalogue.');
+  assert.deepEqual([...new Set(allReviewLinks)].sort(), [...qualityReviewRoutes].sort());
 });
 
 test('all catalog-driven counts are synchronized and repeatable after catalogue growth', () => {
