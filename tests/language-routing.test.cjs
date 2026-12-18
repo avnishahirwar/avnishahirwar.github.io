@@ -238,9 +238,9 @@ test('language directory distinguishes the live root edition from configured loc
 
 
 test('Gujarati and Kannada locale routes are enabled in the shared shell',()=>{
- assert.match(shell,/gu:"[^"]*ગુજરાતી"/);assert.match(shell,/kn:"[^"]*ಕನ್ನಡ"/);
- assert.match(shell,/gu:"\/gu\/index.html",kn:"\/kn\/index.html"/);
- assert.match(shell,/gu:"મુખ્ય સામગ્રી પર જાઓ"/);assert.match(shell,/kn:"ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ"/);
+ assert.match(shell,/gu:["'][^"']*ગુજરાતી["']/);assert.match(shell,/kn:["'][^"']*ಕನ್ನಡ["']/);
+ assert.match(shell,/gu:["']\/gu\/index.html["'],kn:["']\/kn\/index.html["']/);
+ assert.match(shell,/gu:["']મુખ્ય સામગ્રી પર જાઓ["']/);assert.match(shell,/kn:["']ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ["']/);
 });
 
 
