@@ -15,7 +15,7 @@ test('all 12 new Hindi rural, scheme and career calculator pages exist and are l
     const file = path.join(root, 'hi', 'calculators', slug + '.html');
     assert.ok(fs.existsSync(file), 'missing Hindi page: ' + slug);
     const html = fs.readFileSync(file, 'utf8');
-    assert.ok(html.includes('<html lang="hi">'));
+    assert.match(html, /<html lang="hi"(?:\\s|>)/);
     assert.ok(html.includes('https://friendlycalculator.in/hi/calculators/' + slug + '.html'));
     const title = html.split('<title>')[1]?.split('</title>')[0] || '';
     assert.ok(/[ऀ-ॿ]/.test(title), 'title is not Hindi: ' + slug);
