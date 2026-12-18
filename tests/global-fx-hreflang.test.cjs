@@ -21,8 +21,9 @@ const indexableLocales=(candidates,route)=>candidates.filter(locale=>{
  const file=pageFor(locale,route);
  return fs.existsSync(file)&&!noindexOf(fs.readFileSync(file,'utf8'));
 });
+const hreflangCode=locale=>locale==='zh'?'zh-Hans':locale;
 const expectedPairs=(locales,route)=>[
- ...locales.map(locale=>[locale,origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route]),
+ ...locales.map(locale=>[hreflangCode(locale),origin+'/'+(locale==='en'?'':locale+'/')+'calculators/'+route]),
  ['x-default',origin+'/calculators/'+route]
 ];
 const sorted=items=>items.slice().sort(([a],[b])=>a.localeCompare(b));
