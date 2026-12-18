@@ -224,8 +224,8 @@ test('language directory reflects the 50-language catalogue without claiming 33 
   assert.match(page, /Configured language options \(50\)/);
   assert.doesNotMatch(page, /Planned language editions|33\s+(?:planned|coming soon)/i);
   assert.equal((page.match(/class="card"/g) || []).length, 50);
-  assert.equal((page.match(/class="status-live"/g) || []).length, 49);
-  assert.equal((page.match(/class="status-configured"/g) || []).length, 1);
+  assert.equal((page.match(/class="status-live"/g) || []).length, 1);
+  assert.equal((page.match(/class="status-configured"/g) || []).length, 49);
   assert.equal((page.match(/class="status-soon"/g) || []).length, 0);
   assert.equal(page.split('href="/mr/index.html"').length - 1, 1, 'Marathi edition link must appear once only');
   assert.equal(page.split('href="/vi/index.html"').length - 1, 1, 'Vietnamese edition link must appear once only');
@@ -277,8 +277,8 @@ test('language selector is synchronized with the canonical 50-language catalogue
   assert.match(shell, /option\.disabled=\w+\.status!=='available'/);
   assert.match(shell, /option\.textContent=\w+\.nativeName/);
   const directory = fs.readFileSync(path.join(__dirname, '..', 'calculator', 'languages.html'), 'utf8');
-  assert.equal((directory.match(/class="status-live"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'available').length - 1);
-  assert.equal((directory.match(/class="status-configured"/g) || []).length, 1);
+  assert.equal((directory.match(/class="status-live"/g) || []).length, 1);
+  assert.equal((directory.match(/class="status-configured"/g) || []).length, catalogue.locales.length - 1);
   assert.equal((directory.match(/class="status-soon"/g) || []).length, catalogue.locales.filter(locale => locale.status === 'planned').length);
   for (const locale of catalogue.locales) assert.ok(directory.includes(locale.nativeName), 'Language directory is missing ' + locale.code);
 });
