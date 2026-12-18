@@ -71,7 +71,7 @@ test('a language directory and route coverage do not count as human-reviewed lau
     assert.equal(report.readyLocaleCount, 0);
     assert.equal(report.locales.fr.routeCoveragePercent, 100);
     assert.equal(report.locales.fr.status, 'blocked');
-    assert.equal(report.locales.fr.unapprovedPublicPageCount, 2);
+    assert.equal(report.locales.fr.unapprovedPublicPageCount, 2);\n    assert.equal(report.locales.fr.unapprovedReviewablePageCount, 2);
     assert.equal(report.locales.fr.homepageReviewed, false);
   } finally {
     fs.rmSync(f.root, { recursive: true, force: true });
@@ -123,7 +123,7 @@ test('a noindex draft is not counted as a public translated page', () => {
       manifest: { requiredChecks, approvals: [] }
     });
     assert.equal(report.locales.fr.publicPageCount, 0);
-    assert.equal(report.locales.fr.noindexDraftCount, 1);
+    assert.equal(report.locales.fr.noindexDraftCount, 1);\n    assert.equal(report.locales.fr.heldPageCount, 0);
     assert.equal(report.locales.fr.status, 'blocked');
     assert.equal(isIndexable('<meta name="robots" content="noindex,follow">'), false);
     assert.equal(isIndexable('<!-- <meta name="robots" content="noindex"> --><meta name="description" content="Public page">'), true);
@@ -216,4 +216,60 @@ test('CLI options are parsed independently from the optional root directory', ()
     json: true
   });
   assert.throws(() => parseCliArgs(['--root', '--strict']), /--root requires a directory path/);
+});
+
+test('a held noindex locale page can be approved without publishing it before release', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-localization-held-'));
+  try {
+    const enHome = page('en', 'Free calculators', 'Tools for everyday calculations.',
+      'https://friendlycalculator.in/', '<h1>Free calculators</h1>');
+    const frHome = page('fr', 'Calculatrices gratuites', 'Des outils pour vos calculs quotidiens.',
+      'https://friendlycalculator.in/fr/', '<h1>Calculatrices gratuites</h1>')
+      .replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow" data-fc-hold="untranslated-locale">');
+    const enCalc = page('en', 'Percentage calculator', 'Calculate a percentage.',
+      'https://friendlycalculator.in/calculators/percentage.html', '<h1>Percentage calculator</h1>');
+    const frCalc = page('fr', 'Calculateur de pourcentage', 'Calculez un pourcentage.',
+      'https://friendlycalculator.in/fr/calculators/percentage.html', '<h1>Calculateur de pourcentage</h1>')
+      .replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow" data-fc-hold="untranslated-locale">');
+    write(root, 'index.html', enHome);
+    write(root, 'calculators/percentage.html', enCalc);
+    const frHomePath = write(root, 'fr/index.html', frHome);
+    const frCalcPath = write(root, 'fr/calculators/percentage.html', frCalc);
+    const approvalFor = (sourcePath, targetPath) => ({
+      locale: 'fr',
+      path: sourcePath,
+      reviewer: 'human-reviewer',
+      reviewedAt: '2026-12-18T12:00:00.000Z',
+      sourceSha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, sourcePath))).digest('hex'),
+      targetSha256: crypto.createHash('sha256').update(fs.readFileSync(targetPath)).digest('hex'),
+      checks: Object.fromEntries(requiredChecks.map(check => [check, true]))
+    });
+    const report = auditLocalizationReadiness(root, {
+      catalogue: {
+        defaultLocale: 'en',
+        locales: [
+          { code: 'en', name: 'English', nativeName: 'English', direction: 'ltr' },
+          { code: 'fr', name: 'French', nativeName: 'Français', direction: 'ltr' }
+        ]
+      },
+      manifest: {
+        requiredChecks,
+        approvals: [
+          approvalFor('index.html', frHomePath),
+          approvalFor('calculators/percentage.html', frCalcPath)
+        ]
+      }
+    });
+    assert.equal(report.locales.fr.publicPageCount, 0);
+    assert.equal(report.locales.fr.heldPageCount, 2);
+    assert.equal(report.locales.fr.reviewablePageCount, 2);
+    assert.equal(report.locales.fr.noindexDraftCount, 2);
+    assert.equal(report.locales.fr.routeCoveragePercent, 100);
+    assert.equal(report.locales.fr.unapprovedReviewablePageCount, 0);
+    assert.equal(report.locales.fr.homepageReviewed, true);
+    assert.equal(report.locales.fr.status, 'ready-for-release-review');
+    assert.ok(report.locales.fr.pages.every(item => item.heldForTranslation && !item.indexable && item.approved));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
