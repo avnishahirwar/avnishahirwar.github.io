@@ -1649,6 +1649,7 @@ test('MACT calculator preserves worked example, limitations, FAQ, sources, bread
   assert.match(html, /Related calculators/);
   assert.match(html, /methodology\.html/);
   assert.match(html, /"@type":"FAQPage"/);
+  assert.match(html, /"@type":"BreadcrumbList"/);
 });
 
 test('MACT generator uses the reviewed template and central sitemap generator', () => {
