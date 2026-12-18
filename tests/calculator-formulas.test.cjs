@@ -1601,3 +1601,17 @@ test('MACT mode switching and reset restore the active form section', () => {
   assert.equal(dom.get('deathFields').classList.contains('mact-hidden'), false);
   assert.equal(dom.get('injuryFields').classList.contains('mact-hidden'), true);
 });
+
+
+test('MACT injury mode supports non-permanent injuries without applying an age multiplier', () => {
+  const dom = runMactCalculator({
+    caseType: 'injury', iAccident: '2020-04-01', iDob: '1945-04-01',
+    iIncome: '20000', iEmployment: 'self', iFuture: 'auto',
+    iDisability: '0', iMedical: '20000', iLossIncome: '15000'
+  });
+  dom.get('caseType').listeners.change();
+  dom.get('claimForm').listeners.submit({ preventDefault() {} });
+  assert.equal(numericCurrency(dom.get('totalValue').textContent), 35000);
+  assert.match(dom.get('resultSummary').textContent, /No multiplier applied/);
+  assert.match(dom.get('resultSummary').textContent, /Functional earning-capacity loss 0%/);
+});
