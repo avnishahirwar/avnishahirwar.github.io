@@ -6754,95 +6754,102 @@
     "keywords": "youtube thumbnail size checker calculator",
     "description": "Free youtube thumbnail size checker calculator with formula, worked example and instant in-browser results."
   },
-{
-  "name": "SGPA Calculator – Credit Weighted Semester GPA",
-  "url": "/calculators/sgpa-calculator.html",
-  "category": "Education",
-  "keywords": "sgpa calculator – credit weighted semester gpa, sgpa calculator",
-  "description": "Calculate SGPA from subject credits and grade points. Enter each subject&#x27;s credits and grade point to get the credit-weighted semester GPA instantly."
-},
-{
-  "name": "Marks Percentage Calculator – Convert Marks to Percentage",
-  "url": "/calculators/marks-percentage-calculator.html",
-  "category": "Education",
-  "keywords": "marks percentage calculator – convert marks to percentage, marks percentage calculator",
-  "description": "Convert marks to percentage from obtained and total marks. Also shows marks needed for a target percentage and the shortfall."
-},
-{
-  "name": "Square Metre to Square Feet Calculator – Both Directions",
-  "url": "/calculators/square-metre-to-square-feet-calculator.html",
-  "category": "Conversion",
-  "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
-  "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
-},
-{
-  "name": "Years Between Two Dates Calculator – History Timeline Tool",
-  "url": "/calculators/history-years-between-dates-calculator.html",
-  "category": "Mathematics, Numbers & Statistics",
-  "keywords": "years between two dates calculator – history timeline tool, history years between dates calculator",
-  "description": "Find the exact number of days, months and years between two historical dates, from 1857 to 1947 or any two events on a timeline."
-},
-{
-  "name": "Century Calculator – Which Century Is This Year?",
-  "url": "/calculators/century-calculator.html",
-  "category": "Mathematics, Numbers & Statistics",
-  "keywords": "century calculator – which century is this year?, century calculator",
-  "description": "Find which century any year belongs to, for CE and BCE dates, with the first and last year of that century."
-},
-{
-  "name": "Vikram Samvat to Gregorian Year Calculator",
-  "url": "/calculators/vikram-samvat-to-gregorian-calculator.html",
-  "category": "Conversion",
-  "keywords": "vikram samvat to gregorian year calculator, vikram samvat to gregorian calculator",
-  "description": "Convert a Vikram Samvat year to a Gregorian (CE) year and back using the conventional offset, with the caveat that the year begins at Kartik."
-},
-{
-  "name": "Shaka Samvat to Gregorian Calculator – Indian National Calendar",
-  "url": "/calculators/shaka-samvat-calculator.html",
-  "category": "Conversion",
-  "keywords": "shaka samvat to gregorian calculator – indian national calendar, shaka samvat calculator",
-  "description": "Convert a Shaka Samvat year to a Gregorian year and back, using the Shaka era that begins at Chaitra 1 around 22 March."
-},
-{
-  "name": "Home Construction Cost Calculator – Area, Floors and Rate per Sq Ft",
-  "url": "/calculators/home-construction-cost-calculator.html",
-  "category": "Construction & DIY",
-  "keywords": "home construction cost calculator – area, floors and rate per sq ft, home construction cost calculator",
-  "description": "Estimate the cost of building a house from built-up area, number of floors, construction rate per square foot and a contingency allowance."
-},
-{
-  "name": "Property Registration Charges Calculator – Stamp Duty and Fees",
-  "url": "/calculators/property-registration-charges-calculator.html",
-  "category": "Tax & Compliance",
-  "keywords": "property registration charges calculator – stamp duty and fees, property registration charges calculator",
-  "description": "Calculate stamp duty, registration fee and total registration cost from the property value and the percentages that apply in your state."
-},
-{
-  "name": "Recurring Deposit Calculator – RD Maturity with Quarterly Compounding",
-  "url": "/calculators/recurring-deposit-calculator.html",
-  "category": "Savings, Investment & Retirement",
-  "keywords": "recurring deposit calculator – rd maturity with quarterly compounding, recurring deposit calculator",
-  "description": "Estimate the maturity value of a recurring deposit from the monthly amount, interest rate and tenure, with interest compounded quarterly."
-},
-{
-  "name": "Zakat al-Fitr (Fitrana) Calculator – Per Person Amount",
-  "url": "/calculators/zakat-al-fitr-calculator.html",
-  "category": "Religious & Community",
-  "keywords": "zakat al-fitr (fitrana) calculator – per person amount, zakat al fitr calculator",
-  "description": "Calculate Fitrana from the staple food quantity, its price and the number of people, and see the total due before Eid prayer."
-},
-{
-  "name": "Nisab Threshold Calculator – Gold and Silver Nisab Value",
-  "url": "/calculators/nisab-threshold-calculator.html",
-  "category": "Religious & Community",
-  "keywords": "nisab threshold calculator – gold and silver nisab value, nisab threshold calculator",
-  "description": "Convert the gold or silver Nisab weight into a rupee threshold using today&#x27;s metal price per gram."
-},
-{
-  "name": "Bank Interest Rates Directory",
-  "url": "/calculators/bank-interest-rates-directory.html",
-  "category": "Finance",
-  "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
-  "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
-}
+  {
+    "name": "SGPA Calculator – Credit Weighted Semester GPA",
+    "url": "/calculators/sgpa-calculator.html",
+    "category": "Education",
+    "keywords": "sgpa calculator – credit weighted semester gpa, sgpa calculator",
+    "description": "Calculate SGPA from subject credits and grade points. Enter each subject&#x27;s credits and grade point to get the credit-weighted semester GPA instantly."
+  },
+  {
+    "name": "Marks Percentage Calculator – Convert Marks to Percentage",
+    "url": "/calculators/marks-percentage-calculator.html",
+    "category": "Education",
+    "keywords": "marks percentage calculator – convert marks to percentage, marks percentage calculator",
+    "description": "Convert marks to percentage from obtained and total marks. Also shows marks needed for a target percentage and the shortfall."
+  },
+  {
+    "name": "Square Metre to Square Feet Calculator – Both Directions",
+    "url": "/calculators/square-metre-to-square-feet-calculator.html",
+    "category": "Conversion",
+    "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
+    "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
+  },
+  {
+    "name": "Years Between Two Dates Calculator – History Timeline Tool",
+    "url": "/calculators/history-years-between-dates-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "years between two dates calculator – history timeline tool, history years between dates calculator",
+    "description": "Find the exact number of days, months and years between two historical dates, from 1857 to 1947 or any two events on a timeline."
+  },
+  {
+    "name": "Century Calculator – Which Century Is This Year?",
+    "url": "/calculators/century-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "century calculator – which century is this year?, century calculator",
+    "description": "Find which century any year belongs to, for CE and BCE dates, with the first and last year of that century."
+  },
+  {
+    "name": "Vikram Samvat to Gregorian Year Calculator",
+    "url": "/calculators/vikram-samvat-to-gregorian-calculator.html",
+    "category": "Conversion",
+    "keywords": "vikram samvat to gregorian year calculator, vikram samvat to gregorian calculator",
+    "description": "Convert a Vikram Samvat year to a Gregorian (CE) year and back using the conventional offset, with the caveat that the year begins at Kartik."
+  },
+  {
+    "name": "Shaka Samvat to Gregorian Calculator – Indian National Calendar",
+    "url": "/calculators/shaka-samvat-calculator.html",
+    "category": "Conversion",
+    "keywords": "shaka samvat to gregorian calculator – indian national calendar, shaka samvat calculator",
+    "description": "Convert a Shaka Samvat year to a Gregorian year and back, using the Shaka era that begins at Chaitra 1 around 22 March."
+  },
+  {
+    "name": "Home Construction Cost Calculator – Area, Floors and Rate per Sq Ft",
+    "url": "/calculators/home-construction-cost-calculator.html",
+    "category": "Construction & DIY",
+    "keywords": "home construction cost calculator – area, floors and rate per sq ft, home construction cost calculator",
+    "description": "Estimate the cost of building a house from built-up area, number of floors, construction rate per square foot and a contingency allowance."
+  },
+  {
+    "name": "Property Registration Charges Calculator – Stamp Duty and Fees",
+    "url": "/calculators/property-registration-charges-calculator.html",
+    "category": "Tax & Compliance",
+    "keywords": "property registration charges calculator – stamp duty and fees, property registration charges calculator",
+    "description": "Calculate stamp duty, registration fee and total registration cost from the property value and the percentages that apply in your state."
+  },
+  {
+    "name": "Recurring Deposit Calculator – RD Maturity with Quarterly Compounding",
+    "url": "/calculators/recurring-deposit-calculator.html",
+    "category": "Savings, Investment & Retirement",
+    "keywords": "recurring deposit calculator – rd maturity with quarterly compounding, recurring deposit calculator",
+    "description": "Estimate the maturity value of a recurring deposit from the monthly amount, interest rate and tenure, with interest compounded quarterly."
+  },
+  {
+    "name": "Zakat al-Fitr (Fitrana) Calculator – Per Person Amount",
+    "url": "/calculators/zakat-al-fitr-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "zakat al-fitr (fitrana) calculator – per person amount, zakat al fitr calculator",
+    "description": "Calculate Fitrana from the staple food quantity, its price and the number of people, and see the total due before Eid prayer."
+  },
+  {
+    "name": "Nisab Threshold Calculator – Gold and Silver Nisab Value",
+    "url": "/calculators/nisab-threshold-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "nisab threshold calculator – gold and silver nisab value, nisab threshold calculator",
+    "description": "Convert the gold or silver Nisab weight into a rupee threshold using today&#x27;s metal price per gram."
+  },
+  {
+    "name": "Bank Interest Rates Directory",
+    "url": "/calculators/bank-interest-rates-directory.html",
+    "category": "Finance",
+    "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
+    "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
+  },
+  {
+    "name": "MACT Claim Compensation Calculator",
+    "url": "/calculators/mact-claim-compensation-calculator.html",
+    "category": "Legal & Government",
+    "keywords": "MACT claim calculator, motor accident claim compensation calculator, death claim compensation, injury claim compensation, motor accident tribunal, India",
+    "description": "Estimate tentative motor accident claim compensation for death and permanent injury scenarios using age, income, dependants, future prospects, multiplier and entered expenses."
+  }
 ]
