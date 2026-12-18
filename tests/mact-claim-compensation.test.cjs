@@ -76,6 +76,12 @@ test('MACT calculator applies under-15 legal caution, adult multiplier bands and
   const child = runAtAge(15);
   assert.match(child.error, /multiplier 15 with a Second Schedule-based assessment/i);
   assert.match(runAtAge(16).result, /Multiplier \(Sarla Verma, age 16\): ×18/);
+  const disposed2020 = runAtAge(35, 'disposed2020');
+  assert.match(disposed2020.result, /Conventional heads subtotal: ₹77,000/);
+  assert.match(disposed2020.result, /Estimated total: ₹5,837,000/);
+  const disposed2023 = runAtAge(35, 'disposed2023');
+  assert.match(disposed2023.result, /Conventional heads subtotal: ₹84,700/);
+  assert.match(disposed2023.result, /Estimated total: ₹5,844,700/);
   const pending = runAtAge(35, 'pending2026');
   assert.match(pending.result, /Conventional heads subtotal: ₹93,170/);
   assert.match(pending.result, /Estimated total: ₹5,853,170/);
