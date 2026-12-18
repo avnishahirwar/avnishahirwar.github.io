@@ -71,3 +71,9 @@ test('directory-generation workflow fetches full Git history for accurate sitema
   assert.equal((workflow.match(/uses:\s*actions\/checkout@v4/g) || []).length, 2);
   assert.equal((workflow.match(/fetch-depth:\s*0/g) || []).length, 2);
 });
+
+test('sitemap generator refuses shallow Git history instead of fabricating lastmod dates', () => {
+  const generator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  assert.match(generator, /--is-shallow-repository/);
+  assert.match(generator, /Cannot generate sitemap from a shallow Git checkout/);
+});
