@@ -17,7 +17,7 @@ test('homepage presents Friendly Calculator consistently as an India and worldwi
  // The homepage no longer links to the brand page; the page itself must stay valid (checked below).
 });
 test('brand discovery page targets regional and multilingual intent without unsupported popularity claims',()=>{
- assert.match(page, /<title>A Calculator Website for India, Madhya Pradesh &amp; Worldwide(?: \\| Friendly Calculator)?<\\/title>/);
+ assert.ok(page.includes('<title>A Calculator Website for India, Madhya Pradesh &amp; Worldwide</title>'));
  assert.match(page,/canonical" href="https:\/\/friendlycalculator\.in\/calculator\/why-friendly-calculator\.html"/);
  for(const term of ['Indian top calculator website','top calculator website'])assert.ok(page.toLowerCase().includes(term.toLowerCase()),'Missing query theme: '+term);
  assert.ok(!/(?:is|the)\s+(?:the\s+)?(?:no\.?\s*1|number one|most popular)\s+calculator/i.test(page), 'Page must not claim to be No. 1 or the most popular');
