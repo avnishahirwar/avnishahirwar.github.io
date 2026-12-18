@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import hashlib
 import pathlib
 import tempfile
 import unittest
@@ -8,6 +9,11 @@ SCRIPT_PATH = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "launch-
 SPEC = importlib.util.spec_from_file_location("localization_review_queue", SCRIPT_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+
+LAUNCH_SCRIPT_PATH = pathlib.Path(__file__).resolve().parents[1] / '.github' / 'scripts' / 'launch_locales.py'
+LAUNCH_SPEC = importlib.util.spec_from_file_location('launch_locales', LAUNCH_SCRIPT_PATH)
+LAUNCH = importlib.util.module_from_spec(LAUNCH_SPEC)
+LAUNCH_SPEC.loader.exec_module(LAUNCH)
 
 
 class LocalizationReviewQueueTests(unittest.TestCase):
@@ -115,3 +121,89 @@ class LocalizationReviewQueueTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class LocaleReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.TemporaryDirectory(prefix="fc-locale-release-")
+        self.root = pathlib.Path(self.temp_dir.name)
+        (self.root / "config").mkdir()
+        (self.root / "fr").mkdir()
+        (self.root / "es").mkdir()
+        catalogue = {
+            "defaultLocale": "en",
+            "locales": [
+                {"code": "en", "name": "English"},
+                {"code": "fr", "name": "French"},
+                {"code": "es", "name": "Spanish"},
+            ],
+        }
+        (self.root / "config" / "language-catalogue.json").write_text(
+            json.dumps(catalogue), encoding="utf-8"
+        )
+        (self.root / "index.html").write_text(
+            "<html lang='en'><head><title>Calculators</title></head><body>Home</body></html>",
+            encoding="utf-8",
+        )
+        self.fr_page = self.root / "fr" / "index.html"
+        self.fr_page.write_text(
+            '<html lang="fr"><head><meta name="robots" content="noindex,follow" data-fc-hold="untranslated-locale"></head><body>Accueil</body></html>',
+            encoding="utf-8",
+        )
+        self.es_page = self.root / "es" / "index.html"
+        self.es_page.write_text(
+            '<html lang="es"><head><meta name="robots" content="noindex,follow" data-fc-hold="untranslated-locale"></head><body>Inicio</body></html>',
+            encoding="utf-8",
+        )
+        self.required_checks = ["visibleCopy", "calculatorBehavior"]
+        self.approval = {
+            "locale": "fr",
+            "path": "index.html",
+            "reviewer": "human-reviewer",
+            "reviewedAt": "2026-12-18T12:00:00Z",
+            "sourceSha256": hashlib.sha256((self.root / "index.html").read_bytes()).hexdigest(),
+            "targetSha256": hashlib.sha256(self.fr_page.read_bytes()).hexdigest(),
+            "checks": {"visibleCopy": True, "calculatorBehavior": True},
+        }
+
+    def tearDown(self):
+        self.temp_dir.cleanup()
+
+    def test_release_is_scoped_to_explicit_locales_and_approved_pages(self):
+        manifest = {
+            "releaseLocales": ["fr"],
+            "requiredChecks": self.required_checks,
+            "approvals": [self.approval],
+        }
+        result = LAUNCH.release_held_pages(self.root, manifest)
+        self.assertEqual(result["updated"], 1)
+        self.assertEqual(result["byLocale"], {"fr": 1})
+        self.assertNotIn('data-fc-hold="untranslated-locale"', self.fr_page.read_text(encoding="utf-8"))
+        self.assertNotIn('content="noindex,follow"', self.fr_page.read_text(encoding="utf-8"))
+        self.assertIn('data-fc-hold="untranslated-locale"', self.es_page.read_text(encoding="utf-8"))
+
+    def test_empty_release_allowlist_refuses_to_change_any_page(self):
+        before = self.fr_page.read_bytes()
+        with self.assertRaisesRegex(ValueError, "releaseLocales is empty"):
+            LAUNCH.release_held_pages(self.root, {
+                "releaseLocales": [],
+                "requiredChecks": self.required_checks,
+                "approvals": [self.approval],
+            })
+        self.assertEqual(self.fr_page.read_bytes(), before)
+
+    def test_one_unapproved_page_prevents_partial_release(self):
+        second = self.root / "fr" / "calculator.html"
+        second.write_text(
+            '<html lang="fr"><head><meta name="robots" content="noindex,follow" data-fc-hold="untranslated-locale"></head><body>Calculatrice</body></html>',
+            encoding="utf-8",
+        )
+        before_fr = self.fr_page.read_bytes()
+        before_second = second.read_bytes()
+        with self.assertRaisesRegex(ValueError, "missing page-level approval"):
+            LAUNCH.release_held_pages(self.root, {
+                "releaseLocales": ["fr"],
+                "requiredChecks": self.required_checks,
+                "approvals": [self.approval],
+            })
+        self.assertEqual(self.fr_page.read_bytes(), before_fr)
+        self.assertEqual(second.read_bytes(), before_second)
