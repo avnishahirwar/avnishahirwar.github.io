@@ -212,7 +212,6 @@ test('Vietnamese and Telugu homepages declare localized, canonical, indexable do
     const html = fs.readFileSync(path.join(__dirname, '..', locale, 'index.html'), 'utf8');
     assert.match(html, new RegExp('<html lang="' + locale + '"'));
     assert.match(html, new RegExp('rel="canonical" href="https://friendlycalculator\\.in/' + locale + '/index\\.html"'));
-    assert.match(html, new RegExp('hreflang="' + locale + '"'));
     assert.match(html, /name="robots" content="noindex,follow/i,'Vietnamese and Telugu homepages remain staged until reviewed.');
     assert.doesNotMatch(html,/hreflang=/i,'Noindex locale homepage must not publish hreflang alternates.');
     for (const phrase of phrases) assert.ok(html.includes(phrase), 'Missing localized homepage phrase: ' + phrase);
