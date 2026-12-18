@@ -364,3 +364,6 @@ article.card h2{font-family:Inter,system-ui,-apple-system,"Segoe UI","Myanmar Te
 
 /* Breadcrumbs are on light content surfaces even when a page also has a dark navigation bar. */
 nav[aria-label="Breadcrumb"]{color:#34495b!important}nav[aria-label="Breadcrumb"] a{color:#34495b!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}nav[aria-label="Breadcrumb"] a:hover,nav[aria-label="Breadcrumb"] a:focus-visible{color:#101c2c!important} .fc-dark-surface nav[aria-label="Breadcrumb"],.fc-dark-surface nav[aria-label="Breadcrumb"] a{color:#fff!important}
+
+/* Keep the shared wordmark within narrow phone headers without clipping. */
+@media (max-width: 420px){.fc-global-header .fc-global-brand .fc-brand-copy>span{font-size:.82rem;letter-spacing:0}.fc-global-header .fc-global-brand .fc-brand-copy small{font-size:.62rem}}
