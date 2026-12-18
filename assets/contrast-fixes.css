@@ -1,0 +1,30 @@
+/* Friendly Calculator global contrast corrections. Injected into every published HTML page. */
+nav[aria-label="Breadcrumb"] {
+  color: #34495b !important;
+}
+nav[aria-label="Breadcrumb"] a {
+  color: #34495b !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+nav[aria-label="Breadcrumb"] a:hover,
+nav[aria-label="Breadcrumb"] a:focus-visible {
+  color: #101c2c !important;
+}
+.fc-dark-surface {
+  color: #fff !important;
+}
+.fc-dark-surface :where(h1,h2,h3,h4,h5,h6,p,li,small,strong,span) {
+  color: inherit !important;
+}
+.fc-dark-surface :where(a) {
+  color: #dbeeff !important;
+}
+.fc-dark-surface :where(a:hover,a:focus-visible) {
+  color: #fff !important;
+}
+.fc-dark-surface nav[aria-label="Breadcrumb"],
+.fc-dark-surface nav[aria-label="Breadcrumb"] a {
+  color: #fff !important;
+}

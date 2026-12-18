@@ -35,3 +35,12 @@ test('integration hero foreground colors meet WCAG AA against the dark navy surf
   assert.ok(contrastRatio('#e2e9f0', '#101c2c') >= 4.5);
   assert.ok(contrastRatio('#dbeeff', '#101c2c') >= 4.5);
 });
+
+test('every published HTML page receives the breadcrumb contrast stylesheet at deploy time', () => {
+  const css = read('assets/contrast-fixes.css');
+  const injector = read('scripts/inject-contrast-stylesheet.py');
+  const workflow = read('.github/workflows/deploy-pages.yml');
+  assert.match(css, /nav\[aria-label="Breadcrumb"\] a\s*\{[\s\S]*color:\s*#34495b\s*!important/);
+  assert.match(injector, /contrast-fixes\.css\?v=20261218-contrast/);
+  assert.match(workflow, /python3 scripts\/inject-contrast-stylesheet\.py _site/);
+});

@@ -52,6 +52,9 @@ jobs:
             exit 1
           fi
 
+      - name: Inject universal contrast stylesheet
+        run: python3 scripts/inject-contrast-stylesheet.py _site
+
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
