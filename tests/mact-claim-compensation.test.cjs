@@ -1,0 +1,90 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+
+test('MACT calculator parses, calculates death compensation, and includes selected conventional heads', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/mact-claim-compensation-calculator.html'), 'utf8');
+  const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(match => match[1])
+    .find(code => code.includes('mact-claim-compensation-calculator-go'));
+  assert.ok(script, 'MACT calculator inline calculation script must exist');
+  assert.doesNotThrow(() => new vm.Script(script), 'MACT calculator script must parse');
+
+  function runAtAge(age) {
+    const ids = Array.from({ length: 6 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
+    const values = [String(age), '30000', 'salaried', '3', 'yes', ''];
+    const elements = new Map();
+    ids.forEach((id, index) => {
+      const isSelect = index === 2 || index === 4 || index === 5;
+      elements.set(id, {
+        tagName: isSelect ? 'SELECT' : 'INPUT',
+        multiple: index === 5,
+        value: values[index],
+        selectedOptions: index === 5 ? [{ value: 'estate' }, { value: 'consortium' }, { value: 'funeral' }] : [],
+        addEventListener() {}
+      });
+    });
+    const result = { textContent: '' };
+    const error = { textContent: '' };
+    elements.set('mact-claim-compensation-calculator-r', result);
+    elements.set('mact-claim-compensation-calculator-e', error);
+    elements.set('mact-claim-compensation-calculator-go', { addEventListener() {} });
+    const document = { getElementById(id) { return elements.get(id) || null; } };
+    vm.runInNewContext(script, { document, Number, Math, Array, Intl });
+    return { result: result.textContent, error: error.textContent };
+  }
+
+  const standard = runAtAge(35);
+  assert.equal(standard.error, '');
+  assert.match(standard.result, /Loss of dependency: ₹5,760,000/);
+  assert.match(standard.result, /Conventional heads subtotal .*₹70,000/);
+  assert.match(standard.result, /Estimated total .*₹5,830,000/);
+});
+
+test('MACT calculator uses older-age multiplier bands and rejects unsupported child ages', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/mact-claim-compensation-calculator.html'), 'utf8');
+  const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(match => match[1])
+    .find(code => code.includes('mact-claim-compensation-calculator-go'));
+  function runAtAge(age) {
+    const ids = Array.from({ length: 6 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
+    const values = [String(age), '30000', 'salaried', '3', 'yes', ''];
+    const elements = new Map();
+    ids.forEach((id, index) => {
+      const isSelect = index === 2 || index === 4 || index === 5;
+      elements.set(id, {
+        tagName: isSelect ? 'SELECT' : 'INPUT',
+        multiple: index === 5,
+        value: values[index],
+        selectedOptions: index === 5 ? [{ value: 'estate' }, { value: 'consortium' }, { value: 'funeral' }] : [],
+        addEventListener() {}
+      });
+    });
+    const result = { textContent: '' };
+    const error = { textContent: '' };
+    elements.set('mact-claim-compensation-calculator-r', result);
+    elements.set('mact-claim-compensation-calculator-e', error);
+    elements.set('mact-claim-compensation-calculator-go', { addEventListener() {} });
+    vm.runInNewContext(script, { document: { getElementById(id) { return elements.get(id) || null; } }, Number, Math, Array, Intl });
+    return { result: result.textContent, error: error.textContent };
+  }
+  assert.match(runAtAge(57).result, /Multiplier \(Sarla Verma, age 57\): ×9/);
+  assert.match(runAtAge(62).result, /Multiplier \(Sarla Verma, age 62\): ×7/);
+  assert.match(runAtAge(14).error, /age from 15 to 120/i);
+});
+
+test('shared site shell does not inject the generic calculator financial/tax/investment advice disclaimer', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  assert.doesNotMatch(shell, /fc-calculator-disclaimer/);
+  assert.doesNotMatch(shell, /Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice/);
+});
+
+test('MACT generator keeps the runtime wrapper and multiplier assumptions synchronized', () => {
+  const generator = fs.readFileSync(path.join(root, 'scripts/gen_mact_calculator.py'), 'utf8');
+  assert.ok(generator.includes('String((function(v){{{JS}}})(v))'));
+  assert.ok(generator.includes('if(age<=60) return 9;'));
+  assert.ok(generator.includes('if(age<=65) return 7;'));
+});
