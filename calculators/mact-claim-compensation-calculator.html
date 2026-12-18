@@ -215,7 +215,7 @@ $('claimForm').addEventListener('submit',function(e){
   if(deduction===null){showError('Automatic deduction is unavailable when no dependant is entered. For one dependant, the estimator suggests 50% as a cautious starting point reported in case law; review the evidence and applicable precedent with an advocate.');return;}
   var annual=income*12,withFuture=annual*(1+future),dependency=withFuture*(1-deduction),loss=dependency*m;
   var estate=num('dEstate'),consortium=num('dConsortium'),funeral=num('dFuneral'),total=loss+estate+consortium+funeral;
-  showResult(total,'Death claim · Age '+age+' · Multiplier '+m+' · Future prospects '+(future*100).toFixed(0)+'% · Personal deduction '+(deduction*100).toFixed(2)+'%',[
+  showResult(total,'Death claim · Age '+age+' · Multiplier '+m+' · Future prospects '+(future*100).toFixed(0)+'% · Personal deduction '+(deduction*100).toFixed(0)+'%',[
    ['Annual established income',annual],['Future prospects addition',withFuture-annual],['Annual income after personal deduction',dependency],['Loss of dependency (multiplier '+m+')',loss],['Loss of estate',estate],['Loss of consortium',consortium],['Funeral expenses',funeral],['Tentative total',total]
   ]);
  }else{
