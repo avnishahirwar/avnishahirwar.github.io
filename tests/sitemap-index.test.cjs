@@ -19,9 +19,9 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
     `https://friendlycalculator.in/sitemap.xml`,
     `https://friendlycalculator.in/sitemap-uk-us.xml`,
     `https://friendlycalculator.in/sitemap-architecture.xml`,
-    `https://friendlycalculator.in/sitemap-news.xml`,
     ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
-    `https://friendlycalculator.in/sitemap-newsroom.xml`
+    `https://friendlycalculator.in/sitemap-newsroom.xml`,
+    `https://friendlycalculator.in/sitemap-additions.xml`
   ];
   assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
@@ -59,6 +59,7 @@ test('robots sitemap source does not advertise obsolete or nested sitemap files'
 
 test('locale sitemap generator flattens locale URL sets into the root index', () => {
   assert.ok(generator.includes("'sitemap-newsroom.xml'"), 'Generator must include the newsroom sitemap');
+  assert.ok(generator.includes("'sitemap-additions.xml'"), 'Generator must include the additions sitemap.');
   assert.ok(generator.includes('buildNewsSitemap'), 'Generator must determine News sitemap eligibility from the rolling 48-hour window');
   assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
