@@ -9,8 +9,15 @@ const path = require('node:path');
 const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
 const root = path.join(__dirname, '..');
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
-const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
+const configuredQualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
   .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+function pageHasNoindex(url) {
+  const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
+  return /<meta[^>]+name="robots"[^>]+content="noindex/i.test(page);
+}
+// Some assigned review candidates have since passed quality review and entered the sitemap.
+// Only pages that still carry noindex belong in the directory's non-indexed review supplement.
+const qualityReviewRoutes = new Set([...configuredQualityReviewRoutes].filter(pageHasNoindex));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
@@ -40,8 +47,12 @@ test('curated directory covers every canonical sitemap calculator across 21 uniq
   assert.deepEqual(unique, expected, 'Directory routes must exactly match canonical sitemap calculator routes');
   assert.deepEqual([...new Set(reviewLinks)].sort(), [...qualityReviewRoutes].sort(), 'Only the explicitly assigned quality-review tools may supplement the sitemap routes.');
   for (const url of qualityReviewRoutes) {
-    const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
-    assert.match(page, /<meta[^>]+name="robots"[^>]+content="noindex/i, url + ' must remain noindex');
+    assert.ok(pageHasNoindex(url), url + ' must remain noindex while listed for quality review');
+  }
+  for (const url of configuredQualityReviewRoutes) {
+    if (!qualityReviewRoutes.has(url)) {
+      assert.ok(expected.includes(url), url + ' has left quality review and must be present in the canonical sitemap');
+    }
   }
   assert.deepEqual(duplicates, [], 'Every calculator route must appear exactly once across the 21 categories');
   assert.ok(directory.includes('/calculator/image-tools.html'), 'The directory should expose the browser image utility');

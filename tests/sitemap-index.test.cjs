@@ -19,11 +19,12 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
     `https://friendlycalculator.in/sitemap.xml`,
     `https://friendlycalculator.in/sitemap-uk-us.xml`,
     `https://friendlycalculator.in/sitemap-architecture.xml`,
-    `https://friendlycalculator.in/sitemap-news.xml`,
     ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
-    `https://friendlycalculator.in/sitemap-newsroom.xml`
+    `https://friendlycalculator.in/sitemap-newsroom.xml`,
+    `https://friendlycalculator.in/sitemap-additions.xml`
   ];
   assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
+  assert.equal(new Set(urls).size, urls.length, 'Root index must not list a sitemap more than once.');
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
   assert.ok(!urls.includes(`https://friendlycalculator.in/sitemap-locales.xml`), 'Root index must not include a nested sitemap index.');
   const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
