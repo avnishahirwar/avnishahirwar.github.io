@@ -80,5 +80,32 @@ if NOTE_MARK not in t:
     t=t.replace('<section class="fc-content" data-fc-native-calculator',notice('Ask a veterinarian first; many human and pet medicines are dangerous to animals. ')+'<section class="fc-content" data-fc-native-calculator',1)
 write(f,t,o)
 
+# ---- YMYL pass: official sources + honest review status; noindex unreviewed medicine pages ----
+SRC_MARK='<!--fc-med-sources-->'
+HUMAN=['ibuprofen-dosage-calculator','infant-tylenol-dosage-calculator','gabapentin-dosage-calculator','infant-paracetamol-dose-calculator']
+PET=re.compile(r'dog|cat|pet|metacam|raisin|fish-oil')
+NOINDEX=[x for x in OTHER if x not in ('infant-paracetamol-dose-calculator',)]+['dog-raisin-toxicity-calculator','tramadol-for-dogs-calculator']
+def sources(pet):
+    links=('<li><a href="https://www.fda.gov/animal-veterinary" rel="noopener" target="_blank">U.S. FDA: Animal and Veterinary</a></li><li><a href="https://www.aspca.org/pet-care/animal-poison-control" rel="noopener" target="_blank">ASPCA Animal Poison Control</a></li>' if pet else '<li><a href="https://www.nhs.uk/medicines/" rel="noopener" target="_blank">NHS: Medicines A to Z</a></li><li><a href="https://dailymed.nlm.nih.gov/" rel="noopener" target="_blank">DailyMed (U.S. National Library of Medicine): official drug labels</a></li><li><a href="https://www.accessdata.fda.gov/scripts/cder/daf/" rel="noopener" target="_blank">Drugs@FDA</a></li>')
+    return SRC_MARK+'<section class="content" aria-label="Sources and review status"><h2>Sources and review status</h2><p>Check any medicine against the official label or a qualified professional. Official references:</p><ul>'+links+'</ul><p><strong>Review status:</strong> this page has not been reviewed by a doctor, pharmacist or veterinarian. It is general information and unit arithmetic only, not medical advice, and results are not checked against your situation.</p></section>'
+for slug in sorted(set(HUMAN+NOINDEX+['dog-raisin-toxicity-calculator'])):
+    f='calculators/%s.html'%slug
+    try:o=t=open(f,encoding='utf-8').read()
+    except FileNotFoundError:continue
+    if SRC_MARK not in t:
+        pet=bool(PET.search(slug))
+        t=re.sub(r'(</main>)',lambda m:sources(pet)+m.group(1),t,count=1)
+    if slug in NOINDEX:
+        t=re.sub(r'<meta name="robots" content="[^"]*"','<meta name="robots" content="noindex,follow"',t,count=1)
+    write(f,t,o)
+
+# keep noindexed medicine pages out of the legacy English sitemap too
+for sm in ('sitemap-en.xml','sitemap.xml'):
+    try:o=t=open(sm,encoding='utf-8').read()
+    except FileNotFoundError:continue
+    for slug in set(NOINDEX+['ibuprofen-dosage-calculator']):
+        t=re.sub(r'[ \t]*<url><loc>https://friendlycalculator\.in/calculators/%s\.html</loc>.*?</url>\n?'%re.escape(slug),'',t)
+    write(sm,t,o)
+
 print('files changed/needing change:',changed)
 sys.exit(1 if (check and changed) else 0)
