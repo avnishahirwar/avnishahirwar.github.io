@@ -14,12 +14,12 @@ const qualityReviewRoutes = new Set(require('../config/site-directory-category-a
   .flatMap(category => category.urls)
   .filter(url => {
     const page = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
-    const canonicalTag = page.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i);
-    const canonical = canonicalTag && canonicalTag[0].match(/\\bhref=["']([^"']+)["']/i);
-    const robotsTag = page.match(/<meta\\b[^>]*\\bname=["']robots["'][^>]*>/i);
-    const robots = robotsTag && robotsTag[0].match(/\\bcontent=["']([^"']+)["']/i);
+    const canonicalTag = page.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i);
+    const canonical = canonicalTag && canonicalTag[0].match(/\bhref=["']([^"']+)["']/i);
+    const robotsTag = page.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i);
+    const robots = robotsTag && robotsTag[0].match(/\bcontent=["']([^"']+)["']/i);
     return !!canonical && canonical[1] === 'https://friendlycalculator.in' + url &&
-      !!robots && /\\bnoindex\\b/i.test(robots[1]);
+      !!robots && /\bnoindex\b/i.test(robots[1]);
   }));
 
 function sitemapCalculatorUrls() {
