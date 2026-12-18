@@ -19,11 +19,12 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
     `https://friendlycalculator.in/sitemap.xml`,
     `https://friendlycalculator.in/sitemap-uk-us.xml`,
     `https://friendlycalculator.in/sitemap-architecture.xml`,
-    `https://friendlycalculator.in/sitemap-news.xml`,
     ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
-    `https://friendlycalculator.in/sitemap-newsroom.xml`
+    `https://friendlycalculator.in/sitemap-newsroom.xml`,
+    `https://friendlycalculator.in/sitemap-additions.xml`
   ];
   assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
+  assert.equal(new Set(urls).size, urls.length, 'Root index must not list a sitemap more than once.');
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
   assert.ok(!urls.includes(`https://friendlycalculator.in/sitemap-locales.xml`), 'Root index must not include a nested sitemap index.');
   const localeIndex = fs.readFileSync(path.join(root, 'sitemap-locales.xml'), 'utf8');
@@ -63,4 +64,16 @@ test('locale sitemap generator flattens locale URL sets into the root index', ()
   assert.ok(generator.includes('...localeSitemapFiles'), 'Generator must list locale URL sets directly.');
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
   assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
+});
+
+test('directory-generation workflow fetches full Git history for accurate sitemap lastmod dates', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'generate-site-directory.yml'), 'utf8');
+  assert.equal((workflow.match(/uses:\s*actions\/checkout@v4/g) || []).length, 2);
+  assert.equal((workflow.match(/fetch-depth:\s*0/g) || []).length, 2);
+});
+
+test('sitemap generator refuses shallow Git history instead of fabricating lastmod dates', () => {
+  const generator = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  assert.match(generator, /--is-shallow-repository/);
+  assert.match(generator, /Cannot generate sitemap from a shallow Git checkout/);
 });
