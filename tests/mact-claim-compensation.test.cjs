@@ -33,7 +33,7 @@ test('MACT calculator parses, calculates death compensation, and includes select
     elements.set('mact-claim-compensation-calculator-e', error);
     elements.set('mact-claim-compensation-calculator-go', { addEventListener() {} });
     const document = { getElementById(id) { return elements.get(id) || null; } };
-    vm.runInNewContext(script, { document, Number, Math, Array, Intl });
+    vm.runInNewContext(script, { document, location: { pathname: '/calculators/mact-claim-compensation-calculator.html' }, gtag() {}, Number, Math, Array, Intl });
     return { result: result.textContent, error: error.textContent };
   }
 
@@ -68,7 +68,7 @@ test('MACT calculator applies under-15 legal caution, adult multiplier bands and
     elements.set('mact-claim-compensation-calculator-r', result);
     elements.set('mact-claim-compensation-calculator-e', error);
     elements.set('mact-claim-compensation-calculator-go', { addEventListener() {} });
-    vm.runInNewContext(script, { document: { getElementById(id) { return elements.get(id) || null; } }, Number, Math, Array, Intl });
+    vm.runInNewContext(script, { document: { getElementById(id) { return elements.get(id) || null; } }, location: { pathname: '/calculators/mact-claim-compensation-calculator.html' }, gtag() {}, Number, Math, Array, Intl });
     return { result: result.textContent, error: error.textContent };
   }
   assert.match(runAtAge(57).result, /Multiplier \(Sarla Verma, age 57\): ×9/);
