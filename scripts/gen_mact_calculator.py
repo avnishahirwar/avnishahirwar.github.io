@@ -217,7 +217,7 @@ def page():
 </main>
 <footer class="fc-footer" style="background:#0b1928;color:#bdc9d4;padding:26px 0;margin-top:34px"><div style="width:min(1120px,92%);margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff">FRIENDLY CALCULATOR</strong><br><small>Practical tools for everyday calculations.</small></div><nav style="display:flex;gap:16px;flex-wrap:wrap" aria-label="Footer navigation"><a href="/calculator/about.html">About</a><a href="/calculator/privacy.html">Privacy</a><a href="/calculator/terms.html">Terms</a><a href="/calculator/site-directory.html">All Pages</a><a href="/calculator/contact.html">Contact</a></nav></div></footer>
 <script>(()=>{{'use strict';
-const els=["{SLUG}-i0","{SLUG}-i1","{SLUG}-i2","{SLUG}-i3","{SLUG}-i4","{SLUG}-i5"].map(i=>document.getElementById(i));
+const els=["{SLUG}-i0","{SLUG}-i1","{SLUG}-i2","{SLUG}-i3","{SLUG}-i4","{SLUG}-i5","{SLUG}-i6"].map(i=>document.getElementById(i));
 const result=document.getElementById('{SLUG}-r'),error=document.getElementById('{SLUG}-e');
 function num(el){{const raw=el.value.trim(),n=Number(raw);return raw===''?NaN:n;}}
 function run(){{error.textContent='';result.textContent='—';const v={{}};
