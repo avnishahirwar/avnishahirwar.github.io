@@ -706,13 +706,6 @@
     "description": "Open the Adderall Dosage Calculator page to enter values, review the method and understand its assumptions."
   },
   {
-    "name": "Daily Habit Cost Calculator",
-    "url": "/calculators/daily-habit-cost-calculator.html",
-    "category": "HEALTH",
-    "keywords": "daily habit cost calculator",
-    "description": "Open the Daily Habit Cost Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
     "name": "Adding Fractions Calculator",
     "url": "/calculators/adding-fractions-calculator.html",
     "category": "MATH",
@@ -795,6 +788,27 @@
     "category": "Tax, Salary & Payroll",
     "keywords": "advance tax planner",
     "description": "Plan advance-tax instalments from an estimated annual tax liability."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics",
+    "keywords": "advanced math graphing derivative integral quadratic matrix",
+    "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "Advent Date Calculator",
+    "url": "/calculators/advent-date-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Advent start date calculator",
+    "description": "Advent Date Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Advent Season Length Calculator",
+    "url": "/calculators/advent-season-length-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "advent season length calculator",
+    "description": "Calculate the number of calendar days from the Western Advent start to Christmas Eve."
   },
   {
     "name": "AFFO Calculator — Adjusted Funds From Operations",
@@ -1033,6 +1047,13 @@
     "category": "PHYSICS",
     "keywords": "alien civilization calculator",
     "description": "Open the Alien Civilization Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "All Saints and All Souls Date Calculator",
+    "url": "/calculators/all-saints-all-souls-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "all saints and all souls date calculator",
+    "description": "Return the common November 1 All Saints and November 2 All Souls reference dates."
   },
   {
     "name": "All-in-One Converter",
@@ -1679,11 +1700,25 @@
     "description": "Open the ASA Triangle Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Ascension Day Date Calculator",
+    "url": "/calculators/ascension-day-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "ascension day date calculator",
+    "description": "Calculate Ascension Day as the traditional fortieth day after Easter Sunday."
+  },
+  {
     "name": "ASCII Converter",
     "url": "/calculators/ascii-converter.html",
     "category": "Calculator",
     "keywords": "ascii converter",
     "description": "This ASCII converter will allow you to convert between text, binary, hexadecimal, and decimal numbers."
+  },
+  {
+    "name": "Ash Wednesday Date Calculator",
+    "url": "/calculators/ash-wednesday-date-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Ash Wednesday date Lent calculator",
+    "description": "Ash Wednesday Date Calculator with transparent formulas, assumptions and planning guidance."
   },
   {
     "name": "Aspect Ratio Calculator",
@@ -2042,11 +2077,25 @@
     "description": "Estimate the annual customer or business impact of recurring account and transaction fees."
   },
   {
+    "name": "Bank Interest Rates Directory",
+    "url": "/calculators/bank-interest-rates-directory.html",
+    "category": "Finance",
+    "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
+    "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
+  },
+  {
     "name": "Bank Reconciliation Calculator",
     "url": "/calculators/bank-reconciliation-calculator.html",
     "category": "FINANCE",
     "keywords": "bank reconciliation calculator",
     "description": "Open the Bank Reconciliation Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Baptism of the Lord Sunday Calculator",
+    "url": "/calculators/baptism-of-the-lord-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "baptism of the lord sunday calculator",
+    "description": "Calculate the Sunday on or after January 7 used by this Western planning model."
   },
   {
     "name": "Bar To Atm Conversion",
@@ -2231,6 +2280,13 @@
     "description": "BC to AD Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
+    "name": "BCE to CE Year Difference Calculator",
+    "url": "/calculators/bce-ce-year-difference-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "BCE CE year difference calculator Gregorian calendar no year zero historical year conversion",
+    "description": "Calculate the number of years between any BCE and CE years. The Gregorian timeline has no year zero, so 1 BCE is followed directly by 1 CE."
+  },
+  {
     "name": "Beach Price Index Calculator",
     "url": "/calculators/beach-price-index-calculator.html",
     "category": "EVERYDAY LIFE",
@@ -2383,6 +2439,55 @@
     "category": "FINANCE",
     "keywords": "bi-weekly mortgage payment calculator",
     "description": "Open the Bi-Weekly Mortgage Payment Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Bible in 90 Days Pages Per Day Calculator",
+    "url": "/calculators/bible-in-90-days-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "bible in 90 days pages per day calculator",
+    "description": "Calculate pages and minutes per day for a 90-day Bible reading target."
+  },
+  {
+    "name": "Bible Reading Plan Calculator",
+    "url": "/calculators/bible-reading-plan-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Bible reading plan chapters per day",
+    "description": "Bible Reading Plan Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Bible Word and Verse Count Calculator",
+    "url": "/calculators/bible-word-verse-count-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "bible word and verse count calculator",
+    "description": "Calculate reading time from edition-specific word or verse counts entered by the user."
+  },
+  {
+    "name": "Biblical Chronology Calculator",
+    "url": "/calculators/biblical-chronology-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical chronology BCE CE timeline",
+    "description": "Biblical Chronology Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Currency Converter",
+    "url": "/calculators/biblical-currency-converter.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical currency shekel denarius drachma talent modern value",
+    "description": "Biblical Currency Converter with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Genealogy Calculator",
+    "url": "/calculators/biblical-genealogy-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical genealogy generation estimate",
+    "description": "Biblical Genealogy Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Biblical Weights and Measures Converter",
+    "url": "/calculators/biblical-weights-and-measures-converter.html",
+    "category": "Religious & Church",
+    "keywords": "Biblical weights measures shekel cubit mina talent converter",
+    "description": "Biblical Weights and Measures Converter with transparent formulas, assumptions and planning guidance."
   },
   {
     "name": "Bicarbonate Deficit Calculator",
@@ -3224,11 +3329,25 @@
     "description": "Open the Buckling Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Buddhist 108-Bead Mala Calculator",
+    "url": "/calculators/buddhist-mala-repetition-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Buddhist mala 108 bead repetition calculator",
+    "description": "Buddhist 108-Bead Mala Calculator with visible assumptions, method, example and history."
+  },
+  {
     "name": "Buddhist Dana Generosity Calculator",
     "url": "/calculators/buddhist-dana-calculator.html",
     "category": "Religious Giving & Donations",
     "keywords": "buddhist dana generosity calculator buddhist dana donation giving charity religion",
     "description": "Plan a voluntary dana or generosity contribution from income and a percentage you choose."
+  },
+  {
+    "name": "Buddhist Era Converter",
+    "url": "/calculators/buddhist-era-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Buddhist Era BE CE year converter",
+    "description": "Buddhist Era Converter with visible assumptions, method, example and history."
   },
   {
     "name": "Budget Calculator",
@@ -3299,13 +3418,6 @@
     "category": "PHYSICS",
     "keywords": "bulk modulus calculator",
     "description": "Open the Bulk Modulus Calculator page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Projectile Kinetic Energy Calculator",
-    "url": "/calculators/projectile-kinetic-energy-calculator.html",
-    "category": "PHYSICS",
-    "keywords": "projectile kinetic energy calculator",
-    "description": "Open the Projectile Kinetic Energy Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "BUN Creatinine Ratio Calculator",
@@ -4211,6 +4323,13 @@
     "description": "Open the Cents to Euros Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Century Calculator – Which Century Is This Year?",
+    "url": "/calculators/century-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "century calculator – which century is this year?, century calculator",
+    "description": "Find which century any year belongs to, for CE and BCE dates, with the first and last year of that century."
+  },
+  {
     "name": "Cephalexin For Cats Dosage Calculator",
     "url": "/calculators/cephalexin-for-cats-dosage-calculator.html",
     "category": "BIOLOGY",
@@ -4449,11 +4568,25 @@
     "description": "Open the Cholesky Decomposition Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Christ the King Sunday Calculator",
+    "url": "/calculators/christ-the-king-sunday-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "christ the king sunday calculator",
+    "description": "Find the final Sunday before the Western Advent season begins."
+  },
+  {
     "name": "Christian Church Offering Calculator",
     "url": "/calculators/christian-offering-calculator.html",
     "category": "Religious Giving & Donations",
     "keywords": "christian church offering calculator christian offering donation giving charity religion",
     "description": "Estimate a church or charitable offering from income and a user-selected percentage without prescribing a tithe."
+  },
+  {
+    "name": "Christian School Tuition and Scholarship Aid Calculator",
+    "url": "/calculators/christian-school-tuition-scholarship-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "christian school tuition and scholarship aid calculator",
+    "description": "Estimate net tuition after scholarship aid and a monthly payment plan."
   },
   {
     "name": "Christmas Countdown Calculator",
@@ -4489,6 +4622,69 @@
     "category": "Everyday Life",
     "keywords": "chronological age calculator",
     "description": "Chronological Age Calculator: a transparent browser-based calculator with formula, sample and assumptions."
+  },
+  {
+    "name": "Chronological Bible Reading Plan Calculator",
+    "url": "/calculators/chronological-bible-reading-plan-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "chronological bible reading plan calculator",
+    "description": "Create a neutral chronological reading schedule from total units, days and reading speed."
+  },
+  {
+    "name": "Church Attendance Calculator",
+    "url": "/calculators/church-attendance-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church attendance average weekly attendance",
+    "description": "Church Attendance Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Budget Calculator",
+    "url": "/calculators/church-budget-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church budget income expenses missions facilities",
+    "description": "Church Budget Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Building Campaign Pledge Calculator",
+    "url": "/calculators/church-building-campaign-pledge-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church building campaign pledge calculator",
+    "description": "Estimate campaign commitments, remaining target and average pledge from entered donor and pledge assumptions."
+  },
+  {
+    "name": "Church Growth Rate Calculator",
+    "url": "/calculators/church-growth-rate-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church attendance growth rate CAGR",
+    "description": "Church Growth Rate Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Church Parking Lot Space Requirement Calculator",
+    "url": "/calculators/church-parking-lot-space-requirement-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church parking lot space requirement calculator",
+    "description": "Estimate parking spaces and approximate lot area from attendance, vehicle occupancy and space assumptions."
+  },
+  {
+    "name": "Church Planting Launch Budget Calculator",
+    "url": "/calculators/church-planting-launch-budget-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church planting launch budget calculator",
+    "description": "Estimate a launch budget from venue, staffing, equipment, outreach and contingency assumptions."
+  },
+  {
+    "name": "Church Small Group Multiplication Rate Calculator",
+    "url": "/calculators/church-small-group-multiplication-rate-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church small group multiplication rate calculator",
+    "description": "Measure new small groups created and the multiplication rate over a selected period."
+  },
+  {
+    "name": "Church Sound System and Seating Capacity Calculator",
+    "url": "/calculators/church-sound-seating-capacity-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "church sound system and seating capacity calculator",
+    "description": "Estimate seating capacity and a simple sound-channel count from room area and planning assumptions."
   },
   {
     "name": "Churn Rate Calculator",
@@ -4678,6 +4874,13 @@
     "category": "CONSTRUCTION",
     "keywords": "clearance hole calculator",
     "description": "Open the Clearance Hole Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Clergy Tax Calculator",
+    "url": "/calculators/clergy-tax-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "clergy pastor minister tax estimate housing allowance",
+    "description": "Clergy Tax Calculator with transparent formulas, assumptions and planning guidance."
   },
   {
     "name": "Clock Angle Calculator",
@@ -5035,6 +5238,13 @@
     "category": "Calculator",
     "keywords": "common multiple calculator",
     "description": "Find the common multiple of a given set of numbers using common multiple calculator."
+  },
+  {
+    "name": "Community Meal Budget Calculator",
+    "url": "/calculators/community-meal-budget-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "community meal budget ingredient calculator",
+    "description": "Community Meal Budget Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Commute Calculator",
@@ -5496,6 +5706,13 @@
     "category": "EVERYDAY LIFE",
     "keywords": "coronavirus mask calculator",
     "description": "Open the Coronavirus Mask Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Corpus Christi Date Calculator",
+    "url": "/calculators/corpus-christi-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "corpus christi date calculator",
+    "description": "Calculate the traditional Thursday date of Corpus Christi from Western Easter."
   },
   {
     "name": "Corrected Calcium Calculator",
@@ -6442,6 +6659,13 @@
     "description": "What your daily coffee habit costs over a year."
   },
   {
+    "name": "Daily Habit Cost Calculator",
+    "url": "/calculators/daily-habit-cost-calculator.html",
+    "category": "HEALTH",
+    "keywords": "daily habit cost calculator",
+    "description": "Open the Daily Habit Cost Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Daily Light Integral Calculator",
     "url": "/calculators/daily-light-integral-calculator.html",
     "category": "BIOLOGY",
@@ -6484,6 +6708,13 @@
     "description": "Open the Damping Ratio Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Dana and Monastic Support Budget Calculator",
+    "url": "/calculators/dana-budget-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Buddhist dana monastic support budget calculator",
+    "description": "Dana and Monastic Support Budget Calculator with visible assumptions, method, example and history."
+  },
+  {
     "name": "DAPT calculator",
     "url": "/calculators/dapt-calculator.html",
     "category": "HEALTH",
@@ -6510,6 +6741,13 @@
     "category": "Sports",
     "keywords": "darts three dart average calculator",
     "description": "Your darts average from points and darts thrown."
+  },
+  {
+    "name": "Dasvandh Giving Calculator",
+    "url": "/calculators/dasvandh-giving-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Dasvandh Sikh giving calculator",
+    "description": "Dasvandh Giving Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Data Storage & Bandwidth Calculator",
@@ -6615,6 +6853,13 @@
     "category": "Other",
     "keywords": "day of the week calculator",
     "description": "Use this browser-only day of the week calculator to calculate an illustrative result from the inputs you provide."
+  },
+  {
+    "name": "Day of the Week for a Historical Date",
+    "url": "/calculators/day-of-week-for-historical-date-calculator.html",
+    "category": "Date & Time",
+    "keywords": "historical date weekday Julian Gregorian calendar",
+    "description": "Find the weekday of a historical date in the Julian or Gregorian calendar and compare the equivalent date in the other calendar."
   },
   {
     "name": "Day of the Year Calculator",
@@ -7224,6 +7469,13 @@
     "category": "CHEMISTRY",
     "keywords": "detention time calculator",
     "description": "Open the Detention Time Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Dhammapada Reading Plan Calculator",
+    "url": "/calculators/dhammapada-reading-plan-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Dhammapada reading plan verses per day",
+    "description": "Dhammapada Reading Plan Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Diabetic Ketoacidosis Calculator",
@@ -8988,6 +9240,13 @@
     "description": "Estimate provident fund accumulation."
   },
   {
+    "name": "Epiphany Three Kings Day Calculator",
+    "url": "/calculators/epiphany-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "epiphany three kings day calculator",
+    "description": "Return January 6 as the fixed Western Epiphany date for a chosen year."
+  },
+  {
     "name": "Epoxy Calculator",
     "url": "/calculators/epoxy-calculator.html",
     "category": "CONSTRUCTION",
@@ -9891,6 +10150,20 @@
     "description": ""
   },
   {
+    "name": "First-Time Visitor Retention Rate Calculator",
+    "url": "/calculators/first-time-visitor-retention-rate-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "first-time visitor retention rate calculator",
+    "description": "Calculate the percentage of first-time visitors who return within a defined follow-up window."
+  },
+  {
+    "name": "Firstfruits Offering Calculator",
+    "url": "/calculators/firstfruits-offering-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "firstfruits offering calculator",
+    "description": "Estimate a firstfruits offering from an entered income or harvest base and percentage."
+  },
+  {
     "name": "Fiscal Deficit Calculator",
     "url": "/calculators/fiscal-deficit-calculator.html",
     "category": "Finance",
@@ -10415,6 +10688,13 @@
     "description": "Open the Frequency Bandwidth Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Frequency Converter",
+    "url": "/calculators/frequency-converter.html",
+    "category": "Science & Engineering",
+    "keywords": "frequency converter hertz kilohertz megahertz",
+    "description": "Convert frequency values between common units such as hertz, kilohertz, megahertz and gigahertz."
+  },
+  {
     "name": "Frequency Distribution Calculator",
     "url": "/calculators/frequency-distribution-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -10890,6 +11170,13 @@
     "description": "Open the Gastric Sleeve Weight Loss Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Gaudete and Laetare Sunday Calculator",
+    "url": "/calculators/gaudete-laetare-sunday-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "gaudete and laetare sunday calculator",
+    "description": "Calculate the third Sunday of Advent and the fourth Sunday of Lent in a Western calendar model."
+  },
+  {
     "name": "GCD Calculator",
     "url": "/calculators/gcd-calculator.html",
     "category": "Calculator",
@@ -11226,6 +11513,13 @@
     "description": "Stableford points from strokes and par."
   },
   {
+    "name": "Good Friday Date Calculator",
+    "url": "/calculators/good-friday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "good friday date calculator",
+    "description": "Calculate the Western Gregorian date of Good Friday for a chosen year."
+  },
+  {
     "name": "Goodwill Calculator",
     "url": "/calculators/goodwill-calculator.html",
     "category": "FINANCE",
@@ -11301,6 +11595,13 @@
     "category": "CONVERSION",
     "keywords": "gr to ml converter",
     "description": "Open the gr to ml Converter page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Grace Giving Beyond-the-Tithe Calculator",
+    "url": "/calculators/grace-giving-percentage-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "grace giving beyond-the-tithe calculator",
+    "description": "Estimate a voluntary giving amount from income, percentage and payment periods."
   },
   {
     "name": "Grade Calculator",
@@ -11602,6 +11903,13 @@
     "category": "Finance",
     "keywords": "gross to net calculator",
     "description": "Calculate Gross to Net Calculator with a transparent formula and worked example."
+  },
+  {
+    "name": "Gross vs Net Income Tithe Calculator",
+    "url": "/calculators/gross-net-income-tithe-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "gross vs net income tithe calculator",
+    "description": "Compare a user-selected giving percentage against gross and net income assumptions."
   },
   {
     "name": "Ground Sample Distance (GSD) Calculator",
@@ -12303,6 +12611,13 @@
     "description": "Open the High-Low Method Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Hijri to Gregorian Converter",
+    "url": "/calculators/hijri-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Hijri Gregorian converter Islamic calendar tabular arithmetic civil epoch date conversion 30 year leap cycle",
+    "description": "Convert dates between the Gregorian calendar and the tabular (arithmetic) Hijri Islamic calendar, using the civil epoch of 16 July 622 CE and the standard 30-year leap cycle."
+  },
+  {
     "name": "Hiking Calculator",
     "url": "/calculators/hiking-calculator.html",
     "category": "Sports",
@@ -12329,6 +12644,13 @@
     "category": "Religious Giving & Donations",
     "keywords": "hindu daan and charity calculator hindu daan donation giving charity religion",
     "description": "Plan a voluntary daan or charity budget from income and a percentage you choose."
+  },
+  {
+    "name": "Hindu Ghatika Pala and Vipala Converter",
+    "url": "/calculators/hindu-time-unit-converter.html",
+    "category": "Religious & Community",
+    "keywords": "ghatika pala vipala minutes seconds converter",
+    "description": "Hindu Ghatika Pala and Vipala Converter with visible assumptions, method, example and history."
   },
   {
     "name": "Hip Roof Area Calculator",
@@ -12394,11 +12716,25 @@
     "description": "Open the Hollow Cylinder Volume Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Holy Saturday Date Calculator",
+    "url": "/calculators/holy-saturday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "holy saturday date calculator",
+    "description": "Calculate the Western Gregorian date of Holy Saturday for a chosen year."
+  },
+  {
     "name": "Home Affordability Calculator",
     "url": "/calculators/home-affordability-calculator.html",
     "category": "FINANCE",
     "keywords": "home affordability calculator",
     "description": "Open the Home Affordability Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Home Construction Cost Calculator – Area, Floors and Rate per Sq Ft",
+    "url": "/calculators/home-construction-cost-calculator.html",
+    "category": "Construction & DIY",
+    "keywords": "home construction cost calculator – area, floors and rate per sq ft, home construction cost calculator",
+    "description": "Estimate the cost of building a house from built-up area, number of floors, construction rate per square foot and a contingency allowance."
   },
   {
     "name": "Home Improvement Loan Calculator",
@@ -13297,6 +13633,13 @@
     "description": "Open the Index of Qualitative Variation Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Indian Eras Year Converter",
+    "url": "/calculators/indian-eras-year-converter.html",
+    "category": "Date & Time",
+    "keywords": "Indian eras year converter Vikram Shaka Kali Yuga Buddhist Bengali Gupta Kollam",
+    "description": "Compare a Gregorian year with Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist Era, Bengali San, Gupta and Kollam year systems."
+  },
+  {
     "name": "Inductive Reactance Calculator",
     "url": "/calculators/inductive-reactance-calculator.html",
     "category": "PHYSICS",
@@ -13477,6 +13820,13 @@
     "category": "Finance & Investment",
     "keywords": "internal rate of return (irr) calculator finance & investment estimate the annual return that makes a three-year investment cash-flow stream break even in present-value terms.",
     "description": "Estimate the annual return that makes a three-year investment cash-flow stream break even in present-value terms."
+  },
+  {
+    "name": "Internal Rate of Return (IRR) Calculator",
+    "url": "/calculators/internal-rate-of-return-irr-calculator.html",
+    "category": "Finance",
+    "keywords": "internal rate of return IRR cash flow investment",
+    "description": "Estimate the internal rate of return for a series of dated or periodic investment cash flows."
   },
   {
     "name": "Internal Resistance Calculator",
@@ -13808,6 +14158,13 @@
     "description": "Plan a voluntary charity or ahimsa-support budget from income and a percentage you choose."
   },
   {
+    "name": "Japa Mala Repetition and Time Calculator",
+    "url": "/calculators/japa-mala-time-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "japa mala bead repetition time calculator",
+    "description": "Japa Mala Repetition and Time Calculator with visible assumptions, method, example and history."
+  },
+  {
     "name": "Jeans Alteration Length Calculator",
     "url": "/calculators/jeans-alteration-length.html",
     "category": "Everyday Life",
@@ -13913,6 +14270,13 @@
     "description": "Free Juice Press Yield with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Julian to Gregorian Date Converter",
+    "url": "/calculators/julian-to-gregorian-date-converter.html",
+    "category": "Date & Time",
+    "keywords": "Julian Gregorian date converter old style new style calendar",
+    "description": "Convert dates between the Julian and Gregorian calendars and review the weekday, Julian Day Number and day difference."
+  },
+  {
     "name": "Jumbo Loan Calculator",
     "url": "/calculators/jumbo-loan-calculator.html",
     "category": "FINANCE",
@@ -13967,6 +14331,20 @@
     "category": "Everyday Life",
     "keywords": "kaleidoscope mirror length calculator",
     "description": "Free Kaleidoscope Mirror Length with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Kali Yuga Year Calculator",
+    "url": "/calculators/kali-yuga-year-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Kali Yuga year calculator Gregorian year traditional Hindu era panchang astronomical tradition",
+    "description": "Convert a Gregorian year to the traditional Kali era year count used in Hindu panchangs and astronomical tradition."
+  },
+  {
+    "name": "Karah Prasad Ratio Calculator",
+    "url": "/calculators/karah-prasad-ratio-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Karah Prasad 1 1 1 4 ratio calculator",
+    "description": "Karah Prasad Ratio Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Katch-McArdle BMR Calculator",
@@ -14452,6 +14830,13 @@
     "description": "Open the Landscape Rock Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Langar Ingredient and Ration Calculator",
+    "url": "/calculators/langar-ingredient-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "langar ingredient ration community meal calculator",
+    "description": "Langar Ingredient and Ration Calculator with visible assumptions, method, example and history."
+  },
+  {
     "name": "Langmuir Isotherm Calculator",
     "url": "/calculators/langmuir-isotherm-calculator.html",
     "category": "Biology & Chemistry",
@@ -14704,6 +15089,13 @@
     "description": "Estimate leave encashment from salary details and eligible leave days."
   },
   {
+    "name": "Lectionary Cycle Calculator",
+    "url": "/calculators/lectionary-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "lectionary cycle A B C liturgical season",
+    "description": "Lectionary Cycle Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
     "name": "LED Resistor Calculator",
     "url": "/calculators/led-resistor-calculator.html",
     "category": "Physics",
@@ -14772,6 +15164,13 @@
     "category": "Everyday Life",
     "keywords": "lens macro magnification calculator",
     "description": "Free lens macro magnification calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Lent Fasting Days Calculator",
+    "url": "/calculators/lent-fasting-days-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Lent fasting days Ash Wednesday Holy Saturday",
+    "description": "Lent Fasting Days Calculator with transparent formulas, assumptions and planning guidance."
   },
   {
     "name": "Lerner Index Calculator",
@@ -15026,6 +15425,20 @@
     "description": "Open the Liters to Pounds Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Liturgical Calendar Calculator",
+    "url": "/calculators/liturgical-calendar-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "liturgical calendar Ash Wednesday Easter Pentecost Advent",
+    "description": "Liturgical Calendar Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Liturgical Year Cycle A B C Calculator",
+    "url": "/calculators/liturgical-cycle-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "liturgical year cycle a b c calculator",
+    "description": "Identify an approximate Western Sunday lectionary cycle from a calendar year."
+  },
+  {
     "name": "Livestock Cost & Profit Calculator",
     "url": "/calculators/livestock-cost-profit-calculator.html",
     "category": "Agriculture & Rural Finance",
@@ -15255,6 +15668,13 @@
     "category": "Design & Creative",
     "keywords": "logo safe area calculator designer architecture design planning built environment",
     "description": "Calculate a protected clear-space boundary around a logo from its displayed size and margin rule."
+  },
+  {
+    "name": "Long Addition Calculator",
+    "url": "/calculators/long-addition-calculator.html",
+    "category": "Mathematics",
+    "keywords": "long addition calculator column addition",
+    "description": "Add multiple numbers using a clear long-addition layout and inspect the calculation steps."
   },
   {
     "name": "Long Division Calculator",
@@ -15516,6 +15936,13 @@
     "description": "Open the m to ft Converter page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "M’Cheyne Bible Reading Plan Calculator",
+    "url": "/calculators/mcheyne-bible-reading-plan-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "m’cheyne bible reading plan calculator",
+    "description": "Plan a M’Cheyne-style multi-track reading schedule using user-entered daily unit counts."
+  },
+  {
     "name": "Machine Hours Depreciation Calculator",
     "url": "/calculators/machine-hours-depreciation.html",
     "category": "Business",
@@ -15549,6 +15976,13 @@
     "category": "Health & Fitness",
     "keywords": "macronutrient calculator health & fitness convert a daily calorie target and macro percentages into grams of protein, carbohydrate and fat.",
     "description": "Convert a daily calorie target and macro percentages into grams of protein, carbohydrate and fat."
+  },
+  {
+    "name": "MACT Claim Compensation Calculator",
+    "url": "/calculators/mact-claim-compensation-calculator.html",
+    "category": "Legal & Insurance",
+    "keywords": "MACT claim compensation motor accident fatal claim Sarla Verma multiplier India",
+    "description": "Estimate fatal motor-accident dependency compensation in India using accepted income, future prospects and the Sarla Verma multiplier, with case-status-aware conventional heads and legal limitations."
   },
   {
     "name": "Magic Mile Calculator",
@@ -15691,6 +16125,13 @@
     "description": "Free Marble Polishing Cost with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Mardi Gras and Shrove Tuesday Date Calculator",
+    "url": "/calculators/mardi-gras-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "mardi gras and shrove tuesday date calculator",
+    "description": "Find Mardi Gras or Shrove Tuesday as the day before Ash Wednesday in the Western calendar model."
+  },
+  {
     "name": "Mare Gestation Calculator - Horse Gestation",
     "url": "/calculators/mare-gestation-calculator.html",
     "category": "Biology & Chemistry",
@@ -15810,6 +16251,13 @@
     "description": "Free Market Stew Scaling with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Marks Percentage Calculator – Convert Marks to Percentage",
+    "url": "/calculators/marks-percentage-calculator.html",
+    "category": "Education",
+    "keywords": "marks percentage calculator – convert marks to percentage, marks percentage calculator",
+    "description": "Convert marks to percentage from obtained and total marks. Also shows marks needed for a target percentage and the shortfall."
+  },
+  {
     "name": "Markup Calculator",
     "url": "/calculators/markup-calculator.html",
     "category": "Finance",
@@ -15878,13 +16326,6 @@
     "category": "Everyday Life",
     "keywords": "matchbox strikes calculator",
     "description": "Free Matchbox Strikes with formula, worked example and instant in-browser results."
-  },
-  {
-    "name": "Two-Outcome Hedge Calculator",
-    "url": "/calculators/two-outcome-hedge-calculator.html",
-    "category": "OTHER",
-    "keywords": "two-outcome hedge calculator",
-    "description": "Open the Two-Outcome Hedge Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Material Removal Rate Calculator",
@@ -15969,6 +16410,13 @@
     "category": "Finance",
     "keywords": "maturity value calculator",
     "description": "Calculate Maturity Value Calculator with a transparent formula and worked example."
+  },
+  {
+    "name": "Maundy Thursday Date Calculator",
+    "url": "/calculators/maundy-thursday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "maundy thursday date calculator",
+    "description": "Calculate the Western Gregorian date of Maundy Thursday for a chosen year."
   },
   {
     "name": "Max Heart Rate and Training Zones Calculator",
@@ -16690,6 +17138,20 @@
     "category": "Math",
     "keywords": "missing side of a right triangle calculator",
     "description": "Calculate Missing Side of a Right Triangle Calculator in your browser with a stated formula, worked example, validation, and limitations."
+  },
+  {
+    "name": "Mission Trip Fundraising Calculator",
+    "url": "/calculators/mission-trip-fundraising-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "mission trip fundraising target donor event",
+    "description": "Mission Trip Fundraising Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
+    "name": "Missionary Support Raising Calculator",
+    "url": "/calculators/missionary-support-raising-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "missionary support raising calculator",
+    "description": "Calculate monthly donors needed and the remaining support gap for a missionary budget."
   },
   {
     "name": "Missouri Sales Tax Calculator",
@@ -17826,6 +18288,13 @@
     "description": "Compare acid and base equivalents from molarity, volume and reaction stoichiometric coefficients to identify the excess side."
   },
   {
+    "name": "New Testament in 30 Days Chapter Calculator",
+    "url": "/calculators/new-testament-30-days-chapter-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "new testament in 30 days chapter calculator",
+    "description": "Calculate a 30-day New Testament chapter schedule from the edition’s chapter count."
+  },
+  {
     "name": "New Year Countdown Calculator",
     "url": "/calculators/new-year-countdown-calculator.html",
     "category": "Other",
@@ -17894,6 +18363,13 @@
     "category": "Everyday Life",
     "keywords": "nimbu pani per glass cost calculator",
     "description": "Free Nimbu Pani Per Glass Cost with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Nisab Threshold Calculator – Gold and Silver Nisab Value",
+    "url": "/calculators/nisab-threshold-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "nisab threshold calculator – gold and silver nisab value, nisab threshold calculator",
+    "description": "Convert the gold or silver Nisab weight into a rupee threshold using today&#x27;s metal price per gram."
   },
   {
     "name": "Nitrogen Topdress Rate Calculator",
@@ -18477,6 +18953,20 @@
     "description": "Open the Orthocenter Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Orthodox Pascha Date Calculator",
+    "url": "/calculators/orthodox-pascha-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "orthodox pascha date calculator",
+    "description": "Calculate an educational Julian-calendar Pascha date and its Gregorian display date for a chosen year."
+  },
+  {
+    "name": "Oscar Marathon Calculator",
+    "url": "/calculators/oscar-marathon-calculator.html",
+    "category": "Entertainment",
+    "keywords": "Oscar marathon calculator Academy Awards film watch time",
+    "description": "Plan an Academy Awards film marathon by estimating total viewing time from selected films and runtime inputs."
+  },
+  {
     "name": "Osmotic Pressure Calculator",
     "url": "/calculators/osmotic-pressure-calculator.html",
     "category": "Biology & Chemistry",
@@ -19009,6 +19499,13 @@
     "description": "Free Pasta Water Salt Ratio with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Pastor Housing Allowance Calculator",
+    "url": "/calculators/pastor-housing-allowance-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "pastor clergy minister housing allowance planning",
+    "description": "Pastor Housing Allowance Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
     "name": "Patch Cable Length Calculator",
     "url": "/calculators/patch-cable-length.html",
     "category": "Everyday Life",
@@ -19212,11 +19709,25 @@
     "description": "Estimate the lump sum received by commuting part of a pension, and the reduced monthly pension afterwards, from the commuted percentage and commutation factor."
   },
   {
+    "name": "Pentecost Date Calculator",
+    "url": "/calculators/pentecost-date-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "Pentecost date Easter plus 49 days",
+    "description": "Pentecost Date Calculator with transparent formulas, assumptions and planning guidance."
+  },
+  {
     "name": "Pepper Grinder Refill Calculator",
     "url": "/calculators/pepper-refill-months.html",
     "category": "Everyday Life",
     "keywords": "pepper refill months calculator",
     "description": "Free Pepper Refill Months with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Per Capita Giving Calculator",
+    "url": "/calculators/per-capita-giving-calculator.html",
+    "category": "Religious & Church",
+    "keywords": "church per capita giving donation planning",
+    "description": "Per Capita Giving Calculator with transparent formulas, assumptions and planning guidance."
   },
   {
     "name": "Percent Composition Calculator",
@@ -20954,6 +21465,13 @@
     "description": "Compare available team hours with planned project demand and show the remaining capacity or shortfall."
   },
   {
+    "name": "Projectile Kinetic Energy Calculator",
+    "url": "/calculators/projectile-kinetic-energy-calculator.html",
+    "category": "PHYSICS",
+    "keywords": "projectile kinetic energy calculator",
+    "description": "Open the Projectile Kinetic Energy Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
     "name": "Projectile Motion Experiment Calculator",
     "url": "/calculators/projectile-motion-experiment-calculator.html",
     "category": "PHYSICS",
@@ -21077,6 +21595,13 @@
     "category": "Geometry, Measurement & Construction",
     "keywords": "property price per sq ft calculator estimate price per square foot.",
     "description": "Estimate price per square foot."
+  },
+  {
+    "name": "Property Registration Charges Calculator – Stamp Duty and Fees",
+    "url": "/calculators/property-registration-charges-calculator.html",
+    "category": "Tax & Compliance",
+    "keywords": "property registration charges calculator – stamp duty and fees, property registration charges calculator",
+    "description": "Calculate stamp duty, registration fee and total registration cost from the property value and the percentages that apply in your state."
   },
   {
     "name": "Property Renovation ROI Calculator",
@@ -21219,6 +21744,13 @@
     "description": "Open the PSA Doubling Time Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Psalms and Proverbs Daily Reading Calculator",
+    "url": "/calculators/psalms-proverbs-daily-reading-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "psalms and proverbs daily reading calculator",
+    "description": "Plan daily Psalms and Proverbs reading with separate unit targets and reading speeds."
+  },
+  {
     "name": "Pseudoinverse Calculator",
     "url": "/calculators/pseudoinverse-calculator.html",
     "category": "MATH",
@@ -21343,6 +21875,13 @@
     "category": "Pets",
     "keywords": "puppy kibble per day calculator",
     "description": "Free Puppy Kibble Per Day with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Purascharana Mantra Count Calculator",
+    "url": "/calculators/purascharana-mantra-count-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "purascharana mantra repetition count schedule",
+    "description": "Purascharana Mantra Count Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Purchasing Power of Money Calculator",
@@ -21786,6 +22325,20 @@
     "description": "Calculate Quotient Calculator in your browser with a stated formula, worked example, validation, and limitations."
   },
   {
+    "name": "Quran Khatam Reading Plan Calculator",
+    "url": "/calculators/quran-khatam-reading-plan-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Quran Khatam reading plan pages per day",
+    "description": "Quran Khatam Reading Plan Calculator with visible assumptions, method, example and history."
+  },
+  {
+    "name": "Qurbani and Udhiyah Share Calculator",
+    "url": "/calculators/qurbani-share-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "Qurbani Udhiyah animal share calculator",
+    "description": "Qurbani and Udhiyah Share Calculator with visible assumptions, method, example and history."
+  },
+  {
     "name": "Rabbit Cage Size Calculator",
     "url": "/calculators/rabbit-cage-size-calculator.html",
     "category": "BIOLOGY",
@@ -22136,6 +22689,13 @@
     "description": "The rational zeros calculator lists all possible rational zeros of any given integer-coefficient polynomial, and pick those that are actual rational zeros "
   },
   {
+    "name": "Ratti Masha and Tola to Grams Converter",
+    "url": "/calculators/ratti-masha-tola-to-grams-converter.html",
+    "category": "Religious & Community",
+    "keywords": "ratti masha tola grams weight converter",
+    "description": "Ratti Masha and Tola to Grams Converter with visible assumptions, method, example and history."
+  },
+  {
     "name": "Ravioli Stuffing Calculator",
     "url": "/calculators/ravioli-stuffing-grams.html",
     "category": "Everyday Life",
@@ -22430,6 +22990,13 @@
     "description": "Open the Rectangular Pyramid Volume Calculator page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Recurring Deposit Calculator – RD Maturity with Quarterly Compounding",
+    "url": "/calculators/recurring-deposit-calculator.html",
+    "category": "Savings, Investment & Retirement",
+    "keywords": "recurring deposit calculator – rd maturity with quarterly compounding, recurring deposit calculator",
+    "description": "Estimate the maturity value of a recurring deposit from the monthly amount, interest rate and tenure, with interest compounded quarterly."
+  },
+  {
     "name": "Recycled Paper Sheets Calculator",
     "url": "/calculators/recycled-paper-gram-count.html",
     "category": "Business",
@@ -22528,6 +23095,13 @@
     "description": "Free Rehearsal Dinner Headcount with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Reign Length Calculator",
+    "url": "/calculators/reign-length-calculator.html",
+    "category": "Date & Time",
+    "keywords": "reign length calculator monarch king queen accession end date",
+    "description": "Calculate a monarch's reign in years, months and days from accession and end dates, with worked examples."
+  },
+  {
     "name": "Relative Change Calculator",
     "url": "/calculators/relative-change-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -22582,6 +23156,13 @@
     "category": "Tools",
     "keywords": "relief valve setting calculator",
     "description": "Free Relief Valve Setting with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Religious Text Reading Plan Calculator",
+    "url": "/calculators/bible-reading-plan-calculator-extended.html",
+    "category": "Religious & Community",
+    "keywords": "religious text reading plan pages chapters per day",
+    "description": "Religious Text Reading Plan Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "REM Sleep Calculator",
@@ -23998,6 +24579,13 @@
     "description": "Calculate Semi-Monthly Pay Calculator with a transparent formula and worked example."
   },
   {
+    "name": "Seminary Credit Hour and Tuition Cost Calculator",
+    "url": "/calculators/seminary-credit-hour-tuition-cost-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "seminary credit hour and tuition cost calculator",
+    "description": "Estimate tuition and fees from credit hours, per-credit price and fixed charges."
+  },
+  {
     "name": "Semitone Calculator",
     "url": "/calculators/semitone-calculator.html",
     "category": "OTHER",
@@ -24054,6 +24642,13 @@
     "description": "Calculate final concentration after repeated equal-step serial dilutions."
   },
   {
+    "name": "Sermon Length and Word Count Calculator",
+    "url": "/calculators/sermon-length-word-count-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "sermon length and word count calculator",
+    "description": "Estimate sermon duration from word count and speaking speed, or estimate words from a target duration."
+  },
+  {
     "name": "Serum Osmolality Calculator",
     "url": "/calculators/serum-osmolality-calculator.html",
     "category": "HEALTH",
@@ -24082,11 +24677,39 @@
     "description": "Free Sewing Thread Length with formula, worked example and instant in-browser results."
   },
   {
+    "name": "SGPA Calculator – Credit Weighted Semester GPA",
+    "url": "/calculators/sgpa-calculator.html",
+    "category": "Education",
+    "keywords": "sgpa calculator – credit weighted semester gpa, sgpa calculator",
+    "description": "Calculate SGPA from subject credits and grade points. Enter each subject&#x27;s credits and grade point to get the credit-weighted semester GPA instantly."
+  },
+  {
     "name": "Shaft Size Calculator",
     "url": "/calculators/shaft-size-calculator.html",
     "category": "PHYSICS",
     "keywords": "shaft size calculator",
     "description": "Open the Shaft Size Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Shaka Samvat to Gregorian Calculator – Indian National Calendar",
+    "url": "/calculators/shaka-samvat-calculator.html",
+    "category": "Conversion",
+    "keywords": "shaka samvat to gregorian calculator – indian national calendar, shaka samvat calculator",
+    "description": "Convert a Shaka Samvat year to a Gregorian year and back, using the Shaka era that begins at Chaitra 1 around 22 March."
+  },
+  {
+    "name": "Shaka Samvat to Gregorian Converter",
+    "url": "/calculators/shaka-samvat-to-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Shaka Samvat Gregorian year converter",
+    "description": "Shaka Samvat to Gregorian Converter with visible assumptions, method, example and history."
+  },
+  {
+    "name": "Shaka Samvat to Gregorian Converter",
+    "url": "/calculators/shaka-samvat-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Shaka Samvat Saka Samvat Gregorian converter Indian national calendar date conversion Chaitra",
+    "description": "Convert dates between the Indian national calendar (Saka Samvat) and the Gregorian calendar, month by month, using the official fixed month starts."
   },
   {
     "name": "Shannon Diversity Index Calculator",
@@ -25055,6 +25678,13 @@
     "description": "Open the Spring Rate page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Spring Rate Converter",
+    "url": "/calculators/spring-rate-converter.html",
+    "category": "Science & Engineering",
+    "keywords": "spring rate converter stiffness N per mm lb per inch",
+    "description": "Convert spring stiffness between common engineering units, including newtons per millimetre and pounds per inch."
+  },
+  {
     "name": "Square Area Calculator",
     "url": "/calculators/square-area-calculator.html",
     "category": "Geometry, Measurement & Construction",
@@ -25132,6 +25762,13 @@
     "description": "Convert square kilometres into acres and square metres."
   },
   {
+    "name": "Square Kilometers to Acres Converter",
+    "url": "/calculators/square-kilometers-to-acres-conversion.html",
+    "category": "Unit Conversion",
+    "keywords": "square kilometers to acres area conversion",
+    "description": "Convert an area measured in square kilometres to acres using the standard area conversion factor."
+  },
+  {
     "name": "Square Meter Converter",
     "url": "/calculators/square-meter-converter.html",
     "category": "Conversion",
@@ -25144,6 +25781,13 @@
     "category": "Converters, Data & Technology",
     "keywords": "square metres square feet area conversion",
     "description": "Convert square metres into square feet and square yards."
+  },
+  {
+    "name": "Square Metre to Square Feet Calculator – Both Directions",
+    "url": "/calculators/square-metre-to-square-feet-calculator.html",
+    "category": "Conversion",
+    "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
+    "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
   },
   {
     "name": "Square Miles to Square km Converter",
@@ -25186,6 +25830,13 @@
     "category": "CONSTRUCTION",
     "keywords": "square yard calculator",
     "description": "Open the Square Yard page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Square Yard Converter",
+    "url": "/calculators/square-yard-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "square yard converter square yards square feet square meters",
+    "description": "Convert square yards to other common area units, including square feet and square metres."
   },
   {
     "name": "Square Yards Calculator",
@@ -25305,6 +25956,13 @@
     "category": "MATH",
     "keywords": "standard form calculator",
     "description": "Open the Standard Form Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Standard Gematria Value Calculator",
+    "url": "/calculators/standard-gematria-value-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "standard Hebrew gematria value calculator",
+    "description": "Standard Gematria Value Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Standard Notation Calculator",
@@ -25699,6 +26357,13 @@
     "description": "Calculate sum of squares calculator locally from values you provide. Results are educational estimates; review the stated assumptions."
   },
   {
+    "name": "Sunday School Teacher to Child Ratio Calculator",
+    "url": "/calculators/sunday-school-teacher-child-ratio-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "sunday school teacher to child ratio calculator",
+    "description": "Estimate teachers needed from children, target children per teacher and reserve coverage."
+  },
+  {
     "name": "Sunglasses Size Calculator",
     "url": "/calculators/sunglasses-size-calculator.html",
     "category": "Everyday Life",
@@ -25963,6 +26628,13 @@
     "category": "Finance",
     "keywords": "target price calculator calculate the price you need to reach a target percentage return along with the profit on your position",
     "description": "Calculate the price you need to reach a target percentage return, along with the profit on your position."
+  },
+  {
+    "name": "Tasbih Counter and Time Calculator",
+    "url": "/calculators/tasbih-counter-time-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "tasbih dhikr counter beads time",
+    "description": "Tasbih Counter and Time Calculator with visible assumptions, method, example and history."
   },
   {
     "name": "Tax Bracket Calculator",
@@ -26588,6 +27260,13 @@
     "description": "Convert torr into standard atmospheres and pascals."
   },
   {
+    "name": "Torr to atm Converter",
+    "url": "/calculators/torr-to-atm-conversion.html",
+    "category": "Unit Conversion",
+    "keywords": "Torr to atm pressure conversion atmosphere",
+    "description": "Convert pressure values between torr and standard atmospheres using the defined pressure relationship."
+  },
+  {
     "name": "Torsional Constant Calculator",
     "url": "/calculators/torsional-constant-calculator.html",
     "category": "PHYSICS",
@@ -26677,6 +27356,13 @@
     "category": "BIOLOGY",
     "keywords": "tramadol for dogs calculator",
     "description": "Convert an individually veterinarian-prescribed canine tramadol dose into milligrams or liquid volume. No dose or treatment schedule is recommended."
+  },
+  {
+    "name": "Transfiguration Date Calculator",
+    "url": "/calculators/transfiguration-sunday-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "transfiguration date calculator",
+    "description": "Return the August 6 civil date used for the Transfiguration feast in this reference model."
   },
   {
     "name": "Transistor Biasing Calculator",
@@ -26994,6 +27680,13 @@
     "description": "Estimate offspring phenotype probabilities for three independently assorting Mendelian traits from two parental genotypes."
   },
   {
+    "name": "Trinity Sunday Date Calculator",
+    "url": "/calculators/trinity-sunday-date-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "trinity sunday date calculator",
+    "description": "Calculate Trinity Sunday in the Western calendar model."
+  },
+  {
     "name": "Triple Discount Calculator",
     "url": "/calculators/triple-discount-calculator.html",
     "category": "FINANCE",
@@ -27181,6 +27874,13 @@
     "category": "Automobile",
     "keywords": "mixture ratio two wheeler calculator",
     "description": "Free Mixture Ratio Two Wheeler with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Two-Outcome Hedge Calculator",
+    "url": "/calculators/two-outcome-hedge-calculator.html",
+    "category": "OTHER",
+    "keywords": "two-outcome hedge calculator",
+    "description": "Open the Two-Outcome Hedge Calculator page to enter values, review the method and understand its assumptions."
   },
   {
     "name": "Two-Photon Absorption Calculator",
@@ -27561,6 +28261,13 @@
     "description": "Calculate VAT for international purchases. Add VAT to a net price or remove VAT from a VAT-inclusive total using your local tax rate and currency."
   },
   {
+    "name": "VBS Supply and Budget Calculator",
+    "url": "/calculators/vbs-supply-budget-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "vbs supply and budget calculator",
+    "description": "Estimate VBS supply and staffing costs from participants, days, per-person supplies and fixed costs."
+  },
+  {
     "name": "Vector Magnitude Calculator",
     "url": "/calculators/vector-magnitude-calculator.html",
     "category": "MATH",
@@ -27671,6 +28378,27 @@
     "category": "Calculator",
     "keywords": "vigenère cipher calculator",
     "description": "Use the Vigenère cipher calculator to decrypt/encrypt any text using the Vigenère polyalphabetic encryption method."
+  },
+  {
+    "name": "Vikram Samvat to Gregorian Converter",
+    "url": "/calculators/vikram-samvat-to-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Vikram Samvat Gregorian year converter",
+    "description": "Vikram Samvat to Gregorian Converter with visible assumptions, method, example and history."
+  },
+  {
+    "name": "Vikram Samvat to Gregorian Converter",
+    "url": "/calculators/vikram-samvat-gregorian-converter.html",
+    "category": "Religious & Community",
+    "keywords": "Vikram Samvat Gregorian converter Hindu calendar year date conversion Indian traditional calendar",
+    "description": "Convert years between Vikram Samvat and the Gregorian calendar, accounting for the lunar new year and the calendar's approximate 56- or 57-year offset."
+  },
+  {
+    "name": "Vikram Samvat to Gregorian Year Calculator",
+    "url": "/calculators/vikram-samvat-to-gregorian-calculator.html",
+    "category": "Conversion",
+    "keywords": "vikram samvat to gregorian year calculator, vikram samvat to gregorian calculator",
+    "description": "Convert a Vikram Samvat year to a Gregorian (CE) year and back using the conventional offset, with the caveat that the year begins at Kartik."
   },
   {
     "name": "Vinyl Fence Calculator",
@@ -28009,6 +28737,13 @@
     "description": "Open the Watt page to enter values, review the method and understand its assumptions."
   },
   {
+    "name": "Watt Converter",
+    "url": "/calculators/watt-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "watt converter watts kilowatts horsepower power",
+    "description": "Convert power values from watts to common units such as kilowatts and horsepower."
+  },
+  {
     "name": "Wattage to Amperage Calculator",
     "url": "/calculators/wattage-to-amperage-calculator.html",
     "category": "PHYSICS",
@@ -28133,6 +28868,13 @@
     "category": "FINANCE",
     "keywords": "week over week calculator",
     "description": "Open the Week Over Week Calculator page to enter values, review the method and understand its assumptions."
+  },
+  {
+    "name": "Weekday Lectionary Cycle I and II Calculator",
+    "url": "/calculators/weekday-lectionary-cycle-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "weekday lectionary cycle i and ii calculator",
+    "description": "Identify the declared weekday lectionary cycle for a selected year."
   },
   {
     "name": "Weekly Construction Wage Bill Calculator",
@@ -28541,6 +29283,13 @@
     "description": "Calculate total lifted workout volume from sets, reps and load."
   },
   {
+    "name": "Worship Service Setlist Timing Calculator",
+    "url": "/calculators/worship-service-setlist-timing-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "worship service setlist timing calculator",
+    "description": "Add songs, readings, sermon and transitions to estimate total worship-service time."
+  },
+  {
     "name": "XIRR Calculator",
     "url": "/calculators/xirr-calculator.html",
     "category": "Savings, Investment & Retirement",
@@ -28618,6 +29367,20 @@
     "description": "Years Between Two Dates Calculator: a transparent browser-based calculator with formula, sample and assumptions."
   },
   {
+    "name": "Years Between Two Dates Calculator – History Timeline Tool",
+    "url": "/calculators/history-years-between-dates-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "years between two dates calculator – history timeline tool, history years between dates calculator",
+    "description": "Find the exact number of days, months and years between two historical dates, from 1857 to 1947 or any two events on a timeline."
+  },
+  {
+    "name": "Years Since a Historical Event Calculator",
+    "url": "/calculators/years-since-historical-event-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "years since historical event calculator elapsed years months days Indian world history date duration",
+    "description": "Count the years, months and days elapsed since key events of Indian and world history."
+  },
+  {
     "name": "Years to Decades Calculator",
     "url": "/calculators/years-to-decades-calculator.html",
     "category": "Everyday Life",
@@ -28667,6 +29430,13 @@
     "description": "Estimate milk, starter and incubation details for homemade yoghurt."
   },
   {
+    "name": "Yojana and Kos to Kilometers Converter",
+    "url": "/calculators/yojana-kos-to-kilometers-converter.html",
+    "category": "Religious & Community",
+    "keywords": "yojana kos kilometer distance converter",
+    "description": "Yojana and Kos to Kilometers Converter with visible assumptions, method, example and history."
+  },
+  {
     "name": "Youden Index Calculator",
     "url": "/calculators/youden-index-calculator.html",
     "category": "STATISTICS",
@@ -28679,6 +29449,13 @@
     "category": "Biology & Chemistry",
     "keywords": "Young Laplace equation calculator surface tension radius pressure",
     "description": "Calculate the pressure difference across a spherical interface from surface tension and radius."
+  },
+  {
+    "name": "Youth Group Camp Registration and Bus Cost Calculator",
+    "url": "/calculators/youth-group-camp-registration-bus-cost-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "youth group camp registration and bus cost calculator",
+    "description": "Estimate camp and transport cost per participant from registration, bus and leader assumptions."
   },
   {
     "name": "YouTube Money Calculator",
@@ -28700,6 +29477,13 @@
     "category": "Mathematics, Numbers & Statistics",
     "keywords": "z-score calculator mathematics statistics",
     "description": "Standardize a value against the mean and population standard deviation of reference data."
+  },
+  {
+    "name": "Zakat al-Fitr (Fitrana) Calculator – Per Person Amount",
+    "url": "/calculators/zakat-al-fitr-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "zakat al-fitr (fitrana) calculator – per person amount, zakat al fitr calculator",
+    "description": "Calculate Fitrana from the staple food quantity, its price and the number of people, and see the total due before Eid prayer."
   },
   {
     "name": "Zakat Calculator",
@@ -28728,684 +29512,5 @@
     "category": "CONVERSION",
     "keywords": "zulu time converter",
     "description": "Open the Zulu Time Converter page to enter values, review the method and understand its assumptions."
-  },
-  {
-    "name": "Liturgical Calendar Calculator",
-    "url": "/calculators/liturgical-calendar-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "liturgical calendar Ash Wednesday Easter Pentecost Advent",
-    "description": "Liturgical Calendar Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Lectionary Cycle Calculator",
-    "url": "/calculators/lectionary-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "lectionary cycle A B C liturgical season",
-    "description": "Lectionary Cycle Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Biblical Chronology Calculator",
-    "url": "/calculators/biblical-chronology-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Biblical chronology BCE CE timeline",
-    "description": "Biblical Chronology Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Biblical Genealogy Calculator",
-    "url": "/calculators/biblical-genealogy-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Biblical genealogy generation estimate",
-    "description": "Biblical Genealogy Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Biblical Weights and Measures Converter",
-    "url": "/calculators/biblical-weights-and-measures-converter.html",
-    "category": "Religious & Church",
-    "keywords": "Biblical weights measures shekel cubit mina talent converter",
-    "description": "Biblical Weights and Measures Converter with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Biblical Currency Converter",
-    "url": "/calculators/biblical-currency-converter.html",
-    "category": "Religious & Church",
-    "keywords": "Biblical currency shekel denarius drachma talent modern value",
-    "description": "Biblical Currency Converter with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Pastor Housing Allowance Calculator",
-    "url": "/calculators/pastor-housing-allowance-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "pastor clergy minister housing allowance planning",
-    "description": "Pastor Housing Allowance Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Clergy Tax Calculator",
-    "url": "/calculators/clergy-tax-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "clergy pastor minister tax estimate housing allowance",
-    "description": "Clergy Tax Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Church Attendance Calculator",
-    "url": "/calculators/church-attendance-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "church attendance average weekly attendance",
-    "description": "Church Attendance Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Church Growth Rate Calculator",
-    "url": "/calculators/church-growth-rate-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "church attendance growth rate CAGR",
-    "description": "Church Growth Rate Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Per Capita Giving Calculator",
-    "url": "/calculators/per-capita-giving-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "church per capita giving donation planning",
-    "description": "Per Capita Giving Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Lent Fasting Days Calculator",
-    "url": "/calculators/lent-fasting-days-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Lent fasting days Ash Wednesday Holy Saturday",
-    "description": "Lent Fasting Days Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Advent Date Calculator",
-    "url": "/calculators/advent-date-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Advent start date calculator",
-    "description": "Advent Date Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Pentecost Date Calculator",
-    "url": "/calculators/pentecost-date-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Pentecost date Easter plus 49 days",
-    "description": "Pentecost Date Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Ash Wednesday Date Calculator",
-    "url": "/calculators/ash-wednesday-date-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Ash Wednesday date Lent calculator",
-    "description": "Ash Wednesday Date Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Bible Reading Plan Calculator",
-    "url": "/calculators/bible-reading-plan-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "Bible reading plan chapters per day",
-    "description": "Bible Reading Plan Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Church Budget Calculator",
-    "url": "/calculators/church-budget-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "church budget income expenses missions facilities",
-    "description": "Church Budget Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Mission Trip Fundraising Calculator",
-    "url": "/calculators/mission-trip-fundraising-calculator.html",
-    "category": "Religious & Church",
-    "keywords": "mission trip fundraising target donor event",
-    "description": "Mission Trip Fundraising Calculator with transparent formulas, assumptions and planning guidance."
-  },
-  {
-    "name": "Vikram Samvat to Gregorian Converter",
-    "url": "/calculators/vikram-samvat-to-gregorian-converter.html",
-    "category": "Religious & Community",
-    "keywords": "Vikram Samvat Gregorian year converter",
-    "description": "Vikram Samvat to Gregorian Converter with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Shaka Samvat to Gregorian Converter",
-    "url": "/calculators/shaka-samvat-to-gregorian-converter.html",
-    "category": "Religious & Community",
-    "keywords": "Shaka Samvat Gregorian year converter",
-    "description": "Shaka Samvat to Gregorian Converter with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Buddhist Era Converter",
-    "url": "/calculators/buddhist-era-converter.html",
-    "category": "Religious & Community",
-    "keywords": "Buddhist Era BE CE year converter",
-    "description": "Buddhist Era Converter with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Hindu Ghatika Pala and Vipala Converter",
-    "url": "/calculators/hindu-time-unit-converter.html",
-    "category": "Religious & Community",
-    "keywords": "ghatika pala vipala minutes seconds converter",
-    "description": "Hindu Ghatika Pala and Vipala Converter with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Yojana and Kos to Kilometers Converter",
-    "url": "/calculators/yojana-kos-to-kilometers-converter.html",
-    "category": "Religious & Community",
-    "keywords": "yojana kos kilometer distance converter",
-    "description": "Yojana and Kos to Kilometers Converter with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Ratti Masha and Tola to Grams Converter",
-    "url": "/calculators/ratti-masha-tola-to-grams-converter.html",
-    "category": "Religious & Community",
-    "keywords": "ratti masha tola grams weight converter",
-    "description": "Ratti Masha and Tola to Grams Converter with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Japa Mala Repetition and Time Calculator",
-    "url": "/calculators/japa-mala-time-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "japa mala bead repetition time calculator",
-    "description": "Japa Mala Repetition and Time Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Purascharana Mantra Count Calculator",
-    "url": "/calculators/purascharana-mantra-count-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "purascharana mantra repetition count schedule",
-    "description": "Purascharana Mantra Count Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Quran Khatam Reading Plan Calculator",
-    "url": "/calculators/quran-khatam-reading-plan-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Quran Khatam reading plan pages per day",
-    "description": "Quran Khatam Reading Plan Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Tasbih Counter and Time Calculator",
-    "url": "/calculators/tasbih-counter-time-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "tasbih dhikr counter beads time",
-    "description": "Tasbih Counter and Time Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Qurbani and Udhiyah Share Calculator",
-    "url": "/calculators/qurbani-share-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Qurbani Udhiyah animal share calculator",
-    "description": "Qurbani and Udhiyah Share Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Dasvandh Giving Calculator",
-    "url": "/calculators/dasvandh-giving-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Dasvandh Sikh giving calculator",
-    "description": "Dasvandh Giving Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Langar Ingredient and Ration Calculator",
-    "url": "/calculators/langar-ingredient-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "langar ingredient ration community meal calculator",
-    "description": "Langar Ingredient and Ration Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Karah Prasad Ratio Calculator",
-    "url": "/calculators/karah-prasad-ratio-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Karah Prasad 1 1 1 4 ratio calculator",
-    "description": "Karah Prasad Ratio Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Buddhist 108-Bead Mala Calculator",
-    "url": "/calculators/buddhist-mala-repetition-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Buddhist mala 108 bead repetition calculator",
-    "description": "Buddhist 108-Bead Mala Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Dana and Monastic Support Budget Calculator",
-    "url": "/calculators/dana-budget-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Buddhist dana monastic support budget calculator",
-    "description": "Dana and Monastic Support Budget Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Dhammapada Reading Plan Calculator",
-    "url": "/calculators/dhammapada-reading-plan-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Dhammapada reading plan verses per day",
-    "description": "Dhammapada Reading Plan Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Religious Text Reading Plan Calculator",
-    "url": "/calculators/bible-reading-plan-calculator-extended.html",
-    "category": "Religious & Community",
-    "keywords": "religious text reading plan pages chapters per day",
-    "description": "Religious Text Reading Plan Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Standard Gematria Value Calculator",
-    "url": "/calculators/standard-gematria-value-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "standard Hebrew gematria value calculator",
-    "description": "Standard Gematria Value Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Community Meal Budget Calculator",
-    "url": "/calculators/community-meal-budget-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "community meal budget ingredient calculator",
-    "description": "Community Meal Budget Calculator with visible assumptions, method, example and history."
-  },
-  {
-    "name": "Advent Season Length Calculator",
-    "url": "/calculators/advent-season-length-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "advent season length calculator",
-    "description": "Calculate the number of calendar days from the Western Advent start to Christmas Eve."
-  },
-  {
-    "name": "All Saints and All Souls Date Calculator",
-    "url": "/calculators/all-saints-all-souls-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "all saints and all souls date calculator",
-    "description": "Return the common November 1 All Saints and November 2 All Souls reference dates."
-  },
-  {
-    "name": "Ascension Day Date Calculator",
-    "url": "/calculators/ascension-day-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "ascension day date calculator",
-    "description": "Calculate Ascension Day as the traditional fortieth day after Easter Sunday."
-  },
-  {
-    "name": "Baptism of the Lord Sunday Calculator",
-    "url": "/calculators/baptism-of-the-lord-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "baptism of the lord sunday calculator",
-    "description": "Calculate the Sunday on or after January 7 used by this Western planning model."
-  },
-  {
-    "name": "Christ the King Sunday Calculator",
-    "url": "/calculators/christ-the-king-sunday-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "christ the king sunday calculator",
-    "description": "Find the final Sunday before the Western Advent season begins."
-  },
-  {
-    "name": "Corpus Christi Date Calculator",
-    "url": "/calculators/corpus-christi-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "corpus christi date calculator",
-    "description": "Calculate the traditional Thursday date of Corpus Christi from Western Easter."
-  },
-  {
-    "name": "Epiphany Three Kings Day Calculator",
-    "url": "/calculators/epiphany-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "epiphany three kings day calculator",
-    "description": "Return January 6 as the fixed Western Epiphany date for a chosen year."
-  },
-  {
-    "name": "Firstfruits Offering Calculator",
-    "url": "/calculators/firstfruits-offering-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "firstfruits offering calculator",
-    "description": "Estimate a firstfruits offering from an entered income or harvest base and percentage."
-  },
-  {
-    "name": "Gaudete and Laetare Sunday Calculator",
-    "url": "/calculators/gaudete-laetare-sunday-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "gaudete and laetare sunday calculator",
-    "description": "Calculate the third Sunday of Advent and the fourth Sunday of Lent in a Western calendar model."
-  },
-  {
-    "name": "Good Friday Date Calculator",
-    "url": "/calculators/good-friday-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "good friday date calculator",
-    "description": "Calculate the Western Gregorian date of Good Friday for a chosen year."
-  },
-  {
-    "name": "Grace Giving Beyond-the-Tithe Calculator",
-    "url": "/calculators/grace-giving-percentage-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "grace giving beyond-the-tithe calculator",
-    "description": "Estimate a voluntary giving amount from income, percentage and payment periods."
-  },
-  {
-    "name": "Gross vs Net Income Tithe Calculator",
-    "url": "/calculators/gross-net-income-tithe-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "gross vs net income tithe calculator",
-    "description": "Compare a user-selected giving percentage against gross and net income assumptions."
-  },
-  {
-    "name": "Holy Saturday Date Calculator",
-    "url": "/calculators/holy-saturday-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "holy saturday date calculator",
-    "description": "Calculate the Western Gregorian date of Holy Saturday for a chosen year."
-  },
-  {
-    "name": "Liturgical Year Cycle A B C Calculator",
-    "url": "/calculators/liturgical-cycle-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "liturgical year cycle a b c calculator",
-    "description": "Identify an approximate Western Sunday lectionary cycle from a calendar year."
-  },
-  {
-    "name": "Mardi Gras and Shrove Tuesday Date Calculator",
-    "url": "/calculators/mardi-gras-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "mardi gras and shrove tuesday date calculator",
-    "description": "Find Mardi Gras or Shrove Tuesday as the day before Ash Wednesday in the Western calendar model."
-  },
-  {
-    "name": "Maundy Thursday Date Calculator",
-    "url": "/calculators/maundy-thursday-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "maundy thursday date calculator",
-    "description": "Calculate the Western Gregorian date of Maundy Thursday for a chosen year."
-  },
-  {
-    "name": "Orthodox Pascha Date Calculator",
-    "url": "/calculators/orthodox-pascha-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "orthodox pascha date calculator",
-    "description": "Calculate an educational Julian-calendar Pascha date and its Gregorian display date for a chosen year."
-  },
-  {
-    "name": "Transfiguration Date Calculator",
-    "url": "/calculators/transfiguration-sunday-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "transfiguration date calculator",
-    "description": "Return the August 6 civil date used for the Transfiguration feast in this reference model."
-  },
-  {
-    "name": "Trinity Sunday Date Calculator",
-    "url": "/calculators/trinity-sunday-date-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "trinity sunday date calculator",
-    "description": "Calculate Trinity Sunday in the Western calendar model."
-  },
-  {
-    "name": "Weekday Lectionary Cycle I and II Calculator",
-    "url": "/calculators/weekday-lectionary-cycle-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "weekday lectionary cycle i and ii calculator",
-    "description": "Identify the declared weekday lectionary cycle for a selected year."
-  },
-  {
-    "name": "Bible in 90 Days Pages Per Day Calculator",
-    "url": "/calculators/bible-in-90-days-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "bible in 90 days pages per day calculator",
-    "description": "Calculate pages and minutes per day for a 90-day Bible reading target."
-  },
-  {
-    "name": "Bible Word and Verse Count Calculator",
-    "url": "/calculators/bible-word-verse-count-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "bible word and verse count calculator",
-    "description": "Calculate reading time from edition-specific word or verse counts entered by the user."
-  },
-  {
-    "name": "Christian School Tuition and Scholarship Aid Calculator",
-    "url": "/calculators/christian-school-tuition-scholarship-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "christian school tuition and scholarship aid calculator",
-    "description": "Estimate net tuition after scholarship aid and a monthly payment plan."
-  },
-  {
-    "name": "Chronological Bible Reading Plan Calculator",
-    "url": "/calculators/chronological-bible-reading-plan-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "chronological bible reading plan calculator",
-    "description": "Create a neutral chronological reading schedule from total units, days and reading speed."
-  },
-  {
-    "name": "Church Building Campaign Pledge Calculator",
-    "url": "/calculators/church-building-campaign-pledge-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "church building campaign pledge calculator",
-    "description": "Estimate campaign commitments, remaining target and average pledge from entered donor and pledge assumptions."
-  },
-  {
-    "name": "Church Parking Lot Space Requirement Calculator",
-    "url": "/calculators/church-parking-lot-space-requirement-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "church parking lot space requirement calculator",
-    "description": "Estimate parking spaces and approximate lot area from attendance, vehicle occupancy and space assumptions."
-  },
-  {
-    "name": "Church Planting Launch Budget Calculator",
-    "url": "/calculators/church-planting-launch-budget-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "church planting launch budget calculator",
-    "description": "Estimate a launch budget from venue, staffing, equipment, outreach and contingency assumptions."
-  },
-  {
-    "name": "Church Small Group Multiplication Rate Calculator",
-    "url": "/calculators/church-small-group-multiplication-rate-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "church small group multiplication rate calculator",
-    "description": "Measure new small groups created and the multiplication rate over a selected period."
-  },
-  {
-    "name": "Church Sound System and Seating Capacity Calculator",
-    "url": "/calculators/church-sound-seating-capacity-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "church sound system and seating capacity calculator",
-    "description": "Estimate seating capacity and a simple sound-channel count from room area and planning assumptions."
-  },
-  {
-    "name": "First-Time Visitor Retention Rate Calculator",
-    "url": "/calculators/first-time-visitor-retention-rate-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "first-time visitor retention rate calculator",
-    "description": "Calculate the percentage of first-time visitors who return within a defined follow-up window."
-  },
-  {
-    "name": "M’Cheyne Bible Reading Plan Calculator",
-    "url": "/calculators/mcheyne-bible-reading-plan-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "m’cheyne bible reading plan calculator",
-    "description": "Plan a M’Cheyne-style multi-track reading schedule using user-entered daily unit counts."
-  },
-  {
-    "name": "Missionary Support Raising Calculator",
-    "url": "/calculators/missionary-support-raising-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "missionary support raising calculator",
-    "description": "Calculate monthly donors needed and the remaining support gap for a missionary budget."
-  },
-  {
-    "name": "New Testament in 30 Days Chapter Calculator",
-    "url": "/calculators/new-testament-30-days-chapter-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "new testament in 30 days chapter calculator",
-    "description": "Calculate a 30-day New Testament chapter schedule from the edition’s chapter count."
-  },
-  {
-    "name": "Psalms and Proverbs Daily Reading Calculator",
-    "url": "/calculators/psalms-proverbs-daily-reading-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "psalms and proverbs daily reading calculator",
-    "description": "Plan daily Psalms and Proverbs reading with separate unit targets and reading speeds."
-  },
-  {
-    "name": "Seminary Credit Hour and Tuition Cost Calculator",
-    "url": "/calculators/seminary-credit-hour-tuition-cost-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "seminary credit hour and tuition cost calculator",
-    "description": "Estimate tuition and fees from credit hours, per-credit price and fixed charges."
-  },
-  {
-    "name": "Sermon Length and Word Count Calculator",
-    "url": "/calculators/sermon-length-word-count-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "sermon length and word count calculator",
-    "description": "Estimate sermon duration from word count and speaking speed, or estimate words from a target duration."
-  },
-  {
-    "name": "Sunday School Teacher to Child Ratio Calculator",
-    "url": "/calculators/sunday-school-teacher-child-ratio-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "sunday school teacher to child ratio calculator",
-    "description": "Estimate teachers needed from children, target children per teacher and reserve coverage."
-  },
-  {
-    "name": "VBS Supply and Budget Calculator",
-    "url": "/calculators/vbs-supply-budget-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "vbs supply and budget calculator",
-    "description": "Estimate VBS supply and staffing costs from participants, days, per-person supplies and fixed costs."
-  },
-  {
-    "name": "Worship Service Setlist Timing Calculator",
-    "url": "/calculators/worship-service-setlist-timing-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "worship service setlist timing calculator",
-    "description": "Add songs, readings, sermon and transitions to estimate total worship-service time."
-  },
-  {
-    "name": "Youth Group Camp Registration and Bus Cost Calculator",
-    "url": "/calculators/youth-group-camp-registration-bus-cost-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "youth group camp registration and bus cost calculator",
-    "description": "Estimate camp and transport cost per participant from registration, bus and leader assumptions."
-  },
-  {
-    "name": "BCE to CE Year Difference Calculator",
-    "url": "/calculators/bce-ce-year-difference-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "BCE CE year difference calculator Gregorian calendar no year zero historical year conversion",
-    "description": "Calculate the number of years between any BCE and CE years. The Gregorian timeline has no year zero, so 1 BCE is followed directly by 1 CE."
-  },
-  {
-    "name": "Hijri to Gregorian Converter",
-    "url": "/calculators/hijri-gregorian-converter.html",
-    "category": "Religious & Community",
-    "keywords": "Hijri Gregorian converter Islamic calendar tabular arithmetic civil epoch date conversion 30 year leap cycle",
-    "description": "Convert dates between the Gregorian calendar and the tabular (arithmetic) Hijri Islamic calendar, using the civil epoch of 16 July 622 CE and the standard 30-year leap cycle."
-  },
-  {
-    "name": "Kali Yuga Year Calculator",
-    "url": "/calculators/kali-yuga-year-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "Kali Yuga year calculator Gregorian year traditional Hindu era panchang astronomical tradition",
-    "description": "Convert a Gregorian year to the traditional Kali era year count used in Hindu panchangs and astronomical tradition."
-  },
-  {
-    "name": "Shaka Samvat to Gregorian Converter",
-    "url": "/calculators/shaka-samvat-gregorian-converter.html",
-    "category": "Religious & Community",
-    "keywords": "Shaka Samvat Saka Samvat Gregorian converter Indian national calendar date conversion Chaitra",
-    "description": "Convert dates between the Indian national calendar (Saka Samvat) and the Gregorian calendar, month by month, using the official fixed month starts."
-  },
-  {
-    "name": "Vikram Samvat to Gregorian Converter",
-    "url": "/calculators/vikram-samvat-gregorian-converter.html",
-    "category": "Religious & Community",
-    "keywords": "Vikram Samvat Gregorian converter Hindu calendar year date conversion Indian traditional calendar",
-    "description": "Convert years between Vikram Samvat and the Gregorian calendar, accounting for the lunar new year and the calendar's approximate 56- or 57-year offset."
-  },
-  {
-    "name": "Years Since a Historical Event Calculator",
-    "url": "/calculators/years-since-historical-event-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "years since historical event calculator elapsed years months days Indian world history date duration",
-    "description": "Count the years, months and days elapsed since key events of Indian and world history."
-  },
-  {
-    "name": "SGPA Calculator – Credit Weighted Semester GPA",
-    "url": "/calculators/sgpa-calculator.html",
-    "category": "Education",
-    "keywords": "sgpa calculator – credit weighted semester gpa, sgpa calculator",
-    "description": "Calculate SGPA from subject credits and grade points. Enter each subject&#x27;s credits and grade point to get the credit-weighted semester GPA instantly."
-  },
-  {
-    "name": "Marks Percentage Calculator – Convert Marks to Percentage",
-    "url": "/calculators/marks-percentage-calculator.html",
-    "category": "Education",
-    "keywords": "marks percentage calculator – convert marks to percentage, marks percentage calculator",
-    "description": "Convert marks to percentage from obtained and total marks. Also shows marks needed for a target percentage and the shortfall."
-  },
-  {
-    "name": "Square Metre to Square Feet Calculator – Both Directions",
-    "url": "/calculators/square-metre-to-square-feet-calculator.html",
-    "category": "Conversion",
-    "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
-    "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
-  },
-  {
-    "name": "Years Between Two Dates Calculator – History Timeline Tool",
-    "url": "/calculators/history-years-between-dates-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "years between two dates calculator – history timeline tool, history years between dates calculator",
-    "description": "Find the exact number of days, months and years between two historical dates, from 1857 to 1947 or any two events on a timeline."
-  },
-  {
-    "name": "Century Calculator – Which Century Is This Year?",
-    "url": "/calculators/century-calculator.html",
-    "category": "Mathematics, Numbers & Statistics",
-    "keywords": "century calculator – which century is this year?, century calculator",
-    "description": "Find which century any year belongs to, for CE and BCE dates, with the first and last year of that century."
-  },
-  {
-    "name": "Vikram Samvat to Gregorian Year Calculator",
-    "url": "/calculators/vikram-samvat-to-gregorian-calculator.html",
-    "category": "Conversion",
-    "keywords": "vikram samvat to gregorian year calculator, vikram samvat to gregorian calculator",
-    "description": "Convert a Vikram Samvat year to a Gregorian (CE) year and back using the conventional offset, with the caveat that the year begins at Kartik."
-  },
-  {
-    "name": "Shaka Samvat to Gregorian Calculator – Indian National Calendar",
-    "url": "/calculators/shaka-samvat-calculator.html",
-    "category": "Conversion",
-    "keywords": "shaka samvat to gregorian calculator – indian national calendar, shaka samvat calculator",
-    "description": "Convert a Shaka Samvat year to a Gregorian year and back, using the Shaka era that begins at Chaitra 1 around 22 March."
-  },
-  {
-    "name": "Home Construction Cost Calculator – Area, Floors and Rate per Sq Ft",
-    "url": "/calculators/home-construction-cost-calculator.html",
-    "category": "Construction & DIY",
-    "keywords": "home construction cost calculator – area, floors and rate per sq ft, home construction cost calculator",
-    "description": "Estimate the cost of building a house from built-up area, number of floors, construction rate per square foot and a contingency allowance."
-  },
-  {
-    "name": "Property Registration Charges Calculator – Stamp Duty and Fees",
-    "url": "/calculators/property-registration-charges-calculator.html",
-    "category": "Tax & Compliance",
-    "keywords": "property registration charges calculator – stamp duty and fees, property registration charges calculator",
-    "description": "Calculate stamp duty, registration fee and total registration cost from the property value and the percentages that apply in your state."
-  },
-  {
-    "name": "Recurring Deposit Calculator – RD Maturity with Quarterly Compounding",
-    "url": "/calculators/recurring-deposit-calculator.html",
-    "category": "Savings, Investment & Retirement",
-    "keywords": "recurring deposit calculator – rd maturity with quarterly compounding, recurring deposit calculator",
-    "description": "Estimate the maturity value of a recurring deposit from the monthly amount, interest rate and tenure, with interest compounded quarterly."
-  },
-  {
-    "name": "Zakat al-Fitr (Fitrana) Calculator – Per Person Amount",
-    "url": "/calculators/zakat-al-fitr-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "zakat al-fitr (fitrana) calculator – per person amount, zakat al fitr calculator",
-    "description": "Calculate Fitrana from the staple food quantity, its price and the number of people, and see the total due before Eid prayer."
-  },
-  {
-    "name": "Nisab Threshold Calculator – Gold and Silver Nisab Value",
-    "url": "/calculators/nisab-threshold-calculator.html",
-    "category": "Religious & Community",
-    "keywords": "nisab threshold calculator – gold and silver nisab value, nisab threshold calculator",
-    "description": "Convert the gold or silver Nisab weight into a rupee threshold using today&#x27;s metal price per gram."
-  },
-  {
-    "name": "Bank Interest Rates Directory",
-    "url": "/calculators/bank-interest-rates-directory.html",
-    "category": "Finance",
-    "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
-    "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
   }
 ]
