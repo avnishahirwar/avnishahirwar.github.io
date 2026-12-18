@@ -1160,3 +1160,29 @@ body header.fc-global-header .fc-global-brand b{color:#f3c329!important}
   body header.fc-global-header .fc-nav-toggle { display:none!important; }
   body header.fc-global-header .fc-global-links { display:flex!important; }
 }
+
+/* Preserve the approved shared chrome and separate floating Assistant action. */
+body header.fc-global-header{
+  background:#101c2c!important;color:#f5f7fa!important;border-bottom:1px solid #26384b!important;
+}
+body header.fc-global-header .fc-global-brand,
+body header.fc-global-header .fc-global-brand>span,
+body header.fc-global-header .fc-global-brand .fc-brand-copy>span{color:#f5f7fa!important}
+body header.fc-global-header .fc-global-brand b{color:#d8bd82!important}
+body header.fc-global-header .fc-global-links a{color:#e3eaf0!important}
+body header.fc-global-header .fc-global-links a:hover,
+body header.fc-global-header .fc-global-links a[aria-current=page]{color:#d8bd82!important}
+body header.fc-global-header .fc-global-links .fc-admin-link{
+  background:#d8bd82!important;color:#101c2c!important;border-color:#d8bd82!important;
+}
+body footer.fc-global-footer{
+  background:#0b1928!important;color:#bdc9d4!important;border-top:1px solid #26384b!important;
+}
+body footer.fc-global-footer a{color:#e6d6b2!important}
+#fc-ai-lazy-launch{
+  position:fixed!important;right:16px!important;bottom:18px!important;z-index:9996!important;
+  margin:0!important;max-width:calc(100vw - 32px)!important;
+}
+@media(max-width:600px){
+  #fc-ai-lazy-launch{right:12px!important;bottom:16px!important;max-width:calc(100vw - 24px)!important}
+}
