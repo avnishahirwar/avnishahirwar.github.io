@@ -90,6 +90,7 @@ return 'Step 1 – Annual income: ₹'+annual.toLocaleString('en-IN')+
 '\\nStep 4 – Multiplier (Sarla Verma, age '+age+'): ×'+mult+
 '\\nLoss of dependency: ₹'+dependency.toLocaleString('en-IN')+
 '\\nStep 5 – Conventional heads (base, Pranay Sethi 2017):\\n'+convText+
+'\\nConventional heads subtotal (selected 2017 base amounts): ₹'+conventionalTotal.toLocaleString('en-IN')+
 '\\nEstimated total (before 10% era escalation; parental/filial consortium excluded unless separately quantified): ₹'+(dependency+conventionalTotal).toLocaleString('en-IN')+
 '\\nNote: tribunals also add amounts for pain & suffering, medical bills and disability in injury cases; the 10% escalation every 3 years since Pranay Sethi can raise the conventional heads.';"""
 
