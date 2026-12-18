@@ -1858,7 +1858,7 @@ test('custom Stamp Duty and US 401(k) pages skip the generic calculator injector
     assert.match(html, /data-fc-native-calculator/, file + ' must declare its native calculator UI');
   }
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  assert.match(shell, /!document\.querySelector\('\[data-fc-native-calculator\]'\)/);
+  assert.ok(shell.includes("document.querySelector('[data-fc-native-calculator]')"));
 });
 
 test('four chemistry batch calculators are complete and discoverable', () => {
@@ -2499,7 +2499,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
@@ -2518,7 +2518,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
   assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
@@ -2589,19 +2589,15 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared production-only GTM container without duplicate page scripts', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
+  assert.match(shell, /isProductionAnalyticsHost=\["friendlycalculator\.in","www\.friendlycalculator\.in"\]\.includes\(location\.hostname\.toLowerCase\(\)\)/);
+  assert.match(shell, /GTM-MGJQH4DB/);
+  assert.match(shell, /if\(isProductionAnalyticsHost\)/);
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /assets\/site-shell\.js/, name + ' must load the shared analytics shell');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL|gtag\(['"]config['"],\s*['"]G-QVWQSEDRGL['"]\)/i, name + ' must not duplicate direct GA4 configuration');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
 });

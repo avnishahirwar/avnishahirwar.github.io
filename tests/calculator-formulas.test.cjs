@@ -1481,3 +1481,60 @@ test('EPF projection rejects invalid wage inputs', () => {
   const result = defs['epf / pf calculator'].calc({ wage:0, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0, years:20 });
   assert.deepEqual(Array.from(result), []);
 });
+
+test('MACT claim calculator initializes, calculates and recalculates from the live page script', () => {
+  const page = fs.readFileSync(path.join(root, 'calculators/mact-claim-compensation-calculator.html'), 'utf8');
+  const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(match => match[1])
+    .find(candidate => candidate.includes('mact-claim-compensation-calculator-i0'));
+  assert.ok(script, 'MACT calculator page must include its calculation script');
+
+  const ids = Array.from({ length: 7 }, (_, index) => 'mact-claim-compensation-calculator-i' + index);
+  const values = ['35', '30000', 'salaried', '3', 'yes', null, '0'];
+  const elements = Object.create(null);
+  ids.forEach((id, index) => {
+    const select = index === 2 || index === 4 || index === 5;
+    elements[id] = {
+      value: values[index],
+      tagName: select ? 'SELECT' : 'INPUT',
+      multiple: index === 5,
+      selectedOptions: index === 5
+        ? ['estate', 'consortium', 'funeral'].map(value => ({ value }))
+        : [],
+      listeners: {},
+      addEventListener(type, callback) { this.listeners[type] = callback; }
+    };
+  });
+  const resultId = 'mact-claim-compensation-calculator-r';
+  const errorId = 'mact-claim-compensation-calculator-e';
+  const buttonId = 'mact-claim-compensation-calculator-go';
+  elements[resultId] = { textContent: '' };
+  elements[errorId] = { textContent: '' };
+  elements[buttonId] = {
+    listeners: {},
+    addEventListener(type, callback) { this.listeners[type] = callback; }
+  };
+  const document = { getElementById: id => elements[id] || null };
+
+  vm.runInNewContext(script, {
+    document,
+    location: { pathname: '/calculators/mact-claim-compensation-calculator.html' },
+    gtag() {}
+  });
+
+  const initial = elements[resultId].textContent;
+  assert.equal(elements[errorId].textContent, '');
+  assert.match(initial, /Estimated total .*₹58,30,000/);
+
+  elements[ids[1]].value = '40000';
+  elements[ids[1]].listeners.input();
+  const recalculated = elements[resultId].textContent;
+  assert.equal(elements[errorId].textContent, '');
+  assert.match(recalculated, /Estimated total .*₹77,50,000/);
+  assert.notEqual(recalculated, initial);
+
+  elements[ids[5]].selectedOptions = ['estate', 'consortium', 'funeral', 'parental'].map(value => ({ value }));
+  elements[ids[6]].value = '0';
+  elements[ids[5]].listeners.change();
+  assert.match(elements[errorId].textContent, /at least 1 eligible parent/);
+});
