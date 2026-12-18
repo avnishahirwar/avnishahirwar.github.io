@@ -1481,3 +1481,55 @@ test('EPF projection rejects invalid wage inputs', () => {
   const result = defs['epf / pf calculator'].calc({ wage:0, epfCeiling:25000, epsCeiling:25000, balance:0, employeeRate:12, employerRate:12, epsRate:8.33, epsEligibility:'Eligible / applicable', rate:8.25, increment:0, years:20 });
   assert.deepEqual(Array.from(result), []);
 });
+
+\ntest('MACT calculator executes, includes conventional heads in the total, and uses the multiplier bands', () => {
+  const html = fs.readFileSync(path.join(root, 'calculators/mact-claim-compensation-calculator.html'), 'utf8');
+  const script = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+    .map(match => match[1])
+    .find(code => code.includes('mact-claim-compensation-calculator-go'));
+  assert.ok(script, 'MACT calculator inline calculation script must exist');
+  assert.doesNotThrow(() => new vm.Script(script), 'MACT calculator script must parse');
+
+  function runAtAge(age) {
+    const ids = Array.from({ length: 6 }, (_, i) => 'mact-claim-compensation-calculator-i' + i);
+    const values = [String(age), '30000', 'salaried', '3', 'yes', ''];
+    const elements = new Map();
+    ids.forEach((id, index) => {
+      const isSelect = index === 2 || index === 4 || index === 5;
+      elements.set(id, {
+        tagName: isSelect ? 'SELECT' : 'INPUT',
+        multiple: index === 5,
+        value: values[index],
+        selectedOptions: index === 5 ? [{ value: 'estate' }, { value: 'consortium' }, { value: 'funeral' }] : [],
+        addEventListener() {}
+      });
+    });
+    const result = { textContent: '' };
+    const error = { textContent: '' };
+    elements.set('mact-claim-compensation-calculator-r', result);
+    elements.set('mact-claim-compensation-calculator-e', error);
+    elements.set('mact-claim-compensation-calculator-go', { addEventListener() {} });
+    const document = { getElementById(id) { return elements.get(id) || null; } };
+    vm.runInNewContext(script, { document, Number, Math, Array, Intl });
+    return { result: result.textContent, error: error.textContent };
+  }
+
+  const standard = runAtAge(35);
+  assert.equal(standard.error, '');
+  assert.match(standard.result, /Loss of dependency: ₹5,760,000/);
+  assert.match(standard.result, /Conventional heads subtotal .*₹70,000/);
+  assert.match(standard.result, /Estimated total .*₹5,830,000/);
+
+  const age57 = runAtAge(57);
+  assert.match(age57.result, /Multiplier \(Sarla Verma, age 57\): ×9/);
+  const age62 = runAtAge(62);
+  assert.match(age62.result, /Multiplier \(Sarla Verma, age 62\): ×7/);
+  const child = runAtAge(14);
+  assert.match(child.error, /age from 15 to 120/i);
+});
+
+test('shared site shell does not append a generic financial/tax/investment advice disclaimer', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  assert.doesNotMatch(shell, /fc-calculator-disclaimer/);
+  assert.doesNotMatch(shell, /Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice/);
+});
