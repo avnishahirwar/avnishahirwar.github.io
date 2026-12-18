@@ -111,7 +111,7 @@
 <h2>How this estimate works</h2>
 <p><strong>Death claim:</strong> estimated annual income is adjusted for the selected future-prospects percentage, reduced by the selected personal-expense deduction, and multiplied by the age-based multiplier. User-entered conventional heads are added separately.</p>
 <p><strong>Permanent injury:</strong> estimated annual income is adjusted for future prospects, multiplied by the entered functional loss of earning capacity and the age-based multiplier. The user-entered medical and other heads are then added.</p>
-<p class="muted">The multiplier is selected by the age of the deceased or injured person, not the age of dependants. Future-prospects percentages are only starting assumptions and must be checked against the employment facts and applicable judgments. The injury approach also requires a fact-specific assessment of functional loss of earning capacity, which may differ from a medical disability percentage.</p>
+<p class="muted">The multiplier is selected by the age of the deceased or injured person, not the age of dependants. This estimator uses the Sarla Verma table as a starting point: the terminal multiplier is 5 for ages above 65, including ages above 70; the exact application must be checked against the facts and local precedent. Future-prospects percentages are only starting assumptions, and the current Pranay Sethi framework generally does not add future prospects for ages above 60. The injury approach requires a fact-specific assessment of functional loss of earning capacity, which may differ from a medical disability percentage.</p>
 </section>
 
 <section class="mact-panel mact-note">
@@ -127,6 +127,7 @@
 <li><a href="https://api.sci.gov.in/supremecourt/2013/38980/38980_2013_Judgement_31-Oct-2017.pdf" target="_blank" rel="noopener">Supreme Court — National Insurance Co. Ltd. v. Pranay Sethi (2017)</a></li>
 <li><a href="https://api.sci.gov.in/supremecourt/2025/60804/60804_2025_3_1505_71868_Judgement_23-Jun-2026.pdf" target="_blank" rel="noopener">Supreme Court — M. Paramesh v. VRL Logistics Ltd. (2026 INSC 655): functional disability and injury compensation</a></li>
 <li><a href="https://api.sci.gov.in/supremecourt/2026/25252/25252_2026_14_1501_75374_Judgement_15-Oct-2026.pdf" target="_blank" rel="noopener">Supreme Court — Sunil Kumar v. IFFCO Tokio General Insurance Co. Ltd. (2026 INSC 1145): functional disability, future prospects and multiplier</a></li>
+<li><a href="https://delhihighcourt.nic.in/app/showFileJudgment/59712102026MACA2242024_175653.pdf#page=27" target="_blank" rel="noopener">Delhi High Court — Ganga Devi v. Rajesh Kumar (2026:DHC:9013): age above 70 and terminal multiplier 5 (illustrative, not an MP-specific ruling)</a></li>
 </ul>
 </section>
 </main>
@@ -135,7 +136,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var multipliers=[{max:20,value:18},{max:25,value:18},{max:30,value:17},{max:35,value:16},{max:40,value:15},{max:45,value:14},{max:50,value:13},{max:55,value:11},{max:60,value:9},{max:65,value:7},{max:70,value:5}];
+var multipliers=[{max:20,value:18},{max:25,value:18},{max:30,value:17},{max:35,value:16},{max:40,value:15},{max:45,value:14},{max:50,value:13},{max:55,value:11},{max:60,value:9},{max:65,value:7},{max:120,value:5}];
 function ageAt(dob,accident){
  if(!dob||!accident)return null;
  var b=new Date(dob+'T00:00:00'),a=new Date(accident+'T00:00:00');
@@ -144,7 +145,7 @@ function ageAt(dob,accident){
  if(a.getMonth()<b.getMonth()||(a.getMonth()===b.getMonth()&&a.getDate()<b.getDate()))age--;
  return age;
 }
-function multiplier(age){if(age<15||age>70)return null;var row=multipliers.find(function(x){return age<=x.max;});return row?row.value:null;}
+function multiplier(age){if(age<15||age>120)return null;var row=multipliers.find(function(x){return age<=x.max;});return row?row.value:null;}
 function futureRate(age,employment){
  if(age<40)return employment==='permanent'?0.5:0.4;
  if(age<=50)return employment==='permanent'?0.3:0.25;
