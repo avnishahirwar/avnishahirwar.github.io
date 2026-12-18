@@ -79,6 +79,8 @@ test('MACT calculator uses older-age multiplier bands and rejects unsupported ch
 test('shared site shell does not inject the generic calculator financial/tax/investment advice disclaimer', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.doesNotMatch(shell, /fc-calculator-disclaimer/);
+  assert.match(shell, /Context-aware calculator notice: shared by calculator pages/);
+  assert.match(shell, /data-fc-disclaimer-category/);
   assert.doesNotMatch(shell, /Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice/);
 });
 
