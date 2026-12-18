@@ -9,8 +9,18 @@ const path = require('node:path');
 const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedFiles, sync} = require('../scripts/sync-calculator-counts.cjs');
 const root = path.join(__dirname, '..');
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
-const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+const qualityReviewCandidates = [...new Set(require('../config/site-directory-category-assignments.json').categories
+  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls))];
+// A route remains a quality-review supplement only while its current page source
+// still carries noindex. Routes that have become indexable belong to the canonical
+// sitemap catalogue and must not be double-counted as review-only tools.
+const qualityReviewRoutes = new Set(qualityReviewCandidates.filter(url => {
+  const pagePath = path.join(root, url.slice(1));
+  if (!fs.existsSync(pagePath)) return false;
+  const html = fs.readFileSync(pagePath, 'utf8');
+  return /<meta\\b[^>]*\\bname=["'](?:robots|googlebot)["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(html) ||
+    /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["'](?:robots|googlebot)["']/i.test(html);
+}));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
