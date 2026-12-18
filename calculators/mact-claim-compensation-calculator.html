@@ -176,6 +176,7 @@ function deductionRate(){
  if(choice!=='auto')return Number(choice);
  if($('dMarital').value==='unmarried')return 0.5;
  var deps=num('dDependents');
+ if(deps===1)return 0.5;
  if(deps>=2&&deps<=3)return 1/3;
  if(deps>=4&&deps<=6)return 0.25;
  if(deps>=7)return 0.2;
@@ -209,7 +210,7 @@ $('claimForm').addEventListener('submit',function(e){
   var dependents=Number($('dDependents').value);
   if(!Number.isInteger(dependents)||dependents<0||dependents>30){showError('Enter a whole-number dependant count from 0 to 30.');return;}
   if(income<=0){showError('Enter a monthly established income greater than zero.');return;}
-  if(deduction===null){showError('For a married deceased with fewer than two dependants, the automatic personal-expense bracket is not applied. Select a deduction manually after reviewing the facts and legal guidance.');return;}
+  if(deduction===null){showError('Automatic deduction is unavailable when no dependant is entered. For one dependant, the estimator suggests 50% as a cautious starting point reported in case law; review the evidence and applicable precedent with an advocate.');return;}
   var annual=income*12,withFuture=annual*(1+future),dependency=withFuture*(1-deduction),loss=dependency*m;
   var estate=num('dEstate'),consortium=num('dConsortium'),funeral=num('dFuneral'),total=loss+estate+consortium+funeral;
   showResult(total,'Death claim · Age '+age+' · Multiplier '+m+' · Future prospects '+(future*100).toFixed(0)+'% · Personal deduction '+(deduction*100).toFixed(2)+'%',[
