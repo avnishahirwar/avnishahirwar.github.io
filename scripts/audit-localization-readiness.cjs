@@ -84,6 +84,10 @@ function isIndexable(html) {
   return true;
 }
 
+function isHeldForTranslation(html) {
+  return /data-fc-hold\s*=\s*["']untranslated-locale["']/i.test(String(html || ''));
+}
+
 function sourcePathFor(localePath, locale) {
   return localePath.slice(locale.length + 1);
 }
@@ -142,8 +146,15 @@ function auditLocalizationReadiness(root, options) {
 
   for (const locale of locales) {
     const localeFiles = walkHtml(root, locale.code);
-    const publicFiles = localeFiles.filter(file => isIndexable(fs.readFileSync(path.join(root, file), 'utf8')));
-    const fileSet = new Set(publicFiles);
+    const publicFiles = [];
+    const heldFiles = [];
+    for (const file of localeFiles) {
+      const html = fs.readFileSync(path.join(root, file), 'utf8');
+      if (isIndexable(html)) publicFiles.push(file);
+      else if (isHeldForTranslation(html)) heldFiles.push(file);
+    }
+    const reviewableFiles = [...new Set([...publicFiles, ...heldFiles])].sort();
+    const fileSet = new Set(reviewableFiles);
     const missingSourcePaths = [];
     for (const sourcePath of englishPaths) {
       const localeTarget = locale.code + '/' + sourcePath;
@@ -156,10 +167,14 @@ function auditLocalizationReadiness(root, options) {
     let missingCanonical = 0;
     let metadataFallbacks = 0;
     let unapprovedPages = 0;
+    let unapprovedPublicPages = 0;
+    let unapprovedHeldPages = 0;
 
-    for (const file of publicFiles) {
+    for (const file of reviewableFiles) {
       const absolute = path.join(root, file);
       const html = fs.readFileSync(absolute, 'utf8');
+      const indexable = isIndexable(html);
+      const heldForTranslation = !indexable && isHeldForTranslation(html);
       const sourcePath = sourcePathFor(file, locale.code);
       const sourceFile = path.join(root, sourcePath);
       const title = (html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
@@ -193,11 +208,16 @@ function auditLocalizationReadiness(root, options) {
       }
       if (reasons.length) metadataFallbacks++;
       const approval = validateApproval(approvals.get(locale.code + '/' + sourcePath), sourceFile, requiredChecks, absolute);
-      if (!approval.approved) unapprovedPages++;
+      if (!approval.approved) {
+        unapprovedPages++;
+        if (indexable) unapprovedPublicPages++;
+        if (heldForTranslation) unapprovedHeldPages++;
+      }
       pageResults.push({
         path: file,
         sourcePath,
-        indexable: true,
+        indexable,
+        heldForTranslation,
         approved: approval.approved,
         approvalReason: approval.reason,
         issues: [...reasons, ...(lang !== locale.code ? ['html-lang-mismatch'] : []),
@@ -207,17 +227,19 @@ function auditLocalizationReadiness(root, options) {
     }
 
     const homepage = locale.code + '/index.html';
-    const homepageReviewed = publicFiles.includes(homepage) &&
+    const homepageReviewed = reviewableFiles.includes(homepage) &&
       pageResults.some(page => page.path === homepage && page.approved && page.issues.length === 0);
     const hasCompleteRoutes = missingSourcePaths.length === 0;
-    const allPublicPagesApproved = publicFiles.length > 0 && unapprovedPages === 0;
-    const ready = homepageReviewed && hasCompleteRoutes && allPublicPagesApproved &&
+    const allReviewablePagesApproved = reviewableFiles.length > 0 && unapprovedPages === 0;
+    const ready = homepageReviewed && hasCompleteRoutes && allReviewablePagesApproved &&
       missingLang === 0 && directionErrors === 0 && missingCanonical === 0 && metadataFallbacks === 0;
 
     localeResults[locale.code] = {
       name: locale.name,
       nativeName: locale.nativeName,
       publicPageCount: publicFiles.length,
+      heldPageCount: heldFiles.length,
+      reviewablePageCount: reviewableFiles.length,
       noindexDraftCount: localeFiles.length - publicFiles.length,
       englishPublicPageCount: englishIndexable.length,
       routeCoveragePercent: englishIndexable.length
@@ -228,7 +250,9 @@ function auditLocalizationReadiness(root, options) {
       directionErrorCount: directionErrors,
       missingCanonicalCount: missingCanonical,
       suspiciousMetadataPageCount: metadataFallbacks,
-      unapprovedPublicPageCount: unapprovedPages,
+      unapprovedPublicPageCount: unapprovedPublicPages,
+      unapprovedHeldPageCount: unapprovedHeldPages,
+      unapprovedReviewablePageCount: unapprovedPages,
       homepageReviewed,
       status: ready ? 'ready-for-release-review' : 'blocked',
       missingSourcePaths,
@@ -251,7 +275,7 @@ function auditLocalizationReadiness(root, options) {
 function renderMarkdown(report) {
   const rows = Object.entries(report.locales).map(([code, item]) =>
     '| ' + code + ' | ' + item.nativeName + ' | ' + item.publicPageCount +
-    ' | ' + item.routeCoveragePercent + '% | ' + item.unapprovedPublicPageCount +
+    ' | ' + item.heldPageCount + ' | ' + item.routeCoveragePercent + '% | ' + item.unapprovedReviewablePageCount +
     ' | ' + item.suspiciousMetadataPageCount + ' | ' + item.status + ' |'
   );
   return [
@@ -265,8 +289,8 @@ function renderMarkdown(report) {
       ' locales ready for release review; ' + report.blockedLocaleCount +
       ' blocked. English public indexable pages: ' + report.englishPublicPageCount + '.',
     '',
-    '| Code | Language | Public pages | Route coverage | Unapproved pages | Suspected English fallback | Status |',
-    '|---|---|---:|---:|---:|---:|---|',
+    '| Code | Language | Public pages | Held drafts | Route coverage | Unapproved review pages | Suspected English fallback | Status |',
+    '|---|---|---:|---:|---:|---:|---:|---|',
     ...rows,
     '',
     '## Release rule',
