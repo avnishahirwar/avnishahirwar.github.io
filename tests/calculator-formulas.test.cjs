@@ -1523,7 +1523,7 @@ function makeMactDom(values = {}) {
     return elements.get(id);
   };
   const deathIds = ['dName','dFather','dPlace','dAccident','dDob','dAge','dMarital','dDependents','dIncome','dEmployment','dDeduction','dFuture','dEstate','dConsortium','dFuneral'];
-  const injuryIds = ['iName','iFather','iPlace','iAccident','iDob','iAge','iIncome','iEmployment','iInjuryType','iMedicalDisability','iFuture','iDisability','iMedical','iPain','iDiet','iTravel','iAttendant','iLossIncome','iFutureMedical','iProsthesis','iAmenities','iRehab','iOther'];
+  const injuryIds = ['iName','iFather','iPlace','iAccident','iDob','iAge','iIncome','iEmployment','iDependents','iInjuryType','iMedicalDisability','iFuture','iDisability','iMedical','iPain','iDiet','iTravel','iAttendant','iLossIncome','iFutureMedical','iProsthesis','iAmenities','iRehab','iOther'];
   get('deathFields').fields = deathIds.map(get);
   get('injuryFields').fields = injuryIds.map(get);
   const document = { getElementById: get, createElement: tag => new Node(tag) };
