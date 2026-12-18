@@ -358,3 +358,6 @@ html[lang="ro"] .fc-language-control select{background-image:url(/assets/flags/f
 html[lang="sd"] .fc-language-control select{background-image:url(/assets/flags/flag-pk.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
 html[lang="uk"] .fc-language-control select{background-image:url(/assets/flags/flag-ua.png);background-repeat:no-repeat;background-position:9px center;background-size:20px 14px;padding-left:34px}
 article.card h2{font-family:Inter,system-ui,-apple-system,"Segoe UI","Myanmar Text","Noto Sans Myanmar",Padauk,"Nirmala UI","Noto Sans Kannada","Noto Sans Oriya","Noto Sans Ethiopic","Noto Sans Bengali",sans-serif}
+
+/* Permanent contrast guard for components that intentionally use a dark background. Keep this opt-in so light cards remain dark-on-light. */
+.fc-dark-surface{color:#fff!important}.fc-dark-surface :where(h1,h2,h3,h4,h5,h6,p,li,small,strong,span){color:inherit!important}.fc-dark-surface :where(a){color:#dbeeff!important}.fc-dark-surface :where(a:hover,a:focus-visible){color:#fff!important}.fc-dark-surface :where(.eyebrow){color:#f0d99b!important}
