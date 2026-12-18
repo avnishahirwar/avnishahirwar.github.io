@@ -8,7 +8,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('public marketplace listing page has unique SEO metadata and canonical URL', () => {
   const html = read('marketplace/index.html');
-  assert.match(html, /<title>Friendly Calculator — Free Calculators for Everyday Decisions<\/title>/);
+  assert.match(html, /<title>Friendly Calculator — One Calm Place for Everyday Calculations<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]{80,}"/);
   assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/marketplace\/">/);
   assert.match(html, /property="og:image" content="https:\/\/friendlycalculator\.in\/assets\/og-friendly-calculator\.png"/);

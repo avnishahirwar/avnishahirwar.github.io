@@ -3,117 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Friendly Calculator — Free Calculators for Everyday Decisions</title>
-  <meta name="description" content="Friendly Calculator is a free, browser-based calculator catalogue for EMI, SIP, GST, tax, salary, health, business and everyday calculations.">
+  <title>Friendly Calculator — One Calm Place for Everyday Calculations</title>
+  <meta name="description" content="Friendly Calculator brings finance, tax, business, health, science and everyday calculators into one clear, free browser experience.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://friendlycalculator.in/marketplace/">
   <link rel="icon" href="/assets/friendly-calculator-logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Friendly Calculator">
-  <meta property="og:title" content="Friendly Calculator — Free Calculators for Everyday Decisions">
-  <meta property="og:description" content="A free, browser-based calculator catalogue for finance, tax, business, health and everyday decisions.">
+  <meta property="og:title" content="Friendly Calculator — One Calm Place for Everyday Calculations">
+  <meta property="og:description" content="Find practical calculators, understand the method and move from a question to a useful estimate without the clutter.">
   <meta property="og:url" content="https://friendlycalculator.in/marketplace/">
   <meta property="og:image" content="https://friendlycalculator.in/assets/og-friendly-calculator.png">
   <meta property="og:image:alt" content="Friendly Calculator — practical online calculators and tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Friendly Calculator — Free Calculators for Everyday Decisions">
-  <meta name="twitter:description" content="Free browser-based calculators with clear inputs, formulas and limitations.">
+  <meta name="twitter:title" content="Friendly Calculator — One Calm Place for Everyday Calculations">
+  <meta name="twitter:description" content="A clear, free browser experience for finance, tax, business, health and everyday calculations.">
   <meta name="twitter:image" content="https://friendlycalculator.in/assets/og-friendly-calculator.png">
   <link rel="stylesheet" href="/assets/site-shell.css">
   <style>
-    :root{--listing-navy:#101c2c;--listing-ink:#172638;--listing-muted:#53677a;--listing-gold:#d8bd82;--listing-paper:#f5f7f9;--listing-line:#dce4eb}
-    body{margin:0;background:var(--listing-paper);color:var(--listing-ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-    .listing-wrap{width:min(1120px,92%);margin:auto}
-    .listing-hero{background:linear-gradient(135deg,#101c2c,#29435d);color:#fff;padding:58px 0 46px}
-    .listing-hero h1,.listing-hero h2,.listing-hero h3{color:#fff!important;max-width:780px;line-height:1.1;letter-spacing:-.025em}
-    .listing-hero h1{font-size:clamp(2.25rem,6vw,4.5rem);margin:.2em 0 .3em}
-    .listing-hero p{max-width:760px;color:#e5edf5;font-size:1.1rem}
-    .listing-kicker{color:#f0d99b;font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-    .listing-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-    .listing-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;font-weight:800;text-decoration:none}
-    .listing-button.primary{background:#d8bd82;color:#101c2c}.listing-button.secondary{border:1px solid #b9ccdf;color:#fff}
-    .listing-main{padding:34px 0 64px}.listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 34px}
-    .listing-card{background:#fff;border:1px solid var(--listing-line);border-radius:14px;padding:20px}.listing-card h2,.listing-card h3{margin-top:0;color:var(--listing-ink)}
-    .listing-card p,.listing-card li{color:var(--listing-muted)}.listing-card a{color:#244f78;font-weight:700}
-    .listing-section{margin:34px 0}.listing-section h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--listing-ink)}
-    .listing-proof{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.listing-proof img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--listing-line)}
-    .listing-note{border-left:4px solid var(--listing-gold);background:#fffaf0;padding:14px 16px;color:#4a3b1d;border-radius:6px}
-    .listing-footer{border-top:1px solid var(--listing-line);padding:22px 0 40px;color:var(--listing-muted)}.listing-footer a{color:#244f78}
-    @media(max-width:760px){.listing-grid,.listing-proof{grid-template-columns:1fr}.listing-hero{padding:42px 0 34px}.listing-main{padding-top:24px}}
+    :root{--ink:#172638;--navy:#091827;--navy2:#173653;--gold:#f0c96b;--cream:#fff8e9;--paper:#f4f7fa;--muted:#5b6d7e;--line:#dce5ed;--blue:#9dd5ff}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1160px,92%);margin:auto}
+    .topbar{background:#061321;color:#d9e6f0;border-bottom:1px solid #2a4259}.topbar-inner{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.04em}.brand img{width:38px;height:38px}.brand b{color:var(--gold)}.top-links{display:flex;gap:18px;flex-wrap:wrap}.top-links a{color:#d9e6f0;text-decoration:none;font-size:.88rem;font-weight:700}.top-links a:hover{color:var(--gold);text-decoration:underline}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 18%,#2a5275 0,#173653 28%,#091827 68%);color:#fff;padding:72px 0 66px}.hero:after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-260px;border:1px solid #8dcdf533;border-radius:50%;box-shadow:0 0 0 30px #8dcdf510,0 0 0 60px #8dcdf508}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:52px;align-items:center}.kicker{color:var(--gold);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.hero h1{max-width:720px;margin:.25em 0 .3em;color:#fff!important;font-size:clamp(2.7rem,6vw,5.6rem);line-height:.98;letter-spacing:-.055em}.hero p{max-width:650px;color:#dce9f4;font-size:1.12rem}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:9px;font-weight:850;text-decoration:none}.button.primary{background:var(--gold);color:#142536}.button.secondary{border:1px solid #8fb2cb;color:#fff}.button:hover{transform:translateY(-1px)}
+    .hero-visual{position:relative;min-height:340px;display:grid;place-items:center}.hero-visual img{position:relative;z-index:2;width:88%;max-width:490px;height:auto;filter:drop-shadow(0 24px 30px #02091366)}.visual-card{position:absolute;z-index:3;left:0;bottom:16px;display:grid;gap:3px;padding:13px 16px;border:1px solid #dbeeff66;border-radius:12px;background:#102b46e8;box-shadow:0 14px 28px #02091340;color:#fff}.visual-card strong{font-size:1.1rem}.visual-card span{color:#c1d9eb;font-size:.82rem}
+    .section{padding:62px 0}.section h2{margin:0 0 10px;color:var(--ink);font-size:clamp(1.8rem,3.5vw,2.7rem);letter-spacing:-.035em}.section-lead{max-width:700px;margin:0;color:var(--muted);font-size:1.05rem}.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.proof{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 10px 30px #1736530b}.proof-number{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:#fff3cd;color:#795c19;font-weight:900}.proof h3{margin:15px 0 6px;color:var(--ink);font-size:1.18rem}.proof p{margin:0;color:var(--muted)}
+    .showcase{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}.showcase-art{padding:15px;background:linear-gradient(145deg,#eaf4fb,#fff);border:1px solid var(--line);border-radius:18px}.showcase-art img{display:block;width:100%;height:auto;border-radius:10px}.check-list{display:grid;gap:12px;margin:23px 0 0;padding:0;list-style:none}.check-list li{position:relative;padding-left:30px;color:var(--muted)}.check-list li:before{content:"✓";position:absolute;left:0;top:0;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#e6f4e9;color:#26733d;font-weight:900}
+    .use-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:27px}.use-card{min-height:142px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}.use-card h3{margin:0 0 7px;color:var(--ink);font-size:1.05rem}.use-card p{margin:0;color:var(--muted);font-size:.92rem}.use-card a{color:#24557d;font-weight:800}
+    .launch{padding:58px 0;background:var(--cream);border-top:1px solid #ead9a9;border-bottom:1px solid #ead9a9}.launch-box{display:flex;align-items:center;justify-content:space-between;gap:25px}.launch h2{margin:0 0 7px;color:var(--ink);font-size:clamp(1.7rem,3vw,2.5rem)}.launch p{margin:0;color:#5d5136;max-width:650px}.trust{margin-top:17px;font-size:.88rem}.trust a{color:#5a481c}.footer{padding:25px 0 42px;color:var(--muted);font-size:.9rem}.footer a{color:#24557d;font-weight:700}
+    @media(max-width:850px){.hero-grid,.showcase-grid{grid-template-columns:1fr;gap:30px}.hero{padding:53px 0 45px}.hero-visual{min-height:270px}.hero-visual img{width:min(90%,440px)}.proof-grid{grid-template-columns:1fr}.use-grid{grid-template-columns:repeat(2,1fr)}.launch-box{display:grid}}
+    @media(max-width:520px){.topbar-inner{align-items:flex-start;padding:11px 0;display:grid;gap:8px}.top-links{gap:10px}.hero h1{font-size:clamp(2.6rem,14vw,4rem)}.section{padding:43px 0}.use-grid{grid-template-columns:1fr}.visual-card{left:0;bottom:0}.showcase-art{padding:9px}}
+    @media(prefers-reduced-motion:no-preference){.button,.proof,.use-card{transition:transform .18s ease,box-shadow .18s ease}.proof:hover,.use-card:hover{transform:translateY(-3px);box-shadow:0 13px 30px #17365316}}
   </style>
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"SoftwareApplication",
-    "name":"Friendly Calculator",
-    "url":"https://friendlycalculator.in/",
-    "applicationCategory":"EducationalApplication",
-    "operatingSystem":"Any",
-    "browserRequirements":"Requires a modern web browser and internet access",
-    "isAccessibleForFree":true,
-    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-    "description":"A free, browser-based catalogue of practical calculators for finance, tax, business, health and everyday decisions.",
-    "image":"https://friendlycalculator.in/assets/og-friendly-calculator.png",
-    "publisher":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}
-  }
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Friendly Calculator","url":"https://friendlycalculator.in/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser and internet access","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free browser-based catalogue of practical calculators for finance, tax, business, health, science and everyday decisions.","image":"https://friendlycalculator.in/assets/og-friendly-calculator.png","publisher":{"@type":"Organization","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}}
   </script>
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
 </head>
 <body>
-  <header class="fc-global-header">
-    <div class="fc-global-nav listing-wrap">
-      <a class="fc-global-brand" href="/" aria-label="Friendly Calculator home"><img class="fc-brand-mark" src="/assets/friendly-calculator-logo.svg" width="34" height="34" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a>
-      <nav class="fc-global-links" aria-label="Main navigation">
-        <a href="/calculator/finance-calculators.html">Finance</a>
-        <a href="/calculator/tax.html">Tax</a>
-        <a href="/calculator/site-directory.html">All calculators</a>
-        <a href="/integrations/">Integrations</a>
-      </nav>
-    </div>
-  </header>
+  <header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/" aria-label="Friendly Calculator home"><img src="/assets/friendly-calculator-logo.svg" width="38" height="38" alt="Friendly Calculator logo"><span>FRIENDLY <b>CALCULATOR</b></span></a><nav class="top-links" aria-label="Product links"><a href="/calculator/site-directory.html">Directory</a><a href="/integrations/">Integrations</a><a href="/calculator/api.html">API</a></nav></div></header>
   <main>
-    <section class="listing-hero">
-      <div class="listing-wrap">
-        <div class="listing-kicker">Friendly Calculator · Product listing</div>
-        <h1>Clear calculations for real-life decisions.</h1>
-        <p>Friendly Calculator is a free, browser-based catalogue of practical calculators for EMI, SIP, GST, tax, salary, business, health, conversions and everyday planning.</p>
-        <div class="listing-actions">
-          <a class="listing-button primary" href="/calculator/site-directory.html">Explore all calculators</a>
-          <a class="listing-button secondary" href="/integrations/">See integrations</a>
-        </div>
-      </div>
-    </section>
-    <div class="listing-main">
-      <div class="listing-wrap">
-        <nav aria-label="Breadcrumb"><a href="/">Home</a> / Product listing</nav>
-        <section class="listing-section" aria-labelledby="why-heading">
-          <h2 id="why-heading">A practical toolkit for everyday work</h2>
-          <div class="listing-grid">
-            <article class="listing-card"><h3>Find the right tool quickly</h3><p>Browse by topic or search the catalogue for finance, tax, business, health, science and everyday calculators.</p></article>
-            <article class="listing-card"><h3>Understand the result</h3><p>Calculator pages explain inputs, formulas, assumptions and limitations where they matter.</p></article>
-            <article class="listing-card"><h3>Use it across devices</h3><p>The responsive browser experience works on phones, tablets and desktops without an installation or account.</p></article>
-          </div>
-        </section>
-        <section class="listing-section listing-proof" aria-labelledby="workflow-heading">
-          <div><h2 id="workflow-heading">Built for transparent workflows</h2><p>Start with a calculator, enter your own values and review the result alongside its method and context. For regulated or high-stakes decisions, use the output as an estimate and confirm the final decision with the relevant professional or official source.</p><p class="listing-note"><strong>Free access:</strong> Friendly Calculator does not promise financial, medical, legal or tax advice. Each tool should be read with its stated assumptions and limitations.</p></div>
-          <figure><img src="/assets/friendly-calculator-brand-illustration.svg" width="1200" height="630" loading="lazy" decoding="async" alt="Friendly Calculator illustration for finance, tax, business and everyday tools"><figcaption>One catalogue for practical calculation workflows.</figcaption></figure>
-        </section>
-        <section class="listing-section" aria-labelledby="audience-heading">
-          <h2 id="audience-heading">Useful for</h2>
-          <div class="listing-grid">
-            <article class="listing-card"><h3>Individuals and families</h3><p>Plan loans, savings, taxes, budgets, dates, health context and household decisions.</p></article>
-            <article class="listing-card"><h3>Students and learners</h3><p>Work through mathematics, science, unit conversion and finance examples with readable explanations.</p></article>
-            <article class="listing-card"><h3>Builders and teams</h3><p>Discover the <a href="/calculator/api.html">API and embed documentation</a>, browser extension and supported integrations.</p></article>
-          </div>
-        </section>
-        <section class="listing-section" aria-labelledby="trust-heading">
-          <h2 id="trust-heading">Open, accessible and privacy-aware</h2>
-          <p>Friendly Calculator is designed for worldwide browser access, clear language separation and responsive use. Read the <a href="/privacy-policy.html">privacy policy</a>, <a href="/calculator/disclaimer.html">disclaimer</a> and <a href="/calculator/contact.html">support contact</a> before using or sharing a tool.</p>
-          <p>For distribution partners and directory editors, start with the <a href="/integrations/">integration directory</a> or <a href="/extension/">browser extension listing</a>.</p>
-        </section>
-      </div>
-    </div>
+    <section class="hero"><div class="wrap hero-grid"><div><div class="kicker">Friendly Calculator · Product showcase</div><h1>One calm place for everyday calculations.</h1><p>Find the right calculator, understand what the result means and get back to the decision in front of you—without the clutter.</p><div class="hero-actions"><a class="button primary" href="/calculator/site-directory.html">Explore the calculator directory</a><a class="button secondary" href="/">Open Friendly Calculator</a></div></div><div class="hero-visual"><img src="/assets/friendly-calculator-brand-illustration.svg" width="1200" height="630" loading="eager" decoding="async" alt="Friendly Calculator illustration showing practical finance, tax, business and everyday tools"><div class="visual-card"><strong>Free to explore</strong><span>Browser-based · responsive · transparent</span></div></div></div></section>
+    <section class="section"><div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / Product showcase</nav><h2>Useful is better than noisy.</h2><p class="section-lead">Friendly Calculator brings common calculation workflows into a consistent, searchable experience—so the tool is easier to find and the assumptions are easier to review.</p><div class="proof-grid"><article class="proof"><span class="proof-number">01</span><h3>Start with a real question</h3><p>Search for EMI, SIP, GST, salary, tax, health, conversion and everyday tools by name or topic.</p></article><article class="proof"><span class="proof-number">02</span><h3>See the method</h3><p>Review inputs, formulas, assumptions and limitations instead of treating a number as a black box.</p></article><article class="proof"><span class="proof-number">03</span><h3>Choose your next step</h3><p>Share a tool, explore related calculators or connect through the documented extension and API resources.</p></article></div></div></section>
+    <section class="showcase"><div class="wrap section showcase-grid"><div class="showcase-art"><img src="/assets/friendly-calculator-integration-visual.svg" width="1200" height="500" loading="lazy" decoding="async" alt="Friendly Calculator integration network connecting browser tools, API, MCP and RSS"></div><div><h2>A calculator hub that fits your workflow.</h2><p class="section-lead">Use the public website for quick decisions, then go deeper with the integration directory when you are building tools or sharing calculators with a team.</p><ul class="check-list"><li>Responsive browser experience for phones, tablets and desktops.</li><li>Clear links to formulas, context and limitations where applicable.</li><li>Developer paths for API, embeds, browser extension and MCP resources.</li></ul><div class="hero-actions"><a class="button primary" style="background:#173653;color:#fff" href="/integrations/">View the integrations</a><a class="button secondary" style="border-color:#52718c;color:#173653" href="/extension/">Explore the extension</a></div></div></div></section>
+    <section class="section"><div class="wrap"><h2>Made for the moments that need a number.</h2><p class="section-lead">A broad toolkit, with focused entry points for the way people actually plan, learn and work.</p><div class="use-grid"><article class="use-card"><h3>Money &amp; planning</h3><p>Loans, savings, SIP, retirement and household estimates. <a href="/calculator/finance-calculators.html">Open finance</a></p></article><article class="use-card"><h3>Tax &amp; salary</h3><p>Tax, GST, salary and payroll context for planning conversations. <a href="/calculator/tax.html">Open tax</a></p></article><article class="use-card"><h3>Business &amp; work</h3><p>Margins, break-even, operations and practical business calculations. <a href="/calculator/business-calculators.html">Open business</a></p></article><article class="use-card"><h3>Learning &amp; life</h3><p>Health context, dates, units, science and everyday questions. <a href="/calculator/everyday-calculators.html">Browse everyday</a></p></article></div></div></section>
+    <section class="launch"><div class="wrap launch-box"><div><h2>Ready to make the next calculation clearer?</h2><p>Start with the directory, keep the method visible and use the result as an informed estimate—not a substitute for professional or official advice.</p><p class="trust"><a href="/privacy-policy.html">Privacy</a> · <a href="/calculator/disclaimer.html">Disclaimer</a> · <a href="/calculator/contact.html">Support</a></p></div><a class="button primary" href="/calculator/site-directory.html">Find a calculator</a></div></section>
   </main>
-  <footer class="listing-footer"><div class="listing-wrap">Friendly Calculator · Free browser-based calculators · <a href="/">Return to the homepage</a></div></footer>
+  <footer class="footer"><div class="wrap">Friendly Calculator · Free browser-based calculators · <a href="/">Return to homepage</a></div></footer>
 </body>
 </html>
