@@ -105,4 +105,7 @@ test('MACT generator keeps the runtime wrapper and multiplier assumptions synchr
   assert.ok(generator.includes('String((function(v){{{JS}}})(v))'));
   assert.ok(generator.includes('if(age<=60) return 9;'));
   assert.ok(generator.includes('if(age<=65) return 7;'));
+  assert.ok(generator.includes('function deduction(dep){'));
+  assert.ok(generator.includes('if(dep<=1) return 1/2;'));
+  assert.ok(!generator.includes('married?1/3:1/2'));
 });
