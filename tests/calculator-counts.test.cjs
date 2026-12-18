@@ -31,7 +31,7 @@ function directoryCategoryLinks(html) {
   const cards = sections.flatMap(section => [...section[2].matchAll(/<a class="card"[^>]*href="(\/calculators\/[^"]+)"[^>]*>/g)]);
   const links = cards.filter(match => !match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
   const reviewLinks = cards.filter(match => match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
-  const allCards = [...html.matchAll(/<a class="card"[^>]*href="(\\/calculators\\/[^"]+)"[^>]*>/g)];
+  const allCards = [...html.matchAll(/<a class="card"[^>]*href="(\/calculators\/[^"]+)"[^>]*>/g)];
   const allLinks = allCards.filter(match => !match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
   const allReviewLinks = allCards.filter(match => match[0].includes('data-indexing-status="quality-review"')).map(match => match[1]);
   return {sections, links, reviewLinks, allLinks, allReviewLinks};
