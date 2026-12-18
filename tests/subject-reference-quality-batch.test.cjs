@@ -86,7 +86,7 @@ test('quadratic solver handles distinct, repeated and complex roots while retain
  assert.equal(complex.root1,'-1 + 2i');
  assert.equal(complex.root2,'-1 - 2i');
  assert.throws(()=>solve({a:0,b:2,c:1}),/a must not be zero/i);
- assert.ok(app.html.includes('name="robots" content="noindex,follow" data-quality-pass="thin"'));
+ assert.match(app.html,/name="robots" content="index,follow,max-image-preview:large"/,'Reviewed quadratic solver is indexable after its quality review.');
  assert.ok(app.html.includes('OpenStax College Algebra 2e'));
 });
 
