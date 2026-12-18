@@ -36,8 +36,8 @@ test('deployment injects Prime theme on every staged HTML page before contrast f
       const output = fs.readFileSync(path.join(tempRoot, relative), 'utf8');
       const prime = 'href="/assets/prime-theme.css?v=20261218-prime-v1"';
       const contrast = 'href="/assets/contrast-fixes.css?v=20261218-contrast"';
-      assert.equal((output.match(new RegExp(prime, 'g')) || []).length, 1);
-      assert.equal((output.match(new RegExp(contrast, 'g')) || []).length, 1);
+      assert.equal(output.split(prime).length - 1, 1);
+      assert.equal(output.split(contrast).length - 1, 1);
       assert.ok(output.indexOf(prime) < output.indexOf(contrast));
     }
 
