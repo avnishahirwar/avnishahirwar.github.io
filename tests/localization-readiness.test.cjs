@@ -71,7 +71,8 @@ test('a language directory and route coverage do not count as human-reviewed lau
     assert.equal(report.readyLocaleCount, 0);
     assert.equal(report.locales.fr.routeCoveragePercent, 100);
     assert.equal(report.locales.fr.status, 'blocked');
-    assert.equal(report.locales.fr.unapprovedPublicPageCount, 2);\n    assert.equal(report.locales.fr.unapprovedReviewablePageCount, 2);
+    assert.equal(report.locales.fr.unapprovedPublicPageCount, 2);
+    assert.equal(report.locales.fr.unapprovedReviewablePageCount, 2);
     assert.equal(report.locales.fr.homepageReviewed, false);
   } finally {
     fs.rmSync(f.root, { recursive: true, force: true });
@@ -123,7 +124,8 @@ test('a noindex draft is not counted as a public translated page', () => {
       manifest: { requiredChecks, approvals: [] }
     });
     assert.equal(report.locales.fr.publicPageCount, 0);
-    assert.equal(report.locales.fr.noindexDraftCount, 1);\n    assert.equal(report.locales.fr.heldPageCount, 0);
+    assert.equal(report.locales.fr.noindexDraftCount, 1);
+    assert.equal(report.locales.fr.heldPageCount, 0);
     assert.equal(report.locales.fr.status, 'blocked');
     assert.equal(isIndexable('<meta name="robots" content="noindex,follow">'), false);
     assert.equal(isIndexable('<!-- <meta name="robots" content="noindex"> --><meta name="description" content="Public page">'), true);
