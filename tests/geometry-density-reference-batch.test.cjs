@@ -20,7 +20,7 @@ test('circle area page distinguishes radius, diameter, area and circumference', 
   for (const text of ['A = πr²', '28.2743 cm²', '113.0973 cm²', 'diameter d', 'C = 2πr', 'How to use this calculator', 'OpenStax — Contemporary Mathematics']) assert.ok(html.includes(text), text);
   assert.ok(html.includes('Math.PI*a*a'));
   assert.ok(html.includes('Radius cannot be negative.'));
-  assert.ok(html.includes('name="robots" content="noindex,follow"'));
+  assert.doesNotMatch(html,/name="robots"\s+content="noindex/i,'Reviewed reference calculator is released for indexing.');
 });
 
 test('density page explains SI units, conversion, method and scientific limitations', () => {
@@ -28,5 +28,5 @@ test('density page explains SI units, conversion, method and scientific limitati
   for (const text of ['ρ = m ÷ V', '2,000 kg/m³', '1,000 kg/m³', '1 L = 0.001 m³', 'How to use this calculator', 'Assumptions and limitations', 'NIST — SI Units: Volume', 'OpenStax — University Physics Volume 1']) assert.ok(html.includes(text), text);
   assert.ok(html.includes('return m/V;'));
   assert.ok(html.includes('Enter both mass and volume.'));
-  assert.ok(html.includes('name="robots" content="noindex,follow"'));
+  assert.doesNotMatch(html,/name="robots"\s+content="noindex/i,'Reviewed reference calculator is released for indexing.');
 });
