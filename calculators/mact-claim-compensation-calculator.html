@@ -40,7 +40,7 @@
 <label class="fc-field" for="mact-claim-compensation-calculator-i0">Age of deceased (years)<input id="mact-claim-compensation-calculator-i0" type="number" step="1" value="35" min="0" max="120" required><span class="fc-muted">For ages 15 or younger, this simplified dependency calculator stops and explains the separate legal method.</span></label>
 <label class="fc-field" for="mact-claim-compensation-calculator-i1">Monthly income or legally accepted notional income (₹)<input id="mact-claim-compensation-calculator-i1" type="number" step="any" value="30000" min="0" required></label>
 <label class="fc-field" for="mact-claim-compensation-calculator-i2">Employment type<select id="mact-claim-compensation-calculator-i2"><option value="salaried" selected>Salaried (permanent job)</option><option value="self">Self-employed / fixed salary</option></select></label>
-<label class="fc-field" for="mact-claim-compensation-calculator-i3">Number of dependent family members<input id="mact-claim-compensation-calculator-i3" type="number" step="1" value="3" min="0" max="30" required><span class="fc-muted">Dependants who lived off the deceased's income.</span></label>
+<label class="fc-field" for="mact-claim-compensation-calculator-i3">Number of dependent family members<input id="mact-claim-compensation-calculator-i3" type="number" step="1" value="3" min="1" max="30" required><span class="fc-muted">Enter at least one person who depended on the deceased's income. If there were no dependants, this tool does not estimate loss of dependency.</span></label>
 <label class="fc-field" for="mact-claim-compensation-calculator-i4">Deceased was married<select id="mact-claim-compensation-calculator-i4"><option value="yes" selected>Yes</option><option value="no">No (unmarried)</option></select><span class="fc-muted">Only a surviving spouse may be included for spousal consortium under this schedule.</span></label>
 <label class="fc-field" for="mact-claim-compensation-calculator-i5">Conventional heads to include<select id="mact-claim-compensation-calculator-i5" multiple size="3"><option value="estate" selected>Loss of estate</option><option value="consortium" selected>Spousal consortium (if applicable)</option><option value="funeral" selected>Funeral expenses</option></select><span class="fc-muted">The monetary amounts depend on the applicable case-status schedule below.</span></label>
 <label class="fc-field" for="mact-claim-compensation-calculator-i6">Conventional-head schedule<select id="mact-claim-compensation-calculator-i6"><option value="base2017" selected>2017 base schedule — ₹70,000 total</option><option value="disposed2020">Eligible disposed case: 31 Oct 2020–30 Oct 2023 — ₹77,000 total</option><option value="disposed2023">Eligible disposed case: 31 Oct 2023–30 Oct 2026 — ₹84,700 total</option><option value="pending2026">Eligible pending case: 31 Oct 2026–30 Oct 2029 — ₹93,170 total</option></select><span class="fc-muted">Select by final disposal date. Disposed-case schedules require no 10% enhancement having been applied since 31 Oct 2020, no excluded compromise/settlement, and no conventional-head award above the Pranay Sethi base; no interest is calculated on any enhanced amount. Pending-case schedule requires the matter to have been pending before a Tribunal, High Court or Supreme Court.</span></label>
@@ -102,9 +102,8 @@ function prospects(age,emp){
   if(age<50) return sal?30:25;
   return sal?15:10;
 }
-function deduction(dep,married){
-  if(!married&&dep===0) return 0.5;
-  if(dep<=1) return married?1/3:1/2;
+function deduction(dep){
+  if(dep<=1) return 1/2;
   if(dep<=3) return 1/3;
   if(dep<=6) return 1/4;
   return 1/5;
@@ -113,11 +112,11 @@ const age=Math.round(v.v0),mi=v.v1,emp=v.v2,dep=Math.round(v.v3),married=v.v4===
 if(!(age>=0&&age<=120))throw new Error('Enter a valid age from 0 to 120.');
 if(age<=15)throw new Error('For a deceased aged 15 or younger, the Supreme Court directs multiplier 15 with a Second Schedule-based assessment (Reshma Kumari). Notional income and statutory adjustments require case-specific legal review; this simplified adult dependency formula does not calculate that assessment.');
 if(!(mi>=0&&mi<=100000000))throw new Error('Enter a valid monthly or legally accepted notional income.');
-if(!(dep>=0&&dep<=30))throw new Error('Enter 0-30 dependants.');
+if(!(dep>=1&&dep<=30))throw new Error('Enter at least 1 dependent (up to 30). If there were no dependants, this tool does not estimate loss of dependency; eligible conventional heads are a separate legal question.');
 const annual=mi*12;
 const fp=prospects(age,emp);
 const incomeWithFP=annual*(1+fp/100);
-const ded=deduction(dep,married);
+const ded=deduction(dep);
 const yearlyDep=incomeWithFP*(1-ded);
 const mult=multiplier(age);
 const dependency=Math.round(yearlyDep*mult);
