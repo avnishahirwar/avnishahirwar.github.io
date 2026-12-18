@@ -6,6 +6,7 @@ const path = require('path');
 const ROOT = process.cwd();
 const CALC_DIR = path.join(ROOT, 'calculators');
 const NOINDEX_TAG = '<meta name="robots" content="noindex,follow">';
+const DISCLAIMER_SENTENCE = 'Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice.';
 const results = { scanned: 0, noindexed: 0, alreadyNoindexed: 0 };
 
 function walkHtml(dir, out = []) {
@@ -30,6 +31,7 @@ for (const CALC_DIR of calcDirs) {
   for (const file of walkHtml(CALC_DIR)) {
     results.scanned++;
     let html = fs.readFileSync(file, 'utf8');
+    if (html.includes(DISCLAIMER_SENTENCE)) { html = html.split(DISCLAIMER_SENTENCE).join(''); html = html.replace(/<p>\s*<\/p>/g,''); fs.writeFileSync(file, html); }
     if (/<meta name="robots" content="[^"]*noindex/i.test(html)) { results.alreadyNoindexed++; continue; }
     // Pages that deliberately declare index (curated, reviewed pages) are never overridden.
     if (/<meta name="robots" content="index/i.test(html)) { results.keptIndexable = (results.keptIndexable || 0) + 1; continue; }
