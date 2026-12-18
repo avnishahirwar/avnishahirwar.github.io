@@ -10,7 +10,12 @@ const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedF
 const root = path.join(__dirname, '..');
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
 const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+  .filter(category => qualityReviewCategoryIds.has(category.id))
+  .flatMap(category => category.urls)
+  .filter(url => {
+    const html = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
+    return /<meta[^>]+name="robots"[^>]+content="noindex/i.test(html);
+  }));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
