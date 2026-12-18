@@ -37,6 +37,8 @@ jobs:
         run: node --test tests/localization-readiness.test.cjs
       - name: Generate 50-language release-readiness report
         run: node scripts/audit-localization-readiness.cjs > localization-readiness-report.md
+      - name: Publish release-readiness report in workflow logs
+        run: cat localization-readiness-report.md
       - name: Generate machine-readable page-level diagnostics
         run: node scripts/audit-localization-readiness.cjs --json > localization-readiness-report.json
       - name: Add report to workflow summary
