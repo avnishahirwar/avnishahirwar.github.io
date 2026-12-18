@@ -39,9 +39,9 @@ test('MACT calculator parses, calculates death compensation, and includes select
 
   const standard = runAtAge(35);
   assert.equal(standard.error, '');
-  assert.match(standard.result, /Loss of dependency: ₹5,760,000/);
+  assert.match(standard.result, /Loss of dependency: ₹57,60,000/);
   assert.match(standard.result, /Conventional heads subtotal: ₹70,000/);
-  assert.match(standard.result, /Estimated total: ₹5,830,000/);
+  assert.match(standard.result, /Estimated total: ₹58,30,000/);
 });
 
 test('MACT calculator applies under-15 legal caution, adult multiplier bands and the eligible 2026 pending schedule', () => {
@@ -78,13 +78,13 @@ test('MACT calculator applies under-15 legal caution, adult multiplier bands and
   assert.match(runAtAge(16).result, /Multiplier \(Sarla Verma, age 16\): ×18/);
   const disposed2020 = runAtAge(35, 'disposed2020');
   assert.match(disposed2020.result, /Conventional heads subtotal: ₹77,000/);
-  assert.match(disposed2020.result, /Estimated total: ₹5,837,000/);
+  assert.match(disposed2020.result, /Estimated total: ₹58,37,000/);
   const disposed2023 = runAtAge(35, 'disposed2023');
   assert.match(disposed2023.result, /Conventional heads subtotal: ₹84,700/);
-  assert.match(disposed2023.result, /Estimated total: ₹5,844,700/);
+  assert.match(disposed2023.result, /Estimated total: ₹58,44,700/);
   const pending = runAtAge(35, 'pending2026');
   assert.match(pending.result, /Conventional heads subtotal: ₹93,170/);
-  assert.match(pending.result, /Estimated total: ₹5,853,170/);
+  assert.match(pending.result, /Estimated total: ₹58,53,170/);
 });
 
 test('shared site shell does not inject the generic calculator financial/tax/investment advice disclaimer', () => {
