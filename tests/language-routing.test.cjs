@@ -199,7 +199,7 @@ test('homepage hreflang clusters stay reciprocal for every published language ho
     assert.ok(fs.existsSync(path.join(__dirname, '..', target)), 'Homepage alternate points at a missing page: ' + alternate[1]);
   }
   const ukHub = fs.readFileSync(path.join(__dirname, '..', 'uk', 'index.html'), 'utf8');
-  assert.match(ukHub, /<html lang="en-gb">/i);
+  assert.match(ukHub, /<html lang="en-gb"(?:\s|>)/i);
   for (const alternate of ukHub.matchAll(/rel="alternate"\s+hreflang="[a-zA-Z-]+"\s+href="([^"]+)"/g)) {
     assert.ok(alternate[1].startsWith('https://friendlycalculator.in/'), 'UK hub alternate must stay on the main domain: ' + alternate[1]);
   }
