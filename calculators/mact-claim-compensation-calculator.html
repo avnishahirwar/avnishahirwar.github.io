@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
 <meta property="og:title" content="MACT Claim Compensation Calculator India | Friendly Calculator">
-<meta property="og:description" content="Estimate tentative motor accident claim compensation for death and permanent injury cases in India. Review income, age, dependants, future prospects and expenses.">
+<meta property="og:description" content="Estimate tentative motor accident compensation for death and injury cases in India, including temporary income loss and permanent earning-capacity loss.">
 <meta property="og:url" content="https://friendlycalculator.in/calculators/mact-claim-compensation-calculator.html">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta property="og:image:alt" content="Friendly Calculator MACT motor accident claim compensation estimator">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MACT Claim Compensation Calculator India | Friendly Calculator">
-<meta name="twitter:description" content="Estimate tentative motor accident claim compensation for death and permanent injury cases in India.">
+<meta name="twitter:description" content="Estimate tentative motor accident compensation for death and injury cases in India, including temporary income loss and permanent earning-capacity loss.">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:image:alt" content="Friendly Calculator MACT motor accident claim compensation estimator">
 <meta name="theme-color" content="#101c2c">
@@ -39,7 +39,7 @@
 <section class="mact-panel">
 <div class="mact-field">
 <label for="caseType">Claim type</label>
-<select id="caseType"><option value="death">Death claim</option><option value="injury">Permanent injury claim</option></select>
+<select id="caseType"><option value="death">Death claim</option><option value="injury">Injury claim</option></select>
 </div>
 <p class="muted">Choose the relevant scenario. The calculator runs in your browser; the information you enter is not sent to Friendly Calculator.</p>
 </section>
@@ -67,7 +67,7 @@
 </section>
 
 <section id="injuryFields" class="mact-hidden">
-<h2>Permanent injury claim details</h2>
+<h2>Injury claim details</h2>
 <div class="mact-grid">
 <div class="mact-field"><label for="iName">Name of injured person (optional)</label><input id="iName" autocomplete="off"></div>
 <div class="mact-field"><label for="iFather">Father / guardian name (optional)</label><input id="iFather" autocomplete="off"></div>
@@ -112,7 +112,7 @@
 <section class="mact-panel">
 <h2>How this estimate works</h2>
 <p><strong>Death claim:</strong> estimated annual income is adjusted for the selected future-prospects percentage, reduced by the selected personal-expense deduction, and multiplied by the age-based multiplier. User-entered conventional heads are added separately.</p>
-<p><strong>Permanent injury:</strong> estimated annual income is adjusted for future prospects, multiplied by the entered functional loss of earning capacity and the age-based multiplier. The user-entered medical and other heads are then added.</p>
+<p><strong>Injury claim:</strong> where a permanent loss of earning capacity is entered, estimated annual income is adjusted for future prospects and multiplied by functional loss and the age-based multiplier. For temporary injuries with no permanent earning-capacity loss, no multiplier is applied; past income loss, medical costs and other supported expenses are added separately.</p>
 <p class="muted">The multiplier is selected by the age of the deceased or injured person, not the age of dependants. This estimator uses the Sarla Verma table as a starting point: the terminal multiplier is 5 for ages above 65, including ages above 70; the exact application must be checked against the facts and local precedent. Future-prospects percentages are only starting assumptions, and the current Pranay Sethi framework generally does not add future prospects for ages above 60. The injury approach requires a fact-specific assessment of functional loss of earning capacity, which may differ from a medical disability percentage.</p>
 </section>
 
