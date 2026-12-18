@@ -119,6 +119,13 @@
     "description": "Quarterly advance-tax amounts on other income."
   },
   {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics",
+    "keywords": "advanced math graphing derivative integral quadratic matrix",
+    "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
     "name": "Advent Date Calculator",
     "url": "/calculators/advent-date-calculator.html",
     "category": "Religious & Church",
@@ -292,6 +299,13 @@
     "category": "Finance",
     "keywords": "balance transfer savings calculator interest saved after fees compare the interest on your current card or loan with a lower rate balance transfer offer subtract the transfer fee and see your net saving",
     "description": "Compare the interest on your current card or loan with a lower-rate balance transfer offer, subtract the transfer fee and see your net saving."
+  },
+  {
+    "name": "Bank Interest Rates Directory",
+    "url": "/calculators/bank-interest-rates-directory.html",
+    "category": "Finance",
+    "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
+    "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
   },
   {
     "name": "Baptism of the Lord Sunday Calculator",
@@ -635,6 +649,13 @@
     "category": "Physics",
     "keywords": "centripetal force calculator calculate the force acceleration and g force needed to keep an object moving in a circle",
     "description": "Calculate the force, acceleration and g-force needed to keep an object moving in a circle."
+  },
+  {
+    "name": "Century Calculator – Which Century Is This Year?",
+    "url": "/calculators/century-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "century calculator – which century is this year?, century calculator",
+    "description": "Find which century any year belongs to, for CE and BCE dates, with the first and last year of that century."
   },
   {
     "name": "Chalkboard Lettering Grid Calculator",
@@ -1265,6 +1286,13 @@
     "category": "Technology, Computing & AI",
     "keywords": "data center data centre PUE power usage effectiveness IT energy facility energy electricity cooling emissions calculator worldwide",
     "description": "Estimate IT energy, total facility energy, non-IT overhead, electricity cost and user-factor emissions from an entered IT load, interval and PUE."
+  },
+  {
+    "name": "Day of the Week for a Historical Date",
+    "url": "/calculators/day-of-week-for-historical-date-calculator.html",
+    "category": "Date & Time",
+    "keywords": "historical date weekday Julian Gregorian calendar",
+    "description": "Find the weekday of a historical date in the Julian or Gregorian calendar and compare the equivalent date in the other calendar."
   },
   {
     "name": "Day Rate Converter Calculator",
@@ -2149,6 +2177,13 @@
     "description": "Free freezer storage life calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Frequency Converter",
+    "url": "/calculators/frequency-converter.html",
+    "category": "Science & Engineering",
+    "keywords": "frequency converter hertz kilohertz megahertz",
+    "description": "Convert frequency values between common units such as hertz, kilohertz, megahertz and gigahertz."
+  },
+  {
     "name": "Fridge Storage Space Calculator",
     "url": "/calculators/fridge-storage-space.html",
     "category": "Home & Garden",
@@ -2709,6 +2744,13 @@
     "description": "Calculate the Western Gregorian date of Holy Saturday for a chosen year."
   },
   {
+    "name": "Home Construction Cost Calculator – Area, Floors and Rate per Sq Ft",
+    "url": "/calculators/home-construction-cost-calculator.html",
+    "category": "Construction & DIY",
+    "keywords": "home construction cost calculator – area, floors and rate per sq ft, home construction cost calculator",
+    "description": "Estimate the cost of building a house from built-up area, number of floors, construction rate per square foot and a contingency allowance."
+  },
+  {
     "name": "Home Loan EMI for 10 Years",
     "url": "/calculators/sub-tools/home-loan-emi-10-years.html",
     "category": "Loans, EMI & Credit",
@@ -2919,6 +2961,13 @@
     "description": "Calculate the annualised implied volatility of a call or put option from its market premium using the Black-Scholes model."
   },
   {
+    "name": "Indian Eras Year Converter",
+    "url": "/calculators/indian-eras-year-converter.html",
+    "category": "Date & Time",
+    "keywords": "Indian eras year converter Vikram Shaka Kali Yuga Buddhist Bengali Gupta Kollam",
+    "description": "Compare a Gregorian year with Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist Era, Bengali San, Gupta and Kollam year systems."
+  },
+  {
     "name": "Infant Paracetamol Dose Calculator",
     "url": "/calculators/infant-paracetamol-dose-calculator.html",
     "category": "Everyday Life",
@@ -2973,6 +3022,13 @@
     "category": "Construction & DIY",
     "keywords": "interior doors quantity calculator",
     "description": "Doors and hardware count by floor plan."
+  },
+  {
+    "name": "Internal Rate of Return (IRR) Calculator",
+    "url": "/calculators/internal-rate-of-return-irr-calculator.html",
+    "category": "Finance",
+    "keywords": "internal rate of return IRR cash flow investment",
+    "description": "Estimate the internal rate of return for a series of dated or periodic investment cash flows."
   },
   {
     "name": "Intraday Trade Net Profit Calculator",
@@ -3085,6 +3141,13 @@
     "category": "Everyday Life",
     "keywords": "juice press yield calculator",
     "description": "Free Juice Press Yield with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Julian to Gregorian Date Converter",
+    "url": "/calculators/julian-to-gregorian-date-converter.html",
+    "category": "Date & Time",
+    "keywords": "Julian Gregorian date converter old style new style calendar",
+    "description": "Convert dates between the Julian and Gregorian calendars and review the weekday, Julian Day Number and day difference."
   },
   {
     "name": "Jump Rope Calories Calculator",
@@ -3619,6 +3682,13 @@
     "description": "Free Log Cabin Logs Count with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Long Addition Calculator",
+    "url": "/calculators/long-addition-calculator.html",
+    "category": "Mathematics",
+    "keywords": "long addition calculator column addition",
+    "description": "Add multiple numbers using a clear long-addition layout and inspect the calculation steps."
+  },
+  {
     "name": "Long Jump Run Up Calculator",
     "url": "/calculators/long-jump-run-up-length.html",
     "category": "Sports",
@@ -3710,6 +3780,13 @@
     "description": "Split daily calories into protein, carbs and fat targets."
   },
   {
+    "name": "MACT Claim Compensation Calculator",
+    "url": "/calculators/mact-claim-compensation-calculator.html",
+    "category": "Legal & Insurance",
+    "keywords": "MACT claim compensation motor accident fatal claim Sarla Verma multiplier India",
+    "description": "Estimate fatal motor-accident dependency compensation in India using accepted income, future prospects and the Sarla Verma multiplier, with case-status-aware conventional heads and legal limitations."
+  },
+  {
     "name": "Mailing List Growth Calculator",
     "url": "/calculators/mailchimp-list-growth.html",
     "category": "Business",
@@ -3785,6 +3862,13 @@
     "category": "Business",
     "keywords": "market stew scaling calculator",
     "description": "Free Market Stew Scaling with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Marks Percentage Calculator – Convert Marks to Percentage",
+    "url": "/calculators/marks-percentage-calculator.html",
+    "category": "Education",
+    "keywords": "marks percentage calculator – convert marks to percentage, marks percentage calculator",
+    "description": "Convert marks to percentage from obtained and total marks. Also shows marks needed for a target percentage and the shortfall."
   },
   {
     "name": "Mason Jar Canning Yield Calculator",
@@ -4305,6 +4389,13 @@
     "description": "Free Nine Pin Bowling Score with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Nisab Threshold Calculator – Gold and Silver Nisab Value",
+    "url": "/calculators/nisab-threshold-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "nisab threshold calculator – gold and silver nisab value, nisab threshold calculator",
+    "description": "Convert the gold or silver Nisab weight into a rupee threshold using today&#x27;s metal price per gram."
+  },
+  {
     "name": "Nitrogen Topdress Rate Calculator",
     "url": "/calculators/nitrogen-topdress-rate.html",
     "category": "Everyday Life",
@@ -4478,6 +4569,13 @@
     "category": "Religious & Community",
     "keywords": "orthodox pascha date calculator",
     "description": "Calculate an educational Julian-calendar Pascha date and its Gregorian display date for a chosen year."
+  },
+  {
+    "name": "Oscar Marathon Calculator",
+    "url": "/calculators/oscar-marathon-calculator.html",
+    "category": "Entertainment",
+    "keywords": "Oscar marathon calculator Academy Awards film watch time",
+    "description": "Plan an Academy Awards film marathon by estimating total viewing time from selected films and runtime inputs."
   },
   {
     "name": "Outdoor Movie Screen Size Calculator",
@@ -5187,6 +5285,13 @@
     "description": "Work out the price per square foot, square yard and square metre of a flat, plot or house from its total price and area, and compare with a quoted rate."
   },
   {
+    "name": "Property Registration Charges Calculator – Stamp Duty and Fees",
+    "url": "/calculators/property-registration-charges-calculator.html",
+    "category": "Tax & Compliance",
+    "keywords": "property registration charges calculator – stamp duty and fees, property registration charges calculator",
+    "description": "Calculate stamp duty, registration fee and total registration cost from the property value and the percentages that apply in your state."
+  },
+  {
     "name": "Property Tax Calculator India (Annual Rental Value Method)",
     "url": "/calculators/india-property-tax-annual-value-calculator.html",
     "category": "Finance",
@@ -5628,6 +5733,13 @@
     "description": "Free Recipe Cost Per Plate with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Recurring Deposit Calculator – RD Maturity with Quarterly Compounding",
+    "url": "/calculators/recurring-deposit-calculator.html",
+    "category": "Savings, Investment & Retirement",
+    "keywords": "recurring deposit calculator – rd maturity with quarterly compounding, recurring deposit calculator",
+    "description": "Estimate the maturity value of a recurring deposit from the monthly amount, interest rate and tenure, with interest compounded quarterly."
+  },
+  {
     "name": "Recycled Paper Sheets Calculator",
     "url": "/calculators/recycled-paper-gram-count.html",
     "category": "Business",
@@ -5682,6 +5794,13 @@
     "category": "Everyday Life",
     "keywords": "rehearsal dinner headcount calculator",
     "description": "Free Rehearsal Dinner Headcount with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Reign Length Calculator",
+    "url": "/calculators/reign-length-calculator.html",
+    "category": "Date & Time",
+    "keywords": "reign length calculator monarch king queen accession end date",
+    "description": "Calculate a monarch's reign in years, months and days from accession and end dates, with worked examples."
   },
   {
     "name": "Relative Strength Check Calculator",
@@ -6013,6 +6132,20 @@
     "description": "Free Sewing Thread Length with formula, worked example and instant in-browser results."
   },
   {
+    "name": "SGPA Calculator – Credit Weighted Semester GPA",
+    "url": "/calculators/sgpa-calculator.html",
+    "category": "Education",
+    "keywords": "sgpa calculator – credit weighted semester gpa, sgpa calculator",
+    "description": "Calculate SGPA from subject credits and grade points. Enter each subject&#x27;s credits and grade point to get the credit-weighted semester GPA instantly."
+  },
+  {
+    "name": "Shaka Samvat to Gregorian Calculator – Indian National Calendar",
+    "url": "/calculators/shaka-samvat-calculator.html",
+    "category": "Conversion",
+    "keywords": "shaka samvat to gregorian calculator – indian national calendar, shaka samvat calculator",
+    "description": "Convert a Shaka Samvat year to a Gregorian year and back, using the Shaka era that begins at Chaitra 1 around 22 March."
+  },
+  {
     "name": "Shaka Samvat to Gregorian Converter",
     "url": "/calculators/shaka-samvat-to-gregorian-converter.html",
     "category": "Religious & Community",
@@ -6193,6 +6326,34 @@
     "category": "Everyday Life",
     "keywords": "spice conversion calculator",
     "description": "Free spice conversion calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Spring Rate Converter",
+    "url": "/calculators/spring-rate-converter.html",
+    "category": "Science & Engineering",
+    "keywords": "spring rate converter stiffness N per mm lb per inch",
+    "description": "Convert spring stiffness between common engineering units, including newtons per millimetre and pounds per inch."
+  },
+  {
+    "name": "Square Kilometers to Acres Converter",
+    "url": "/calculators/square-kilometers-to-acres-conversion.html",
+    "category": "Unit Conversion",
+    "keywords": "square kilometers to acres area conversion",
+    "description": "Convert an area measured in square kilometres to acres using the standard area conversion factor."
+  },
+  {
+    "name": "Square Metre to Square Feet Calculator – Both Directions",
+    "url": "/calculators/square-metre-to-square-feet-calculator.html",
+    "category": "Conversion",
+    "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
+    "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
+  },
+  {
+    "name": "Square Yard Converter",
+    "url": "/calculators/square-yard-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "square yard converter square yards square feet square meters",
+    "description": "Convert square yards to other common area units, including square feet and square metres."
   },
   {
     "name": "Squat One Rep Max Calculator",
@@ -6426,6 +6587,13 @@
     "description": "Compare user-entered TOP500 HPL Rmax and theoretical Rpeak values, convert PFLOP/s to TFLOP/s, and understand the limits of a dated benchmark result."
   },
   {
+    "name": "Torr to atm Converter",
+    "url": "/calculators/torr-to-atm-conversion.html",
+    "category": "Unit Conversion",
+    "keywords": "Torr to atm pressure conversion atmosphere",
+    "description": "Convert pressure values between torr and standard atmospheres using the defined pressure relationship."
+  },
+  {
     "name": "Trade Balance Calculator",
     "url": "/calculators/trade-balance-calculator.html",
     "category": "Finance",
@@ -6559,6 +6727,13 @@
     "description": "Convert years between Vikram Samvat and the Gregorian calendar, accounting for the lunar new year and the calendar's approximate 56- or 57-year offset."
   },
   {
+    "name": "Vikram Samvat to Gregorian Year Calculator",
+    "url": "/calculators/vikram-samvat-to-gregorian-calculator.html",
+    "category": "Conversion",
+    "keywords": "vikram samvat to gregorian year calculator, vikram samvat to gregorian calculator",
+    "description": "Convert a Vikram Samvat year to a Gregorian (CE) year and back using the conventional offset, with the caveat that the year begins at Kartik."
+  },
+  {
     "name": "VO2max Cooper Calculator",
     "url": "/calculators/vo2max-cooper-calculator.html",
     "category": "Sports",
@@ -6613,6 +6788,13 @@
     "category": "Everyday Life",
     "keywords": "water tank capacity calculator",
     "description": "Free water tank capacity calculator with formula, worked example and instant in-browser results."
+  },
+  {
+    "name": "Watt Converter",
+    "url": "/calculators/watt-converter.html",
+    "category": "Unit Conversion",
+    "keywords": "watt converter watts kilowatts horsepower power",
+    "description": "Convert power values from watts to common units such as kilowatts and horsepower."
   },
   {
     "name": "Webinar Capacity Calculator",
@@ -6713,6 +6895,13 @@
     "description": "Free yarn length calculator with formula, worked example and instant in-browser results."
   },
   {
+    "name": "Years Between Two Dates Calculator – History Timeline Tool",
+    "url": "/calculators/history-years-between-dates-calculator.html",
+    "category": "Mathematics, Numbers & Statistics",
+    "keywords": "years between two dates calculator – history timeline tool, history years between dates calculator",
+    "description": "Find the exact number of days, months and years between two historical dates, from 1857 to 1947 or any two events on a timeline."
+  },
+  {
     "name": "Years Since a Historical Event Calculator",
     "url": "/calculators/years-since-historical-event-calculator.html",
     "category": "Mathematics, Numbers & Statistics",
@@ -6754,95 +6943,11 @@
     "keywords": "youtube thumbnail size checker calculator",
     "description": "Free youtube thumbnail size checker calculator with formula, worked example and instant in-browser results."
   },
-{
-  "name": "SGPA Calculator – Credit Weighted Semester GPA",
-  "url": "/calculators/sgpa-calculator.html",
-  "category": "Education",
-  "keywords": "sgpa calculator – credit weighted semester gpa, sgpa calculator",
-  "description": "Calculate SGPA from subject credits and grade points. Enter each subject&#x27;s credits and grade point to get the credit-weighted semester GPA instantly."
-},
-{
-  "name": "Marks Percentage Calculator – Convert Marks to Percentage",
-  "url": "/calculators/marks-percentage-calculator.html",
-  "category": "Education",
-  "keywords": "marks percentage calculator – convert marks to percentage, marks percentage calculator",
-  "description": "Convert marks to percentage from obtained and total marks. Also shows marks needed for a target percentage and the shortfall."
-},
-{
-  "name": "Square Metre to Square Feet Calculator – Both Directions",
-  "url": "/calculators/square-metre-to-square-feet-calculator.html",
-  "category": "Conversion",
-  "keywords": "square metre to square feet calculator – both directions, square metre to square feet calculator",
-  "description": "Convert square metres to square feet and square feet to square metres, with the area shown for a given rate per unit."
-},
-{
-  "name": "Years Between Two Dates Calculator – History Timeline Tool",
-  "url": "/calculators/history-years-between-dates-calculator.html",
-  "category": "Mathematics, Numbers & Statistics",
-  "keywords": "years between two dates calculator – history timeline tool, history years between dates calculator",
-  "description": "Find the exact number of days, months and years between two historical dates, from 1857 to 1947 or any two events on a timeline."
-},
-{
-  "name": "Century Calculator – Which Century Is This Year?",
-  "url": "/calculators/century-calculator.html",
-  "category": "Mathematics, Numbers & Statistics",
-  "keywords": "century calculator – which century is this year?, century calculator",
-  "description": "Find which century any year belongs to, for CE and BCE dates, with the first and last year of that century."
-},
-{
-  "name": "Vikram Samvat to Gregorian Year Calculator",
-  "url": "/calculators/vikram-samvat-to-gregorian-calculator.html",
-  "category": "Conversion",
-  "keywords": "vikram samvat to gregorian year calculator, vikram samvat to gregorian calculator",
-  "description": "Convert a Vikram Samvat year to a Gregorian (CE) year and back using the conventional offset, with the caveat that the year begins at Kartik."
-},
-{
-  "name": "Shaka Samvat to Gregorian Calculator – Indian National Calendar",
-  "url": "/calculators/shaka-samvat-calculator.html",
-  "category": "Conversion",
-  "keywords": "shaka samvat to gregorian calculator – indian national calendar, shaka samvat calculator",
-  "description": "Convert a Shaka Samvat year to a Gregorian year and back, using the Shaka era that begins at Chaitra 1 around 22 March."
-},
-{
-  "name": "Home Construction Cost Calculator – Area, Floors and Rate per Sq Ft",
-  "url": "/calculators/home-construction-cost-calculator.html",
-  "category": "Construction & DIY",
-  "keywords": "home construction cost calculator – area, floors and rate per sq ft, home construction cost calculator",
-  "description": "Estimate the cost of building a house from built-up area, number of floors, construction rate per square foot and a contingency allowance."
-},
-{
-  "name": "Property Registration Charges Calculator – Stamp Duty and Fees",
-  "url": "/calculators/property-registration-charges-calculator.html",
-  "category": "Tax & Compliance",
-  "keywords": "property registration charges calculator – stamp duty and fees, property registration charges calculator",
-  "description": "Calculate stamp duty, registration fee and total registration cost from the property value and the percentages that apply in your state."
-},
-{
-  "name": "Recurring Deposit Calculator – RD Maturity with Quarterly Compounding",
-  "url": "/calculators/recurring-deposit-calculator.html",
-  "category": "Savings, Investment & Retirement",
-  "keywords": "recurring deposit calculator – rd maturity with quarterly compounding, recurring deposit calculator",
-  "description": "Estimate the maturity value of a recurring deposit from the monthly amount, interest rate and tenure, with interest compounded quarterly."
-},
-{
-  "name": "Zakat al-Fitr (Fitrana) Calculator – Per Person Amount",
-  "url": "/calculators/zakat-al-fitr-calculator.html",
-  "category": "Religious & Community",
-  "keywords": "zakat al-fitr (fitrana) calculator – per person amount, zakat al fitr calculator",
-  "description": "Calculate Fitrana from the staple food quantity, its price and the number of people, and see the total due before Eid prayer."
-},
-{
-  "name": "Nisab Threshold Calculator – Gold and Silver Nisab Value",
-  "url": "/calculators/nisab-threshold-calculator.html",
-  "category": "Religious & Community",
-  "keywords": "nisab threshold calculator – gold and silver nisab value, nisab threshold calculator",
-  "description": "Convert the gold or silver Nisab weight into a rupee threshold using today&#x27;s metal price per gram."
-},
-{
-  "name": "Bank Interest Rates Directory",
-  "url": "/calculators/bank-interest-rates-directory.html",
-  "category": "Finance",
-  "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
-  "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
-}
+  {
+    "name": "Zakat al-Fitr (Fitrana) Calculator – Per Person Amount",
+    "url": "/calculators/zakat-al-fitr-calculator.html",
+    "category": "Religious & Community",
+    "keywords": "zakat al-fitr (fitrana) calculator – per person amount, zakat al fitr calculator",
+    "description": "Calculate Fitrana from the staple food quantity, its price and the number of people, and see the total due before Eid prayer."
+  }
 ]
