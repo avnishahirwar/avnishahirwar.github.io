@@ -133,7 +133,7 @@ function auditLocalizationReadiness(root, options) {
   const opts = options || {};
   const catalogue = opts.catalogue || catalogueDefault;
   const manifest = opts.manifest || manifestDefault;
-  const locales = catalogue.locales.filter(item => item.code !== catalogue.defaultLocale);
+  const requestedReleaseLocales = Array.isArray(manifest.releaseLocales) ? [...new Set(manifest.releaseLocales)] : [];\n  const releaseLocaleSet = new Set(requestedReleaseLocales);\n  const knownLocaleCodes = new Set(catalogue.locales.map(item => item.code));\n  const unknownReleaseLocales = requestedReleaseLocales.filter(code => !knownLocaleCodes.has(code));\n  const locales = catalogue.locales.filter(item => item.code !== catalogue.defaultLocale &&\n    (!releaseLocaleSet.size || releaseLocaleSet.has(item.code)));
   const requiredChecks = manifest.requiredChecks || [];
   const approvals = new Map((manifest.approvals || []).map(item => [item.locale + '/' + item.path, item]));
   const englishFiles = walkHtml(root, '').filter(file => {
@@ -283,7 +283,7 @@ function renderMarkdown(report) {
     '',
     'Generated: ' + report.generatedAt,
     '',
-    '**Policy:** A route or language-selector option is not proof of a localized release. Every indexable page needs an explicit human-review record tied to the exact English source SHA-256.',
+    '**Policy:** A route or language-selector option is not proof of a localized release. Every indexable page and held noindex draft in the selected release locales needs an explicit human-review record tied to the exact English source SHA-256.',\n    '',\n    '**Release locales:** ' + (report.releaseLocales || []).join(', '),
     '',
     '**Summary:** ' + report.readyLocaleCount + '/' + report.targetLanguageCount +
       ' locales ready for release review; ' + report.blockedLocaleCount +
@@ -330,7 +330,7 @@ function runCli(argv) {
   const options = parseCliArgs(argv);
   const report = auditLocalizationReadiness(options.root);
   process.stdout.write(options.json ? JSON.stringify(report, null, 2) + '\n' : renderMarkdown(report));
-  if (options.strict && report.readyLocaleCount !== report.targetLanguageCount) {
+  if (options.strict && (report.readyLocaleCount !== report.targetLanguageCount || (report.unknownReleaseLocales || []).length > 0)) {
     process.stderr.write('\nLocalization release gate failed: ' + report.readyLocaleCount +
       ' of ' + report.targetLanguageCount + ' locales are ready.\n');
     process.exitCode = 1;
