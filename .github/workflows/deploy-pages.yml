@@ -85,6 +85,12 @@ jobs:
       - name: Build reciprocal hreflang clusters for language editions
         run: python3 scripts/deploy-hreflang-clusters.py _site
 
+      # Homepage alternates use the same evidence-based rule as calculator
+      # alternates: only shipped, indexable, self-canonical editions are named.
+      # This also removes stale alternates from noindex locale homepages.
+      - name: Build reciprocal hreflang cluster for locale homepages
+        run: python3 scripts/deploy-locale-home-hreflang.py _site
+
       # Runs on the staged copy, after every page rewrite, so a regeneration that
       # drops the marker cannot silently switch ads off, and a page that should
       # not carry ads cannot keep them. Publisher script loading stays inside

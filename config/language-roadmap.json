@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "policy": "A code is advertised in hreflang only when its target page is shipped, translated, indexable and self-canonical. Planned and noindex editions are not hreflang targets.",
+  "requestedCodes": [
+    "af", "sq", "am", "ar", "hy", "as", "az", "eu", "be", "bn", "bs", "bg", "my", "ca",
+    "zh-HK", "zh-CN", "zh-TW", "hr", "cs", "da", "nl", "nl-BE", "en", "en-AU", "en-CA",
+    "en-IN", "en-GB", "et", "fil", "fi", "fr", "fr-CA", "gl", "ka", "de", "el", "gu", "he",
+    "hi", "hu", "is", "id", "it", "ja", "kn", "kk", "km", "ko", "ky"
+  ],
+  "regionalCodePolicy": {
+    "zh-CN": "planned: publish only after a distinct Simplified Chinese page exists",
+    "zh-TW": "planned: publish only after a distinct Traditional Chinese page exists",
+    "zh-HK": "planned: publish only after a distinct Hong Kong Chinese page exists",
+    "iw": "use he for new hreflang and URL metadata"
+  },
+  "currentIndexableHomepageCodes": [
+    "en", "en-GB", "en-IN", "en-US", "ar", "bn", "es", "fr", "hi", "id", "ml", "mr", "pt", "ta"
+  ],
+  "plannedUntilReviewed": [
+    "af", "sq", "am", "hy", "as", "az", "eu", "be", "bs", "bg", "ca", "zh-HK", "zh-CN", "zh-TW",
+    "hr", "cs", "da", "nl", "nl-BE", "en-AU", "en-CA", "et", "fil", "fi", "fr-CA", "gl", "ka", "el",
+    "he", "hu", "is", "kk", "km", "ky"
+  ]
+}
