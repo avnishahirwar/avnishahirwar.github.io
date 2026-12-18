@@ -29407,5 +29407,47 @@
     "category": "Finance",
     "keywords": "bank interest rates directory, official bank fd rates, bank home loan rate pages",
     "description": "Direct links to the official deposit and home loan rate pages of major Indian banks, each one fetched and confirmed with the date it was checked."
+  },
+  {
+    "name": "Advanced Math Calculator",
+    "url": "/calculators/advanced-math-calculator.html",
+    "category": "Mathematics",
+    "keywords": "advanced math graphing derivative integral quadratic matrix",
+    "description": "Use a free advanced math workspace for graphing functions, numerical derivatives, definite integrals, quadratic roots and 2×2 matrix calculations."
+  },
+  {
+    "name": "Day of the Week for a Historical Date",
+    "url": "/calculators/day-of-week-for-historical-date-calculator.html",
+    "category": "Date & Time",
+    "keywords": "historical date weekday Julian Gregorian calendar",
+    "description": "Find the weekday of a historical date in the Julian or Gregorian calendar and compare the equivalent date in the other calendar."
+  },
+  {
+    "name": "Indian Eras Year Converter",
+    "url": "/calculators/indian-eras-year-converter.html",
+    "category": "Date & Time",
+    "keywords": "Indian eras year converter Vikram Shaka Kali Yuga Buddhist Bengali Gupta Kollam",
+    "description": "Compare a Gregorian year with Vikram Samvat, Shaka Samvat, Kali Yuga, Buddhist Era, Bengali San, Gupta and Kollam year systems."
+  },
+  {
+    "name": "Julian to Gregorian Date Converter",
+    "url": "/calculators/julian-to-gregorian-date-converter.html",
+    "category": "Date & Time",
+    "keywords": "Julian Gregorian date converter old style new style calendar",
+    "description": "Convert dates between the Julian and Gregorian calendars and review the weekday, Julian Day Number and day difference."
+  },
+  {
+    "name": "MACT Claim Compensation Calculator",
+    "url": "/calculators/mact-claim-compensation-calculator.html",
+    "category": "Legal & Insurance",
+    "keywords": "MACT claim compensation motor accident fatal claim Sarla Verma multiplier India",
+    "description": "Estimate fatal motor-accident dependency compensation in India using accepted income, future prospects and the Sarla Verma multiplier, with case-status-aware conventional heads and legal limitations."
+  },
+  {
+    "name": "Reign Length Calculator",
+    "url": "/calculators/reign-length-calculator.html",
+    "category": "Date & Time",
+    "keywords": "reign length calculator monarch king queen accession end date",
+    "description": "Calculate a monarch's reign in years, months and days from accession and end dates, with worked examples."
   }
 ]

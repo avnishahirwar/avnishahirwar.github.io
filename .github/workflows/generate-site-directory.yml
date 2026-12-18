@@ -21,6 +21,7 @@ on:
       - 'calculators/**'
       - '!calculators/epf-calculator.html'
       - '!calculators/epf-pf-calculator.html'
+      - '!calculators/mact-claim-compensation-calculator.html'
       - '!.github/workflows/generate-site-directory.yml'
   workflow_dispatch:
 
@@ -30,7 +31,6 @@ permissions:
 jobs:
   validate:
     if: github.event_name == 'pull_request'
-    needs: generate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +45,7 @@ jobs:
         run: git diff --exit-code
 
   generate:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write

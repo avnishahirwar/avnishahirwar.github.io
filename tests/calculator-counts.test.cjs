@@ -10,7 +10,12 @@ const {catalogueCount, publishedCalculatorEntries, directoryRoutes, transformedF
 const root = path.join(__dirname, '..');
 const qualityReviewCategoryIds = new Set(['astrology-numerology', 'government-schemes', 'technology-computing-ai']);
 const qualityReviewRoutes = new Set(require('../config/site-directory-category-assignments.json').categories
-  .filter(category => qualityReviewCategoryIds.has(category.id)).flatMap(category => category.urls));
+  .filter(category => qualityReviewCategoryIds.has(category.id))
+  .flatMap(category => category.urls)
+  .filter(url => {
+    const html = fs.readFileSync(path.join(root, url.slice(1)), 'utf8');
+    return /<meta[^>]+name="robots"[^>]+content="noindex/i.test(html);
+  }));
 
 function sitemapCalculatorUrls() {
   const sitemapFiles = ['sitemap.xml', 'sitemap-architecture.xml', ...fs.readdirSync(root).filter(file => /^sitemap-daily-\d{4}-\d{2}-\d{2}\.xml$/.test(file))];
@@ -194,7 +199,8 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   const generateStart = workflow.indexOf('  generate:', validateStart);
   assert.ok(validateStart >= 0 && generateStart > validateStart, 'workflow should define validate before generate');
   const validate = workflow.slice(validateStart, generateStart);
-  assert.match(validate, /needs: generate/);
+  assert.doesNotMatch(validate, /needs: generate/,'PR validation is the generator dry-run; the write-enabled generate job is intentionally push-only.');
+  assert.match(workflow, /generate:\s+if: github\.event_name != 'pull_request'/);
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --exit-code'));
   assert.ok(workflow.includes("'!.github/workflows/generate-site-directory.yml'"), "workflow edits must be explicitly excluded from PR generator triggers");

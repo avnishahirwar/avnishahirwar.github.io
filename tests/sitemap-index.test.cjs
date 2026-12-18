@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://friendlycalculator.in';
 const index = fs.readFileSync(path.join(root, 'sitemap-index.xml'), 'utf8');
@@ -19,9 +20,9 @@ test('top-level sitemap index is valid and points to the canonical sitemap set',
     `https://friendlycalculator.in/sitemap.xml`,
     `https://friendlycalculator.in/sitemap-uk-us.xml`,
     `https://friendlycalculator.in/sitemap-architecture.xml`,
-    `https://friendlycalculator.in/sitemap-news.xml`,
     ...(hasRecentNews ? [`https://friendlycalculator.in/sitemap-news.xml`] : []),
-    `https://friendlycalculator.in/sitemap-newsroom.xml`
+    `https://friendlycalculator.in/sitemap-newsroom.xml`,
+    `https://friendlycalculator.in/sitemap-additions.xml`
   ];
   assert.deepEqual(urls.slice(0, expectedBase.length), expectedBase);
   assert.ok(urls.length > expectedBase.length, 'Root index includes individual locale URL-set files.');
@@ -40,6 +41,16 @@ test('canonical sitemap gives every public URL a valid lastmod date', () => {
   for (const entry of entries) {
     assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, 'every canonical URL has an ISO date last modified');
   }
+});
+
+
+test('sitemap lastmod uses the page-specific Git change date', () => {
+  const expected = execFileSync('git', [
+    'log', '-1', '--format=%cs', '--', 'affiliate-disclosure.html'
+  ], { cwd: root, encoding: 'utf8' }).trim();
+  const entry = sitemap.match(/<url><loc>https:\/\/friendlycalculator\.in\/affiliate-disclosure\.html<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/);
+  assert.ok(entry, 'affiliate disclosure URL has a sitemap entry');
+  assert.equal(entry[1], expected, 'an unchanged page must not be marked modified on the workflow run date');
 });
 
 test('robots declares the top-level sitemap index and keeps crawler policy public', () => {

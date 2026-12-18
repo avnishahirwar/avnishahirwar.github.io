@@ -772,3 +772,4 @@ Disallow: /calculator/payment-test.html
 Disallow: /admin/
 Disallow: /tests/
 Disallow: /avnish-ai/
+Sitemap: https://friendlycalculator.in/sitemap-news.xml

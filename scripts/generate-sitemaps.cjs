@@ -89,7 +89,7 @@ function loadLastmodMap() {
     // Read file dates in one Git history walk instead of spawning a process
     // for every HTML page in the repository.
     const history = execFileSync('git', [
-      'log', '--format=@@%cs', '--name-only', '--no-renames', '--', '*.html'
+      'log', '-z', '--format=@@%cs', '--name-only', '--no-renames', '--', '*.html'
     ], {
       cwd: ROOT,
       encoding: 'utf8',
@@ -98,12 +98,16 @@ function loadLastmodMap() {
       timeout: 120000
     });
     let currentDate = '';
-    for (const line of history.split(/\r?\n/)) {
-      if (line.startsWith('@@')) {
-        currentDate = line.slice(2).trim();
-      } else if (currentDate && line && !lastmodByFile.has(line)) {
+    // NUL-delimited output keeps commit dates separate from every file path,
+    // including paths containing spaces or unusual characters.
+    for (const record of history.split('\0')) {
+      const value = record.trim();
+      if (!value) continue;
+      if (value.startsWith('@@')) {
+        currentDate = value.slice(2).trim();
+      } else if (currentDate && !lastmodByFile.has(value)) {
         // Git history is newest-first; the first date is the latest change.
-        lastmodByFile.set(line, currentDate);
+        lastmodByFile.set(value, currentDate);
       }
     }
   } catch {

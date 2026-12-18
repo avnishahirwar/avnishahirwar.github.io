@@ -60,17 +60,26 @@ test('AdSense publisher script loads only on the canonical production hostname',
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
   function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
     const inserted = [];
+    const content = Array(words).fill('content').join(' ');
     const document = {
+      readyState: 'complete',
       documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
       querySelector: selector => {
-        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
+        if (selector === 'main') return hasMain ? { innerText: content, textContent: content } : null;
         if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        if (selector === 'title') return { textContent: 'Example calculator' };
+        if (selector === 'meta[name="description"]') return { getAttribute: () => 'A clear calculator description with inputs, method, example and assumptions for visitors.' };
+        if (selector === 'link[rel="canonical"]') return { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' };
         return null;
       },
+      querySelectorAll: selector => selector === 'main h1' ? [{}] : [],
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    vm.runInNewContext(gate, {
+      window: { location: { hostname, pathname: '/calculators/example.html' }, __fcCmpLoaded: true, addEventListener() {} },
+      document
+    });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -2423,13 +2432,15 @@ test('money and biology directories provide complete social preview image metada
   }
 });
 
-test('calculator pages show the requested non-advice disclaimer beside the calculator', () => {
+test('calculator pages show category-aware, machine-readable use notices beside the calculator', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  assert.match(shell, /fc-calculator-disclaimer/);
-  assert.match(shell, /Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice\./);
-  assert.match(shell, /localTarget\|\|main/);
-  assert.match(css, /\.fc-calculator-disclaimer\s*\{/);
+  assert.ok(shell.includes('fc-contextual-use-note'));
+  assert.ok(shell.includes('data-fc-disclaimer-category'));
+  assert.ok(shell.includes('data-fc-machine-readable'));
+  assert.ok(shell.includes('Read the full Disclaimer'));
+  assert.ok(!shell.includes('Calculators on the site provide illustrations'));
+  assert.ok(css.includes('.fc-calculator-disclaimer,.fc-contextual-use-note{'));
 });
 
 
