@@ -19,16 +19,16 @@ function normalizeRoute(value) {
   try {
     const url = new URL(String(value || ''), 'https://friendlycalculator.in');
     if (url.origin !== 'https://friendlycalculator.in' || url.search || url.hash) return null;
-    return url.pathname.replace(/\\/+/g, '/').replace(/\\/$/, '') || '/';
+    return url.pathname.replace(/\/+/g, '/').replace(/\/$/, '') || '/';
   } catch {
     return null;
   }
 }
 
 function readCount(html) {
-  const tag = html.match(/<meta\\b(?=[^>]*\\bname=["']fc-catalogue-count["'])[^>]*>/i)?.[0];
+  const tag = html.match(/<meta\b(?=[^>]*\bname=["']fc-catalogue-count["'])[^>]*>/i)?.[0];
   if (!tag) return null;
-  const value = tag.match(/\\bcontent=["']([\\d,]+)["']/i)?.[1];
+  const value = tag.match(/\bcontent=["']([\d,]+)["']/i)?.[1];
   return value ? Number(value.replace(/,/g, '')) : null;
 }
 
@@ -63,8 +63,8 @@ function audit() {
     const count = readCount(html);
     if (count === null) missingCounts.push({ locale, file: path.relative(ROOT, file) });
     else if (count !== total) staleCounts.push({ locale, expected: total, actual: count, file: path.relative(ROOT, file) });
-    if (/<meta\\b[^>]*\\bname=["']robots["'][^>]*\\bcontent=["'][^"']*\\bnoindex\\b/i.test(html) ||
-        /<meta\\b[^>]*\\bcontent=["'][^"']*\\bnoindex\\b[^>]*\\bname=["']robots["']/i.test(html)) {
+    if (/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*\bnoindex\b/i.test(html) ||
+        /<meta\b[^>]*\bcontent=["'][^"']*\bnoindex\b[^>]*\bname=["']robots["']/i.test(html)) {
       heldNoindexLocales.push(locale);
     }
   }
@@ -83,7 +83,7 @@ function audit() {
 function main() {
   const { result, problems } = audit();
   if (process.argv.includes('--json')) {
-    process.stdout.write(JSON.stringify(result, null, 2) + '\\n');
+    process.stdout.write(JSON.stringify(result, null, 2) + '\n');
   } else {
     console.log('Friendly Calculator catalogue consistency audit');
     console.log('Published catalogue:', result.catalogue.total);
