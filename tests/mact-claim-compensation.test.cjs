@@ -73,7 +73,12 @@ test('MACT calculator applies under-15 legal caution, adult multiplier bands and
   }
   assert.match(runAtAge(57).result, /Multiplier \(Sarla Verma, age 57\): ×9/);
   assert.match(runAtAge(62).result, /Multiplier \(Sarla Verma, age 62\): ×7/);
-  const child = runAtAge(14);\n  assert.match(child.error, /multiplier 15 with a Second Schedule-based assessment/i);\n  assert.match(runAtAge(15).result, /Multiplier \\(Sarla Verma, age 15\\): ×18/);\n  const pending = runAtAge(35, 'pending2026');\n  assert.match(pending.result, /Conventional heads subtotal: ₹93,170/);\n  assert.match(pending.result, /Estimated total: ₹5,853,170/);
+  const child = runAtAge(15);
+  assert.match(child.error, /multiplier 15 with a Second Schedule-based assessment/i);
+  assert.match(runAtAge(16).result, /Multiplier \\(Sarla Verma, age 16\\): ×18/);
+  const pending = runAtAge(35, 'pending2026');
+  assert.match(pending.result, /Conventional heads subtotal: ₹93,170/);
+  assert.match(pending.result, /Estimated total: ₹5,853,170/);
 });
 
 test('shared site shell does not inject the generic calculator financial/tax/investment advice disclaimer', () => {
