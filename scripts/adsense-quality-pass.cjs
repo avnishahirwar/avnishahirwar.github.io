@@ -99,6 +99,8 @@ function setNoindex(file, html) {
 }
 
 function setIndex(file, html) {
+  // YMYL guard: medicine and clinical pages carry this marker and stay noindex until professionally reviewed.
+  if (html.includes('<!--fc-med-safety-->')) return;
   if (DRY) { touched.push(file); return; }
   fs.writeFileSync(file, applyIndex(html));
   touched.push(file);
