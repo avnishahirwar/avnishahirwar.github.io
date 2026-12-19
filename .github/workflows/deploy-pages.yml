@@ -12,7 +12,9 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  # A full locale build can outlive a later push. Cancel stale builds so the
+  # latest committed SEO/content state is not left waiting behind old output.
+  cancel-in-progress: true
 
 env:
   # These locale folders hold English duplicate pages that are already noindex.
