@@ -4,7 +4,7 @@
    "label": "Privacy Policy",
    "path": "/calculator/privacy.html",
    "exists": true,
-   "words": 2524,
+   "words": 3018,
    "has_title": true,
    "indexable": true
   },
@@ -12,7 +12,7 @@
    "label": "About Us",
    "path": "/calculator/about.html",
    "exists": true,
-   "words": 11209,
+   "words": 14946,
    "has_title": true,
    "indexable": true
   },
@@ -44,7 +44,7 @@
    "label": "Editorial policy",
    "path": "/calculator/editorial-policy.html",
    "exists": true,
-   "words": 832,
+   "words": 829,
    "has_title": true,
    "indexable": true
   },
@@ -66,17 +66,76 @@
   ]
  },
  "content": {
-  "calculator_pages": 4207,
-  "thin_but_noindex": 1969,
-  "thin_but_indexable": [],
-  "thin_indexable_count": 0,
+  "calculator_pages": 4208,
+  "thin_but_noindex": 697,
+  "thin_but_indexable": [
+   [
+    "100-day-calculator.html",
+    378
+   ],
+   [
+    "120-day-calculator.html",
+    389
+   ],
+   [
+    "3x-rent-calculator.html",
+    380
+   ],
+   [
+    "60-day-calculator.html",
+    389
+   ],
+   [
+    "absolute-value-calculator.html",
+    310
+   ],
+   [
+    "absolute-value-equation-calculator.html",
+    379
+   ],
+   [
+    "absolute-value-inequalities-calculator.html",
+    344
+   ],
+   [
+    "ac-size-btu-calculator.html",
+    396
+   ],
+   [
+    "acceleration-due-to-gravity-calculator.html",
+    388
+   ],
+   [
+    "activation-energy-calculator.html",
+    375
+   ],
+   [
+    "activity-coefficient-calculator.html",
+    351
+   ],
+   [
+    "actual-cash-value-calculator.html",
+    387
+   ],
+   [
+    "afr-calculator-air-fuel-ratio.html",
+    365
+   ],
+   [
+    "ai-inference-cost-calculator.html",
+    328
+   ],
+   [
+    "alfven-velocity-calculator.html",
+    375
+   ]
+  ],
+  "thin_indexable_count": 1130,
   "ad_on_thin_indexable": [],
   "placeholders": {
-   "undefined": 19
+   "undefined": 18
   },
   "placeholder_pages": [
-   "area-of-a-circle-calculator.html:undefined",
-   "area-of-a-rectangle-calculator.html:undefined",
    "basic-calculator.html:undefined",
    "cross-price-elasticity-calculator.html:undefined",
    "divisibility-test-calculator.html:undefined",
@@ -86,13 +145,15 @@
    "harmonic-mean-calculator.html:undefined",
    "lc-resonant-frequency-calculator.html:undefined",
    "modulo-calculator.html:undefined",
-   "percentage-calculator.html:undefined"
+   "percentage-calculator.html:undefined",
+   "percentage-change-calculator.html:undefined",
+   "percentage-difference-calculator.html:undefined"
   ],
   "banned_topics": []
  },
  "offsite_images": {},
  "navigation": {
-  "links_checked": 2531,
+  "links_checked": 3638,
   "broken": [
    "//www.googletagmanager.com"
   ],
@@ -103,7 +164,7 @@
   "pages_with_ad_code": 0,
   "hidden_ad_tags": [],
   "click_here_labels": [],
-  "pages_opted_in_auto_ads": 738
+  "pages_opted_in_auto_ads": 735
  },
  "age": {
   "children_statement": true,
