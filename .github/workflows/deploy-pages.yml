@@ -73,6 +73,11 @@ jobs:
       - name: Apply staged public SEO and policy fixes
         run: python3 scripts/deploy-public-quality-fixes.py _site
 
+      # Add restrained route-specific keyword metadata only to indexable pages;
+      # noindex and refresh-redirect pages are intentionally excluded.
+      - name: Add route-specific SEO keyword metadata
+        run: python3 scripts/inject-seo-keywords.py _site
+
       # Makes the remaining locale calculator URLs resolve instead of returning
       # 404: a small noindex redirect page forwards to the English calculator,
       # which is the same content. The split between full pages and redirects
