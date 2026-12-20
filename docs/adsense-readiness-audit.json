@@ -4,7 +4,7 @@
    "label": "Privacy Policy",
    "path": "/calculator/privacy.html",
    "exists": true,
-   "words": 3018,
+   "words": 3015,
    "has_title": true,
    "indexable": true
   },
@@ -67,24 +67,8 @@
  },
  "content": {
   "calculator_pages": 4208,
-  "thin_but_noindex": 697,
+  "thin_but_noindex": 1610,
   "thin_but_indexable": [
-   [
-    "100-day-calculator.html",
-    378
-   ],
-   [
-    "120-day-calculator.html",
-    389
-   ],
-   [
-    "3x-rent-calculator.html",
-    380
-   ],
-   [
-    "60-day-calculator.html",
-    389
-   ],
    [
     "absolute-value-calculator.html",
     310
@@ -98,14 +82,6 @@
     344
    ],
    [
-    "ac-size-btu-calculator.html",
-    396
-   ],
-   [
-    "acceleration-due-to-gravity-calculator.html",
-    388
-   ],
-   [
     "activation-energy-calculator.html",
     375
    ],
@@ -114,23 +90,47 @@
     351
    ],
    [
-    "actual-cash-value-calculator.html",
-    387
-   ],
-   [
     "afr-calculator-air-fuel-ratio.html",
     365
    ],
    [
-    "ai-inference-cost-calculator.html",
-    328
+    "allele-frequency-calculator.html",
+    382
    ],
    [
-    "alfven-velocity-calculator.html",
-    375
+    "alligation-calculator.html",
+    363
+   ],
+   [
+    "annealing-temperature-calculator.html",
+    389
+   ],
+   [
+    "anova-calculator.html",
+    309
+   ],
+   [
+    "appliance-energy-cost-calculator.html",
+    381
+   ],
+   [
+    "apy-eligibility-pension-planner.html",
+    355
+   ],
+   [
+    "area-converter.html",
+    310
+   ],
+   [
+    "arithmetic-progression-calculator.html",
+    318
+   ],
+   [
+    "aspect-ratio-calculator.html",
+    323
    ]
   ],
-  "thin_indexable_count": 1130,
+  "thin_indexable_count": 217,
   "ad_on_thin_indexable": [],
   "placeholders": {
    "undefined": 18
@@ -164,7 +164,7 @@
   "pages_with_ad_code": 0,
   "hidden_ad_tags": [],
   "click_here_labels": [],
-  "pages_opted_in_auto_ads": 735
+  "pages_opted_in_auto_ads": 2196
  },
  "age": {
   "children_statement": true,
