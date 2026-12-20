@@ -5,8 +5,17 @@
   if (document.documentElement.dataset.localePublication === 'fallback' ||
       document.documentElement.dataset.qualityPass === 'thin') return;
 
-  function loadAdsAfterCmp() {
-    if (window.__fcCmpLoaded !== true) return;
+  var cmpFallbackUsed = false;
+  function loadAdsAfterCmp(useNonPersonalisedFallback) {
+    var cmpReady = window.__fcCmpLoaded === true;
+    if (!cmpReady) {
+      // Do not bypass Funding Choices for EEA-like browsers. For other
+      // regions, a temporary CMP network failure must not make every eligible
+      // page permanently ad-free; load conservative non-personalised ads.
+      if (!useNonPersonalisedFallback || window.__fcCmpEeaLike !== false || cmpFallbackUsed) return;
+      cmpFallbackUsed = true;
+      window.google_ad_personalization_signals = 0;
+    }
     // Keep ads away from account, consent, policy, contact, embed and software
     // surfaces. These routes are navigation/utility experiences, not ad content
     // pages, and should remain unambiguous for users and crawlers.
@@ -45,11 +54,16 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadAdsAfterCmp, { once: true });
+    document.addEventListener('DOMContentLoaded', function () { loadAdsAfterCmp(false); }, { once: true });
   } else {
-    loadAdsAfterCmp();
+    loadAdsAfterCmp(false);
   }
   // Funding Choices can finish after DOMContentLoaded. Keep listening so the
   // gate never needs to load the publisher script before the CMP is ready.
-  window.addEventListener('fc:cmp-ready', loadAdsAfterCmp, { once: true });
+  window.addEventListener('fc:cmp-ready', function () { loadAdsAfterCmp(false); }, { once: true });
+  window.addEventListener('fc:cmp-error', function () { loadAdsAfterCmp(true); }, { once: true });
+  // If the CMP request hangs instead of emitting an error, recover only for
+  // non-EEA-like browsers after a short timeout. Consent protection remains
+  // intact for EEA-like browsers.
+  window.setTimeout(function () { loadAdsAfterCmp(true); }, 5000);
 })();
