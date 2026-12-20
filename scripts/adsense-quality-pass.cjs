@@ -29,6 +29,16 @@ const REVIEW_MARK = 'data-fc-quality-review="hard-thin"';
 const ALIAS_MARK = 'data-fc-seo-consolidation="canonical-alias"';
 
 const read = f => fs.readFileSync(f, 'utf8');
+const QUALITY_REVIEW_ROUTES = new Set((() => {
+  try {
+    const config = JSON.parse(read(path.join(ROOT, 'config/site-directory-category-assignments.json')));
+    return config.categories
+      .filter(category => ['astrology-numerology', 'government-schemes', 'technology-computing-ai'].includes(category.id))
+      .flatMap(category => category.urls);
+  } catch {
+    return [];
+  }
+})());
 const hasNoindex = html => /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
   /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
 const hasManagedNoindex = html => html.includes(REVIEW_MARK) || html.includes(ALIAS_MARK);
@@ -130,6 +140,20 @@ for (const name of fs.readdirSync(enDir)) {
   const file = path.join(enDir, name);
   const html = read(file);
   const slug = name.replace(/\.html$/, '');
+  const route = '/calculators/' + name;
+  if (QUALITY_REVIEW_ROUTES.has(route)) {
+    if (!hasNoindex(html) || !html.includes(REVIEW_MARK) || html.includes(MARK)) {
+      const reviewTag = '<meta name="robots" content="noindex,follow" ' + REVIEW_MARK + '>';
+      const marked = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i.test(html)
+        ? html.replace(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i, reviewTag)
+        : html.replace(/<\/head>/i, reviewTag + '</head>');
+      if (!DRY) fs.writeFileSync(file, marked);
+      touched.push(file);
+    }
+    noindexEn.add(name);
+    stats.english++;
+    continue;
+  }
   if (protectedSlugs.has(slug) || inHreflangCluster(html)) {
     protectedSlugs.add(slug);
     // These pages are meant to be indexable, but the branch used to skip them outright,

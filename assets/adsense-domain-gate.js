@@ -7,8 +7,7 @@
 
   var cmpFallbackUsed = false;
   function loadAdsAfterCmp(useNonPersonalisedFallback) {
-    var cmpReady = window.__fcCmpLoaded === true;
-    if (!cmpReady) {
+    if (window.__fcCmpLoaded !== true) {
       // Do not bypass Funding Choices for EEA-like browsers. For other
       // regions, a temporary CMP network failure must not make every eligible
       // page permanently ad-free; load conservative non-personalised ads.
@@ -65,5 +64,7 @@
   // If the CMP request hangs instead of emitting an error, recover only for
   // non-EEA-like browsers after a short timeout. Consent protection remains
   // intact for EEA-like browsers.
-  window.setTimeout(function () { loadAdsAfterCmp(true); }, 5000);
+  if (typeof window.setTimeout === 'function') {
+    window.setTimeout(function () { loadAdsAfterCmp(true); }, 5000);
+  }
 })();
