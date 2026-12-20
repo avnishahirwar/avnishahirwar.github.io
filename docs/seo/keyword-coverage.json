@@ -1,8 +1,8 @@
 {
   "keywords_in_workbook": 1000,
   "distinct_base_topics": 90,
-  "topics_with_page": 73,
-  "topics_missing_page": 17,
+  "topics_with_page": 82,
+  "topics_missing_page": 8,
   "sheets": {
     "1000 Keyword Ideas": 1000,
     "Read Me": 8,
@@ -133,6 +133,27 @@
       "score": 1.0
     },
     {
+      "topic": "capital gains on property calculator",
+      "cluster": "Property & Land",
+      "variants": [
+        "capital gains on property calculator",
+        "capital gains on property calculator online",
+        "free capital gains on property calculator",
+        "capital gains on property calculator with formula",
+        "how to use capital gains on property calculator",
+        "how to calculate using capital gains on property calculator",
+        "capital gains on property calculator example with calculation",
+        "capital gains on property calculator India online",
+        "best capital gains on property calculator",
+        "capital gains on property calculator step by step",
+        "capital gains on property calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/capital-gains-tax-calculator.html",
+      "score": 0.75
+    },
+    {
       "topic": "capital gains tax calculator",
       "cluster": "Tax",
       "variants": [
@@ -192,7 +213,7 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/all-in-one-converter.html",
+      "page": "calculators/cgpa-to-percentage-calculator.html",
       "score": 1.0
     },
     {
@@ -276,7 +297,7 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/credit-card-interest-calculator.html",
+      "page": "calculators/credit-card-emi-calculator.html",
       "score": 1.0
     },
     {
@@ -361,27 +382,6 @@
       "priority": "Medium",
       "variants_count": 11,
       "page": "calculators/epf-calculator.html",
-      "score": 1.0
-    },
-    {
-      "topic": "fd interest calculator",
-      "cluster": "Finance & Loans",
-      "variants": [
-        "FD interest calculator",
-        "FD interest calculator online",
-        "free FD interest calculator",
-        "FD interest calculator with formula",
-        "how to use FD interest calculator",
-        "how to calculate using FD interest calculator",
-        "FD interest calculator example with calculation",
-        "FD interest calculator India online",
-        "best FD interest calculator",
-        "FD interest calculator step by step",
-        "FD interest calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "page": "calculators/fd-calculator.html",
       "score": 1.0
     },
     {
@@ -553,6 +553,27 @@
       "score": 1.0
     },
     {
+      "topic": "home construction cost calculator",
+      "cluster": "Property & Land",
+      "variants": [
+        "home construction cost calculator",
+        "home construction cost calculator online",
+        "free home construction cost calculator",
+        "home construction cost calculator with formula",
+        "how to use home construction cost calculator",
+        "how to calculate using home construction cost calculator",
+        "home construction cost calculator example with calculation",
+        "home construction cost calculator India online",
+        "best home construction cost calculator",
+        "home construction cost calculator step by step",
+        "home construction cost calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/home-construction-cost-calculator.html",
+      "score": 1.0
+    },
+    {
       "topic": "home loan emi calculator",
       "cluster": "Finance & Loans",
       "variants": [
@@ -654,7 +675,7 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/compound-interest-rate-calculator.html",
+      "page": "calculators/bank-interest-rates-directory.html",
       "score": 1.0
     },
     {
@@ -696,7 +717,7 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/land-area-bigha-conversion.html",
+      "page": "calculators/bigha-to-sq-ft-calculator.html",
       "score": 1.0
     },
     {
@@ -826,6 +847,27 @@
       "score": 1.0
     },
     {
+      "topic": "ltcg tax calculator",
+      "cluster": "Tax",
+      "variants": [
+        "LTCG tax calculator",
+        "LTCG tax calculator online",
+        "free LTCG tax calculator",
+        "LTCG tax calculator with formula",
+        "how to use LTCG tax calculator",
+        "how to calculate using LTCG tax calculator",
+        "LTCG tax calculator example with calculation",
+        "LTCG tax calculator India online",
+        "best LTCG tax calculator",
+        "LTCG tax calculator step by step",
+        "LTCG tax calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/capital-gains-tax-calculator.html",
+      "score": 1.0
+    },
+    {
       "topic": "lumpsum calculator",
       "cluster": "Finance & Loans",
       "variants": [
@@ -844,6 +886,27 @@
       "priority": "Medium",
       "variants_count": 11,
       "page": "calculators/lumpsum-calculator.html",
+      "score": 1.0
+    },
+    {
+      "topic": "marks percentage calculator",
+      "cluster": "Education",
+      "variants": [
+        "marks percentage calculator",
+        "marks percentage calculator online",
+        "free marks percentage calculator",
+        "marks percentage calculator with formula",
+        "how to use marks percentage calculator",
+        "how to calculate using marks percentage calculator",
+        "marks percentage calculator example with calculation",
+        "marks percentage calculator India online",
+        "best marks percentage calculator",
+        "marks percentage calculator step by step",
+        "marks percentage calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/marks-percentage-calculator.html",
       "score": 1.0
     },
     {
@@ -1078,6 +1141,27 @@
       "score": 0.8
     },
     {
+      "topic": "property registration charges calculator",
+      "cluster": "Property & Land",
+      "variants": [
+        "property registration charges calculator",
+        "property registration charges calculator online",
+        "free property registration charges calculator",
+        "property registration charges calculator with formula",
+        "how to use property registration charges calculator",
+        "how to calculate using property registration charges calculator",
+        "property registration charges calculator example with calculation",
+        "property registration charges calculator India online",
+        "best property registration charges calculator",
+        "property registration charges calculator step by step",
+        "property registration charges calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/property-registration-charges-calculator.html",
+      "score": 1.0
+    },
+    {
       "topic": "property valuation calculator",
       "cluster": "Property & Land",
       "variants": [
@@ -1116,7 +1200,28 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/rd-calculator.html",
+      "page": "calculators/recurring-deposit-calculator.html",
+      "score": 1.0
+    },
+    {
+      "topic": "recurring deposit calculator",
+      "cluster": "Finance & Loans",
+      "variants": [
+        "recurring deposit calculator",
+        "recurring deposit calculator online",
+        "free recurring deposit calculator",
+        "recurring deposit calculator with formula",
+        "how to use recurring deposit calculator",
+        "how to calculate using recurring deposit calculator",
+        "recurring deposit calculator example with calculation",
+        "recurring deposit calculator India online",
+        "best recurring deposit calculator",
+        "recurring deposit calculator step by step",
+        "recurring deposit calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/recurring-deposit-calculator.html",
       "score": 1.0
     },
     {
@@ -1158,7 +1263,7 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/property-investment-calculator.html",
+      "page": "calculators/real-estate-rent-yield.html",
       "score": 1.0
     },
     {
@@ -1284,7 +1389,7 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "page": "calculators/income-tax-calculator.html",
+      "page": "calculator/tax.html",
       "score": 1.0
     },
     {
@@ -1306,6 +1411,27 @@
       "priority": "Medium",
       "variants_count": 11,
       "page": "calculators/semester-grade-calculator.html",
+      "score": 1.0
+    },
+    {
+      "topic": "sgpa calculator",
+      "cluster": "Education",
+      "variants": [
+        "SGPA calculator",
+        "SGPA calculator online",
+        "free SGPA calculator",
+        "SGPA calculator with formula",
+        "how to use SGPA calculator",
+        "how to calculate using SGPA calculator",
+        "SGPA calculator example with calculation",
+        "SGPA calculator India online",
+        "best SGPA calculator",
+        "SGPA calculator step by step",
+        "SGPA calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/sgpa-calculator.html",
       "score": 1.0
     },
     {
@@ -1351,6 +1477,27 @@
       "score": 1.0
     },
     {
+      "topic": "square metre to square feet calculator",
+      "cluster": "Property & Land",
+      "variants": [
+        "square metre to square feet calculator",
+        "square metre to square feet calculator online",
+        "free square metre to square feet calculator",
+        "square metre to square feet calculator with formula",
+        "how to use square metre to square feet calculator",
+        "how to calculate using square metre to square feet calculator",
+        "square metre to square feet calculator example with calculation",
+        "square metre to square feet calculator India online",
+        "best square metre to square feet calculator",
+        "square metre to square feet calculator step by step",
+        "square metre to square feet calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/square-metre-to-square-feet-calculator.html",
+      "score": 1.0
+    },
+    {
       "topic": "stamp duty and registration charges calculator",
       "cluster": "Property & Land",
       "variants": [
@@ -1368,7 +1515,7 @@
       ],
       "priority": "High",
       "variants_count": 11,
-      "page": "calculators/stamp-duty-registration-charges-india-calculator.html",
+      "page": "calculators/property-registration-charges-calculator.html",
       "score": 1.0
     },
     {
@@ -1389,7 +1536,28 @@
       ],
       "priority": "High",
       "variants_count": 11,
-      "page": "calculators/stamp-duty-calculator.html",
+      "page": "calculators/property-registration-charges-calculator.html",
+      "score": 1.0
+    },
+    {
+      "topic": "stcg tax calculator",
+      "cluster": "Tax",
+      "variants": [
+        "STCG tax calculator",
+        "STCG tax calculator online",
+        "free STCG tax calculator",
+        "STCG tax calculator with formula",
+        "how to use STCG tax calculator",
+        "how to calculate using STCG tax calculator",
+        "STCG tax calculator example with calculation",
+        "STCG tax calculator India online",
+        "best STCG tax calculator",
+        "STCG tax calculator step by step",
+        "STCG tax calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/capital-gains-tax-calculator.html",
       "score": 1.0
     },
     {
@@ -1540,6 +1708,27 @@
       "score": 1.0
     },
     {
+      "topic": "two wheeler loan calculator",
+      "cluster": "Finance & Loans",
+      "variants": [
+        "two wheeler loan calculator",
+        "two wheeler loan calculator online",
+        "free two wheeler loan calculator",
+        "two wheeler loan calculator with formula",
+        "how to use two wheeler loan calculator",
+        "how to calculate using two wheeler loan calculator",
+        "two wheeler loan calculator example with calculation",
+        "two wheeler loan calculator India online",
+        "best two wheeler loan calculator",
+        "two wheeler loan calculator step by step",
+        "two wheeler loan calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "page": "calculators/bike-loan-calculator.html",
+      "score": 1.0
+    },
+    {
       "topic": "xirr calculator",
       "cluster": "Finance & Loans",
       "variants": [
@@ -1584,27 +1773,6 @@
       "score": 0.5
     },
     {
-      "topic": "capital gains on property calculator",
-      "cluster": "Property & Land",
-      "variants": [
-        "capital gains on property calculator",
-        "capital gains on property calculator online",
-        "free capital gains on property calculator",
-        "capital gains on property calculator with formula",
-        "how to use capital gains on property calculator",
-        "how to calculate using capital gains on property calculator",
-        "capital gains on property calculator example with calculation",
-        "capital gains on property calculator India online",
-        "best capital gains on property calculator",
-        "capital gains on property calculator step by step",
-        "capital gains on property calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/capital-gains-tax-calculator.html",
-      "score": 0.5
-    },
-    {
       "topic": "credit weighted cgpa calculator",
       "cluster": "Education",
       "variants": [
@@ -1622,8 +1790,29 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "nearest_page": "calculators/all-in-one-converter.html",
-      "score": 0.33
+      "nearest_page": "calculators/sgpa-calculator.html",
+      "score": 0.67
+    },
+    {
+      "topic": "fd interest calculator",
+      "cluster": "Finance & Loans",
+      "variants": [
+        "FD interest calculator",
+        "FD interest calculator online",
+        "free FD interest calculator",
+        "FD interest calculator with formula",
+        "how to use FD interest calculator",
+        "how to calculate using FD interest calculator",
+        "FD interest calculator example with calculation",
+        "FD interest calculator India online",
+        "best FD interest calculator",
+        "FD interest calculator step by step",
+        "FD interest calculator with results"
+      ],
+      "priority": "Medium",
+      "variants_count": 11,
+      "nearest_page": "calculators/bank-interest-rates-directory.html",
+      "score": 0.5
     },
     {
       "topic": "guideline value calculator",
@@ -1647,90 +1836,6 @@
       "score": 0.5
     },
     {
-      "topic": "home construction cost calculator",
-      "cluster": "Property & Land",
-      "variants": [
-        "home construction cost calculator",
-        "home construction cost calculator online",
-        "free home construction cost calculator",
-        "home construction cost calculator with formula",
-        "how to use home construction cost calculator",
-        "how to calculate using home construction cost calculator",
-        "home construction cost calculator example with calculation",
-        "home construction cost calculator India online",
-        "best home construction cost calculator",
-        "home construction cost calculator step by step",
-        "home construction cost calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/construction-cost-per-square-foot-calculator.html",
-      "score": 0.67
-    },
-    {
-      "topic": "ltcg tax calculator",
-      "cluster": "Tax",
-      "variants": [
-        "LTCG tax calculator",
-        "LTCG tax calculator online",
-        "free LTCG tax calculator",
-        "LTCG tax calculator with formula",
-        "how to use LTCG tax calculator",
-        "how to calculate using LTCG tax calculator",
-        "LTCG tax calculator example with calculation",
-        "LTCG tax calculator India online",
-        "best LTCG tax calculator",
-        "LTCG tax calculator step by step",
-        "LTCG tax calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/advance-tax-calculator.html",
-      "score": 0.5
-    },
-    {
-      "topic": "marks percentage calculator",
-      "cluster": "Education",
-      "variants": [
-        "marks percentage calculator",
-        "marks percentage calculator online",
-        "free marks percentage calculator",
-        "marks percentage calculator with formula",
-        "how to use marks percentage calculator",
-        "how to calculate using marks percentage calculator",
-        "marks percentage calculator example with calculation",
-        "marks percentage calculator India online",
-        "best marks percentage calculator",
-        "marks percentage calculator step by step",
-        "marks percentage calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/absence-percentage-calculator.html",
-      "score": 0.5
-    },
-    {
-      "topic": "property registration charges calculator",
-      "cluster": "Property & Land",
-      "variants": [
-        "property registration charges calculator",
-        "property registration charges calculator online",
-        "free property registration charges calculator",
-        "property registration charges calculator with formula",
-        "how to use property registration charges calculator",
-        "how to calculate using property registration charges calculator",
-        "property registration charges calculator example with calculation",
-        "property registration charges calculator India online",
-        "best property registration charges calculator",
-        "property registration charges calculator step by step",
-        "property registration charges calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/stamp-duty-registration-charges-india-calculator.html",
-      "score": 0.67
-    },
-    {
       "topic": "real estate roi calculator",
       "cluster": "Property & Land",
       "variants": [
@@ -1752,27 +1857,6 @@
       "score": 0.67
     },
     {
-      "topic": "recurring deposit calculator",
-      "cluster": "Finance & Loans",
-      "variants": [
-        "recurring deposit calculator",
-        "recurring deposit calculator online",
-        "free recurring deposit calculator",
-        "recurring deposit calculator with formula",
-        "how to use recurring deposit calculator",
-        "how to calculate using recurring deposit calculator",
-        "recurring deposit calculator example with calculation",
-        "recurring deposit calculator India online",
-        "best recurring deposit calculator",
-        "recurring deposit calculator step by step",
-        "recurring deposit calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/cd-calculator-certificate-of-deposit.html",
-      "score": 0.5
-    },
-    {
       "topic": "rgpv sgpa calculator",
       "cluster": "Education",
       "variants": [
@@ -1791,69 +1875,6 @@
       "priority": "High",
       "variants_count": 11,
       "nearest_page": "calculators/rgpv-cgpa-to-percentage-calculator.html",
-      "score": 0.5
-    },
-    {
-      "topic": "sgpa calculator",
-      "cluster": "Education",
-      "variants": [
-        "SGPA calculator",
-        "SGPA calculator online",
-        "free SGPA calculator",
-        "SGPA calculator with formula",
-        "how to use SGPA calculator",
-        "how to calculate using SGPA calculator",
-        "SGPA calculator example with calculation",
-        "SGPA calculator India online",
-        "best SGPA calculator",
-        "SGPA calculator step by step",
-        "SGPA calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": null,
-      "score": 0.0
-    },
-    {
-      "topic": "square metre to square feet calculator",
-      "cluster": "Property & Land",
-      "variants": [
-        "square metre to square feet calculator",
-        "square metre to square feet calculator online",
-        "free square metre to square feet calculator",
-        "square metre to square feet calculator with formula",
-        "how to use square metre to square feet calculator",
-        "how to calculate using square metre to square feet calculator",
-        "square metre to square feet calculator example with calculation",
-        "square metre to square feet calculator India online",
-        "best square metre to square feet calculator",
-        "square metre to square feet calculator step by step",
-        "square metre to square feet calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/acres-to-square-feet-calculator.html",
-      "score": 0.67
-    },
-    {
-      "topic": "stcg tax calculator",
-      "cluster": "Tax",
-      "variants": [
-        "STCG tax calculator",
-        "STCG tax calculator online",
-        "free STCG tax calculator",
-        "STCG tax calculator with formula",
-        "how to use STCG tax calculator",
-        "how to calculate using STCG tax calculator",
-        "STCG tax calculator example with calculation",
-        "STCG tax calculator India online",
-        "best STCG tax calculator",
-        "STCG tax calculator step by step",
-        "STCG tax calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/advance-tax-calculator.html",
       "score": 0.5
     },
     {
@@ -1895,29 +1916,8 @@
       ],
       "priority": "Medium",
       "variants_count": 11,
-      "nearest_page": "calculators/income-tax-advance-installment.html",
+      "nearest_page": "calculators/capital-gains-tax-calculator.html",
       "score": 0.5
-    },
-    {
-      "topic": "two wheeler loan calculator",
-      "cluster": "Finance & Loans",
-      "variants": [
-        "two wheeler loan calculator",
-        "two wheeler loan calculator online",
-        "free two wheeler loan calculator",
-        "two wheeler loan calculator with formula",
-        "how to use two wheeler loan calculator",
-        "how to calculate using two wheeler loan calculator",
-        "two wheeler loan calculator example with calculation",
-        "two wheeler loan calculator India online",
-        "best two wheeler loan calculator",
-        "two wheeler loan calculator step by step",
-        "two wheeler loan calculator with results"
-      ],
-      "priority": "Medium",
-      "variants_count": 11,
-      "nearest_page": "calculators/mixture-ratio-two-wheeler.html",
-      "score": 0.67
     }
   ]
 }
