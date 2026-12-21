@@ -4,7 +4,7 @@
    "label": "Privacy Policy",
    "path": "/calculator/privacy.html",
    "exists": true,
-   "words": 3015,
+   "words": 3061,
    "has_title": true,
    "indexable": true
   },
@@ -12,7 +12,7 @@
    "label": "About Us",
    "path": "/calculator/about.html",
    "exists": true,
-   "words": 14946,
+   "words": 16314,
    "has_title": true,
    "indexable": true
   },
@@ -67,7 +67,7 @@
  },
  "content": {
   "calculator_pages": 4208,
-  "thin_but_noindex": 1610,
+  "thin_but_noindex": 1616,
   "thin_but_indexable": [
    [
     "absolute-value-calculator.html",
@@ -114,10 +114,6 @@
     381
    ],
    [
-    "apy-eligibility-pension-planner.html",
-    355
-   ],
-   [
     "area-converter.html",
     310
    ],
@@ -128,9 +124,13 @@
    [
     "aspect-ratio-calculator.html",
     323
+   ],
+   [
+    "asphalt-calculator.html",
+    367
    ]
   ],
-  "thin_indexable_count": 217,
+  "thin_indexable_count": 211,
   "ad_on_thin_indexable": [],
   "placeholders": {
    "undefined": 18
@@ -153,18 +153,16 @@
  },
  "offsite_images": {},
  "navigation": {
-  "links_checked": 3638,
-  "broken": [
-   "//www.googletagmanager.com"
-  ],
-  "broken_count": 1
+  "links_checked": 4015,
+  "broken": [],
+  "broken_count": 0
  },
  "login_walls": [],
  "ads": {
   "pages_with_ad_code": 0,
   "hidden_ad_tags": [],
   "click_here_labels": [],
-  "pages_opted_in_auto_ads": 2196
+  "pages_opted_in_auto_ads": 2192
  },
  "age": {
   "children_statement": true,

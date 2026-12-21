@@ -152,7 +152,11 @@ def main() -> None:
     checked = set()
     for path in nav_pages:
         html = read(path)
-        for href in re.findall(r'href=["\'](/[^"\'#?]*)["\']', html):
+        for href in re.findall(r'href=["\']([^"\'#?]*)["\']', html):
+            # Only validate repository-root-relative links. Protocol-relative
+            # and absolute external URLs are not local filesystem paths.
+            if not href.startswith('/') or href.startswith('//'):
+                continue
             if href in checked:
                 continue
             checked.add(href)
