@@ -40,7 +40,8 @@ test('Pythagorean calculator explains right-triangle scope and validates positiv
 
 test('Newton second-law page explains net force and live engine calculates worked examples',()=>{
  const html=read('calculators/acceleration-using-force-and-mass-calculator.html');
- for(const text of ['F<sub>net</sub> = m × a','4 m/s²','8 N','net external force','OpenStax','noindex,follow']) assert.ok(html.includes(text),text);
+ for(const text of ['F<sub>net</sub> = m × a','4 m/s²','8 N','net external force','OpenStax']) assert.ok(html.includes(text),text);
+ assert.match(html,/name="robots" content="index,follow/);
  const config=getEquationConfig(html);
  const solved=engine.solve(engine.prepare(config),{force:12,mass:3});
  assert.equal(solved.derived.acceleration,4);

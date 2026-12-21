@@ -12,7 +12,7 @@
    "label": "About Us",
    "path": "/calculator/about.html",
    "exists": true,
-   "words": 16314,
+   "words": 16387,
    "has_title": true,
    "indexable": true
   },
@@ -67,7 +67,7 @@
  },
  "content": {
   "calculator_pages": 4208,
-  "thin_but_noindex": 1616,
+  "thin_but_noindex": 1602,
   "thin_but_indexable": [
    [
     "absolute-value-calculator.html",
@@ -153,7 +153,7 @@
  },
  "offsite_images": {},
  "navigation": {
-  "links_checked": 4015,
+  "links_checked": 4019,
   "broken": [],
   "broken_count": 0
  },
