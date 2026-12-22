@@ -1,8 +1,11 @@
 # Human-reviewed, exact root calculator URLs only.
-# Add one path per line only after checking the live calculator, formula,
-# page-specific value, internal links, canonical URL and replacement/alias status.
-# This list is intentionally empty until individual pages are reviewed.
+# Each route remains online; noindex is temporary until its stated issue is fixed.
+# Curing-salt calculator: pause indexing until cure concentration, units and safety method
+# are independently checked against authoritative food-safety guidance.
 calculators/bacon-curing-calculator.html
+# The current equation set omits the configuration-specific epsilon-NTU / UA relations.
 calculators/effectiveness-ntu-calculator.html
+# Visible form exposes internal text tokens rather than a complete user-facing encounter form.
 calculators/encounter-calculator-5e.html
+# The page reports that helper-based sample-size relations are skipped by this implementation.
 calculators/power-analysis-calculator.html
