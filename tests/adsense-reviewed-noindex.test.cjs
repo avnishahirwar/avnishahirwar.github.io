@@ -184,3 +184,12 @@ test('power analysis page discloses that it does not implement sample-size power
   assert.match(page, /Do not use its output to justify a study's sample size/);
   assert.match(page, /0.25 as a proportion corresponds to 25 percent/);
 });
+
+
+test('bacon curing calculator clearly warns that curing-salt dosage is not validated', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'bacon-curing-calculator.html'), 'utf8');
+  assert.match(page, /Food-safety warning: do not rely on this calculator for curing-salt dosage/);
+  assert.match(page, /Do not use this calculator's output to prepare food/);
+  assert.match(page, /manufacturer's directions and applicable official food-safety guidance/);
+  assert.match(page, /data-fc-quality-review="hard-thin"/);
+});
