@@ -423,6 +423,7 @@ if(require.main===module){
   allVisibleHighRiskSignals:r.allVisibleHighRiskSignals,
   noindexReasonCounts:r.noindexReasonCounts,
   topCandidates:r.candidates.slice(0,20).map(p=>({file:p.file,title:p.title,score:p.score})),
+  lowestScoringManualReview:r.manualReviewQueue.slice().sort((a,b)=>a.score-b.score).slice(0,30).map(p=>({file:p.file,title:p.title,score:p.score,signals:{words:p.signals.words,pageSpecificWords:p.signals.pageSpecificWords,generic:p.signals.generic,formula:p.signals.formula,workedExample:p.signals.workedExample,meaningfulLabels:p.signals.meaningfulLabels}})),
   report:'docs/artifacts/adsense-page-quality-audit.md'
  }));
 }
