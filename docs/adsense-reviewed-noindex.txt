@@ -1,0 +1,13 @@
+# Human-reviewed, exact root calculator URLs only.
+# Each route remains online; noindex is temporary until its stated issue is fixed.
+# Curing-salt calculator: pause indexing until cure concentration, units and safety method
+# are independently checked against authoritative food-safety guidance.
+calculators/bacon-curing-calculator.html
+# The current equation set omits the configuration-specific epsilon-NTU / UA relations.
+calculators/effectiveness-ntu-calculator.html
+# Visible form exposes internal text tokens rather than a complete user-facing encounter form.
+calculators/encounter-calculator-5e.html
+# Long subtraction currently duplicates the basic subtraction calculator without a distinct borrowing workflow.
+calculators/long-subtraction-calculator.html
+# The page reports that helper-based sample-size relations are skipped by this implementation.
+calculators/power-analysis-calculator.html

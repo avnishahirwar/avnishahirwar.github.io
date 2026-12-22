@@ -1,6 +1,8 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
 const {auditPage,mainText,stripMarkup,normalizeFrequencyValue}=require('../scripts/adsense-page-quality-audit.cjs');
 test('visible main text excludes script and style boilerplate',()=>{
  const text=mainText('<main><h1>Loan calculator</h1><p>Formula and worked example</p><script>fake words</script><style>.x{}</style></main>');
@@ -209,4 +211,43 @@ test('raw-text closing tags use only HTML whitespace and do not accept a non-bre
  assert.equal(mainText(html).includes(hidden),false);
  assert.equal(mainText(html).includes('const marker'),false);
  assert.equal(mainText(html).includes(visible),true);
+});
+
+test('dipole moment page provides page-specific formula, worked examples, source links and readable field labels',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','calculators','dipole-moment-calculator.html'),'utf8');
+ assert.match(html,/p = q × d/);
+ assert.match(html,/Worked example: one charge pair/);
+ assert.match(html,/Worked example: two point charges on the x-axis/);
+ assert.match(html,/physics\.illinois\.edu/);
+ assert.match(html,/physics\.ox\.ac\.uk/);
+ assert.match(html,/Charge separation distance d \(m\)/);
+ assert.match(html,/Dipole moment x-component pₓ/);
+ assert.doesNotMatch(html,/This calculator evaluates the displayed equation variants locally/);
+ assert.doesNotMatch(html,/name="robots" content="noindex/);
+});
+
+test('real GDP page explains the deflator ratio convention and worked example',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','calculators','real-gdp-calculator.html'),'utf8');
+ assert.match(html,/Real GDP = Nominal GDP/);
+ assert.match(html,/deflator ratio \(e\.g\. 1\.20\)/);
+ assert.match(html,/₹240 ÷ 1\.20 = <strong>₹200 lakh crore/);
+ assert.match(html,/openstax\.org\/books\/principles-macroeconomics-2e/);
+ assert.doesNotMatch(html,/This calculator evaluates the displayed equation variants locally/);
+});
+test('ideal-gas temperature page states Kelvin equation, Celsius output and unit requirements',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','calculators','ideal-gas-temperature-calculator.html'),'utf8');
+ assert.match(html,/PV = nRT/);
+ assert.match(html,/T\(°C\) = P × V ÷ \(n × R\) − 273\.15/);
+ assert.match(html,/absolute pressure, not gauge pressure/);
+ assert.match(html,/Temperature \(°C\)/);
+ assert.match(html,/openstax\.org\/books\/chemistry\/pages\/9-2/);
+ assert.doesNotMatch(html,/This calculator evaluates the displayed equation variants locally/);
+});
+test('internal-resistance page explains discharge model and checks worked example',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','calculators','internal-resistance-calculator.html'),'utf8');
+ assert.match(html,/V = E − I r/);
+ assert.match(html,/r = \(E − V\)\/I = E\/I − R/);
+ assert.match(html,/0\.40 Ω/);
+ assert.match(html,/openstax\.org\/books\/college-physics\/pages\/21-2/);
+ assert.doesNotMatch(html,/This calculator evaluates the displayed equation variants locally/);
 });

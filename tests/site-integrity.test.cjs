@@ -324,7 +324,9 @@ test('the Admin dashboard remains private from public navigation and indexing', 
 test('About page catalogue matches every canonical published calculator page', () => {
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const unifiedCatalogue = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
-  assert.ok(about.includes('Available calculators (' + unifiedCatalogue.total.toLocaleString('en-US') + ' tools)'));
+  assert.ok(about.includes('<h2>Browse the calculator catalogue</h2>'));
+  assert.ok(about.includes('href="/calculator/site-directory.html"'));
+  assert.doesNotMatch(about, /Available calculators \([\d,]+ tools\)/);
   assert.ok(about.includes(unifiedCatalogue.total.toLocaleString('en-US') + ' catalogue pages total'));
   const linkedPages = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(m => m[1]).filter(url => unifiedCatalogue.entries.some(entry => entry.url === url)).sort();
   assert.deepEqual(linkedPages, unifiedCatalogue.entries.map(entry => entry.url).sort());
