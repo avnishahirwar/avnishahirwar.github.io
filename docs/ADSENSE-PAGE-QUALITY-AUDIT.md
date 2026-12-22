@@ -21,6 +21,7 @@ These four calculator pages remain published but are temporarily noindexed and r
 - `calculators/effectiveness-ntu-calculator.html` — the published equation set covers heat-balance relationships but omits the configuration-specific effectiveness–NTU / UA relationships implied by the page title.
 - `calculators/encounter-calculator-5e.html` — the visible form exposes internal text tokens rather than a complete, clearly labelled encounter-planning interface.
 - `calculators/power-analysis-calculator.html` — the page itself notes that helper-based sample-size relationships are skipped by the current implementation.
+ - `calculators/long-subtraction-calculator.html` — the route currently performs the same basic subtraction operation as the separate subtraction calculator and does not show a distinct column-by-column borrowing method.
 
 These are reversible indexing decisions, not deletions. Restore indexability only after the corresponding calculation, input labels, worked example and source checks pass.
 
