@@ -12,6 +12,18 @@ The source-code audit is a triage tool, not a Google quality verdict. Noindex mu
 
 The script never deletes or rewrites calculator copy. It only adds a robots noindex directive to exact paths in the human-reviewed manifest and removes those exact URLs from the sitemap. Localized routes and other site content are outside its scope.
 
+
+## Routes temporarily excluded after manual review
+
+These four calculator pages remain published but are temporarily noindexed and removed from the sitemap while their specific issues are corrected:
+
+- `calculators/bacon-curing-calculator.html` — curing-salt concentration, cure type and unit safety need independent food-safety validation.
+- `calculators/effectiveness-ntu-calculator.html` — the published equation set covers heat-balance relationships but omits the configuration-specific effectiveness–NTU / UA relationships implied by the page title.
+- `calculators/encounter-calculator-5e.html` — the visible form exposes internal text tokens rather than a complete, clearly labelled encounter-planning interface.
+- `calculators/power-analysis-calculator.html` — the page itself notes that helper-based sample-size relationships are skipped by the current implementation.
+
+These are reversible indexing decisions, not deletions. Restore indexability only after the corresponding calculation, input labels, worked example and source checks pass.
+
 ## Required checks
 
 ```sh
