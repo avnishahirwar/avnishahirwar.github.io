@@ -1,0 +1,66 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { addNoindex, resolveReviewedPath, updateSitemap, applyReviewedNoindex } = require('../scripts/quality-fix.cjs');
+
+function fixture() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-adsense-'));
+  fs.mkdirSync(path.join(root, 'calculators'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'docs'), { recursive: true });
+  return root;
+}
+
+test('noindex insertion is additive and idempotent', () => {
+  const html = '<html><head><title>Example</title></head><body><main>Keep this content.</main></body></html>';
+  const once = addNoindex(html);
+  assert.match(once, /name="robots" content="noindex,follow"/);
+  assert.match(once, /Keep this content\./);
+  assert.equal(addNoindex(once), once);
+});
+
+test('refuses paths outside the exact root English calculator directory', () => {
+  const root = fixture();
+  fs.writeFileSync(path.join(root, 'calculators', 'safe.html'), '<html><head></head></html>');
+  assert.throws(() => resolveReviewedPath('../index.html', root), /Only exact root English calculator paths/);
+  assert.throws(() => resolveReviewedPath('hi/calculators/safe.html', root), /Only exact root English calculator paths/);
+  assert.throws(() => resolveReviewedPath('calculators/missing.html', root), /does not exist/);
+});
+
+test('dry-run does not modify any calculator or sitemap', () => {
+  const root = fixture();
+  const page = path.join(root, 'calculators', 'review-me.html');
+  const html = '<html><head></head><body><main>Keep all original text.</main></body></html>';
+  fs.writeFileSync(page, html);
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), '<urlset><url><loc>https://friendlycalculator.in/calculators/review-me.html</loc></url></urlset>');
+  fs.writeFileSync(path.join(root, 'docs', 'adsense-reviewed-noindex.txt'), 'calculators/review-me.html\n');
+  const result = applyReviewedNoindex({ root, apply: false });
+  assert.deepEqual(result.changed, ['calculators/review-me.html']);
+  assert.equal(fs.readFileSync(page, 'utf8'), html);
+  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /review-me\.html/);
+});
+
+test('apply changes only explicitly reviewed files and removes only those URLs from sitemap', () => {
+  const root = fixture();
+  const reviewed = path.join(root, 'calculators', 'review-me.html');
+  const untouched = path.join(root, 'calculators', 'keep-indexed.html');
+  fs.writeFileSync(reviewed, '<html><head></head><body><main>Reviewed original content stays.</main></body></html>');
+  fs.writeFileSync(untouched, '<html><head><meta name="robots" content="index,follow"></head><body>Keep me.</body></html>');
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), '<urlset><url><loc>https://friendlycalculator.in/calculators/review-me.html</loc></url><url><loc>https://friendlycalculator.in/calculators/keep-indexed.html</loc></url></urlset>');
+  fs.writeFileSync(path.join(root, 'docs', 'adsense-reviewed-noindex.txt'), 'calculators/review-me.html\n');
+  const result = applyReviewedNoindex({ root, apply: true });
+  const reviewedHtml = fs.readFileSync(reviewed, 'utf8');
+  assert.match(reviewedHtml, /noindex,follow/);
+  assert.match(reviewedHtml, /Reviewed original content stays\./);
+  assert.match(fs.readFileSync(untouched, 'utf8'), /index,follow/);
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.doesNotMatch(sitemap, /review-me\.html/);
+  assert.match(sitemap, /keep-indexed\.html/);
+  assert.equal(result.sitemapRemoved, 1);
+});
+
+test('refuses to change a reviewed page without a head element', () => {
+  assert.throws(() => addNoindex('<main>Missing head</main>'), /missing <head>/);
+});
