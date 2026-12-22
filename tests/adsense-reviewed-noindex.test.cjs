@@ -161,3 +161,26 @@ test('long subtraction metadata uses the distinct long-subtraction page name', (
   assert.match(page, /<meta property="og:title" content="Long Subtraction Calculator \| Friendly Calculator">/);
   assert.match(page, /<h1>Long Subtraction Calculator<\/h1>/);
 });
+
+
+test('5e encounter guide explains the implemented monster XP multiplier and worked example', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'encounter-calculator-5e.html'), 'utf8');
+  assert.match(page, /How the D&amp;D 5e encounter calculator works/);
+  assert.match(page, /3 × 100 = 300 XP/);
+  assert.match(page, /Adjusted XP = 300 × 2 = 600 XP/);
+});
+
+test('effectiveness NTU guide defines capacity rate, heat duty and exchanger limitations', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'effectiveness-ntu-calculator.html'), 'utf8');
+  assert.match(page, /C = ṁ × cp/);
+  assert.match(page, /Qh = Ch × \(Thi − Tho\)/);
+  assert.match(page, /flow arrangement/);
+  assert.match(page, /not a substitute for a checked thermal design/);
+});
+
+test('power analysis page discloses that it does not implement sample-size power analysis', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'power-analysis-calculator.html'), 'utf8');
+  assert.match(page, /does not implement a complete statistical power or sample-size method/);
+  assert.match(page, /Do not use its output to justify a study's sample size/);
+  assert.match(page, /0.25 as a proportion corresponds to 25 percent/);
+});
