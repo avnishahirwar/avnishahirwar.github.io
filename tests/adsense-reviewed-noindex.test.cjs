@@ -56,7 +56,7 @@ test('apply changes only explicitly reviewed files and removes only those URLs f
   assert.match(reviewedHtml, /Reviewed original content stays\./);
   assert.match(fs.readFileSync(untouched, 'utf8'), /index,follow/);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  assert.doesNotMatch(sitemap, /review-me\.html/);
+    assert.equal(sitemap.includes(relative.split('/').pop()), false);
   assert.match(sitemap, /keep-indexed\.html/);
   assert.equal(result.sitemapRemoved, 1);
 });
