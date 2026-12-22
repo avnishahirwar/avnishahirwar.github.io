@@ -63,10 +63,10 @@ function applyReviewedNoindex(options = {}) {
     }
   }
   let sitemapRemoved = 0;
-  if (apply && changed.length && fs.existsSync(path.join(root, 'sitemap.xml'))) {
+  if (apply && reviewed.length && fs.existsSync(path.join(root, 'sitemap.xml'))) {
     const sitemapPath = path.join(root, 'sitemap.xml');
     const before = fs.readFileSync(sitemapPath, 'utf8');
-    const after = updateSitemap(before, changed);
+    const after = updateSitemap(before, reviewed);
     sitemapRemoved = (before.match(/<loc>/g) || []).length - (after.match(/<loc>/g) || []).length;
     if (after !== before) fs.writeFileSync(sitemapPath, after);
   }
