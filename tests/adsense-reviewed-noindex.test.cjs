@@ -56,7 +56,7 @@ test('apply changes only explicitly reviewed files and removes only those URLs f
   assert.match(reviewedHtml, /Reviewed original content stays\./);
   assert.match(fs.readFileSync(untouched, 'utf8'), /index,follow/);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-    assert.equal(sitemap.includes(relative.split('/').pop()), false);
+  assert.equal(sitemap.includes(path.basename(reviewed)), false);
   assert.match(sitemap, /keep-indexed\.html/);
   assert.equal(result.sitemapRemoved, 1);
 });
@@ -85,8 +85,8 @@ test('only five manually reviewed calculator routes are noindexed and excluded f
     'calculators/bacon-curing-calculator.html',
     'calculators/effectiveness-ntu-calculator.html',
     'calculators/encounter-calculator-5e.html',
-    'calculators/power-analysis-calculator.html',
-    'calculators/long-subtraction-calculator.html'
+    'calculators/long-subtraction-calculator.html',
+    'calculators/power-analysis-calculator.html'
   ]);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   for (const relative of reviewed) {
