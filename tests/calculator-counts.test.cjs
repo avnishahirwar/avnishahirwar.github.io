@@ -195,7 +195,8 @@ test('directory workflow validates the complete post-sync generator pipeline', (
   const generateStart = workflow.indexOf('  generate:', validateStart);
   assert.ok(validateStart >= 0 && generateStart > validateStart, 'workflow should define validate before generate');
   const validate = workflow.slice(validateStart, generateStart);
-  assert.match(validate, /needs: generate/);
+  assert.doesNotMatch(validate, /needs: generate/, 'PR validation must run independently in dry-run mode and must not depend on the write-enabled generator job');
+  assert.match(validate, /--dry-run/, 'PR validation must not write generated catalogue outputs');
   assert.ok(validate.includes('node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=500 && node scripts/generate-sitemaps.cjs && node scripts/generate-human-sitemap.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs'));
   assert.ok(validate.includes('git diff --check'), 'PR validation should check generated changes for whitespace errors without writing to the branch');
   assert.ok(workflow.includes("'!.github/workflows/generate-site-directory.yml'"), "workflow edits must be explicitly excluded from PR generator triggers");
