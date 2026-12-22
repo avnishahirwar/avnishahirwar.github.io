@@ -61,7 +61,8 @@ test('all catalog-driven counts are synchronized and repeatable', () => {
 test('About lists the same unified catalogue total, including international routes', () => {
   const {total, entries} = require('../scripts/sync-calculator-counts.cjs').catalogueStats();
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
-  assert.match(about, new RegExp(`Available calculators \\(${total.toLocaleString('en-US')} tools\\)`));
+  assert.match(about, /<h2>Browse the calculator catalogue<\/h2>/);
+  assert.ok(about.includes(total.toLocaleString('en-US') + ' catalogue pages total'), 'About summary must show the unified core and international total');
   const listed = [...about.matchAll(/<li><a href="([^"]+)">/g)].map(match => match[1]);
   const expected = new Set(entries.map(entry => entry.url));
   assert.deepEqual(new Set(listed.filter(url => expected.has(url))), expected);
