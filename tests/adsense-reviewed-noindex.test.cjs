@@ -70,7 +70,7 @@ test('removes an explicitly reviewed URL from sitemap even when it was already n
   const page = path.join(root, 'calculators', 'already-reviewed.html');
   fs.writeFileSync(page, '<html><head><meta name="robots" content="noindex,follow"></head><body>Keep this page.</body></html>');
   fs.writeFileSync(path.join(root, 'sitemap.xml'), '<urlset><url><loc>https://friendlycalculator.in/calculators/already-reviewed.html</loc></url></urlset>');
-  fs.writeFileSync(path.join(root, 'docs', 'adsense-reviewed-noindex.txt'), 'calculators/already-reviewed.html\\n');
+  fs.writeFileSync(path.join(root, 'docs', 'adsense-reviewed-noindex.txt'), 'calculators/already-reviewed.html\n');
   const result = applyReviewedNoindex({ root, apply: true });
   assert.equal(result.changed.length, 0);
   assert.equal(result.sitemapRemoved, 1);
