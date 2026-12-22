@@ -95,3 +95,13 @@ test('only five manually reviewed calculator routes are noindexed and excluded f
     assert.equal(sitemap.includes(relative.split('/').pop()), false);
   }
 });
+
+test('legacy AdSense threshold pass is dry-run by default and preserves reviewed noindex markers', () => {
+  const root = path.join(__dirname, '..');
+  const pass = fs.readFileSync(path.join(root, 'scripts', 'adsense-quality-pass.cjs'), 'utf8');
+  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'generate-site-directory.yml'), 'utf8');
+  assert.match(pass, /const APPLY = process\.argv\.includes\('--apply'\)/);
+  assert.match(pass, /const DRY = !APPLY \|\| process\.argv\.includes\('--dry-run'\)/);
+  assert.match(pass, /const hasManagedNoindex = html => html\.includes\(REVIEW_MARK\)/);
+  assert.match(workflow, /adsense-quality-pass\.cjs --threshold=500 --dry-run/);
+});
