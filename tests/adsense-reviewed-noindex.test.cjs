@@ -80,7 +80,7 @@ test('removes an explicitly reviewed URL from sitemap even when it was already n
 test('only four manually reviewed calculator routes are noindexed and excluded from sitemap', () => {
   const root = path.join(__dirname, '..');
   const manifest = fs.readFileSync(path.join(root, 'docs', 'adsense-reviewed-noindex.txt'), 'utf8');
-  const reviewed = manifest.split(/\\r?\\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
+  const reviewed = manifest.split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
   assert.deepEqual(reviewed.sort(), [
     'calculators/bacon-curing-calculator.html',
     'calculators/effectiveness-ntu-calculator.html',
