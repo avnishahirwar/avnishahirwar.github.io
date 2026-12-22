@@ -1,26 +1,23 @@
-name: adsense-quality-fix
+name: AdSense reviewed noindex safety check
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/quality-fix.js'
+      - 'docs/adsense-reviewed-noindex.txt'
+      - 'tests/adsense-reviewed-noindex.test.cjs'
+      - '.github/workflows/adsense-quality-fix.yml'
 permissions:
-  contents: write
+  contents: read
 jobs:
-  fix:
+  dry-run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Run quality fix
+          node-version: 22
+      - name: Run safety tests
+        run: node --test tests/adsense-reviewed-noindex.test.cjs
+      - name: Preview reviewed noindex changes without modifying files
         run: node scripts/quality-fix.js
-      - name: Commit changes
-        run: |
-          git config user.name "friendlycalculator-bot"
-          git config user.email "actions@friendlycalculator.in"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "AdSense quality fix: noindex bulk template pages, rebuild sitemap"
-            git push
-          fi
