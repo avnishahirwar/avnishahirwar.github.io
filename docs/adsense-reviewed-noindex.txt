@@ -1,0 +1,4 @@
+# Human-reviewed, exact root calculator URLs only.
+# Add one path per line only after checking the live calculator, formula,
+# page-specific value, internal links, canonical URL and replacement/alias status.
+# This list is intentionally empty until individual pages are reviewed.
