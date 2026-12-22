@@ -74,5 +74,5 @@ test('removes an explicitly reviewed URL from sitemap even when it was already n
   const result = applyReviewedNoindex({ root, apply: true });
   assert.equal(result.changed.length, 0);
   assert.equal(result.sitemapRemoved, 1);
-  assert.doesNotMatch(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /already-reviewed\\.html/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /already-reviewed\.html/);
 });
