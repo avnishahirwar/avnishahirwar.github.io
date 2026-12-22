@@ -173,7 +173,9 @@ for (const name of fs.readdirSync(enDir)) {
   // released again, which is what keeps this pass honest in both directions.
   if (mainWords(html) < THRESHOLD) {
     noindexEn.add(name);
-    if (!html.includes(MARK)) { setNoindex(file, html); stats.english++; }
+    // Do not replace a page-by-page human review marker with the legacy
+    // word-count marker; the human decision must survive future quality passes.
+    if (!hasManagedNoindex(html) && !html.includes(MARK)) { setNoindex(file, html); stats.english++; }
     else stats.kept++;
   } else {
     if (hasManagedNoindex(html)) noindexEn.add(name);
