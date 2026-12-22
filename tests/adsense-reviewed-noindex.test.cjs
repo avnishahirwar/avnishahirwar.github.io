@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { addNoindex, resolveReviewedPath, updateSitemap, applyReviewedNoindex } = require('../scripts/quality-fix.cjs');
+const { addNoindex, resolveReviewedPath, updateSitemap, applyReviewedNoindex } = require('../scripts/quality-fix.js');
 
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-adsense-'));
