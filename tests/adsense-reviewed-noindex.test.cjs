@@ -153,3 +153,11 @@ test('salary calculator title and description match its actual gross-pay convers
   assert.match(page, /Convert monthly gross salary into estimated annual, daily and hourly pay/);
   assert.doesNotMatch(page, /annual CTC splits into basic, HRA, PF and monthly pay/);
 });
+
+
+test('long subtraction metadata uses the distinct long-subtraction page name', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'long-subtraction-calculator.html'), 'utf8');
+  assert.match(page, /<title>Long Subtraction Calculator \| Friendly Calculator<\/title>/);
+  assert.match(page, /<meta property="og:title" content="Long Subtraction Calculator \| Friendly Calculator">/);
+  assert.match(page, /<h1>Long Subtraction Calculator<\/h1>/);
+});
