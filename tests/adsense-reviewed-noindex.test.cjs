@@ -131,3 +131,25 @@ test('long subtraction borrowing engine rejects decimals, negatives and unsafe i
   assert.throws(() => calculateLongSubtraction(-2, 1), /whole numbers/);
   assert.throws(() => calculateLongSubtraction(Number.MAX_SAFE_INTEGER + 1, 1), /whole numbers/);
 });
+
+
+test('5/3/1 page contains a numeric worked example and defines the calculator scope', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', '5-3-1-calculator.html'), 'utf8');
+  assert.match(page, /Worked example: 100 kg training max/);
+  assert.match(page, /working weight = training max × percentage ÷ 100/);
+  assert.match(page, /does not prescribe set\/rep schemes/);
+});
+
+test('long subtraction page loads the borrowing engine and offers a real worked example', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'long-subtraction-calculator.html'), 'utf8');
+  assert.match(page, /long-subtraction-steps\.js/);
+  assert.match(page, /Show example: 1,000 − 1/);
+  assert.match(page, /data-fc-quality-review="hard-thin"/);
+});
+
+test('salary calculator title and description match its actual gross-pay conversion', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'calculators', 'salary-calculator.html'), 'utf8');
+  assert.match(page, /<title>Salary Calculator – Monthly, Daily &amp; Hourly Pay<\/title>/);
+  assert.match(page, /Convert monthly gross salary into estimated annual, daily and hourly pay/);
+  assert.doesNotMatch(page, /annual CTC splits into basic, HRA, PF and monthly pay/);
+});
