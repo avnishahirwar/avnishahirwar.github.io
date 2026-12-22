@@ -1,65 +1,83 @@
-// AdSense quality fix: noindex bulk template pages, retire broken tools, rebuild sitemap.
-// Idempotent. Run: node scripts/quality-fix.js
-const fs = require('fs');
-const path = require('path');
+#!/usr/bin/env node
+'use strict';
 
-const ROOT = process.cwd();
-const CALC_DIR = path.join(ROOT, 'calculators');
-const NOINDEX_TAG = '<meta name="robots" content="noindex,follow">';
-const DISCLAIMER_SENTENCE = 'Calculators on the site provide illustrations based on user inputs and are not financial, tax, or investment advice.';
-const results = { scanned: 0, noindexed: 0, alreadyNoindexed: 0 };
+// Safe AdSense remediation: only noindex exact calculator URLs that a human
+// has reviewed and explicitly listed in docs/adsense-reviewed-noindex.txt.
+// Default mode is dry-run. This script never deletes calculator content.
+const fs = require('node:fs');
+const path = require('node:path');
 
-function walkHtml(dir, out = []) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walkHtml(p, out);
-    else if (e.name.endsWith('.html')) out.push(p);
-  }
-  return out;
-}
-
-// 1) noindex every /calculators/*.html (bulk template pages, kept live but out of search)
-const calcDirs = [];
-(function findCalcDirs(dir) {
-  if (!fs.existsSync(dir)) return;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (e.name === 'calculators') calcDirs.push(p); else if (!e.name.startsWith('.')) findCalcDirs(p); }
-  }
-})(ROOT);
-for (const CALC_DIR of calcDirs) {
-  for (const file of walkHtml(CALC_DIR)) {
-    results.scanned++;
-    let html = fs.readFileSync(file, 'utf8');
-    if (html.includes(DISCLAIMER_SENTENCE)) { html = html.split(DISCLAIMER_SENTENCE).join(''); html = html.replace(/<p>\s*<\/p>/g,''); fs.writeFileSync(file, html); }
-    if (/<meta name="robots" content="[^"]*noindex/i.test(html)) { results.alreadyNoindexed++; continue; }
-    // Pages that deliberately declare index (curated, reviewed pages) are never overridden.
-    if (/<meta name="robots" content="index/i.test(html)) { results.keptIndexable = (results.keptIndexable || 0) + 1; continue; }
-    if (/<head[^>]*>/i.test(html)) {
-      html = html.replace(/<head[^>]*>/i, (m) => m + '\n' + NOINDEX_TAG);
-    } else {
-      html = NOINDEX_TAG + '\n' + html;
-    }
-    fs.writeFileSync(file, html);
-    results.noindexed++;
-  }
-}
-
-// 2) rebuild sitemap.xml without /calculators/ URLs (noindexed pages must not be listed)
+const ROOT = path.resolve(__dirname, '..');
+const MANIFEST = path.join(ROOT, 'docs', 'adsense-reviewed-noindex.txt');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
-if (fs.existsSync(SITEMAP)) {
-  const xml = fs.readFileSync(SITEMAP, 'utf8');
-  // Drop only URLs whose page is noindex (or missing); keep curated indexable pages listed.
-  const kept = xml.replace(/<url>\s*<loc>([^<]*\/calculators\/[^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, loc) => {
-    const file = path.join(ROOT, decodeURIComponent(loc.replace(/^https?:\/\/[^/]+\//, '')));
-    try {
-      const h = fs.readFileSync(file, 'utf8');
-      return /<meta name="robots" content="[^"]*noindex/i.test(h) ? '' : block;
-    } catch (e) { return ''; }
-  });
-  const newCount = (kept.match(/<loc>/g) || []).length;
-  fs.writeFileSync(SITEMAP, kept);
-  results.sitemapKept = newCount;
+const CALCULATOR_PREFIX = 'calculators/';
+
+function readManifest(file = MANIFEST) {
+  if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line && !line.startsWith('#'));
 }
 
-console.log(JSON.stringify(results)); // v2
+function resolveReviewedPath(relativePath, root = ROOT) {
+  if (!/^calculators\/[A-Za-z0-9][A-Za-z0-9._-]*\.html$/.test(relativePath)) {
+    throw new Error('Only exact root English calculator paths are allowed: ' + relativePath);
+  }
+  const absolute = path.resolve(root, relativePath);
+  const calculatorRoot = path.resolve(root, 'calculators') + path.sep;
+  if (!absolute.startsWith(calculatorRoot) || !fs.existsSync(absolute) || !fs.lstatSync(absolute).isFile()) {
+    throw new Error('Reviewed calculator file does not exist or is not a regular file: ' + relativePath);
+  }
+  return absolute;
+}
+
+function addNoindex(html) {
+  if (/<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
+      /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html)) {
+    return html;
+  }
+  const tag = '<meta name="robots" content="noindex,follow">';
+  if (!/<head\b[^>]*>/i.test(html)) throw new Error('Cannot safely add noindex: missing <head> element');
+  return html.replace(/<head\b[^>]*>/i, match => match + '\n' + tag);
+}
+
+function updateSitemap(sitemap, reviewedPaths) {
+  const urls = new Set(reviewedPaths.map(p => 'https://friendlycalculator.in/' + p));
+  return sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>\s*/g, (block, loc) =>
+    urls.has(loc.trim()) ? '' : block);
+}
+
+function applyReviewedNoindex(options = {}) {
+  const root = path.resolve(options.root || ROOT);
+  const manifest = options.manifest || path.join(root, 'docs', 'adsense-reviewed-noindex.txt');
+  const apply = options.apply === true;
+  const reviewed = readManifest(manifest);
+  const changed = [];
+  for (const relativePath of reviewed) {
+    const absolute = resolveReviewedPath(relativePath, root);
+    const before = fs.readFileSync(absolute, 'utf8');
+    const after = addNoindex(before);
+    if (after !== before) {
+      changed.push(relativePath);
+      if (apply) fs.writeFileSync(absolute, after);
+    }
+  }
+  let sitemapRemoved = 0;
+  if (apply && changed.length && fs.existsSync(path.join(root, 'sitemap.xml'))) {
+    const sitemapPath = path.join(root, 'sitemap.xml');
+    const before = fs.readFileSync(sitemapPath, 'utf8');
+    const after = updateSitemap(before, changed);
+    sitemapRemoved = (before.match(/<loc>/g) || []).length - (after.match(/<loc>/g) || []).length;
+    if (after !== before) fs.writeFileSync(sitemapPath, after);
+  }
+  return { mode: apply ? 'apply-reviewed-only' : 'dry-run', reviewedCount: reviewed.length, changed, sitemapRemoved };
+}
+
+if (require.main === module) {
+  const apply = process.argv.includes('--apply-reviewed-noindex');
+  const result = applyReviewedNoindex({ apply });
+  console.log(JSON.stringify(result, null, 2));
+  if (!apply) console.log('Dry run only. No files changed. Add --apply-reviewed-noindex only after every manifest URL has been manually reviewed.');
+}
+
+module.exports = { readManifest, resolveReviewedPath, addNoindex, updateSitemap, applyReviewedNoindex };
