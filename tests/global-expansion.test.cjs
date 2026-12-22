@@ -239,7 +239,7 @@ test('expanded More navigation renders every secondary link as a full-width menu
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\{[\s\S]*?width:100%!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\[open\]>\.fc-more-menu\{[\s\S]*?display:grid!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation>\.fc-more-menu>a\{[^}]*width:100%!important[^}]*min-height:46px!important/);
-  assert.match(serviceWorker, /friendly-calculator-public-v30/);
+  assert.match(serviceWorker, /friendly-calculator-public-v31/);
   assert.match(serviceWorker, /__fc_home_refresh/);
   assert.match(serviceWorker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
 });
@@ -280,4 +280,18 @@ test('language selector refreshes the published locale catalogue instead of reus
   assert.equal(catalogue.locales.length, catalogue.total, 'Every configured locale must be represented in the catalogue.');
   assert.ok(catalogue.locales.some(locale => locale.code === 'hi'), 'Hindi must remain in the language catalogue.');
   assert.ok(catalogue.locales.some(locale => locale.code === 'en'), 'English must remain in the language catalogue.');
+});
+
+
+test('AI-Powered maker badge appears in both shared and fail-safe footers', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
+  const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.ok(shell.includes('badge.className="fc-ai-powered-badge-wrap"'), 'Fail-safe Footer must include the AI-Powered badge wrapper.');
+  assert.ok(shell.includes('class="fc-ai-powered-badge-wrap"'), 'Canonical shared Footer must include the AI-Powered badge wrapper.');
+  assert.equal((shell.match(/https:\/\/ai-powered\.com\/mcp\/friendly-calculator\?utm_source=badge/g) || []).length, 2, 'Both Footer render paths must link to the official Friendly Calculator listing.');
+  assert.equal((shell.match(/https:\/\/ai-powered\.com\/badge\/featured\/friendly-calculator\.svg\?votes=1/g) || []).length, 2, 'Both Footer render paths must load the official featured badge asset.');
+  assert.ok(shell.includes('alt="Friendly Calculator on AI-Powered"') && shell.includes('rel="noopener noreferrer"'), 'Badge image must have useful alternative text and safe external-link attributes.');
+  assert.ok(css.includes('footer.fc-global-footer .fc-ai-powered-badge img{') && css.includes('height:54px!important'), 'Badge must retain its declared display dimensions in the shared Footer.');
+  assert.match(serviceWorker, /friendly-calculator-public-v31/);
 });
