@@ -36,7 +36,7 @@ function addNoindex(html) {
       /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html)) {
     return html;
   }
-  const tag = '<meta name="robots" content="noindex,follow">';
+  const tag = '<meta name="robots" content="noindex,follow" data-fc-quality-review="hard-thin">';
   if (!/<head\b[^>]*>/i.test(html)) throw new Error('Cannot safely add noindex: missing <head> element');
   return html.replace(/<head\b[^>]*>/i, match => match + '\n' + tag);
 }
