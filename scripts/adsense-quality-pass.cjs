@@ -9,7 +9,7 @@
  * Localized twins follow the page they point to: a locale page canonicalised to a noindex
  * English page is noindexed too, and a thin self-canonical locale page is noindexed.
  *
- * Idempotent. Usage: node scripts/adsense-quality-pass.cjs [--threshold=500] [--dry-run] [--restore]
+ * Safe by default. Usage: node scripts/adsense-quality-pass.cjs [--threshold=500] [--dry-run] [--apply] [--restore]
  *   --restore removes only the noindex meta this script added (marked data-quality-pass).
  */
 const fs = require('node:fs');
@@ -21,7 +21,9 @@ const arg = (name, dflt) => {
   return hit ? hit.split('=')[1] : dflt;
 };
 const THRESHOLD = Number(arg('threshold', 500));
-const DRY = process.argv.includes('--dry-run');
+// Never change indexing directives by default. Any write requires an explicit --apply.
+const APPLY = process.argv.includes('--apply');
+const DRY = !APPLY || process.argv.includes('--dry-run');
 const RESTORE = process.argv.includes('--restore');
 const MARK = 'data-quality-pass="thin"';
 const TAG = '<meta name="robots" content="noindex,follow" ' + MARK + '>';
@@ -114,6 +116,10 @@ function setIndex(file, html) {
   if (DRY) { touched.push(file); return; }
   fs.writeFileSync(file, applyIndex(html));
   touched.push(file);
+}
+
+if (RESTORE && DRY) {
+  throw new Error('Restoring threshold-based noindex flags requires the explicit --apply --restore flags.');
 }
 
 if (RESTORE) {
