@@ -77,7 +77,7 @@ test('removes an explicitly reviewed URL from sitemap even when it was already n
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /already-reviewed\.html/);
 });
 
-test('only four manually reviewed calculator routes are noindexed and excluded from sitemap', () => {
+test('only five manually reviewed calculator routes are noindexed and excluded from sitemap', () => {
   const root = path.join(__dirname, '..');
   const manifest = fs.readFileSync(path.join(root, 'docs', 'adsense-reviewed-noindex.txt'), 'utf8');
   const reviewed = manifest.split(/\r?\n/).map(x => x.trim()).filter(x => x && !x.startsWith('#'));
@@ -85,7 +85,8 @@ test('only four manually reviewed calculator routes are noindexed and excluded f
     'calculators/bacon-curing-calculator.html',
     'calculators/effectiveness-ntu-calculator.html',
     'calculators/encounter-calculator-5e.html',
-    'calculators/power-analysis-calculator.html'
+    'calculators/power-analysis-calculator.html',
+    'calculators/long-subtraction-calculator.html'
   ]);
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   for (const relative of reviewed) {
