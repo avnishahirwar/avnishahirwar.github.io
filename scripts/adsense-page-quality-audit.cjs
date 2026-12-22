@@ -416,6 +416,13 @@ if(require.main===module){
   noindexRecommended:r.noindexRecommendedCount,
   manualReview:r.manualReviewCount,
   exclusions:r.excludedSensitiveTopicPages,
+  alreadyNoindex:r.alreadyNoindexCount,
+  redirectOnly:r.redirectOnlyCount,
+  signalCounts:r.signalCounts,
+  highRiskSignals:r.highRiskSignals,
+  allVisibleHighRiskSignals:r.allVisibleHighRiskSignals,
+  noindexReasonCounts:r.noindexReasonCounts,
+  topCandidates:r.candidates.slice(0,20).map(p=>({file:p.file,title:p.title,score:p.score})),
   report:'docs/artifacts/adsense-page-quality-audit.md'
  }));
 }
