@@ -103,5 +103,6 @@ test('legacy AdSense threshold pass is dry-run by default and preserves reviewed
   assert.match(pass, /const APPLY = process\.argv\.includes\('--apply'\)/);
   assert.match(pass, /const DRY = !APPLY \|\| process\.argv\.includes\('--dry-run'\)/);
   assert.match(pass, /const hasManagedNoindex = html => html\.includes\(REVIEW_MARK\)/);
+  assert.match(pass, /!hasManagedNoindex\(html\) && !html\.includes\(MARK\)/);
   assert.match(workflow, /adsense-quality-pass\.cjs --threshold=500 --dry-run/);
 });
