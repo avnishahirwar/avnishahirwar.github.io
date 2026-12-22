@@ -91,7 +91,7 @@ test('only five manually reviewed calculator routes are noindexed and excluded f
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   for (const relative of reviewed) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.match(html, /<meta name="robots" content="noindex,follow">/);
+    assert.match(html, /<meta name="robots" content="noindex,follow" data-fc-quality-review="hard-thin">/);
     assert.equal(sitemap.includes(relative.split('/').pop()), false);
   }
 });
