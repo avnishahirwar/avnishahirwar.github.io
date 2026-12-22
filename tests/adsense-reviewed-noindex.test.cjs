@@ -106,3 +106,28 @@ test('legacy AdSense threshold pass is dry-run by default and preserves reviewed
   assert.match(pass, /!hasManagedNoindex\(html\) && !html\.includes\(MARK\)/);
   assert.match(workflow, /adsense-quality-pass\.cjs --threshold=500 --dry-run/);
 });
+
+
+test('long subtraction borrowing engine handles chained zero-column borrowing', () => {
+  const { calculateLongSubtraction } = require('../assets/long-subtraction-steps.js');
+  const result = calculateLongSubtraction(1000, 1);
+  assert.equal(result.result, 999);
+  assert.equal(result.negative, false);
+  assert.deepEqual(result.columns.map(column => column.resultDigit), [0, 9, 9, 9]);
+  assert.deepEqual(result.columns.map(column => column.borrowOut), [1, 1, 1, 0]);
+});
+
+test('long subtraction borrowing engine preserves negative result sign', () => {
+  const { calculateLongSubtraction } = require('../assets/long-subtraction-steps.js');
+  const result = calculateLongSubtraction(12, 30);
+  assert.equal(result.result, 18);
+  assert.equal(result.negative, true);
+  assert.equal(result.originalA - result.originalB, -18);
+});
+
+test('long subtraction borrowing engine rejects decimals, negatives and unsafe integers', () => {
+  const { calculateLongSubtraction } = require('../assets/long-subtraction-steps.js');
+  assert.throws(() => calculateLongSubtraction(2.5, 1), /whole numbers/);
+  assert.throws(() => calculateLongSubtraction(-2, 1), /whole numbers/);
+  assert.throws(() => calculateLongSubtraction(Number.MAX_SAFE_INTEGER + 1, 1), /whole numbers/);
+});
