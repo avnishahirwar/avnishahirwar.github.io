@@ -114,7 +114,7 @@ test('long subtraction borrowing engine handles chained zero-column borrowing', 
   assert.equal(result.result, 999);
   assert.equal(result.negative, false);
   assert.deepEqual(result.columns.map(column => column.resultDigit), [0, 9, 9, 9]);
-  assert.deepEqual(result.columns.map(column => column.borrowOut), [1, 1, 1, 0]);
+  assert.deepEqual(result.columns.map(column => column.borrowOut), [0, 1, 1, 1]);
 });
 
 test('long subtraction borrowing engine preserves negative result sign', () => {
