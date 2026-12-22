@@ -15,6 +15,7 @@ test('Friendly Calculator public badge kit provides safe attribution and separat
   assert.match(page, /<title>Free Website Badge &amp; Verification \| Friendly Calculator<\/title>/);
   assert.match(page, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/partners\/badges\/">/);
   assert.match(page, /name="robots" content="index,follow/);
+  assert.match(page, /name="twitter:image:alt"/);
   assert.match(page, /data-fc-enable-auto-ads="false"/);
   assert.match(page, /navigator\.clipboard\.writeText/);
   assert.match(page, /Copy HTML code/);
