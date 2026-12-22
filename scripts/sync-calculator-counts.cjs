@@ -92,14 +92,16 @@ function addUnlistedCatalogPages(html, entries) {
 
 function updateAboutCatalogue(html, entries) {
   // About is the human-facing catalogue summary, so include every canonical
-  // calculator route, including the international directory routes.
+  // calculator route, including the international directory routes. Keep the
+  // heading count-free; the live directory is the single source of truth for totals.
   const list = entries
     .map(item => '<li><a href="' + escapeHtml(item.url) + '">' + escapeHtml(item.name) + '</a></li>')
     .join('\n');
-  const pattern = /(<h2>Available calculators \([\d,]+ tools\)<\/h2>\s*)<ol>[\s\S]*?<\/ol>/i;
-  if (!pattern.test(html)) throw new Error('Could not locate the complete Available calculators list in calculator/about.html');
-  const heading = '<h2>Available calculators (' + entries.length.toLocaleString('en-US') + ' tools)</h2>\n';
-  html = html.replace(pattern, () => heading + '<ol>\n' + list + '\n</ol>');
+  const pattern = /(<h2>(?:Available calculators \([\d,]+ tools\)|Browse the calculator catalogue)<\/h2>\s*)(<p>[\s\S]*?<\/p>\s*)?<ol>[\s\S]*?<\/ol>/i;
+  if (!pattern.test(html)) throw new Error('Could not locate the complete calculator list in calculator/about.html');
+  const heading = '<h2>Browse the calculator catalogue</h2>\n';
+  const intro = '<p>The catalogue changes as tools are added and reviewed. For the current searchable list and category totals, use the <a href="/calculator/site-directory.html">complete calculator directory</a>, which is the source of truth for the published catalogue.</p>\n';
+  html = html.replace(pattern, (_, _oldHeading, existingIntro) => heading + (existingIntro || intro) + '<ol>\n' + list + '\n</ol>');
   const total = entries.length.toLocaleString('en-US');
   const core = entries.filter(item => String(item.url).startsWith('/calculators/')).length.toLocaleString('en-US');
   const international = (entries.length - entries.filter(item => String(item.url).startsWith('/calculators/')).length).toLocaleString('en-US');
@@ -108,7 +110,6 @@ function updateAboutCatalogue(html, entries) {
   html = html.replace(/[\d,]+ public calculators across the unified core and international catalogue/gi, summary);
   html = html.replace(/[\d,]+ public calculators across the unified catalogue/gi, summary);
   html = html.replace(/[\d,]+ public calculators in the curated directory; [\d,]+ core catalogue entries are indexed for search/i, summary);
-  // Keep repeated About-page summary paragraphs aligned after catalogue growth.
   html = html.replace(/[\d,]+ public calculators in the core catalogue plus [\d,]+ international calculator entries \([\d,]+ catalogue pages total\)/gi, summary);
   return html;
 }
