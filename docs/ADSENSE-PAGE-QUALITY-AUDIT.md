@@ -25,6 +25,11 @@ These four calculator pages remain published but are temporarily noindexed and r
 
 These are reversible indexing decisions, not deletions. Restore indexability only after the corresponding calculation, input labels, worked example and source checks pass.
 
+
+## Legacy threshold automation safeguard
+
+The older `adsense-quality-pass.cjs` used a word-count threshold to add or remove robots directives. It now runs in dry-run mode unless the operator explicitly supplies `--apply`. Catalogue and sitemap workflows call it with `--dry-run`, so word count alone cannot add or remove indexing directives. Existing legacy noindex flags are preserved; they are not bulk-restored by this remediation. Pages in the reviewed manifest carry a protected `data-fc-quality-review="hard-thin"` marker so later catalogue checks do not silently reindex them.
+
 ## Required checks
 
 ```sh
