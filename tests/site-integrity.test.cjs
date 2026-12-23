@@ -56,25 +56,38 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
   }
   assert.deepEqual(failures, [], 'AdSense must use one domain-gated loader per ad-slot page: ' + failures.join(', '));
 });
-test('AdSense publisher script loads only on the canonical production hostname', () => {
+test('AdSense publisher script loads only on the canonical production hostname after CMP readiness', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
+  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true, cmpLoaded = true, h1 = true, title = true, description = true, canonical = true, pathname = '/calculators/example.html' } = {}) {
     const inserted = [];
+    const content = Array(words).fill('content').join(' ');
     const document = {
-      documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
+      readyState: 'complete',
+      documentElement: { dataset: enabled ? { fcEnableAutoAds: 'true' } : {} },
       querySelector: selector => {
-        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
-        if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        if (selector === 'main') return hasMain ? { innerText: content, textContent: content } : null;
+        if (selector === 'meta[name="robots"]') return noindex ? { getAttribute: () => 'noindex,follow' } : null;
+        if (selector === 'title') return title ? { textContent: 'Example calculator' } : null;
+        if (selector === 'meta[name="description"]') return description ? { getAttribute: () => 'A detailed example calculator description with formulas, assumptions, examples and limitations for visitors.' } : null;
+        if (selector === 'link[rel="canonical"]') return canonical ? { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' } : null;
+        if (selector.includes('script[src*="pagead2.googlesyndication.com')) return null;
         return null;
       },
+      querySelectorAll: selector => selector === 'h1' ? (h1 ? [{}] : []) : [],
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    const window = {
+      location: { hostname, pathname },
+      __fcCmpLoaded: cmpLoaded,
+      __fcCmpEeaLike: false,
+      addEventListener: () => {}
+    };
+    vm.runInNewContext(gate, { window, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
-  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard');
+  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard load after CMP readiness');
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
   assert.equal(production[0].attributes['data-overlays'], undefined, 'no bottom overlay or anchor ads');
@@ -82,16 +95,20 @@ test('AdSense publisher script loads only on the canonical production hostname',
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }
-  for (const options of [{ enabled: false }, { words: 399 }, { noindex: true }, { hasMain: false }]) {
-    assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages must not load publisher ads');
+  for (const options of [{ enabled: false }, { words: 399 }, { noindex: true }, { hasMain: false }, { h1: false }, { title: false }, { description: false }, { canonical: false }, { cmpLoaded: false }]) {
+    assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages or pages without CMP readiness must not load publisher ads');
   }
+  assert.equal(injectedScripts('friendlycalculator.in', { pathname: '/calculator/contact.html' }).length, 0, 'contact and policy utility pages must remain ad-free');
 });
-test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
-  const excluded = ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html'];
+test('Homepage uses the shared CMP-aware AdSense gate while contact and interactive calculator surfaces stay ad-free', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(homepage, /assets\/adsense-domain-gate\.js/i, 'homepage uses the shared production-host and CMP-aware domain gate');
+  assert.doesNotMatch(homepage, /<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'homepage does not bypass the domain gate with a direct publisher script');
+  const excluded = ['calculator/contact.html', 'calculators/loan-emi-calculator.html'];
   for (const relative of excluded) {
     const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads');
-    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must not load auto ads');
+    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads directly');
+    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must stay outside the Auto Ads gate');
   }
 });
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
