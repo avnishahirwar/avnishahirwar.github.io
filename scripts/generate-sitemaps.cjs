@@ -22,7 +22,9 @@ const EXCLUDED_PATHS = new Set([
   'schema/_homepage.html',
   'hi/schema/_homepage.html',
   'calculators/psi-converter.html',
-  'seo-meta-tags.html'
+  'seo-meta-tags.html',
+  // Raw embed code is a copy/paste fragment, not a standalone indexable page.
+  'embed/promotional-widget-snippet.html'
 ]);
 const BRAND_IMAGE_URL = SITE_ORIGIN + '/assets/friendly-calculator-brand-illustration.svg';
 const BRAND_IMAGE_PAGES = new Set([

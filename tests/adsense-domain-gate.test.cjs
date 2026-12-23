@@ -8,6 +8,18 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
+const adsterraSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsterra-homepage.js'), 'utf8');
+const homepageSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const { applyAdEligibility } = require('../scripts/adsense-ad-eligibility-pass.cjs');
+const pagesStagedHomepage = applyAdEligibility(homepageSource);
+assert.ok(pagesStagedHomepage.includes('id="fc-adsterra-banner"'), 'GitHub Pages ad-eligibility pass preserves the Adsterra homepage mount point');
+assert.ok(pagesStagedHomepage.includes('/assets/adsterra-homepage.js?v=20261223-v2'), 'GitHub Pages ad-eligibility pass preserves the Adsterra loader reference');
+assert.match(pagesStagedHomepage, /data-fc-enable-auto-ads="true"/, 'the substantive homepage remains eligible for the shared AdSense gate');
+assert.doesNotMatch(pagesStagedHomepage, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'the Pages ad-eligibility pass never leaves a direct AdSense loader');
+assert.ok(source.includes("document.querySelectorAll('h1').length"), 'the page-level H1 is counted even when the homepage H1 is outside main');
+assert.ok(homepageSource.includes('id="fc-adsterra-banner"'), 'homepage includes the Adsterra banner mount point');
+assert.ok(homepageSource.includes('/assets/adsterra-homepage.js?v=20261223-v2'), 'homepage loads the versioned Adsterra loader');
+assert.ok(adsterraSource.includes('a0735e9f445f28fdccbf6e4b00df3b3e'), 'the supplied Adsterra placement key is retained');
 assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\) !== ['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading is blocked until CMP initialization');
@@ -116,3 +128,66 @@ for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friend
   assert.equal(injectedScripts(hostname, { cmpLoaded: true }).inserted.length, 0, hostname + ' must not load publisher ads');
 }
 console.log('PASS AdSense loading requires canonical host, explicit opt-in, CMP readiness, DOM readiness, indexability, and at least 400 main-content words.');
+
+
+function adsterraScripts(hostname, pathname, cmpLoaded, vendorConsent = false, hasSlot = true) {
+  const inserted = [];
+  const listeners = {};
+  const slot = {
+    dataset: {},
+    hidden: false,
+    children: [],
+    appendChild(script) { this.children.push(script); inserted.push(script); },
+    replaceChildren() { this.children = []; }
+  };
+  const document = {
+    getElementById: id => id === 'fc-adsterra-banner' && hasSlot ? slot : null,
+    createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } })
+  };
+  const window = {
+    location: { hostname, pathname },
+    __fcCmpLoaded: cmpLoaded,
+    __fcAdsterraConsent: vendorConsent,
+    atOptions: undefined,
+    addEventListener: (event, handler) => { (listeners[event] ||= []).push(handler); },
+    dispatch: event => (listeners[event] || []).forEach(handler => handler())
+  };
+  vm.runInNewContext(adsterraSource, { window, document });
+  return {
+    inserted, slot, window,
+    dispatchCmpReady: () => { window.__fcCmpLoaded = true; window.dispatch('fc:cmp-ready'); },
+    grantVendorConsent: () => { window.__fcAdsterraConsent = true; window.dispatch('fc:adsterra-consent-granted'); },
+    revokeVendorConsent: () => window.dispatch('fc:adsterra-consent-revoked')
+  };
+}
+
+let adResult = adsterraScripts('friendlycalculator.in', '/', true, false);
+assert.equal(adResult.inserted.length, 0, 'CMP readiness alone is not Adsterra consent');
+assert.equal(adResult.slot.hidden, true, 'the banner slot stays hidden until Adsterra consent is verified');
+adResult.dispatchCmpReady();
+assert.equal(adResult.inserted.length, 0, 'the CMP-ready event alone must not load a separate ad vendor');
+adResult.grantVendorConsent();
+assert.equal(adResult.inserted.length, 1, 'Adsterra loads only after the explicit vendor-consent signal');
+assert.equal(adResult.inserted[0].src, 'https://bauval.org/22/a0735e9f445f28fdccbf6e4b00df3b3e');
+assert.equal(adResult.inserted[0].attributes['data-cfasync'], 'false');
+assert.equal(adResult.slot.dataset.loaded, 'true');
+assert.equal(adResult.slot.hidden, false, 'the slot becomes visible only after consent');
+adResult.revokeVendorConsent();
+assert.equal(adResult.window.__fcAdsterraConsent, false, 'revocation clears the vendor consent flag');
+assert.equal(adResult.slot.children.length, 0, 'revocation removes the embedded ad content');
+assert.equal(adResult.slot.hidden, true, 'revocation hides the slot again');
+
+const delayedCmp = adsterraScripts('friendlycalculator.in', '/', false, true);
+assert.equal(delayedCmp.inserted.length, 0, 'vendor consent cannot bypass CMP readiness');
+delayedCmp.dispatchCmpReady();
+assert.equal(delayedCmp.inserted.length, 1, 'a previously verified consent may load after CMP readiness');
+
+assert.equal(adsterraScripts('friendlycalculator.in', '/calculators/example.html', true, true).inserted.length, 0, 'Adsterra is homepage-only');
+assert.equal(adsterraScripts('www.friendlycalculator.in', '/', true, true).inserted.length, 0, 'Adsterra is canonical-host-only');
+assert.equal(adsterraScripts('friendlycalculator.in', '/', true, false, false).inserted.length, 0, 'Adsterra does nothing when the homepage placement is absent');
+assert.doesNotMatch(adsterraSource, /__fcCmpEeaLike/, 'timezone-based region guesses are not treated as vendor consent');
+assert.match(adsterraSource, /__fcAdsterraConsent === true/, 'the loader fails closed until a verified Adsterra consent adapter sets the explicit flag');
+assert.ok(homepageSource.includes('data-fc-adsterra-slot hidden'), 'the server-rendered banner placement is hidden by default');
+assert.ok(homepageSource.includes('.fc-adsterra-slot[hidden]{display:none!important}'), 'the hidden state cannot be overridden by the placement display rule');
+console.log('PASS Adsterra loading requires canonical homepage placement, CMP readiness, and a separate explicit vendor-consent signal; revocation removes the ad.');
+

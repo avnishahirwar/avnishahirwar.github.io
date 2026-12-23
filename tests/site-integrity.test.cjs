@@ -56,21 +56,32 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
   }
   assert.deepEqual(failures, [], 'AdSense must use one domain-gated loader per ad-slot page: ' + failures.join(', '));
 });
-test('AdSense publisher script loads only on the canonical production hostname', () => {
+test('AdSense publisher script uses the CMP-ready domain gate on the canonical production hostname', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
   function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
     const inserted = [];
+    const content = Array(words).fill('content').join(' ');
     const document = {
       documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
       querySelector: selector => {
-        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
+        if (selector === 'main') return hasMain ? { innerText: content, textContent: content } : null;
         if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        if (selector === 'title') return { textContent: 'Example calculator page' };
+        if (selector === 'meta[name="description"]') return { getAttribute: () => 'A sufficiently detailed calculator page description that explains the tool and assumptions.' };
+        if (selector === 'link[rel="canonical"]') return { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' };
         return null;
       },
+      querySelectorAll: selector => selector === 'h1' ? [{}] : [],
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    const window = {
+      location: { hostname, pathname: '/calculators/example.html' },
+      __fcCmpLoaded: true,
+      __fcCmpEeaLike: false,
+      addEventListener: () => {}
+    };
+    vm.runInNewContext(gate, { window, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -86,13 +97,19 @@ test('AdSense publisher script loads only on the canonical production hostname',
     assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages must not load publisher ads');
   }
 });
-test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
-  const excluded = ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html'];
-  for (const relative of excluded) {
-    const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads');
-    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must not load auto ads');
+test('AdSense placements use the shared gate and keep contact pages ad-free', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const contact = fs.readFileSync(path.join(root, 'calculator/contact.html'), 'utf8');
+  const loan = fs.readFileSync(path.join(root, 'calculators/loan-emi-calculator.html'), 'utf8');
+  const safety = fs.readFileSync(path.join(root, 'assets/ad-safety.js'), 'utf8');
+  const directLoader = /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i;
+  for (const [name, html] of [['homepage', homepage], ['contact', contact], ['loan calculator', loan]]) {
+    assert.doesNotMatch(html, directLoader, name + ' must not load the AdSense publisher script directly');
   }
+  assert.match(homepage, /assets\/adsense-domain-gate\.js/, 'homepage must use the shared H1/content eligibility gate');
+  assert.doesNotMatch(contact, /assets\/adsense-domain-gate\.js/, 'contact page must not load the ad gate');
+  assert.match(loan, /assets\/adsense-domain-gate\.js/, 'interactive calculator pages may use the shared gate');
+  assert.match(safety, /form, button, input, select, textarea/, 'ad-safety guard protects calculator controls');
 });
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
@@ -2604,4 +2621,13 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
+});
+
+
+test('Hindi tools directory declares its actual language and exact canonical URL', () => {
+  const html = fs.readFileSync(path.join(root, 'tools/index.html'), 'utf8');
+  assert.match(html, /<html lang="hi"/, 'source copy is Hindi and must declare Hindi as its language');
+  assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/tools\/">/, 'tools directory must keep its canonical route');
+  assert.ok(html.includes('"url": "https://friendlycalculator.in/tools/"'), 'structured data must use the same canonical URL');
+  assert.ok(html.includes('<meta property="og:url" content="https://friendlycalculator.in/tools/">'), 'Open Graph URL must match the canonical route');
 });

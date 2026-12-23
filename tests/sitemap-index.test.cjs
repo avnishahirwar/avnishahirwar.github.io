@@ -64,3 +64,13 @@ test('locale sitemap generator flattens locale URL sets into the root index', ()
   assert.ok(generator.includes('must not reference a nested sitemap index'), 'Generator must reject nested sitemap index references.');
   assert.doesNotMatch(robots, /Sitemap: https:\/\/friendlycalculator\.in\/sitemap-locales\.xml/);
 });
+
+
+test('raw promotional widget embed fragment is preserved but excluded from XML sitemap discovery', () => {
+  const embedPath = path.join(root, 'embed', 'promotional-widget-snippet.html');
+  const sitemapGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  assert.ok(fs.existsSync(embedPath), 'the copy/paste widget fragment remains available');
+  assert.ok(fs.readFileSync(embedPath, 'utf8').includes('data-friendly-calculator-widget'), 'the embeddable widget markup remains intact');
+  assert.equal(sitemap.includes('https://friendlycalculator.in/embed/promotional-widget-snippet.html'), false, 'raw embed fragments are not indexable sitemap pages');
+  assert.ok(sitemapGenerator.includes("'embed/promotional-widget-snippet.html'"), 'the canonical sitemap generator permanently excludes this non-page resource');
+});
