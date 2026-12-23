@@ -287,8 +287,6 @@ test('Prime theme improves responsive calculator composition without hiding the 
 test('shared Header More menu includes all requested subject category destinations', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   const categories=[
-    ["Economics","economic-calculators.html"],
-    ["Insurance","insurance-calculators.html"],
     ["Agriculture","agriculture-calculators.html"],
     ["International","/international/"],
     ["Mathematics","math-calculators.html"],
@@ -300,12 +298,16 @@ test('shared Header More menu includes all requested subject category destinatio
   for(const [label,destination] of categories){
     assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
   }
+  const primary=shell.slice(shell.indexOf('primaryLinks=['),shell.indexOf('primaryLinks=[')+500);
+  assert.ok(primary.includes('["Economics",r+"economic-calculators.html"]'), 'Economics remains a top-level Header item');
+  assert.ok(primary.includes('["Insurance",r+"insurance-calculators.html"]'), 'Insurance remains a top-level Header item');
+  assert.ok(!shell.includes("['Economics',r+'economic-calculators.html']")&&!shell.includes("['Insurance',r+'insurance-calculators.html']"), 'Economics and Insurance must not be duplicated in More');
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],[currentLocale==="hi"?"मेरे टूल्स":"My Tools","/calculator/my-tools.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
