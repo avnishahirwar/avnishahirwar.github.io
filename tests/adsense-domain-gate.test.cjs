@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const homeSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-assert.match(homeSource, /adsense-domain-gate\\.js\\?v=20261223-h1-page-level/, 'homepage must use a fresh cache key for the corrected page-level H1 gate');
+assert.ok(homeSource.includes('adsense-domain-gate.js?v=20261223-h1-page-level'), 'homepage must use a fresh cache key for the corrected page-level H1 gate');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
 assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\) !== ['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
