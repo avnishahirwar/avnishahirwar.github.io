@@ -2525,7 +2525,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\\(0,\\s*1fr\\)/);
 
   const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
@@ -2544,7 +2544,7 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\\(0,\\s*1fr\\)/);
 
   assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
   assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
@@ -2642,6 +2642,6 @@ test('homepage brand wordmark fits narrow 390px phones without hiding brand or n
   assert.match(narrowPhoneRules, /fc-brand-mark[\s\S]*?width: 34px !important/);
   assert.match(narrowPhoneRules, /fc-brand-copy[\s\S]*?overflow-wrap: anywhere !important/);
   assert.ok(shellJs.includes('class="fc-global-brand"'), 'shared header keeps the full brand link');
-  assert.ok(shellJs.includes('class="fc-nav-toggle"'), 'shared mobile navigation toggle remains available');
+  assert.ok(shellJs.includes('toggle.className="fc-nav-toggle"'), 'shared mobile navigation toggle remains available');
   assert.doesNotMatch(narrowPhoneRules, /fc-global-brand[^}]*display:\s*none/, 'brand must not be hidden to avoid overflow');
 });
