@@ -33,6 +33,7 @@ jobs:
     needs: generate
     runs-on: ubuntu-latest
     steps:
+      # Full history is required: generate-sitemaps derives each URL's lastmod from Git history.
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
@@ -50,6 +51,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Full history is required: generate-sitemaps derives each URL's lastmod from Git history.
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
