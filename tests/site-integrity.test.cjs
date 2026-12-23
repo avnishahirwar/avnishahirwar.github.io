@@ -320,9 +320,9 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(shell.includes('existingHeader.replaceWith(h)'), 'the current shared header is replaced when a new shell is mounted');
   assert.ok(shell.includes('reservedHeader.replaceWith(h)'), 'the reserved header placeholder is replaced when present');
   assert.ok(shell.includes('document.body.prepend(h)'), 'the shared header is mounted when no reusable header is present');
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'), 'display currency is moved into the shared Settings dock');
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'), 'measurement units are moved into the shared Settings dock');
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -2530,16 +2530,16 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
   assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
+  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form>label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
 
   const fieldGridMarker = [
-    'main .fields > .field,',
-    'main .fc-fields > .fc-field,',
-    'main .mc-fields > .mc-field,',
-    'main .mortgage-tool-fields > .mortgage-tool-field,',
-    'main #extraForm > .field,',
-    'main form#gst-live-form > label {',
+    'main .fields>.field,',
+    'main .fc-fields>.fc-field,',
+    'main .mc-fields>.mc-field,',
+    'main .mortgage-tool-fields>.mortgage-tool-field,',
+    'main #extraForm>.field,',
+    'main form#gst-live-form>label{',
     '  display: grid !important;'
   ].join('\n');
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
