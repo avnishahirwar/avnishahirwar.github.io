@@ -56,7 +56,7 @@ test('primary navigation follows category order and exposes the international hu
   const moreCategoryStart=shell.indexOf("moreCategoryLinks=[");
   const moreCategoryEnd=shell.indexOf("],moreLinks=",moreCategoryStart);
   const moreCategoryMarkup=shell.slice(moreCategoryStart,moreCategoryEnd);
-  assert.ok(!moreCategoryMarkup.includes("Economics") && !moreCategoryMarkup.includes("Insurance"), "Economics and Insurance must not remain in More.");
+  assert.ok(moreCategoryMarkup.includes("Economics") && moreCategoryMarkup.includes("Insurance"), "Preserve the existing Economics and Insurance links in More.");
   assert.ok(shell.includes('moreLinks=[...productLinks,...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the remaining subject categories.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
