@@ -21,7 +21,8 @@ test('Friendly Calculator public badge kit provides safe attribution and separat
   assert.match(page, /Copy HTML code/);
   assert.match(page, /Copy Markdown code/);
   assert.match(page, /written approval/i);
-  assert.match(page, /no self-service verified-code generator/);
+  assert.match(page, /official verification lookup/i);
+  assert.match(page, /href="\\/partners\\/verify\\/"/);
   assert.match(page, /href="\/calculator\/contact\.html#business-enquiry"/);
   assert.match(page, /friendlycalculator\.in\/assets\/friendly-calculator-badge\.svg/);
   assert.match(page, /friendlycalculator\.in\/assets\/friendly-calculator-powered-by\.svg/);
