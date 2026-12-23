@@ -6,8 +6,25 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
+const homeSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert.ok(homeSource.includes('adsense-domain-gate.js?v=20261223-h1-page-level'), 'homepage must use a fresh cache key for the corrected page-level H1 gate');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
+
+for (const page of [
+  'news/ppf-vs-fd-vs-eldss-where-to-park-safe-money.html',
+  'news/prepayment-vs-investment-what-to-do-with-a-bonus.html'
+]) {
+  const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+  assert.match(html, /\/assets\/fc-cmp\.js/, page + ' must retain the shared Funding Choices CMP');
+  assert.match(html, /\/assets\/adsense-domain-gate\.js/, page + ' must use the shared AdSense eligibility gate');
+  assert.doesNotMatch(
+    html,
+    /<script\\b[^>]*src=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js[^"']*["'][^>]*><\\/script>/i,
+    page + ' must not bypass CMP and page eligibility with a direct AdSense publisher script'
+  );
+}
+
 assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\) !== ['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading is blocked until CMP initialization');
