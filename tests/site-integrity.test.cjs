@@ -2622,3 +2622,12 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('Hindi tools directory declares its actual language and exact canonical URL', () => {
+  const html = fs.readFileSync(path.join(root, 'tools/index.html'), 'utf8');
+  assert.match(html, /<html lang="hi"/, 'source copy is Hindi and must declare Hindi as its language');
+  assert.match(html, /<link rel="canonical" href="https:\/\/friendlycalculator\.in\/tools\/">/, 'tools directory must keep its canonical route');
+  assert.ok(html.includes('"url": "https://friendlycalculator.in/tools/"'), 'structured data must use the same canonical URL');
+  assert.ok(html.includes('<meta property="og:url" content="https://friendlycalculator.in/tools/">'), 'Open Graph URL must match the canonical route');
+});
