@@ -65,3 +65,4 @@ if (fs.existsSync(SITEMAP)) {
 console.log(JSON.stringify(results)); 
 
 // v3
+// v4

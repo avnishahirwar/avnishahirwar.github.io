@@ -1,6 +1,9 @@
 name: adsense-quality-fix
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/quality-fix.js'
 permissions:
   contents: write
 jobs:
@@ -8,19 +11,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Run quality fix
         run: node scripts/quality-fix.js
-      - name: Commit changes
+      - name: Commit changes (race-safe)
         run: |
           git config user.name "friendlycalculator-bot"
           git config user.email "actions@friendlycalculator.in"
-          git add -A
+          git pull --rebase origin main
+          git add calculators sitemap.xml sitemap-de.xml sitemap-es.xml sitemap-fr.xml sitemap-ha.xml sitemap-hi.xml sitemap-it.xml sitemap-architecture.xml
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "AdSense quality fix: noindex bulk template pages, rebuild sitemap"
+            git commit -m "AdSense quality fix (auto)"
+            git pull --rebase origin main
             git push
           fi
