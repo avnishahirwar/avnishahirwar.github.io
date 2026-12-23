@@ -10,10 +10,10 @@ const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-s
 const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
 const adsterraSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsterra-homepage.js'), 'utf8');
 const homepageSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-assert.match(source, /document\\.querySelectorAll\\(['"]h1['"]\\)\\.length/, 'the page-level H1 is counted even when the homepage H1 is outside main');
-assert.match(homepageSource, /id="fc-adsterra-banner"/, 'homepage includes the Adsterra banner mount point');
-assert.match(homepageSource, /assets\\/adsterra-homepage\\.js\\?v=20261223-v1/, 'homepage loads the versioned Adsterra loader');
-assert.match(adsterraSource, /a0735e9f445f28fdccbf6e4b00df3b3e/, 'the supplied Adsterra placement key is retained');
+assert.ok(source.includes("document.querySelectorAll('h1').length"), 'the page-level H1 is counted even when the homepage H1 is outside main');
+assert.ok(homepageSource.includes('id="fc-adsterra-banner"'), 'homepage includes the Adsterra banner mount point');
+assert.ok(homepageSource.includes('/assets/adsterra-homepage.js?v=20261223-v1'), 'homepage loads the versioned Adsterra loader');
+assert.ok(adsterraSource.includes('a0735e9f445f28fdccbf6e4b00df3b3e'), 'the supplied Adsterra placement key is retained');
 assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\) !== ['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading is blocked until CMP initialization');
