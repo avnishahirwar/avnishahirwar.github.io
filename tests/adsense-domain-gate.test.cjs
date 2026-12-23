@@ -18,9 +18,8 @@ for (const page of [
   const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
   assert.match(html, /\/assets\/fc-cmp\.js/, page + ' must retain the shared Funding Choices CMP');
   assert.match(html, /\/assets\/adsense-domain-gate\.js/, page + ' must use the shared AdSense eligibility gate');
-  assert.doesNotMatch(
-    html,
-    /<script\\b[^>]*src=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js[^"']*["'][^>]*><\\/script>/i,
+  assert.ok(
+    !html.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),
     page + ' must not bypass CMP and page eligibility with a direct AdSense publisher script'
   );
 }
