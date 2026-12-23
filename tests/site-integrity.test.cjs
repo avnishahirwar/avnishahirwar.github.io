@@ -56,21 +56,36 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
   }
   assert.deepEqual(failures, [], 'AdSense must use one domain-gated loader per ad-slot page: ' + failures.join(', '));
 });
-test('AdSense publisher script loads only on the canonical production hostname', () => {
+test('AdSense publisher script loads only on the canonical production hostname after CMP readiness', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
   function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
     const inserted = [];
+    const content = Array(words).fill('content').join(' ');
     const document = {
+      readyState: 'complete',
       documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
       querySelector: selector => {
-        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
-        if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        if (selector === 'main') return hasMain ? { innerText: content, textContent: content } : null;
+        if (selector === 'meta[name="robots"]') return noindex ? { getAttribute: () => 'noindex,follow' } : null;
+        if (selector === 'title') return { textContent: 'Example calculator' };
+        if (selector === 'meta[name="description"]') return { getAttribute: () => 'A detailed calculator explanation with formulas, examples, assumptions and limitations for visitors.' };
+        if (selector === 'link[rel="canonical"]') return { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' };
+        if (selector.includes('script[src*="pagead2.googlesyndication.com')) return null;
         return null;
       },
+      querySelectorAll: selector => selector === 'h1' ? [{}] : [],
+      addEventListener: () => {},
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    const window = {
+      location: { hostname, pathname: '/calculators/example.html' },
+      __fcCmpLoaded: true,
+      __fcCmpEeaLike: false,
+      addEventListener: () => {},
+      setTimeout: () => {}
+    };
+    vm.runInNewContext(gate, { window, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
@@ -86,13 +101,24 @@ test('AdSense publisher script loads only on the canonical production hostname',
     assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages must not load publisher ads');
   }
 });
-test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
-  const excluded = ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html'];
-  for (const relative of excluded) {
-    const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads');
-    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must not load auto ads');
+test('AdSense pages use the shared CMP-safe gate rather than hard-coded publisher tags', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const contact = fs.readFileSync(path.join(root, 'calculator/contact.html'), 'utf8');
+  const loanCalculator = fs.readFileSync(path.join(root, 'calculators/loan-emi-calculator.html'), 'utf8');
+  for (const [relative, html] of [
+    ['index.html', homepage],
+    ['calculator/contact.html', contact],
+    ['calculators/loan-emi-calculator.html', loanCalculator]
+  ]) {
+    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not hard-code the publisher script');
   }
+  assert.match(homepage, /data-fc-enable-auto-ads="true"/, 'eligible homepage opts into the shared policy gate');
+  assert.match(homepage, /assets\/adsense-domain-gate\.js/i, 'homepage loads the shared policy gate');
+  assert.doesNotMatch(contact, /assets\/adsense-domain-gate\.js/i, 'contact page stays outside the ad gate');
+  assert.match(loanCalculator, /data-fc-enable-auto-ads="true"/, 'content pages may opt in; the gate applies content and route exclusions');
+  assert.match(loanCalculator, /assets\/adsense-domain-gate\.js/i, 'calculator page uses the shared policy gate');
+  const safety = fs.readFileSync(path.join(root, 'assets/ad-safety.js'), 'utf8');
+  assert.match(safety, /form, button, input, select, textarea/, 'ad safety protects interactive calculator controls');
 });
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
@@ -281,7 +307,7 @@ test('shared Header More menu includes all requested subject category destinatio
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],[currentLocale==="hi"?"मेरे टूल्स":"My Tools","/calculator/my-tools.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
