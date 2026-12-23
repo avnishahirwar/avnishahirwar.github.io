@@ -32,7 +32,7 @@
       var title = document.querySelector('title');
       var description = document.querySelector('meta[name="description"]');
       var canonical = document.querySelector('link[rel="canonical"]');
-      var h1Count = document.querySelectorAll('main h1').length;
+      var h1Count = document.querySelectorAll('h1').length;
       if (!title || !String(title.textContent || '').trim()) return false;
       if (!description || String(description.getAttribute('content') || '').trim().length < 80) return false;
       if (!canonical || !String(canonical.getAttribute('href') || '').trim()) return false;
