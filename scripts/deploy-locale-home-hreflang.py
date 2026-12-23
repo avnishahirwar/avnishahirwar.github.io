@@ -20,7 +20,7 @@ CANON_RE = re.compile(r"<link\b[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>", re.I
 ALT_RE = re.compile(r"[ \t]*<link\b(?=[^>]*\brel\s*=\s*[\"']alternate[\"'][^>]*\bhreflang\s*=)[^>]*>[ \t]*\r?\n?", re.I)
 ROBOTS_RE = re.compile(r"<meta\b[^>]*\b(?:name|content)\s*=\s*[\"'][^\"']*[\"'][^>]*>", re.I)
 RTL = {"ar", "arz", "fa", "he", "ur", "ps", "sd", "yi", "ug", "ckb", "dv"}
-ALIASES = {"iw": "he", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "zh-hk": "zh-Hant"}
+ALIASES = {"iw": "he", "zh": "zh-Hans", "zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "zh-hk": "zh-Hant"}
 
 
 def noindex(html: str) -> bool:

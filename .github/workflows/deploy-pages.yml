@@ -63,6 +63,9 @@ jobs:
       - name: Test staged public quality fixes
         run: python3 tests/deploy-public-quality-fixes.test.py
 
+      - name: Test content hreflang cluster builder
+        run: python3 -m unittest discover -s tests -p 'test_content_hreflang.py'
+
       # Full locale pages are published before the link repair step so the repair
       # keeps in-language links to them. Everything that stays unpublished is then
       # pointed at the English equivalent, so a visitor never takes a redirect hop.
@@ -100,6 +103,13 @@ jobs:
       # This also removes stale alternates from noindex locale homepages.
       - name: Build reciprocal hreflang cluster for locale homepages
         run: python3 scripts/deploy-locale-home-hreflang.py _site
+
+      # Content pages (blog, news, guides, hubs, static pages) get the same
+      # evidence-based cluster: one hreflang value per URL, taken from the
+      # page's own <html lang>, with x-default pointing at the English source.
+      # Localized pages without a published English source lose stale claims.
+      - name: Build reciprocal hreflang clusters for localized content pages
+        run: python3 scripts/deploy-content-hreflang.py _site
 
       # Runs on the staged copy, after every page rewrite, so a regeneration that
       # drops the marker cannot silently switch ads off, and a page that should
