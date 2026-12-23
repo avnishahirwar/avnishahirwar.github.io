@@ -32,7 +32,7 @@ test('international directory links only to existing country-oriented and genera
 });
 
 test('international directory has self-canonical, English language metadata and a clear estimate disclaimer', () => {
-  assert.match(globalPage, /<html lang="en">/);
+  assert.match(globalPage, /<html lang="en"(?:\s|>)/);
   assert.match(globalPage, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\//);
   assert.match(globalPage, /hreflang="x-default"/);
   assert.match(globalPage, /not tax, legal, financial or investment advice/i);
