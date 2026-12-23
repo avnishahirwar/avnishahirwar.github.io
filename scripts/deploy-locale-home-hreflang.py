@@ -57,7 +57,7 @@ def replace_canonical(html: str, url: str) -> str:
     if not tag:
         return html
     current = tag.group(0)
-    href = re.search(r"\bhref\s*=\s*["']([^"']+)["']", current, re.I)
+    href = re.search(r'\bhref\s*=\s*"([^"]+)"', current, re.I)
     if not href:
         return html
     replacement = current[:href.start(1)] + url + current[href.end(1):]
