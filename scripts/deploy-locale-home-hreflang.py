@@ -57,7 +57,7 @@ def replace_canonical(html: str, url: str) -> str:
     if not tag:
         return html
     current = tag.group(0)
-    href = re.search(r"\\bhref\\s*=\\s*[\"']([^\"']+)[\"']", current, re.I)
+    href = re.search(r"\bhref\s*=\s*["']([^"']+)["']", current, re.I)
     if not href:
         return html
     replacement = current[:href.start(1)] + url + current[href.end(1):]
@@ -65,7 +65,7 @@ def replace_canonical(html: str, url: str) -> str:
 
 
 def replace_alternates(html: str, block: str) -> str:
-    return ALT_RE.sub("", html).replace("</head>", block + "\\n</head>", 1)
+    return ALT_RE.sub("", html).replace("</head>", block + "\n</head>", 1)
 
 
 def normalize_html_tag(html: str, lang: str) -> str:
