@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..');
 test('Verified Partner lookup has no invented or pre-approved partners', () => {
   const registry = JSON.parse(fs.readFileSync(path.join(root, 'assets/verified-partners.json'), 'utf8'));
   const page = fs.readFileSync(path.join(root, 'partners/verify/index.html'), 'utf8');
+  const adminGuide = fs.readFileSync(path.join(root, 'docs/partner-verification.md'), 'utf8');
   assert.equal(registry.version, 1);
   assert.deepEqual(registry.partners, []);
   assert.match(page, /name="robots" content="noindex,follow"/);
@@ -18,6 +19,9 @@ test('Verified Partner lookup has no invented or pre-approved partners', () => {
   assert.match(page, /if\(result\.hidden\|\|!code\.value\)return/);
   assert.match(page, /official public registry/);
   assert.match(page, /history\.replaceState/);
+  assert.match(adminGuide, /manual review and written approval/i);
+  assert.match(adminGuide, /registry is intentionally empty/i);
+  assert.match(adminGuide, /status.*active/i);
 });
 
 test('Verified Partner badge code is released only for an active, complete registry record', () => {
