@@ -73,7 +73,7 @@ test('AdSense publisher script loads only on the canonical production hostname a
         if (selector.includes('script[src*="pagead2.googlesyndication.com')) return null;
         return null;
       },
-      querySelectorAll: selector => selector === 'h1' ? [{}] : [],
+      querySelectorAll: selector => selector === 'main h1, .home-intro h1' ? [{}] : selector === 'h1' ? [{}, {}] : [],
       addEventListener: () => {},
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
