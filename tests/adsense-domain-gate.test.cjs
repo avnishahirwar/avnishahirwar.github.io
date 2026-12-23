@@ -32,7 +32,7 @@ assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
-assert.match(source, /document\\.querySelectorAll\\(['\"]main h1, \\.home-intro h1['\"]\\)\\.length/, 'content H1s are checked while Funding Choices consent headings are excluded');
+assert.match(source, /document\.querySelectorAll\(['"]main h1, \.home-intro h1['"]\)\.length/, 'content H1s are checked while Funding Choices consent headings are excluded');
 assert.doesNotMatch(shellSource, /adsbygoogle\.js/, 'site-shell cannot bypass the shared CMP-safe ad gate');
 assert.doesNotMatch(shellSource, /pagead2\.googlesyndication\.com/, 'site-shell does not dynamically load the publisher script');
 assert.match(cmpSource, /window\.__fcCmpLoaded\s*=\s*false/, 'CMP is not marked ready before Funding Choices loads');
