@@ -34,6 +34,8 @@ jobs:
         run: node scripts/generate-sitemaps.cjs --check
       - name: Validate official partner badge kit
         run: node --test tests/partner-badge-kit.test.cjs
+      - name: Validate verified partner lookup and code gating
+        run: node --test tests/verified-partner-lookup.test.cjs
       - name: Validate Friendly Calculator News editorial sources, schema, sitemap and taxonomy
         run: node --test tests/news-section.test.cjs
       - name: Generate curated programmatic SEO pages
