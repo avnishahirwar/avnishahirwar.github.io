@@ -32,7 +32,8 @@
       var title = document.querySelector('title');
       var description = document.querySelector('meta[name="description"]');
       var canonical = document.querySelector('link[rel="canonical"]');
-      var h1Count = document.querySelectorAll('h1').length;
+      // Count content headings only. Funding Choices can inject its own consent H1 outside the page content.
+      var h1Count = document.querySelectorAll('main h1, .home-intro h1').length;
       if (!title || !String(title.textContent || '').trim()) return false;
       if (!description || String(description.getAttribute('content') || '').trim().length < 80) return false;
       if (!canonical || !String(canonical.getAttribute('href') || '').trim()) return false;
