@@ -2616,5 +2616,5 @@ test('homepage and salary use the shared production-host-gated GTM analytics boo
   }
   assert.match(shell, /isProductionAnalyticsHost=\["friendlycalculator\.in","www\.friendlycalculator\.in"\]\.includes\(location\.hostname\.toLowerCase\(\)\)/, 'the shared analytics bootstrap must be restricted to the canonical production hosts');
   assert.match(shell, /gtm\.js\?id=GTM-MGJQH4DB/, 'the shared analytics bootstrap must load the configured GTM container');
-  assert.match(shell, /isProductionAnalyticsHost&&!\/\(\^\|\\\/\)\(\?:privacy\|privacy-policy\|cookies\)/, 'privacy and cookie policy pages must remain excluded from analytics');
+  assert.ok(shell.includes('isProductionAnalyticsHost&&!/(^|\\/)(?:privacy|privacy-policy|cookies)\\.html$/.test(location.pathname)'), 'privacy and cookie policy pages must remain excluded from analytics');
 });
