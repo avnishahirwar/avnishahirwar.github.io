@@ -56,25 +56,38 @@ test('AdSense publisher loader is not duplicated and configured ad slots have a 
   }
   assert.deepEqual(failures, [], 'AdSense must use one domain-gated loader per ad-slot page: ' + failures.join(', '));
 });
-test('AdSense publisher script loads only on the canonical production hostname', () => {
+test('AdSense publisher script loads only on the canonical production hostname after CMP readiness', () => {
   const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
-  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true } = {}) {
+  function injectedScripts(hostname, { enabled = true, words = 400, noindex = false, hasMain = true, cmpLoaded = true, h1 = true, title = true, description = true, canonical = true, pathname = '/calculators/example.html' } = {}) {
     const inserted = [];
+    const content = Array(words).fill('content').join(' ');
     const document = {
-      documentElement: { dataset: { fcEnableAutoAds: String(enabled) } },
+      readyState: 'complete',
+      documentElement: { dataset: enabled ? { fcEnableAutoAds: 'true' } : {} },
       querySelector: selector => {
-        if (selector === 'main') return hasMain ? { textContent: Array(words).fill('content').join(' ') } : null;
-        if (selector === 'meta[name="robots"]' && noindex) return { getAttribute: () => 'noindex' };
+        if (selector === 'main') return hasMain ? { innerText: content, textContent: content } : null;
+        if (selector === 'meta[name="robots"]') return noindex ? { getAttribute: () => 'noindex,follow' } : null;
+        if (selector === 'title') return title ? { textContent: 'Example calculator' } : null;
+        if (selector === 'meta[name="description"]') return description ? { getAttribute: () => 'A detailed example calculator description with formulas, assumptions, examples and limitations for visitors.' } : null;
+        if (selector === 'link[rel="canonical"]') return canonical ? { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' } : null;
+        if (selector.includes('script[src*="pagead2.googlesyndication.com')) return null;
         return null;
       },
+      querySelectorAll: selector => selector === 'h1' ? (h1 ? [{}] : []) : [],
       createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }),
       head: { appendChild: script => inserted.push(script) }
     };
-    vm.runInNewContext(gate, { window: { location: { hostname } }, document });
+    const window = {
+      location: { hostname, pathname },
+      __fcCmpLoaded: cmpLoaded,
+      __fcCmpEeaLike: false,
+      addEventListener: () => {}
+    };
+    vm.runInNewContext(gate, { window, document });
     return inserted;
   }
   const production = injectedScripts('friendlycalculator.in');
-  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard');
+  assert.equal(production.length, 2, 'publisher script plus the ad-safety guard load after CMP readiness');
   assert.equal(production[0].src, 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404');
   assert.equal(production[0].crossOrigin, 'anonymous');
   assert.equal(production[0].attributes['data-overlays'], undefined, 'no bottom overlay or anchor ads');
@@ -82,18 +95,29 @@ test('AdSense publisher script loads only on the canonical production hostname',
   for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friendlycalculator.in.example.com']) {
     assert.equal(injectedScripts(hostname).length, 0, hostname + ' must not load publisher ads');
   }
-  for (const options of [{ enabled: false }, { words: 399 }, { noindex: true }, { hasMain: false }]) {
-    assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages must not load publisher ads');
+  for (const options of [{ enabled: false }, { words: 399 }, { noindex: true }, { hasMain: false }, { h1: false }, { title: false }, { description: false }, { canonical: false }, { cmpLoaded: false }]) {
+    assert.equal(injectedScripts('friendlycalculator.in', options).length, 0, 'ineligible pages or pages without CMP readiness must not load publisher ads');
   }
+  assert.equal(injectedScripts('friendlycalculator.in', { pathname: '/calculator/contact.html' }).length, 0, 'contact and policy utility pages must remain ad-free');
 });
-test('AdSense auto ads are excluded from navigation, contact and interactive calculator pages', () => {
-  const excluded = ['index.html', 'calculator/contact.html', 'calculators/loan-emi-calculator.html'];
-  for (const relative of excluded) {
-    const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads');
-    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must not load auto ads');
-  }
+test('Homepage and interactive calculators use the shared CMP-aware AdSense gate while contact stays ad-free', () => {
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const contact = fs.readFileSync(path.join(root, 'calculator/contact.html'), 'utf8');
+  const loan = fs.readFileSync(path.join(root, 'calculators/loan-emi-calculator.html'), 'utf8');
+  const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
+  const safety = fs.readFileSync(path.join(root, 'assets/ad-safety.js'), 'utf8');
+  assert.match(homepage, /assets\/adsense-domain-gate\.js\?v=20261223-h1-page-level/i, 'homepage must use the versioned CMP-aware production-host gate');
+  assert.doesNotMatch(homepage, /<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'homepage must not bypass the domain gate with a direct publisher script');
+  assert.doesNotMatch(contact, /assets\/adsense-domain-gate\.js|pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'contact page remains ad-free');
+  assert.match(loan, /data-fc-enable-auto-ads="true"/, 'the long-form Loan EMI calculator remains explicitly opted in');
+  assert.match(loan, /assets\/adsense-domain-gate\.js/i, 'calculator ads must load only through the shared CMP-aware gate');
+  assert.doesNotMatch(loan, /<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'calculator must not load a direct publisher script');
+  assert.match(gate, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading waits for CMP readiness');
+  assert.match(gate, /h1Count !== 1/, 'publisher loading requires one page-level H1');
+  assert.match(safety, /MIN_GAP\s*=\s*160/, 'ads keep a 160px safety gap from interactive controls');
+  assert.match(safety, /form, button, input, select, textarea, summary, nav, header/, 'ads are protected from forms and controls');
 });
+
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /\[(?:['"])\/assets\/page-calculators\.js(?:['"]),\s*(?:['"])\/assets\/income-tax-calculator\.js(?:['"])\]\.some\(bundle=>\(s\.src\|\|(?:['"])(?:['"])\)\.includes\(bundle\)\)/);
@@ -263,8 +287,6 @@ test('Prime theme improves responsive calculator composition without hiding the 
 test('shared Header More menu includes all requested subject category destinations', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
   const categories=[
-    ["Economics","economic-calculators.html"],
-    ["Insurance","insurance-calculators.html"],
     ["Agriculture","agriculture-calculators.html"],
     ["International","/international/"],
     ["Mathematics","math-calculators.html"],
@@ -276,12 +298,16 @@ test('shared Header More menu includes all requested subject category destinatio
   for(const [label,destination] of categories){
     assert.ok(shell.includes("['"+label+"',"+(destination.startsWith('/')?"'"+destination+"'":"r+'"+destination+"'")+"]"),label+" must be present in the shared More menu");
   }
+  const primary=shell.slice(shell.indexOf('primaryLinks=['),shell.indexOf('primaryLinks=[')+500);
+  assert.ok(primary.includes('["Economics",r+"economic-calculators.html"]'), 'Economics remains a top-level Header item');
+  assert.ok(primary.includes('["Insurance",r+"insurance-calculators.html"]'), 'Insurance remains a top-level Header item');
+  assert.ok(!shell.includes("['Economics',r+'economic-calculators.html']")&&!shell.includes("['Insurance',r+'insurance-calculators.html']"), 'Economics and Insurance must not be duplicated in More');
   assert.ok(shell.includes('fc-more-navigation'), 'Shared header must render the More dropdown.');
 });
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],[currentLocale==="hi"?"मेरे टूल्स":"My Tools","/calculator/my-tools.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -290,10 +316,13 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(!header.includes('+currencyControl+'));
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
-  assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
-  assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
+  assert.ok(shell.includes('existingHeader.classList.contains("fc-global-header")&&existingHeader.querySelector(".fc-global-nav #fc-primary-navigation")'), 'an already-ready shared header is detected by its current structure');
+  assert.ok(shell.includes('existingHeader.replaceWith(h)'), 'the current shared header is replaced when a new shell is mounted');
+  assert.ok(shell.includes('reservedHeader.replaceWith(h)'), 'the reserved header placeholder is replaced when present');
+  assert.ok(shell.includes('document.body.prepend(h)'), 'the shared header is mounted when no reusable header is present');
+  assert.ok(shell.includes('currencyControl2&&siteSettingsControls.appendChild(currencyControl2)'), 'display currency is moved into the shared Settings dock');
+  assert.ok(shell.includes('countryFormatSelect.options.length&&regionalSettingsControls.appendChild(countryFormatLabel)'), 'country and format selection remain available in the Settings dock');
+  assert.ok(shell.includes('unitControl2&&regionalSettingsControls.appendChild(unitControl2)'), 'measurement units are moved into the shared Settings dock');
   for(const id of ['fc-language-select','fc-currency-select','fc-country-select','fc-locale-select','fc-unit-system-select'])assert.ok(shell.includes(id));
 });
 
@@ -2499,32 +2528,32 @@ test('calculator page forms use consistent line-by-line input rows and preserve 
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
+  const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form>label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
 
   const fieldGridMarker = [
-    'main .fields > .field,',
-    'main .fc-fields > .fc-field,',
-    'main .mc-fields > .mc-field,',
-    'main .mortgage-tool-fields > .mortgage-tool-field,',
-    'main #extraForm > .field,',
-    'main form#gst-live-form > label {',
+    'main .fields>.field,',
+    'main .fc-fields>.fc-field,',
+    'main .mc-fields>.mc-field,',
+    'main .mortgage-tool-fields>.mortgage-tool-field,',
+    'main #extraForm>.field,',
+    'main form#gst-live-form>label{',
     '  display: grid !important;'
   ].join('\n');
   const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
-  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
+  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\) minmax\(0,\s*1\.15fr\)/);
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
-  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields>.field,');
+  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /\.fc-fields > \.fc-field/);
-  assert.match(styles, /\.mc-fields > \.mc-field/);
-  assert.match(styles, /\.mortgage-tool-fields > \.mortgage-tool-field/);
+  assert.match(styles, /\.fields\s*>\s*\.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
+  assert.match(styles, /form#gst-live-form\s*>\s*label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
+  assert.match(styles, /\.fc-fields\s*>\s*\.fc-field/);
+  assert.match(styles, /\.mc-fields\s*>\s*\.mc-field/);
+  assert.match(styles, /\.mortgage-tool-fields\s*>\s*\.mortgage-tool-field/);
   assert.match(styles, /form#gst-live-form/);
   assert.match(styles, /#live-page-calculator \.fc-result-chart/);
   assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5 !important/);
@@ -2589,19 +2618,15 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary use the shared production-host-gated GTM analytics bootstrap', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /<script[^>]+src="\/assets\/site-shell\.js(?:\?[^"]*)?"[^>]*>/, name + ' must load the shared analytics shell');
+    assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"/, name + ' must not load a separate direct GA4 script');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(shell, /isProductionAnalyticsHost=\["friendlycalculator\.in","www\.friendlycalculator\.in"\]\.includes\(location\.hostname\.toLowerCase\(\)\)/, 'the shared analytics bootstrap must be restricted to the canonical production hosts');
+  assert.match(shell, /gtm\.js\?id=GTM-MGJQH4DB/, 'the shared analytics bootstrap must load the configured GTM container');
+  assert.ok(shell.includes('isProductionAnalyticsHost&&!/(^|\\/)(?:privacy|privacy-policy|cookies)\\.html$/.test(location.pathname)'), 'privacy and cookie policy pages must remain excluded from analytics');
 });
