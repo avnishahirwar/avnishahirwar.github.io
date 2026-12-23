@@ -100,17 +100,24 @@ test('AdSense publisher script loads only on the canonical production hostname a
   }
   assert.equal(injectedScripts('friendlycalculator.in', { pathname: '/calculator/contact.html' }).length, 0, 'contact and policy utility pages must remain ad-free');
 });
-test('Homepage uses the shared CMP-aware AdSense gate while contact and interactive calculator surfaces stay ad-free', () => {
+test('Homepage and interactive calculators use the shared CMP-aware AdSense gate while contact stays ad-free', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(homepage, /assets\/adsense-domain-gate\.js/i, 'homepage uses the shared production-host and CMP-aware domain gate');
-  assert.doesNotMatch(homepage, /<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'homepage does not bypass the domain gate with a direct publisher script');
-  const excluded = ['calculator/contact.html', 'calculators/loan-emi-calculator.html'];
-  for (const relative of excluded) {
-    const html = fs.readFileSync(path.join(root, relative), 'utf8');
-    assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, relative + ' must not load auto ads directly');
-    assert.doesNotMatch(html, /assets\/adsense-domain-gate\.js/i, relative + ' must stay outside the Auto Ads gate');
-  }
+  const contact = fs.readFileSync(path.join(root, 'calculator/contact.html'), 'utf8');
+  const loan = fs.readFileSync(path.join(root, 'calculators/loan-emi-calculator.html'), 'utf8');
+  const gate = fs.readFileSync(path.join(root, 'assets/adsense-domain-gate.js'), 'utf8');
+  const safety = fs.readFileSync(path.join(root, 'assets/ad-safety.js'), 'utf8');
+  assert.match(homepage, /assets\/adsense-domain-gate\.js\?v=20261223-h1-page-level/i, 'homepage must use the versioned CMP-aware production-host gate');
+  assert.doesNotMatch(homepage, /<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'homepage must not bypass the domain gate with a direct publisher script');
+  assert.doesNotMatch(contact, /assets\/adsense-domain-gate\.js|pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'contact page remains ad-free');
+  assert.match(loan, /data-fc-enable-auto-ads="true"/, 'the long-form Loan EMI calculator remains explicitly opted in');
+  assert.match(loan, /assets\/adsense-domain-gate\.js/i, 'calculator ads must load only through the shared CMP-aware gate');
+  assert.doesNotMatch(loan, /<script[^>]+src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'calculator must not load a direct publisher script');
+  assert.match(gate, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading waits for CMP readiness');
+  assert.match(gate, /h1Count !== 1/, 'publisher loading requires one page-level H1');
+  assert.match(safety, /MIN_GAP\s*=\s*160/, 'ads keep a 160px safety gap from interactive controls');
+  assert.match(safety, /form, button, input, select, textarea, summary, nav, header/, 'ads are protected from forms and controls');
 });
+
 test('shared shell does not inject the full calculator catalogue when a focused bundle is present', () => {
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
   assert.match(shell, /\[(?:['"])\/assets\/page-calculators\.js(?:['"]),\s*(?:['"])\/assets\/income-tax-calculator\.js(?:['"])\]\.some\(bundle=>\(s\.src\|\|(?:['"])(?:['"])\)\.includes\(bundle\)\)/);
