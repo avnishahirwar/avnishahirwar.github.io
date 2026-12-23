@@ -8,6 +8,8 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsense-domain-gate.js'), 'utf8');
 const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-shell.js'), 'utf8');
 const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
+const adsterraSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsterra-homepage.js'), 'utf8');
+const homepageSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 assert.match(source, /String\(window\.location\.hostname\s*\|\|\s*['"]['"]\)\.toLowerCase\(\) !== ['"]friendlycalculator\.in['"]/, 'only the canonical production hostname is eligible');
 assert.match(source, /fcEnableAutoAds/, 'automatic ads require explicit page opt-in');
 assert.match(source, /window\.__fcCmpLoaded\s*!==\s*true/, 'publisher loading is blocked until CMP initialization');
@@ -50,7 +52,7 @@ function injectedScripts(hostname, {
       if (selector === 'link[rel="canonical"]') return canonical ? { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' } : null;
       return null;
     },
-    querySelectorAll: selector => selector === 'main h1' ? (h1 ? [{}] : []) : [],
+    querySelectorAll: selector => selector === 'h1' ? (h1 ? [{}] : []) : [],
     addEventListener: (event, handler) => {
       if (event === 'DOMContentLoaded') domReadyHandler = handler;
     },
@@ -115,3 +117,39 @@ for (const hostname of ['www.friendlycalculator.in', 'branch.pages.dev', 'friend
   assert.equal(injectedScripts(hostname, { cmpLoaded: true }).inserted.length, 0, hostname + ' must not load publisher ads');
 }
 console.log('PASS AdSense loading requires canonical host, explicit opt-in, CMP readiness, DOM readiness, indexability, and at least 400 main-content words.');
+
+
+function adsterraScripts(hostname, pathname, cmpLoaded, eeaLike, hasSlot = true) {
+  const inserted = [];
+  let cmpReadyHandler = null;
+  const slot = { dataset: {}, appendChild: script => inserted.push(script) };
+  const document = {
+    getElementById: id => id === 'fc-adsterra-banner' && hasSlot ? slot : null,
+    createElement: tag => ({ tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } })
+  };
+  const window = {
+    location: { hostname, pathname },
+    __fcCmpLoaded: cmpLoaded,
+    __fcCmpEeaLike: eeaLike,
+    addEventListener: (event, handler) => { if (event === 'fc:cmp-ready') cmpReadyHandler = handler; }
+  };
+  vm.runInNewContext(adsterraSource, { window, document });
+  return {
+    inserted,
+    slot,
+    dispatchCmpReady: () => { window.__fcCmpLoaded = true; cmpReadyHandler && cmpReadyHandler(); }
+  };
+}
+
+let adResult = adsterraScripts('friendlycalculator.in', '/', false, false);
+assert.equal(adResult.inserted.length, 0, 'Adsterra does not load before CMP readiness');
+adResult.dispatchCmpReady();
+assert.equal(adResult.inserted.length, 1, 'Adsterra loads after CMP readiness for a non-EEA visitor');
+assert.equal(adResult.inserted[0].src, 'https://bauval.org/22/a0735e9f445f28fdccbf6e4b00df3b3e');
+assert.equal(adResult.inserted[0].attributes['data-cfasync'], 'false');
+assert.equal(adResult.slot.dataset.loaded, 'true');
+assert.equal(adsterraScripts('friendlycalculator.in', '/', true, true).inserted.length, 0, 'Adsterra remains blocked for EEA-like visitors until vendor consent is verified');
+assert.equal(adsterraScripts('friendlycalculator.in', '/calculators/example.html', true, false).inserted.length, 0, 'Adsterra is homepage-only');
+assert.equal(adsterraScripts('www.friendlycalculator.in', '/', true, false).inserted.length, 0, 'Adsterra is canonical-host-only');
+assert.equal(adsterraScripts('friendlycalculator.in', '/', true, false, false).inserted.length, 0, 'Adsterra does nothing when the homepage placement is absent');
+console.log('PASS Adsterra loading requires the canonical homepage, a real banner slot, and CMP readiness outside EEA-like regions.');
