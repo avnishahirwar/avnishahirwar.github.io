@@ -54,3 +54,6 @@ wuu/
 yo/
 yue/
 zh/
+
+# Netlify-specific redirect file; not consumed by this workers.dev preview.
+_redirects
