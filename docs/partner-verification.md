@@ -42,6 +42,7 @@ This is an example schema only. Replace every placeholder with reviewed details;
 - Re-review material domain, ownership, placement or collaboration changes before extending approval.
 - To suspend or revoke an approval, change that record's `status` from `active` to `revoked` (or another non-active status) and update the registry date. Keep the record for traceability; do not reuse its ID.
 - The lookup only releases badge code for a complete record whose status is exactly `active`. If the registry is unreachable or invalid, the page reports that verification could not be completed and releases no code.
+- The static image itself cannot enforce the host domain. Visitors must compare the approved website displayed by the verification page with the site showing the badge; do not describe the badge as technically domain-locked.
 
 ## Current state
 
