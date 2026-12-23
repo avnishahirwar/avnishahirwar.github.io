@@ -32,7 +32,7 @@ assert.match(source, /pagead2?\.googlesyndication\.com\/pagead\/js\/adsbygoogle\
 assert.doesNotMatch(source, /data-overlays/, 'bottom overlay/anchor ads are not requested, to avoid accidental clicks near controls');
 assert.match(source, /\/assets\/ad-safety\.js/, 'the ad-safety guard loads with the ad script');
 assert.match(source, /if\s*\(!main\)\s*return false/, 'the domain gate fails closed when main is absent');
-assert.match(source, /document\.querySelectorAll\(['\"]h1['\"]\)\.length/, 'the page-level H1 is checked even when the homepage intro is outside main');
+assert.match(source, /document\\.querySelectorAll\\(['\"]main h1, \\.home-intro h1['\"]\\)\\.length/, 'content H1s are checked while Funding Choices consent headings are excluded');
 assert.doesNotMatch(shellSource, /adsbygoogle\.js/, 'site-shell cannot bypass the shared CMP-safe ad gate');
 assert.doesNotMatch(shellSource, /pagead2\.googlesyndication\.com/, 'site-shell does not dynamically load the publisher script');
 assert.match(cmpSource, /window\.__fcCmpLoaded\s*=\s*false/, 'CMP is not marked ready before Funding Choices loads');
@@ -49,6 +49,7 @@ function injectedScripts(hostname, {
   description = true,
   canonical = true,
   h1 = true,
+  cmpH1 = true,
   pathname = '/calculators/example.html',
   readyState = 'complete'
 } = {}) {
@@ -67,7 +68,7 @@ function injectedScripts(hostname, {
       if (selector === 'link[rel="canonical"]') return canonical ? { getAttribute: () => 'https://friendlycalculator.in/calculators/example.html' } : null;
       return null;
     },
-    querySelectorAll: selector => selector === 'h1' ? (h1 ? [{}] : []) : [],
+    querySelectorAll: selector => selector === 'main h1, .home-intro h1' ? (h1 ? [{}] : []) : selector === 'h1' ? (h1 && cmpH1 ? [{}, {}] : h1 ? [{}] : []) : [],
     addEventListener: (event, handler) => {
       if (event === 'DOMContentLoaded') domReadyHandler = handler;
     },
