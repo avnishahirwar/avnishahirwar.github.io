@@ -2631,3 +2631,17 @@ test('homepage and salary GA4 scripts are limited to canonical production hosts'
   assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
   assert.match(shell, /isProductionAnalyticsHost/);
 });
+
+
+test('homepage brand wordmark fits narrow 390px phones without hiding brand or navigation', () => {
+  const shellCss = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
+  const shellJs = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const narrowPhoneRules = shellCss.slice(shellCss.lastIndexOf('/* Narrow-phone brand fit:'));
+  assert.match(narrowPhoneRules, /@media \(max-width: 420px\)/);
+  assert.match(narrowPhoneRules, /fc-global-brand[\s\S]*?font-size: \.82rem !important/);
+  assert.match(narrowPhoneRules, /fc-brand-mark[\s\S]*?width: 34px !important/);
+  assert.match(narrowPhoneRules, /fc-brand-copy[\s\S]*?overflow-wrap: anywhere !important/);
+  assert.ok(shellJs.includes('class="fc-global-brand"'), 'shared header keeps the full brand link');
+  assert.ok(shellJs.includes('class="fc-nav-toggle"'), 'shared mobile navigation toggle remains available');
+  assert.doesNotMatch(narrowPhoneRules, /fc-global-brand[^}]*display:\s*none/, 'brand must not be hidden to avoid overflow');
+});
