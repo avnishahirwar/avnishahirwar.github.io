@@ -19,6 +19,7 @@ test('Verified Partner lookup has no invented or pre-approved partners', () => {
   assert.match(page, /if\(result\.hidden\|\|!code\.value\)return/);
   assert.match(page, /official public registry/);
   assert.match(page, /history\.replaceState/);
+  assert.match(page, /does not technically restrict where an image can be displayed/i);
   assert.match(adminGuide, /manual review and written approval/i);
   assert.match(adminGuide, /registry is intentionally empty/i);
   assert.match(adminGuide, /status.*active/i);
