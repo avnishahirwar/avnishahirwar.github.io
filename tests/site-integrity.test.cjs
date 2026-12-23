@@ -316,7 +316,10 @@ test('shared Header follows the same navigation and regional-control order on ev
   assert.ok(!header.includes('+currencyControl+'));
   assert.match(shell,/fc-all-calculators-link/);
   assert.ok(!shell.includes('fc-all-dropdown'));
-  assert.ok(shell.includes('if(headerIsReady){existingHeader.replaceWith(h);'));
+  assert.ok(shell.includes('existingHeader.classList.contains("fc-global-header")&&existingHeader.querySelector(".fc-global-nav #fc-primary-navigation")'), 'an already-ready shared header is detected by its current structure');
+  assert.ok(shell.includes('existingHeader.replaceWith(h)'), 'the current shared header is replaced when a new shell is mounted');
+  assert.ok(shell.includes('reservedHeader.replaceWith(h)'), 'the reserved header placeholder is replaced when present');
+  assert.ok(shell.includes('document.body.prepend(h)'), 'the shared header is mounted when no reusable header is present');
   assert.ok(shell.includes('siteSettingsControls.appendChild(currencyControl)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(countryFormatLabel)'));
   assert.ok(shell.includes('regionalSettingsControls.appendChild(unitControl)'));
