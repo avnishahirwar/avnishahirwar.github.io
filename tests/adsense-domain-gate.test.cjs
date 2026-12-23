@@ -10,6 +10,12 @@ const shellSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'site-s
 const cmpSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fc-cmp.js'), 'utf8');
 const adsterraSource = fs.readFileSync(path.join(__dirname, '..', 'assets', 'adsterra-homepage.js'), 'utf8');
 const homepageSource = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const { applyAdEligibility } = require('../scripts/adsense-ad-eligibility-pass.cjs');
+const pagesStagedHomepage = applyAdEligibility(homepageSource);
+assert.ok(pagesStagedHomepage.includes('id="fc-adsterra-banner"'), 'GitHub Pages ad-eligibility pass preserves the Adsterra homepage mount point');
+assert.ok(pagesStagedHomepage.includes('/assets/adsterra-homepage.js?v=20261223-v1'), 'GitHub Pages ad-eligibility pass preserves the Adsterra loader reference');
+assert.match(pagesStagedHomepage, /data-fc-enable-auto-ads="true"/, 'the substantive homepage remains eligible for the shared AdSense gate');
+assert.doesNotMatch(pagesStagedHomepage, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i, 'the Pages ad-eligibility pass never leaves a direct AdSense loader');
 assert.ok(source.includes("document.querySelectorAll('h1').length"), 'the page-level H1 is counted even when the homepage H1 is outside main');
 assert.ok(homepageSource.includes('id="fc-adsterra-banner"'), 'homepage includes the Adsterra banner mount point');
 assert.ok(homepageSource.includes('/assets/adsterra-homepage.js?v=20261223-v1'), 'homepage loads the versioned Adsterra loader');
