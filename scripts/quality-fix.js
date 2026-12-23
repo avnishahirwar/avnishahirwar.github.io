@@ -62,4 +62,6 @@ if (fs.existsSync(SITEMAP)) {
   results.sitemapKept = newCount;
 }
 
-console.log(JSON.stringify(results)); // v2
+console.log(JSON.stringify(results)); 
+
+// v3
