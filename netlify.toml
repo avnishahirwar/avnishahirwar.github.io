@@ -1,0 +1,8 @@
+# Keep the legacy Netlify subdomain redirect here: Netlify supports host-level sources in netlify.toml.
+# The main custom domain remains https://friendlycalculator.in/.
+
+[[redirects]]
+  from = "https://avnishahirwar.netlify.app/*"
+  to = "https://friendlycalculator.in/:splat"
+  status = 301
+  force = true
