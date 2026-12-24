@@ -42,6 +42,7 @@
     zone.setAttribute('data-zoneid', ZONE_ID);
     mount.appendChild(zone);
 
+    slot.setAttribute('data-fc-exoclick-tcf-vendor', String(VENDOR_ID));
     slot.hidden = false;
 
     // Match ExoClick's asynchronous tag queue pattern and load one zone only.
