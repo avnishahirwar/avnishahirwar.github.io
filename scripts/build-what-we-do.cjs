@@ -11,12 +11,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-let idx = read('assets/calculator-search-index.json');
 let add = [];
 try { add = read('assets/calculator-search-index-additions.json'); if (!Array.isArray(add)) add = add.items || []; } catch (e) {}
-const seen = new Set();
-const all = [];
-for (const e of [...idx, ...add]) { if (e && e.url && !seen.has(e.url)) { seen.add(e.url); all.push(e); } }
+// Match the public catalogue count used by the homepage and site directory.
+// The raw search index also contains non-canonical, missing and quality-review
+// routes; counting those here overstates the number of published calculators.
+const { publishedCalculatorEntries } = require('./sync-calculator-counts.cjs');
+const all = publishedCalculatorEntries();
+const publicUrls = new Set(all.map(e => e.url));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nf = n => n.toLocaleString('en-IN');
@@ -24,7 +26,7 @@ const byCat = new Map();
 for (const e of all) { const c = e.category || 'Other'; if (!byCat.has(c)) byCat.set(c, []); byCat.get(c).push(e); }
 const cats = [...byCat.entries()].sort((a, b) => b[1].length - a[1].length);
 const total = all.length;
-const latest = (add.length ? add : all).slice(-12).reverse();
+const latest = (add.length ? add.filter(e => e && publicUrls.has(e.url)) : all).slice(-12).reverse();
 
 // Take the shared head/CSS from the existing About page so styling stays identical.
 const about = fs.readFileSync(path.join(ROOT, 'calculator/about.html'), 'utf8');
