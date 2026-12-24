@@ -1,33 +1,57 @@
 (function () {
   'use strict';
 
-  var ZONE_ID = '6149048';
   var PROVIDER_URL = 'https://a.magsrv.com/ad-provider.js';
   var VENDOR_ID = 997;
-  var SLOT_SELECTOR = '[data-fc-exoclick-zone="' + ZONE_ID + '"]';
-  var started = false;
+  var ALLOWED_ZONES = Object.freeze({ '6149048': true, '6149068': true });
+  var providerRequested = false;
   var tcfListenerRegistered = false;
 
-  function getSlot() {
-    return document.querySelector(SLOT_SELECTOR);
+  function getSlots() {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('[data-fc-exoclick-zone]')
+    ).filter(function (slot) {
+      return !!ALLOWED_ZONES[slot.getAttribute('data-fc-exoclick-zone')];
+    });
   }
 
-  function refreshIsSafe(slot) {
-    // ExoClick zone-level refresh must be set to No Refresh in its dashboard.
-    // Keep the site-side switch closed until that account setting is confirmed.
-    return !!slot && slot.getAttribute('data-fc-exoclick-refresh') === 'no-refresh-confirmed';
+  function getSafeSlots() {
+    return getSlots().filter(function (slot) {
+      // Closed by default until this particular ExoClick zone is confirmed No Refresh.
+      return slot.getAttribute('data-fc-exoclick-refresh') === 'no-refresh-confirmed';
+    });
   }
 
   function requestAllowed() {
     return window.__fcCmpLoaded === true && typeof window.__tcfapi === 'function';
   }
 
-  function injectZone(slot) {
-    if (started || !slot || !refreshIsSafe(slot) || !requestAllowed()) return;
-    var mount = slot.querySelector('.fc-exoclick-unit');
-    if (!mount || mount.querySelector('ins.eas6a97888e2')) return;
+  function injectZones(slots) {
+    if (providerRequested || !slots.length || !requestAllowed()) return;
 
-    started = true;
+    var ready = [];
+    slots.forEach(function (slot) {
+      if (slot.getAttribute('data-fc-exoclick-loaded') === 'true') return;
+
+      var mount = slot.querySelector('.fc-exoclick-unit');
+      if (!mount || mount.querySelector('ins.eas6a97888e2')) return;
+
+      var zoneId = slot.getAttribute('data-fc-exoclick-zone');
+      if (!ALLOWED_ZONES[zoneId]) return;
+
+      var zone = document.createElement('ins');
+      zone.className = 'eas6a97888e2';
+      zone.setAttribute('data-zoneid', zoneId);
+      mount.appendChild(zone);
+
+      slot.setAttribute('data-fc-exoclick-tcf-vendor', String(VENDOR_ID));
+      slot.setAttribute('data-fc-exoclick-loaded', 'true');
+      slot.hidden = false;
+      ready.push(slot);
+    });
+
+    if (!ready.length) return;
+    providerRequested = true;
 
     var style = document.createElement('style');
     style.textContent =
@@ -37,15 +61,7 @@
       '.fc-exoclick-unit ins.eas6a97888e2{display:block;width:300px;max-width:100%;min-height:250px}';
     document.head.appendChild(style);
 
-    var zone = document.createElement('ins');
-    zone.className = 'eas6a97888e2';
-    zone.setAttribute('data-zoneid', ZONE_ID);
-    mount.appendChild(zone);
-
-    slot.setAttribute('data-fc-exoclick-tcf-vendor', String(VENDOR_ID));
-    slot.hidden = false;
-
-    // Match ExoClick's asynchronous tag queue pattern and load one zone only.
+    // ExoClick supports one async provider call for multiple banner zones.
     window.AdProvider = window.AdProvider || [];
     window.AdProvider.push({ serve: {} });
 
@@ -53,33 +69,30 @@
     provider.async = true;
     provider.type = 'application/javascript';
     provider.src = PROVIDER_URL;
-    provider.setAttribute('data-fc-exoclick-zone', ZONE_ID);
+    provider.setAttribute('data-fc-exoclick-zones', ready.map(function (slot) {
+      return slot.getAttribute('data-fc-exoclick-zone');
+    }).join(','));
     document.head.appendChild(provider);
   }
 
   function waitForTcf() {
-    if (started || tcfListenerRegistered || !requestAllowed()) return;
+    if (providerRequested || tcfListenerRegistered || !requestAllowed()) return;
     tcfListenerRegistered = true;
 
-    // Funding Choices exposes the IAB TCF API. ExoClick (TCF vendor 997)
-    // receives the TC string and decides between personalized and Limited Ads.
-    // We wait until the CMP has produced a usable TCData record. Rejecting
-    // consent does not block Limited Ads; it is still passed through TCF.
+    // Funding Choices supplies IAB TCF v2 data. ExoClick vendor ID is 997.
+    // ExoClick documents that Reject All remains eligible for Limited Ads;
+    // TCData is therefore passed through, rather than blocking all ad requests.
     window.__tcfapi('addEventListener', 2, function (tcData, success) {
       if (!success || !tcData || !tcData.tcString) return;
       if (tcData.cmpStatus !== 'loaded') return;
       if (tcData.eventStatus !== 'tcloaded' &&
           tcData.eventStatus !== 'useractioncomplete') return;
-
-      var slot = getSlot();
-      if (!refreshIsSafe(slot)) return;
-      injectZone(slot);
+      injectZones(getSafeSlots());
     });
   }
 
   function start() {
-    var slot = getSlot();
-    if (!slot || !refreshIsSafe(slot)) return;
+    if (!getSafeSlots().length) return;
     if (requestAllowed()) {
       waitForTcf();
       return;
