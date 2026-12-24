@@ -32,7 +32,7 @@ test('international directory links only to existing country-oriented and genera
 });
 
 test('international directory has self-canonical, English language metadata and a clear estimate disclaimer', () => {
-  assert.match(globalPage, /<html lang="en">/);
+  assert.match(globalPage, /<html lang="en"(?:\\s|>)/);
   assert.match(globalPage, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\//);
   assert.match(globalPage, /hreflang="x-default"/);
   assert.match(globalPage, /not tax, legal, financial or investment advice/i);
@@ -47,7 +47,7 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],[currentLocale==="hi"?"मेरे टूल्स":"My Tools","/calculator/my-tools.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
   for(const category of ["Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
