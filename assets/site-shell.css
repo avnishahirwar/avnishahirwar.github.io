@@ -296,7 +296,7 @@ main :where(a):focus-visible,main :where(button):focus-visible{outline:3px solid
   main :where(.panel,.card,.calculator-card,.content-card,.content,.section,.tool){border-radius:10px}
   .fc-global-header .fc-top-row{min-height:0}
   .fc-global-header .fc-global-brand .fc-brand-copy{min-width:0}
-  .fc-global-header .fc-global-brand .fc-brand-copy>span{white-space:nowrap}
+  .fc-global-header .fc-global-brand .fc-brand-copy>span{white-space:normal;overflow-wrap:anywhere}
   #fc-ai-lazy-launch{right:12px!important;bottom:12px!important;max-width:calc(100vw - 24px)!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
