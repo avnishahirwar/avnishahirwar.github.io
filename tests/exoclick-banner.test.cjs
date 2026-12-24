@@ -15,6 +15,7 @@ function run({ refresh = 'pending', cmpLoaded = true, tcfAvailable = true, event
     hidden: true,
     attrs: { 'data-fc-exoclick-refresh': refresh },
     getAttribute(name) { return this.attrs[name] || null; },
+    setAttribute(name, value) { this.attrs[name] = value; },
     querySelector(selector) { return selector === '.fc-exoclick-unit' ? mount : null; }
   };
   const document = {
@@ -62,6 +63,7 @@ test('waits for CMP and a usable TCF v2 record before requesting one banner zone
   assert.equal(zones.length, 1);
   assert.equal(zones[0].attributes['data-zoneid'], '6149048');
   assert.equal(result.slot.hidden, false);
+  assert.equal(result.slot.attrs['data-fc-exoclick-tcf-vendor'], '997');
   assert.equal(result.window.AdProvider.length, 1);
 });
 
