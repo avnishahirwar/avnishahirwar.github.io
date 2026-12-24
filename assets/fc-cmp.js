@@ -1,7 +1,7 @@
 /*!
  * Friendly Calculator - Google-certified CMP loader (Funding Choices)
  * Sets Consent Mode v2 defaults before any ad or analytics request and
- * loads Google's Privacy & Messaging widget (TCF v2.2 certified CMP).
+ * loads Google's Privacy & Messaging widget; the active TCF message/version is managed by Google, not this loader.
  */
 (function () {
   "use strict";
