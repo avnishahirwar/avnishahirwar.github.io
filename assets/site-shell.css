@@ -388,7 +388,7 @@ footer.fc-global-footer .fc-ai-powered-badge:focus-visible{outline:2px solid #d8
     max-width: 34px !important;
     flex-basis: 34px !important;
   }
-  body footer.fc-global-footer .fc-brand-mark {
+  body footer.fc-global-footer .fc-brand-mark, body footer.fc-global-footer .fc-footer-mark {
     width: 34px !important;
     height: 34px !important;
     min-width: 34px !important;
