@@ -73,11 +73,15 @@ function run({
   };
 
   vm.runInNewContext(source, { window, document });
-  if (!cmpLoaded && eventHandlers['fc:cmp-ready']) {
-    window.__fcCmpLoaded = true;
-    eventHandlers['fc:cmp-ready']();
-  }
-  return { inserted, slots, window };
+  return {
+    inserted,
+    slots,
+    window,
+    dispatchCmpReady() {
+      window.__fcCmpLoaded = true;
+      if (eventHandlers['fc:cmp-ready']) eventHandlers['fc:cmp-ready']();
+    }
+  };
 }
 
 test('keeps both zones disabled until each dashboard zone is confirmed No Refresh', () => {
@@ -135,6 +139,8 @@ test('waits for Funding Choices CMP readiness', () => {
     cmpLoaded: false
   });
   assert.equal(result.inserted.length, 0);
+  result.dispatchCmpReady();
+  assert.equal(result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js').length, 1);
 });
 
 test('does not request ads before usable TCF data is ready', () => {
