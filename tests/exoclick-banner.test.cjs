@@ -7,24 +7,55 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'assets', 'exoclick-banner.js'), 'utf8');
 
-function run({ refresh = 'pending', cmpLoaded = true, tcfAvailable = true, eventStatus = 'tcloaded', consent = false } = {}) {
+function run({
+  zones = ['6149048'],
+  safeZones = [],
+  cmpLoaded = true,
+  tcfAvailable = true,
+  eventStatus = 'tcloaded',
+  consent = false
+} = {}) {
   const inserted = [];
   const eventHandlers = {};
-  const mount = { children: [], appendChild(node) { this.children.push(node); }, querySelector(selector) { return selector === 'ins.eas6a97888e2' ? this.children.find(x => x.className === 'eas6a97888e2') || null : null; } };
-  const slot = {
-    hidden: true,
-    attrs: { 'data-fc-exoclick-refresh': refresh },
-    getAttribute(name) { return this.attrs[name] || null; },
-    setAttribute(name, value) { this.attrs[name] = value; },
-    querySelector(selector) { return selector === '.fc-exoclick-unit' ? mount : null; }
-  };
+  const slots = zones.map(zoneId => {
+    const mount = {
+      children: [],
+      appendChild(node) { this.children.push(node); },
+      querySelector(selector) {
+        return selector === 'ins.eas6a97888e2'
+          ? this.children.find(x => x.className === 'eas6a97888e2') || null
+          : null;
+      }
+    };
+    return {
+      hidden: true,
+      attrs: {
+        'data-fc-exoclick-zone': zoneId,
+        'data-fc-exoclick-refresh': safeZones.includes(zoneId) ? 'no-refresh-confirmed' : 'pending'
+      },
+      getAttribute(name) { return this.attrs[name] || null; },
+      setAttribute(name, value) { this.attrs[name] = value; },
+      querySelector(selector) { return selector === '.fc-exoclick-unit' ? mount : null; },
+      mount
+    };
+  });
+
   const document = {
     readyState: 'complete',
-    querySelector(selector) { return selector.includes('data-fc-exoclick-zone') ? slot : null; },
-    createElement(tag) { return { tagName: tag.toUpperCase(), attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } }; },
+    querySelectorAll(selector) {
+      return selector === '[data-fc-exoclick-zone]' ? slots : [];
+    },
+    createElement(tag) {
+      return {
+        tagName: tag.toUpperCase(),
+        attributes: {},
+        setAttribute(name, value) { this.attributes[name] = value; }
+      };
+    },
     head: { appendChild(node) { inserted.push(node); } },
     addEventListener() {}
   };
+
   const window = {
     __fcCmpLoaded: cmpLoaded,
     AdProvider: [],
@@ -40,50 +71,91 @@ function run({ refresh = 'pending', cmpLoaded = true, tcfAvailable = true, event
       }, true);
     } : undefined
   };
+
   vm.runInNewContext(source, { window, document });
   if (!cmpLoaded && eventHandlers['fc:cmp-ready']) {
     window.__fcCmpLoaded = true;
     eventHandlers['fc:cmp-ready']();
   }
-  return { inserted, slot, mount, window };
+  return { inserted, slots, window };
 }
 
-test('does not load ExoClick until zone dashboard is confirmed No Refresh', () => {
-  const result = run({ refresh: 'pending' });
+test('keeps both zones disabled until each dashboard zone is confirmed No Refresh', () => {
+  const result = run({ zones: ['6149048', '6149068'] });
   assert.equal(result.inserted.length, 0);
-  assert.equal(result.mount.children.length, 0);
-  assert.equal(result.slot.hidden, true);
+  assert.equal(result.slots.every(slot => slot.mount.children.length === 0), true);
+  assert.equal(result.slots.every(slot => slot.hidden), true);
 });
 
-test('waits for CMP and a usable TCF v2 record before requesting one banner zone', () => {
-  const result = run({ refresh: 'no-refresh-confirmed', cmpLoaded: true, tcfAvailable: true });
+test('loads zone 6149048 when its own No Refresh switch is confirmed', () => {
+  const result = run({ zones: ['6149048'], safeZones: ['6149048'] });
   const providers = result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js');
-  const zones = result.mount.children.filter(x => x.className === 'eas6a97888e2');
   assert.equal(providers.length, 1);
-  assert.equal(zones.length, 1);
-  assert.equal(zones[0].attributes['data-zoneid'], '6149048');
-  assert.equal(result.slot.hidden, false);
-  assert.equal(result.slot.attrs['data-fc-exoclick-tcf-vendor'], '997');
+  assert.equal(providers[0].attributes['data-fc-exoclick-zones'], '6149048');
+  assert.equal(result.slots[0].mount.children.length, 1);
+  assert.equal(result.slots[0].mount.children[0].attributes['data-zoneid'], '6149048');
+  assert.equal(result.slots[0].attrs['data-fc-exoclick-tcf-vendor'], '997');
   assert.equal(result.window.AdProvider.length, 1);
 });
 
-test('waits for explicit CMP readiness when the script starts early', () => {
-  const result = run({ refresh: 'no-refresh-confirmed', cmpLoaded: false });
-  assert.equal(result.inserted.length, 0);
-  assert.equal(result.mount.children.length, 0);
+test('loads zone 6149068 when its own No Refresh switch is confirmed', () => {
+  const result = run({ zones: ['6149068'], safeZones: ['6149068'] });
+  const providers = result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js');
+  assert.equal(providers.length, 1);
+  assert.equal(providers[0].attributes['data-fc-exoclick-zones'], '6149068');
+  assert.equal(result.slots[0].mount.children[0].attributes['data-zoneid'], '6149068');
 });
 
-test('does not request ads before TCF data is ready', () => {
-  const result = run({ refresh: 'no-refresh-confirmed', eventStatus: 'cmpuishown' });
+test('serves multiple confirmed zones in one provider request and queue call', () => {
+  const result = run({
+    zones: ['6149048', '6149068'],
+    safeZones: ['6149048', '6149068']
+  });
+  const providers = result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js');
+  assert.equal(providers.length, 1);
+  assert.equal(providers[0].attributes['data-fc-exoclick-zones'], '6149048,6149068');
+  assert.deepEqual(result.slots.map(slot => slot.mount.children[0].attributes['data-zoneid']), ['6149048', '6149068']);
+  assert.equal(result.window.AdProvider.length, 1);
+});
+
+test('does not request a zone whose own refresh setting remains unsafe', () => {
+  const result = run({
+    zones: ['6149048', '6149068'],
+    safeZones: ['6149048']
+  });
+  assert.equal(result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js').length, 1);
+  assert.equal(result.slots[0].mount.children.length, 1);
+  assert.equal(result.slots[1].mount.children.length, 0);
+});
+
+test('waits for Funding Choices CMP readiness', () => {
+  const result = run({
+    zones: ['6149048'],
+    safeZones: ['6149048'],
+    cmpLoaded: false
+  });
+  assert.equal(result.inserted.length, 0);
+});
+
+test('does not request ads before usable TCF data is ready', () => {
+  const result = run({
+    zones: ['6149048'],
+    safeZones: ['6149048'],
+    eventStatus: 'cmpuishown'
+  });
   assert.equal(result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js').length, 0);
 });
 
-test('supports Limited Ads path when user has not consented', () => {
-  const result = run({ refresh: 'no-refresh-confirmed', consent: false });
+test('supports ExoClick Limited Ads when the user has not consented', () => {
+  const result = run({
+    zones: ['6149048'],
+    safeZones: ['6149048'],
+    consent: false
+  });
   assert.equal(result.inserted.filter(x => x.src === 'https://a.magsrv.com/ad-provider.js').length, 1);
 });
 
-test('loads no other ExoClick formats or extra providers', () => {
+test('does not include Popunder or other ExoClick formats', () => {
   assert.doesNotMatch(source, /popunder|social.?bar|smart.?link|interstitial|redirect/i);
   assert.match(source, /data-zoneid/);
   assert.match(source, /a\.magsrv\.com\/ad-provider\.js/);
