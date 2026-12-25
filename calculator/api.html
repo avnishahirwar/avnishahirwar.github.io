@@ -6,16 +6,16 @@
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Read the Friendly Calculator REST API and iframe embed docs. See 20 API-enabled calculators, required inputs, JSON examples, authentication and server-side…">
+<meta name="description" content="Integrate Friendly Calculator with a secure REST API or free calculator embeds. Explore 20 API-enabled calculators, JSON inputs, authentication, quotas and pricing.">
 <link rel="canonical" href="https://friendlycalculator.in/calculator/api.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Friendly Calculator">
-<meta property="og:title" content="Calculator API &amp; Embed Documentation | Friendly Calculator">
-<meta property="og:description" content="Read the Friendly Calculator REST API and iframe embed docs. See 20 API-enabled calculators, required inputs, JSON examples, authentication and server-side…">
+<meta property="og:title" content="Calculator API Documentation &amp; Pricing | Friendly Calculator">
+<meta property="og:description" content="Integrate Friendly Calculator with a secure REST API or free calculator embeds. Explore 20 API-enabled calculators, JSON inputs, authentication, quotas and pricing.">
 <meta property="og:url" content="https://friendlycalculator.in/calculator/api.html">
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Friendly Calculator — free online calculators for finance, tax and everyday needs">
 <meta name="theme-color" content="#101c2c">
-<title>Calculator API &amp; Embed Documentation | Friendly Calculator</title>
+<title>Calculator API Documentation &amp; Pricing | Friendly Calculator</title>
 <style>
 :root{--navy:#101c2c;--gold:#d8bd82;--ink:#172638;--muted:#667587;--line:#e0e5ea;--paper:#f5f6f8;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(920px,92%);margin:auto}
@@ -33,8 +33,8 @@ main{padding:40px 0 60px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;mar
 <link rel="stylesheet" href="/assets/site-chrome.css?v=1">
 <link rel="stylesheet" href="/assets/site-shell.css"><meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Calculator API &amp; Embed Documentation | Friendly Calculator">
-<meta name="twitter:description" content="Read the Friendly Calculator REST API and iframe embed docs. See 20 API-enabled calculators, required inputs, JSON examples, authentication and server-side integration guidance.">
+<meta name="twitter:title" content="Calculator API Documentation &amp; Pricing | Friendly Calculator">
+<meta name="twitter:description" content="Integrate Friendly Calculator with a secure REST API or free calculator embeds. Explore 20 API-enabled calculators, JSON inputs, authentication, quotas and pricing.">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Calculator API & Embed Documentation | Friendly Calculator","description":"Read the Friendly Calculator REST API and iframe embed docs. See 20 API-enabled calculators, required inputs, JSON examples, authentication and server-side…","url":"https://friendlycalculator.in/calculator/api.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Friendly Calculator","url":"https://friendlycalculator.in/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Friendly Calculator","item":"https://friendlycalculator.in/"},{"@type":"ListItem","position":2,"name":"Calculator","item":"https://friendlycalculator.in/calculator/"},{"@type":"ListItem","position":3,"name":"Calculator API & Embed Documentation","item":"https://friendlycalculator.in/calculator/api.html"}]}]}</script>
 <link rel="alternate" hreflang="en" href="https://friendlycalculator.in/calculator/api.html">
@@ -94,9 +94,9 @@ main{padding:40px 0 60px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;mar
 <header class="site-header"><div class="site-nav-wrap site-nav"><a class="site-brand" href="/">FRIENDLY <b>CALCULATOR</b></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/portal.html">Customer Portal</a><a href="/calculator/saas.html">SaaS</a><a href="/calculator/site-directory.html">Calculators</a><a href="/calculator/about.html">About</a><a href="/calculator/methodology.html">Methodology</a><a href="/calculator/api.html">API</a><a href="/calculator/business.html">Business</a><a href="/calculator/pricing.html">Pricing</a><a href="/calculator/site-directory.html">All Pages</a><a href="/calculator/contact.html">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="eyebrow">Developer documentation · v1</div>
-<h1>Friendly Calculator API</h1>
+<h1>Friendly Calculator REST API &amp; Calculator Embeds</h1>
 <p><a class="btn" href="/api/openapi.json" download>Download OpenAPI 3.1 JSON specification</a> <a href="/api/openapi.json">Open API schema</a></p>
-<p>Use one secure JSON endpoint to run the same calculator models available on Friendly Calculator. Requests are processed on the server, validated and recorded against the API key's plan quota.</p>
+<p>Integrate 20 supported Friendly Calculator models into your website, app or business workflow using one secure REST API endpoint. Requests are validated server-side and counted against the API key's plan quota. Public calculator embeds are also available without an API key.</p><p><strong>Compare access and limits:</strong> <a href="/calculator/pricing.html">Calculator API pricing and subscription plans</a> · <a href="/calculator/dashboard.html">Customer API Dashboard</a> · <a href="/calculator/business.html">Business integration options</a>.</p>
 <p><span class="pill">20 API-enabled calculators</span> <span class="pill">HTTPS</span> <span class="pill">JSON</span> <span class="pill">POST</span></p>
 <p>Discover the Friendly Calculator integration listing on <a href="https://mcpfield.com/en/servers/avnishahirwar-friendly-calculator" rel="noopener noreferrer">MCPField</a>. Check the listing and this documentation together before connecting a third-party MCP client.</p>
 <div class="warning"><strong>Keep your API key secret.</strong> Call this API from your own trusted server. Do not place an API key in public browser JavaScript, a mobile application package, a public repository or a shared screenshot. The dashboard's Try API tool is intended for private testing while signed in.</div>
