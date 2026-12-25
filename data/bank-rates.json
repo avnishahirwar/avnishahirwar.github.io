@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-24T09:14:02Z",
+  "checked_at": "2026-12-25T09:25:25Z",
   "disclaimer": "Indicative rates transcribed from official public pages. Bank rates depend on amount, tenure, customer type, withdrawal option and booking date. RBI benchmarks are not personal loan offers. Confirm the applicable product terms directly with the institution. SIP returns are market-linked assumptions, not bank deposit rates.",
   "bank_rates": [
     {
@@ -789,7 +789,7 @@
       "product": "FD",
       "status": "stale",
       "rows": 8,
-      "checked_at": "2026-12-24T09:14:02Z",
+      "checked_at": "2026-12-25T09:25:25Z",
       "error": "No unambiguous tenure/general/senior rate columns were found"
     },
     {
@@ -799,7 +799,7 @@
       "status": "updated",
       "rows": 13,
       "effective_date": "24 December 2026",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://www.axis.bank.in/deposits/recurring-deposits/interest-rates",
@@ -808,7 +808,7 @@
       "status": "updated",
       "rows": 12,
       "effective_date": "22nd december’2025",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate",
@@ -817,7 +817,7 @@
       "status": "updated",
       "rows": 19,
       "effective_date": "July 22nd, 2023",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://pnb.bank.in/Interest-Rates-Deposit.html",
@@ -826,7 +826,7 @@
       "status": "updated",
       "rows": 19,
       "effective_date": "18.12.2026",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://sbi.bank.in/web/interest-rates/savings-bank-deposits",
@@ -835,7 +835,7 @@
       "status": "updated",
       "rows": 1,
       "effective_date": "15.06.2025",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://www.icici.bank.in/personal-banking/accounts/savings-account/interest-rates",
@@ -844,7 +844,7 @@
       "status": "updated",
       "rows": 1,
       "effective_date": "26 June 2025",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://www.hdfc.bank.in/savings-account/savings-interest-rate",
@@ -853,7 +853,7 @@
       "status": "updated",
       "rows": 1,
       "effective_date": null,
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://www.axis.bank.in/accounts/savings-account/savings-account-interest-rate",
@@ -862,7 +862,7 @@
       "status": "updated",
       "rows": 1,
       "effective_date": "3 April 2026",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     },
     {
       "url": "https://www.rbi.org.in/?id=12656",
@@ -871,7 +871,7 @@
       "status": "updated",
       "rows": 9,
       "effective_date": "December 24, 2026",
-      "checked_at": "2026-12-24T09:14:02Z"
+      "checked_at": "2026-12-25T09:25:25Z"
     }
   ]
 }
