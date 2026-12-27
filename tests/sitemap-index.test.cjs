@@ -42,6 +42,14 @@ test('canonical sitemap gives every public URL a valid lastmod date', () => {
   }
 });
 
+test('sitemap generation preserves historical lastmod values on shallow checkouts', () => {
+  const sitemapGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-sitemaps.cjs'), 'utf8');
+  assert.match(sitemapGenerator, /function isShallowGitCheckout\\(\\)/);
+  assert.match(sitemapGenerator, /if \\(isShallowGitCheckout\\(\\)\\) return lastmodByFile;/);
+  assert.match(sitemapGenerator, /function loadLastmodByLoc\\(\\)/);
+  assert.match(sitemapGenerator, /loadLastmodByLoc\\(\\)\\.get\\(loc\\)/);
+});
+
 test('robots declares the top-level sitemap index and keeps crawler policy public', () => {
   assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\\.')}/sitemap-index\\.xml`));
   assert.match(robots, /User-agent:\s*\*/i);
