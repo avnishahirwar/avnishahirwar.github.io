@@ -69,7 +69,7 @@ test('Ireland 2026 PAYE calculator applies single-person rate band, tax credits 
 
 test('Ireland USC exemption applies at or below €13,000; above it charges USC on full income', () => {
   assert.equal(calculateIrelandPAYEAndUSC(13000).universalSocialCharge, 0);
-  assert.equal(calculateIrelandPAYEAndUSC(13000.01).universalSocialCharge, 65.06);
+  assert.equal(calculateIrelandPAYEAndUSC(13000.01).universalSocialCharge, 79.82);
 });
 
 const cases = [
