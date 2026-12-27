@@ -628,7 +628,8 @@
         "/calculators/pay-day-calculator.html",
         "/calculators/stamp-duty-calculator.html",
         "/calculators/canada-gst-hst-calculator.html",
-        "/calculators/uk-stamp-duty-calculator.html"
+        "/calculators/uk-stamp-duty-calculator.html",
+        "/calculators/tax-deduction-calculator.html"
       ]
     },
     {
@@ -2690,7 +2691,8 @@
         "/calculators/solar-panel-wattage-calculator.html",
         "/calculators/tree-benefits-calculator.html",
         "/calculators/water-demand-calculator.html",
-        "/calculators/wind-turbine-profit-calculator.html"
+        "/calculators/wind-turbine-profit-calculator.html",
+        "/calculators/ev-charging-time-calculator.html"
       ]
     },
     {
@@ -3112,7 +3114,8 @@
         "/calculators/kcc-interest-calculator.html",
         "/calculators/livestock-cost-profit-calculator.html",
         "/calculators/crop-yield-sale-value-calculator.html",
-        "/calculators/growing-degree-units-calculator.html"
+        "/calculators/growing-degree-units-calculator.html",
+        "/calculators/soil-health-fertilizer-calculator.html"
       ]
     },
     {
@@ -3268,7 +3271,8 @@
         "/calculators/avogadros-number-calculator.html",
         "/calculators/mass-concentration-to-molarity-calculator.html",
         "/calculators/double-bond-equivalent-calculator.html",
-        "/calculators/crickets-chirping-thermometer-calculator.html"
+        "/calculators/crickets-chirping-thermometer-calculator.html",
+        "/calculators/aquarium-stocking-calculator.html"
       ]
     },
     {
