@@ -30,9 +30,27 @@
 <link rel="stylesheet" href="/assets/site-shell.css">
 <link rel="stylesheet" href="/assets/custom-calculator-studio.css?v=20261216-studio-v7">
 <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
- <meta name="publisher" content="Friendly Calculator"> <script defer src="/assets/adsense-domain-gate.js"></script></head>
+ <meta name="publisher" content="Friendly Calculator"> <script defer src="/assets/adsense-domain-gate.js"></script><style>
+.studio-listing-panel{margin-top:18px;padding:17px;border:1px solid #dce5ed;border-radius:14px;background:#f8fafc}
+.studio-listing-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.studio-listing-heading h3{margin:0;color:#172638}
+.studio-listing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.studio-listing-grid>div{min-width:0}
+.studio-listing-grid .studio-listing-full{grid-column:1/-1}
+.studio-listing-panel input:not([type=checkbox]),.studio-listing-panel select,.studio-listing-panel textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5df;border-radius:9px;background:#fff;color:#172638}
+.studio-listing-panel textarea{resize:vertical}
+.studio-listing-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0;font-size:.92rem;color:#33465a}
+.studio-listing-check input{margin-top:5px;flex:0 0 auto}
+.studio-listing-history{margin-top:18px;border-top:1px solid #dce5ed;padding-top:12px}
+.studio-listing-history h4{margin:0 0 8px}
+.studio-listing-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #e4eaf0}
+.studio-listing-row a{font-weight:700;color:#145a91}
+.studio-listing-review-note{flex-basis:100%;color:#795500}
+@media(max-width:640px){.studio-listing-grid{grid-template-columns:1fr}.studio-listing-grid .studio-listing-full{grid-column:auto}}
+</style>
+</head>
 <body>
-<header class="site-header"><div class="site-nav-wrap site-nav"><a class="site-brand" href="/">FRIENDLY <b>CALCULATOR</b></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/portal.html">Business Portal</a><a href="/embed/">Embeds</a></nav></div></header>
+<header class="site-header"><div class="site-nav-wrap site-nav"><a class="site-brand" href="/">FRIENDLY <b>CALCULATOR</b></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/portal.html">Business Portal</a><a href="/marketplace/">Creator Marketplace</a><a href="/community-calculators/">Community Calculators</a><a href="/embed/">Embeds</a></nav></div></header>
 <main class="studio-wrap">
 <nav class="studio-crumb"><a href="/">Home</a> / <a href="/calculator/portal.html">Business Portal</a> / Custom Calculator Studio</nav>
 <section class="studio-hero">
@@ -119,8 +137,8 @@
 <div id="calculator-preview" class="calculator-preview" aria-live="polite"></div>
 </div>
 <div class="studio-panel studio-actions">
-<p class="studio-step">STEP 4 · SAVE &amp; SHARE</p><h2>Publish your calculator</h2>
-<p class="studio-help">Create or sign in to your free Friendly Calculator account to keep private cloud saves and access them from another device. Existing calculator account credentials also work here.</p>
+<p class="studio-step">STEP 4 · SAVE &amp; SHARE</p><h2>Save, share and list your calculator</h2>
+<p class="studio-help">Create or sign in to your free Friendly Calculator account to keep private cloud saves across devices. You can also submit a custom calculator to the Community Directory. It becomes public only after review and approval.</p>
 <div class="studio-cloud-panel">
 <div class="studio-cloud-heading"><h3>Free cloud account</h3><span class="studio-free">PRIVATE SAVES</span></div>
 <div id="cloud-auth-panel">
@@ -136,6 +154,24 @@
 <div class="studio-saved-row"><select id="cloud-saved-calculators"><option value="">Choose a cloud-saved calculator</option></select><button id="cloud-load" class="studio-button studio-button-light" type="button">Load</button><button id="cloud-delete" class="studio-button studio-button-light" type="button">Delete</button></div>
 <button id="cloud-signout" class="studio-button studio-button-light studio-cloud-signout" type="button">Sign out</button>
 <div id="cloud-status" class="studio-status" role="status" aria-live="polite"></div>
+<div class="studio-listing-panel" aria-labelledby="studio-listing-heading">
+<div class="studio-listing-heading"><div><p class="studio-step">COMMUNITY DIRECTORY</p><h3 id="studio-listing-heading">List your own calculator</h3></div><span class="studio-free">FREE</span></div>
+<p class="studio-help">Choose one of your saved custom calculators and submit it for a quality review. It stays private until a reviewer approves it. Only your creator display name and calculator details appear publicly; your account email is never shown.</p>
+<div class="studio-listing-grid">
+<div><label for="listing-title">Public calculator title</label><input id="listing-title" maxlength="80" placeholder="e.g. Small Business Profit Calculator"></div>
+<div><label for="listing-category">Category</label><select id="listing-category"><option value="">Choose a category</option><option>Finance</option><option>Tax</option><option>Business</option><option>Education</option><option>Health &amp; Fitness</option><option>Science &amp; Engineering</option><option>Construction &amp; Property</option><option>Everyday</option><option>Other</option></select></div>
+<div><label for="listing-creator-name">Creator display name</label><input id="listing-creator-name" maxlength="80" placeholder="Name shown on the public listing"></div>
+<div class="studio-listing-full"><label for="listing-description">What does this calculator help people do?</label><textarea id="listing-description" rows="3" minlength="80" maxlength="300" placeholder="Write a clear, original description (at least 80 characters)."></textarea></div>
+<div class="studio-listing-full"><label for="listing-methodology">How is the result calculated?</label><textarea id="listing-methodology" rows="4" minlength="40" maxlength="4000" placeholder="Explain the formula, assumptions, units, limits and any important exclusions."></textarea></div>
+<div><label for="listing-sample-inputs">Example input values</label><textarea id="listing-sample-inputs" rows="3" minlength="10" maxlength="1200" placeholder="Example: cost = 500, selling price = 800"></textarea></div>
+<div><label for="listing-sample-output">Expected example result</label><textarea id="listing-sample-output" rows="3" minlength="1" maxlength="600" placeholder="Example: profit = 300; margin = 37.5%"></textarea></div>
+</div>
+<label class="studio-listing-check"><input id="listing-rights-confirm" type="checkbox"> I created this calculator or have the rights and permission to publish it.</label>
+<label class="studio-listing-check"><input id="listing-privacy-confirm" type="checkbox"> This calculator contains no passwords, API keys, personal customer data or confidential inputs.</label>
+<div class="studio-cloud-buttons"><button id="submit-calculator-listing" class="studio-button" type="button">Submit selected calculator for review</button><a class="studio-button studio-button-light" href="/community-calculators/">Browse approved calculators</a></div>
+<div id="listing-submit-status" class="studio-status" role="status" aria-live="polite"></div>
+<div class="studio-listing-history"><h4>Your listing submissions</h4><div id="listing-history"><p class="studio-note">Sign in to view your submission status.</p></div></div>
+</div>
 </div>
 </div>
 <div class="studio-action-grid">
