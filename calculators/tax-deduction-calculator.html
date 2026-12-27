@@ -82,7 +82,7 @@
  form.addEventListener('submit',function(event){
   event.preventDefault();error.textContent='';result.textContent='—';
   try{
-   const deductions=[1,2,3,4].map(i=>({claimed:read('tax-claim-'+i),cap:read('tax-cap-'+i)}));
+   const deductions=[1,2,3,4].map(i=>({claimed:read('tax-claim-'+i)??0,cap:read('tax-cap-'+i)}));
    const r=window.FCSpecialtyCalculators.calculateTaxDeduction({income:read('tax-income'),marginalRate:read('tax-rate'),deductions});
    const lines=['Allowed deductions entered: '+fmt(r.totalAllowed),'Usable deduction against this income: '+fmt(r.usableDeduction),'Taxable income before deductions: '+fmt(r.taxableIncomeBefore),'Taxable income after deductions: '+fmt(r.taxableIncomeAfter),'Illustrative tax before: '+fmt(r.estimatedTaxBefore),'Illustrative tax after: '+fmt(r.estimatedTaxAfter),'Estimated tax impact: '+fmt(r.estimatedTaxSavings)];
    if(r.deductionAboveIncome>0)lines.push('Amount above the income entered and not used: '+fmt(r.deductionAboveIncome));
