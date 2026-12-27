@@ -17,6 +17,8 @@ const directoryJs = read('assets/community-calculators.js');
 const marketplaceHtml = read('marketplace/index.html');
 const adminHtml = read('calculator/admin-calculator-listings.html');
 const sitemap = read('sitemap.xml');
+const siteShell = read('assets/site-shell.js');
+const homepage = read('index.html');
 
 test('listing table is private by default and has forced RLS', () => {
   assert.match(migration, /create table if not exists public\.calculator_listings/i);
@@ -92,11 +94,15 @@ test('creator marketplace and public directory are connected without paid checko
   assert.match(marketplaceHtml, /review and approval/i);
   assert.match(marketplaceHtml, /community-calculators/);
   assert.match(sitemap, /https:\/\/friendlycalculator\.in\/community-calculators\//);
+  assert.match(homepage, /href="\/marketplace\/">list your calculator/);
+  assert.match(siteShell, /Creator Marketplace","\/marketplace\//);
+  assert.match(siteShell, /Community Calculators","\/community-calculators\//);
 });
 
 test('browser JavaScript and inline admin code parse', () => {
   assert.doesNotThrow(() => new vm.Script(studioJs, { filename: 'custom-calculator-studio.js' }));
   assert.doesNotThrow(() => new vm.Script(directoryJs, { filename: 'community-calculators.js' }));
+  assert.doesNotThrow(() => new vm.Script(siteShell, { filename: 'site-shell.js' }));
   const inlineScripts = [...adminHtml.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
   assert.equal(inlineScripts.length, 1, 'Expected one admin inline script');
   assert.doesNotThrow(() => new vm.Script(inlineScripts[0][1], { filename: 'admin-calculator-listings.html' }));
