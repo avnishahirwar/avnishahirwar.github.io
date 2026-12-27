@@ -119,12 +119,22 @@
     setUrl(code, false);
     render();
   }
+  function syncLocale() {
+    if (window.FCLocale && typeof window.FCLocale.setCountry === 'function' && selectedCountry) window.FCLocale.setCountry(selectedCountry);
+  }
   window.addEventListener('fc:country-detected', function (event) {
+    if (explicitCountry) {
+      // A shared ?country= link is the visitor's explicit choice; keep the
+      // locale header and format controls aligned with it.
+      syncLocale();
+      return;
+    }
     var detected = event && event.detail && event.detail.countryCode;
     detected = typeof detected === 'string' ? detected.toUpperCase() : '';
     if (detected && countries.indexOf(detected) !== -1) applyCountry(detected);
   });
   window.FCHomeCountry = { getCountry: function () { return selectedCountry; } };
+  if (explicitCountry) syncLocale();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
   window.addEventListener('popstate', function () {
