@@ -48,6 +48,13 @@ test('Welsh LTT £400,000 higher-rate example equals £29,950', () => {
   assert.equal(estimate.total, 29950);
 });
 
+test('Welsh higher residential rates are not applied below the £40,000 threshold', () => {
+  const estimate = calculateWelshLTT(39999, { additionalDwelling: true });
+  assert.equal(estimate.higherRatesRequested, true);
+  assert.equal(estimate.higherRates, false);
+  assert.equal(estimate.ltt, 0);
+});
+
 test('Both regional pages expose official links, canonical URLs and country navigation', () => {
   assert.ok(scotlandPage.includes('<link rel="canonical" href="https://friendlycalculator.in/international/scotland-lbtt-calculator.html">'));
   assert.ok(scotlandPage.includes('href="https://www.gov.scot/publications/scottish-budget-2026-2027/pages/4/"'));
@@ -55,7 +62,11 @@ test('Both regional pages expose official links, canonical URLs and country navi
   assert.ok(scotlandPage.includes('href="/uk/"'));
   assert.ok(walesPage.includes('<link rel="canonical" href="https://friendlycalculator.in/international/wales-ltt-calculator.html">'));
   assert.ok(walesPage.includes('href="https://www.gov.wales/land-transaction-tax-rates-and-bands"'));
+  assert.ok(walesPage.includes('href="https://www.gov.wales/written-statement-draft-budget-2026-27-welsh-taxes"'));
   assert.ok(walesPage.includes('href="/uk/"'));
+  assert.ok(walesPage.includes('hreflang="en-GB"'));
+  assert.ok(scotlandPage.includes('hreflang="en-GB"'));
+  assert.ok(scotlandPage.includes('transitional 6% cases'));
 });
 
 test('Visible worked examples match the calculation engine', () => {
