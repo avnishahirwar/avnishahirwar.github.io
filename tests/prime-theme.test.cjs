@@ -11,10 +11,25 @@ const theme = fs.readFileSync(path.join(root, 'assets/prime-theme.css'), 'utf8')
 const directoryBuilder = fs.readFileSync(path.join(root, 'scripts/build-site-directory.cjs'), 'utf8');
 const directory = fs.readFileSync(path.join(root, 'calculator/site-directory.html'), 'utf8');
 
-test('deployment injects Prime theme on every staged HTML page before contrast fixes and is idempotent', () => {
+test('deployment injects Prime theme after generated pages and sitemap processing, before artifact upload', () => {
   const injector = path.join(root, 'scripts/inject-contrast-stylesheet.py');
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/deploy-pages.yml'), 'utf8');
-  assert.match(workflow, /Inject Prime theme and universal contrast stylesheets/);
+  const pruneAt = workflow.indexOf('Prune noindex URLs from sitemap');
+  const injectAt = workflow.indexOf('Inject Prime theme and universal contrast stylesheets');
+  const uploadAt = workflow.indexOf('Upload artifact');
+  assert.ok(pruneAt >= 0 && injectAt > pruneAt && uploadAt > injectAt,
+    'Prime theme injection must run after sitemap pruning and before artifact upload');
+  for (const generatedStep of [
+    'Publish full locale calculator pages',
+    'Publish locale calculator redirect pages',
+    'Build reciprocal hreflang clusters for language editions',
+    'Build reciprocal hreflang cluster for locale homepages',
+    'Build reciprocal hreflang clusters for localized content pages',
+    'Enforce consent-gated ad eligibility on the staged site'
+  ]) {
+    assert.ok(workflow.indexOf(generatedStep) >= 0 && workflow.indexOf(generatedStep) < injectAt,
+      generatedStep + ' must complete before Prime theme injection');
+  }
   assert.ok(workflow.includes('scripts/inject-contrast-stylesheet.py'));
 
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-prime-theme-'));
