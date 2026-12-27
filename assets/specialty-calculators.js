@@ -6,6 +6,9 @@
  * Pure calculation functions; browser pages call the same functions tested here.
  */
 function finite(name, value, min, max) {
+  if (value === null || value === undefined || value === '') {
+    throw new Error(name + ' is required.');
+  }
   const n = Number(value);
   if (!Number.isFinite(n) || n < min || n > max) {
     throw new Error(name + ' must be between ' + min + ' and ' + max + '.');
