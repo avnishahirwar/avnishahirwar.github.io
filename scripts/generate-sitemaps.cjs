@@ -149,9 +149,12 @@ function loadLastmodByLoc() {
       };
       const loc = readTag('loc');
       const date = readTag('lastmod');
-      if (loc && /^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
-        lastmodByLoc.set(loc, date);
-      }
+      const parsedDate = new Date(date);
+      const validDate = date.length === 10 &&
+        date[4] === '-' && date[7] === '-' &&
+        !Number.isNaN(parsedDate.valueOf()) &&
+        parsedDate.toISOString().slice(0, 10) === date;
+      if (loc && validDate) lastmodByLoc.set(loc, date);
     }
   } catch {
     // New pages still receive today's date if no prior sitemap is available.
