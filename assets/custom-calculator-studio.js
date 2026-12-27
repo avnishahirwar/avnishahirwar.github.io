@@ -111,11 +111,61 @@ function cloudStoredConfig(cfg){return {...cfg,version:1};}
  function renderCloudRows(){const select=$('cloud-saved-calculators');select.replaceChildren(el('option',{value:''},'Choose a cloud-saved calculator'));cloudRows.forEach(item=>{const date=item.updated_at?new Date(item.updated_at).toLocaleDateString():'';select.appendChild(el('option',{value:item.id},item.name+(date?' · '+date:'')));});}
  function showCloudAccount(){ $('cloud-auth-panel').hidden=!!cloudSession; $('cloud-account-panel').hidden=!cloudSession; if(cloudSession){$('cloud-account-label').textContent='Signed in as '+(cloudSession.user?.email||'Friendly Calculator user');} }
  async function refreshCloudRows(){const rows=await cloudRequest('/rest/v1/custom_calculator_saves?select=id,name,config,updated_at&order=updated_at.desc');cloudRows=Array.isArray(rows)?rows:[];renderCloudRows();cloudStatus(cloudRows.length?cloudRows.length+' calculator(s) saved privately to your account.':'No cloud calculators yet. Save your first calculator.');}
- async function restoreCloudSession(){try{const raw=sessionStorage.getItem(CLOUD_SESSION_KEY);if(!raw)return;cloudSession=JSON.parse(raw);try{cloudSession.user=await cloudGetUser(cloudSession.access_token);}catch(_){await refreshCloudSession();cloudSession.user=await cloudGetUser(cloudSession.access_token);}sessionStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(cloudSession));showCloudAccount();await refreshCloudRows();}catch(error){clearCloudSession();cloudAuthStatus('Please sign in again to access your cloud saves.');}}
- async function cloudSignIn(){const email=$('cloud-email').value.trim(),password=$('cloud-password').value;if(!email||!password)throw Error('Enter your email and password.');if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Enter a valid email address.');const data=await cloudAuthPost('/auth/v1/token?grant_type=password',{email,password});setCloudSession(data);showCloudAccount();$('cloud-password').value='';try{await refreshCloudRows();}catch(error){cloudStatus('Signed in, but private saves could not be loaded yet. '+error.message,true);}}
- async function cloudSignUp(){const email=$('cloud-email').value.trim(),password=$('cloud-password').value;if(!email||!password)throw Error('Enter your email and choose a password.');if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Enter a valid email address.');if(password.length<8)throw Error('Use a password with at least 8 characters.');const data=await cloudAuthPost('/auth/v1/signup',{email,password});if(!data.access_token){cloudAuthStatus('Account created. Check your email, confirm the address, then use Sign in.');return;}setCloudSession(data);showCloudAccount();$('cloud-password').value='';try{await refreshCloudRows();}catch(error){cloudStatus('Account created, but private saves could not be loaded yet. '+error.message,true);}}
+ async function restoreCloudSession(){try{const raw=sessionStorage.getItem(CLOUD_SESSION_KEY);if(!raw)return;cloudSession=JSON.parse(raw);try{cloudSession.user=await cloudGetUser(cloudSession.access_token);}catch(_){await refreshCloudSession();cloudSession.user=await cloudGetUser(cloudSession.access_token);}sessionStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(cloudSession));showCloudAccount();await refreshCloudRows();await refreshMyListings().catch(error=>listingStatus('Listing status is temporarily unavailable. '+error.message,true));}catch(error){clearCloudSession();cloudAuthStatus('Please sign in again to access your cloud saves.');}}
+ async function cloudSignIn(){const email=$('cloud-email').value.trim(),password=$('cloud-password').value;if(!email||!password)throw Error('Enter your email and password.');if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Enter a valid email address.');const data=await cloudAuthPost('/auth/v1/token?grant_type=password',{email,password});setCloudSession(data);showCloudAccount();$('cloud-password').value='';try{await refreshCloudRows();}catch(error){cloudStatus('Signed in, but private saves could not be loaded yet. '+error.message,true);}try{await refreshMyListings();}catch(error){listingStatus('Listing status is temporarily unavailable. '+error.message,true);}}
+ async function cloudSignUp(){const email=$('cloud-email').value.trim(),password=$('cloud-password').value;if(!email||!password)throw Error('Enter your email and choose a password.');if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Enter a valid email address.');if(password.length<8)throw Error('Use a password with at least 8 characters.');const data=await cloudAuthPost('/auth/v1/signup',{email,password});if(!data.access_token){cloudAuthStatus('Account created. Check your email, confirm the address, then use Sign in.');return;}setCloudSession(data);showCloudAccount();$('cloud-password').value='';try{await refreshCloudRows();}catch(error){cloudStatus('Account created, but private saves could not be loaded yet. '+error.message,true);}try{await refreshMyListings();}catch(error){listingStatus('Listing status is temporarily unavailable. '+error.message,true);}}
  async function saveCloudCalculator(){const cfg=read();await cloudRequest('/rest/v1/custom_calculator_saves',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({user_id:cloudSession.user.id,name:cfg.name,config:cloudStoredConfig(cfg)})});await refreshCloudRows();cloudStatus('Saved securely to your account. You can sign in on another device to load it.');}
  async function updateCloudCalculator(){const id=$('cloud-saved-calculators').value;if(!id)throw Error('Choose a cloud-saved calculator to update.');const cfg=read();await cloudRequest('/rest/v1/custom_calculator_saves?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({name:cfg.name,config:cloudStoredConfig(cfg),updated_at:new Date().toISOString()})});await refreshCloudRows();cloudStatus('Cloud calculator updated.');}
+function listingStatus(message,error){const n=$('listing-submit-status');if(n){n.textContent=message||'';n.classList.toggle('error',!!error);}}
+ function listingUrl(slug){return new URL('/community-calculators/',location.origin).href+'?slug='+encodeURIComponent(slug);}
+ function renderMyListings(rows){
+  const host=$('listing-history');if(!host)return;host.replaceChildren();
+  if(!Array.isArray(rows)||!rows.length){host.appendChild(el('p',{className:'studio-note'},'You have not submitted any calculators yet.'));return;}
+  const labels={pending:'Pending review',approved:'Approved · Live',changes_requested:'Changes requested',rejected:'Not approved',suspended:'Suspended',withdrawn:'Withdrawn'};
+  rows.forEach(item=>{
+   const row=el('div',{className:'studio-listing-row'});
+   row.appendChild(el('strong',{},item.title||'Untitled calculator'));
+   row.appendChild(el('span',{className:'studio-free'},labels[item.status]||item.status));
+   if(item.listingUrl){const link=el('a',{href:item.listingUrl,target:'_blank',rel:'noopener noreferrer'},'Open public listing');row.appendChild(link);const copyButton=el('button',{type:'button',className:'studio-button studio-button-light'},'Copy listing URL');copyButton.addEventListener('click',async()=>{try{await copy(item.listingUrl);listingStatus('Public listing URL copied.');}catch(error){listingStatus(error.message,true);}});row.appendChild(copyButton);}
+   if(item.review_note)row.appendChild(el('span',{className:'studio-listing-review-note'},'Review note: '+item.review_note));
+   if(['pending','changes_requested','approved'].includes(item.status)){
+    const withdraw=el('button',{type:'button',className:'studio-button studio-button-light'},'Withdraw');
+    withdraw.addEventListener('click',async()=>{withdraw.disabled=true;try{await cloudRequest('/functions/v1/calculator-listings',{method:'POST',body:JSON.stringify({action:'withdraw',id:item.id})});listingStatus('Your listing is no longer public.');await refreshMyListings();}catch(error){listingStatus(error.message,true);}finally{withdraw.disabled=false;}});
+    row.appendChild(withdraw);
+   }
+   host.appendChild(row);
+  });
+ }
+ async function refreshMyListings(){
+  const result=await cloudRequest('/functions/v1/calculator-listings',{method:'POST',body:JSON.stringify({action:'mine'})});
+  renderMyListings(result.listings||[]);
+ }
+ function populateListingDraft(){
+  const id=$('cloud-saved-calculators').value,item=cloudRows.find(row=>row.id===id);
+  if(!item)return;
+  if(item.config?.mode!=='custom'){listingStatus('Only calculators you created with the Studio can be submitted. Select a custom calculator.');$('submit-calculator-listing').disabled=true;return;}
+  $('submit-calculator-listing').disabled=false;
+  $('listing-title').value=item.config.name||item.name||'';
+  $('listing-description').value=item.config.description||'';
+ }
+ async function submitListing(){
+  const id=$('cloud-saved-calculators').value,item=cloudRows.find(row=>row.id===id);
+  if(!item)throw Error('Save your calculator to your cloud account, then select it above.');
+  if(item.config?.mode!=='custom')throw Error('Only calculators you created with the Studio can be listed.');
+  const payload={
+   action:'submit',sourceSaveId:id,title:$('listing-title').value.trim(),
+   category:$('listing-category').value,creatorName:$('listing-creator-name').value.trim(),
+   description:$('listing-description').value.trim(),methodology:$('listing-methodology').value.trim(),
+   sampleInputs:$('listing-sample-inputs').value.trim(),sampleOutput:$('listing-sample-output').value.trim(),
+   ownershipConfirmed:$('listing-rights-confirm').checked,privacyConfirmed:$('listing-privacy-confirm').checked
+  };
+  const button=$('submit-calculator-listing');button.disabled=true;listingStatus('Submitting for review…');
+  try{
+   const result=await cloudRequest('/functions/v1/calculator-listings',{method:'POST',body:JSON.stringify(payload)});
+   listingStatus(result.message||'Submitted for review. Your calculator is not public yet.');
+   await refreshMyListings();
+  }finally{button.disabled=false;}
+ }
  async function loadCloudCalculator(){const id=$('cloud-saved-calculators').value;const item=cloudRows.find(x=>x.id===id);if(!item)throw Error('Choose a cloud-saved calculator first.');setForm(cleanConfig(item.config));cloudStatus('Loaded '+item.name+' from your account.');}
  async function deleteCloudCalculator(){const id=$('cloud-saved-calculators').value;if(!id)throw Error('Choose a cloud-saved calculator to delete.');const item=cloudRows.find(x=>x.id===id);if(!confirm('Delete "'+(item?.name||'this calculator')+'" from your cloud account?'))return;await cloudRequest('/rest/v1/custom_calculator_saves?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});await refreshCloudRows();cloudStatus('Cloud calculator deleted.');}
  function initCloud(){const reportAuthError=error=>{const message=error?.message||'The account request could not be completed. Please try again.';cloudAuthStatus(message,true);cloudStatus(message,true);}; $('cloud-signin').addEventListener('click',async()=>{const b=$('cloud-signin');b.disabled=true;cloudAuthStatus('Signing in…');try{await cloudSignIn();}catch(error){reportAuthError(error);}finally{b.disabled=false;}});
@@ -125,6 +175,8 @@ function cloudStoredConfig(cfg){return {...cfg,version:1};}
  $('cloud-update').addEventListener('click',async()=>{const b=$('cloud-update');b.disabled=true;cloudStatus('Updating…');try{await updateCloudCalculator();}catch(error){cloudStatus(error.message,true);}finally{b.disabled=false;}});
  $('cloud-load').addEventListener('click',()=>{try{loadCloudCalculator();}catch(error){cloudStatus(error.message,true);}});
  $('cloud-delete').addEventListener('click',async()=>{const b=$('cloud-delete');b.disabled=true;try{await deleteCloudCalculator();}catch(error){cloudStatus(error.message,true);}finally{b.disabled=false;}});
+ $('cloud-saved-calculators').addEventListener('change',populateListingDraft);
+ $('submit-calculator-listing').addEventListener('click',async()=>{try{await submitListing();}catch(error){listingStatus(error.message,true);}});
  restoreCloudSession();
  }
  function read(){

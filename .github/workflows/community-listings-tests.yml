@@ -1,0 +1,60 @@
+name: Community calculator listings checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/migrations/20261227072500_calculator_creator_listings.sql"
+      - "supabase/functions/calculator-listings/**"
+      - "custom-calculator/index.html"
+      - "assets/custom-calculator-studio.js"
+      - "community-calculators/**"
+      - "assets/community-calculators.js"
+      - "assets/site-shell.js"
+      - "index.html"
+      - "marketplace/index.html"
+      - "calculator/admin-calculator-listings.html"
+      - "sitemap.xml"
+      - "tests/community-calculator-listings.test.cjs"
+      - ".github/workflows/community-listings-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/migrations/20261227072500_calculator_creator_listings.sql"
+      - "supabase/functions/calculator-listings/**"
+      - "custom-calculator/index.html"
+      - "assets/custom-calculator-studio.js"
+      - "community-calculators/**"
+      - "assets/community-calculators.js"
+      - "assets/site-shell.js"
+      - "index.html"
+      - "marketplace/index.html"
+      - "calculator/admin-calculator-listings.html"
+      - "sitemap.xml"
+      - "tests/community-calculator-listings.test.cjs"
+      - ".github/workflows/community-listings-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-listings-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review-community-listings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check assets/custom-calculator-studio.js
+          node --check assets/community-calculators.js
+      - name: Run creator directory, permissions and review regressions
+        run: node --test tests/community-calculator-listings.test.cjs
