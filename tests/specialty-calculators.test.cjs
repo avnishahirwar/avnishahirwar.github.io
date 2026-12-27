@@ -108,6 +108,7 @@ test('four new routes have one search-index addition and one curated category as
 test('invalid numeric ranges and impossible plans are rejected',()=>{
  assert.throws(()=>calculators.calculateSourdoughHydration({flour:0,water:300,starter:0,starterHydration:100,salt:8}),/Base flour/);
  assert.throws(()=>calculators.calculateTaxDeduction({income:100,marginalRate:101,deductions:[{claimed:10}]}),/marginal tax rate/);
+ assert.throws(()=>calculators.calculateTaxDeduction({income:null,marginalRate:20,deductions:[{claimed:10}]}),/required/);
  assert.throws(()=>calculators.calculateEvChargingTime({batteryKWh:60,startSoc:80,targetSoc:70,chargerKw:7,vehicleMaxKw:7,efficiencyPercent:90}),/higher/);
  assert.throws(()=>calculators.calculateAquariumStocking({waterVolumeL:100,maxCmPer100L:20,existingCount:1,existingAdultLengthCm:0,plannedCount:0,plannedAdultLengthCm:0}),/existing fish/);
  assert.throws(()=>calculators.calculateSoilHealthFertilizer({
