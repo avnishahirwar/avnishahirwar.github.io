@@ -183,7 +183,8 @@ test("manual and detected country codes persist independently of available curre
   assert.match(experience, /if \(window\.FCLocale\?\.setCountry\) window\.FCLocale\.setCountry\(code\)/);
 });
 test("homepage search and popular shortcuts apply country-specific filtering", () => {
-  assert.match(homepage, /window\.FCCountryExperience\.allowsUrl\(item\.url\)/);
+  assert.match(homepage, /FCHomeCountryCatalogue\.isLocal\(item\.url,selectedCountry\)/);
+  assert.match(homepage, /id="fc-home-world-search" checked/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/gst-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/income-tax-calculator\.html"/);
   assert.match(homepage, /data-fc-country="IN" href="\/calculators\/salary-calculator\.html"/);
