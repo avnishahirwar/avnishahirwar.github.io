@@ -10,6 +10,11 @@ on:
       - "assets/site-shell.js"
       - "assets/site-shell.css"
       - "tests/no-google-programmable-search.test.cjs"
+      - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/free-ci.yml"
+      - "assets/prime-theme.css"
+      - "scripts/inject-contrast-stylesheet.py"
+      - "tests/prime-theme.test.cjs"
   push:
     branches: [main]
     paths:
@@ -17,6 +22,11 @@ on:
       - "assets/site-shell.js"
       - "assets/site-shell.css"
       - "tests/no-google-programmable-search.test.cjs"
+      - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/free-ci.yml"
+      - "assets/prime-theme.css"
+      - "scripts/inject-contrast-stylesheet.py"
+      - "tests/prime-theme.test.cjs"
   workflow_dispatch:
 
 permissions:
@@ -40,6 +50,10 @@ jobs:
           node-version: 22
       - name: Check shared shell JavaScript syntax
         run: node --check assets/site-shell.js
+      - name: Run Prime theme deployment and responsive UI tests
+        run: node --test tests/prime-theme.test.cjs
+      - name: Check Prime theme injector syntax
+        run: python3 -m py_compile scripts/inject-contrast-stylesheet.py
       - name: Verify Google PSE is absent and native calculator search remains
         run: node --test tests/no-google-programmable-search.test.cjs
       - name: Verify Vercel Git deployments are disabled

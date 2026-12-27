@@ -54,9 +54,6 @@ jobs:
             exit 1
           fi
 
-      - name: Inject universal contrast stylesheet
-        run: python3 scripts/inject-contrast-stylesheet.py _site
-
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
@@ -125,6 +122,10 @@ jobs:
 
       - name: Prune noindex URLs from sitemap
         run: python3 .github/scripts/prune-sitemap-noindex.py _site
+
+      # Inject last so locale pages and other generated HTML receive both stylesheets.
+      - name: Inject Prime theme and universal contrast stylesheets
+        run: python3 scripts/inject-contrast-stylesheet.py _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
