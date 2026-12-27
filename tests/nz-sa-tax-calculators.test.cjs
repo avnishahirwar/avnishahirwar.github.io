@@ -69,6 +69,8 @@ test('New Zealand calculator page is indexable, canonical, localized and cites I
   const page = read('international/new-zealand-income-tax-calculator.html');
   const hub = read('international/new-zealand/index.html');
   assert.match(page, /<html lang="en-NZ">/);
+  assert.match(page, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
+  assert.match(hub, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
   assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\/new-zealand-income-tax-calculator\.html"/);
   assert.match(page, /inland-revenue\.govt\.nz/);
   assert.match(page, /<h2>Formula and method<\/h2>/);
@@ -83,6 +85,8 @@ test('South Africa calculator page is indexable, canonical, localized and cites 
   const page = read('international/south-africa-income-tax-calculator.html');
   const hub = read('international/south-africa/index.html');
   assert.match(page, /<html lang="en-ZA">/);
+  assert.match(page, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
+  assert.match(hub, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
   assert.match(page, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\/south-africa-income-tax-calculator\.html"/);
   assert.match(page, /sars\.gov\.za/);
   assert.match(page, /<h2>Formula and method<\/h2>/);
