@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101c2c">
+<title>Calculator Listing Reviews | Friendly Calculator Admin</title>
+<style>
+:root{--navy:#101c2c;--gold:#d8bd82;--ink:#172638;--muted:#667587;--line:#dfe5eb;--paper:#f4f6f8;--white:#fff;--red:#a13a3a;--green:#216c48}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff}.wrap{width:min(1120px,92%);margin:auto}.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.12em}.brand b{color:var(--gold)}.top a{color:#e3edf5;text-decoration:none}
+main{padding:28px 0 56px}.panel,.submission{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 6px 20px #10243a08}
+h1,h2,h3{line-height:1.2}h1{font-size:1.8rem;margin:0 0 8px}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1.15rem;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:.83rem}
+label{display:block;font-size:.85rem;font-weight:750;margin:10px 0 5px}input,textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit;color:var(--ink);background:#fff}textarea{resize:vertical;min-height:70px}
+button,.button{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.button.secondary{background:#eaf0f5;color:var(--navy)}button.approve{background:#216c48}button.reject{background:#a13a3a}button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{width:auto}.status{min-height:22px;color:var(--muted);margin:8px 0}.error{color:var(--red)!important}.hidden{display:none!important}.metrics{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#eaf0f5;font-size:.78rem;font-weight:800}.pill.pending{background:#fff3da;color:#795500}.pill.approved{background:#e4f3ea;color:#216c48}.pill.rejected,.pill.suspended{background:#fae9e9;color:#9c3030}
+.submission-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.detail{background:#f7f9fb;border:1px solid #e7edf2;border-radius:9px;padding:12px;min-width:0}.detail strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:5px}.detail p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.detail.full{grid-column:1/-1}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:650px){.top{align-items:flex-start;flex-direction:column;padding:14px 0}.details{grid-template-columns:1fr}.detail.full{grid-column:auto}.panel,.submission{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">FRIENDLY <b>CALCULATOR</b> · LISTING REVIEWS</div><div class="row"><a href="/community-calculators/">Public directory</a><button id="logout" type="button" class="secondary hidden">Sign out</button></div></div></header>
+<main class="wrap">
+<section id="login-panel" class="panel" style="max-width:480px;margin:34px auto">
+<h1>Admin sign in</h1><p class="muted">This private review dashboard is restricted to accounts with the trusted admin role. Creator passwords are never requested here.</p>
+<form id="login-form">
+<label for="email">Admin email</label><input id="email" type="email" autocomplete="username" maxlength="254" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<div class="row" style="margin-top:14px"><button id="login-button" type="submit">Sign in</button></div>
+<p id="login-status" class="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="submission-head"><div><h1>Calculator review queue</h1><p id="identity" class="muted"></p><p class="muted small">Inspect each calculator's configuration, formula and examples. Approval makes its listing public. Request changes, rejection or suspension requires an explanation for the creator.</p></div><div class="row"><button id="refresh" type="button" class="secondary">Refresh queue</button></div></div>
+<div id="counts" class="metrics"></div>
+<p id="dashboard-status" class="status" role="status" aria-live="polite"></p>
+</div>
+<div id="submission-list"></div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const API='https://gtuycqunlihegsbvvsol.supabase.co';
+const KEY='sb_publishable_zFqzEsppitLusrbVtSakQQ_plPLsg-C';
+const LISTINGS=API+'/functions/v1/calculator-listings';
+const SESSION_KEY='fc-listing-admin-session-v1';
+const $=id=>document.getElementById(id);
+let token='',user=null,expiry=0;
+function message(id,value,isError){const node=$(id);node.textContent=value||'';node.classList.toggle('error',!!isError);}
+function headers(accessToken){return {apikey:KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'};}
+function expiryFromToken(value){try{const part=value.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(atob(part)).exp*1000;}catch(_){return 0;}}
+async function responseJson(response){const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}if(!response.ok)throw new Error(data.error||data.message||(response.status===403?'Admin access is required.':'The request could not be completed.'));return data;}
+async function authUser(accessToken){const response=await fetch(API+'/auth/v1/user',{headers:headers(accessToken)});return responseJson(response);}
+function showDashboard(on){$('login-panel').classList.toggle('hidden',on);$('dashboard').classList.toggle('hidden',!on);$('logout').classList.toggle('hidden',!on);}
+function clearSession(note){token='';user=null;expiry=0;sessionStorage.removeItem(SESSION_KEY);showDashboard(false);if(note)message('login-status',note,true);}
+async function enter(accessToken){
+ const who=await authUser(accessToken);
+ if(who.app_metadata?.role!=='admin')throw new Error('This account does not have the trusted admin role.');
+ const exp=expiryFromToken(accessToken);if(exp&&exp<=Date.now())throw new Error('The sign-in session has expired.');
+ token=accessToken;user=who;expiry=exp||Date.now()+50*60*1000;
+ sessionStorage.setItem(SESSION_KEY,JSON.stringify({access_token:token,expires_at:expiry}));
+ $('identity').textContent='Signed in as '+(user.email||'verified administrator');
+ showDashboard(true);
+ await loadQueue();
+}
+async function api(action,payload){
+ if(!token||expiry<=Date.now()){clearSession('Your admin session expired. Sign in again.');throw new Error('Your admin session expired.');}
+ const response=await fetch(LISTINGS,{method:'POST',headers:headers(token),body:JSON.stringify({action,...(payload||{})})});
+ try{return await responseJson(response);}catch(error){if(response.status===401||response.status===403){clearSession(error.message);}throw error;}
+}
+function node(tag,className,value){const item=document.createElement(tag);if(className)item.className=className;if(value!==undefined)item.textContent=value;return item;}
+function listingPreviewUrl(config){
+ const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(config)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const url=new URL('/custom-calculator/view.html',location.origin);url.searchParams.set('config',encoded);return url.href;
+}
+function renderCounts(items){
+ const host=$('counts');host.replaceChildren();
+ const counts={pending:0,changes_requested:0,approved:0,rejected:0,suspended:0,withdrawn:0};
+ items.forEach(x=>{counts[x.status]=(counts[x.status]||0)+1;});
+ Object.entries(counts).forEach(([key,value])=>host.appendChild(node('span','pill '+key,value+' '+key.replace('_',' '))));
+}
+function renderQueue(items){
+ const host=$('submission-list');host.replaceChildren();renderCounts(items);
+ if(!items.length){host.appendChild(node('section','panel','No calculator submissions have been received.'));return;}
+ const sorted=[...items].sort((a,b)=>{
+  const rank={pending:0,changes_requested:1,approved:2,rejected:3,suspended:4,withdrawn:5};
+  return (rank[a.status]??9)-(rank[b.status]??9)||new Date(a.submitted_at)-new Date(b.submitted_at);
+ });
+ sorted.forEach(item=>{
+  const card=node('article','submission');
+  const head=node('div','submission-head');
+  const heading=node('div','');
+  heading.appendChild(node('h3','',item.title||'Untitled calculator'));
+  heading.appendChild(node('div','muted small','Submitted '+(item.submitted_at?new Date(item.submitted_at).toLocaleString():'—')+' · Creator: '+item.creator_name+' · Category: '+item.category));
+  head.appendChild(heading);head.appendChild(node('span','pill '+item.status,item.status.replace('_',' ')));card.appendChild(head);
+  const fields=node('div','details');
+  for(const [label,value,full] of [
+   ['Description',item.description,true],['Methodology / formula',item.methodology,true],
+   ['Example inputs',item.sample_inputs,false],['Expected result',item.sample_output,false]
+  ]){const box=node('div','detail'+(full?' full':''));box.appendChild(node('strong','',label));box.appendChild(node('p','',value));fields.appendChild(box);}
+  card.appendChild(fields);
+  const preview=node('a','button secondary','Preview calculator');preview.href=listingPreviewUrl(item.config);preview.target='_blank';preview.rel='noopener noreferrer';card.appendChild(preview);
+  if(item.status==='pending'||item.status==='changes_requested'){
+   const noteLabel=node('label','', 'Review note (required when requesting changes or declining)');const note=node('textarea','');note.maxLength=1200;note.placeholder='Explain what should be corrected or why the listing cannot be approved.';noteLabel.appendChild(note);card.appendChild(noteLabel);
+   const actions=node('div','actions');
+   const act=(label,status,cls)=>{const button=node('button',cls,label);button.type='button';button.addEventListener('click',async()=>{
+    if(status!=='approved'&&note.value.trim().length<10){message('dashboard-status','Add at least 10 characters explaining this review decision.',true);note.focus();return;}
+    button.disabled=true;message('dashboard-status','Saving review decision…');
+    try{await api('admin-review',{id:item.id,status,reviewNote:note.value.trim()});message('dashboard-status','Review decision saved.');await loadQueue();}
+    catch(error){message('dashboard-status',error.message,true);}finally{button.disabled=false;}
+   });actions.appendChild(button);};
+   act('Approve & publish','approved','approve');
+   act('Request changes','changes_requested','secondary');
+   act('Reject','rejected','reject');
+   actions.appendChild(node('span','muted small','Approval generates the creator’s public listing URL.'));
+   card.appendChild(actions);
+  } else if(item.status==='approved'){
+   const actions=node('div','actions');const button=node('button','reject','Suspend public listing');button.type='button';button.addEventListener('click',async()=>{
+    if(note.value.trim().length<10){message('dashboard-status','A review explanation is required before suspending a public listing.',true);return;}
+   }); 
+   const note=node('textarea','');note.maxLength=1200;note.placeholder='Reason for suspension (at least 10 characters).';card.appendChild(note);
+   button.addEventListener('click',async()=>{if(note.value.trim().length<10){message('dashboard-status','Enter a suspension reason of at least 10 characters.',true);return;}button.disabled=true;try{await api('admin-review',{id:item.id,status:'suspended',reviewNote:note.value.trim()});message('dashboard-status','Listing suspended and removed from the public directory.');await loadQueue();}catch(error){message('dashboard-status',error.message,true);}finally{button.disabled=false;}});
+   actions.appendChild(button);card.appendChild(actions);
+  }
+  if(item.review_note)card.appendChild(node('p','muted small','Previous review note: '+item.review_note));
+  host.appendChild(card);
+ });
+}
+async function loadQueue(){
+ message('dashboard-status','Loading calculator submissions…');
+ try{const result=await api('admin-list');renderQueue(Array.isArray(result.listings)?result.listings:[]);message('dashboard-status','Queue refreshed '+new Date().toLocaleTimeString()+'.');}
+ catch(error){message('dashboard-status',error.message,true);}
+}
+$('login-form').addEventListener('submit',async event=>{
+ event.preventDefault();const button=$('login-button');button.disabled=true;message('login-status','Signing in…');
+ try{
+  const response=await fetch(API+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});
+  const data=await responseJson(response);if(!data.access_token)throw new Error('Sign-in failed. Check your account details.');
+  await enter(data.access_token);$('password').value='';message('login-status','');
+ }catch(error){clearSession(error.message);message('login-status',error.message,true);}
+ finally{button.disabled=false;}
+});
+$('refresh').addEventListener('click',loadQueue);
+$('logout').addEventListener('click',async()=>{const old=token;clearSession('You have been signed out.');if(old){try{await fetch(API+'/auth/v1/logout',{method:'POST',headers:headers(old)});}catch(_){}}});
+(async()=>{
+ try{
+  const raw=sessionStorage.getItem(SESSION_KEY);if(!raw)return;
+  const saved=JSON.parse(raw);if(!saved.access_token||saved.expires_at<=Date.now()){clearSession('Your previous session expired. Sign in again.');return;}
+  await enter(saved.access_token);
+ }catch(error){clearSession(error.message);}
+})();
+})();
+</script>
+</body>
+</html>
