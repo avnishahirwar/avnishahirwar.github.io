@@ -134,17 +134,30 @@ function loadLastmodByLoc() {
   lastmodByLoc = new Map();
   try {
     const existing = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    for (const match of existing.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)) {
-      const loc = (match[1].match(/<loc>([^<]+)<\\/loc>/) || [])[1];
-      const date = (match[1].match(/<lastmod>(\\d{4}-\\d{2}-\\d{2})<\\/lastmod>/) || [])[1];
-      if (loc && date) lastmodByLoc.set(loc, date);
+    for (const chunk of existing.split('<url>').slice(1)) {
+      const close = chunk.indexOf('</url>');
+      if (close < 0) continue;
+      const entry = chunk.slice(0, close);
+      const readTag = tag => {
+        const openTag = '<' + tag + '>';
+        const closeTag = '</' + tag + '>';
+        const openAt = entry.indexOf(openTag);
+        if (openAt < 0) return '';
+        const valueAt = openAt + openTag.length;
+        const closeAt = entry.indexOf(closeTag, valueAt);
+        return closeAt < 0 ? '' : entry.slice(valueAt, closeAt).trim();
+      };
+      const loc = readTag('loc');
+      const date = readTag('lastmod');
+      if (loc && /^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+        lastmodByLoc.set(loc, date);
+      }
     }
   } catch {
     // New pages still receive today's date if no prior sitemap is available.
   }
   return lastmodByLoc;
 }
-
 function getLastmod(file, loc) {
   return loadLastmodMap().get(file) ||
     loadLastmodByLoc().get(loc) ||
