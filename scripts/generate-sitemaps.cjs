@@ -81,10 +81,27 @@ function isNoindex(html) {
 }
 
 let lastmodByFile;
+let lastmodByLoc;
+
+function isShallowGitCheckout() {
+  try {
+    return execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 10000
+    }).trim() === 'true';
+  } catch {
+    return true;
+  }
+}
 
 function loadLastmodMap() {
   if (lastmodByFile) return lastmodByFile;
   lastmodByFile = new Map();
+  // A shallow checkout cannot provide the latest commit date for every page.
+  // In that case use the existing sitemap as the historical source of truth.
+  if (isShallowGitCheckout()) return lastmodByFile;
   try {
     // Read file dates in one Git history walk instead of spawning a process
     // for every HTML page in the repository.
@@ -107,13 +124,31 @@ function loadLastmodMap() {
       }
     }
   } catch {
-    // lastmod is optional; keep the sitemap valid if Git history is unavailable.
+    // Fall back to the prior sitemap when Git history is unavailable.
   }
   return lastmodByFile;
 }
 
-function getLastmod(file) {
-  return loadLastmodMap().get(file) || '';
+function loadLastmodByLoc() {
+  if (lastmodByLoc) return lastmodByLoc;
+  lastmodByLoc = new Map();
+  try {
+    const existing = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    for (const match of existing.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)) {
+      const loc = (match[1].match(/<loc>([^<]+)<\\/loc>/) || [])[1];
+      const date = (match[1].match(/<lastmod>(\\d{4}-\\d{2}-\\d{2})<\\/lastmod>/) || [])[1];
+      if (loc && date) lastmodByLoc.set(loc, date);
+    }
+  } catch {
+    // New pages still receive today's date if no prior sitemap is available.
+  }
+  return lastmodByLoc;
+}
+
+function getLastmod(file, loc) {
+  return loadLastmodMap().get(file) ||
+    loadLastmodByLoc().get(loc) ||
+    new Date().toISOString().slice(0, 10);
 }
 
 function xmlEscape(value) {
@@ -136,7 +171,7 @@ function build() {
     // otherwise drop the English page from the sitemap entirely.
     const localized = value => LANGUAGE_PREFIXES.has(value.split('/')[0]);
     if (existing && !(localized(existing.file) && !localized(file))) continue;
-    entryByLoc.set(loc, { loc, lastmod: getLastmod(file), file });
+    entryByLoc.set(loc, { loc, lastmod: getLastmod(file, loc), file });
   }
 
   const allEntries = [...entryByLoc.values()];
