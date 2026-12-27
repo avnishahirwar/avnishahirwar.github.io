@@ -106,6 +106,19 @@ test('five new country tax pages are self-canonical, indexable, localized and so
   }
 });
 
+test('each Japan France Italy Netherlands and Ireland calculator has at least 500 main-content words', () => {
+  for (const [, calculator] of cases) {
+    const html = read('international/' + calculator);
+    let visible = html.replace(/<(script|style|svg|noscript)[\\s\\S]*?<\\/\\1>/gi, ' ');
+    const main = visible.match(/<main[\\s\\S]*?<\\/main>/i);
+    if (main) visible = main[0];
+    const text = visible.replace(/<[^>]+>/g, ' ');
+    const cjk = (text.match(/[\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff\\uac00-\\ud7af]/g) || []).length;
+    const words = text.split(/\\s+/).filter(Boolean).length + cjk;
+    assert.ok(words >= 500, calculator + ' has only ' + words + ' main-content words');
+  }
+});
+
 test('International index and 195-country directory link to all five country hubs', () => {
   const international = read('international/index.html');
   const directory = read('international/countries/index.html');
