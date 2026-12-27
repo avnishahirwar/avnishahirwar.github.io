@@ -8,6 +8,10 @@ const ROOT = path.resolve(__dirname, '..');
 const INDEX_FILE = path.join(ROOT, 'assets/calculator-search-index.json');
 const ADDITIONS_FILE = path.join(ROOT, 'assets/calculator-search-index-additions.json');
 const DIRECTORY_FILES = ['calculator/site-directory.html', 'hi/calculator/site-directory.html'];
+// Pages that live under /calculators/ but are reference material, not calculators.
+// They stay discoverable through the site search index while being excluded from
+// every "how many calculators do we publish" figure.
+const REFERENCE_PAGES = new Set(['/calculators/bank-interest-rates-directory.html']);
 
 function publishedCalculatorEntries() {
   const index = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8'));
@@ -37,6 +41,7 @@ function publishedCalculatorEntries() {
       }
     }
     if (canonicalPath !== url) continue;
+    if (REFERENCE_PAGES.has(url)) continue;
     if (!entries.has(url)) entries.set(url, item);
   }
   return [...entries.values()].sort((a, b) => String(a.name).localeCompare(String(b.name), 'en'));

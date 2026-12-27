@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { resolvePaymentMode } from "../_shared/payment-mode.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
@@ -43,15 +44,33 @@ function dbClient() {
   return createClient(SUPABASE_URL, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 function razorpayConfig() {
-  const keyId = Deno.env.get("RAZORPAY_KEY_ID") || "";
-  const keySecret = Deno.env.get("RAZORPAY_KEY_SECRET") || "";
-  // Deliberate fail-closed guard: this endpoint never accepts live credentials.
-  if (!keyId.startsWith("rzp_test_") || !keySecret) return null;
-  return { keyId, keySecret, basic: "Basic " + btoa(keyId + ":" + keySecret) };
+  // Payment mode comes from config, never from whichever keys happen to be set.
+  // Unset stays on test, an unknown value is refused, and live needs an explicit
+  // PAYMENTS_MODE=live together with a real rzp_live_ key pair.
+  const resolved = resolvePaymentMode((name) => Deno.env.get(name));
+  if (!resolved) return null;
+  return {
+    keyId: resolved.keyId,
+    keySecret: resolved.keySecret,
+    mode: resolved.mode,
+    basic: "Basic " + btoa(resolved.keyId + ":" + resolved.keySecret)
+  };
 }
 function businessCheckoutEnabled() {
   return Deno.env.get("BUSINESS_QUOTES_ENABLED") === "true" &&
     Boolean(razorpayConfig()) && Boolean(Deno.env.get("RAZORPAY_WEBHOOK_SECRET"));
+}
+function checkoutUnavailableMessage() {
+  const mode = (Deno.env.get("PAYMENTS_MODE") || "test").trim().toLowerCase();
+  if (mode !== "test" && mode !== "live") return "Checkout is disabled: PAYMENTS_MODE must be exactly test or live.";
+  if (!razorpayConfig()) {
+    return mode === "live"
+      ? "Live checkout is not configured: set RAZORPAY_LIVE_KEY_ID and RAZORPAY_LIVE_KEY_SECRET with a rzp_live_ key."
+      : "Test checkout is not configured: set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET with a rzp_test_ key.";
+  }
+  if (Deno.env.get("BUSINESS_QUOTES_ENABLED") !== "true") return "Checkout is disabled: BUSINESS_QUOTES_ENABLED is not true.";
+  if (!Deno.env.get("RAZORPAY_WEBHOOK_SECRET")) return "Checkout is disabled: RAZORPAY_WEBHOOK_SECRET is missing.";
+  return "Checkout is not enabled.";
 }
 async function sha256(value: string) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -284,7 +303,7 @@ Deno.serve(async (req: Request) => {
     if (action === "create-order") {
       const rawToken = clean(body.token, 100);
       if (!/^[A-Za-z0-9_-]{40,60}$/.test(rawToken)) return reply(req, { error: "Quote link is invalid or unavailable" }, 404);
-      if (!businessCheckoutEnabled()) return reply(req, { error: "Test checkout is not enabled. Payment is unavailable." }, 503);
+      if (!businessCheckoutEnabled()) return reply(req, { error: checkoutUnavailableMessage() }, 503);
       const tokenHash = await sha256(rawToken);
       const { data: rows, error } = await db.rpc("claim_business_quote_order", { p_quote_id: clean(body.quote_id, 64), p_token_hash: tokenHash });
       if (error) throw error;
@@ -332,7 +351,7 @@ Deno.serve(async (req: Request) => {
       if (!quote || quote.razorpay_order_id !== orderId) return reply(req, { error: "Payment does not match this quote" }, 400);
       if (quote.razorpay_payment_id === paymentId && ["paid", "fulfilled"].includes(quote.status)) return reply(req, { ok: true, verified: true, already_paid: true });
       const config = razorpayConfig();
-      if (!businessCheckoutEnabled() || !config) return reply(req, { error: "Test checkout is not enabled" }, 503);
+      if (!businessCheckoutEnabled() || !config) return reply(req, { error: checkoutUnavailableMessage() }, 503);
       const expected = await hmacHex(config.keySecret, quote.razorpay_order_id + "|" + paymentId);
       if (!safeEqual(expected, signature)) return reply(req, { error: "Payment signature verification failed" }, 400);
       const captured = await getVerifiedCapturedPayment(paymentId, orderId, Number(quote.amount_paise));

@@ -4,6 +4,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Print every affected path in check mode so large SEO metadata backlogs can be repaired completely.
+// Check mode is read-only; page files are changed only when --write is explicitly supplied.
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://friendlycalculator.in';
 const DEFAULT_IMAGE = `${ORIGIN}/og-friendly-calculator.png`;
@@ -121,7 +123,7 @@ for (const relPath of walk(ROOT)) {
   if (result.changed) {
     changed++;
     if (write) fs.writeFileSync(absolute, result.html);
-    else if (changed <= 30) console.log(`needs repair: ${relPath}`);
+    else console.log(`needs repair: ${relPath}`);
   }
 }
 console.log(`Scanned ${scanned} HTML files; ${skipped} excluded or lacking public metadata; ${changed} need repair${write ? ' and were updated' : ''}.`);

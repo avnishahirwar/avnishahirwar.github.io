@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const w=FC.v('w'),m=FC.v('m'),r=FC.v('r'),u=FC.v('u')||0;if(!FC.ok(w,m,r)||w<0||m<0||r<0){out.textContent='Check the inputs.';return}
 const k=w*m/60/1000;out.innerHTML=FC.big(FC.fix(k*r)+' per use')+FC.table([['Energy per use',FC.num(k,4)+' kWh'],['Per day ('+FC.num(u,1)+' uses)',FC.fix(k*r*u)],['Per year',FC.fix(k*r*u*365)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

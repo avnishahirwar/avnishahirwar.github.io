@@ -170,16 +170,27 @@ def process_file(abs_path: str, rel_path: str, write: bool) -> dict:
             txt = txt[:d_start] + new_d + txt[d_end:]
             desc_val = new_d
             stats["trimmed_desc"] = 1
-        elif 0 < len(raw_d) < 70 and title_val:
-            base_t = html_mod.unescape(title_val.split("|")[0].strip())
-            suffix = f" — {base_t} on Friendly Calculator."
-            candidate = raw_d.rstrip(".") + "." + suffix
-            if len(candidate) > 158:
-                candidate = trim_at_word(candidate, 158)
-            new_d = html_mod.escape(candidate, quote=True)
-            txt = txt[:d_start] + new_d + txt[d_end:]
-            desc_val = new_d
-            stats["enriched_desc"] = 1
+        elif 0 < len(raw_d) < 70:
+            # A short description is honest; pad it with the page's own opening
+            # paragraph rather than with the title. Appending
+            # " — <title> on Friendly Calculator." produced descriptions that read
+            # as two spliced fragments (782 pages) and repeated the title in the
+            # snippet, so the title suffix is no longer used.
+            extra = ""
+            for pm in re.finditer(r"<p[^>]*>(.*?)</p>", txt, re.I | re.S):
+                cand = re.sub(r"<[^>]+>", " ", pm.group(1))
+                cand = html_mod.unescape(re.sub(r"\s+", " ", cand)).strip()
+                if len(cand) >= 70 and not cand.lower().startswith("skip") and cand != raw_d:
+                    extra = cand
+                    break
+            if extra:
+                candidate = trim_at_word(extra, 158)
+                if not candidate.endswith((".", "!", "?", "\u0964")):
+                    candidate += "."
+                new_d = html_mod.escape(candidate, quote=True)
+                txt = txt[:d_start] + new_d + txt[d_end:]
+                desc_val = new_d
+                stats["enriched_desc"] = 1
 
     # 2b. Description fallback: add a description when the page has none
     if not dm and title_val:

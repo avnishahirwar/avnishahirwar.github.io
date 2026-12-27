@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var hubs = { IN: '/in/', US: '/us/', GB: '/uk/', CA: '/ca/', AU: '/au/', AE: '/ae/', SA: '/sa/', BD: '/international/bangladesh/', BR: '/international/brazil/', ES: '/international/spain/', DE: '/international/germany/', ID: '/international/indonesia/', MX: '/international/mexico/', SG: '/international/singapore/' };
+  var hubs = { IN: '/in/', US: '/us/', GB: '/uk/', CA: '/ca/', AU: '/au/', AE: '/ae/', SA: '/sa/', BD: '/international/bangladesh/', BR: '/international/brazil/', ES: '/international/spain/', DE: '/international/germany/', ID: '/international/indonesia/', MX: '/international/mexico/', CN: '/international/china/', SG: '/international/singapore/' };
   var countries = ('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ ' +
     'CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR ' +
     'GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP ' +
@@ -87,6 +87,7 @@
       if (!select.value) return;
       explicitCountry = true;
       selectedCountry = select.value;
+      if (window.FCLocale && typeof window.FCLocale.setCountry === 'function') window.FCLocale.setCountry(selectedCountry);
       setUrl(selectedCountry, true);
       render();
       document.getElementById('fc-home-country').focus();
@@ -112,10 +113,17 @@
   }
   function applyCountry(code) {
     if (!code || explicitCountry) return;
+    // Detection only prioritizes ordering and the shareable country URL.
+    // It must never hide worldwide calculators or country collections.
     selectedCountry = code;
     setUrl(code, false);
     render();
   }
+  window.addEventListener('fc:country-detected', function (event) {
+    var detected = event && event.detail && event.detail.countryCode;
+    detected = typeof detected === 'string' ? detected.toUpperCase() : '';
+    if (detected && countries.indexOf(detected) !== -1) applyCountry(detected);
+  });
   window.FCHomeCountry = { getCountry: function () { return selectedCountry; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();

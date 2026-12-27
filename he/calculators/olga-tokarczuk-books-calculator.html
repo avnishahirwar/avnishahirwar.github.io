@@ -114,4 +114,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 if(!$('st').value)$('st').value=FC.today();
 function run(){const p=FC.v('pg'),r=FC.v('rd')||0,d=FC.v('ppd'),s=$('st').value;if(!FC.ok(p,d)||p<=0||d<=0||r<0||!FC.ok(s)){out.textContent='Enter pages, pages per day and a start date.';return}if(r>=p){out.innerHTML=FC.big('Finished!');return}
 const n=Math.ceil((p-r)/d),f=FC.addDays(s,n-1);out.innerHTML=FC.big('Finish on '+FC.fmt(f))+FC.table([['Pages left',FC.num(p-r,0)],['Reading days',FC.num(n,0)],['Progress so far',FC.num(r/p*100,1)+'%']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>दो तारीखों का अंतर</title>
+<title>Date Difference Calculator – दो तारीखों का अंतर</title>
 <meta name="description" content="दो तारीखें चुनें — दिन, हफ़्ते और महीनों में अंतर (परीक्षा/डेडलाइन के लिए)।">
 <meta name="keywords" content="date difference calculator days between">
 <link rel="canonical" href="https://friendlycalculator.in/tools/date-difference-calculator.html">
-<meta property="og:title" content="दो तारीखों का अंतर">
+<meta property="og:title" content="Date Difference Calculator – दो तारीखों का अंतर">
 <meta property="og:description" content="दो तारीखें चुनें — दिन, हफ़्ते और महीनों में अंतर (परीक्षा/डेडलाइन के लिए)।">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/site-shell.css?v=20261130-original-simple-v1">
+<link rel="stylesheet" href="/assets/site-shell.css?v=20261216-site-polish-v2">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "दो तारीखों का अंतर", "description": "दो तारीखें चुनें — दिन, हफ़्ते और महीनों में अंतर (परीक्षा/डेडलाइन के लिए)।", "url": "https://friendlycalculator.in/tools/date-difference-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Avnish Ahirwar"}}</script>
 
@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="दो तारीखों का अंतर">
+<meta name="twitter:title" content="Date Difference Calculator – दो तारीखों का अंतर">
 <meta name="twitter:description" content="दो तारीखें चुनें — दिन, हफ़्ते और महीनों में अंतर (परीक्षा/डेडलाइन के लिए)।">
 <meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
 <meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
- <meta name="publisher" content="Friendly Calculator"> <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7201974268016404" crossorigin="anonymous"></script><script type="application/ld+json">
+ <meta name="publisher" content="Friendly Calculator"> <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How are days between two dates counted?","acceptedAnswer":{"@type":"Answer","text":"Complete days between the dates: 1 Dec to 10 Dec = 9 days, or 10 if both dates are included."}},
 {"@type":"Question","name":"How do I count business days?","acceptedAnswer":{"@type":"Answer","text":"Subtract weekends and then holidays from the total days — 14 calendar days usually contain 10 working days."}},
@@ -80,10 +80,13 @@ var wa=document.getElementById("fc-sh-wa"),fb=document.getElementById("fc-sh-fb"
 if(wa)wa.href="https://wa.me/?text="+t+"%20"+u;
 if(fb)fb.href="https://www.facebook.com/sharer/sharer.php?u="+u;
 if(x)x.href="https://twitter.com/intent/tweet?text="+t+"&url="+u;})();</script>
+<section class="fc-related" style="max-width:820px;margin:26px auto 0;padding:14px 16px;border:1px solid #d9e0e6;border-radius:10px;background:#f6f9fc;font-family:Arial,Helvetica,sans-serif;font-size:.95em">
+<strong data-hi="इन्हें भी देखें:" data-en="Related:">इन्हें भी देखें:</strong> <a href="/tools/age-calculator.html" style="color:#174d79">उम्र</a> · <a href="/tools/unit-converter.html" style="color:#174d79">यूनिट कन्वर्टर</a>
+</section>
 </main>
 <footer class="site"><div class="wrap">
   &copy; 2026 Friendly Calculator — Avnish Ahirwar · 100% फ्री · कोई डेटा सर्वर पर नहीं जाता
- 
+
 </div></footer>
 <script src="/assets/calc.js"></script>
 <script>
@@ -95,7 +98,7 @@ function toggleLang(){var en=document.documentElement.lang!=="en";
  localStorage.setItem("fc_lang",en?"en":"hi");}
 (function(){(function(){if(localStorage.getItem("fc_lang")!=="hi"){document.querySelectorAll("[data-hi]").forEach(function(el){el.textContent=el.getAttribute("data-en");});document.documentElement.lang="en";var b=document.getElementById("langToggle");if(b)b.textContent="हिं";}})();})();
 </script>
-<script>function run(){var a={gv('d1')},b={gv('d2')};if(!a||!b){{document.getElementById("res").innerHTML="⚠ दोनों तारीखें चुनें";return;}}
+<script>function run(){var a=gv('d1'),b=gv('d2');if(!a||!b){document.getElementById("res").innerHTML="⚠ दोनों तारीखें चुनें";return;}
 var o=FC.dateDiff(a,b);
 document.getElementById("res").innerHTML='<span class="big">'+o.days+' दिन</span>'
 +'<table><tr><td>हफ़्ते</td><td>'+o.weeks+'</td></tr><tr><td>लगभग साल</td><td>'+o.years+' साल '+o.remDays+' दिन</td></tr>'

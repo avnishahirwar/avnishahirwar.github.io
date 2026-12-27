@@ -14,6 +14,17 @@
           "value": "^avnishahirwar-.*-avnis\\.vercel\\.app$"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://friendlycalculator.in/$1",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "^avnishahirwar\\.vercel\\.app$"
+        }
+      ]
     }
   ]
 }

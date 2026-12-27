@@ -6,3 +6,5 @@
 !.env.example
 translation-drafts/
 node_modules/
+__pycache__/
+*.pyc

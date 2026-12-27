@@ -87,4 +87,4 @@ function run(){const d=FC.v('d'),v=FC.v('v'),n=FC.v('ns')||0,m=FC.v('sm')||0,dep
 const drive=d/v*60,tot=drive+n*m,rows=[['Driving time',FC.dur(drive)],['Stops',FC.num(n,0)+' × '+FC.num(m,0)+' min = '+FC.dur(n*m)]];
 if(Number.isFinite(dep)){const a=dep+tot,dd=Math.floor(a/1440);rows.push(['Arrival',FC.clock(a)+(dd?' (+'+dd+' day'+(dd>1?'s':'')+')':'')])}
 out.innerHTML=FC.big('Total trip time: '+FC.dur(tot))+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

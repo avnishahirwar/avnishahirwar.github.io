@@ -203,8 +203,7 @@ days=parseFloat($('gDays').value),r=parseFloat($('gRate').value)/100,type=$('gTy
   how.innerHTML='<strong>How was this calculation performed?</strong><ol>'+
     '<li>Inputs: S = '+S+', K = '+K+', σ = '+$('gVol').value+'%, days = '+days+', r = '+$('gRate').value+'%, type = '+type+'.</li>'+
     '<li>Time to expiry T = '+days+' ÷ 365 = '+fmt(T,6)+' years.</li>'+
-    '<li>d₁ 
-= [ln('+S+'/'+K+') + ('+fmt(r,4)+' + '+fmt(vol*vol/2,6)+') × '+fmt(T,4)+'] ÷ ('+fmt(vol,4)+' × √'+fmt(T,4)+') = '+fmt(d1,4)+'.</li>'+
+    '<li>d₁ = [ln('+S+'/'+K+') + ('+fmt(r,4)+' + '+fmt(vol*vol/2,6)+') × '+fmt(T,4)+'] ÷ ('+fmt(vol,4)+' × √'+fmt(T,4)+') = '+fmt(d1,4)+'.</li>'+
     '<li>d₂ = d₁ − σ√T = '+fmt(d2,4)+'.</li>'+
     '<li>N(d₁) = '+fmt(N(d1),4)+', N(d₂) = '+fmt(N(d2),4)+'.</li>'+
     '<li>Price = '+(isCall?'S·N(d₁) − K·e^(−rT)·N(d₂) = '+fmt(price,4):'K·e^(−rT)·N(−d₂) − S·N(−d₁) = '+fmt(price,4))+'.</li>'+

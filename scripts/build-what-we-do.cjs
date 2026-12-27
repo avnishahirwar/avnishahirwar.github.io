@@ -29,7 +29,12 @@ const latest = (add.length ? add : all).slice(-12).reverse();
 // Take the shared head/CSS from the existing About page so styling stays identical.
 const about = fs.readFileSync(path.join(ROOT, 'calculator/about.html'), 'utf8');
 const headEnd = about.indexOf('<section class="doc-hero"');
-const shell = about.slice(0, headEnd);
+// The shell must stop at </head>: slicing as far as the hero section also
+// captured <body> and the header, and appending that chrome again produced two
+// <body> blocks and a stray </head> (seen on what-we-do.html and
+// our-commitments.html).
+const headClose = about.indexOf('</head>') + '</head>'.length;
+const shell = about.slice(0, headClose);
 const tail = about.slice(about.indexOf('</article></main>') + '</article></main>'.length);
 const today = new Date().toISOString().slice(0, 10);
 
@@ -45,9 +50,10 @@ function page({ slug, title, desc, eyebrow, h1, lead, body }) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url,
     dateModified: today, isPartOf: { '@type': 'WebSite', name: 'Friendly Calculator', url: 'https://friendlycalculator.in/' } };
-  head = head.replace('</head>', '') + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n<style>.fc-wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0}.fc-wd-card{border:1px solid #d9e0e6;border-radius:12px;padding:14px 16px;background:#fff}.fc-wd-card b{display:block;color:#10243a}.fc-wd-card span{color:#596b7c;font-size:.92rem}.fc-wd-card a{text-decoration:none}.fc-wd-n{font-size:1.4rem;font-weight:700;color:#174d72}.fc-wd-list{columns:2;column-gap:28px}@media(max-width:600px){.fc-wd-list{columns:1}}</style>\n</head>\n';
+  head = head.replace(/<\/head>\s*$/, '') + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n<style>.fc-wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0}.fc-wd-card{border:1px solid #d9e0e6;border-radius:12px;padding:14px 16px;background:#fff}.fc-wd-card b{display:block;color:#10243a}.fc-wd-card span{color:#596b7c;font-size:.92rem}.fc-wd-card a{text-decoration:none}.fc-wd-n{font-size:1.4rem;font-weight:700;color:#174d72}.fc-wd-list{columns:2;column-gap:28px}@media(max-width:600px){.fc-wd-list{columns:1}}</style>\n</head>\n';
   head = head.replace(/<\/head>\s*<\/head>/, '</head>');
-  return head + '<body>' + about.slice(about.indexOf('<header class="site-top"'), headEnd) +
+  const chrome = about.slice(about.indexOf('<body'), headEnd); // <body> + header
+  return head + chrome +
     '<section class="doc-hero"><div class="site-wrap"><div class="doc-eyebrow">' + esc(eyebrow) + '</div><h1>' + esc(h1) + '</h1><p>' + esc(lead) + '</p></div></section>' +
     '<main class="site-wrap doc-main"><div class="doc-breadcrumb"><a href="/">Home</a> / ' + esc(h1) + '</div><article class="doc-content">' + body + '</article></main>' + tail.replace(/^\s*<\/body>/, '</body>');
 }
@@ -72,6 +78,13 @@ const whatBody =
   '<h2>For developers and AI assistants</h2><ul>' +
   '<li><a href="/calculator/api.html">Calculator API</a> and an MCP server listing on <a href="https://mcpfield.com/en/servers/avnishahirwar-friendly-calculator" rel="noopener">MCPField</a>.</li>' +
   '<li><a href="/llms.txt">llms.txt</a> describes the site for AI assistants.</li></ul>' +
+  '<h2>For businesses and partners</h2><p>Website owners can start with the <a href="/embed/">embed builder</a>, review the <a href="/calculator/api.html">API documentation</a>, or discuss a calculator, data or integration requirement through the <a href="/calculator/business.html">Business page</a>. Partnership enquiries are reviewed individually; this page does not promise approval, traffic, leads or revenue.</p>' +
+  '<p><a href="/calculator/business.html">Discuss a business use case</a> · <a href="/calculator/contact.html">Contact Friendly Calculator</a> · <a href="/calculator/pricing.html">Review planned services</a></p>' +
+  '<h2>How we improve in a crowded market</h2><ul>' +
+  '<li>Make formulas, examples, assumptions and sources easy to inspect instead of hiding the method behind a result.</li>' +
+  '<li>Keep tools lightweight, keyboard-friendly and usable without sign-up where the tool does not need an account.</li>' +
+  '<li>Use Search Console and quality tests to improve intent matching; never claim a guaranteed Google position or automatic sales.</li>' +
+  '</ul>' +
   '<h2>Browse everything</h2><p><a href="/calculator/site-directory.html">All calculator pages</a> · <a href="/calculator/why-friendly-calculator.html">Why Friendly Calculator</a> · <a href="/calculator/our-commitments.html">Our commitments</a> · <a href="/calculator/methodology.html">Methodology</a> · <a href="/calculator/contact.html">Suggest a calculator</a></p>';
 
 // ---- Why Friendly Calculator (statements about us only) ----
@@ -97,5 +110,8 @@ const out = [
     desc: 'What Friendly Calculator commits to: free tools, visible formulas, private browser calculation, India-first coverage and honest estimates.',
     eyebrow: 'OUR COMMITMENTS', h1: 'Our commitments', lead: 'What we commit to, in plain words.', body: whyBody }
 ];
-for (const p of out) fs.writeFileSync(path.join(ROOT, 'calculator', p.slug), page(p));
+for (const p of out) {
+  const html = page(p).replace(/[ \t]+$/gm, '');
+  fs.writeFileSync(path.join(ROOT, 'calculator', p.slug), html);
+}
 console.log('what-we-do: ' + total + ' tools, ' + cats.length + ' categories');

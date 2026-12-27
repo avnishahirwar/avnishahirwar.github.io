@@ -1,0 +1,99 @@
+{
+  "direction": "ltr",
+  "ui": {
+    "home": "Startseite",
+    "allCalculators": "Alle Rechner",
+    "useTool": "Rechner verwenden",
+    "howTitle": "So funktioniert es",
+    "formulaTitle": "Formel",
+    "exampleTitle": "Rechenbeispiel",
+    "faqTitle": "Häufige Fragen",
+    "related": "Verwandte Rechner",
+    "englishVersion": "Englische Version öffnen",
+    "footerNav": "Fußzeilen-Navigation",
+    "about": "Über uns",
+    "privacy": "Datenschutz",
+    "contact": "Kontakt"
+  },
+  "calculatorTitles": {
+    "bmi-calculator": "BMI-Rechner",
+    "percentage-calculator": "Prozentrechner",
+    "age-calculator": "Altersrechner"
+  },
+  "calculators": {
+    "bmi-calculator": {
+      "title": "BMI-Rechner (Body-Mass-Index) | Friendly Calculator",
+      "description": "Berechnen Sie den Body-Mass-Index (BMI) aus Gewicht und Körpergröße. Der BMI ist ein Screening-Wert und keine medizinische Diagnose.",
+      "h1": "BMI-Rechner",
+      "kicker": "Gesundheitsrechner",
+      "lede": "Berechnen Sie Ihren Body-Mass-Index aus Gewicht in Kilogramm und Körpergröße in Zentimetern. Das Ergebnis ist ein Screening-Wert und ersetzt keine ärztliche Beurteilung.",
+      "labels": {
+        "weight": "Gewicht (kg)",
+        "height": "Körpergröße (cm)"
+      },
+      "button": "BMI berechnen",
+      "how": "Geben Sie das Gewicht in Kilogramm und die Körpergröße in Zentimetern ein. Nach einem Klick auf die Schaltfläche erscheint der BMI mit zwei Nachkommastellen. Wir rechnen Einheiten nicht um: Bei Pfund oder Fuß rechnen Sie bitte vorher um.",
+      "formula": "Zuerst wird die Körpergröße von Zentimetern in Meter umgerechnet, indem sie durch 100 geteilt wird. Dann wird diese Größe quadriert und das Gewicht durch diesen Wert geteilt: <code>BMI = Gewicht (kg) / Größe (m)²</code>. Das Ergebnis wird in kg/m² angegeben.",
+      "example": "Bei 65 kg und 170 cm: Die Größe in Metern ist 1,70. Im Quadrat ergibt das 2,89. 65 geteilt durch 2,89 ergibt einen BMI von 22,49 kg/m².",
+      "faq": [
+        ["Reicht der BMI, um zu wissen, ob ich gesund bin?", "Nein, nicht allein. Der BMI setzt Gewicht und Größe ins Verhältnis, unterscheidet aber nicht zwischen Fett und Muskeln und berücksichtigt weder Alter noch Geschlecht, Schwangerschaft oder Statur. Jede gesundheitliche Einordnung gehört in ärztliche Hände."],
+        ["Kann ich die Größe in Fuß oder das Gewicht in Pfund eingeben?", "Diese Seite nimmt Zentimeter und Kilogramm. Wenn Sie in Fuß und Zoll messen, rechnen Sie zuerst in Zentimeter um; bei Pfund rechnen Sie in Kilogramm um und notieren den umgerechneten Wert neben dem Ergebnis."],
+        ["Warum steht manchmal 22,5 statt 22,49?", "Das liegt an der Rundung der Nachkommastellen. Der ungerundete Wert ist ungefähr 22,4913 (bei 65 kg und 170 cm); mit zwei Nachkommastellen sind es 22,49, mit einer 22,5. Formel und Eingabewerte sind gleich."]
+      ],
+      "resultLabel": "Ihr BMI",
+      "note": "Der BMI ist ein Screening-Wert und keine Diagnose. Er berücksichtigt weder Alter noch Geschlecht, Schwangerschaft oder Körperzusammensetzung.",
+      "errNumber": "Geben Sie ein gültiges Gewicht und eine gültige Größe größer als null ein.",
+      "review": "Prüfen Sie Einheiten, Eingaben und Rundung, bevor Sie das Ergebnis verwenden. Diese Seite bietet keine medizinische Beratung."
+    },
+    "percentage-calculator": {
+      "title": "Prozentrechner | Friendly Calculator",
+      "description": "Berechnen Sie den Prozentanteil eines Werts sowie den um diesen Prozentsatz erhöhten und verringerten Wert – mit nachvollziehbarem Rechenweg.",
+      "h1": "Prozentrechner",
+      "kicker": "Mathe-Rechner",
+      "lede": "Ermitteln Sie den Prozentanteil eines Werts und sehen Sie zusätzlich denselben Wert um diesen Prozentsatz erhöht und verringert – mit sichtbaren Zahlen.",
+      "labels": {
+        "a": "Prozentsatz (%)",
+        "b": "Grundwert"
+      },
+      "button": "Berechnen",
+      "how": "Geben Sie den Prozentsatz in das erste Feld und den Grundwert in das zweite. Die Seite zeigt drei Ergebnisse: den Anteil zum Prozentsatz, den erhöhten Wert und den verringerten Wert.",
+      "formula": "Der Anteil ergibt sich, indem der Grundwert mit dem Prozentsatz multipliziert und durch 100 geteilt wird: <code>Anteil = Grundwert × Prozentsatz / 100</code>. Der erhöhte Wert ist <code>Grundwert × (1 + Prozentsatz/100)</code>, der verringerte Wert <code>Grundwert × (1 − Prozentsatz/100)</code>.",
+      "example": "Bei 15 % und einem Grundwert von 800: Der Anteil ist 800 × 15 / 100 = 120. Der erhöhte Wert ist 800 × 1,15 = 920, der verringerte Wert 800 × 0,85 = 680.",
+      "faq": [
+        ["Was ist der Unterschied zwischen Prozent und Prozentpunkt?", "Ein Prozentwert beschreibt einen Anteil von 100. Ein Prozentpunkt misst den Abstand zweier Prozentwerte: Von 10 % auf 12 % sind es 2 Prozentpunkte, obwohl das eine Steigerung um 20 % gegenüber dem Ausgangswert ist."],
+        ["Warum führen Erhöhen und Verringern nicht zum Ausgangswert zurück?", "Weil beide Rechnungen von unterschiedlichen Grundwerten ausgehen. 15 % erhöhen und danach 15 % verringern bringt nicht zurück: Aus 800 werden 920, danach 782, weil sich die zweite Rechnung auf 920 bezieht."],
+        ["Sind Nachkommastellen erlaubt?", "Ja. Beide Felder nehmen Dezimalzahlen an, zum Beispiel 7,5 % auf 1.250,50. Das Ergebnis wird nur zur Anzeige auf zwei Nachkommastellen gerundet."]
+      ],
+      "resultOne": "Prozentanteil des Werts",
+      "resultTwo": "Erhöhter Wert",
+      "resultThree": "Verringerter Wert",
+      "note": "Die Ergebnisse werden nur zur Anzeige auf zwei Nachkommastellen gerundet; gerechnet wird mit den vollständigen Werten.",
+      "errNumber": "Geben Sie einen gültigen Prozentsatz und einen gültigen Grundwert ein.",
+      "review": "Prüfen Sie Prozentsatz, Grundwert und Rundung, bevor Sie das Ergebnis verwenden."
+    },
+    "age-calculator": {
+      "title": "Altersrechner: exaktes Alter in Jahren, Monaten und Tagen | Friendly Calculator",
+      "description": "Berechnen Sie das exakte Alter in Jahren, Monaten und Tagen aus dem Geburtsdatum und einem Stichtag.",
+      "h1": "Altersrechner",
+      "kicker": "Datumsrechner",
+      "lede": "Ermitteln Sie das vollendete Alter in Jahren, Monaten und Tagen, indem Sie das Geburtsdatum mit dem gewählten Stichtag vergleichen.",
+      "labels": {
+        "dob": "Geburtsdatum",
+        "asof": "Alter berechnen zum (optional)"
+      },
+      "button": "Alter berechnen",
+      "how": "Geben Sie das Geburtsdatum ein. Bleibt der Stichtag leer, verwendet die Seite das heutige Datum Ihres Geräts. Das Ergebnis zeigt vollendete Jahre, Monate und Tage.",
+      "formula": "Jahr, Monat und Tag werden getrennt voneinander subtrahiert. Wird der Tag negativ, nimmt man den letzten Tag des Vormonats und zieht einen Monat ab; wird der Monat negativ, wird ein Jahr addiert. So entsteht das Alter in vollendeten Jahren, Monaten und Tagen.",
+      "example": "Für eine Person geboren am 15. Juni 1995 beträgt das Alter am 16. Dezember 2026 genau 31 Jahre, 6 Monate und 1 Tag.",
+      "faq": [
+        ["Warum ist das Ergebnis nicht einfach die Differenz der Jahre?", "Weil das vollendete Alter von Tag und Monat abhängt. Zwischen zwei Daten kann ein Kalenderjahr liegen, ohne dass das letzte Jahr vollendet ist; eine reine Jahresdifferenz zählt deshalb oft ein Jahr zu viel."],
+        ["Wie werden Schaltjahre behandelt?", "Sie werden berücksichtigt, wenn beim negativen Tag die Tage des Vormonats bestimmt werden. Je nach Datum kann das Ergebnis dadurch um einen Tag abweichen."],
+        ["Woher kommt das heutige Datum?", "Aus den Systemeinstellungen Ihres Browsers, wenn Sie keinen Stichtag eingeben. Ist die Uhr Ihres Geräts falsch gestellt, ändert sich auch das Ergebnis."]
+      ],
+      "resultLabel": "Alter (Jahre / Monate / Tage)",
+      "note": "Ohne eigenen Stichtag verwendet die Berechnung das Datum Ihres Geräts.",
+      "errDate": "Geben Sie ein gültiges Geburtsdatum ein, das vor dem Stichtag liegt.",
+      "review": "Prüfen Sie Datum und Zeitzone Ihres Geräts, bevor Sie das Ergebnis verwenden."
+    }
+  }
+}

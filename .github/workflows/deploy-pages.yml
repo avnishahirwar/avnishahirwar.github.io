@@ -14,7 +14,9 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  # A full locale build can outlive a later push. Cancel stale builds so the
+  # latest committed SEO/content state is not left waiting behind old output.
+  cancel-in-progress: true
 
 env:
   # These locale folders hold English duplicate pages that are already noindex.
@@ -40,8 +42,10 @@ jobs:
           for P in $INTERNAL_PATHS; do rm -rf "_site/$P"; done
           for L in $EXCLUDE_LOCALES; do rm -rf "_site/$L/calculators"; done
           touch _site/.nojekyll
-          # Owner decision: show all public pages to Google (keep noindex,nofollow on private pages).
-          find _site -name '*.html' -print0 | xargs -0 -r sed -i -E 's/<meta name="robots" content="noindex,follow([^"]*)"[^>]*>/<meta name="robots" content="index,follow\1">/'
+          # Preserve each page's source robots policy. Noindex is intentional for
+          # untranslated locale copies, thin/redirect aliases, utility endpoints,
+          # and private pages; changing it at deploy time reopens those URLs to
+          # search engines and can also re-enable ineligible ad surfaces.
           [ -f _site/CNAME ] || echo "friendlycalculator.in" > _site/CNAME
           SIZE=$(du -sm _site | cut -f1)
           FILES=$(find _site -type f | wc -l)
@@ -52,11 +56,23 @@ jobs:
             exit 1
           fi
 
+      - name: Inject universal contrast stylesheet
+        run: python3 scripts/inject-contrast-stylesheet.py _site
+
       - name: Test deploy-time link repair
         run: python3 -m unittest discover -s tests -p 'test_deploy_fix_dead_links.py'
 
       - name: Test staged public quality fixes
         run: python3 tests/deploy-public-quality-fixes.test.py
+
+      - name: Test content hreflang cluster builder
+        run: python3 -m unittest discover -s tests -p 'test_content_hreflang.py'
+
+      # Full locale pages are published before the link repair step so the repair
+      # keeps in-language links to them. Everything that stays unpublished is then
+      # pointed at the English equivalent, so a visitor never takes a redirect hop.
+      - name: Publish full locale calculator pages
+        run: python3 scripts/build-locale-calculator-pages.py _site --phase full
 
       - name: Repair links to pages that are not published
         run: python3 scripts/deploy-fix-dead-links.py _site
@@ -64,8 +80,53 @@ jobs:
       - name: Apply staged public SEO and policy fixes
         run: python3 scripts/deploy-public-quality-fixes.py _site
 
+      # Add restrained route-specific keyword metadata only to indexable pages;
+      # noindex and refresh-redirect pages are intentionally excluded.
+      - name: Add route-specific SEO keyword metadata
+        run: python3 scripts/inject-seo-keywords.py _site
+
+      # Makes the remaining locale calculator URLs resolve instead of returning
+      # 404: a small noindex redirect page forwards to the English calculator,
+      # which is the same content. The split between full pages and redirects
+      # lives in config/locale-launch-calculators.json and is what keeps the
+      # published artifact inside the GitHub Pages 1 GB limit.
+      - name: Publish locale calculator redirect pages
+        run: python3 scripts/build-locale-calculator-pages.py _site --phase stubs
+
+      # Build the full hreflang graph across every language edition that is
+      # actually published and indexable, and normalise <html lang>/dir. Runs on
+      # the staged copy so an alternate can never point at a noindex stub or at
+      # a page that the deploy did not ship.
+      - name: Build reciprocal hreflang clusters for language editions
+        run: python3 scripts/deploy-hreflang-clusters.py _site
+
+      # Homepage alternates use the same evidence-based rule as calculator
+      # alternates: only shipped, indexable, self-canonical editions are named.
+      # This also removes stale alternates from noindex locale homepages.
+      - name: Build reciprocal hreflang cluster for locale homepages
+        run: python3 scripts/deploy-locale-home-hreflang.py _site
+
+      # Content pages (blog, news, guides, hubs, static pages) get the same
+      # evidence-based cluster: one hreflang value per URL, taken from the
+      # page's own <html lang>, with x-default pointing at the English source.
+      # Localized pages without a published English source lose stale claims.
+      - name: Build reciprocal hreflang clusters for localized content pages
+        run: python3 scripts/deploy-content-hreflang.py _site
+
+      # Runs on the staged copy, after every page rewrite, so a regeneration that
+      # drops the marker cannot silently switch ads off, and a page that should
+      # not carry ads cannot keep them. Publisher script loading stays inside
+      # assets/adsense-domain-gate.js, which waits for the consent platform.
+      - name: Enforce consent-gated ad eligibility on the staged site
+        run: |
+          node scripts/adsense-ad-eligibility-pass.cjs _site
+          node scripts/adsense-enable-eligible.cjs _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
+      - name: Prune noindex URLs from sitemap
+        run: python3 .github/scripts/prune-sitemap-noindex.py _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

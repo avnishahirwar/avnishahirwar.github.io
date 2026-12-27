@@ -5,8 +5,11 @@
  */
 (function () {
   "use strict";
-  if (window.__fcCmpLoaded) return;
-  window.__fcCmpLoaded = true;
+  if (window.__fcCmpStarted) return;
+  window.__fcCmpStarted = true;
+  // This remains false until the published Funding Choices script has loaded.
+  // Ad code must not treat loader initialization as proof that the CMP is ready.
+  window.__fcCmpLoaded = false;
 
   window.dataLayer = window.dataLayer || [];
   var gtag = function () { window.dataLayer.push(arguments); };
@@ -21,6 +24,10 @@
     tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
   } catch (e) { tz = ""; }
   var eeaLike = tz.indexOf("Europe/") === 0 || tz === "Atlantic/Canary" || tz === "Atlantic/Reykjavik";
+  // EEA-like browsers must never bypass the published consent message. In
+  // other regions the ad gate may use a conservative non-personalised
+  // fallback if the CMP endpoint is temporarily unavailable.
+  window.__fcCmpEeaLike = eeaLike;
   var denied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", personalization_storage: "denied" };
   var grantedAnalytics = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted", personalization_storage: "granted" };
   gtag("consent", "default", Object.assign({}, eeaLike ? denied : grantedAnalytics, {
@@ -29,24 +36,20 @@
     wait_for_update: 500
   }));
 
-  // Provide the CMP presence frame Google's tag looks for.
-  var signal = function () {
-    if (!document.body && !document.documentElement) { setTimeout(signal, 0); return; }
-    if (document.getElementById("googlefcPresent")) return;
-    var frame = document.createElement("iframe");
-    frame.id = "googlefcPresent";
-    frame.name = "googlefcPresent";
-    frame.title = "Google Consent Management";
-    frame.setAttribute("aria-hidden", "true");
-    frame.style.cssText = "position:fixed;left:-1000px;top:-1000px;width:0;height:0;border:none;display:none;z-index:-2147483648;";
-    (document.body || document.documentElement).appendChild(frame);
-  };
-  signal();
 
   if (!document.querySelector('script[src*="fundingchoicesmessages.google.com"]')) {
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://fundingchoicesmessages.google.com/i/pub-7201974268016404?ers=1";
+    script.onload = function () {
+      window.__fcCmpLoaded = true;
+      window.dispatchEvent(new Event("fc:cmp-ready"));
+    };
+    script.onerror = function () {
+      window.__fcCmpLoaded = false;
+      window.__fcCmpFailed = true;
+      window.dispatchEvent(new Event("fc:cmp-error"));
+    };
     document.head.appendChild(script);
   }
 

@@ -88,4 +88,4 @@ function bra(ub,bu){const band=Math.round(ub)%2?Math.round(ub)+1:Math.round(ub),
 function run(){let ub=FC.v('ub'),bu=FC.v('bu');if(!FC.ok(ub,bu)||ub<=0||bu<=0){out.textContent='Enter both measurements.';return}if($('un').value==='cm'){ub/=2.54;bu/=2.54}
 const r=bra(ub,bu);if(!r){out.textContent='The difference between bust and band is outside the AA–J range; check the measurements.';return}
 out.innerHTML=FC.big('US '+r.us+' · UK '+r.uk)+FC.table([['Band size',r.band],['Bust − band',r.d+' in'],['Sister sizes (US)',(r.band-2)+US[Math.min(r.d+1,10)]+' and '+(r.band+2)+US[Math.max(r.d-1,0)]]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

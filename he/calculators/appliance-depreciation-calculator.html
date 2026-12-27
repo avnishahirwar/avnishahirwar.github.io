@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const p=FC.v('p'),L=FC.v('life'),s=FC.v('sal')||0,a=FC.v('age');if(!FC.ok(p,L,a)||p<=0||L<=0||a<0||s>p){out.textContent='Enter a price, useful life and age; salvage cannot exceed the price.';return}
 const ann=(p-s)/L,sl=Math.max(s,p-ann*Math.min(a,L)),dd=Math.max(s,p*Math.pow(1-2/L,a));out.innerHTML=FC.big('Straight-line value: '+FC.fix(sl))+FC.table([['Depreciation per year (straight-line)',FC.fix(ann)],['Double-declining-balance value',FC.fix(dd)],['Value lost so far (straight-line)',FC.fix(p-sl)+' ('+FC.num((p-sl)/p*100,1)+'%)']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -247,46 +247,57 @@
   var solvable = {};
   eqs.forEach(function (e) { if (e.fn) solvable[e.lhs] = true; });
 
+  // Pages built with scripts/prerender-equation-forms.cjs already contain the fields, hint and buttons,
+  // so the calculator is visible with the first paint. Only build them for pages that were not prerendered.
+  var PRE = form.hasAttribute('data-prerendered') && document.getElementById('eq-sample') && document.getElementById('eq-reset');
+  if (!PRE) {
   form.setAttribute('role', 'group');
-  form.setAttribute('aria-label', T('Calculator inputs', 'कैलकुलेटर के इनपुट'));
-  cfg.variables.forEach(function (v, idx) {
-    var label = document.createElement('label');
-    var span = document.createElement('span');
-    span.textContent = humanize(v);
-    var input = document.createElement('input');
-    input.name = v;
-    input.id = 'eq-' + idx;
-    if (isDateVar(v)) {
-      input.type = 'date';
-    } else {
-      input.type = 'number';
-      input.step = 'any';
-      input.inputMode = 'decimal';
-      input.placeholder = isFlagVar(v) ? T('0 = no, 1 = yes', '0 = नहीं, 1 = हाँ') : (solvable[v] ? T('Leave blank to solve', 'हल करने के लिए ख़ाली छोड़ें') : T('Enter value', 'मान दर्ज करें'));
-    }
-    label.appendChild(span);
-    label.appendChild(input);
-    form.appendChild(label);
-  });
+    form.setAttribute('aria-label', T('Calculator inputs', 'कैलकुलेटर के इनपुट'));
+    cfg.variables.forEach(function (v, idx) {
+      var label = document.createElement('label');
+      var span = document.createElement('span');
+      span.textContent = humanize(v);
+      var input = document.createElement('input');
+      input.name = v;
+      input.id = 'eq-' + idx;
+      if (isDateVar(v)) {
+        input.type = 'date';
+      } else {
+        input.type = 'number';
+        input.step = 'any';
+        input.inputMode = 'decimal';
+        input.placeholder = isFlagVar(v) ? T('0 = no, 1 = yes', '0 = नहीं, 1 = हाँ') : (solvable[v] ? T('Leave blank to solve', 'हल करने के लिए ख़ाली छोड़ें') : T('Enter value', 'मान दर्ज करें'));
+      }
+      label.appendChild(span);
+      label.appendChild(input);
+      form.appendChild(label);
+    });
+  
+    var hint = document.createElement('p');
+    hint.className = 'muted';
+    hint.textContent = T('Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.', 'जो मान आपको पता हैं उन्हें भरें और जिसे निकालना है उसे ख़ाली छोड़ें। कैलकुलेटर हर उस ख़ाली खाने को हल करता है जिसे वह हल कर सकता है; ख़ाली खानों को कभी शून्य नहीं माना जाता।');
+    form.parentNode.insertBefore(hint, form);
+  }
 
-  var hint = document.createElement('p');
-  hint.className = 'muted';
-  hint.textContent = T('Fill in the values you know and leave the one you want to find blank. The calculator solves every blank field it can; empty fields are never treated as zero.', 'जो मान आपको पता हैं उन्हें भरें और जिसे निकालना है उसे ख़ाली छोड़ें। कैलकुलेटर हर उस ख़ाली खाने को हल करता है जिसे वह हल कर सकता है; ख़ाली खानों को कभी शून्य नहीं माना जाता।');
-  form.parentNode.insertBefore(hint, form);
-
+  var sampleBtn, resetBtn;
+  if (PRE) {
+    sampleBtn = document.getElementById('eq-sample');
+    resetBtn = document.getElementById('eq-reset');
+  } else {
   var actions = go.parentNode;
-  var sampleBtn = document.createElement('button');
-  sampleBtn.type = 'button';
-  sampleBtn.id = 'eq-sample';
-  sampleBtn.textContent = T('Fill sample values', 'नमूना मान भरें');
-  sampleBtn.style.marginLeft = '8px';
-  var resetBtn = document.createElement('button');
-  resetBtn.type = 'button';
-  resetBtn.id = 'eq-reset';
-  resetBtn.textContent = T('Clear', 'साफ़ करें');
-  resetBtn.style.marginLeft = '8px';
-  actions.insertBefore(sampleBtn, go.nextSibling);
-  actions.insertBefore(resetBtn, sampleBtn.nextSibling);
+    sampleBtn = document.createElement('button');
+    sampleBtn.type = 'button';
+    sampleBtn.id = 'eq-sample';
+    sampleBtn.textContent = T('Fill sample values', 'नमूना मान भरें');
+    sampleBtn.style.marginLeft = '8px';
+    resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.id = 'eq-reset';
+    resetBtn.textContent = T('Clear', 'साफ़ करें');
+    resetBtn.style.marginLeft = '8px';
+    actions.insertBefore(sampleBtn, go.nextSibling);
+    actions.insertBefore(resetBtn, sampleBtn.nextSibling);
+  }
 
   function inputs() { return [].slice.call(form.querySelectorAll('input[name]')); }
 

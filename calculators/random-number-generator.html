@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Random Number Generator | Friendly Calculator</title>
 <meta name="description" content="Generate random whole numbers within a chosen range for classroom exercises, sampling and software testing.">
-<meta name="robots" content="noindex,follow" data-quality-pass="thin">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://friendlycalculator.in/calculators/random-number-generator.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Random Number Generator | Friendly Calculator"><meta property="og:description" content="Generate random whole numbers within a chosen range for classroom exercises, sampling and software testing."><meta property="og:url" content="https://friendlycalculator.in/calculators/random-number-generator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><meta name="twitter:card" content="summary_large_image">
@@ -26,6 +26,30 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Are numbers generated on a server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The values are generated locally in your browser and are not submitted to Friendly Calculator."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I generate decimal values?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This version generates whole numbers only."
+   }
+  }
+ ]
+}
+</script>
 </head><body><main>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All Calculators</a> / Random Number Generator</nav>
 <header><p class="muted">FRIENDLY CALCULATOR · FREE ONLINE TOOL</p><h1>Random Number Generator</h1><p class="muted">Generate random whole numbers within a chosen range for classroom exercises, sampling and software testing.</p></header>
@@ -37,7 +61,7 @@
 <section class="panel"><h2>Formula and methodology</h2><p>The generator uses the browser’s cryptographically strong random-number source and rejection sampling to avoid modulo bias when mapping random 32-bit values into the selected integer range. Do not use this page as a substitute for a dedicated security key-management system.</p></section>
 <section class="panel"><h2>How to use this calculator</h2><ol><li>Enter the values requested in the form.</li><li>Check the units and assumptions before calculating.</li><li>Review the result and use it as an estimate, not a substitute for professional advice.</li></ol><p class="muted">Calculations run locally in your browser. Do not enter passwords, account numbers or other sensitive information.</p></section>
 <section class="panel faq"><h2>Frequently asked questions</h2><details><summary>Are numbers generated on a server?</summary><p>No. The values are generated locally in your browser and are not submitted to Friendly Calculator.</p></details><details><summary>Can I generate decimal values?</summary><p>This version generates whole numbers only.</p></details></section>
-<section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="fc-formula-source-title"><h2 id="fc-formula-source-title">Sources and verification</h2><p><strong>Formula or method used:</strong> The generator uses the browser’s cryptographically strong random-number source and rejection sampling to avoid modulo bias when mapping random 32-bit values into the selected integer range. Do not use this page as a substitute for a dedicated security key-management system.</p><p><strong>Source and verification:</strong> The calculation is implemented locally from the page-specific method and assumptions. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> for our implementation and rounding policy. This page does not imply a live rate, official eligibility decision, or professional advice; for rule-, tax-, health-, legal-, or finance-related results, use the official source links already shown on this page and confirm the current notice or provider terms.</p><p class="fc-source-page"><strong>Calculator:</strong> Random Number Generator. <strong>Review:</strong> Recheck inputs, units, dates and rounding before using the result.</p></section></main><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script>
+<section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="fc-formula-source-title"><h2 id="fc-formula-source-title">Sources and verification</h2><p><strong>Formula or method used:</strong> The generator uses the browser’s cryptographically strong random-number source and rejection sampling to avoid modulo bias when mapping random 32-bit values into the selected integer range. Do not use this page as a substitute for a dedicated security key-management system.</p><p><strong>Source and verification:</strong> The calculation is implemented locally from the page-specific method and assumptions. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> for our implementation and rounding policy. This page does not imply a live rate, official eligibility decision, or professional advice; for rule-, tax-, health-, legal-, or finance-related results, use the official source links already shown on this page and confirm the current notice or provider terms.</p><p class="fc-source-page"><strong>Calculator:</strong> Random Number Generator. <strong>Review:</strong> Recheck inputs, units, dates and rounding before using the result.</p></section></main><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script>
 <script>
 (()=>{'use strict';const form=document.getElementById('calc-form'),out=document.getElementById('result');const fmt=(n,d=2)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d});const err=m=>{out.innerHTML='<span class="error"></span>';out.querySelector('.error').textContent=m;};
 form.addEventListener('submit',e=>{e.preventDefault();try{const min=Number(document.getElementById('min').value),max=Number(document.getElementById('max').value),count=Number(document.getElementById('count').value);if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||min>max||!Number.isInteger(count)||count<1||count>100||max-min>1000000000){err('Enter safe whole-number limits in ascending order, a range no wider than 1,000,000,000, and a count from 1 to 100.');return;}const span=max-min+1;function pick(){if(span===1)return min;const limit=Math.floor(4294967296/span)*span;const buf=new Uint32Array(1);let x;do{crypto.getRandomValues(buf);x=buf[0];}while(x>=limit);return min+(x%span);}const values=Array.from({length:count},pick);out.innerHTML='<strong>Generated '+count+' number'+(count===1?'':'s')+'</strong><p id="numbers"></p><p class="muted">Generated locally in this browser. Suitable for general sampling and testing, not for security-sensitive key generation.</p>';document.getElementById('numbers').textContent=values.join(', ');}catch(e){err('Please check the entered values and try again.');}if(typeof window.gtag==='function')window.gtag('event','calculator_used',{calculator_page:location.pathname,calculator_action:'calculate'});});

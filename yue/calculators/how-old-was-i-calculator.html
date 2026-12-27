@@ -113,4 +113,4 @@ table(rows){return'<table class="rt"><tbody>'+rows.map(r=>'<tr><th scope="row">'
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const a=$('dob').value,b=$('ev').value;if(!FC.ok(a)||!FC.ok(b)){out.textContent='Enter two valid dates.';return}if(FC.dnum(b)<FC.dnum(a)){out.textContent='The event date is before the date of birth.';return}
 const r=FC.ymd(a,b);out.innerHTML=FC.big('You were '+FC.ymdText(r)+' old')+FC.table([['On',FC.fmt(b)],['Total months',FC.num(r.months,0)],['Total weeks',FC.wd(r.total)],['Total days',FC.num(r.total,0)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

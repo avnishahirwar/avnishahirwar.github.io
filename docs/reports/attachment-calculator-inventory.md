@@ -1,5 +1,10 @@
 # Attachment calculator inventory
 
+- Current verified batch: church planning batch 03 (20 pages) covers edition-aware reading schedules and user-entered church/community planning assumptions.
+
+- Current verified batch: Christian reference batch 02 (20 pages) includes calendar offsets, transparent giving and declared lectionary conventions.
+- Additional batch page: [/calculators/advent-season-length-calculator.html](/calculators/advent-season-length-calculator.html), a distinct season-length planning intent related to the existing Advent date page.
+
 - Requested calculator names: **1000**
 - Source attachment: `pasted_content.txt`
 - Current search-index entries checked: **4,124**
@@ -338,28 +343,28 @@ The attachment mixes simple arithmetic planners with astronomy, astrology, relig
 
 | # | Requested calculator | Indexed canonical URL |
 |---:|---|---|
-| 301 | Gross vs Net Income Tithe Calculator | To be implemented after formula/source verification |
-| 302 | Firstfruits Offering Calculator | To be implemented after formula/source verification |
-| 303 | Grace Giving / Beyond-the-Tithe Percentage Calculator | To be implemented after formula/source verification |
+| 301 | Gross vs Net Income Tithe Calculator | /calculators/gross-net-income-tithe-calculator.html |
+| 302 | Firstfruits Offering Calculator | /calculators/firstfruits-offering-calculator.html |
+| 303 | Grace Giving / Beyond-the-Tithe Percentage Calculator | /calculators/grace-giving-percentage-calculator.html |
 | 304 | Computus (Gregorian Easter Algorithm) Calculator | To be implemented after formula/source verification |
-| 305 | Orthodox Pascha (Julian Easter) Calculator | To be implemented after formula/source verification |
-| 306 | Mardi Gras / Shrove Tuesday Date Calculator | To be implemented after formula/source verification |
-| 307 | Maundy Thursday Date Calculator | To be implemented after formula/source verification |
-| 308 | Good Friday Date Calculator | To be implemented after formula/source verification |
-| 309 | Holy Saturday Date Calculator | To be implemented after formula/source verification |
-| 310 | Ascension Day (40 Days After Easter) Date Calculator | To be implemented after formula/source verification |
+| 305 | Orthodox Pascha (Julian Easter) Calculator | /calculators/orthodox-pascha-date-calculator.html |
+| 306 | Mardi Gras / Shrove Tuesday Date Calculator | /calculators/mardi-gras-date-calculator.html |
+| 307 | Maundy Thursday Date Calculator | /calculators/maundy-thursday-date-calculator.html |
+| 308 | Good Friday Date Calculator | /calculators/good-friday-date-calculator.html |
+| 309 | Holy Saturday Date Calculator | /calculators/holy-saturday-date-calculator.html |
+| 310 | Ascension Day (40 Days After Easter) Date Calculator | /calculators/ascension-day-date-calculator.html |
 | 311 | Pentecost Sunday (50 Days After Easter) Date Calculator | To be implemented after formula/source verification |
-| 312 | Trinity Sunday Date Calculator | To be implemented after formula/source verification |
-| 313 | Corpus Christi Date Calculator | To be implemented after formula/source verification |
-| 314 | Christ the King Sunday Date Calculator | To be implemented after formula/source verification |
+| 312 | Trinity Sunday Date Calculator | /calculators/trinity-sunday-date-calculator.html |
+| 313 | Corpus Christi Date Calculator | /calculators/corpus-christi-date-calculator.html |
+| 314 | Christ the King Sunday Date Calculator | /calculators/christ-the-king-sunday-calculator.html |
 | 315 | First Sunday of Advent Calculator | To be implemented after formula/source verification |
-| 316 | Gaudete Sunday & Laetare Sunday Calculator | To be implemented after formula/source verification |
-| 317 | Epiphany (Three Kings Day) Calculator | To be implemented after formula/source verification |
-| 318 | Baptism of the Lord Sunday Calculator | To be implemented after formula/source verification |
-| 319 | Transfiguration Sunday Calculator | To be implemented after formula/source verification |
-| 320 | All Saints' Day & All Souls' Day Calculator | To be implemented after formula/source verification |
-| 321 | Liturgical Year Cycle (Year A, B, C - Sunday Lectionary) Calculator | To be implemented after formula/source verification |
-| 322 | Weekday Lectionary Cycle (Year I & Year II) Calculator | To be implemented after formula/source verification |
+| 316 | Gaudete Sunday & Laetare Sunday Calculator | /calculators/gaudete-laetare-sunday-calculator.html |
+| 317 | Epiphany (Three Kings Day) Calculator | /calculators/epiphany-date-calculator.html |
+| 318 | Baptism of the Lord Sunday Calculator | /calculators/baptism-of-the-lord-date-calculator.html |
+| 319 | Transfiguration Sunday Calculator | /calculators/transfiguration-sunday-calculator.html |
+| 320 | All Saints' Day & All Souls' Day Calculator | /calculators/all-saints-all-souls-date-calculator.html |
+| 321 | Liturgical Year Cycle (Year A, B, C - Sunday Lectionary) Calculator | /calculators/liturgical-cycle-calculator.html |
+| 322 | Weekday Lectionary Cycle (Year I & Year II) Calculator | /calculators/weekday-lectionary-cycle-calculator.html |
 | 323 | Liturgical Vestment Color Calculator (Green, Purple, White, Red, Rose) | To be implemented after formula/source verification |
 | 324 | Catholic Holy Days of Obligation Calculator | To be implemented after formula/source verification |
 | 325 | Catholic Fasting & Abstinence Days Calculator | To be implemented after formula/source verification |
@@ -404,30 +409,30 @@ The attachment mixes simple arithmetic planners with astronomy, astrology, relig
 | 364 | Biblical Gerah, Bekah, Shekel, Mina & Talent Weight Converter | To be implemented after formula/source verification |
 | 365 | Roman Denarius, Assarion, Quadrans & Lepton (Widow's Mite) Value Converter | To be implemented after formula/source verification |
 | 366 | Greek Drachma, Didrachma & Stater Value Converter | To be implemented after formula/source verification |
-| 367 | Bible Word & Verse Count Calculator (KJV, NIV, ESV, NRSV) | To be implemented after formula/source verification |
-| 368 | Chronological Bible Reading Plan Generator | To be implemented after formula/source verification |
-| 369 | M'Cheyne Bible Reading Plan Calculator | To be implemented after formula/source verification |
-| 370 | Bible in 90 Days Pages-Per-Day Calculator | To be implemented after formula/source verification |
-| 371 | New Testament in 30 Days Chapter Calculator | To be implemented after formula/source verification |
-| 372 | Psalms & Proverbs Daily Reading Calculator | To be implemented after formula/source verification |
-| 373 | Sermon Length & Word Count (WPM) Calculator | To be implemented after formula/source verification |
-| 374 | Worship Service Setlist & Timing Calculator | To be implemented after formula/source verification |
-| 375 | Church Sound System & Sanctuary Seating Capacity Calculator | To be implemented after formula/source verification |
-| 376 | Church Parking Lot Space Requirement Calculator | To be implemented after formula/source verification |
-| 377 | Sunday School Teacher-to-Child Ratio Calculator | To be implemented after formula/source verification |
-| 378 | VBS (Vacation Bible School) Supply & Budget Calculator | To be implemented after formula/source verification |
-| 379 | Church Planting Launch Budget Calculator | To be implemented after formula/source verification |
+| 367 | Bible Word & Verse Count Calculator (KJV, NIV, ESV, NRSV) | /calculators/bible-word-verse-count-calculator.html |
+| 368 | Chronological Bible Reading Plan Generator | /calculators/chronological-bible-reading-plan-calculator.html |
+| 369 | M'Cheyne Bible Reading Plan Calculator | /calculators/mcheyne-bible-reading-plan-calculator.html |
+| 370 | Bible in 90 Days Pages-Per-Day Calculator | /calculators/bible-in-90-days-calculator.html |
+| 371 | New Testament in 30 Days Chapter Calculator | /calculators/new-testament-30-days-chapter-calculator.html |
+| 372 | Psalms & Proverbs Daily Reading Calculator | /calculators/psalms-proverbs-daily-reading-calculator.html |
+| 373 | Sermon Length & Word Count (WPM) Calculator | /calculators/sermon-length-word-count-calculator.html |
+| 374 | Worship Service Setlist & Timing Calculator | /calculators/worship-service-setlist-timing-calculator.html |
+| 375 | Church Sound System & Sanctuary Seating Capacity Calculator | /calculators/church-sound-seating-capacity-calculator.html |
+| 376 | Church Parking Lot Space Requirement Calculator | /calculators/church-parking-lot-space-requirement-calculator.html |
+| 377 | Sunday School Teacher-to-Child Ratio Calculator | /calculators/sunday-school-teacher-child-ratio-calculator.html |
+| 378 | VBS (Vacation Bible School) Supply & Budget Calculator | /calculators/vbs-supply-budget-calculator.html |
+| 379 | Church Planting Launch Budget Calculator | /calculators/church-planting-launch-budget-calculator.html |
 | 380 | Pastor Salary Package & Benefits Benchmarking Calculator | To be implemented after formula/source verification |
 | 381 | SECA (Self-Employment Contributions Act) Clergy Tax Offset Calculator | To be implemented after formula/source verification |
 | 382 | Accountable Reimbursement Plan Calculator for Ministers | To be implemented after formula/source verification |
-| 383 | Church Building Campaign / Capital Stewardship Pledge Calculator | To be implemented after formula/source verification |
-| 384 | Missionary Support Raising (Monthly Donors Needed) Calculator | To be implemented after formula/source verification |
+| 383 | Church Building Campaign / Capital Stewardship Pledge Calculator | /calculators/church-building-campaign-pledge-calculator.html |
+| 384 | Missionary Support Raising (Monthly Donors Needed) Calculator | /calculators/missionary-support-raising-calculator.html |
 | 385 | Short-Term Mission Trip Support Letter & Budget Calculator | To be implemented after formula/source verification |
-| 386 | Christian School Tuition & Scholarship Aid Calculator | To be implemented after formula/source verification |
-| 387 | Seminary Credit Hour & Tuition Cost Calculator | To be implemented after formula/source verification |
-| 388 | Youth Group Camp Registration & Bus Cost Calculator | To be implemented after formula/source verification |
-| 389 | Church Small Group Multiplication Rate Calculator | To be implemented after formula/source verification |
-| 390 | First-Time Visitor Retention Rate Calculator | To be implemented after formula/source verification |
+| 386 | Christian School Tuition & Scholarship Aid Calculator | /calculators/christian-school-tuition-scholarship-calculator.html |
+| 387 | Seminary Credit Hour & Tuition Cost Calculator | /calculators/seminary-credit-hour-tuition-cost-calculator.html |
+| 388 | Youth Group Camp Registration & Bus Cost Calculator | /calculators/youth-group-camp-registration-bus-cost-calculator.html |
+| 389 | Church Small Group Multiplication Rate Calculator | /calculators/church-small-group-multiplication-rate-calculator.html |
+| 390 | First-Time Visitor Retention Rate Calculator | /calculators/first-time-visitor-retention-rate-calculator.html |
 | 391 | Baptism & Membership Conversion Ratio Calculator | To be implemented after formula/source verification |
 | 392 | Online Church Live Stream Engagement Calculator | To be implemented after formula/source verification |
 | 393 | Benevolence Fund Allocation Calculator | To be implemented after formula/source verification |

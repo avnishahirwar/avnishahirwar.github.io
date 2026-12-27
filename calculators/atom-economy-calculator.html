@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
-<meta name="robots" content="noindex,follow,max-image-preview:large"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atom Economy Calculator | Friendly Calculator</title><meta name="description" content="Estimate atom economy from the molar mass of the desired product and the total molar mass of reactants.">
 <link rel="canonical" href="https://friendlycalculator.in/calculators/atom-economy-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Atom Economy Calculator | Friendly Calculator"><meta property="og:description" content="Estimate atom economy from the molar mass of the desired product and the total molar mass of reactants."><meta property="og:url" content="https://friendlycalculator.in/calculators/atom-economy-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
@@ -20,6 +20,30 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What formula does this calculator use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Atom economy (%) = (molar mass of desired product ÷ total molar mass of reactants) × 100."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The calculation runs in your browser; form values are not submitted to Friendly Calculator."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Biology &amp; Chemistry</p><h1>Atom Economy Calculator</h1><p>Estimate atom economy from the molar mass of the desired product and the total molar mass of reactants.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="product">Desired product molar mass (g/mol)<input id="product" name="product" type="number" step="any" value="60" required></label>
@@ -28,4 +52,4 @@
 <section class="content"><h2>Frequently asked questions</h2><details><summary>What formula does this calculator use?</summary><p>Atom economy (%) = (molar mass of desired product ÷ total molar mass of reactants) × 100.</p></details><details><summary>Are my inputs uploaded?</summary><p>The calculation runs in your browser; form values are not submitted to Friendly Calculator.</p></details></section>
 <footer class="content"><p><a href="/calculator/methodology.html">Methodology &amp; sources</a> · <a href="/calculator/disclaimer.html">Disclaimer</a> · <a href="/calculator/contact.html">Contact support</a></p><p class="muted">© 2026 Friendly Calculator</p></footer><section class="content" id="related-calculators"><h2>Related calculators</h2><p>More free tools from the Biology &amp; Chemistry Calculators collection:</p><ul><li><a href="/calculators/atom-calculator.html">Atom Calculator</a></li><li><a href="/calculators/atomic-mass-calculator.html">Atomic Mass Calculator</a></li><li><a href="/calculators/average-atomic-mass-calculator.html">Average Atomic Mass Calculator</a></li><li><a href="/calculators/avogadro-s-number-calculator.html">Avogadro&#x27;s Number Calculator</a></li><li><a href="/calculators/avogadros-number-calculator.html">Avogadro&#x27;s Number Calculator</a></li><li><a href="/calculators/beer-lambert-law-calculator.html">Beer-Lambert Law Calculator</a></li></ul><p><a href="/calculator/site-directory.html">Browse all calculators</a></p></section>
 <section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="fc-formula-source-title"><h2 id="fc-formula-source-title">Sources and verification</h2><p><strong>Formula or method used:</strong> Atom economy (%) = (molar mass of desired product ÷ total molar mass of reactants) × 100.</p><p><strong>Source and verification:</strong> The calculation is implemented locally from the page-specific method and assumptions. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> for our implementation and rounding policy. This page does not imply a live rate, official eligibility decision, or professional advice; for rule-, tax-, health-, legal-, or finance-related results, use the official source links already shown on this page and confirm the current notice or provider terms.</p><p class="fc-source-page"><strong>Calculator:</strong> Atom Economy Calculator. <strong>Review:</strong> Recheck inputs, units, dates and rounding before using the result.</p></section></main>
-<script>(()=>{const form=document.getElementById('calcForm'),out=document.getElementById('result');form.addEventListener('submit',e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(form).entries());const v={};for(const [k,x] of Object.entries(raw)){const el=form.elements.namedItem(k);v[k]=el.type==='number'?Number(x):String(x);}if(Object.entries(v).some(([k,x])=>form.elements.namedItem(k).type==='number'&&!Number.isFinite(x))){out.hidden=false;out.textContent='Please enter valid values.';return;}try{const rows=(()=>{const {product:p,reactants:r}=v;if(p<=0||r<=0||p>r)throw Error("Enter positive molar masses; desired product mass cannot exceed total reactant mass.");const e=p/r*100;return [["Atom economy",e.toFixed(3)+"%"],["Mass not in desired product",(100-e).toFixed(3)+"%"],["Desired product molar mass",p+" g/mol"]];})();const table=document.createElement('table');for(const [label,value] of rows){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=label;b.textContent=value;tr.append(a,b);table.append(tr);}out.replaceChildren(table);out.hidden=false;if(typeof window.gtag==='function')window.gtag('event','calculator_use',{calculator_name:"Atom Economy Calculator",calculator_page:location.pathname});}catch(err){out.textContent=err.message||'Please check your inputs.';out.hidden=false;}});})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+<script>(()=>{const form=document.getElementById('calcForm'),out=document.getElementById('result');form.addEventListener('submit',e=>{e.preventDefault();const raw=Object.fromEntries(new FormData(form).entries());const v={};for(const [k,x] of Object.entries(raw)){const el=form.elements.namedItem(k);v[k]=el.type==='number'?Number(x):String(x);}if(Object.entries(v).some(([k,x])=>form.elements.namedItem(k).type==='number'&&!Number.isFinite(x))){out.hidden=false;out.textContent='Please enter valid values.';return;}try{const rows=(()=>{const {product:p,reactants:r}=v;if(p<=0||r<=0||p>r)throw Error("Enter positive molar masses; desired product mass cannot exceed total reactant mass.");const e=p/r*100;return [["Atom economy",e.toFixed(3)+"%"],["Mass not in desired product",(100-e).toFixed(3)+"%"],["Desired product molar mass",p+" g/mol"]];})();const table=document.createElement('table');for(const [label,value] of rows){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=label;b.textContent=value;tr.append(a,b);table.append(tr);}out.replaceChildren(table);out.hidden=false;if(typeof window.gtag==='function')window.gtag('event','calculator_use',{calculator_name:"Atom Economy Calculator",calculator_page:location.pathname});}catch(err){out.textContent=err.message||'Please check your inputs.';out.hidden=false;}});})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -1,0 +1,99 @@
+{
+  "direction": "ltr",
+  "ui": {
+    "home": "Accueil",
+    "allCalculators": "Toutes les calculatrices",
+    "useTool": "Utiliser la calculatrice",
+    "howTitle": "Comment l'utiliser",
+    "formulaTitle": "Formule",
+    "exampleTitle": "Exemple détaillé",
+    "faqTitle": "Questions fréquentes",
+    "related": "Calculatrices associées",
+    "englishVersion": "Ouvrir la version anglaise",
+    "footerNav": "Navigation de pied de page",
+    "about": "À propos",
+    "privacy": "Confidentialité",
+    "contact": "Contact"
+  },
+  "calculatorTitles": {
+    "bmi-calculator": "Calculatrice d'IMC",
+    "percentage-calculator": "Calculatrice de pourcentage",
+    "age-calculator": "Calculatrice d'âge"
+  },
+  "calculators": {
+    "bmi-calculator": {
+      "title": "Calculatrice d'IMC (indice de masse corporelle) | Friendly Calculator",
+      "description": "Calculez l'indice de masse corporelle (IMC) à partir du poids et de la taille. L'IMC est un indicateur de dépistage, pas un diagnostic médical.",
+      "h1": "Calculatrice d'IMC",
+      "kicker": "Calculatrice santé",
+      "lede": "Calculez votre indice de masse corporelle avec le poids en kilogrammes et la taille en centimètres. Le résultat est un indicateur de dépistage et ne remplace pas un avis médical.",
+      "labels": {
+        "weight": "Poids (kg)",
+        "height": "Taille (cm)"
+      },
+      "button": "Calculer l'IMC",
+      "how": "Saisissez le poids en kilogrammes et la taille en centimètres. En cliquant sur le bouton, l'IMC s'affiche avec deux décimales. Nous ne convertissons pas les unités : si vous utilisez des livres ou des pieds, convertissez d'abord.",
+      "formula": "On convertit d'abord la taille de centimètres en mètres en divisant par 100. On élève cette taille au carré, puis on divise le poids par cette valeur : <code>IMC = poids (kg) / taille (m)²</code>. Le résultat s'exprime en kg/m².",
+      "example": "Avec 65 kg et 170 cm : la taille en mètres est 1,70. Au carré, cela donne 2,89. En divisant 65 par 2,89, on obtient un IMC de 22,49 kg/m².",
+      "faq": [
+        ["L'IMC suffit-il pour savoir si je suis en bonne santé ?", "Non, pas à lui seul. L'IMC compare le poids et la taille, mais ne distingue pas la graisse du muscle et ne tient compte ni de l'âge, ni du sexe, ni d'une grossesse, ni de la morphologie. Toute interprétation de santé doit être faite par un professionnel."],
+        ["Puis-je saisir la taille en pieds ou le poids en livres ?", "Cette page accepte les centimètres et les kilogrammes. Si vous mesurez en pieds et pouces, convertissez d'abord en centimètres ; si vous pesez en livres, convertissez en kilogrammes et notez la valeur convertie à côté du résultat."],
+        ["Pourquoi 22,49 s'affiche-t-il parfois 22,5 ?", "À cause de l'arrondi du nombre de décimales. La valeur non arrondie est approximative (22,4913 pour 65 kg et 170 cm) ; avec deux décimales elle vaut 22,49 et avec une seule 22,5. La formule et les données sont identiques."]
+      ],
+      "resultLabel": "Votre IMC",
+      "note": "L'IMC est un indicateur de dépistage, pas un diagnostic. Il ne tient compte ni de l'âge, ni du sexe, ni d'une grossesse, ni de la composition corporelle.",
+      "errNumber": "Saisissez un poids et une taille valides, supérieurs à zéro.",
+      "review": "Vérifiez les unités, les données et l'arrondi avant d'utiliser le résultat. Cette page ne fournit pas de conseil médical."
+    },
+    "percentage-calculator": {
+      "title": "Calculatrice de pourcentage | Friendly Calculator",
+      "description": "Calculez le pourcentage d'une valeur, ainsi que cette valeur augmentée et diminuée du même pourcentage, avec le détail du calcul.",
+      "h1": "Calculatrice de pourcentage",
+      "kicker": "Calculatrice de mathématiques",
+      "lede": "Obtenez le pourcentage d'une valeur et voyez aussi cette valeur augmentée et diminuée du même pourcentage, avec les nombres visibles.",
+      "labels": {
+        "a": "Pourcentage (%)",
+        "b": "Valeur de base"
+      },
+      "button": "Calculer",
+      "how": "Saisissez le pourcentage dans le premier champ et la valeur de base dans le second. La page affiche trois résultats : la part correspondant au pourcentage, la valeur augmentée et la valeur diminuée.",
+      "formula": "La part s'obtient en multipliant la valeur de base par le pourcentage, puis en divisant par 100 : <code>part = base × pourcentage / 100</code>. La valeur augmentée est <code>base × (1 + pourcentage/100)</code> et la valeur diminuée <code>base × (1 − pourcentage/100)</code>.",
+      "example": "Avec 15 % et une base de 800 : la part vaut 800 × 15 / 100 = 120. La valeur augmentée est 800 × 1,15 = 920 et la valeur diminuée 800 × 0,85 = 680.",
+      "faq": [
+        ["Quelle différence entre un pourcentage et un point de pourcentage ?", "Un pourcentage exprime une proportion sur 100. Un point de pourcentage mesure l'écart entre deux pourcentages : passer de 10 % à 12 % représente 2 points de pourcentage, même si c'est une hausse de 20 % par rapport à la valeur de départ."],
+        ["Pourquoi augmenter puis diminuer ne ramène-t-il pas au même montant ?", "Parce que les deux calculs ne partent pas de la même base. Augmenter de 15 % puis diminuer de 15 % ne revient pas au départ : 800 devient 920, puis 782, car le second calcul s'applique à 920."],
+        ["Puis-je utiliser des décimales ?", "Oui. Les deux champs acceptent des décimales, par exemple 7,5 % sur 1 250,50. Le résultat n'est arrondi à deux décimales que pour l'affichage."]
+      ],
+      "resultOne": "Pourcentage de la valeur",
+      "resultTwo": "Valeur augmentée",
+      "resultThree": "Valeur diminuée",
+      "note": "Les résultats ne sont arrondis à deux décimales que pour l'affichage ; le calcul utilise les valeurs complètes.",
+      "errNumber": "Saisissez un pourcentage et une valeur de base valides.",
+      "review": "Vérifiez le pourcentage, la base et l'arrondi avant d'utiliser le résultat."
+    },
+    "age-calculator": {
+      "title": "Calculatrice d'âge exact en années, mois et jours | Friendly Calculator",
+      "description": "Calculez l'âge exact en années, mois et jours à partir de la date de naissance et d'une date de référence.",
+      "h1": "Calculatrice d'âge",
+      "kicker": "Calculatrice de dates",
+      "lede": "Obtenez l'âge révolu en années, mois et jours en comparant la date de naissance à la date de votre choix.",
+      "labels": {
+        "dob": "Date de naissance",
+        "asof": "Calculer l'âge au (facultatif)"
+      },
+      "button": "Calculer l'âge",
+      "how": "Saisissez la date de naissance. Si vous laissez la date de référence vide, la page utilise la date du jour de votre appareil. Le résultat affiche les années, mois et jours révolus.",
+      "formula": "L'année, le mois et le jour sont soustraits séparément. Si le jour devient négatif, on prend le dernier jour du mois précédent et on retire un mois ; si le mois devient négatif, on ajoute un an. On obtient ainsi l'âge en années, mois et jours révolus.",
+      "example": "Pour une personne née le 15 juin 1995, au 16 décembre 2026 l'âge est de 31 ans, 6 mois et 1 jour.",
+      "faq": [
+        ["Pourquoi le résultat n'est-il pas une simple différence d'années ?", "Parce que l'âge révolu dépend du jour et du mois. Entre deux dates, il peut y avoir une année civile d'écart sans que la dernière année soit complète ; une simple soustraction d'années ajoute souvent un an de trop."],
+        ["Et les années bissextiles ?", "Elles sont prises en compte lors du calcul des jours du mois précédent quand le jour devient négatif. Le résultat peut donc varier d'un jour selon les dates choisies."],
+        ["La date du jour vient-elle de mon appareil ?", "Oui. Si le champ de référence reste vide, la page utilise la date système de votre navigateur ; le résultat change donc si la date de votre appareil est mal réglée."]
+      ],
+      "resultLabel": "Âge (années / mois / jours)",
+      "note": "Le calcul utilise la date de votre appareil lorsque vous ne saisissez pas de date de référence.",
+      "errDate": "Saisissez une date de naissance valide et antérieure à la date de référence.",
+      "review": "Vérifiez les dates et le fuseau horaire de votre appareil avant d'utiliser le résultat."
+    }
+  }
+}

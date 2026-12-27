@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const r=FC.v('r'),spr=FC.v('spr'),p=FC.v('p'),v=FC.v('v'),s=FC.v('s');if(!FC.ok(r,spr,p,v,s)||spr<=0||p<1||v<0||s<=0){out.textContent='Check the inputs.';return}
 const day=p*v*s;if(day<=0){out.textContent='Daily use is zero.';return}out.innerHTML=FC.big('Your rolls last about '+FC.num(r*spr/day,1)+' days')+FC.table([['Sheets used per day',FC.num(day,0)],['Rolls per month (30 days)',FC.num(day*30/spr,1)],['Rolls per year',FC.num(day*365/spr,0)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

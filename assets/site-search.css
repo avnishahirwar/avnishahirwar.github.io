@@ -24,3 +24,5 @@
 header > .fc-site-search{float:right;margin:6px 8px}
 header .fc-site-search input{width:200px}
 @media(max-width:760px){header > .fc-site-search{float:none;margin:8px 0}}
+/* containers on legacy hero/news pages */
+.hero .fc-site-search, main.wrap .fc-site-search{position:relative;z-index:5}

@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const m=FC.v('m'),d=FC.v('d'),L=FC.v('len'),sp=Number($('sp').value);if(!FC.ok(m,d,L)||m<0||d<1||L<=0){out.textContent='Enter listening minutes, days per week and a book length above zero.';return}
 const wk=m*d*sp,yr=wk*52/60/L;out.innerHTML=FC.big('About '+FC.num(yr,0)+' audiobooks a year')+FC.table([['Listening time per week',FC.dur(m*d)],['Book content heard per week at '+sp+'×',FC.dur(wk)],['Books per month',FC.num(yr/12,1)],['Days to finish one book',FC.num(L*60/(m*sp),1)+' listening days']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

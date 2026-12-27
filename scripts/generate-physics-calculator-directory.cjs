@@ -157,6 +157,7 @@ function build() {
 @media(max-width:650px){.physics-search-row{flex-direction:column}.physics-search button{width:100%}.physics-tool-list{grid-template-columns:1fr}.physics-section>summary{align-items:flex-start}.physics-nav{align-items:flex-start;flex-direction:column}}
 </style>
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage','name':'Physics Calculators','url':PAGE_URL,'dateModified':date,'isAccessibleForFree':true,'numberOfItems':entries.length,'description':'A searchable directory of physics calculators from the Friendly Calculator catalogue.'})}</script>
+<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
 </head>
 <body>
 <header class="physics-wrap physics-nav"><a class="physics-brand" href="/">FRIENDLY CALCULATOR</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/calculator/site-directory.html">All calculators</a><a href="/calculator/biology-calculators.html">Biology</a><a href="/calculator/chemistry-calculators.html">Chemistry</a><a href="/calculator/finance-calculators.html">Finance overview</a></nav></header>

@@ -153,13 +153,17 @@ const navigate = async url => {
     assert.equal(guidedEdit.advancedOpen,false,'Advanced logic remains hidden for a guided starter');
     await evaluate('document.getElementById("create-from-template").click()');
     const guidedPreview=await evaluate(`(() => ({
-      mode:document.getElementById('calculator-mode').value,
-      fields:document.querySelectorAll('#calculator-preview .preview-input').length,
-      heading:document.querySelector('#calculator-preview .calculator-preview h3')?.textContent
-    }))()`);
+	      mode:document.getElementById('calculator-mode').value,
+	      fields:document.querySelectorAll('#calculator-preview .preview-input').length,
+	      heading:document.querySelector('#calculator-preview .calculator-preview h3')?.textContent,
+	      method:document.querySelector('#calculator-preview .preview-method')?.textContent||''
+	    }))()`);
     assert.equal(guidedPreview.mode,'custom','Guided starter creates a custom calculator');
-    assert.equal(guidedPreview.fields,2,'Live preview shows the two configured questions');
-    assert.equal(guidedPreview.heading,'GST Calculator','Live preview reflects the selected starter');
+	    assert.equal(guidedPreview.fields,2,'Live preview shows the two configured questions');
+	    assert.equal(guidedPreview.heading,'GST Calculator','Live preview reflects the selected starter');
+	    assert.match(guidedPreview.method,/How this calculator works/,'Live preview explains how the calculator works');
+	    assert.match(guidedPreview.method,/Taxable amount/,'Method explanation names the configured inputs');
+	    assert.match(guidedPreview.method,/Calculation steps/,'Method explanation lists the calculation steps');
     const gstResult=await evaluate(`(() => {
       const inputs=[...document.querySelectorAll('#calculator-preview .preview-input input')];
       inputs[0].value='1000';inputs[1].value='18';

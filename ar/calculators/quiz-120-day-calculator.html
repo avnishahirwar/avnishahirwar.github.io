@@ -114,4 +114,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 if(!$('st').value)$('st').value=FC.today();
 function run(){const s=$('st').value,n=FC.v('n');if(!FC.ok(s)||!Number.isInteger(n)||n<1){out.textContent='Enter a valid date and a whole number of days.';return}
 const r=FC.addDays(s,$('dir').value==='f'?n:-n);out.innerHTML=FC.big(FC.fmt(r))+FC.table([['Start',FC.fmt(s)],['Days '+($('dir').value==='f'?'added':'subtracted'),FC.num(n,0)+' ('+FC.wd(n)+')']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

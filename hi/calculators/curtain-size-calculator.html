@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const ww=FC.v('ww'),wh=FC.v('wh'),s=FC.v('sill'),e=FC.v('ext')||0,a=FC.v('above')||0,f=+$('full').value,pw=FC.v('pw');if(!FC.ok(ww,wh,s,pw)||ww<=0||wh<=0||pw<=0){out.textContent='Enter the window size, sill height and panel width.';return}
 const rod=ww+2*e,tw=rod*f;let n=Math.ceil(tw/pw);if(n%2)n++;const rh=s+wh+a,L={sill:a+wh+1,below:a+wh+15,floor:rh-1,puddle:rh+15}[$('sty').value];
 out.innerHTML=FC.big(n+' panels, each '+FC.num(L,1)+' cm long')+FC.table([['Rod length',FC.num(rod,1)+' cm'],['Total curtain width',FC.num(tw,1)+' cm'],['Rod height from floor',FC.num(rh,1)+' cm']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

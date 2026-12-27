@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const a=[FC.v('h1')||0,FC.v('m1')||0,FC.v('h2')||0,FC.v('m2')||0];if(a.some(x=>!Number.isInteger(x)||x<0)){out.textContent='Use whole, non-negative hours and minutes.';return}
 const A=a[0]*60+a[1],Bm=a[2]*60+a[3],t=$('op').value==='add'?A+Bm:A-Bm;
 out.innerHTML=FC.big(FC.dur(t))+FC.table([['Decimal hours',FC.num(t/60,4)],['Total minutes',FC.num(t,0)],['First duration',FC.dur(A)],['Second duration',FC.dur(Bm)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){let run=0,surge=0;for(let i=1;i<=5;i++){const r=FC.v('r'+i);if(!(r>0))continue;const s=FC.v('s'+i);run+=r;surge=Math.max(surge,(s>r?s:r)-r)}const mg=FC.v('mg')||0;if(run<=0){out.textContent='Enter the running watts of at least one appliance.';return}
 const peak=run+surge,f=1+mg/100;out.innerHTML=FC.big('Choose at least '+FC.num(run*f,0)+' running W and '+FC.num(peak*f,0)+' starting W')+FC.table([['Total running watts',FC.num(run,0)+' W'],['Largest extra starting surge',FC.num(surge,0)+' W'],['Peak starting watts',FC.num(peak,0)+' W'],['In kVA (power factor 0.8)',FC.num(run*f/800,2)+' kVA']])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

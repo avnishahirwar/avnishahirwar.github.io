@@ -3,13 +3,13 @@
 /**
  * AdSense quality pass: keep only substantive pages indexable.
  *
- * Calculator pages whose main content is shorter than --threshold words (default 300) get
+ * Calculator pages whose main content is shorter than --threshold words (default 500) get
  * <meta name="robots" content="noindex,follow">. They stay online and usable, and are
  * excluded from the XML sitemap automatically (scripts/generate-sitemaps.cjs skips noindex).
  * Localized twins follow the page they point to: a locale page canonicalised to a noindex
  * English page is noindexed too, and a thin self-canonical locale page is noindexed.
  *
- * Idempotent. Usage: node scripts/adsense-quality-pass.cjs [--threshold=300] [--dry-run] [--restore]
+ * Idempotent. Usage: node scripts/adsense-quality-pass.cjs [--threshold=500] [--dry-run] [--restore]
  *   --restore removes only the noindex meta this script added (marked data-quality-pass).
  */
 const fs = require('node:fs');
@@ -20,21 +20,40 @@ const arg = (name, dflt) => {
   const hit = process.argv.find(a => a.startsWith('--' + name + '='));
   return hit ? hit.split('=')[1] : dflt;
 };
-const THRESHOLD = Number(arg('threshold', 300));
+const THRESHOLD = Number(arg('threshold', 500));
 const DRY = process.argv.includes('--dry-run');
 const RESTORE = process.argv.includes('--restore');
 const MARK = 'data-quality-pass="thin"';
 const TAG = '<meta name="robots" content="noindex,follow" ' + MARK + '>';
+const REVIEW_MARK = 'data-fc-quality-review="hard-thin"';
+const ALIAS_MARK = 'data-fc-seo-consolidation="canonical-alias"';
 
 const read = f => fs.readFileSync(f, 'utf8');
+const QUALITY_REVIEW_ROUTES = new Set((() => {
+  try {
+    const config = JSON.parse(read(path.join(ROOT, 'config/site-directory-category-assignments.json')));
+    return config.categories
+      .filter(category => ['astrology-numerology', 'government-schemes', 'technology-computing-ai'].includes(category.id))
+      .flatMap(category => category.urls);
+  } catch {
+    return [];
+  }
+})());
 const hasNoindex = html => /<meta\b[^>]*\bname\s*=\s*["'](?:robots|googlebot)["'][^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(html) ||
   /<meta\b[^>]*\bcontent\s*=\s*["'][^"']*\bnoindex\b[^"']*["'][^>]*\bname\s*=\s*["'](?:robots|googlebot)["']/i.test(html);
+const hasManagedNoindex = html => html.includes(REVIEW_MARK) || html.includes(ALIAS_MARK);
 
 function mainWords(html) {
   let s = html.replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
   const m = s.match(/<main[\s\S]*?<\/main>/i);
   if (m) s = m[0];
-  return s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const text = s.replace(/<[^>]+>/g, ' ');
+  // Whitespace tokenisation is invalid for space-free scripts: a 400-character
+  // Chinese paragraph counts as one "word". Count CJK ideographs and kana
+  // individually so real prose is measured instead of undercounted.
+  const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/g) || []).length;
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return words + cjk;
 }
 
 function applyNoindex(html) {
@@ -42,6 +61,16 @@ function applyNoindex(html) {
   const robotsRe = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i;
   if (robotsRe.test(html)) return html.replace(robotsRe, TAG);
   return html.replace(/<\/head>/i, TAG + '</head>');
+}
+
+// The counterpart of applyNoindex. A page that was flagged by an older pass but now
+// carries enough content has to be released again, otherwise the flag is permanent and
+// the page can never come back into the index even after it has been rewritten.
+const INDEX_TAG = '<meta name="robots" content="index,follow,max-image-preview:large">';
+function applyIndex(html) {
+  const robotsRe = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i;
+  if (robotsRe.test(html)) return html.replace(robotsRe, INDEX_TAG);
+  return html.replace(/<\/head>/i, INDEX_TAG + '</head>');
 }
 
 // Pages the repository deliberately treats as indexable priority pages stay indexable:
@@ -70,12 +99,20 @@ const inHreflangCluster = html => {
   return langs.size > 0;
 };
 const canonicalOf = html => (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i) || [])[1] || '';
-const stats = {english: 0, locale: 0, restored: 0, kept: 0};
+const stats = {english: 0, locale: 0, restored: 0, released: 0, kept: 0};
 const touched = [];
 
 function setNoindex(file, html) {
   if (DRY) { touched.push(file); return; }
   fs.writeFileSync(file, applyNoindex(html));
+  touched.push(file);
+}
+
+function setIndex(file, html) {
+  // YMYL guard: medicine and clinical pages carry this marker and stay noindex until professionally reviewed.
+  if (html.includes('<!--fc-med-safety-->')) return;
+  if (DRY) { touched.push(file); return; }
+  fs.writeFileSync(file, applyIndex(html));
   touched.push(file);
 }
 
@@ -102,13 +139,41 @@ for (const name of fs.readdirSync(enDir)) {
   if (!name.endsWith('.html')) continue;
   const file = path.join(enDir, name);
   const html = read(file);
-  if (hasNoindex(html) && !html.includes(MARK)) { noindexEn.add(name); continue; }
   const slug = name.replace(/\.html$/, '');
-  if (protectedSlugs.has(slug) || inHreflangCluster(html)) { protectedSlugs.add(slug); stats.kept++; continue; }
+  const route = '/calculators/' + name;
+  if (QUALITY_REVIEW_ROUTES.has(route)) {
+    if (!hasNoindex(html) || !html.includes(REVIEW_MARK) || html.includes(MARK)) {
+      const reviewTag = '<meta name="robots" content="noindex,follow" ' + REVIEW_MARK + '>';
+      const marked = /<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i.test(html)
+        ? html.replace(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i, reviewTag)
+        : html.replace(/<\/head>/i, reviewTag + '</head>');
+      if (!DRY) fs.writeFileSync(file, marked);
+      touched.push(file);
+    }
+    noindexEn.add(name);
+    stats.english++;
+    continue;
+  }
+  if (protectedSlugs.has(slug) || inHreflangCluster(html)) {
+    protectedSlugs.add(slug);
+    // These pages are meant to be indexable, but the branch used to skip them outright,
+    // so one left behind by an older pass could never be released either.
+    if (hasNoindex(html) && !hasManagedNoindex(html) && mainWords(html) >= THRESHOLD) { setIndex(file, html); stats.released++; }
+    stats.kept++;
+    continue;
+  }
+  // Judge the page on the content it has now, not on a flag an older pass left behind.
+  // Short pages stay out of the index; pages that were enriched after being flagged are
+  // released again, which is what keeps this pass honest in both directions.
   if (mainWords(html) < THRESHOLD) {
     noindexEn.add(name);
     if (!html.includes(MARK)) { setNoindex(file, html); stats.english++; }
+    else stats.kept++;
   } else {
+    if (hasManagedNoindex(html)) noindexEn.add(name);
+    // Keep intentional audit/consolidation noindex decisions. They are reviewed
+    // policies, not stale threshold markers, and must survive future automation.
+    if (hasNoindex(html) && !hasManagedNoindex(html)) { setIndex(file, html); stats.released++; }
     stats.kept++;
   }
 }
@@ -133,4 +198,5 @@ for (const entry of fs.readdirSync(ROOT, {withFileTypes: true})) {
 }
 
 console.log((DRY ? '[dry run] ' : '') + 'Threshold ' + THRESHOLD + ' words. English noindexed: ' + stats.english +
+  '; English released back to the index: ' + stats.released +
   ' (indexable kept: ' + stats.kept + '); localized noindexed: ' + stats.locale + '.');

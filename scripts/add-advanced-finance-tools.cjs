@@ -18,10 +18,10 @@ const tools = [
     slug: 'tax-harvesting-calculator', title: 'Tax-Loss Harvesting Calculator India',
     description: 'Estimate the possible tax effect of matching eligible realised gains with an investment loss after transaction costs.',
     category: 'Tax & Compliance',
-    fields: [['gains','Eligible realised gains (₹)','100000'],['loss','Unrealised or realised loss considered (₹)','40000'],['rate','Assumed tax rate (%)','15'],['costs','Transaction costs and fees (₹)','2000']],
+    fields: [['gains','Eligible realised gains (₹)','100000'],['loss','Unrealised or realised loss considered (₹)','40000'],['rate','Assumed tax rate (%)','20'],['costs','Transaction costs and fees (₹)','2000']],
     calc: `const g=val('gains'),l=val('loss'),r=val('rate'),c=val('costs'); if([g,l,r,c].some(x=>x<0)||r>100)return bad('Use non-negative values and a tax rate from 0 to 100.'); const matched=Math.min(g,l),saved=matched*r/100; return rows([['Loss matched to gains',money(matched)],['Illustrative tax reduction',money(saved)],['Estimated net benefit after costs',money(Math.max(0,saved-c))],['Loss not matched',money(Math.max(0,l-matched))]]);`,
     formula: 'Matched loss = min(eligible gains, selected loss). Illustrative tax reduction = matched loss × assumed tax rate. Net benefit = tax reduction − transaction costs.',
-    example: 'With ₹1,00,000 eligible gains, ₹40,000 loss, a 15% assumed rate and ₹2,000 costs, the illustrative tax reduction is ₹6,000 and net benefit is ₹4,000.',
+    example: 'With ₹1,00,000 eligible gains, ₹40,000 loss, a 20% assumed rate and ₹2,000 costs, the illustrative tax reduction is ₹8,000 and net benefit is ₹6,000.',
     limitation: 'Capital-gain classification, set-off rules, holding period, exemptions, related-party rules and carry-forward conditions can change the result. This tool is a scenario estimate, not a tax computation.'
   },
   {

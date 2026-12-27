@@ -1,0 +1,457 @@
+{
+ "EMI calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/emi-affordability-calculator.html",
+  "confidence": "curated"
+ },
+ "home loan EMI calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/home-loan-emi-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "personal loan calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/personal-loan-eligibility-calculator.html",
+  "confidence": "curated"
+ },
+ "car loan EMI calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/car-loan-emi-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "two wheeler loan calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/bike-loan-calculator.html",
+  "confidence": "curated"
+ },
+ "loan eligibility calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/personal-loan-eligibility-calculator.html",
+  "confidence": "curated"
+ },
+ "loan prepayment calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/loan-prepayment-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "loan balance calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/loan-balance-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "interest rate calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/interest-rate-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "simple interest calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/simple-interest-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "compound interest calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/compound-interest-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "fixed deposit calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/fd-calculator.html",
+  "confidence": "curated"
+ },
+ "FD interest calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/fd-calculator.html",
+  "confidence": "review"
+ },
+ "recurring deposit calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/rd-calculator.html",
+  "confidence": "curated"
+ },
+ "RD maturity calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/rd-calculator.html",
+  "confidence": "curated"
+ },
+ "SIP calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/sip-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "step up SIP calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/step-up-sip-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "lumpsum calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/lumpsum-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "mutual fund return calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/mutual-fund-return-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "CAGR calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/cagr-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "XIRR calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/xirr-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "PPF calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/ppf-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "EPF calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/epf-pf-calculator.html",
+  "confidence": "curated"
+ },
+ "NPS calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/nps-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "gratuity calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/gratuity-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "salary breakup calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/salary-breakup-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "CTC to in hand salary calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/ctc-salary-calculator.html",
+  "confidence": "review"
+ },
+ "take home salary calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/ctc-salary-calculator.html",
+  "confidence": "curated"
+ },
+ "HRA calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/hra-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "home affordability calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/home-affordability-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "debt to income ratio calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/debt-to-income-ratio-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "credit card interest calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/credit-card-interest-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "mortgage calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/mortgage-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "rent vs buy calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/rent-vs-buy-home-calculator.html",
+  "confidence": "review"
+ },
+ "investment return calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/roi-calculator-return-on-investment.html",
+  "confidence": "curated"
+ },
+ "retirement calculator": {
+  "sheet": "Finance & Loans",
+  "page": "/calculators/retirement-corpus-calculator.html",
+  "confidence": "curated"
+ },
+ "income tax calculator India": {
+  "sheet": "Tax",
+  "page": "/calculators/income-tax-calculator.html",
+  "confidence": "curated"
+ },
+ "new tax regime calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/old-vs-new-tax-regime-calculator.html",
+  "confidence": "curated"
+ },
+ "old tax regime calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/old-vs-new-tax-regime-calculator.html",
+  "confidence": "curated"
+ },
+ "old vs new tax regime calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/old-vs-new-tax-regime-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "GST calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/gst-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "GST inclusive exclusive calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/gst-calculator.html",
+  "confidence": "review"
+ },
+ "GST input tax credit calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/gst-input-tax-credit-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "TDS calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/tds-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "advance tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/advance-tax-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "professional tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/professional-tax-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "property tax calculator India": {
+  "sheet": "Tax",
+  "page": "/calculators/india-property-tax-annual-value-calculator.html",
+  "confidence": "review"
+ },
+ "capital gains tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/capital-gains-tax-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "LTCG tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/capital-gains-tax-calculator.html",
+  "confidence": "curated"
+ },
+ "STCG tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/capital-gains-tax-calculator.html",
+  "confidence": "curated"
+ },
+ "tax on rental income calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/income-tax-calculator.html",
+  "confidence": "review"
+ },
+ "tax saving calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/tax-bracket-calculator.html",
+  "confidence": "review"
+ },
+ "HRA exemption calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/hra-exemption-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "tax slab calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/tax-bracket-calculator.html",
+  "confidence": "review"
+ },
+ "tax deduction calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/tax-bracket-calculator.html",
+  "confidence": "review"
+ },
+ "freelancer tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/freelancer-tax-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "business tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/tax-bracket-calculator.html",
+  "confidence": "review"
+ },
+ "salary tax calculator": {
+  "sheet": "Tax",
+  "page": "/calculators/salary-calculator.html",
+  "confidence": "review"
+ },
+ "tax calculator FY 2026 27": {
+  "sheet": "Tax",
+  "page": "/calculators/tax-bracket-calculator.html",
+  "confidence": "review"
+ },
+ "tax calculator AY 2027 28": {
+  "sheet": "Tax",
+  "page": "/calculators/tax-bracket-calculator.html",
+  "confidence": "review"
+ },
+ "property tax calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/property-tax-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "stamp duty calculator India": {
+  "sheet": "Property & Land",
+  "page": "/calculators/stamp-duty-calculator.html",
+  "confidence": "review"
+ },
+ "stamp duty and registration charges calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/stamp-duty-registration-charges-india-calculator.html",
+  "confidence": "review"
+ },
+ "property registration charges calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/stamp-duty-registration-charges-india-calculator.html",
+  "confidence": "review"
+ },
+ "circle rate calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/land-record-circle-rate-value-calculator.html",
+  "confidence": "curated"
+ },
+ "guideline value calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/land-record-circle-rate-value-calculator.html",
+  "confidence": "curated"
+ },
+ "property valuation calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/business-valuation-calculator.html",
+  "confidence": "review"
+ },
+ "land value calculator India": {
+  "sheet": "Property & Land",
+  "page": "/calculators/land-record-circle-rate-value-calculator.html",
+  "confidence": "review"
+ },
+ "land record calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/land-record-circle-rate-value-calculator.html",
+  "confidence": "review"
+ },
+ "land area calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/land-area-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "land unit conversion calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/pressure-unit-conversion.html",
+  "confidence": "review"
+ },
+ "acre to square feet calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/acres-to-square-feet-calculator.html",
+  "confidence": "curated"
+ },
+ "hectare to acre calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/acre-to-are-conversion.html",
+  "confidence": "review"
+ },
+ "bigha to acre calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/bigha-to-sq-ft-calculator.html",
+  "confidence": "curated"
+ },
+ "square metre to square feet calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/square-feet-to-acres-calculator.html",
+  "confidence": "review"
+ },
+ "property price per square foot calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/price-per-square-foot-calculator.html",
+  "confidence": "review"
+ },
+ "home construction cost calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/labour-cost-construction.html",
+  "confidence": "review"
+ },
+ "rental yield calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/real-estate-rent-yield.html",
+  "confidence": "curated"
+ },
+ "real estate ROI calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/real-estate-rent-yield.html",
+  "confidence": "review"
+ },
+ "capital gains on property calculator": {
+  "sheet": "Property & Land",
+  "page": "/calculators/capital-gains-tax-calculator.html",
+  "confidence": "curated"
+ },
+ "RGPV CGPA calculator": {
+  "sheet": "Education",
+  "page": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+  "confidence": "curated"
+ },
+ "RGPV CGPA to percentage calculator": {
+  "sheet": "Education",
+  "page": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "RGPV SGPA calculator": {
+  "sheet": "Education",
+  "page": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+  "confidence": "curated"
+ },
+ "RGPV percentage to CGPA calculator": {
+  "sheet": "Education",
+  "page": "/calculators/rgpv-cgpa-to-percentage-calculator.html",
+  "confidence": "review"
+ },
+ "CGPA calculator": {
+  "sheet": "Education",
+  "page": "/calculators/cgpa-to-percentage-calculator.html",
+  "confidence": "curated"
+ },
+ "CGPA to percentage calculator": {
+  "sheet": "Education",
+  "page": "/calculators/cgpa-to-percentage-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "SGPA calculator": {
+  "sheet": "Education",
+  "page": "/calculators/semester-grade-calculator.html",
+  "confidence": "curated"
+ },
+ "percentage calculator": {
+  "sheet": "Education",
+  "page": "/calculators/percentage-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "marks percentage calculator": {
+  "sheet": "Education",
+  "page": "/calculators/percentage-calculator.html",
+  "confidence": "review"
+ },
+ "semester grade calculator": {
+  "sheet": "Education",
+  "page": "/calculators/semester-grade-calculator.html",
+  "confidence": "exact-slug"
+ },
+ "credit weighted CGPA calculator": {
+  "sheet": "Education",
+  "page": "/calculators/weighted-blanket-calculator.html",
+  "confidence": "review"
+ }
+}

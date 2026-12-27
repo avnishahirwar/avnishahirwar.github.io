@@ -795,7 +795,16 @@ test('Hindi Income Tax uses its reviewed localized model while other translated 
 
 test('the ten priority Hindi calculators expose canonical URLs, indexable language alternates, schemas, formula notes and visual results', () => {
   const slugs = ['loan-emi-calculator','home-loan-emi-calculator','car-loan-calculator','personal-loan-eligibility-calculator','sip-calculator','fd-calculator','rd-calculator','ppf-calculator','gst-calculator','income-tax-calculator'];
-  const candidates = ['en','hi','es','fr','pt','ar','id','bn','ta','mr','te'];
+  // Every language edition that ships this page is a candidate alternate, so the
+  // list is derived from the repository instead of hard-coded: adding a locale
+  // must not silently fall out of the cluster.
+  const localeDirs = fs.readdirSync(new URL('../', 'file://' + __filename), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && /^[a-z]{2,3}$/.test(entry.name))
+    .map(entry => entry.name)
+    .filter(name => !['us','uk','in','ae','au','ca'].includes(name))
+    .filter(name => fs.existsSync(new URL('../' + name + '/calculators/', 'file://' + __filename)))
+    .sort();
+  const candidates = ['en', ...localeDirs];
   const isNoindex = html => /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(html.slice(0, html.toLowerCase().indexOf('</head>')));
   const sortPairs = pairs => pairs.slice().sort(([a],[b]) => a.localeCompare(b));
   for (const slug of slugs) {
@@ -804,7 +813,10 @@ test('the ten priority Hindi calculators expose canonical URLs, indexable langua
     assert.match(html, /<link\b(?=[^>]*\brel="canonical")(?=[^>]*\bhref="https:\/\/friendlycalculator\.in\/hi\/calculators\/)[^>]*>/i, slug + ' has a Hindi canonical');
     const indexable = candidates.filter(locale => {
       const page = locale === 'en' ? '../calculators/' + slug + '.html' : '../' + locale + '/calculators/' + slug + '.html';
-      const localeHtml = fs.readFileSync(new URL(page, 'file://' + __filename), 'utf8');
+      const pageUrl = new URL(page, 'file://' + __filename);
+      if (!fs.existsSync(pageUrl)) return false;
+      const localeHtml = fs.readFileSync(pageUrl, 'utf8');
+      if (/http-equiv=["']refresh["']/i.test(localeHtml)) return false;
       return !isNoindex(localeHtml);
     });
     const expectedAlternates = [

@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const d=FC.v('d')*($('rt').checked?2:1),e=FC.v('e'),p=FC.v('p'),n=FC.v('n')||1;if(!FC.ok(d,e,p)||d<=0||e<=0||p<0){out.textContent='Enter distance, efficiency and fuel price.';return}
 const L=d/e,c=L*p;out.innerHTML=FC.big('Fuel cost: '+FC.fix(c))+FC.table([['Distance',FC.num(d,1)+' km'],['Fuel needed',FC.num(L,2)+' litres'],['Cost per person',FC.fix(c/n)],['Cost per km',FC.fix(p/e)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head><style id="fc-render-guard">html{display:block!important}html:not(.fc-embed-mode),body{visibility:visible!important}</style>
 <meta name="google-adsense-account" content="ca-pub-7201974268016404">
-<meta name="robots" content="noindex,follow,max-image-preview:large"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buffer pH Calculator | Friendly Calculator</title><meta name="description" content="Estimate buffer pH from pKa and the ratio of conjugate base to weak acid using Henderson–Hasselbalch.">
 <link rel="canonical" href="https://friendlycalculator.in/calculators/buffer-ph-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Friendly Calculator"><meta property="og:title" content="Buffer pH Calculator | Friendly Calculator"><meta property="og:description" content="Estimate buffer pH from pKa and the ratio of conjugate base to weak acid using Henderson–Hasselbalch."><meta property="og:url" content="https://friendlycalculator.in/calculators/buffer-ph-calculator.html"><meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="/assets/site-chrome.css?v=1">
@@ -20,6 +20,30 @@
 
 
   <script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How accurate is this result?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The result follows the formula displayed above. Accuracy depends on the quality of the input measurements and whether the assumptions apply to your situation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Are my inputs uploaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This calculator runs in your browser. The calculation inputs are not sent to Friendly Calculator by the calculator code."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body><main class="wrap"><header class="hero"><p class="muted"><a href="/">Home</a> / <a href="/calculator/site-directory.html">All calculators</a> / Buffer pH Calculator</p><h1>Buffer pH Calculator</h1><p>Estimate buffer pH from pKa and the ratio of conjugate base to weak acid using Henderson–Hasselbalch.</p></header>
 <section class="panel"><h2>Enter your values</h2><form id="calcForm" novalidate><div class="fields"><label class="field" for="pka">pKa of weak acid<input id="pka" name="pka" type="number" min="0" step="any" value="4.76" required></label>
@@ -31,4 +55,4 @@
 <section class="fc-formula-source" data-fc-formula-source="v1" aria-labelledby="fc-formula-source-title"><h2 id="fc-formula-source-title">Sources and verification</h2><p><strong>Formula or method used:</strong> pH = pKa + log₁₀([A⁻] / [HA]).</p><p><strong>Source and verification:</strong> The calculation is implemented locally from the page-specific method and assumptions. See the <a href="/calculator/methodology.html">Friendly Calculator calculation methodology</a> for our implementation and rounding policy. This page does not imply a live rate, official eligibility decision, or professional advice; for rule-, tax-, health-, legal-, or finance-related results, use the official source links already shown on this page and confirm the current notice or provider terms.</p><p class="fc-source-page"><strong>Calculator:</strong> Buffer pH Calculator. <strong>Review:</strong> Recheck inputs, units, dates and rounding before using the result.</p></section></main>
 <script>
 (()=>{const form=document.getElementById('calcForm'),out=document.getElementById('result');form.addEventListener('submit',e=>{e.preventDefault();const v={pka:Number(document.getElementById('pka').value),base:Number(document.getElementById('base').value),acid:Number(document.getElementById('acid').value)};if(Object.values(v).some(x=>typeof x==='number'&&!Number.isFinite(x))){out.hidden=false;out.innerHTML='<p class="error">Please enter valid numbers in every numeric field.</p>';return;}const rows=(()=>{if(v.base<=0||v.acid<=0||v.pka< -5||v.pka>20)return null;const ph=v.pka+Math.log10(v.base/v.acid);return [["Estimated pH",ph.toFixed(4)],["Base-to-acid ratio",(v.base/v.acid).toFixed(6)],["pKa",v.pka.toFixed(4)]];})();out.hidden=false;if(!rows){out.innerHTML='<p class="error">Please check the values. They must be within the valid range for this formula.</p>';return;}const table=document.createElement('table');for(const [label,value] of rows){const tr=document.createElement('tr'),th=document.createElement('td'),td=document.createElement('td');th.textContent=label;td.textContent=value;tr.append(th,td);table.append(tr);}out.replaceChildren(table);if(typeof gtag==='function')gtag('event','calculator_use',{calculator_name:'Buffer pH Calculator',calculator_page:location.pathname});});form.requestSubmit();})();
-</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

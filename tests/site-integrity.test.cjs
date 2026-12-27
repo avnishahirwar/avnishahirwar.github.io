@@ -281,7 +281,7 @@ test('shared Header More menu includes all requested subject category destinatio
 
 test('shared Header follows the same navigation and regional-control order on every page', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes("const primaryLinks=[[nav.home,localeHome[currentLocale]],[nav.all,r+'site-directory.html'],links[2],links[3],['News','/news/']]"));
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'));
   const start=shell.indexOf('h.innerHTML=');
   const header=shell.slice(start,shell.indexOf('const reservedHeader',start));
   const order=['primaryLinks.map(navLink)','fc-more-navigation','moreLinks.map(navLink)','navLink(links[6])','fc-header-language-slot'];
@@ -1282,17 +1282,18 @@ test('homepage category cards and headings match the calculator links in each ca
 });
 
 
-test('Avnish Ahirwar founder identity is crawlable and consistently linked', () => {
+test('founder identity remains on About and the profile page, not the homepage', () => {
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const founder = fs.readFileSync(path.join(root, 'calculator/founder.html'), 'utf8');
   const about = fs.readFileSync(path.join(root, 'calculator/about.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  assert.match(home, /Founded by <a href="\/calculator\/founder\.html">Avnish Ahirwar<\/a>/);
-  assert.match(home, /"@type":"Person","@id":"https:\/\/friendlycalculator\.in\/calculator\/founder\.html#person","name":"Avnish Ahirwar"/);
+  assert.doesNotMatch(home, /Avnish Ahirwar/i, 'homepage must remain brand-first');
+  assert.doesNotMatch(home, /founder\.html#person/i, 'homepage must not publish the founder Person node');
   assert.match(founder, /"@type":"ProfilePage"/);
   assert.match(founder, /"name":"Avnish Ahirwar"/);
   assert.ok(founder.includes('<title>Avnish Ahirwar | Founder and Owner of Friendly Calculator</title>'));
-  assert.match(about, /<a href="\/calculator\/founder\.html">Avnish Ahirwar — Founder and Owner<\/a>/);
+  assert.match(about, /Avnish Ahirwar/);
+  assert.match(about, /href="\/calculator\/founder\.html"/);
   assert.match(sitemap, /<loc>https:\/\/friendlycalculator\.in\/calculator\/founder\.html<\/loc>/);
 });
 
@@ -2481,52 +2482,51 @@ test('shared header omits Google Programmable Search and retains native calculat
 
 test('calculator page forms use consistent line-by-line input rows and preserve result regions', () => {
   const styles = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
-  const cssRuleBody = (source, marker) => {
-    const start = source.indexOf(marker);
-    assert.notEqual(start, -1, 'Missing CSS rule marker: ' + marker);
-    const open = source.indexOf('{', start);
+  const cssRuleBody = (source, marker, occurrence = 0) => {
+    const normalizedSource = source.replace(/\s*>\s*/g, '>');
+    const normalizedMarker = marker.replace(/\s*>\s*/g, '>');
+    let start = -1;
+    let cursor = 0;
+    for (let index = 0; index <= occurrence; index += 1) {
+      start = normalizedSource.indexOf(normalizedMarker, cursor);
+      assert.notEqual(start, -1, 'Missing CSS rule marker: ' + marker);
+      cursor = start + normalizedMarker.length;
+    }
+    const open = normalizedSource.indexOf('{', start);
     assert.notEqual(open, -1, 'Missing CSS rule opening brace: ' + marker);
     let depth = 0;
-    for (let i = open; i < source.length; i += 1) {
-      if (source[i] === '{') depth += 1;
-      if (source[i] === '}') {
+    for (let i = open; i < normalizedSource.length; i += 1) {
+      if (normalizedSource[i] === '{') depth += 1;
+      if (normalizedSource[i] === '}') {
         depth -= 1;
-        if (depth === 0) return source.slice(open + 1, i);
+        if (depth === 0) return normalizedSource.slice(open + 1, i);
       }
     }
     assert.fail('Unclosed CSS rule: ' + marker);
   };
 
   const sharedFormRule = cssRuleBody(styles, 'main #live-page-calculator form,');
-  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(sharedFormRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
   const dividerRule = cssRuleBody(styles, 'main #live-page-calculator form > label,');
   assert.match(dividerRule, /border-bottom:\s*1px solid/);
 
-  const fieldGridMarker = [
-    'main .fields > .field,',
-    'main .fc-fields > .fc-field,',
-    'main .mc-fields > .mc-field,',
-    'main .mortgage-tool-fields > .mortgage-tool-field,',
-    'main #extraForm > .field,',
-    'main form#gst-live-form > label {',
-    '  display: grid !important;'
-  ].join('\n');
-  const fieldGridRule = cssRuleBody(styles, fieldGridMarker);
-  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0, \.85fr\) minmax\(0, 1\.15fr\)/);
+  const fieldGridMarker = 'main .fields > .field,main .fc-fields > .fc-field,main .mc-fields > .mc-field,main .mortgage-tool-fields > .mortgage-tool-field,main #extraForm > .field,main form#gst-live-form > label';
+  const fieldGridRule = cssRuleBody(styles, fieldGridMarker, 1);
+  assert.match(fieldGridRule, /grid-template-columns:\s*minmax\(0,\s*\.85fr\)\s+minmax\(0,\s*1\.15fr\)/);
 
   const mobileMediaRule = cssRuleBody(styles, '@media (max-width: 620px)');
   const mobileFieldRule = cssRuleBody(mobileMediaRule, 'main .fields > .field,');
-  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(mobileFieldRule, /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 
-  assert.match(styles, /\.fields > \.field input:not\(\[type="range"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /form#gst-live-form > label input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)/);
-  assert.match(styles, /\.fc-fields > \.fc-field/);
-  assert.match(styles, /\.mc-fields > \.mc-field/);
-  assert.match(styles, /\.mortgage-tool-fields > \.mortgage-tool-field/);
+  assert.match(styles, /\.fields\s*>\s*\.field input:not\(\[type=(?:"range"|range)\]\):not\(\[type=(?:"checkbox"|checkbox)\]\):not\(\[type=(?:"radio"|radio)\]\)/);
+  assert.match(styles, /form#gst-live-form\s*>\s*label input:not\(\[type=(?:"checkbox"|checkbox)\]\):not\(\[type=(?:"radio"|radio)\]\)/);
+  assert.match(styles, /\.fc-fields\s*>\s*\.fc-field/);
+  assert.match(styles, /\.mc-fields\s*>\s*\.mc-field/);
+  assert.match(styles, /\.mortgage-tool-fields\s*>\s*\.mortgage-tool-field/);
   assert.match(styles, /form#gst-live-form/);
   assert.match(styles, /#live-page-calculator \.fc-result-chart/);
-  assert.match(styles, /html\[data-fc-theme="dark"\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5 !important/);
+  assert.match(styles, /html\[data-fc-theme=(?:"dark"|dark)\] main \.mortgage-tool-fields small[\s\S]*color:\s*#bdc9d5\s*!important/);
 });
 
 
@@ -2588,19 +2588,19 @@ test('llms.txt accurately distinguishes salary conversion, salary breakup and UK
 });
 
 
-test('homepage and salary GA4 scripts are limited to canonical production hosts', () => {
+test('homepage and salary analytics use the shared production-host-gated GTM container', () => {
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const salary = fs.readFileSync(path.join(root, 'calculators/salary-calculator.html'), 'utf8');
   const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
-  const gate = "if(['friendlycalculator.in','www.friendlycalculator.in'].includes(String(location.hostname||'').toLowerCase())){";
   for (const [name, html] of [['homepage', homepage], ['salary calculator', salary]]) {
-    const start = html.indexOf(gate);
-    const end = html.indexOf('\n}\n</script>', start);
-    assert.ok(start >= 0 && end > start, name + ' GA4 must be enclosed by the production-host gate');
-    const code = html.slice(start, end);
-    assert.ok(code.includes("gtag('config','G-QVWQSEDRGL')"), name + ' must retain the GA4 property configuration');
+    assert.match(html, /<script src="\/assets\/site-shell\.js[^"]*" defer><\/script>/, name + ' must load the shared analytics bootstrap');
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL/, name + ' must not load a duplicate direct GA4 script');
   }
-  assert.doesNotMatch(salary, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL"><\/script>/);
-  assert.match(salary, /analyticsScript\.src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-QVWQSEDRGL'/);
-  assert.match(shell, /isProductionAnalyticsHost/);
+  assert.match(homepage, /GA4 is configured through GTM-MGJQH4DB only/);
+  assert.match(shell, /isProductionAnalyticsHost=\["friendlycalculator\.in","www\.friendlycalculator\.in"\]\.includes\(location\.hostname\.toLowerCase\(\)\)/);
+  assert.match(shell, /if\(isProductionAnalyticsHost/);
+  assert.match(shell, /https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-MGJQH4DB/);
+  assert.match(shell, /window\.__fcGtmContainerLoaded/);
+  assert.match(shell, /window\.gtag=window\.gtag\|\|function/);
+  assert.match(salary, /gtag\('event','calculator_used'/);
 });

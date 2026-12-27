@@ -112,9 +112,9 @@ test('Friendship Calculator validates names and explains its entertainment-only 
 
 test('Friendship Calculator computes locally and does not submit or persist entered names', () => {
   const page = read('calculators/friendship-calculator.html');
-  assert.ok(page.includes('function scoreFor(a,b)'));
-  assert.ok(page.includes('.sort().join'));
-  assert.ok(page.includes('scoreFor(a,b)'));
+  assert.ok(page.includes('function scoreFor(values)'));
+  assert.ok(page.includes('factors.reduce'));
+  assert.ok(page.includes('scoreFor(values)'));
   assert.ok(!page.includes('fetch('));
   assert.ok(!page.includes('XMLHttpRequest'));
   assert.ok(!page.includes('localStorage'));

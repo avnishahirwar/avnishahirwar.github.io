@@ -44,6 +44,10 @@ test('builder page publishes canonical metadata and editor assets',()=>{
  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
  assert.match(html,/<link rel="canonical" href="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
  assert.match(html,/<meta name="description"/);
+ assert.match(html,/<meta property="og:locale" content="en_IN">/);
+ assert.match(html,/<meta name="twitter:url" content="https:\/\/friendlycalculator\.in\/custom-calculator\/">/);
+ assert.match(html,/custom-calculator-studio\.js\?v=20261216-studio-v7/);
+ assert.match(html,/Create, test and share a calculator/);
  assert.match(html,/<h1>Build a calculator that works your way\.<\/h1>/);
  assert.match(html,/custom-calculator-studio\.css/);
  assert.match(html,/custom-calculator-studio\.js/);
@@ -54,11 +58,19 @@ test('share viewer is noindex and retains Friendly Calculator attribution',()=>{
  assert.match(html,/<meta name="robots" content="noindex,nofollow">/);
  assert.match(html,/Powered by <a href="https:\/\/friendlycalculator\.in\//);
  assert.match(html,/custom-calculator-studio\.js/);
+ assert.match(html,/aria-live="polite"/);
 });
 test('calculator studio never uses dynamic JavaScript evaluation',()=>{
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  assert.doesNotMatch(source,/(^|[^\w.])eval\s*\(/);
  assert.doesNotMatch(source,/new\s+Function\s*\(/);
+});
+test('source previews avoid null DOM attributes and provide a recovery link',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/value!==null&&value!==undefined&&value!==false/);
+ assert.match(source,/loading:'eager'/);
+ assert.match(source,/preview-source-fallback/);
+ assert.match(source,/open the original calculator in a new tab/);
 });
 test('business portal and sitemap discover the builder',()=>{
  const portal=require('node:fs').readFileSync(require('node:path').join(__dirname,'../calculator/portal.html'),'utf8');
@@ -91,6 +103,17 @@ test('cloud saves use authenticated Supabase storage and account controls',()=>{
  assert.match(migration,/enable row level security/i);
  assert.ok(migration.includes('auth.uid()'));
  assert.ok(migration.includes('revoke all on table public.custom_calculator_saves from anon'));
+});
+test('cloud signup gives visible, resilient account feedback',()=>{
+ const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'../custom-calculator/index.html'),'utf8');
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(html,/id="cloud-signup"[^>]*>Sign up free/);
+ assert.match(source,/AbortController/);
+ assert.match(source,/Creating your free account/);
+ assert.match(source,/Enter a valid email address/);
+ assert.match(source,/Account created\. Check your email/);
+ assert.match(source,/private saves could not be loaded yet/);
+ assert.match(source,/cloudStatus\(message,true\)/);
 });
 
 test('builder offers published calculators only and hides technical field/formula setup',()=>{
@@ -234,8 +257,9 @@ test('visual builder UI offers blank creation, field types and calculation opera
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
  for(const id of ['add-builder-field','builder-fields','add-builder-step','builder-steps','builder-result-label','builder-currency','create-from-template'])assert.match(html,new RegExp('id="'+id+'"'));
  for(const type of ['number','currency','percentage','select','checkbox'])assert.match(source,new RegExp("value:'"+type+"'"));
- assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);assert.match(source,/Minimum \(optional\)/);assert.match(source,/Maximum \(optional\)/);assert.match(source,/Move input up/);
- assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
+	 assert.match(source,/IF_GT/);assert.match(source,/evaluateLogic/);assert.match(source,/Minimum \(optional\)/);assert.match(source,/Maximum \(optional\)/);assert.match(source,/Move input up/);
+	 assert.match(source,/appendMethodPanel/);assert.match(source,/How this calculator works/);assert.match(source,/Calculation steps/);
+	 assert.doesNotMatch(html,/formula editor|enter formula|calculation formula/i);
 });
 
 test('visual builder supports text and date inputs for IF/ELSE decisions',()=>{
@@ -273,4 +297,11 @@ test('guided starter calculations produce correct sample results',()=>{
   ['length * width',{length:8,width:5},40]
  ];
  for(const [formula,values,expected] of cases) assert.equal(engine.parseFormula(formula,values),expected,formula);
+});
+test('guided financial and measurement starters enforce sensible bounds',()=>{
+ const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../assets/custom-calculator-studio.js'),'utf8');
+ assert.match(source,/costPrice.*min:'0'/);
+ assert.match(source,/rate.*min:'0',max:'100'/);
+ assert.match(source,/discount.*min:'0',max:'100'/);
+ assert.match(source,/length.*min:'0'/);
 });

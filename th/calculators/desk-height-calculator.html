@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const s=FC.v('seat'),e=FC.v('elb'),y=FC.v('eye'),st=FC.v('stand');if(!FC.ok(s,e,y)||s<=0||e<=0||y<=e){out.textContent='Enter the seat height and the elbow and eye heights above the seat.';return}
 const rows=[['Top of monitor screen',FC.num(s+y,1)+' cm from floor (or up to 5 cm lower)'],['Desk surface for typing',FC.num(s+e,1)+' cm (lower if the keyboard is thick)']];if(st>0)rows.push(['Standing desk height',FC.num(st,1)+' cm']);
 out.innerHTML=FC.big('Keyboard height: '+FC.num(s+e,1)+' cm')+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

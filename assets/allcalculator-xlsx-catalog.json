@@ -1,0 +1,2014 @@
+{
+  "source": "AllCalculator.xlsx",
+  "unique_entries": 251,
+  "entries": [
+    {
+      "name": "3D Calculator (Surfaces, Planes, Solids)",
+      "sheet": "All_Calculators_List",
+      "category": "3D Math",
+      "url": "/?q=3D%20Calculator%20%28Surfaces%2C%20Planes%2C%20Solids%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "CGPA to Percentage & Marks Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Academic",
+      "url": "/calculators/cgpa-to-percentage-calculator.html",
+      "match": "CGPA to Percentage Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Equation & System of Equations Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/calculators/linear-equation-system-calculator.html",
+      "match": "Linear Equation System Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Factoring & Polynomials Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/calculators/factoring-trinomials-calculator.html",
+      "match": "Factoring Trinomials Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Factoring Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/?q=Factoring%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Inequalities & Partial Fractions Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/?q=Inequalities%20%26%20Partial%20Fractions%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Linear Equation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/calculators/linear-equation-system-calculator.html",
+      "match": "Linear Equation System Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Polynomial Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/?q=Polynomial%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Quadratic Equation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra",
+      "url": "/calculators/quadratic-equation-calculator.html",
+      "match": "Quadratic Equation Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "CAS Calculator (Symbolic Equations, Derivatives, Integrals)",
+      "sheet": "All_Calculators_List",
+      "category": "Algebra / CAS",
+      "url": "/?q=CAS%20Calculator%20%28Symbolic%20Equations%2C%20Derivatives%2C%20Integrals%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "GeoGebra Classic Suite (Spreadsheet + CAS + Graphing)",
+      "sheet": "All_Calculators_List",
+      "category": "All-in-One",
+      "url": "/?q=GeoGebra%20Classic%20Suite%20%28Spreadsheet%20%2B%20CAS%20%2B%20Graphing%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "LCM & HCF (GCF) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Arithmetic",
+      "url": "/calculators/lcm-hcf-calculator.html",
+      "match": "LCM and HCF Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Square Root & Cube Root Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Arithmetic",
+      "url": "/calculators/square-root-calculator.html",
+      "match": "Square Root Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "FD (Fixed Deposit) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Banking & Deposits",
+      "url": "/calculators/fd-calculator-fixed-deposit-calculator.html",
+      "match": "FD Calculator — Fixed Deposit Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "RD (Recurring Deposit) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Banking & Deposits",
+      "url": "/?q=RD%20%28Recurring%20Deposit%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "FD & RD Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Banking & Loans",
+      "url": "/calculators/fd-rd-sip-comparison-calculator.html",
+      "match": "FD vs RD vs SIP Comparison Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Home Loan / Car Loan / Personal Loan EMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Banking & Loans",
+      "url": "/?q=Home%20Loan%20/%20Car%20Loan%20/%20Personal%20Loan%20EMI%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Basic Math & Fraction Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Basic Math",
+      "url": "/calculators/decimal-to-fraction-calculator.html",
+      "match": "Decimal to Fraction Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "50-30-20 Budget & Emergency Fund Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Budgeting",
+      "url": "/?q=50-30-20%20Budget%20%26%20Emergency%20Fund%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Break-Even, Profit Margin & Markup Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Business & HR",
+      "url": "/?q=Break-Even%2C%20Profit%20Margin%20%26%20Markup%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Employee Turnover & Overtime Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Business & HR",
+      "url": "/?q=Employee%20Turnover%20%26%20Overtime%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Calculus (Limits, Derivatives, Integrals) Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/?q=Calculus%20%28Limits%2C%20Derivatives%2C%20Integrals%29%20Solver",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Derivative Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/calculators/derivative-calculator.html",
+      "match": "Numerical Derivative Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Integral Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/?q=Integral%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Integral Calculator (Definite & Indefinite)",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/?q=Integral%20Calculator%20%28Definite%20%26%20Indefinite%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Limit Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/?q=Limit%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Ordinary Differential Equations (ODE) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/?q=Ordinary%20Differential%20Equations%20%28ODE%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Series & Taylor Expansion Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Calculus",
+      "url": "/?q=Series%20%26%20Taylor%20Expansion%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Molarity Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Chemistry",
+      "url": "/?q=Molarity%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "pH Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Chemistry",
+      "url": "/?q=pH%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Chemistry & Physics Equation Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Chemistry & Physics",
+      "url": "/calculator/knowledge-engine.html",
+      "match": "Step-by-Step Knowledge Engine",
+      "status": "existing"
+    },
+    {
+      "name": "RGB to Hex & Color Code Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Color & Web",
+      "url": "/?q=RGB%20to%20Hex%20%26%20Color%20Code%20Converter",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Profit and Loss / Discount Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Commercial Math",
+      "url": "/calculators/profit-loss-calculator.html",
+      "match": "Profit and Loss Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Simple & Compound Interest Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Commercial Math",
+      "url": "/calculators/compound-interest-calculator.html",
+      "match": "Compound Interest Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Board Foot Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/board-foot-calculator.html",
+      "match": "Board Foot Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Concrete Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/concrete-calculator.html",
+      "match": "Concrete Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Cubic Yards Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/concrete-tube-calculator.html",
+      "match": "Concrete Tube Volume Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Drywall Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/drywall-calculator.html",
+      "match": "Drywall Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Gravel & Mulch Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/gravel-calculator.html",
+      "match": "Gravel Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Paint Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/?q=Paint%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Roof Pitch Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/roof-pitch-calculator.html",
+      "match": "Roof Pitch Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Square Footage Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/square-footage-calculator.html",
+      "match": "Square Footage Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Stair Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Construction",
+      "url": "/calculators/stair-calculator.html",
+      "match": "Stair Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Length, Weight & Temperature Converters",
+      "sheet": "All_Calculators_List",
+      "category": "Conversions",
+      "url": "/?q=Length%2C%20Weight%20%26%20Temperature%20Converters",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Numbers to Words Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Conversions",
+      "url": "/calculators/numbers-to-words-converter.html",
+      "match": "Numbers to Words Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Roman Numeral Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Conversions",
+      "url": "/calculators/roman-numeral-converter.html",
+      "match": "Roman Numeral Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Unit & Currency Converters",
+      "sheet": "All_Calculators_List",
+      "category": "Conversions",
+      "url": "/?q=Unit%20%26%20Currency%20Converters",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "BMI, Calorie, Time & Unit Conversion Calculators",
+      "sheet": "All_Calculators_List",
+      "category": "Conversions & Health",
+      "url": "/?q=BMI%2C%20Calorie%2C%20Time%20%26%20Unit%20Conversion%20Calculators",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Crypto DCA (Dollar Cost Averaging) / SIP Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Crypto & Currency",
+      "url": "/calculators/crypto-dca-calculator.html",
+      "match": "Crypto DCA Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Crypto Tax (30% VDA + 1% TDS India) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Crypto & Currency",
+      "url": "/calculators/crypto-tax-india-calculator.html",
+      "match": "Crypto Tax India Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Crypto to INR / USD Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Crypto & Currency",
+      "url": "/?q=Crypto%20to%20INR%20/%20USD%20Converter",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Cryptocurrency Profit/Loss & ROI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Crypto & Currency",
+      "url": "/?q=Cryptocurrency%20Profit/Loss%20%26%20ROI%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Days Between Dates Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Date & Time",
+      "url": "/calculators/date-difference-calculator.html",
+      "match": "Date Difference Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Days From Today / Date Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Date & Time",
+      "url": "/?q=Days%20From%20Today%20/%20Date%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Time Duration & Hours Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Date & Time",
+      "url": "/calculators/time-duration-calculator.html",
+      "match": "Time Duration Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Week Number & Countdown Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Date & Time",
+      "url": "/calculators/hour-countdown-calculator.html",
+      "match": "Hour Countdown Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Working Days Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Date & Time",
+      "url": "/calculators/working-days-calculator.html",
+      "match": "Working Days Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Electricity Bill & Energy Cost Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Electrical",
+      "url": "/calculators/electricity-cost-calculator.html",
+      "match": "Electricity Cost Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Voltage Drop & Resistor Color Code Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Electrical",
+      "url": "/?q=Voltage%20Drop%20%26%20Resistor%20Color%20Code%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Wattage & Amps Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Electrical",
+      "url": "/calculators/watts-to-amps-calculator.html",
+      "match": "Watts to Amps Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Watts, Amps, Volts & kWh Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Electrical",
+      "url": "/?q=Watts%2C%20Amps%2C%20Volts%20%26%20kWh%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Fuel Cost Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Everyday Life",
+      "url": "/calculators/drive-time-fuel-cost.html",
+      "match": "Drive Time and Fuel Cost Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Nutrition, Health, Dates & Time Computation",
+      "sheet": "All_Calculators_List",
+      "category": "Everyday Life",
+      "url": "/?q=Nutrition%2C%20Health%2C%20Dates%20%26%20Time%20Computation",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "CAGR Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/cagr-calculator.html",
+      "match": "CAGR Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Compound Interest Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/compound-interest-calculator.html",
+      "match": "Compound Interest Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Compound Interest, Discount & VAT Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/compound-interest-rate-calculator.html",
+      "match": "Compound Interest Rate Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "EMI, SIP, FD & RD Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/?q=EMI%2C%20SIP%2C%20FD%20%26%20RD%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "GST, Income Tax & Percentage Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/time-percentage-calculator.html",
+      "match": "Time Percentage Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "IRR (Internal Rate of Return) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/internal-rate-of-return-calculator.html",
+      "match": "Internal Rate of Return (IRR) Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Loan EMI, SIP, FD & GST Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/?q=Loan%20EMI%2C%20SIP%2C%20FD%20%26%20GST%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Loan Payment Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/car-loan-eligibility-calculator.html",
+      "match": "Car Loan Eligibility Calculator (Maximum Loan and Car Price)",
+      "status": "existing"
+    },
+    {
+      "name": "Margin & Markup Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/markup-margin-calculator.html",
+      "match": "Business Markup & Margin Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mortgage & Loan Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/loan-emi-calculator.html",
+      "match": "EMI Calculator (Loan EMI)",
+      "status": "existing"
+    },
+    {
+      "name": "Mortgage Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/?q=Mortgage%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "NPV (Net Present Value) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/?q=NPV%20%28Net%20Present%20Value%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "ROI (Return on Investment) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/?q=ROI%20%28Return%20on%20Investment%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Salary to Hourly Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/hourly-to-annual-salary-calculator.html",
+      "match": "Hourly to Annual Salary Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SIP, EMI, Compound Interest & GST Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/compound-interest-calculator.html",
+      "match": "Compound Interest Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Tip Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/?q=Tip%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "VAT / Sales Tax Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance",
+      "url": "/calculators/sales-tax-calculator.html",
+      "match": "Sales Tax Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Personal Finance, Mortgage & Present Value Engine",
+      "sheet": "All_Calculators_List",
+      "category": "Finance & Data",
+      "url": "/?q=Personal%20Finance%2C%20Mortgage%20%26%20Present%20Value%20Engine",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Compound Interest & Savings Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance & Tax",
+      "url": "/calculators/compound-interest-calculator.html",
+      "match": "Compound Interest Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Income Tax & Paycheck Calculator (US/UK/AU/CA)",
+      "sheet": "All_Calculators_List",
+      "category": "Finance & Tax",
+      "url": "/?q=Income%20Tax%20%26%20Paycheck%20Calculator%20%28US/UK/AU/CA%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Loan, Mortgage & Auto Loan Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance & Tax",
+      "url": "/?q=Loan%2C%20Mortgage%20%26%20Auto%20Loan%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "VAT, GST & Sales Tax Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Finance & Tax",
+      "url": "/calculators/sales-tax-calculator.html",
+      "match": "Sales Tax Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Auto Loan Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/car-loan-emi-calculator.html",
+      "match": "Auto Loan Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Credit Card Payoff & Debt Consolidation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/?q=Credit%20Card%20Payoff%20%26%20Debt%20Consolidation%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Income Tax & Salary Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/old-vs-new-tax-regime-calculator.html",
+      "match": "Old vs New Tax Regime Calculator (80C, 80D, TDS)",
+      "status": "existing"
+    },
+    {
+      "name": "Interest & Compound Interest Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/compound-interest-calculator.html",
+      "match": "Compound Interest Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Investment & Inflation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/passive-income-calculator.html",
+      "match": "Passive Income Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Loan Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/?q=Loan%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Payment & Amortization Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/amortization-calculator.html",
+      "match": "Amortization Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Retirement & 401K Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/401k-calculator.html",
+      "match": "401(k) Growth Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Sales Tax & VAT Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Financial",
+      "url": "/calculators/sales-tax-calculator.html",
+      "match": "Sales Tax Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Body Fat & Ideal Weight Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Fitness & Health",
+      "url": "/?q=Body%20Fat%20%26%20Ideal%20Weight%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Calorie & BMR Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Fitness & Health",
+      "url": "/calculators/katch-mcardle-bmr-calculator.html",
+      "match": "Katch-McArdle BMR Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Pace & Macro Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Fitness & Health",
+      "url": "/calculators/pack-year-calculator.html",
+      "match": "Pack Year Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Pregnancy, Due Date & Ovulation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Fitness & Health",
+      "url": "/?q=Pregnancy%2C%20Due%20Date%20%26%20Ovulation%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Area of Triangle / Circle / Rectangle Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Geometry",
+      "url": "/calculators/area-of-a-rectangle-calculator.html",
+      "match": "Area of a Rectangle Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Geometry App (Interactive Shapes & Theorems)",
+      "sheet": "All_Calculators_List",
+      "category": "Geometry",
+      "url": "/?q=Geometry%20App%20%28Interactive%20Shapes%20%26%20Theorems%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Geometry Tool (Constructions & Transformations)",
+      "sheet": "All_Calculators_List",
+      "category": "Geometry",
+      "url": "/?q=Geometry%20Tool%20%28Constructions%20%26%20Transformations%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Slope & Distance Formula Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Geometry",
+      "url": "/calculators/distance-formula-calculator.html",
+      "match": "Distance Formula Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Volume & Surface Area Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Geometry",
+      "url": "/calculators/square-feet-to-cubic-yards-calculator.html",
+      "match": "Square Feet to Cubic Yards Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Inflation, CAGR & Retirement Corpus Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Goal Planning",
+      "url": "/?q=Inflation%2C%20CAGR%20%26%20Retirement%20Corpus%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "EPF Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt & Retirement",
+      "url": "/?q=EPF%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "NPS Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt & Retirement",
+      "url": "/?q=NPS%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "PPF Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt & Retirement",
+      "url": "/?q=PPF%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Retirement & FIRE Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt & Retirement",
+      "url": "/calculators/retirement-corpus-calculator.html",
+      "match": "Retirement Corpus Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SSY Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt & Retirement",
+      "url": "/?q=SSY%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Atal Pension Yojana (APY) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/calculators/atal-pension-yojana-calculator.html",
+      "match": "Atal Pension Yojana Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "EPF (Employees' Provident Fund) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/?q=EPF%20%28Employees%27%20Provident%20Fund%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "NPS (National Pension System) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/?q=NPS%20%28National%20Pension%20System%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "NSC & Post Office MIS Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/?q=NSC%20%26%20Post%20Office%20MIS%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "PPF (Public Provident Fund) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/?q=PPF%20%28Public%20Provident%20Fund%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "PPF, EPF & NPS Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/?q=PPF%2C%20EPF%20%26%20NPS%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "PPF, SSY, EPF & NPS Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/?q=PPF%2C%20SSY%2C%20EPF%20%26%20NPS%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "SCSS (Senior Citizens Savings Scheme) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/calculators/scss-calculator.html",
+      "match": "Senior Citizens Savings Scheme Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SSY (Sukanya Samriddhi Yojana) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Govt Schemes",
+      "url": "/calculators/ssy-calculator.html",
+      "match": "Sukanya Samriddhi Yojana (SSY) Maturity Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Graphing Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Graphing",
+      "url": "/?q=Graphing%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Interactive Function Graphing Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Graphing",
+      "url": "/?q=Interactive%20Function%20Graphing%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "3D Graphing Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Graphing & Calc",
+      "url": "/calculators/db-gain-calculator.html",
+      "match": "dB Gain Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Graphing Calculator (2D Functions, Inequalities, Sliders)",
+      "sheet": "All_Calculators_List",
+      "category": "Graphing & Calc",
+      "url": "/?q=Graphing%20Calculator%20%282D%20Functions%2C%20Inequalities%2C%20Sliders%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "BMI & Body Fat Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/calculators/army-body-fat-calculator.html",
+      "match": "Army Body Fat Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "BMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/calculators/bmi-calculator.html",
+      "match": "BMI Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "BMR (Basal Metabolic Rate) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/?q=BMR%20%28Basal%20Metabolic%20Rate%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Calorie Deficit Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/calculators/calorie-deficit-timeline-calculator.html",
+      "match": "Calorie Deficit Timeline Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Ideal Weight & Calorie Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/calculators/deadweight-loss-calculator.html",
+      "match": "Deadweight Loss Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Pregnancy Due Date Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/calculators/due-date-calculator.html",
+      "match": "Due Date",
+      "status": "existing"
+    },
+    {
+      "name": "Sleep Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/?q=Sleep%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "TDEE & Calorie Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health",
+      "url": "/calculators/cat-calorie-calculator.html",
+      "match": "Cat Calorie Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "BMI, Calorie, Age & Date Difference Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health & Everyday",
+      "url": "/?q=BMI%2C%20Calorie%2C%20Age%20%26%20Date%20Difference%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "BMI, Age & Date Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Health & Utility",
+      "url": "/calculators/bird-age-calculator.html",
+      "match": "Bird Age Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "FD & RD Maturity Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Investments",
+      "url": "/calculators/yield-to-maturity-calculator.html",
+      "match": "Yield to Maturity Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Lumpsum & CAGR Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Investments",
+      "url": "/calculators/lumpsum-calculator.html",
+      "match": "Lumpsum Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Lumpsum & SWP Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Investments",
+      "url": "/calculators/lumpsum-calculator.html",
+      "match": "Lumpsum Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SIP & Lumpsum Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Investments",
+      "url": "/calculators/lumpsum-calculator.html",
+      "match": "Lumpsum Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SIP & Mutual Fund Return Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Investments",
+      "url": "/calculators/mutual-fund-return-calculator.html",
+      "match": "Mutual Fund Return Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SIP & Step-Up SIP Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Investments",
+      "url": "/calculators/step-up-sip-calculator.html",
+      "match": "Step-up SIP Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Linear Algebra & Matrix Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Linear Algebra",
+      "url": "/?q=Linear%20Algebra%20%26%20Matrix%20Solver",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Matrix & Eigenvalues/Eigenvectors Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Linear Algebra",
+      "url": "/?q=Matrix%20%26%20Eigenvalues/Eigenvectors%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Matrix Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Linear Algebra",
+      "url": "/?q=Matrix%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Loan EMI & Prepayment Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans",
+      "url": "/calculators/loan-emi-extra-payment-calculator.html",
+      "match": "Loan EMI Extra Payment Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Personal Loan & Car Loan EMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans",
+      "url": "/calculators/personal-loan-vs-credit-line.html",
+      "match": "Personal Loan vs Credit Line Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Car Loan EMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans & EMI",
+      "url": "/calculators/car-loan-emi-calculator.html",
+      "match": "Auto Loan Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "EMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans & EMI",
+      "url": "/?q=EMI%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Home Loan EMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans & EMI",
+      "url": "/calculators/sub-tools/20-lakh-home-loan-emi-15-years.html",
+      "match": "20 Lakh Home Loan EMI for 15 Years",
+      "status": "existing"
+    },
+    {
+      "name": "Personal Loan EMI Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans & EMI",
+      "url": "/calculators/personal-loan-emi-calculator.html",
+      "match": "Personal Loan Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "EMI, GST & Income Tax Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Loans & Tax",
+      "url": "/calculators/net-income-calculator.html",
+      "match": "Net Income Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Exponent Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/exponent-calculator.html",
+      "match": "Exponent Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Fraction & Percentage Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/fraction-to-percent-calculator.html",
+      "match": "Fraction to Percent Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Fraction Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Fraction%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Greatest Common Factor (GCF) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/gcf-calculator-greatest-common-factor.html",
+      "match": "GCF Calculator – Greatest Common Factor",
+      "status": "existing"
+    },
+    {
+      "name": "Least Common Multiple (LCM) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/lcm-hcf-calculator.html",
+      "match": "LCM and HCF Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Logarithm Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Logarithm%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Long Division Calculator with Remainders",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Long%20Division%20Calculator%20with%20Remainders",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Matrix Multiplication Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/matrix-multiplication-calculator.html",
+      "match": "Matrix Multiplication Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mixed Numbers Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/mixed-number-calculator.html",
+      "match": "Mixed Number Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Percentage Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/absence-percentage-calculator.html",
+      "match": "Absence Percentage Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Percentage Change Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/percentage-change-calculator.html",
+      "match": "Percentage Change Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Prime Factorization Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/prime-factorization-calculator.html",
+      "match": "Prime Factorization Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Pythagorean Theorem Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/pythagorean-theorem-calculator.html",
+      "match": "Pythagorean Theorem Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Quadratic Formula Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/quadratic-formula-calculator.html",
+      "match": "Quadratic Formula Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Random Number Generator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/decimal-random-number-generator.html",
+      "match": "Decimal Random Number Generator",
+      "status": "existing"
+    },
+    {
+      "name": "Ratio Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Ratio%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Scientific Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Scientific%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Scientific, Percentage & Fraction Calculators",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/scientific-notation-calculator.html",
+      "match": "Scientific Notation Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Significant Figures Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/significant-figures-calculator.html",
+      "match": "Significant Figures Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Slope Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Slope%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Square Root Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/root-mean-square-velocity-calculator.html",
+      "match": "Root Mean Square Velocity Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Standard Deviation & Random Number Generator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Standard%20Deviation%20%26%20Random%20Number%20Generator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Standard Deviation, Logarithm & Quadratic Calculators",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Standard%20Deviation%2C%20Logarithm%20%26%20Quadratic%20Calculators",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Triangle & Volume Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/calculators/tidal-volume-calculator.html",
+      "match": "Tidal Volume Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Volume Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Volume%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Volume of a Cylinder / Sphere / Cone Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math",
+      "url": "/?q=Volume%20of%20a%20Cylinder%20/%20Sphere%20/%20Cone%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Percentage, Discount & CGPA Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math & Academic",
+      "url": "/calculators/percentage-discount-calculator.html",
+      "match": "Percentage Discount Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Fraction to Decimal Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math & Numbers",
+      "url": "/calculators/decimal-to-fraction-calculator.html",
+      "match": "Decimal to Fraction Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Roman Numerals Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Math & Numbers",
+      "url": "/calculators/roman-numeral-converter.html",
+      "match": "Roman Numeral Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Percentage, Ratio & Fraction Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math & Stats",
+      "url": "/calculators/percentage-return-calculator.html",
+      "match": "Percentage Return Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Standard Deviation, Mean & Z-Score Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Math & Stats",
+      "url": "/calculators/standard-deviation-calculator.html",
+      "match": "Standard Deviation Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Algebra & Equation Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Mathematics",
+      "url": "/calculators/absolute-value-equation-calculator.html",
+      "match": "Absolute Value Equation Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Differential Equations Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Mathematics",
+      "url": "/?q=Differential%20Equations%20Solver",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Linear Algebra & Matrix Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mathematics",
+      "url": "/?q=Linear%20Algebra%20%26%20Matrix%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Step-by-Step Calculus (Integrals, Derivatives, Limits)",
+      "sheet": "All_Calculators_List",
+      "category": "Mathematics",
+      "url": "/calculator/knowledge-engine.html",
+      "match": "Step-by-Step Knowledge Engine",
+      "status": "existing"
+    },
+    {
+      "name": "CM to Inches Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Measurements & Conversions",
+      "url": "/calculators/cm-to-in-converter.html",
+      "match": "cm to in Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Feet and Inches Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Measurements & Conversions",
+      "url": "/calculators/feet-and-inches-calculator.html",
+      "match": "Feet and Inches Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Inches to Fraction Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Measurements & Conversions",
+      "url": "/calculators/inches-to-fraction-calculator.html",
+      "match": "Inches to Fraction Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Lbs to Kg Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Measurements & Conversions",
+      "url": "/calculators/kg-to-lbs-converter.html",
+      "match": "kg to lbs Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Millimeters to Inches Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Measurements & Conversions",
+      "url": "/calculators/feet-to-inches-calculator.html",
+      "match": "Feet to Inches Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Lumpsum Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/calculators/lumpsum-calculator.html",
+      "match": "Lumpsum Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mutual Fund Returns & XIRR Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/calculators/mutual-fund-return-calculator.html",
+      "match": "Mutual Fund Return Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mutual Fund Returns Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/calculators/mutual-fund-return-calculator.html",
+      "match": "Mutual Fund Return Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "SIP Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/?q=SIP%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Step-Up SIP Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/calculators/step-up-sip-calculator.html",
+      "match": "Step-up SIP Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "STP (Systematic Transfer Plan) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/?q=STP%20%28Systematic%20Transfer%20Plan%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "SWP (Systematic Withdrawal Plan) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/?q=SWP%20%28Systematic%20Withdrawal%20Plan%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "SWP Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Mutual Funds",
+      "url": "/calculators/swp-calculator.html",
+      "match": "SWP Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "ASCII, Unicode & Base64 Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Number Conversion",
+      "url": "/?q=ASCII%2C%20Unicode%20%26%20Base64%20Converter",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Binary, Decimal, Hex & Octal Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Number Conversion",
+      "url": "/calculators/decimal-to-octal-converter.html",
+      "match": "Decimal to Octal Converter",
+      "status": "existing"
+    },
+    {
+      "name": "Age, Date, Time & Hours Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Other",
+      "url": "/calculators/age-in-hours-calculator.html",
+      "match": "Age in Hours Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Concrete, Subnet & Password Generator",
+      "sheet": "All_Calculators_List",
+      "category": "Other",
+      "url": "/?q=Concrete%2C%20Subnet%20%26%20Password%20Generator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "GPA & Grade Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Other",
+      "url": "/calculators/grade-calculator.html",
+      "match": "Grade Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Kinetic Energy Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics",
+      "url": "/calculators/projectile-kinetic-energy-calculator.html",
+      "match": "Projectile Kinetic Energy Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Ohm's Law Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics",
+      "url": "/calculators/ohms-law-calculator.html",
+      "match": "Ohm’s Law Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Projectile Motion Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics",
+      "url": "/calculators/projectile-motion-experiment-calculator.html",
+      "match": "Projectile Motion Experiment Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Circle Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics & Geometry",
+      "url": "/?q=Circle%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Density Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics & Geometry",
+      "url": "/?q=Density%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Triangle Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics & Geometry",
+      "url": "/calculators/aaa-triangle-calculator.html",
+      "match": "AAA Triangle Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Velocity / Speed Distance Time Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Physics & Geometry",
+      "url": "/?q=Velocity%20/%20Speed%20Distance%20Time%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Retirement & Child Education Goal Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Planning",
+      "url": "/?q=Retirement%20%26%20Child%20Education%20Goal%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Pre-Algebra & Algebra Problem Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Pre-Algebra & Algebra",
+      "url": "/?q=Pre-Algebra%20%26%20Algebra%20Problem%20Solver",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Functions, Domain/Range & Trigonometry Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Pre-Calculus",
+      "url": "/?q=Functions%2C%20Domain/Range%20%26%20Trigonometry%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Math & Science Q&A Knowledge Base (No standalone calculator directory; hosts Q&A pages on math formulas/conversions)",
+      "sheet": "All_Calculators_List",
+      "category": "Q&A / Reference",
+      "url": "/?q=Math%20%26%20Science%20Q%26A%20Knowledge%20Base%20%28No%20standalone%20calculator%20directory%3B%20hosts%20Q%26A%20pages%20on%20math%20formulas/conversions%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "CAGR & Compound Interest Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Returns & Growth",
+      "url": "/calculators/compound-interest-calculator.html",
+      "match": "Compound Interest Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "FD, RD & PPF Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Savings & Deposits",
+      "url": "/?q=FD%2C%20RD%20%26%20PPF%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Physics, Chemistry & Chemical Reaction Balancer",
+      "sheet": "All_Calculators_List",
+      "category": "Science & Tech",
+      "url": "/?q=Physics%2C%20Chemistry%20%26%20Chemical%20Reaction%20Balancer",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Units & Measures Computational Converter",
+      "sheet": "All_Calculators_List",
+      "category": "Science & Tech",
+      "url": "/?q=Units%20%26%20Measures%20Computational%20Converter",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Four-Function Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Standard Calc",
+      "url": "/calculators/floor-function-calculator.html",
+      "match": "Floor Function Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "A/B Test Significance Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/?q=A/B%20Test%20Significance%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Combinations & Permutations Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/combinations-with-repetition-calculator.html",
+      "match": "Combinations with Repetition Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Confidence Interval Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/95-confidence-interval-calculator.html",
+      "match": "95% Confidence Interval Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Correlation Coefficient Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/correlation-coefficient-calculator.html",
+      "match": "Correlation Coefficient Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mean, Median, Mode Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/mean-median-mode-calculator.html",
+      "match": "Mean Median Mode Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mean, Median, Mode, Range Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/mean-median-mode-calculator.html",
+      "match": "Mean Median Mode Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Mean, Standard Deviation & Probability Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/?q=Mean%2C%20Standard%20Deviation%20%26%20Probability%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "P-Value Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/place-value-calculator.html",
+      "match": "Place Value Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Probability & Statistics Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/accuracy-calculator.html",
+      "match": "Accuracy Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Sample Size Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/quality-control-sample-size.html",
+      "match": "QC Sample Size Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Standard Deviation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/grouped-data-standard-deviation-calculator.html",
+      "match": "Grouped Data Standard Deviation Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Statistics & Finite Math Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/?q=Statistics%20%26%20Finite%20Math%20Solver",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Z-Score Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Statistics",
+      "url": "/calculators/altman-z-score-calculator.html",
+      "match": "Altman Z-Score Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "GST & Income Tax Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Interest",
+      "url": "/calculators/net-income-calculator.html",
+      "match": "Net Income Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Capital Gains Tax Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/calculators/capital-gains-tax-calculator.html",
+      "match": "Capital Gains Tax Estimator",
+      "status": "existing"
+    },
+    {
+      "name": "Gratuity Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=Gratuity%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "GST Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=GST%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "HRA (House Rent Allowance) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=HRA%20%28House%20Rent%20Allowance%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "HRA Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=HRA%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Income Tax Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/calculators/sub-tools/income-tax-12-lakh-new-regime-scenario.html",
+      "match": "₹12 Lakh Income Tax Scenario Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Income Tax Calculator (Old vs New Regime)",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/calculators/sub-tools/income-tax-12-lakh-new-regime-scenario.html",
+      "match": "₹12 Lakh Income Tax Scenario Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Income Tax, HRA & Gratuity Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=Income%20Tax%2C%20HRA%20%26%20Gratuity%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Salary (In-Hand / CTC) Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=Salary%20%28In-Hand%20/%20CTC%29%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "TDS Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Tax & Salary",
+      "url": "/?q=TDS%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Test Mode / State Assessment Practice Calculators",
+      "sheet": "All_Calculators_List",
+      "category": "Testing",
+      "url": "/?q=Test%20Mode%20/%20State%20Assessment%20Practice%20Calculators",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Age Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Time & Date",
+      "url": "/calculators/age-calculator.html",
+      "match": "Age Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Date Calculator (Days Between Dates)",
+      "sheet": "All_Calculators_List",
+      "category": "Time & Date",
+      "url": "/?q=Date%20Calculator%20%28Days%20Between%20Dates%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Time Duration Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Time & Date",
+      "url": "/calculators/meeting-cost-calculator.html",
+      "match": "Meeting Cost Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Age, Date, GPA & Final Grade Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Time & Grade",
+      "url": "/?q=Age%2C%20Date%2C%20GPA%20%26%20Final%20Grade%20Calculator",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Brokerage & Margin Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Trading & Interest",
+      "url": "/calculators/operating-margin-calculator.html",
+      "match": "Operating Margin Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "CAGR & Inflation Calculator",
+      "sheet": "All_Calculators_List",
+      "category": "Trading & Interest",
+      "url": "/calculators/inflation-calculator.html",
+      "match": "Inflation Calculator",
+      "status": "existing"
+    },
+    {
+      "name": "Trigonometry & Precalculus Solver",
+      "sheet": "All_Calculators_List",
+      "category": "Trigonometry",
+      "url": "/?q=Trigonometry%20%26%20Precalculus%20Solver",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Trigonometry Calculator (Sin, Cos, Tan)",
+      "sheet": "All_Calculators_List",
+      "category": "Trigonometry",
+      "url": "/?q=Trigonometry%20Calculator%20%28Sin%2C%20Cos%2C%20Tan%29",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    },
+    {
+      "name": "Length, Weight, Temperature & Area Converters",
+      "sheet": "All_Calculators_List",
+      "category": "Unit Conversion",
+      "url": "/?q=Length%2C%20Weight%2C%20Temperature%20%26%20Area%20Converters",
+      "match": "Search Friendly Calculator",
+      "status": "search"
+    }
+  ]
+}

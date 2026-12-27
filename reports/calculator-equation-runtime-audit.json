@@ -989,7 +989,7 @@
       ]
     },
     {
-      "path": "calculators/addiction-calculator.html",
+      "path": "calculators/daily-habit-cost-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 20,
@@ -5181,7 +5181,7 @@
       "unsupported": []
     },
     {
-      "path": "calculators/bullet-energy-calculator.html",
+      "path": "calculators/projectile-kinetic-energy-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 3,
@@ -22201,7 +22201,7 @@
       "unsupported": []
     },
     {
-      "path": "calculators/matched-betting-calculator.html",
+      "path": "calculators/two-outcome-hedge-calculator.html",
       "noindex": true,
       "dedicatedRuntime": false,
       "total": 1,

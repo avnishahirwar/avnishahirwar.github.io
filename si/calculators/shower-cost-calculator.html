@@ -85,4 +85,4 @@ const FC={};
 if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getElementById(id);const out=$("result");
 function run(){const f=FC.v('f'),m=FC.v('m'),wp=FC.v('wp'),dt=FC.v('dt'),ef=FC.v('eff'),r=FC.v('r'),s=FC.v('spd')||0;if(!FC.ok(f,m,wp,dt,ef,r)||f<0||m<0||ef<=0){out.textContent='Check the inputs.';return}
 const L=f*m,k=L*4.186*dt/3600/(ef/100),cw=L/1000*wp,ce=k*r,t=cw+ce;out.innerHTML=FC.big(FC.fix(t)+' per shower')+FC.table([['Water used',FC.num(L,1)+' litres'],['Water cost',FC.fix(cw)],['Heating energy',FC.num(k,2)+' kWh'],['Heating cost',FC.fix(ce)],['Per year at '+FC.num(s,1)+' a day',FC.fix(t*s*365)]])}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>

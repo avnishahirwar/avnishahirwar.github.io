@@ -32,7 +32,7 @@ test('international directory links only to existing country-oriented and genera
 });
 
 test('international directory has self-canonical, English language metadata and a clear estimate disclaimer', () => {
-  assert.match(globalPage, /<html lang="en">/);
+  assert.match(globalPage, /<html lang="en"(?:\s|>)/);
   assert.match(globalPage, /rel="canonical" href="https:\/\/friendlycalculator\.in\/international\//);
   assert.match(globalPage, /hreflang="x-default"/);
   assert.match(globalPage, /not tax, legal, financial or investment advice/i);
@@ -47,16 +47,18 @@ test('global landing page is discoverable from homepage and uses the shared site
 
 test('primary navigation follows category order and exposes the international hub in the All menu', () => {
   const shell=fs.readFileSync(path.join(root,'assets/site-shell.js'),'utf8');
-  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
+  assert.ok(shell.includes('primaryLinks=[[nav.home,localeHome[currentLocale]],links[1],["Economics",r+"economic-calculators.html"],["Insurance",r+"insurance-calculators.html"],[nav.all,r+"site-directory.html"],[currentLocale==="hi"?"मेरे टूल्स":"My Tools","/calculator/my-tools.html"],links[2],links[3],[nav.global,globalCalculatorsUrl]]'), "Business Tools, Economics and Insurance must be top-level Header items before All Calculators.");
   assert.ok(shell.includes('productLinks=[[productLabels.portal,productBase+"portal.html"],[productLabels.dashboard,productBase+"dashboard.html"],[productLabels.admin,productBase+"admin.html"],[productLabels.saas,productBase+"saas.html"]]'));
   assert.ok(shell.includes("moreCategoryLinks=["));
   for(const category of ["Agriculture","Mathematics","Physics","Chemistry","Biology","Science"]){
-    assert.ok(shell.includes('["'+category+'"'),category+" must remain included in More navigation");
+    const doubleQuoted = shell.includes('["'+category+'"');
+    const singleQuoted = shell.includes("['"+category+"'");
+    assert.ok(doubleQuoted || singleQuoted, category+" must remain included in More navigation");
   }
   const moreCategoryStart=shell.indexOf("moreCategoryLinks=[");
   const moreCategoryEnd=shell.indexOf("],moreLinks=",moreCategoryStart);
   const moreCategoryMarkup=shell.slice(moreCategoryStart,moreCategoryEnd);
-  assert.ok(!moreCategoryMarkup.includes("Economics") && !moreCategoryMarkup.includes("Insurance"), "Economics and Insurance must not remain in More.");
+  assert.ok(moreCategoryMarkup.includes("['Economics'") && moreCategoryMarkup.includes("['Insurance'"), "Existing Economics and Insurance links remain available in More while also appearing in top-level navigation.");
   assert.ok(shell.includes('moreLinks=[...productLinks,...moreCategoryLinks,links[4],links[5]'), 'Existing More menu links must remain after the remaining subject categories.');
   assert.match(shell,/fc-more-navigation/);
   assert.match(shell,/fc-all-calculators-link/);
@@ -82,7 +84,8 @@ test('shared footer retains Sitemap; regional preferences stay in Settings and S
 
   assert.ok(shell.includes("regionalMarkup.innerHTML=currencyControl+countryControl+unitControl") && shell.includes("regionalControlsSource.append(...regionalMarkup.children)"), 'Country & format and Units must remain staged for Settings.');
   assert.ok(shell.includes("regionalSettingsControls.appendChild(countryFormatLabel)") && shell.includes("regionalSettingsControls.appendChild(unitControl2)") && shell.includes("panel.append(regionalSettingsControls)"), 'Country & format and Units remain available as synchronized Settings mirrors.');
-  assert.ok(shell.includes('p==="/"&&currentLocale!=="en"&&location.replace(localeHome[currentLocale]+location.search+location.hash)'), 'The root page must respect a saved or browser-supported language preference by default.');
+  assert.ok(shell.includes('Country and language preferences are non-blocking'), 'Country and language preferences must not redirect the current public URL.');
+  assert.doesNotMatch(shell, /location\.replace\(localeHome\[currentLocale\]/, 'The root page must remain on the requested public URL.');
   assert.ok(!headerMarkup.includes('Sitemap'), 'Sitemap must not appear in the All Calculators dropdown.');
   assert.ok(shell.includes('markCurrentNavigation(activeHeader.querySelector("#fc-primary-navigation"))') && shell.includes('markCurrentNavigation(f.querySelector(".fc-global-footer-links"))'), 'Only the current page item should be highlighted in each navigation region.');
   assert.ok(shell.includes('const activeHeader=h;'), 'Active state must target the mounted canonical header, not a replaced legacy node.');
@@ -238,7 +241,7 @@ test('expanded More navigation renders every secondary link as a full-width menu
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\{[\s\S]*?width:100%!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation\[open\]>\.fc-more-menu\{[\s\S]*?display:grid!important/);
   assert.match(css, /\.fc-top-row>\.fc-global-links\.fc-nav-open>\.fc-more-navigation>\.fc-more-menu>a\{[^}]*width:100%!important[^}]*min-height:46px!important/);
-  assert.match(serviceWorker, /friendly-calculator-public-v17/);
+  assert.match(serviceWorker, /friendly-calculator-public-v31/);
   assert.match(serviceWorker, /__fc_home_refresh/);
   assert.match(serviceWorker, /searchParams\.set\('__fc_home_refresh',\s*CACHE_NAME\)/);
 });
@@ -279,4 +282,18 @@ test('language selector refreshes the published locale catalogue instead of reus
   assert.equal(catalogue.locales.length, catalogue.total, 'Every configured locale must be represented in the catalogue.');
   assert.ok(catalogue.locales.some(locale => locale.code === 'hi'), 'Hindi must remain in the language catalogue.');
   assert.ok(catalogue.locales.some(locale => locale.code === 'en'), 'English must remain in the language catalogue.');
+});
+
+
+test('AI-Powered maker badge appears in both shared and fail-safe footers', () => {
+  const shell = fs.readFileSync(path.join(root, 'assets/site-shell.js'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'assets/site-shell.css'), 'utf8');
+  const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.ok(shell.includes('badge.className="fc-ai-powered-badge-wrap"'), 'Fail-safe Footer must include the AI-Powered badge wrapper.');
+  assert.ok(shell.includes('class="fc-ai-powered-badge-wrap"'), 'Canonical shared Footer must include the AI-Powered badge wrapper.');
+  assert.equal((shell.match(/https:\/\/ai-powered\.com\/mcp\/friendly-calculator\?utm_source=badge/g) || []).length, 2, 'Both Footer render paths must link to the official Friendly Calculator listing.');
+  assert.equal((shell.match(/https:\/\/ai-powered\.com\/badge\/featured\/friendly-calculator\.svg\?votes=1/g) || []).length, 2, 'Both Footer render paths must load the official featured badge asset.');
+  assert.ok(shell.includes('alt="Friendly Calculator on AI-Powered"') && shell.includes('rel="noopener noreferrer"'), 'Badge image must have useful alternative text and safe external-link attributes.');
+  assert.ok(css.includes('footer.fc-global-footer .fc-ai-powered-badge img{') && css.includes('height:54px!important'), 'Badge must retain its declared display dimensions in the shared Footer.');
+  assert.match(serviceWorker, /friendly-calculator-public-v31/);
 });

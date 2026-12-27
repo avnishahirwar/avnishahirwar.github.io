@@ -19,9 +19,11 @@ jobs:
         with:
           node-version: 22
       - name: Build the complete published calculator catalogue
-        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=300 && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs && node scripts/generate-human-sitemap.cjs
+        run: node scripts/merge-search-index.cjs && node scripts/adsense-quality-pass.cjs --threshold=500 && node scripts/generate-sitemaps.cjs && node scripts/build-site-directory.cjs && node scripts/generate-physics-calculator-directory.cjs && node scripts/sync-calculator-counts.cjs && node scripts/build-what-we-do.cjs && node scripts/build-bank-rates.cjs && python3 scripts/add-quality-batch-16.py && python3 scripts/add-quality-batch-17.py && python3 scripts/add-quality-batch-18.py && python3 scripts/add-quality-batch-19.py && node scripts/prerender-equation-forms.cjs && node scripts/generate-human-sitemap.cjs && python3 scripts/add-quality-batch-23.py && python3 scripts/add-quality-batch-24.py && python3 scripts/add-quality-batch-25.py && python3 scripts/add-home-finance-links.py && python3 scripts/add-quality-batch-26.py && python3 scripts/add-quality-batch-27.py && python3 scripts/add-quality-batch-28.py && python3 scripts/add-quality-batch-29.py && python3 scripts/add-quality-batch-30.py && python3 scripts/add-quality-batch-31.py && python3 scripts/add-quality-batch-32.py && python3 scripts/add-quality-batch-33.py && python3 scripts/add-quality-batch-34.py && python3 scripts/add-quality-batch-35.py && python3 scripts/medical-dose-safety.py && python3 scripts/finance-ymyl.py && python3 scripts/seo-sweep-fix.py
       - name: Verify AdSense publisher script is production-host-only
         run: node --test tests/adsense-domain-gate.test.cjs
+      - name: Run ExoClick banner zone and TCF safety tests
+        run: node --test tests/exoclick-banner.test.cjs
       - name: Run calculator search matcher regression tests
         run: node --test tests/search-matcher-acronyms.test.cjs
       - name: Run homepage lazy-widget loading regression tests
@@ -40,8 +42,10 @@ jobs:
         run: node --test tests/salary-breakup-calculator.test.cjs
       - name: Run Loan and Credit Hub regression tests
         run: node --test tests/loan-credit-hub.test.cjs
+      - name: Run AI-Powered Footer badge regression tests
+        run: node --test tests/ai-powered-footer-badge.test.cjs
       - name: Run calculator regression tests
-        run: node --test tests/calculator-formulas.test.cjs tests/extended-science-astrology.test.cjs tests/api-platform.test.cjs tests/combination-calculator.test.cjs tests/language-routing.test.cjs tests/hindi-rural-localization.test.cjs tests/fc-math-expansion.test.cjs tests/fc-home-productivity-expansion.test.cjs tests/fc-construction-expansion.test.cjs tests/financial-yml-content.test.cjs tests/global-fx-hreflang.test.cjs tests/international-seo.test.cjs tests/global-locale.test.cjs tests/country-routing.test.cjs tests/us-uk-mortgage-calculators.test.cjs tests/us-sales-tax-calculator.test.cjs tests/us-auto-loan-calculator.test.cjs tests/us-personal-loan-calculator.test.cjs tests/uk-mortgage-overpayment-calculator.test.cjs tests/uk-workplace-pension-calculator.test.cjs tests/study-calculator.test.cjs tests/international-seo-diagnostic.test.cjs tests/brand-discovery.test.cjs tests/global-locale-sitemaps.test.cjs tests/us-additional-medicare-tax.test.cjs tests/brazil-indonesia-payroll.test.cjs tests/international-calculators.test.cjs tests/human-sitemap.test.cjs tests/worldwide-mortgage-calculator.test.cjs tests/mortgage-tools.test.cjs tests/trigonometry-calculator.test.cjs tests/uk-us-expansion.test.cjs tests/uk-student-loan-us-affordability.test.cjs tests/calculator-learning-center.test.cjs tests/geometry-density-reference-batch.test.cjs tests/five-subject-learning-guides.test.cjs tests/subject-reference-quality-batch.test.cjs
+        run: node --test tests/calculator-formulas.test.cjs tests/extended-science-astrology.test.cjs tests/api-platform.test.cjs tests/combination-calculator.test.cjs tests/language-routing.test.cjs tests/hindi-rural-localization.test.cjs tests/fc-math-expansion.test.cjs tests/fc-home-productivity-expansion.test.cjs tests/fc-construction-expansion.test.cjs tests/financial-yml-content.test.cjs tests/global-fx-hreflang.test.cjs tests/international-seo.test.cjs tests/global-locale.test.cjs tests/country-routing.test.cjs tests/us-uk-mortgage-calculators.test.cjs tests/us-sales-tax-calculator.test.cjs tests/us-auto-loan-calculator.test.cjs tests/us-personal-loan-calculator.test.cjs tests/uk-mortgage-overpayment-calculator.test.cjs tests/uk-workplace-pension-calculator.test.cjs tests/study-calculator.test.cjs tests/international-seo-diagnostic.test.cjs tests/brand-discovery.test.cjs tests/global-locale-sitemaps.test.cjs tests/us-additional-medicare-tax.test.cjs tests/brazil-indonesia-payroll.test.cjs tests/international-calculators.test.cjs tests/human-sitemap.test.cjs tests/worldwide-mortgage-calculator.test.cjs tests/mortgage-tools.test.cjs tests/trigonometry-calculator.test.cjs tests/uk-us-expansion.test.cjs tests/uk-student-loan-us-affordability.test.cjs tests/calculator-learning-center.test.cjs tests/geometry-density-reference-batch.test.cjs tests/five-subject-learning-guides.test.cjs tests/subject-reference-quality-batch.test.cjs tests/home-country-visibility.test.cjs tests/home-country-catalogue.test.cjs
   catalogue-audit:
     runs-on: ubuntu-latest
     steps:
@@ -53,6 +57,8 @@ jobs:
           node-version: 22
       - name: Audit all English and localized calculator routes
         run: node scripts/audit-calculator-catalogue.cjs
+      - name: Audit HTML structure and inline scripts
+        run: node scripts/audit-html-structure.cjs
       - name: Upload catalogue audit report
         uses: actions/upload-artifact@v4
         with:

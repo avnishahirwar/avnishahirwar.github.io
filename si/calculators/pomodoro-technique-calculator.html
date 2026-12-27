@@ -86,4 +86,4 @@ if(FC.ok)FC.dok=FC.ok;Object.assign(FC,B);window.FC=FC;const $=id=>document.getE
 function run(){const n=FC.v('n'),w=FC.v('w'),sb=FC.v('sb'),lb=FC.v('lb'),ev=FC.v('ev'),st=FC.tm('st');if(!FC.ok(n,w,sb,lb,ev)||n<1||!Number.isInteger(n)||w<=0||ev<1){out.textContent='Enter a whole number of pomodoros and positive block lengths.';return}
 const gaps=n-1,L=Math.floor(gaps/ev),S=gaps-L,work=n*w,brk=S*sb+L*lb,tot=work+brk,rows=[['Focus time',FC.dur(work)],['Short breaks',S+' × '+sb+' min'],['Long breaks',L+' × '+lb+' min'],['Share of time spent focused',FC.num(work/tot*100,1)+'%']];
 if(Number.isFinite(st))rows.push(['Finish time',FC.clock(st+tot)]);out.innerHTML=FC.big('Total session: '+FC.dur(tot))+FC.table(rows)}
-$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261205-locale-sticky-v1" defer></script></body></html>
+$("calculate").addEventListener("click",run);$("fc-form").addEventListener("change",run);try{run()}catch(e){}})();</script><script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script></body></html>
