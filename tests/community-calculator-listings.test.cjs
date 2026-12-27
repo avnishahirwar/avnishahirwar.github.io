@@ -71,7 +71,7 @@ test('community directory provides search, detail, embedded preview and share UR
   assert.match(directoryJs, /action:'directory'|request\('directory'/);
   assert.match(directoryJs, /request\('detail'/);
   assert.match(directoryJs, /custom-calculator\/view\.html/);
-  assert.match(directoryJs, /Copy listing URL/);
+  assert.match(directoryHtml, /id="copy-listing-url"/);
   assert.match(directoryJs, /\.textContent\s*=/);
   assert.doesNotMatch(directoryJs, /\.innerHTML\s*=/);
   assert.match(directoryJs, /canonical\.href=url/);
@@ -91,7 +91,7 @@ test('admin review route is noindex and calls protected server actions', () => {
 test('creator marketplace and public directory are connected without paid checkout language', () => {
   assert.match(marketplaceHtml, /Create and submit a calculator/);
   assert.match(marketplaceHtml, /Browse approved calculators/);
-  assert.match(marketplaceHtml, /review and approval/i);
+  assert.match(marketplaceHtml, /quality review/i);
   assert.match(marketplaceHtml, /community-calculators/);
   assert.match(sitemap, /https:\/\/friendlycalculator\.in\/community-calculators\//);
   assert.doesNotMatch(sitemap, /admin-calculator-listings/);
