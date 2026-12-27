@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-7201974268016404">
+<title>Wales LTT Calculator | Land Transaction Tax Rates & Bands</title>
+<meta name="description" content="Estimate Wales Land Transaction Tax on a home purchase using the current main and higher residential rates, bands and worked examples.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/international/wales-ltt-calculator.html">
+<link rel="alternate" hreflang="en-GB" href="https://friendlycalculator.in/international/wales-ltt-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://friendlycalculator.in/international/wales-ltt-calculator.html">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="Wales LTT Calculator | Land Transaction Tax Rates & Bands">
+<meta property="og:description" content="Estimate Welsh Land Transaction Tax using the main or higher residential rate bands published by the Welsh Revenue Authority.">
+<meta property="og:url" content="https://friendlycalculator.in/international/wales-ltt-calculator.html">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta property="og:image:alt" content="Friendly Calculator — Wales Land Transaction Tax calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wales LTT Calculator | Land Transaction Tax">
+<meta name="twitter:description" content="Estimate Welsh residential Land Transaction Tax with main or higher rates, band calculations and official source links.">
+<meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta name="twitter:image:alt" content="Wales Land Transaction Tax calculator — Friendly Calculator">
+<script type="application/ld+json">[
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wales Land Transaction Tax Calculator","url":"https://friendlycalculator.in/international/wales-ltt-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which Welsh LTT main rates does this calculator use?","acceptedAnswer":{"@type":"Answer","text":"For residential transactions with an effective date on or after 10 October 2022, it uses 0% to £225,000, 6% to £400,000, 7.5% to £750,000, 10% to £1.5 million and 12% above £1.5 million."}},
+{"@type":"Question","name":"When do higher residential LTT rates apply in Wales?","acceptedAnswer":{"@type":"Answer","text":"Higher residential rates may apply when a buyer purchases a residential property worth £40,000 or more, already owns one or more residential properties and is not replacing a main residence under the qualifying rules. Companies and some trusts may also be subject to higher rates."}},
+{"@type":"Question","name":"What higher LTT rates are used?","acceptedAnswer":{"@type":"Answer","text":"For transactions with an effective date on or after 11 December 2024, the higher residential rates are 5% to £180,000, 8.5% to £250,000, 10% to £400,000, 12.5% to £750,000, 15% to £1.5 million and 17% above £1.5 million."}},
+{"@type":"Question","name":"Does replacing my main residence always avoid higher rates?","acceptedAnswer":{"@type":"Answer","text":"Not in every circumstance. There are conditions and transitional rules; check the Welsh Revenue Authority guidance for your circumstances."}},
+{"@type":"Question","name":"Is this an official LTT return?","acceptedAnswer":{"@type":"Answer","text":"No. It is an educational estimate for standard residential purchases and does not replace a Welsh Revenue Authority return or professional advice."}}
+]}]</script>
+<style>
+body{margin:0;background:#f5f7f9;color:#172638;font:16px/1.7 system-ui,sans-serif}
+main{width:min(940px,92%);margin:28px auto 56px}
+.hero{background:#101c2c;color:#fff;padding:26px;border-radius:14px}
+.hero p{color:#dce5ed}
+.panel{background:#fff;border:1px solid #dfe5eb;border-radius:12px;padding:20px;margin:18px 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.field{display:grid;gap:6px;font-weight:650}
+.field input,.field select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #aeb9c4;border-radius:8px;font:inherit}
+.actions{margin-top:14px}
+.actions button{background:#101c2c;color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:750;cursor:pointer}
+.result{background:#edf3f7;padding:16px;border-radius:10px;margin-top:16px}
+.result-total{font-size:1.35rem;font-weight:800}
+.error{color:#a21b1b;font-weight:700}
+.muted{color:#5c6d7e}
+.faq details{border-top:1px solid #dfe5eb;padding:12px 0}
+.faq summary{font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid #dfe5eb;padding:9px;text-align:left}
+@media(max-width:600px){.panel{padding:16px}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="fc-main-content">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/uk/">United Kingdom calculators</a> / Wales LTT</nav>
+<header class="hero">
+<p>WALES · GBP · RESIDENTIAL PROPERTY</p>
+<h1>Wales Land Transaction Tax Calculator</h1>
+<p>Estimate Welsh residential Land Transaction Tax (LTT) using the main rates or higher residential rates. Wales has its own property transaction tax, separate from England and Northern Ireland SDLT and Scotland LBTT.</p>
+</header>
+<section class="panel">
+<h2>Calculate estimated Welsh LTT</h2>
+<form id="wales-ltt-form">
+<div class="fields">
+<label class="field">Residential purchase price (£)
+<input id="wales-price" type="number" min="0" step="100" value="400000" required>
+</label>
+<label class="field">Buyer situation
+<select id="wales-scenario">
+<option value="main">Main residence / replacing main residence where main rates apply</option>
+<option value="additional">Additional residential property — higher rates may apply</option>
+</select>
+</label>
+</div>
+<div class="actions"><button type="submit">Calculate LTT estimate</button></div>
+<p id="wales-error" class="error" role="alert"></p>
+<div id="wales-result" class="result" role="status" aria-live="polite">Enter a purchase price and calculate your estimate.</div>
+</form>
+</section>
+<section class="panel">
+<h2>Main residential LTT rates</h2>
+<table><thead><tr><th>Purchase-price portion</th><th>Rate</th></tr></thead><tbody>
+<tr><td>Up to £225,000</td><td>0%</td></tr>
+<tr><td>Over £225,000 to £400,000</td><td>6%</td></tr>
+<tr><td>Over £400,000 to £750,000</td><td>7.5%</td></tr>
+<tr><td>Over £750,000 to £1,500,000</td><td>10%</td></tr>
+<tr><td>Over £1,500,000</td><td>12%</td></tr>
+</tbody></table>
+<h2>Higher residential LTT rates</h2>
+<table><thead><tr><th>Purchase-price portion</th><th>Rate</th></tr></thead><tbody>
+<tr><td>Up to £180,000</td><td>5%</td></tr>
+<tr><td>Over £180,000 to £250,000</td><td>8.5%</td></tr>
+<tr><td>Over £250,000 to £400,000</td><td>10%</td></tr>
+<tr><td>Over £400,000 to £750,000</td><td>12.5%</td></tr>
+<tr><td>Over £750,000 to £1,500,000</td><td>15%</td></tr>
+<tr><td>Over £1,500,000</td><td>17%</td></tr>
+</tbody></table>
+<p>The higher rates above apply to effective dates on or after 11 December 2024. The main residential schedule shown applies to effective dates on or after 10 October 2022. Higher rates generally apply to relevant residential purchases worth £40,000 or more, subject to ownership and replacement-of-main-residence rules.</p>
+</section>
+<section class="panel">
+<h2>Formula and worked examples</h2>
+<p>LTT is progressive. For each band, multiply only the portion of the purchase price falling within that band by its rate, then add the band amounts.</p>
+<ul>
+<li><strong>£400,000 main-rate purchase:</strong> 6% of £175,000 above £225,000 = £10,500 estimated LTT.</li>
+<li><strong>£400,000 higher-rate purchase:</strong> 5% of £180,000 + 8.5% of £70,000 + 10% of £150,000 = £29,950 estimated LTT.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Important assumptions and limitations</h2>
+<ul>
+<li>Residential property only. Non-residential and mixed-use transactions use different rates.</li>
+<li>Higher rates may apply when a buyer already owns one or more residential properties and is not replacing a main residence under the qualifying rules. Companies and some trusts may also be within the higher-rate rules.</li>
+<li>The scenario selection is an estimate, not an eligibility assessment. Main-residence replacement, effective dates, transitional contract conditions and reliefs can affect the result.</li>
+<li>Linked transactions, lease-rent calculations, multiple dwellings relief and unusual transactions are not modeled.</li>
+<li>Rates checked 27 December 2026 against Welsh Revenue Authority published tables.</li>
+</ul>
+</section>
+<section class="panel faq">
+<h2>Frequently asked questions</h2>
+<details><summary>What are the current main residential LTT bands?</summary><p>For effective dates on or after 10 October 2022, the main rates are 0% to £225,000, 6% to £400,000, 7.5% to £750,000, 10% to £1.5 million and 12% above £1.5 million.</p></details>
+<details><summary>When do higher residential rates apply?</summary><p>They may apply if the purchase is £40,000 or more, you already own one or more residential properties and you are not replacing a main residence under the qualifying rules. Companies and some trusts may also be subject to higher rates.</p></details>
+<details><summary>What higher rates does this calculator use?</summary><p>For effective dates on or after 11 December 2024, the higher rates are 5%, 8.5%, 10%, 12.5%, 15% and 17% across the published property-price bands.</p></details>
+<details><summary>Does replacing my main residence always mean the main rates apply?</summary><p>No. Conditions and transitional rules apply. Check the Welsh Revenue Authority guidance for your specific facts before relying on an estimate.</p></details>
+<details><summary>Is this a tax return or legal advice?</summary><p>No. It is an educational estimate for standard residential purchases, not an official return or tax, legal or financial advice.</p></details>
+</section>
+<section class="panel">
+<h2>Official source and related calculators</h2>
+<ul><li><a href="https://www.gov.wales/land-transaction-tax-rates-and-bands" rel="noopener noreferrer">Welsh Revenue Authority — Land Transaction Tax rates and bands</a></li><li><a href="https://www.gov.wales/written-statement-draft-budget-2026-27-welsh-taxes" rel="noopener noreferrer">Welsh Government — 2026–27 Budget statement confirming residential LTT rates and thresholds remain unchanged</a></li><li><a href="https://www.gov.wales/higher-rates-land-transaction-tax-overview" rel="noopener noreferrer">Welsh Revenue Authority — Higher residential rates guidance</a></li></ul>
+<p><a href="/uk/">More United Kingdom calculators</a> · <a href="/calculators/uk-stamp-duty-calculator.html">England and Northern Ireland SDLT</a> · <a href="/international/scotland-lbtt-calculator.html">Scotland LBTT calculator</a></p>
+</section>
+<p class="muted">Free educational estimate. Confirm your effective date, eligibility and final liability with the Welsh Revenue Authority or a qualified conveyancer or tax professional.</p>
+</main>
+<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+<script src="/assets/uk-regional-property-tax.js" defer></script>
+<script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script>
+<script src="/assets/site-chrome.js?v=1" defer></script>
+</body></html>
