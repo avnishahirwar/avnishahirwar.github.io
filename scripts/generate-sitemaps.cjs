@@ -81,10 +81,27 @@ function isNoindex(html) {
 }
 
 let lastmodByFile;
+let lastmodByLoc;
+
+function isShallowGitCheckout() {
+  try {
+    return execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 10000
+    }).trim() === 'true';
+  } catch {
+    return true;
+  }
+}
 
 function loadLastmodMap() {
   if (lastmodByFile) return lastmodByFile;
   lastmodByFile = new Map();
+  // A shallow checkout cannot provide the latest commit date for every page.
+  // In that case use the existing sitemap as the historical source of truth.
+  if (isShallowGitCheckout()) return lastmodByFile;
   try {
     // Read file dates in one Git history walk instead of spawning a process
     // for every HTML page in the repository.
@@ -107,13 +124,47 @@ function loadLastmodMap() {
       }
     }
   } catch {
-    // lastmod is optional; keep the sitemap valid if Git history is unavailable.
+    // Fall back to the prior sitemap when Git history is unavailable.
   }
   return lastmodByFile;
 }
 
-function getLastmod(file) {
-  return loadLastmodMap().get(file) || '';
+function loadLastmodByLoc() {
+  if (lastmodByLoc) return lastmodByLoc;
+  lastmodByLoc = new Map();
+  try {
+    const existing = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    for (const chunk of existing.split('<url>').slice(1)) {
+      const close = chunk.indexOf('</url>');
+      if (close < 0) continue;
+      const entry = chunk.slice(0, close);
+      const readTag = tag => {
+        const openTag = '<' + tag + '>';
+        const closeTag = '</' + tag + '>';
+        const openAt = entry.indexOf(openTag);
+        if (openAt < 0) return '';
+        const valueAt = openAt + openTag.length;
+        const closeAt = entry.indexOf(closeTag, valueAt);
+        return closeAt < 0 ? '' : entry.slice(valueAt, closeAt).trim();
+      };
+      const loc = readTag('loc');
+      const date = readTag('lastmod');
+      const parsedDate = new Date(date);
+      const validDate = date.length === 10 &&
+        date[4] === '-' && date[7] === '-' &&
+        !Number.isNaN(parsedDate.valueOf()) &&
+        parsedDate.toISOString().slice(0, 10) === date;
+      if (loc && validDate) lastmodByLoc.set(loc, date);
+    }
+  } catch {
+    // New pages still receive today's date if no prior sitemap is available.
+  }
+  return lastmodByLoc;
+}
+function getLastmod(file, loc) {
+  return loadLastmodMap().get(file) ||
+    loadLastmodByLoc().get(loc) ||
+    new Date().toISOString().slice(0, 10);
 }
 
 function xmlEscape(value) {
@@ -136,7 +187,7 @@ function build() {
     // otherwise drop the English page from the sitemap entirely.
     const localized = value => LANGUAGE_PREFIXES.has(value.split('/')[0]);
     if (existing && !(localized(existing.file) && !localized(file))) continue;
-    entryByLoc.set(loc, { loc, lastmod: getLastmod(file), file });
+    entryByLoc.set(loc, { loc, lastmod: getLastmod(file, loc), file });
   }
 
   const allEntries = [...entryByLoc.values()];
