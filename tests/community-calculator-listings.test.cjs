@@ -80,9 +80,9 @@ test('admin review route is noindex and calls protected server actions', () => {
   assert.match(adminHtml, /app_metadata\?\.role!=='admin'/);
   assert.match(adminHtml, /api\('admin-list'\)/);
   assert.match(adminHtml, /api\('admin-review'/);
-  assert.match(adminHtml, /status:'approved'/);
-  assert.match(adminHtml, /status:'changes_requested'/);
-  assert.match(adminHtml, /status:'rejected'/);
+  assert.match(adminHtml, /act\('Approve & publish','approved'/);
+  assert.match(adminHtml, /act\('Request changes','changes_requested'/);
+  assert.match(adminHtml, /act\('Reject','rejected'/);
   assert.match(adminHtml, /status:'suspended'/);
 });
 
