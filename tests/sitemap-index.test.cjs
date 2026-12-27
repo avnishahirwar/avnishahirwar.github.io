@@ -44,15 +44,15 @@ test('canonical sitemap gives every public URL a valid lastmod date', () => {
 
 test('sitemap generation preserves historical lastmod values on shallow checkouts', () => {
   const sitemapGenerator = fs.readFileSync(path.join(root, 'scripts', 'generate-sitemaps.cjs'), 'utf8');
-  assert.match(sitemapGenerator, /function isShallowGitCheckout\\(\\)/);
-  assert.match(sitemapGenerator, /if \\(isShallowGitCheckout\\(\\)\\) return lastmodByFile;/);
-  assert.match(sitemapGenerator, /function loadLastmodByLoc\\(\\)/);
-  assert.match(sitemapGenerator, /loadLastmodByLoc\\(\\)\\.get\\(loc\\)/);
+  assert.ok(sitemapGenerator.includes("function isShallowGitCheckout()"));
+  assert.ok(sitemapGenerator.includes("if (isShallowGitCheckout()) return lastmodByFile;"));
+  assert.ok(sitemapGenerator.includes("function loadLastmodByLoc()"));
+  assert.ok(sitemapGenerator.includes("loadLastmodByLoc().get(loc)"));
 });
 
 test('UK and US sitemap includes the Scotland and Wales property-tax editions', () => {
   const ukUsSitemap = fs.readFileSync(path.join(root, 'sitemap-uk-us.xml'), 'utf8');
-  const urls = [...ukUsSitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
+  const urls = [...ukUsSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.ok(urls.includes('https://friendlycalculator.in/international/scotland-lbtt-calculator.html'));
   assert.ok(urls.includes('https://friendlycalculator.in/international/wales-ltt-calculator.html'));
   assert.equal(urls.length, new Set(urls).size, 'UK/US sitemap URLs are unique');
