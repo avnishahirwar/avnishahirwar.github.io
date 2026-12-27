@@ -112,7 +112,7 @@ jobs:
       - name: Validate new global sector calculator formulas
         run: node --test tests/sector-calculators.test.cjs
       - name: Validate calculator formulas
-        run: node --test tests/calculator-formulas.test.cjs
+        run: node --test tests/calculator-formulas.test.cjs tests/cps-calculator.test.cjs
       - name: Validate advanced finance calculator formulas and sources
         run: node --test tests/advanced-finance-tools.test.cjs
       - name: Validate religious and donation calculators
