@@ -54,7 +54,7 @@ jobs:
             exit 1
           fi
 
-      - name: Inject universal contrast stylesheet
+      - name: Inject Prime theme and universal contrast stylesheets
         run: python3 scripts/inject-contrast-stylesheet.py _site
 
       - name: Test deploy-time link repair
