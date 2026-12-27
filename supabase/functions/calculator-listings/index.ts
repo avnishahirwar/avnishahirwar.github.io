@@ -55,7 +55,11 @@ function readConfig() {
   const secrets = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
   const secret = secrets.default || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") || "{}");
-  const publishable = publishableKeys.default || "";
+  // The publishable key is intentionally public and is already present in the
+  // Friendly Calculator browser client. Fall back to Supabase's legacy anon
+  // env for projects that expose it; no new secret is required.
+  const publishable = publishableKeys.default || Deno.env.get("SUPABASE_ANON_KEY") ||
+    "sb_publishable_zFqzEsppitLusrbVtSakQQ_plPLsg-C";
   if (!url || !secret || !publishable) throw new Error("Calculator listing service is not configured.");
   return { url, secret, publishable };
 }
@@ -359,7 +363,7 @@ async function withdrawListing(req: Request, admin: any, user: any, body: any) {
     .update({ status: "withdrawn", updated_at: new Date().toISOString() })
     .eq("id", id)
     .eq("owner_id", user.id)
-    .in("status", ["pending", "changes_requested", "approved"])
+    .in("status", ["pending", "changes_requested", "approved", "suspended"])
     .select("id,status,slug")
     .maybeSingle();
   if (error) throw error;
@@ -442,7 +446,8 @@ Deno.serve(async (req: Request) => {
     const action = clean(body.action, 40);
     const auth = await authenticate(req, url, publishable);
     if (!auth.user) return reply(req, { error: auth.error || "Unauthorized" }, 401);
-    const isAdmin = auth.user.app_metadata?.role === "admin";
+    const user = auth.user;
+    const isAdmin = user.app_metadata?.role === "admin";
 
     if (action === "admin-list") {
       if (!isAdmin) return reply(req, { error: "Admin access is required." }, 403);
@@ -450,15 +455,14 @@ Deno.serve(async (req: Request) => {
     }
     if (action === "admin-review") {
       if (!isAdmin) return reply(req, { error: "Admin access is required." }, 403);
-      return await adminReview(req, admin, auth.user, body);
+      return await adminReview(req, admin, user, body);
     }
 
-    const verified = getUserOrReply(req, url, publishable);
-    const verifiedAuth = await verified;
-    if (!verifiedAuth.user) return verifiedAuth.response!;
-    if (action === "submit") return await submitListing(req, admin, verifiedAuth.user, body);
-    if (action === "mine") return await myListings(req, admin, verifiedAuth.user);
-    if (action === "withdraw") return await withdrawListing(req, admin, verifiedAuth.user, body);
+    const verificationError = requireVerifiedEmail(user);
+    if (verificationError) return reply(req, { error: verificationError, code: "EMAIL_NOT_VERIFIED" }, 403);
+    if (action === "submit") return await submitListing(req, admin, user, body);
+    if (action === "mine") return await myListings(req, admin, user);
+    if (action === "withdraw") return await withdrawListing(req, admin, user, body);
     return reply(req, { error: "Unknown action." }, 400);
   } catch (error) {
     const message = error instanceof Error ? error.message : "The listing request could not be completed.";
