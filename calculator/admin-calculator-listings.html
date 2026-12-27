@@ -118,9 +118,7 @@ function renderQueue(items){
    actions.appendChild(node('span','muted small','Approval generates the creator’s public listing URL.'));
    card.appendChild(actions);
   } else if(item.status==='approved'){
-   const actions=node('div','actions');const button=node('button','reject','Suspend public listing');button.type='button';button.addEventListener('click',async()=>{
-    if(note.value.trim().length<10){message('dashboard-status','A review explanation is required before suspending a public listing.',true);return;}
-   }); 
+   const actions=node('div','actions');const button=node('button','reject','Suspend public listing');button.type='button';
    const note=node('textarea','');note.maxLength=1200;note.placeholder='Reason for suspension (at least 10 characters).';card.appendChild(note);
    button.addEventListener('click',async()=>{if(note.value.trim().length<10){message('dashboard-status','Enter a suspension reason of at least 10 characters.',true);return;}button.disabled=true;try{await api('admin-review',{id:item.id,status:'suspended',reviewNote:note.value.trim()});message('dashboard-status','Listing suspended and removed from the public directory.');await loadQueue();}catch(error){message('dashboard-status',error.message,true);}finally{button.disabled=false;}});
    actions.appendChild(button);card.appendChild(actions);
