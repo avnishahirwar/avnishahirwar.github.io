@@ -50,6 +50,14 @@ test('sitemap generation preserves historical lastmod values on shallow checkout
   assert.match(sitemapGenerator, /loadLastmodByLoc\\(\\)\\.get\\(loc\\)/);
 });
 
+test('UK and US sitemap includes the Scotland and Wales property-tax editions', () => {
+  const ukUsSitemap = fs.readFileSync(path.join(root, 'sitemap-uk-us.xml'), 'utf8');
+  const urls = [...ukUsSitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
+  assert.ok(urls.includes('https://friendlycalculator.in/international/scotland-lbtt-calculator.html'));
+  assert.ok(urls.includes('https://friendlycalculator.in/international/wales-ltt-calculator.html'));
+  assert.equal(urls.length, new Set(urls).size, 'UK/US sitemap URLs are unique');
+});
+
 test('robots declares the top-level sitemap index and keeps crawler policy public', () => {
   assert.match(robots, new RegExp(`Sitemap: ${origin.replace('.', '\\.')}/sitemap-index\\.xml`));
   assert.match(robots, /User-agent:\s*\*/i);
