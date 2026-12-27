@@ -87,6 +87,8 @@ test('five new country tax pages are self-canonical, indexable, localized and so
     const hub = read('international/' + slug + '/index.html');
     assert.match(page, new RegExp('<html lang="' + lang + '">'));
     assert.match(page, /<meta name="robots" content="index,follow/);
+    assert.match(page, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
+    assert.match(hub, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
     const canonical = page.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert.ok(canonical, 'Missing canonical on ' + calculator);
     assert.ok(!seen.has(canonical), 'Duplicate canonical: ' + canonical);
