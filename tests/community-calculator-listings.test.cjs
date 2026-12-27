@@ -94,6 +94,7 @@ test('creator marketplace and public directory are connected without paid checko
   assert.match(marketplaceHtml, /review and approval/i);
   assert.match(marketplaceHtml, /community-calculators/);
   assert.match(sitemap, /https:\/\/friendlycalculator\.in\/community-calculators\//);
+  assert.doesNotMatch(sitemap, /admin-calculator-listings/);
   assert.match(homepage, /href="\/marketplace\/">list your calculator/);
   assert.match(siteShell, /Creator Marketplace","\/marketplace\//);
   assert.match(siteShell, /Community Calculators","\/community-calculators\//);
