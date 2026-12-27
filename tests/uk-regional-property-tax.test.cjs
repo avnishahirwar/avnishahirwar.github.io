@@ -73,7 +73,7 @@ test('Visible worked examples match the calculation engine', () => {
   assert.ok(scotlandPage.includes('estimated LBTT £13,350'));
   assert.ok(scotlandPage.includes('estimated LBTT £12,750'));
   assert.ok(scotlandPage.includes('£13,350 LBTT + £32,000 ADS = £45,350'));
-  assert.ok(walesPage.includes('estimated LTT £10,500'));
+  assert.ok(walesPage.includes('£10,500 estimated LTT'));
   assert.ok(walesPage.includes('£29,950 estimated LTT'));
 });
 
