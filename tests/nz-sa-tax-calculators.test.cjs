@@ -84,11 +84,11 @@ test('New Zealand calculator page is indexable, canonical, localized and cites I
 test('New Zealand and South Africa calculator pages have substantive local tax guidance', () => {
   for (const file of ['international/new-zealand-income-tax-calculator.html','international/south-africa-income-tax-calculator.html']) {
     const html = read(file);
-    let visible = html.replace(/<(script|style|svg|noscript)[\\s\\S]*?<\\/\\1>/gi, ' ');
-    const main = visible.match(/<main[\\s\\S]*?<\\/main>/i);
+    let visible = html.replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, ' ');
+    const main = visible.match(/<main[\s\S]*?<\/main>/i);
     if (main) visible = main[0];
     const text = visible.replace(/<[^>]+>/g, ' ');
-    const words = text.split(/\\s+/).filter(Boolean).length;
+    const words = text.split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 500, file + ' has only ' + words + ' main-content words');
   }
 });
