@@ -6949,5 +6949,33 @@
     "category": "Everyday Life",
     "keywords": "watt converter | friendly calculator",
     "description": "Watt Converter | Friendly Calculator with a browser-side result and clear calculation notes."
+  },
+  {
+    "name": "Tax Deduction Calculator",
+    "url": "/calculators/tax-deduction-calculator.html",
+    "category": "Tax, Salary & Payroll",
+    "keywords": "tax deduction calculator estimate taxable income eligible deduction cap tax saving marginal tax rate tax allowance",
+    "description": "Estimate taxable income and the possible tax impact of user-entered eligible deductions and per-item caps. General arithmetic only; no jurisdiction rules are assumed."
+  },
+  {
+    "name": "EV Charging Time Calculator",
+    "url": "/calculators/ev-charging-time-calculator.html",
+    "category": "Energy & Sustainability",
+    "keywords": "EV charging time calculator electric vehicle battery charge time charging duration charger power charging efficiency state of charge kWh",
+    "description": "Estimate electric vehicle charging time, battery energy and grid energy from battery capacity, charge level, charger power and efficiency."
+  },
+  {
+    "name": "Aquarium Stocking Calculator",
+    "url": "/calculators/aquarium-stocking-calculator.html",
+    "category": "Biology & Chemistry Calculators",
+    "keywords": "aquarium stocking calculator fish tank fish stocking adult fish length aquarium volume filter turnover species-specific stocking",
+    "description": "Compare planned adult fish length with a species-specific stocking reference and estimate filter turnover for an aquarium."
+  },
+  {
+    "name": "Soil Health & Fertilizer Calculator",
+    "url": "/calculators/soil-health-fertilizer-calculator.html",
+    "category": "Agriculture & Rural Finance",
+    "keywords": "soil health calculator fertilizer calculator soil test pH organic matter NPK fertilizer blend application rate N P2O5 K2O",
+    "description": "Compare soil-test values with your crop targets and estimate a blended fertilizer amount from a laboratory or adviser nutrient plan."
   }
 ]
