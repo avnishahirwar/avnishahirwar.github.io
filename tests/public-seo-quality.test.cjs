@@ -44,12 +44,12 @@ test('source code license is MIT and does not claim editorial content or brand a
 
 test('calculator directory has a descriptive search snippet and matching social metadata', () => {
   const html = fs.readFileSync(path.join(ROOT, 'calculator/site-directory.html'), 'utf8');
-  const title = html.match(/<title>(.*?)<\\/title>/i);
-  const description = html.match(/<meta\\s+name="description"\\s+content="([^"]+)"/i);
-  const ogTitle = html.match(/<meta\\s+property="og:title"\\s+content="([^"]+)"/i);
-  const ogDescription = html.match(/<meta\\s+property="og:description"\\s+content="([^"]+)"/i);
-  const twitterTitle = html.match(/<meta\\s+name="twitter:title"\\s+content="([^"]+)"/i);
-  const twitterDescription = html.match(/<meta\\s+name="twitter:description"\\s+content="([^"]+)"/i);
+  const title = html.match(/<title>(.*?)<\/title>/i);
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  const ogTitle = html.match(/<meta\s+property="og:title"\s+content="([^"]+)"/i);
+  const ogDescription = html.match(/<meta\s+property="og:description"\s+content="([^"]+)"/i);
+  const twitterTitle = html.match(/<meta\s+name="twitter:title"\s+content="([^"]+)"/i);
+  const twitterDescription = html.match(/<meta\s+name="twitter:description"\s+content="([^"]+)"/i);
 
   assert.ok(title, 'directory has a title');
   assert.ok(description, 'directory has a meta description');
@@ -61,6 +61,6 @@ test('calculator directory has a descriptive search snippet and matching social 
   assert.equal(twitterTitle?.[1], title[1], 'Twitter title matches the page title');
   assert.equal(ogDescription?.[1], description[1], 'Open Graph description matches the page description');
   assert.equal(twitterDescription?.[1], description[1], 'Twitter description matches the page description');
-  assert.match(html, /<link\\s+rel="canonical"\\s+href="https:\\/\\/friendlycalculator\\.in\\/calculator\\/site-directory\\.html"/i);
+  assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/friendlycalculator\.in\/calculator\/site-directory\.html"/i);
   assert.match(html, /"@type":"CollectionPage","name":"Free Online Calculators by Category"/);
 });
