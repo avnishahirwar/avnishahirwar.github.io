@@ -10,6 +10,7 @@ on:
       - "assets/custom-calculator-studio.js"
       - "community-calculators/**"
       - "assets/community-calculators.js"
+      - "assets/site-shell.js"
       - "marketplace/index.html"
       - "calculator/admin-calculator-listings.html"
       - "sitemap.xml"
