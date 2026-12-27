@@ -82,16 +82,19 @@
   function calculateWelshLTT(price, options) {
     const config = options || {};
     const amount = Number(price);
-    const higherRates = Boolean(config.additionalDwelling);
+    const higherRatesRequested = Boolean(config.additionalDwelling);
+    const higherRates = higherRatesRequested && amount >= 40000;
     const result = progressiveTax(amount, higherRates ? WALES_HIGHER : WALES_MAIN);
     return {
       price: amount,
       ltt: result.tax,
       total: result.tax,
       higherRates,
+      higherRatesRequested,
       breakdown: result.breakdown,
       assumptions: {
         residential: true,
+        higherRateMinimumPrice: 40000,
         rateScheduleEffectiveDate: higherRates ? "11 December 2024" : "10 October 2022",
         replacingMainResidenceMayQualifyForMainRates: true
       }
