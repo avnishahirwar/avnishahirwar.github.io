@@ -66,7 +66,7 @@ test('Both regional pages expose official links, canonical URLs and country navi
   assert.ok(walesPage.includes('href="/uk/"'));
   assert.ok(walesPage.includes('hreflang="en-GB"'));
   assert.ok(scotlandPage.includes('hreflang="en-GB"'));
-  assert.ok(scotlandPage.includes('transitional 6% cases'));
+  assert.ok(scotlandPage.includes('transitional 6% rate'));
 });
 
 test('Visible worked examples match the calculation engine', () => {
