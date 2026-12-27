@@ -3,6 +3,9 @@
 
   const roundMoney = value => Math.round((value + Number.EPSILON) * 100) / 100;
   const positiveAmount = (value, label) => {
+    if (typeof value === 'string' && value.trim() === '') {
+      throw new RangeError(label + ' must be a valid non-negative amount.');
+    }
     const amount = Number(value);
     if (!Number.isFinite(amount) || amount < 0) {
       throw new RangeError(label + ' must be a valid non-negative amount.');
