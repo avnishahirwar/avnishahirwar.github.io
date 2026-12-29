@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Friendly Calculator — Quick Access",
+  "version": "1.0.0",
+  "description": "Open free Friendly Calculator tools for finance, tax, salary, business and everyday calculations.",
+  "action": {
+    "default_title": "Friendly Calculator",
+    "default_popup": "popup.html"
+  }
+}
