@@ -1,0 +1,52 @@
+name: Localization release-readiness audit
+
+on:
+  pull_request:
+    paths:
+      - "config/language-catalogue.json"
+      - "config/localization-review-manifest.json"
+      - "scripts/audit-localization-readiness.cjs"
+      - "tests/localization-readiness.test.cjs"
+      - ".github/workflows/localization-release-readiness.yml"
+      - "**/*.html"
+  push:
+    branches: [main]
+    paths:
+      - "config/language-catalogue.json"
+      - "config/localization-review-manifest.json"
+      - "scripts/audit-localization-readiness.cjs"
+      - "tests/localization-readiness.test.cjs"
+      - ".github/workflows/localization-release-readiness.yml"
+      - "**/*.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  localization-readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check audit script syntax
+        run: node --check scripts/audit-localization-readiness.cjs
+      - name: Run release-readiness regression tests
+        run: node --test tests/localization-readiness.test.cjs
+      - name: Generate 50-language release-readiness report
+        run: node scripts/audit-localization-readiness.cjs > localization-readiness-report.md
+      - name: Generate machine-readable page-level diagnostics
+        run: node scripts/audit-localization-readiness.cjs --json > localization-readiness-report.json
+      - name: Add report to workflow summary
+        run: cat localization-readiness-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload localization-readiness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendly-calculator-50-language-release-readiness
+          path: |
+            localization-readiness-report.md
+            localization-readiness-report.json
+          if-no-files-found: error
+          retention-days: 30
