@@ -15,7 +15,9 @@ function faqData(html, label) {
 }
 
 function visibleFaqs(html) {
-  return [...html.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/gi)]
+  const faqSection = html.match(/<section\b(?=[^>]*\bclass=["'][^"']*\bfaq\b[^"']*["'])[^>]*>([\s\S]*?)<\/section>/i);
+  assert.ok(faqSection, 'Expected a dedicated visible FAQ section');
+  return [...faqSection[1].matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/gi)]
     .map(match => match[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim());
 }
 
