@@ -417,6 +417,14 @@ test('dedicated Percentage Calculator calculates percentage of a value and perce
 });
 
 
+test('scientific calculator page claims match the supported parser and graph UI', () => {
+  const html = fs.readFileSync(new URL('../calculators/scientific-calculator.html', 'file://' + __filename), 'utf8');
+  assert.match(html, /Interactive function graph/);
+  assert.match(html, /postfix factorial operator \(!\)/);
+  assert.match(html, /dedicated <a href=\"\/calculators\/factorial-calculator\.html\">factorial calculator<\/a>/);
+  assert.doesNotMatch(html, /Can it graph\? No|factorials, memory recall|Use the history|<td>5!<\/td>/i);
+});
+
 test('scientific calculator parser evaluates arithmetic, functions and angle modes without dynamic code execution', () => {
   const source = fs.readFileSync(new URL('../assets/scientific-calculator.js', 'file://' + __filename), 'utf8');
   const sandbox = { window: {}, document: { addEventListener() {} }, Math, Number };
@@ -763,11 +771,13 @@ test('About and Contact pages show consistent ownership, catalogue count and the
   assert.doesNotMatch(contact, /homepage enquiry form/);
 });
 
-test('Privacy policy does not claim Google CMP is live before account-side publication', () => {
+test('Privacy policy separates the Funding Choices loader from unverified account-side publication', () => {
   const privacy = fs.readFileSync(new URL('../calculator/privacy.html', 'file://' + __filename), 'utf8');
   assert.match(privacy, /Google <strong>Privacy &amp; messaging<\/strong>/);
-  assert.match(privacy, /message has not yet been published/);
-  assert.match(privacy, /does not claim that a Google-certified CMP is already active/);
+  assert.match(privacy, /Google Funding Choices loader/);
+  assert.match(privacy, /cannot confirm whether the European regulations message is currently published and enabled in the AdSense account/);
+  assert.doesNotMatch(privacy, /message has not yet been published/);
+  assert.doesNotMatch(privacy, /European regulations message is published in the AdSense account and is served/);
 });
 
 
