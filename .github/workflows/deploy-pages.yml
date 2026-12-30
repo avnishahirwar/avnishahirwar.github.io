@@ -88,6 +88,14 @@ jobs:
       - name: Publish locale calculator redirect pages
         run: python3 scripts/build-locale-calculator-pages.py _site --phase stubs
 
+      - name: Test unsupported equation calculator quarantine
+        run: node --test tests/unsupported-equation-quarantine.test.cjs
+
+      # Hide equation-only tools from search and ads when the real engine cannot
+      # evaluate any displayed formula and no page-specific runtime is present.
+      - name: Quarantine unsupported equation-only calculators
+        run: node scripts/quarantine-unsupported-equation-pages.cjs _site
+
       # Build the full hreflang graph across every language edition that is
       # actually published and indexable, and normalise <html lang>/dir. Runs on
       # the staged copy so an alternate can never point at a noindex stub or at

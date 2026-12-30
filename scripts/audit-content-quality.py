@@ -103,6 +103,10 @@ def main():
             robots=attr(h, 'robots'),
             total=len(words(CHROME.sub(' ', body)).split()),
             eq='FC_EQUATION_CONFIG' in h,
+            native_runtime=bool(
+                re.search(r'\bdata-(?:fc-native-calculator|mortgage-tool)\s*=', h, re.I)
+                or re.search(r'<script\b[^>]*\bsrc=["\'][^"\']*(?:mortgage-tools|income-tax-calculator)\.js', h, re.I)
+            ),
         )
     rows = []
     titles = collections.defaultdict(list)
@@ -117,7 +121,9 @@ def main():
         noindex = 'noindex' in d['robots'].lower()
         reasons = []
         tier = 'ok'
-        if d['eq']:
+        if d['eq'] and d['native_runtime']:
+            reasons.append('page-specific calculator runtime detected; equation-engine flag is not decisive')
+        elif d['eq']:
             r = solvable_equations(os.path.join(ROOT, p))
             if r and r[1] == 0:
                 tier = 'non-functional'
