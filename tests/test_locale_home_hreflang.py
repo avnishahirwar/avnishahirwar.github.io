@@ -20,7 +20,7 @@ class LocaleHomeHreflangTest(unittest.TestCase):
         try:
             (root / "index.html").write_text(page("en", ORIGIN + "/"), encoding="utf-8")
             (root / "hi").mkdir()
-            (root / "hi/index.html").write_text(page("hi", ORIGIN + "/hi/"), encoding="utf-8")
+            (root / "hi/index.html").write_text(page("hi", ORIGIN + "/hi/index.html"), encoding="utf-8")
             (root / "ar").mkdir()
             (root / "ar/index.html").write_text(page("ar", ORIGIN + "/ar/", dir_value="ltr"), encoding="utf-8")
             (root / "fr").mkdir()
@@ -35,6 +35,8 @@ class LocaleHomeHreflangTest(unittest.TestCase):
                 self.assertIn('hreflang="ar"', html)
                 self.assertIn('hreflang="x-default"', html)
                 self.assertNotIn('hreflang="es"', html)
+                if rel == "hi/index.html":
+                    self.assertIn('<link rel="canonical" href="' + ORIGIN + '/hi/">', html)
             ar = (root / "ar/index.html").read_text(encoding="utf-8")
             self.assertIn('<html lang="ar" dir="rtl">', ar)
             fr = (root / "fr/index.html").read_text(encoding="utf-8")

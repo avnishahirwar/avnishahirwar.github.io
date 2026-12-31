@@ -52,6 +52,18 @@ def expected_url(rel: str) -> str:
     return ORIGIN + ("/" if rel == "index.html" else "/" + rel[:-10])
 
 
+def replace_canonical(html: str, url: str) -> str:
+    tag = CANON_RE.search(html)
+    if not tag:
+        return html
+    current = tag.group(0)
+    href = re.search(r'\bhref\s*=\s*"([^"]+)"', current, re.I)
+    if not href:
+        return html
+    replacement = current[:href.start(1)] + url + current[href.end(1):]
+    return html[:tag.start()] + replacement + html[tag.end():]
+
+
 def replace_alternates(html: str, block: str) -> str:
     return ALT_RE.sub("", html).replace("</head>", block + "\n</head>", 1)
 
@@ -99,7 +111,8 @@ def main() -> int:
             continue
         locale = "en" if rel == "index.html" else LOCALE_RE.match(rel).group("locale").lower()
         lang = language(html, locale)
-        candidates.append({"path": path, "rel": rel, "url": actual_canonical, "lang": lang})
+        # Normalize equivalent legacy /index.html canonicals to the clean route.
+        candidates.append({"path": path, "rel": rel, "url": expected, "lang": lang})
 
     # One hreflang value must identify one URL. If a source has duplicate language
     # declarations, keep the first deterministic path and report the conflict.
@@ -124,7 +137,8 @@ def main() -> int:
             # alternates left by an earlier source build.
             updated = ALT_RE.sub("", html)
         else:
-            updated = normalize_html_tag(html, item["lang"])
+            updated = replace_canonical(html, item["url"])
+            updated = normalize_html_tag(updated, item["lang"])
             updated = replace_alternates(updated, block)
         if updated != html:
             path.write_text(updated, encoding="utf-8")
