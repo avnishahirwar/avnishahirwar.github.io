@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify a Friendly Calculator Partner</title>
+<meta name="description" content="Check whether a website has an active Friendly Calculator Verified Partner approval and retrieve its official badge code.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://friendlycalculator.in/partners/verify/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#102c24">
+<link rel="stylesheet" href="/assets/site-shell.css?v=20261216-site-polish-v2">
+<script defer src="/assets/fc-cmp.js?v=20261208-cmp-v1"></script>
+<style>
+:root{--v-green:#102c24;--v-mint:#80c9a5;--v-ink:#1b2938;--v-muted:#5f6f7f;--v-line:#dfe6ed}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:var(--v-ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(820px,92%);margin:0 auto}
+.hero{background:linear-gradient(125deg,#102c24,#205c46);color:#fff;padding:42px 0 36px;border-bottom:4px solid var(--v-mint)}
+.eyebrow{color:#bde8d2;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:.4em 0}
+.hero p{color:#e1f1e9;max-width:700px;margin:0}
+main{padding:28px 0 52px}
+.panel{background:#fff;border:1px solid var(--v-line);border-radius:14px;padding:clamp(18px,4vw,30px);margin:16px 0}
+h2{color:var(--v-green);font-size:1.45rem;margin:0 0 8px}
+p{color:var(--v-muted)}
+label{display:block;font-weight:800;color:var(--v-green);margin:12px 0 6px}
+input,textarea{width:100%;border:1px solid #cbd5df;border-radius:9px;padding:12px;font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #a87924;outline-offset:3px}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-radius:8px;background:var(--v-green);color:#fff;padding:10px 16px;font-weight:800;text-decoration:none;cursor:pointer;margin-top:12px}
+button:hover,.button:hover{background:#205c46}
+.status{padding:14px;border-radius:9px;margin-top:16px;background:#f2f5f7;color:#334155}
+.status[data-state="active"]{background:#e8f6ee;color:#164b31;border:1px solid #a9d7bb}
+.status[data-state="invalid"]{background:#fff5f3;color:#8a2f22;border:1px solid #edc1b8}
+.status[data-state="error"]{background:#fff8e9;color:#725018;border:1px solid #ead39e}
+.result{margin-top:18px}
+.preview{display:flex;justify-content:center;align-items:center;background:#f5f8f6;border:1px dashed #cbd5df;border-radius:10px;padding:18px;margin:14px 0}
+.preview img{max-width:100%;height:auto}
+textarea{min-height:110px;background:#102c24;color:#fff;font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.small{font-size:.9rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Friendly Calculator · Trust &amp; verification</div>
+<h1>Verify a Partner</h1>
+<p>Enter the unique verification ID provided by Friendly Calculator. Only an active record in the official public registry can unlock the approved badge code.</p>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<h2>Check partner status</h2>
+<p>Verification IDs are issued only after manual review and written approval. Copying an image or making up an ID does not create partner status. Compare the approved website and scope shown in the result with the website displaying the badge; this static badge does not technically restrict where an image can be displayed.</p>
+<form id="verify-form">
+<label for="partner-id">Verification ID</label>
+<input id="partner-id" name="id" type="text" maxlength="40" autocomplete="off" placeholder="Example: FCVP-2026-0001" pattern="[A-Za-z0-9-]{4,40}" required>
+<button type="submit">Verify ID</button>
+</form>
+<div id="status" class="status" role="status" aria-live="polite">Enter the ID shown in the partner's official verification link.</div>
+<div id="result" class="result" hidden>
+<h2 id="partner-name"></h2>
+<p id="partner-domain"></p>
+<p id="partner-scope" class="small"></p>
+<p id="partner-approved" class="small"></p>
+<div class="preview"><a id="badge-link" href="/partners/" target="_blank" rel="noopener noreferrer"><img src="/assets/verified-partner-badge.svg" width="320" height="72" alt="Verified Friendly Calculator Partner"></a></div>
+<label for="badge-code">Official badge code — HTML</label>
+<textarea id="badge-code" readonly spellcheck="false"></textarea>
+<button type="button" id="copy-code">Copy approved badge code</button>
+<p id="copy-status" class="small" aria-live="polite"></p>
+</div>
+</section>
+<section class="panel">
+<h2>Need a verification ID?</h2>
+<p>Apply for a manual review. Include your public website URL and the exact page where the Friendly Calculator embed or approved collaboration appears.</p>
+<a class="button" href="/calculator/contact.html#business-enquiry">Request partner review</a>
+<a class="button" href="/partners/badges/">Get a free attribution badge</a>
+</section>
+</main>
+<script defer src="/assets/site-shell.js?v=20261216-site-polish-v2"></script>
+<script>
+(function(){
+  'use strict';
+  const form=document.getElementById('verify-form');
+  const field=document.getElementById('partner-id');
+  const status=document.getElementById('status');
+  const result=document.getElementById('result');
+  const code=document.getElementById('badge-code');
+  const copyStatus=document.getElementById('copy-status');
+  let partnersPromise;
+  function setStatus(message,state){
+    status.textContent=message;
+    status.dataset.state=state||'';
+  }
+  function loadRegistry(){
+    if(!partnersPromise){
+      partnersPromise=fetch('/assets/verified-partners.json?v=20261222',{cache:'no-store'})
+        .then(response=>{if(!response.ok)throw new Error('Registry request failed');return response.json();})
+        .then(data=>{
+          if(!data||data.version!==1||!Array.isArray(data.partners))throw new Error('Registry format is invalid');
+          return data.partners;
+        });
+    }
+    return partnersPromise;
+  }
+  function safeText(value){return typeof value==='string'?value.trim():'';}
+  function escapeAttribute(value){
+    return safeText(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  async function verify(id){
+    result.hidden=true;
+    copyStatus.textContent='';
+    if(!/^[A-Z0-9-]{4,40}$/.test(id)){
+      setStatus('Enter the complete verification ID in the format supplied by Friendly Calculator.','invalid');
+      return;
+    }
+    setStatus('Checking the official Friendly Calculator registry…','');
+    try{
+      const partners=await loadRegistry();
+      const record=partners.find(item=>item&&item.id===id&&item.status==='active');
+      if(!record){
+        setStatus('No active verification record was found for this ID. Do not treat this website as a Verified Partner.','invalid');
+        return;
+      }
+      const name=safeText(record.name);
+      const domain=safeText(record.domain).toLowerCase();
+      const scope=safeText(record.scope);
+      const approved=safeText(record.approved_at);
+      if(!name||!domain||!approved||!/^([a-z0-9-]+\.)+[a-z]{2,}$/i.test(domain)){
+        setStatus('The registry record is incomplete. Contact Friendly Calculator before relying on this status.','error');
+        return;
+      }
+      const verifyUrl='https://friendlycalculator.in/partners/verify/?id='+encodeURIComponent(id);
+      const snippet='<a href="'+verifyUrl+'" target="_blank" rel="noopener noreferrer">\n  <img src="https://friendlycalculator.in/assets/verified-partner-badge.svg" width="320" height="72" loading="lazy" decoding="async" alt="Verified Friendly Calculator Partner: '+escapeAttribute(name)+'">\n</a>';
+      document.getElementById('partner-name').textContent=name;
+      document.getElementById('partner-domain').textContent='Approved website: '+domain;
+      document.getElementById('partner-scope').textContent=scope?'Approval scope: '+scope:'';
+      document.getElementById('partner-approved').textContent='Approved on: '+approved;
+      document.getElementById('badge-link').href=verifyUrl;
+      code.value=snippet;
+      result.hidden=false;
+      setStatus('Verified: this ID has an active approval record in the official registry. Check the approved domain and scope before relying on it.','active');
+    }catch(error){
+      setStatus('The verification registry could not be reached. Please try again later; status has not been verified.','error');
+    }
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const id=field.value.trim().toUpperCase();
+    field.value=id;
+    const url=new URL(window.location.href);
+    url.searchParams.set('id',id);
+    history.replaceState(null,'',url.toString());
+    verify(id);
+  });
+  document.getElementById('copy-code').addEventListener('click',async()=>{
+    if(result.hidden||!code.value)return;
+    try{
+      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(code.value);
+      else{
+        code.focus();code.select();code.setSelectionRange(0,code.value.length);
+        if(!document.execCommand('copy'))throw new Error('Copy unavailable');
+      }
+      copyStatus.textContent='Copied. Paste this code only on the approved website shown above.';
+    }catch(error){
+      code.focus();code.select();code.setSelectionRange(0,code.value.length);
+      copyStatus.textContent='Automatic copy was blocked. The code is selected; copy it manually.';
+    }
+  });
+  const initial=new URLSearchParams(window.location.search).get('id');
+  if(initial){field.value=initial;verify(initial.trim().toUpperCase());}
+})();
+</script>
+</body>
+</html>
