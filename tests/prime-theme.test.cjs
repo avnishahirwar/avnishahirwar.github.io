@@ -72,6 +72,17 @@ test('Prime soft-blue theme preserves approved dark navigation, footer and float
   assert.match(theme, /html\[data-fc-theme=/);
 });
 
+test('shared mobile navigation and Prime theme use the same 900px tablet breakpoint', () => {
+  const tabletBreakpoint = 'window.matchMedia("(max-width: 900px)").matches';
+  const oldBreakpoint = 'window.matchMedia("(max-width: 760px)").matches';
+  assert.equal(shell.split(tabletBreakpoint).length - 1, 2,
+    'Menu link selection and resize handling must both use the CSS mobile-menu breakpoint.');
+  assert.equal(shell.includes(oldBreakpoint), false,
+    'The previous 760px JavaScript breakpoint must not conflict with the tablet menu.');
+  assert.ok(theme.includes('@media (max-width: 900px)'),
+    'Prime theme must keep the navigation toggle visible through the same tablet width.');
+});;
+
 test('Prime theme keeps main hero copy readable and nested light cards intact', () => {
   assert.match(theme, /--fc-brand-navy:#101c2c/);
   assert.match(theme, /--fc-brand-gold:#d8bd82/);
