@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>New Zealand PAYE & Take-Home Pay Calculator 2026–27 | Friendly Calculator</title>
+<meta name="description" content="Estimate New Zealand 2026–27 salary take-home pay with progressive income tax, the ACC earners’ levy and an optional main-income student loan deduction.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://friendlycalculator.in/international/new-zealand-income-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Friendly Calculator">
+<meta property="og:title" content="New Zealand PAYE & Take-Home Pay Calculator 2026–27">
+<meta property="og:description" content="Estimate New Zealand salary deductions using published 2026–27 income tax, ACC and student-loan settings.">
+<meta property="og:url" content="https://friendlycalculator.in/international/new-zealand-income-tax-calculator.html">
+<meta property="og:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Zealand PAYE & Take-Home Pay Calculator 2026–27 | Friendly Calculator">
+<meta name="twitter:description" content="Estimate New Zealand 2026–27 salary take-home pay with progressive income tax, the ACC earners’ levy and an optional main-income student loan deduction.">
+<meta name="twitter:image" content="https://friendlycalculator.in/og-friendly-calculator.png">
+<meta name="twitter:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<meta property="og:image:alt" content="Friendly Calculator — online calculators and practical tools">
+<link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=1">
+<style>
+body{margin:0;background:#f5f7f9;color:#172638;font:16px/1.7 system-ui,sans-serif}main{width:min(960px,92%);margin:28px auto 56px}.hero{background:#101c2c;color:#fff;padding:28px;border-radius:14px}.hero p{color:#dce5ed}.panel{background:#fff;border:1px solid #dfe5eb;border-radius:12px;padding:22px;margin:18px 0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.field{display:grid;gap:6px;font-weight:650}.field input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #aeb9c4;border-radius:8px;font:inherit}.check{display:flex;align-items:flex-start;gap:10px;margin-top:15px}.actions{margin-top:16px}.actions button{background:#101c2c;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:750}.result{background:#edf3f7;padding:16px;border-radius:10px;margin-top:16px}.result dl{display:grid;grid-template-columns:1fr auto;gap:6px 18px;margin:12px 0 0}.result dt{color:#45586b}.result dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}.error{color:#a21b1b;font-weight:700}.muted{color:#5c6d7e}.faq details{border-top:1px solid #dfe5eb;padding:12px 0}a{overflow-wrap:anywhere}@media(max-width:600px){.panel{padding:16px}.result dl{grid-template-columns:1fr;gap:2px}.result dd{margin-bottom:8px}}
+</style>
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"New Zealand PAYE and Take-Home Pay Calculator 2026–27","url":"https://friendlycalculator.in/international/new-zealand-income-tax-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-NZ"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which tax year does this estimate use?","acceptedAnswer":{"@type":"Answer","text":"It uses New Zealand individual income tax rates and ACC earners’ levy settings for 1 April 2026 to 31 March 2027."}},{"@type":"Question","name":"Does the calculator include KiwiSaver or Working for Families?","acceptedAnswer":{"@type":"Answer","text":"No. KiwiSaver, Working for Families, Independent Earner Tax Credit, secondary tax codes and other deductions or credits are outside this simplified estimate."}},{"@type":"Question","name":"How is the student loan repayment estimated?","acceptedAnswer":{"@type":"Answer","text":"When selected, the estimate applies the 12% primary-income repayment rate to annual salary above the NZD 24,128 threshold. Other loan circumstances and secondary income are not modelled."}}]}]
+</script>
+<script src="/assets/fc-cmp.js?v=20261208-cmp-v1" defer></script>
+</head>
+<body>
+<div id="fc-header-reservation" class="fc-header-reservation" aria-hidden="true"></div>
+<main>
+<nav><a href="/">Home</a> / <a href="/international/">International calculators</a> / <a href="/international/new-zealand/">New Zealand</a></nav>
+<section class="hero"><p>NEW ZEALAND · TAX YEAR 2026–27</p><h1>New Zealand PAYE & Take-Home Pay Calculator</h1><p>Estimate annual salary deductions in NZ dollars using the published individual income tax bands, ACC earners’ levy and optional primary-income student loan repayments.</p></section>
+<section class="panel">
+<h2>Calculate your estimated take-home pay</h2>
+<form id="nz-tax-form">
+<div class="fields"><label class="field">Annual gross salary (NZD)<input id="nz-gross" type="number" min="0" step="0.01" value="80000" required></label></div>
+<label class="check"><input id="nz-student-loan" type="checkbox"> I repay a New Zealand student loan through my main salary or wages.</label>
+<div class="actions"><button type="submit">Calculate take-home pay</button></div>
+<p id="nz-tax-error" class="error" role="alert"></p>
+<div id="nz-tax-result" class="result" role="status" aria-live="polite">Enter your annual gross salary and select any applicable student-loan deduction.</div>
+</form>
+<p class="muted">This is an annualised salary illustration, not an exact payslip or Inland Revenue PAYE calculation. It excludes KiwiSaver, Working for Families, Independent Earner Tax Credit, secondary tax codes, other credits, benefits and deductions. Student-loan treatment may differ for secondary income or other repayment arrangements.</p>
+</section>
+<section class="panel">
+<h2>Formula and method</h2>
+<p>Income tax is calculated progressively: 10.5% on the first NZD 15,600; 17.5% from NZD 15,600 to 53,500; 30% from NZD 53,500 to 78,100; 33% from NZD 78,100 to 180,000; and 39% above NZD 180,000.</p>
+<p>ACC earners’ levy = 1.75% × the lower of annual salary and NZD 156,641. If the main-income student-loan option is selected, the estimated repayment is 12% × the amount above NZD 24,128. Estimated take-home = gross salary − income tax − ACC levy − selected student-loan repayment.</p>
+</section>
+<section class="panel">
+<h2>Worked example</h2>
+<p>For an annual salary of NZD 80,000 with no student-loan deduction selected, the progressive income-tax estimate is NZD 16,277.50 and the ACC earners’ levy is NZD 1,400. Estimated annual take-home is NZD 62,322.50, or an average NZD 5,193.54 per month.</p>
+</section>
+<section class="panel">
+<h2>Understanding New Zealand salary deductions</h2>
+<p>New Zealand uses a progressive personal income tax system. The rate on the last dollar earned is not applied to the whole salary: each part of annual taxable income is taxed within its own band. A higher marginal rate therefore applies only to the part that reaches that band. The calculator adds tax due in each band to produce one annual national income-tax estimate.</p>
+<p>The ACC earners’ levy is a separate payroll contribution that helps fund accident injury cover. It is calculated on liable earnings, subject to the annual maximum for the 2026–27 levy year. Once earnings exceed that cap, this simplified estimate does not keep charging the levy on the additional income. Actual payroll withholding can differ because an employer uses the tax code and pay-period rules that apply to the employee.</p>
+<p>The student-loan option is intended for a borrower whose repayment is deducted from a main salary or wage. It uses the stated annual repayment threshold and standard percentage above it. Repayments on secondary income, overseas-based borrowers, voluntary repayments, end-of-year reassessments and other special cases are not represented. Leave the option unticked when no main-income deduction applies.</p>
+<p>For a closer comparison with a payslip, confirm whether the entered amount is gross salary or taxable income, check the tax code with Inland Revenue, and consider KiwiSaver contributions, student-loan status, tax credits and other deductions separately. A monthly average is simply the annual estimate divided by twelve; it does not reproduce fortnightly or weekly payroll rounding. Use the official links on this page to confirm the current settings before making a decision.</p>
+</section>
+<section class="panel">
+<h2>Official sources and review notes</h2>
+<ul>
+<li><a href="https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals" rel="noopener">Inland Revenue — individual income tax rates and tax codes</a></li>
+<li><a href="https://www.ird.govt.nz/income-tax/income-tax-for-individuals/acc-clients-and-carers/acc-earners-levy-rates" rel="noopener">Inland Revenue — ACC earners’ levy rates and liable earnings cap</a></li>
+<li><a href="https://www.ird.govt.nz/student-loans/living-in-new-zealand-with-a-student-loan/repaying-my-student-loan-when-i-earn-salary-or-wages" rel="noopener">Inland Revenue — student loan deductions from salary and wages</a></li>
+</ul>
+<p class="muted">Rates shown are for 1 April 2026 to 31 March 2027 where the source publishes a year-specific setting. Check Inland Revenue for your tax code, eligibility, and exact pay-period deductions.</p>
+</section>
+<section class="panel faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Which New Zealand income tax bands are used?</summary><p>The published individual rates from 1 April 2025 are applied to the 2026–27 tax year: 10.5%, 17.5%, 30%, 33% and 39% across their respective income bands.</p></details>
+<details><summary>What ACC levy rate is used?</summary><p>The calculator uses 1.75% on liable earnings up to NZD 156,641 for 1 April 2026 to 31 March 2027.</p></details>
+<details><summary>Does this calculate every PAYE payslip deduction?</summary><p>No. It is an annual estimate. It does not calculate pay-period rounding, tax codes for multiple jobs, KiwiSaver, tax credits or other payroll deductions.</p></details>
+</section>
+<p class="muted">Free educational estimate. Not tax, legal or financial advice. Confirm your position with Inland Revenue or a qualified tax professional.</p>
+</main>
+<script src="/assets/site-shell.js?v=20261212-share-bar-v1" defer></script>
+<script src="/assets/site-chrome.js?v=1" defer></script>
+<script src="/assets/nz-sa-tax-calculators.js" defer></script>
+</body>
+</html>
